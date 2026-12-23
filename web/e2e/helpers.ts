@@ -46,11 +46,20 @@ async function idOf(request: APIRequestContext, name: string): Promise<string> {
   return notes.find((n) => n.title === name)?.id ?? "";
 }
 
+/** Keys work only when the app has its data. */
+export async function openApp(page: Page): Promise<void> {
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Sync" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /^1 Persons \([1-9]/ }),
+  ).toBeVisible();
+}
+
 export async function openThroughPalette(
   page: Page,
   name: string,
 ): Promise<void> {
-  await page.goto("/");
+  await openApp(page);
   await page.keyboard.press("Control+k");
   await page
     .getByRole("combobox", { name: "Search notes and actions" })

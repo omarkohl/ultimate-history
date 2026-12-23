@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openThroughPalette, seedPerson } from "./helpers";
+import { openApp, openThroughPalette, seedPerson } from "./helpers";
 
 const axis = (page: Page) => page.getByRole("group", { name: "Time axis" });
 const bar = (page: Page, name: string) =>
@@ -27,7 +27,14 @@ test("v shows the open note on the time axis and goes back to the editor", async
 test("filters stay after a trip to the editor", async ({ page, request }) => {
   await seedPerson(request, "E2E Filter One");
   await seedPerson(request, "E2E Filter Two");
-  await page.goto("/");
+  // Real data may have no missing reverse relation; then the button is disabled.
+  const a = await seedPerson(request, "E2E Gap Source");
+  const b = await seedPerson(request, "E2E Gap Target");
+  const put = await request.put(`/api/notes/${a.id}/relations/${b.id}`, {
+    data: { description: "no reverse" },
+  });
+  expect(put.ok(), await put.text()).toBe(true);
+  await openApp(page);
   await page.getByRole("link", { name: "Explore" }).click();
   const filter = page.getByRole("searchbox", { name: "Filter by name" });
   await expect(filter).toBeVisible();
@@ -71,7 +78,7 @@ test("arrow keys walk the axis and zoom keeps the note in view", async ({
 });
 
 test("a type key leaves the time axis for the list", async ({ page }) => {
-  await page.goto("/");
+  await openApp(page);
   await page.getByRole("link", { name: "Explore" }).click();
   await expect(axis(page)).toBeFocused();
   await page.keyboard.press("2");

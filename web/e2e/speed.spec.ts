@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openThroughPalette, seedPerson } from "./helpers";
+import { openApp, openThroughPalette, seedPerson } from "./helpers";
 
 const RUNS = 11;
 const KEY_BUDGET_MS = 50;
@@ -97,7 +97,7 @@ test("saving a field stays under the round-trip budget", async ({
 test("a zoom step on the time axis stays under the keystroke budget", async ({
   page,
 }) => {
-  await page.goto("/");
+  await openApp(page);
   await page.keyboard.press("v");
   const axis = page.getByRole("group", { name: "Time axis" });
   await expect(axis).toBeFocused();
