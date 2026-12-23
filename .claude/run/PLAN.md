@@ -47,24 +47,21 @@ Done: strict ruff/mypy/pytest, `main.py check`, CI, commit hook, agent rules in
 
 ### 1.3 Model, codec, architecture test — `feat: CSV codec with byte-identical round trip`
 
-- [ ] `uh/model.py`: dataclasses `Note` (fields of design §5), `Relation`, `Tag`,
+- [x] `uh/model.py`: dataclasses `Note` (fields of design §5), `Relation`, `Tag`,
       `Dataset`. `Note.version` (design §6). `note_id(guid)` / `guid_of(id)` (base64url).
-- [ ] `uh/codec.py` (pure): `decode(files: dict[str, bytes]) -> Dataset | LoadErrors` and
+- [x] `uh/codec.py` (pure): `decode(files: dict[str, bytes]) -> Dataset | LoadErrors` and
       `encode(dataset) -> dict[str, bytes]`:
-  - [ ] tolerant read (BOM, CRLF, minimal quoting); unknown columns are errors.
-  - [ ] canonical write: project CSV settings, rows sorted by 2nd column
+  - [x] tolerant read (BOM, CRLF, minimal quoting); unknown columns are errors.
+  - [x] canonical write: project CSV settings, rows sorted by 2nd column
         (`str.lower`), references sorted by target name (lower), tags `", "` sorted,
         personal fields empty.
-  - [ ] picture cell ↔ `picture` + `picture_alt` (design §5).
-  - [ ] references resolved to GUIDs by type + name, dates must match; all errors
+  - [x] picture cell ↔ `picture` + `picture_alt` (design §5).
+  - [x] references resolved to GUIDs by type + name, dates must match; all errors
         collected; fuzzy "did you mean" suggestion (≥ 0.8).
-  - [ ] `relation_extra.csv` (design §5.1): empty `source guid` resolution, labels, sort,
+  - [x] `relation_extra.csv` (design §5.1): empty `source guid` resolution, labels, sort,
         duplicate and dangling-source errors. Create the file with header only.
-- [ ] Golden test: `encode(decode(files of src/data))` equals the bytes on disk.
-- [ ] Ruff `banned-api` (TID251): `csv.writer`, `csv.DictWriter` with the message "Write
-      CSV through uh.codec.encode (canonical format, design §5)". The codec's own use is
-      one exempted line with a reason.
-- [ ] `tests/test_architecture.py`: rules from the layer table (design §4) as
+- [x] Golden test: `encode(decode(files of src/data))` equals the bytes on disk.
+- [x] `tests/test_architecture.py`: rules from the layer table (design §4) as
       `(from, forbidden imports, reason)`, using `ast` on `uh/`. Domain may not import
       `os`, `pathlib`, `io`, `subprocess`, `sqlite3`, `random`, `time`, `datetime`,
       `fastapi`, `uvicorn`, `brain_brew` or any adapter. No import cycles inside `uh`.
@@ -148,6 +145,10 @@ Done: strict ruff/mypy/pytest, `main.py check`, CI, commit hook, agent rules in
       `tools/model.py`, `tools/validation_common.py`, `tools/list_relationships.py`,
       `rename_images.py`; remove `neo4j`, `python-dotenv`. `main.py list-relationships`
       removed (use `/api/query`).
+- [ ] Ruff `banned-api` (TID251): `csv.writer`, `csv.DictWriter` with the message "Write
+      CSV through uh.codec.encode (canonical format, design §5)". The codec's own use is
+      one exempted line with a reason. Added here because the legacy CSV writers are gone
+      only now (a per-file ignore for them was rejected).
 - [ ] `docs/development.md`: replace Neo4j sections with the app workflow (design §3).
 - [ ] `CHANGELOG.md`, "Development" section: one bullet.
 - [ ] `grep -ri neo4j` finds only ADRs, design doc, changelog history and the `.env`
