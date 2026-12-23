@@ -142,39 +142,22 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
               </div>
               {canHaveReverse(byGuid.get(r.source_guid)?.type ?? "qa") &&
                 !reverseOf(relations, r.source_guid, note.guid) && (
-                  <span className="row-actions">
-                    <button
-                      type="button"
-                      aria-label={`Create reverse to ${plainText(r.source_title)}`}
-                      title="Add the relation from this note back to that one"
-                      onClick={() => {
-                        void report(
-                          `reverse:${r.source_guid}`,
-                          actions.setRelation(note.guid, r.source_guid, "", {}),
-                        );
-                      }}
-                    >
-                      Create reverse
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed={r.one_way}
-                      aria-label={`One-way on purpose: ${plainText(r.source_title)}`}
-                      title="No reverse relation is needed; do not list it as missing"
-                      onClick={() => {
-                        void report(
-                          `reverse:${r.source_guid}`,
-                          actions.markOneWay(
-                            r.source_guid,
-                            note.guid,
-                            !r.one_way,
-                          ),
-                        );
-                      }}
-                    >
-                      One-way
-                    </button>
-                  </span>
+                  <MissingReverse
+                    title={plainText(r.source_title)}
+                    oneWay={r.one_way}
+                    onCreate={() => {
+                      void report(
+                        `reverse:${r.source_guid}`,
+                        actions.setRelation(note.guid, r.source_guid, "", {}),
+                      );
+                    }}
+                    onOneWay={(oneWay) => {
+                      void report(
+                        `reverse:${r.source_guid}`,
+                        actions.markOneWay(r.source_guid, note.guid, oneWay),
+                      );
+                    }}
+                  />
                 )}
               <Errors messages={messagesOf(`reverse:${r.source_guid}`)} />
             </li>
@@ -182,6 +165,61 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
         </RelationList>
       ))}
     </section>
+  );
+}
+
+interface MissingReverseProps {
+  title: string;
+  oneWay: boolean;
+  onCreate: () => void;
+  onOneWay: (oneWay: boolean) => void;
+}
+
+/** A chip is a state, a button is an action. */
+function MissingReverse({
+  title,
+  oneWay,
+  onCreate,
+  onOneWay,
+}: MissingReverseProps) {
+  if (oneWay) {
+    return (
+      <span className="chip" title="One-way on purpose: no reverse is needed">
+        One-way
+        <button
+          type="button"
+          aria-label={`Remove the one-way mark: ${title}`}
+          title="Remove this mark"
+          onClick={() => {
+            onOneWay(false);
+          }}
+        >
+          ✕
+        </button>
+      </span>
+    );
+  }
+  return (
+    <span className="row-actions">
+      <button
+        type="button"
+        aria-label={`Create reverse to ${title}`}
+        title="Add the relation from this note back to that one"
+        onClick={onCreate}
+      >
+        Create reverse
+      </button>
+      <button
+        type="button"
+        aria-label={`Keep one-way: ${title}`}
+        title="No reverse relation is needed; do not list it as missing"
+        onClick={() => {
+          onOneWay(true);
+        }}
+      >
+        Keep one-way
+      </button>
+    </span>
   );
 }
 

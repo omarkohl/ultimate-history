@@ -851,6 +851,25 @@ textarea.raw {
   color: var(--danger);
   background: var(--danger-soft);
 }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding-left: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border-radius: 999px;
+}
+.chip button {
+  padding: 0 0.45rem;
+  color: inherit;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.chip button:hover {
+  color: var(--text);
+}
 .row-actions {
   display: flex;
   gap: var(--space-1);

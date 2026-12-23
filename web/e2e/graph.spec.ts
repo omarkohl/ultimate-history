@@ -86,12 +86,25 @@ test("a relation can be one-way on purpose", async ({ page, request }) => {
   expect(put.ok(), await put.text()).toBe(true);
 
   await openThroughPalette(page, "E2E Oneway Target");
-  const mark = page.getByRole("button", {
-    name: "One-way on purpose: E2E Oneway Source",
+  const keep = page.getByRole("button", {
+    name: "Keep one-way: E2E Oneway Source",
   });
-  await mark.click();
-  await expect(mark).toHaveAttribute("aria-pressed", "true");
+  const create = page.getByRole("button", {
+    name: "Create reverse to E2E Oneway Source",
+  });
+  await expect(create).toBeVisible();
+  await keep.click();
+  await expect(keep).toHaveCount(0);
+  await expect(create).toHaveCount(0);
   await expect
     .poll(() => dataFile("relation_one_way.csv"))
     .toContain("E2E Oneway Source");
+
+  await page
+    .getByRole("button", { name: "Remove the one-way mark: E2E Oneway Source" })
+    .click();
+  await expect(create).toBeVisible();
+  await expect
+    .poll(() => dataFile("relation_one_way.csv"))
+    .not.toContain("E2E Oneway Source");
 });
