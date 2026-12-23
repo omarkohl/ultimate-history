@@ -45,3 +45,15 @@ test("a visitor browses the site and cannot edit", async ({ page }) => {
   await expect(axis).toBeVisible();
   expect(problems).toEqual([]);
 });
+
+test("the browser tab has an icon", async ({ page }) => {
+  await page.goto(process.env.E2E_HOSTED_URL ?? "");
+  const width = await page.evaluate(async () => {
+    const icon = new Image();
+    icon.src =
+      document.querySelector<HTMLLinkElement>("link[rel=icon]")?.href ?? "";
+    await icon.decode().catch(() => undefined);
+    return icon.naturalWidth;
+  });
+  expect(width).toBeGreaterThan(0);
+});
