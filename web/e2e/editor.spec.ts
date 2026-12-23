@@ -93,6 +93,7 @@ test("a field shows its HTML and is edited as text or as raw HTML", async ({
   await expect
     .poll(() => dataFile("person.csv"))
     .toContain('First line<br><a href=""https://example.org/a_(b).jpg"">');
+  await expect(source).toHaveCount(0);
 
   await page.keyboard.press("Enter");
   await page.getByRole("button", { name: "HTML", exact: true }).click();
