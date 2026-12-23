@@ -119,20 +119,39 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
             <a href={noteHash(r.source_id)}>{plainText(r.source_title)}</a>
             {r.description !== "" && `: ${r.description}`}{" "}
             {canHaveReverse(byGuid.get(r.source_guid)?.type ?? "qa") &&
-              groups.inAnki
-                .concat(groups.other)
-                .every((o) => o.target_guid !== r.source_guid) && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    void report(
-                      `reverse:${r.source_guid}`,
-                      actions.setRelation(note.guid, r.source_guid, "", {}),
-                    );
-                  }}
-                >
-                  Create reverse to {plainText(r.source_title)}
-                </button>
+              !reverseOf(relations, r.source_guid, note.guid) && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void report(
+                        `reverse:${r.source_guid}`,
+                        actions.setRelation(note.guid, r.source_guid, "", {}),
+                      );
+                    }}
+                  >
+                    Create reverse to {plainText(r.source_title)}
+                  </button>{" "}
+                  <button
+                    type="button"
+                    className="one-way"
+                    aria-pressed={r.one_way}
+                    aria-label={`One-way on purpose: ${plainText(r.source_title)}`}
+                    title="No reverse relation is needed; do not list it as missing"
+                    onClick={() => {
+                      void report(
+                        `reverse:${r.source_guid}`,
+                        actions.markOneWay(
+                          r.source_guid,
+                          note.guid,
+                          !r.one_way,
+                        ),
+                      );
+                    }}
+                  >
+                    One-way
+                  </button>
+                </>
               )}
           </li>
         ))}

@@ -536,6 +536,10 @@ textarea {
 .relations li:last-child {
   border-bottom: 0;
 }
+.relations li > button:not([aria-label^="In Anki"]):not(.field-value) {
+  padding: 0 0.5rem;
+  font-size: var(--fs-sm);
+}
 .relations li > button[aria-label^="Remove"] {
   margin-left: auto;
 }

@@ -20,6 +20,7 @@ CREATE TABLE note (
 );
 CREATE TABLE relation (
     source_guid TEXT, target_guid TEXT, description TEXT, in_anki BOOLEAN,
+    one_way BOOLEAN,
     PRIMARY KEY (source_guid, target_guid)
 );
 CREATE TABLE note_tag (guid TEXT, tag TEXT);
@@ -96,8 +97,11 @@ class Index:
             ],
         )
         self._db.executemany(
-            "INSERT INTO relation VALUES (?,?,?,?)",
-            [(r.source, r.target, r.description, r.in_anki) for r in dataset.relations],
+            "INSERT INTO relation VALUES (?,?,?,?,?)",
+            [
+                (r.source, r.target, r.description, r.in_anki, r.one_way)
+                for r in dataset.relations
+            ],
         )
         self._db.executemany(
             "INSERT INTO note_tag VALUES (?,?)",

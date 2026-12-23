@@ -36,6 +36,7 @@ class Relation:
     target: str
     description: str = ""
     in_anki: bool = False
+    one_way: bool = False
 
 
 @dataclass(frozen=True)

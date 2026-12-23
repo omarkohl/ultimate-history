@@ -48,12 +48,18 @@ function setRelation(
     target_title: titleOf(target),
     description: op.description,
     in_anki: op.in_anki ?? old?.in_anki ?? false,
+    one_way: op.one_way ?? old?.one_way ?? false,
   };
   return {
     ...snapshot,
-    relations: old
+    relations: (old
       ? snapshot.relations.map((r) => (same(r) ? next : r))
-      : [...snapshot.relations, next],
+      : [...snapshot.relations, next]
+    ).map((r) =>
+      r.source_guid === target.guid && r.target_guid === source.guid
+        ? { ...r, one_way: false }
+        : r,
+    ),
   };
 }
 

@@ -36,7 +36,7 @@ curl -s "$API/api/validate"              # all problems + notes with free Anki s
 
 `<id>` is the `id` of a search result (path parameter). JSON bodies use the `guid`. Ambiguous names are never guessed: pick the right result yourself.
 
-Read-only SQL for anything else. Tables: `note` (`guid`, `type`, `name`, `year_start`, `year_end`, ...), `relation` (`source_guid`, `target_guid`, `description`, `in_anki`), `note_tag` (`guid`, `tag`), `tag`.
+Read-only SQL for anything else. Tables: `note` (`guid`, `type`, `name`, `year_start`, `year_end`, ...), `relation` (`source_guid`, `target_guid`, `description`, `in_anki`, `one_way`), `note_tag` (`guid`, `tag`), `tag`.
 
 ```bash
 curl -s $API/api/query -H 'Content-Type: application/json' -d '{"sql":
@@ -85,6 +85,7 @@ Every error has the shape `{"errors": [{"op": 0, "field": "tags", "code": "...",
 
 - `422`: validation error (missing Region/Period tag, duplicate name, bad date, bad cloze, 6th `in_anki` relation, ...). Nothing was written. `ambiguous_name`: an undated name with `:`, `–` or a number in parentheses; add the date. `ambiguous_description`: the target has no date and the description has `(1815):`; rephrase it.
 - `409 version_conflict`: the note changed since you read it (the human may edit in the UI). Read the note again, re-apply your change to the new state, retry. Never copy the new version in blindly.
+- `422 has_reverse`: `one_way` on a relation that has a reverse.
 - `409 has_incoming_relations`: other notes link to the note you delete. Delete those relations first, or use `"force": true` only if the user wants the notes unlinked.
 - `409 files_invalid`: the data files have errors (see `/api/status`). Writes are refused.
 - `404`: unknown `<id>` in a URL path. An unknown GUID inside a changeset is a 422 `unknown_note`.
@@ -292,17 +293,13 @@ Relationships should be:
 
 ### When to Add Reverse Relationships
 
-**IMPORTANT: In most cases, add BOTH directions (A → B and B → A) with distinct contextual descriptions.**
-
-**General rule: Add the reverse relationship unless the relationship is insignificant from one perspective.**
-
-Anki shows at most 5 related people and 5 related events per note (`in_anki`); more relations are stored without limit. Prioritize significant relationships for the Anki slots. Sometimes a relationship is crucial from one entity's perspective but minor from the other's.
+**General rule: every relation has both directions (A → B and B → A), each with its own description.** Storage has no limit. Only Anki has one: at most 5 related people and 5 related events per note (`in_anki`). So do not leave a reverse out because it is less important; store it with `"in_anki": false`.
 
 **Example of asymmetric significance:**
-- Franz Ferdinand -> his assassination: "was killed in this event that triggered World War I". This is the defining event of his life.
-- World War I -> the assassination: Treaty of Versailles, Battle of Verdun and the Russian Revolution matter more to WWI, so skip the reverse or give it no `in_anki`.
+- Franz Ferdinand -> his assassination: "was killed in this event that triggered World War I". The defining event of his life: `in_anki`.
+- World War I -> the assassination: a real fact about the war, but Verdun and Versailles matter more. Store it, `in_anki` only if a slot is free.
 
-**Default approach: Add both directions unless you have a specific reason not to** (like the 5 Anki slots forcing prioritization).
+**Exception: one-way on purpose.** Skip the reverse when B is only the background of A, so that the reverse says nothing about B. Tests: "Would a good article about B mention A?" and "Can I write the description without 'also happened during'?" Two times no: mark it with `"one_way": true` on `set_relation` (A → B). It is then no longer listed as missing. Examples: Congress of Angostura → Victorian Era ("contemporary period"), Haydn → Age of Enlightenment (cultural climate). A later reverse relation removes the mark. QA and cloze cannot be targets, so they need no mark.
 
 **IMPORTANT: Write detailed, contextual relationship descriptions.** Short descriptions like "led" or "participated in" are insufficient. Instead, explain the nature and significance of the relationship.
 

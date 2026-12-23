@@ -288,6 +288,36 @@ def test_reverse_description_sets_the_other_direction() -> None:
     assert codes(bad) == {(0, "bad_target_type")}
 
 
+def relate(source: str, target: str, **extra: object) -> dict[str, Any]:
+    ends = {"source": g(source), "target": g(target)}
+    return {"op": "set_relation", **ends, "description": "d", **extra}
+
+
+def test_a_relation_can_be_marked_one_way() -> None:
+    marked = ok(base(), relate("p1", "e1", one_way=True)).dataset
+    assert Relation("p1", "e1", "d", True, one_way=True) in marked.relations
+    kept = ok(marked, relate("p1", "e1", description="new")).dataset
+    assert Relation("p1", "e1", "new", True, one_way=True) in kept.relations
+    unmarked = ok(marked, relate("p1", "e1", one_way=False)).dataset
+    assert Relation("p1", "e1", "d", True) in unmarked.relations
+
+
+def test_a_reverse_relation_removes_the_one_way_mark() -> None:
+    marked = ok(base(), relate("p1", "e1", one_way=True)).dataset
+    result = ok(marked, relate("e1", "p1"))
+    assert Relation("p1", "e1", "d", True) in result.dataset.relations
+    undone = apply(result.dataset, result.inverse, guids())
+    assert isinstance(undone, Result)
+    assert same(undone.dataset, marked)
+
+
+def test_a_relation_with_a_reverse_cannot_be_one_way() -> None:
+    both = ok(base(), relate("p1", "e1", reverse_description="b")).dataset
+    assert codes(fails(both, relate("p1", "e1", one_way=True))) == {(0, "has_reverse")}
+    asked_both = relate("p1", "e1", one_way=True, reverse_description="b")
+    assert codes(fails(base(), asked_both)) == {(0, "has_reverse")}
+
+
 def test_relation_rules() -> None:
     errs = fails(
         base(),

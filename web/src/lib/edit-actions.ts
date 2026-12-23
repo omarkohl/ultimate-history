@@ -1,5 +1,5 @@
 import type { StoreApi } from "zustand/vanilla";
-import type { Changeset } from "./api";
+import type { Changeset, Relation } from "./api";
 import type { ApplyOutcome, SnapshotState } from "./store";
 import { draftOf, updateChangeset } from "./editor";
 import {
@@ -50,7 +50,11 @@ export function createEditActions(store: StoreApi<SnapshotState>) {
     );
   }
 
-  function toggleAnki(source: string, target: string): Promise<ApplyOutcome> {
+  function change(
+    source: string,
+    target: string,
+    build: (relation: Relation) => Changeset,
+  ): Promise<ApplyOutcome> {
     return enqueue(async () => {
       const relation = store
         .getState()
@@ -58,10 +62,18 @@ export function createEditActions(store: StoreApi<SnapshotState>) {
           (r) => r.source_guid === source && r.target_guid === target,
         );
       return relation
-        ? send(toggleAnkiChangeset(relation))
+        ? send(build(relation))
         : failure("unknown_relation", "Relation not found");
     });
   }
+
+  const toggleAnki = (source: string, target: string) =>
+    change(source, target, toggleAnkiChangeset);
+
+  const markOneWay = (source: string, target: string, oneWay: boolean) =>
+    change(source, target, (r) =>
+      setRelationChangeset(source, target, r.description, { oneWay }),
+    );
 
   function removeRelation(
     source: string,
@@ -70,5 +82,5 @@ export function createEditActions(store: StoreApi<SnapshotState>) {
     return enqueue(() => send(deleteRelationChangeset(source, target)));
   }
 
-  return { saveTags, setRelation, toggleAnki, removeRelation };
+  return { saveTags, setRelation, toggleAnki, markOneWay, removeRelation };
 }

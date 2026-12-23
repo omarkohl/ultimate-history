@@ -678,6 +678,8 @@ export interface components {
             description: string;
             /** In Anki */
             in_anki?: boolean | null;
+            /** One Way */
+            one_way?: boolean | null;
             /** Reverse Description */
             reverse_description?: string | null;
         };
@@ -699,6 +701,8 @@ export interface components {
             description: string;
             /** In Anki */
             in_anki: boolean;
+            /** One Way */
+            one_way: boolean;
         };
         /**
          * RemovePicture
@@ -789,6 +793,8 @@ export interface components {
             description: string;
             /** In Anki */
             in_anki?: boolean | null;
+            /** One Way */
+            one_way?: boolean | null;
             /** Reverse Description */
             reverse_description?: string | null;
         };

@@ -68,7 +68,7 @@ Server errors show next to their field.
 Relations (`Relations.tsx`, `lib/relations.ts`): groups "In Anki" and "Other", a star (or `a` on a
 focused row) toggles `in_anki`, the description edits in place, `r` focuses the add form (target
 with autocomplete, description, "Also add reverse"). Incoming relations link to their source and
-offer "Create reverse". Every error of a relation save is shown in the section. Saves of tags and
+offer "Create reverse" or "One-way" (no reverse needed, `one_way`). Every error of a relation save is shown in the section. Saves of tags and
 relations run one after another (`edit-actions.ts`); a toggle reads the state the previous save made.
 
 Pictures (`Picture.tsx`, `lib/picture.ts`): persons only. Drop a file on the picture box, choose one
@@ -194,7 +194,7 @@ Tables (SQLite, built from the CSV files; see `SCHEMA` in `uh/index.py`):
 - `note`: guid, type (person, event, qa, cloze), name, known_for, summary, date_start,
   date_end, year_start, year_end, picture, picture_alt, question, answer, text, notes,
   source_license, version
-- `relation`: source_guid, target_guid, description, in_anki
+- `relation`: source_guid, target_guid, description, in_anki, one_way
 - `note_tag`: guid, tag
 - `tag`: name, description
 

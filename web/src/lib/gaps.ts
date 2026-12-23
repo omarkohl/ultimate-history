@@ -32,6 +32,7 @@ export function findGaps(notes: Note[], relations: Relation[]): Gaps {
       canHaveReverse(n.type) &&
       into.some(
         (r) =>
+          !r.one_way &&
           canHaveReverse(types.get(r.source_guid) ?? "qa") &&
           !targets.has(r.source_guid),
       )

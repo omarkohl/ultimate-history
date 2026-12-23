@@ -45,6 +45,7 @@ function rel(source: string, target: string, over: Partial<Relation> = {}) {
     target_title: target,
     description: "",
     in_anki: false,
+    one_way: false,
     ...over,
   };
 }

@@ -52,6 +52,7 @@ function relation(source: string, target: string): Relation {
     target_title: target,
     description: "d",
     in_anki: false,
+    one_way: false,
   };
 }
 

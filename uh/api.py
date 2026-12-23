@@ -73,6 +73,7 @@ class RelationOut(BaseModel):
     target_title: str
     description: str
     in_anki: bool
+    one_way: bool
 
 
 class TagOut(BaseModel):
@@ -241,6 +242,7 @@ class RelationIn(BaseModel):
 
     description: str
     in_anki: bool | None = None
+    one_way: bool | None = None
     reverse_description: str | None = None
 
 
@@ -299,6 +301,7 @@ def relation_out(ds: Dataset, r: Relation) -> RelationOut:
         target_title=title_of(target) if target else "",
         description=r.description,
         in_anki=r.in_anki,
+        one_way=r.one_way,
     )
 
 

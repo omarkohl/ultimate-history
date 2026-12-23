@@ -37,6 +37,7 @@ export function makeRelation(
     target_title: target,
     description: "",
     in_anki: false,
+    one_way: false,
     ...over,
   };
 }

@@ -98,7 +98,7 @@ export function setRelationChangeset(
   source: string,
   target: string,
   description: string,
-  options: { inAnki?: boolean; reverse?: string },
+  options: { inAnki?: boolean; oneWay?: boolean; reverse?: string },
 ): Changeset {
   return changeset([
     {
@@ -107,6 +107,7 @@ export function setRelationChangeset(
       target: { guid: target },
       description,
       ...(options.inAnki === undefined ? {} : { in_anki: options.inAnki }),
+      ...(options.oneWay === undefined ? {} : { one_way: options.oneWay }),
       ...(options.reverse === undefined
         ? {}
         : { reverse_description: options.reverse }),

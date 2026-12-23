@@ -13,6 +13,7 @@ FILES = (
     "qa.csv",
     "cloze.csv",
     "relation_extra.csv",
+    "relation_one_way.csv",
     "tags.csv",
 )
 
@@ -335,3 +336,31 @@ def test_relation_cells_show_only_the_years_of_exact_dates() -> None:
     loaded = decode(files)
     assert isinstance(loaded, Dataset), loaded
     assert set(loaded.relations) == set(ds.relations)
+
+
+def one_way_sample() -> Dataset:
+    return Dataset(
+        notes=(person("p1", "Test Person A"), event("e1", "Test Event A")),
+        relations=(Relation("p1", "e1", "x", True, one_way=True),),
+    )
+
+
+def test_one_way_marks_have_their_own_file() -> None:
+    files = encode(one_way_sample())
+    assert files["relation_one_way.csv"].decode().splitlines() == [
+        '"source guid","source","target guid","target"',
+        '"p1","Test Person A (1800–1850)","e1","Test Event A (1810)"',
+    ]
+    assert decoded(files).relations == one_way_sample().relations
+
+
+def test_outdated_one_way_marks_are_dropped() -> None:
+    files = encode(one_way_sample())
+    ds = one_way_sample()
+    without = encode(Dataset(ds.notes, ()))
+    without["relation_one_way.csv"] = files["relation_one_way.csv"]
+    assert decoded(without).relations == ()
+    both = (*ds.relations, Relation("e1", "p1", "back", False))
+    answered = encode(Dataset(ds.notes, both))
+    answered["relation_one_way.csv"] = files["relation_one_way.csv"]
+    assert not any(r.one_way for r in decoded(answered).relations)

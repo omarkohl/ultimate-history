@@ -79,6 +79,7 @@ function server(initial: Relation[] = [], limit = 5) {
       target_title: t,
       description,
       in_anki: want,
+      one_way: false,
     };
     relations = [...relations.filter((r) => r !== old), next];
     touched.push(next);
@@ -148,6 +149,7 @@ const link = (over: Partial<Relation>): Relation => ({
   target_title: "b",
   description: "",
   in_anki: false,
+  one_way: false,
   ...over,
 });
 
@@ -168,6 +170,15 @@ describe("relation actions", () => {
     await Promise.all([first, second]);
     expect(s.relations()[0]?.in_anki).toBe(true);
     expect(s.seen).toHaveLength(2);
+  });
+
+  it("marks a relation as one-way and keeps its text", async () => {
+    const { s, actions } = await setup([link({ description: "friend" })]);
+    await actions.markOneWay("a", "b", true);
+    expect(s.seen[0]?.ops).toMatchObject([
+      { op: "set_relation", description: "friend", one_way: true },
+    ]);
+    expect((await actions.markOneWay("a", "c", true)).ok).toBe(false);
   });
 
   it("shows the server refusal when the Anki slots are full", async () => {

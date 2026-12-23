@@ -179,6 +179,7 @@ note(
 )
 relation(source_guid, target_guid, description,   -- description may be empty
          in_anki BOOLEAN,         -- selected for the Anki note (max 5 per type)
+         one_way BOOLEAN,         -- no reverse relation is needed (§5.1)
          PRIMARY KEY (source_guid, target_guid))
 note_tag(guid, tag)
 tag(name PRIMARY KEY, description) -- vocabulary, from src/data/tags.csv
@@ -252,7 +253,13 @@ Behavior:
   on a full note is an error. The API response and the UI say which.
 - Removing an `in_anki` relation does not promote another one automatically. The UI shows
   "2 free Anki slots, 4 candidates".
-- Reverse relations: each direction has its own `in_anki` flag.
+- Reverse relations: each direction has its own `in_anki` flag. The rule is: store both directions and
+  select only the important ones for Anki.
+- **One-way on purpose:** sometimes the target is only background ("contemporary period") and a reverse
+  would say nothing about it. `one_way` marks these relations, so the data gaps do not list them. A
+  reverse relation removes the mark. The marks are in `src/data/relation_one_way.csv` (`source guid`,
+  `source`, `target guid`, `target`; the names are labels for humans), because the relation cells are
+  card text. brain-brew does not read the file. A mark without its relation is dropped on load.
 - Validation report lists notes with free Anki slots and extra relations available (a
   curation to-do list).
 
@@ -280,7 +287,7 @@ GET    /api/notes/{id}/candidates        related candidates by time overlap + ta
 POST   /api/notes                        create (wraps a changeset)
 PATCH  /api/notes/{id}                   update fields, needs "version"
 DELETE /api/notes/{id}                   409 if incoming relations exist, ?force=true
-PUT    /api/notes/{id}/relations/{target_id}   {description, in_anki?}, create or replace
+PUT    /api/notes/{id}/relations/{target_id}   {description, in_anki?, one_way?}, create or replace
 DELETE /api/notes/{id}/relations/{target_id}
 POST   /api/changesets                   {actor?, ops: [...], dry_run} → result or all errors
 POST   /api/uploads                      multipart image → {upload_id}
@@ -306,7 +313,7 @@ earlier in the same changeset (`create_note` takes an optional `ref`).
 | `create_note` | `ref?`, `type`, `fields`, `tags` → returns the new `guid` |
 | `update_note` | `note`, `version`, `fields?` (partial), `tags?` (full list) |
 | `delete_note` | `note`, `version`, `force?` (also deletes incoming relations) |
-| `set_relation` | `source`, `target`, `description`, `in_anki?`, `reverse_description?` |
+| `set_relation` | `source`, `target`, `description`, `in_anki?`, `one_way?`, `reverse_description?` |
 | `delete_relation` | `source`, `target` |
 | `set_picture` | `note`, `upload_id`, `alt?` |
 | `remove_picture` | `note` |

@@ -1785,6 +1785,17 @@
             ],
             "title": "In Anki"
           },
+          "one_way": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "One Way"
+          },
           "reverse_description": {
             "anyOf": [
               {
@@ -1843,6 +1854,10 @@
           "in_anki": {
             "type": "boolean",
             "title": "In Anki"
+          },
+          "one_way": {
+            "type": "boolean",
+            "title": "One Way"
           }
         },
         "type": "object",
@@ -1854,7 +1869,8 @@
           "target_guid",
           "target_title",
           "description",
-          "in_anki"
+          "in_anki",
+          "one_way"
         ],
         "title": "RelationOut"
       },
@@ -2003,6 +2019,17 @@
               }
             ],
             "title": "In Anki"
+          },
+          "one_way": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "One Way"
           },
           "reverse_description": {
             "anyOf": [

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openThroughPalette, seedPerson } from "./helpers";
+import { dataFile, openThroughPalette, seedPerson } from "./helpers";
 
 test("the graph shows neighbors; keys and clicks navigate", async ({
   page,
@@ -71,4 +71,23 @@ test("the graph panel can be resized and keeps its width", async ({
   const kept = await width();
   await page.reload();
   await expect.poll(width).toBe(kept);
+});
+
+test("a relation can be one-way on purpose", async ({ page, request }) => {
+  const a = await seedPerson(request, "E2E Oneway Source");
+  const b = await seedPerson(request, "E2E Oneway Target");
+  const put = await request.put(`/api/notes/${a.id}/relations/${b.id}`, {
+    data: { description: "background only" },
+  });
+  expect(put.ok(), await put.text()).toBe(true);
+
+  await openThroughPalette(page, "E2E Oneway Target");
+  const mark = page.getByRole("button", {
+    name: "One-way on purpose: E2E Oneway Source",
+  });
+  await mark.click();
+  await expect(mark).toHaveAttribute("aria-pressed", "true");
+  await expect
+    .poll(() => dataFile("relation_one_way.csv"))
+    .toContain("E2E Oneway Source");
 });

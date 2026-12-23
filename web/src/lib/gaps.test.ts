@@ -25,6 +25,14 @@ describe("findGaps", () => {
     expect(kinds(gaps, "a")).not.toContain("missing-reverse");
   });
 
+  it("accepts a relation that is one-way on purpose", () => {
+    const gaps = findGaps(
+      [makeNote("a"), makeNote("b")],
+      [makeRelation("a", "b", { one_way: true })],
+    );
+    expect(kinds(gaps, "b")).toEqual([]);
+  });
+
   it("finds a free Anki slot only when a stored relation can fill it", () => {
     const targets = Array.from({ length: 6 }, (_, i) =>
       makeNote(`t${String(i)}`),

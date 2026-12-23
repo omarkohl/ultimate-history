@@ -121,6 +121,7 @@ class SetRelation(BaseModel):
     target: NoteRef
     description: str
     in_anki: bool | None = None
+    one_way: bool | None = None
     reverse_description: str | None = None
 
 
@@ -360,6 +361,15 @@ class _Run:
         ok = self.put_relation(
             source, target, op.description, op.in_anki, ("target", "in_anki")
         )
+        if ok and op.one_way is not None:
+            rel = self.rels[(source, target)]
+            self.rels[(source, target)] = replace(rel, one_way=op.one_way)
+        if ok and op.one_way:
+            back = (target, source) in self.rels or op.reverse_description is not None
+            if back:
+                msg = "a relation with a reverse relation cannot be one-way"
+                self.fail("one_way", "has_reverse", msg)
+                return
         if ok and op.reverse_description is not None:
             self.put_relation(
                 target,
@@ -399,7 +409,13 @@ class _Run:
             msg = f"{name} already has {MAX_IN_ANKI} in_anki {kind} relations"
             self.fail(fields[1], "no_free_slot", msg, source)
             return False
-        self.rels[(source, target)] = Relation(source, target, description, in_anki)
+        one_way = existing.one_way if existing else False
+        self.rels[(source, target)] = Relation(
+            source, target, description, in_anki, one_way
+        )
+        back = self.rels.get((target, source))
+        if back and back.one_way:
+            self.rels[(target, source)] = replace(back, one_way=False)
         self.set_results.append((source, target))
         self.touch(source)
         return True
@@ -612,6 +628,7 @@ def _inverse(
                 target=NoteRef(guid=r.target),
                 description=r.description,
                 in_anki=r.in_anki,
+                one_way=r.one_way,
             )
         )
     return Changeset(ops=ops)

@@ -9,8 +9,10 @@ from uh.model import MAX_IN_ANKI, Dataset, Note, NoteType, Relation, Tag
 from uh.references import Reference, format_reference, parse_reference
 
 EXTRA_FILE = "relation_extra.csv"
+ONE_WAY_FILE = "relation_one_way.csv"
 TAGS_FILE = "tags.csv"
 EXTRA_COLUMNS = ["source guid", "source", "target", "description"]
+ONE_WAY_COLUMNS = ["source guid", "source", "target guid", "target"]
 TAG_COLUMNS = ["name", "description"]
 KINDS: tuple[NoteType, ...] = ("person", "event", "qa", "cloze")
 
@@ -171,7 +173,7 @@ def source_label(note: Note) -> str:
 def decode(files: dict[str, bytes], repair: bool = False) -> Dataset | LoadErrors:
     errors: list[LoadError] = []
     names = {k: f"{k}.csv" for k in KINDS}
-    for name in (*names.values(), EXTRA_FILE, TAGS_FILE):
+    for name in (*names.values(), EXTRA_FILE, ONE_WAY_FILE, TAGS_FILE):
         if name not in files:
             errors.append(LoadError(name, 0, "", "missing_file", f"{name} is missing"))
     if errors:
@@ -275,6 +277,15 @@ def decode(files: dict[str, bytes], repair: bool = False) -> Dataset | LoadError
             number,
             "target",
         )
+
+    rows = _read_rows(ONE_WAY_FILE, files[ONE_WAY_FILE], ONE_WAY_COLUMNS, errors)
+    marks = {(r["source guid"], r["target guid"]) for _, r in rows}
+    relations = [
+        replace(r, one_way=True)
+        if (r.source, r.target) in marks and (r.target, r.source) not in keys
+        else r
+        for r in relations
+    ]
 
     tags = tuple(
         Tag(r["name"], r["description"])
@@ -417,6 +428,20 @@ def encode(dataset: Dataset) -> dict[str, bytes]:
         )
     extra.sort(key=lambda e: e[:3])
     out[EXTRA_FILE] = _write(EXTRA_COLUMNS, [e[3] for e in extra])
+
+    marks = [
+        {
+            "source guid": r.source,
+            "source": source_label(source),
+            "target guid": r.target,
+            "target": _label(target),
+        }
+        for r in dataset.relations
+        if r.one_way
+        for source, target in [_ends(r, dataset)]
+    ]
+    marks.sort(key=lambda m: (m["source"].lower(), m["target"].lower(), *m.values()))
+    out[ONE_WAY_FILE] = _write(ONE_WAY_COLUMNS, marks)
 
     tags = sorted(dataset.tags, key=lambda t: t.name)
     out[TAGS_FILE] = _write(
