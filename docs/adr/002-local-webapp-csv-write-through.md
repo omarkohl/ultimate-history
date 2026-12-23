@@ -32,8 +32,8 @@ Replace Neo4j with a small web app in this repo:
   Anki relations stay in the note CSV columns; others go to `src/data/relation_extra.csv`.
   Relations use GUIDs internally, so renames propagate.
 - **brain-brew:** run as a subprocess (its CLI uses global state), only in "Sync".
-- **Graph views:** graphology as the client graph model, React Flow for rendering,
-  Sigma.js only if a whole-graph overview is needed.
+- **Graph views:** graphology as the client graph model, own SVG and HTML for rendering (the
+  libraries were tried, design §7.1).
 
 ## Alternatives Considered
 
@@ -48,7 +48,7 @@ Replace Neo4j with a small web app in this repo:
 - **brain-brew as a library:** argparse, singleton `FileManager`, global logging config.
   Risky in a long-running server.
 - **Cytoscape.js as the only graph library:** best all-rounder, but rich card nodes are
-  harder to make beautiful. To confirm with a prototype before the explore view.
+  harder to make beautiful. The prototype confirmed this.
 
 ## Consequences
 

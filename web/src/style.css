@@ -325,10 +325,9 @@ main {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr) minmax(
-      16rem,
-      24rem
-    );
+  grid-template-columns:
+    min(var(--list), 30vw) 0 minmax(0, 1fr)
+    0 min(var(--graph), 55vw);
 }
 main > * {
   min-height: 0;
@@ -736,40 +735,135 @@ footer p[role="alert"] {
 /* Graph and Explore */
 .graph {
   height: 100%;
-}
-.app .react-flow,
-.app .react-flow.dark {
-  --xy-node-color-default: #111;
-  --xy-node-background-color-default: #fff;
-  --xy-edge-stroke-default: #8a93a3;
-  background: var(--surface);
-}
-.app .react-flow__node,
-.app .react-flow__node-default {
-  color: #111;
-  background: #fff;
-}
-.react-flow__attribution {
-  background: transparent;
+  display: flex;
+  flex-direction: column;
 }
 .graph:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
-.graph .graph-selected {
-  outline: 3px solid var(--accent);
+.graph-scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0 var(--space-2);
+  overflow: hidden auto;
+  scrollbar-width: thin;
+}
+.graph-content {
+  position: relative;
+}
+.graph-content svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: context-stroke;
+}
+.graph-edge {
+  fill: none;
+  stroke: color-mix(in srgb, var(--text-muted) 65%, transparent);
+  stroke-width: 1.5;
+  transition: opacity var(--speed);
+}
+.graph-edge.in-anki {
+  stroke-width: 2.5;
+}
+.graph-edge.is-selected {
+  stroke: var(--accent);
+}
+.has-selected .graph-edge:not(.is-selected) {
+  opacity: 0.45;
+}
+.graph-node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-2);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  line-height: 1.2;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+}
+.graph-node span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.graph-node.is-selected,
+.graph-node:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.graph-person {
+  background: var(--person);
+}
+.graph-event {
+  background: var(--event);
+}
+.graph-qa,
+.graph-cloze {
+  background: var(--surface-2);
+}
+.graph-center {
+  position: absolute;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.graph-center img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
 }
 .graph-selection {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  margin: 0;
-  padding: var(--space-1) var(--space-3);
+  height: 9.5rem;
+  overflow: auto;
+  padding: var(--space-2) var(--space-3);
   font-size: var(--fs-sm);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
   border-top: 1px solid var(--border);
-  pointer-events: none;
+}
+.graph-selection p {
+  margin: var(--space-1) 0 0;
+  color: var(--text-muted);
+}
+main > .splitter {
+  position: relative;
+  z-index: 3;
+  width: 9px;
+  margin-left: -5px;
+  padding: 0;
+  overflow: visible;
+  cursor: col-resize;
+  touch-action: none;
+  background: transparent;
+  border: 0;
+}
+.splitter::after {
+  content: "";
+  position: absolute;
+  inset: 0 3px;
+  transition: background var(--speed);
+}
+.splitter:hover::after,
+.splitter:active::after,
+.splitter:focus-visible::after {
+  background: var(--accent);
+}
+.splitter:focus-visible {
+  outline: none;
 }
 .explore-main > .explore,
 main.explore-main > * {
@@ -1043,8 +1137,11 @@ main > .explore {
     max-height: 40dvh;
     overflow: auto;
   }
+  main > .splitter {
+    display: none;
+  }
   main > aside {
-    height: 22rem;
+    height: 26rem;
     border-bottom: 0;
   }
   main.explore-main {

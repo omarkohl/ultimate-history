@@ -1,13 +1,13 @@
 import {
-  lazy,
-  Suspense,
   useCallback,
   useEffect,
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
 } from "react";
 import { useStore } from "zustand";
+import { Graph } from "./Graph";
 import { Help } from "./Help";
 import { useExploring, useKeymap, useRouteNoteId } from "./hooks";
 import { Explore } from "./Explore";
@@ -15,6 +15,7 @@ import { NoteDetail } from "./NoteDetail";
 import { NewNote } from "./NewNote";
 import { NoteList } from "./NoteList";
 import { Palette } from "./Palette";
+import { Splitter } from "./Splitter";
 import { StatusBar } from "./StatusBar";
 import type { NoteType } from "./lib/api";
 import { actionNoteType, isAction, type Action } from "./lib/keymap";
@@ -25,8 +26,7 @@ import { EXPLORE_HASH, noteHash } from "./lib/route";
 import type { PaletteAction, PaletteEntry } from "./lib/search";
 import { statusStore } from "./lib/status";
 import { snapshotStore } from "./lib/store";
-
-const Graph = lazy(() => import("./Graph"));
+import { panelStore } from "./panel-store";
 
 const TYPES: { type: NoteType; label: string }[] = [
   { type: "person", label: "Persons" },
@@ -66,6 +66,8 @@ export function App() {
   const running = useStore(statusStore, (s) => s.running);
   const routeId = useRouteNoteId();
   const exploring = useExploring();
+  const listWidth = useStore(panelStore, (s) => s.list);
+  const graphWidth = useStore(panelStore, (s) => s.graph);
   const [type, setType] = useState<NoteType>("person");
   const [text, setText] = useState("");
   const [tag, setTag] = useState("");
@@ -323,7 +325,14 @@ export function App() {
         </main>
       )}
       {status === "ready" && !exploring && (
-        <main>
+        <main
+          style={
+            {
+              "--list": `${String(listWidth)}px`,
+              "--graph": `${String(graphWidth)}px`,
+            } as CSSProperties
+          }
+        >
           <section aria-label="List">
             <input
               data-filter
@@ -350,6 +359,7 @@ export function App() {
             </datalist>
             <NoteList notes={visible} currentId={routeId} />
           </section>
+          <Splitter panel="list" label="Resize the list" side="left" />
           <section aria-label="Detail">
             {creating !== null ? (
               <NewNote
@@ -391,16 +401,10 @@ export function App() {
               />
             )}
           </section>
+          <Splitter panel="graph" label="Resize the graph" side="right" />
           <aside aria-label="Graph">
             {current !== null && creating === null && (
-              <Suspense fallback={<p>Loading graph...</p>}>
-                <Graph
-                  key={current.guid}
-                  guid={current.guid}
-                  graph={graph}
-                  onOpen={go}
-                />
-              </Suspense>
+              <Graph key={current.guid} guid={current.guid} graph={graph} />
             )}
           </aside>
         </main>

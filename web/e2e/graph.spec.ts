@@ -26,21 +26,49 @@ test("the graph shows neighbors; keys and clicks navigate", async ({
 
   await openThroughPalette(page, "E2E Graph Center");
   const graph = page.getByRole("group", { name: "Neighborhood graph" });
-  await expect(graph.getByText("E2E Graph Neighbor (person)")).toBeVisible();
+  const neighbor = graph.getByRole("link", { name: /^E2E Graph Neighbor/ });
+  await expect(neighbor).toBeVisible();
 
   await page.keyboard.press("g");
   await expect(graph).toBeFocused();
   await page.keyboard.press("ArrowRight");
-  await expect(
-    graph.getByText("E2E Graph Neighbor", { exact: true }),
-  ).toBeVisible();
+  await expect(neighbor).toBeFocused();
+  await expect(graph.getByText("E2E link")).toBeVisible();
   await page.keyboard.press("Enter");
   await expect(
     page.getByRole("heading", { level: 2, name: "E2E Graph Neighbor" }),
   ).toBeVisible();
 
-  await graph.getByText("E2E Graph Center (person)").click();
+  await graph.getByRole("link", { name: /^E2E Graph Center/ }).click();
   await expect(
     page.getByRole("heading", { level: 2, name: "E2E Graph Center" }),
   ).toBeVisible();
+});
+
+test("the graph panel can be resized and keeps its width", async ({
+  page,
+  request,
+}) => {
+  await seedPerson(request, "E2E Resize Person");
+  await openThroughPalette(page, "E2E Resize Person");
+  const panel = page.getByRole("complementary", { name: "Graph" });
+  const splitter = page.getByRole("separator", { name: "Resize the graph" });
+  const width = async () => (await panel.boundingBox())?.width ?? 0;
+  const before = await width();
+
+  const box = await splitter.boundingBox();
+  const x = (box?.x ?? 0) + (box?.width ?? 0) / 2;
+  await page.mouse.move(x, 400);
+  await page.mouse.down();
+  await page.mouse.move(x - 120, 400, { steps: 4 });
+  await page.mouse.up();
+  await expect.poll(width).toBeCloseTo(before + 120, -1);
+
+  await splitter.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(width).toBeLessThan(before + 110);
+
+  const kept = await width();
+  await page.reload();
+  await expect.poll(width).toBe(kept);
 });

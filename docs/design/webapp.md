@@ -140,8 +140,8 @@ Rejected:
 - Backend: Python 3.13, FastAPI, Pydantic, uvicorn, stdlib `sqlite3` (no ORM).
   FastAPI gives an OpenAPI schema for free: typed frontend client and agent-readable docs.
 - Frontend (`web/`): React + TypeScript + Vite, npm. `openapi-typescript` for API types,
-  zustand for state, fuse.js for fuzzy search, React Flow (`@xyflow/react`) for graph
-  views (§7.1). No component library in v1.
+  zustand for state, fuse.js for fuzzy search, own SVG/HTML for the graph views
+  (§7.1). No component library in v1.
 - `uv run main.py serve` starts the server on `127.0.0.1:8765` and serves the built SPA.
   `--port` (or `UH_PORT`) allows one server per checkout, for agents in parallel
   worktrees. `--no-ui` skips the SPA (for agents without Node).
@@ -357,7 +357,7 @@ v1 features:
   Incoming relations shown with a jump link and a "create reverse" action.
 - Picture: drop a file, choose a file, or paste (`Ctrl+V`) an image on a person.
   The editor has an alt text field and reminds the user to fill `source & license`.
-- Neighborhood graph: click a node to navigate.
+- Neighborhood graph: click a node to navigate. The side panels are resizable.
 - Actions: Sync, Import Anki edits. Status bar shows file errors and the last validation
   result.
 - Validation errors shown inline, from the server response.
@@ -421,7 +421,8 @@ client graph model. To do before about 2,000 notes: render only the visible rows
 **First user: the curator.** A click opens the editor. The view shows data gaps: notes without
 relations, missing reverse relations, free Anki slots, periods with few or no notes.
 
-Phase 3 already uses React Flow for the small neighborhood graph. This tests it early.
+The neighborhood graph used React Flow first. Its fixed top handles made all arrows start at the top,
+and two columns by date read better than a circle, so it is own code too (`hoodLayout`).
 
 ## 8. Concurrency and external edits
 
@@ -465,7 +466,7 @@ hosting starts.
    → Agent flow works. Neo4j gone.
 2. **UI v1.** Snapshot, list, editor, relations (in Anki / other, reverse), picture
    upload/paste, actions, palette, keys, SSE, status bar.
-3. **UI v1.1.** Neighborhood graph (React Flow), undo.
+3. **UI v1.1.** Neighborhood graph, undo.
 4. **Explore view** (§7.1).
 
 Each phase is usable alone. Phase 1 removes the main friction.

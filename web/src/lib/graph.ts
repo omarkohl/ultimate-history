@@ -1,37 +1,40 @@
 import Graph from "graphology";
 import type { Note, Relation } from "./api";
+import { yearOf } from "./axis";
 import { shorten } from "./editor";
 import { cycleIndex } from "./focus";
 import { titleOf } from "./text";
 
-type NodeAttrs = Pick<GraphNode, "id" | "label" | "type">;
-type EdgeAttrs = Pick<GraphEdge, "description" | "inAnki">;
-export type NoteGraph = Graph<NodeAttrs, EdgeAttrs>;
-
-export interface GraphNode {
-  guid: string;
+interface NodeAttrs {
   id: string;
   label: string;
   type: Note["type"];
-  x: number;
-  y: number;
+  dates: string;
+  picture: string;
+  year: number;
+}
+interface EdgeAttrs {
+  description: string;
+  inAnki: boolean;
+}
+export type NoteGraph = Graph<NodeAttrs, EdgeAttrs>;
+
+export interface HoodNode extends NodeAttrs {
+  guid: string;
 }
 
-export interface GraphEdge {
-  id: string;
-  source: string;
-  target: string;
-  description: string;
+export interface Neighbor extends HoodNode {
+  /** Descriptions of center -> neighbor and neighbor -> center, null if absent. */
+  to: string | null;
+  from: string | null;
   inAnki: boolean;
 }
 
 export interface Neighborhood {
-  center: GraphNode;
-  neighbors: GraphNode[];
-  edges: GraphEdge[];
+  center: HoodNode;
+  left: Neighbor[];
+  right: Neighbor[];
 }
-
-const RADIUS = 260;
 
 export function buildGraph(notes: Note[], relations: Relation[]): NoteGraph {
   const graph: NoteGraph = new Graph({ type: "directed" });
@@ -40,6 +43,9 @@ export function buildGraph(notes: Note[], relations: Relation[]): NoteGraph {
       id: n.id,
       label: shorten(titleOf(n), 60),
       type: n.type,
+      dates: [n.date_start, n.date_end].filter((d) => d !== "").join("–"),
+      picture: n.picture,
+      year: yearOf(n.date_start) ?? Infinity,
     });
   }
   for (const r of relations) {
@@ -59,14 +65,6 @@ export function buildGraph(notes: Note[], relations: Relation[]): NoteGraph {
   return graph;
 }
 
-function node(graph: NoteGraph, guid: string, x: number, y: number): GraphNode {
-  const a = graph.getNodeAttributes(guid) as Omit<
-    GraphNode,
-    "guid" | "x" | "y"
-  >;
-  return { guid, ...a, x, y };
-}
-
 export function neighborhood(
   graph: NoteGraph,
   guid: string,
@@ -74,43 +72,119 @@ export function neighborhood(
   if (!graph.hasNode(guid)) {
     return null;
   }
-  const label = (g: string) => graph.getNodeAttribute(g, "label");
-  const guids = graph
+  const edge = (source: string, target: string) => {
+    const key = graph.edge(source, target);
+    return key === undefined ? null : graph.getEdgeAttributes(key);
+  };
+  const neighbors = graph
     .neighbors(guid)
-    .filter((g) => g !== guid)
-    .sort((a, b) => label(a).localeCompare(label(b)));
+    .map((g): Neighbor => {
+      const to = edge(guid, g);
+      const from = edge(g, guid);
+      return {
+        guid: g,
+        ...graph.getNodeAttributes(g),
+        to: to?.description ?? null,
+        from: from?.description ?? null,
+        inAnki: to?.inAnki === true || from?.inAnki === true,
+      };
+    })
+    .sort((a, b) =>
+      a.year === b.year ? a.label.localeCompare(b.label) : a.year - b.year,
+    );
   return {
-    center: node(graph, guid, 0, 0),
-    neighbors: guids.map((g, i) => {
-      const angle = (2 * Math.PI * i) / guids.length - Math.PI / 2;
-      return node(graph, g, RADIUS * Math.cos(angle), RADIUS * Math.sin(angle));
-    }),
-    edges: graph.edges(guid).map((key) => ({
-      id: key,
-      source: graph.source(key),
-      target: graph.target(key),
-      description: graph.getEdgeAttribute(key, "description"),
-      inAnki: graph.getEdgeAttribute(key, "inAnki"),
-    })),
+    center: { guid, ...graph.getNodeAttributes(guid) },
+    left: neighbors.filter((n) => n.type === "person"),
+    right: neighbors.filter((n) => n.type !== "person"),
   };
 }
 
-const FORWARD = ["ArrowRight", "ArrowDown"];
-const BACKWARD = ["ArrowLeft", "ArrowUp"];
+const RADIUS = 30;
+const ARROW_GAP = 4;
+const NODE_HEIGHT = 40;
+const ROW = NODE_HEIGHT + 6;
+const PADDING = 12;
+const FAN = (65 * Math.PI) / 180;
+
+interface Placed {
+  /** The middle of the node. */
+  y: number;
+  edge: { x1: number; y1: number; x2: number; y2: number };
+}
+
+export interface HoodLayout {
+  height: number;
+  nodeWidth: number;
+  nodeHeight: number;
+  radius: number;
+  center: { x: number; y: number };
+  left: Placed[];
+  right: Placed[];
+}
+
+export function hoodLayout(
+  left: number,
+  right: number,
+  box: { width: number; height: number; scrollTop: number },
+): HoodLayout {
+  const rows = Math.max(left, right) * ROW + 2 * PADDING;
+  const height = Math.max(rows, box.height);
+  const scroll = Math.min(Math.max(box.scrollTop, 0), height - box.height);
+  const center = { x: box.width / 2, y: scroll + box.height / 2 };
+  const reach = RADIUS + ARROW_GAP;
+  const gap = Math.min(Math.max(box.width * 0.09, 26), 90);
+  const nodeWidth = Math.max(box.width / 2 - reach - gap, 40);
+  const column = (count: number, side: 1 | -1): Placed[] =>
+    Array.from({ length: count }, (_, i) => {
+      const y = height / 2 + (i - (count - 1) / 2) * ROW;
+      const angle = count === 1 ? 0 : ((2 * i) / (count - 1) - 1) * FAN;
+      return {
+        y,
+        edge: {
+          x1: center.x + side * reach * Math.cos(angle),
+          y1: center.y + reach * Math.sin(angle),
+          x2: center.x + side * (box.width / 2 - nodeWidth),
+          y2: y,
+        },
+      };
+    });
+  return {
+    height,
+    nodeWidth,
+    nodeHeight: NODE_HEIGHT,
+    radius: RADIUS,
+    center,
+    left: column(left, -1),
+    right: column(right, 1),
+  };
+}
 
 export function moveSelection(
-  guids: string[],
+  hood: { left: string[]; right: string[] },
   current: string | null,
   key: string,
 ): string | null {
-  const backwards = BACKWARD.includes(key);
-  if (guids.length === 0 || !(backwards || FORWARD.includes(key))) {
+  if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(key)) {
     return null;
   }
-  const next = cycleIndex(
-    guids.length,
-    current === null ? -1 : guids.indexOf(current),
-    backwards,
+  const { left, right } = hood;
+  const sideways =
+    key === "ArrowRight" ? right : key === "ArrowLeft" ? left : null;
+  const column = [left, right].find(
+    (c) => current !== null && c.includes(current),
   );
-  return guids[next] ?? null;
+  if (current === null || !column) {
+    const first = sideways ?? left;
+    return (first.length > 0 ? first : [...left, ...right])[0] ?? null;
+  }
+  const index = column.indexOf(current);
+  if (sideways === null) {
+    return column[cycleIndex(column.length, index, key === "ArrowUp")] ?? null;
+  }
+  if (sideways === column || sideways.length === 0) {
+    return current;
+  }
+  const offset = index - (column.length - 1) / 2;
+  const row = Math.floor((sideways.length - 1) / 2 + offset + 0.5);
+  return sideways[Math.min(Math.max(row, 0), sideways.length - 1)] ?? null;
 }

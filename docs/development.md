@@ -76,9 +76,12 @@ Pictures (`Picture.tsx`, `lib/picture.ts`): persons only. Drop a file on the pic
 text of "Alt text for the next picture" go to `POST /api/notes/{id}/picture`; one upload runs at a
 time. A reminder shows while a picture has no `source & license`.
 
-Neighborhood graph (`Graph.tsx`, `lib/graph.ts`): a graphology graph of the snapshot; React Flow draws
-the current note and its 1-hop neighbors (both directions, thick edge = in Anki). Click a neighbor,
-or `g`, arrows to select and `Enter`, to open it (right/down: next neighbor in name order, left/up: previous).
+Neighborhood graph (`Graph.tsx`, `lib/graph.ts`, own SVG and HTML): the open note in the middle, its
+persons left, events and cards right, both by date. A line without an arrow is a relation in both
+directions, an arrow is a one-way relation, a thick line is in Anki. Point at a neighbor to read both
+descriptions, click to open it. Keys: `g`, arrows, `Enter`. The middle stays in view while long columns scroll.
+Drag the borders of the list and the graph to resize them (keys on the focused border: left, right,
+`Home`, `End`; `Enter` or a double-click resets). `lib/panels.ts` keeps the widths in the browser.
 
 Explore (`v` or "Explore", `#/explore`): the persons and events on a time axis. `Explore.tsx` holds the
 filters, the data gaps (`lib/gaps.ts`), the relations of the active note and the info card;
