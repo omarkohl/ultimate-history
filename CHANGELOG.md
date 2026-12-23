@@ -17,6 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Leaders of that time: Joseph Stalin, Benito Mussolini, Adolf Hitler, Gustav Stresemann, Franklin D. Roosevelt, Hirohito, Chiang Kai-shek, Haile Selassie, Francisco Franco, Neville Chamberlain, Winston Churchill, Charles de Gaulle, Georgy Zhukov, Dwight D. Eisenhower, Harry S. Truman
 - 18th century: Seven Years' War, American Revolutionary War, Declaration of Independence of the United States, Haitian Revolution, Voltaire, Jean-Jacques Rousseau, Frederick the Great, Catherine the Great, George Washington, Lafayette, Toussaint Louverture
 - Modern East Asia: Meiji Restoration, Xinhai Revolution, Emperor Meiji, Sun Yat-sen
+- Roman Republic: Hannibal, Scipio Africanus, Second Punic War, Third Punic War, Spartacus, Third Servile War, Julius Caesar, Pompey, Cicero, Mark Antony, Cleopatra, Gallic Wars, Caesar's Civil War, Assassination of Julius Caesar, Battle of Actium
+- Roman Empire: Augustus, Battle of the Teutoburg Forest, Tiberius, Jesus of Nazareth, Claudius, Nero, Seneca the Younger, Great Fire of Rome, First Jewish–Roman War, Vespasian, Eruption of Mount Vesuvius, Trajan, Hadrian, Septimius Severus, Crisis of the Third Century, Diocletian, Constantine the Great, Battle of the Milvian Bridge, Edict of Milan, First Council of Nicaea, Theodosius I, Augustine of Hippo, Sack of Rome by the Visigoths, Fall of the Western Roman Empire
+- 17th century: Henry IV of France, Edict of Nantes, Louis XIII, Cardinal Mazarin, Ferdinand II, Albrecht von Wallenstein, Battle of Lützen, John III Sobieski, William Shakespeare, James VI and I, Gunpowder Plot, Voyage of the Mayflower, Charles I of England, Thomas Hobbes, Stuart Restoration, Charles II of England, Great Fire of London, James II of England
+- Around 1700: Gottfried Wilhelm Leibniz, Peter the Great, Great Northern War, War of the Spanish Succession, Johann Sebastian Bach, Maria Theresa
+- Japan: Battle of Sekigahara, Tokugawa Ieyasu
 
 ### Changed
 - Each relation is important or not; the important ones are on the cards
