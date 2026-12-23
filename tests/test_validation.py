@@ -1,9 +1,11 @@
 from dataclasses import replace
 
+import pytest
+
 from tests.factories import PERIOD, REGION, cloze, dataset, event, person, qa
 from uh.codec import decode, encode
 from uh.model import Dataset, Note, Relation
-from uh.validation import Error, autofix, check_files, validate
+from uh.validation import Error, autofix, check_files, periods_of, validate
 
 
 def codes(errors: list[Error]) -> set[str]:
@@ -285,3 +287,48 @@ def test_descriptions_that_a_relation_cell_cannot_hold_are_refused() -> None:
         ("p1", "ambiguous_description"),
         ("p1", "whitespace"),
     }
+
+
+@pytest.mark.parametrize(
+    ("start", "end", "periods"),
+    [
+        ("1571", "1630", "16th_Century 17th_Century"),
+        ("1797", "1828", "19th_Century"),
+        ("1780", "1901", "18th_Century 19th_Century 20th_Century"),
+        ("1895", "1903", "20th_Century"),
+        ("63 BCE", "14", "1st_Century_BCE 1st_Century"),
+        ("10 BCE", "30", "1st_Century"),
+        ("c. 3,200,000 BCE", "", "Prehistory"),
+        ("1571", "", None),
+        ("", "1630", None),
+    ],
+)
+def test_periods_of_a_person_are_the_centuries_as_an_adult(
+    start: str, end: str, periods: str | None
+) -> None:
+    note = person("p1", "A", date_start=start, date_end=end)
+    assert periods_of(note) == tags_of(periods)
+
+
+@pytest.mark.parametrize(
+    ("start", "end", "periods"),
+    [
+        ("1618", "1648", "17th_Century"),
+        ("1900", "", "19th_Century"),
+        ("1798", "August 1801", "18th_Century 19th_Century"),
+        ("27 BCE", "180", "1st_Century_BCE 1st_Century 2nd_Century"),
+        ("3200 BCE", "", "4th_Millennium_BCE"),
+        ("3200 BCE", "2950 BCE", "4th_Millennium_BCE 30th_Century_BCE"),
+        ("", "", None),
+        ("soon", "", None),
+    ],
+)
+def test_periods_of_an_event_are_all_its_centuries(
+    start: str, end: str, periods: str | None
+) -> None:
+    note = event("e1", "A", date_start=start, date_end=end)
+    assert periods_of(note) == tags_of(periods)
+
+
+def tags_of(periods: str | None) -> set[str] | None:
+    return None if periods is None else {f"UH::Period::{p}" for p in periods.split()}

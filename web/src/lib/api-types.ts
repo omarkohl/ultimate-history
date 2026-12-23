@@ -665,6 +665,17 @@ export interface components {
             /** Tags */
             tags?: string[] | null;
         };
+        /** PeriodTagsOut */
+        PeriodTagsOut: {
+            /** Id */
+            id: string;
+            /** Guid */
+            guid: string;
+            /** Missing */
+            missing: string[];
+            /** Extra */
+            extra: string[];
+        };
         /**
          * QueryIn
          * @example {
@@ -920,6 +931,8 @@ export interface components {
             errors: components["schemas"]["ErrorOut"][];
             /** Free Slots */
             free_slots: components["schemas"]["FreeSlotsOut"][];
+            /** Period Tags */
+            period_tags: components["schemas"]["PeriodTagsOut"][];
         };
         /** ValidationError */
         ValidationError: {

@@ -61,12 +61,14 @@ Use century tags for all content. For ancient history, use "BCE" suffix.
 Periods are centuries (`UH::Period::19th_Century`, `UH::Period::5th_Century_BCE`), plus `UH::Period::Prehistory` and `UH::Period::4th_Millennium_BCE`.
 
 **Guidelines:**
-- Use the century when the event **primarily occurred**, not when it started
-- For events spanning centuries, use multiple tags
-- For persons, tag based on their **active period**, not just birth/death
+- Events: every century in which the event took place
+- Persons: every century in which the person lived **at the age of 20 or more**. This stands for the active period, and everybody gets the same result
+- Before 3000 BCE: `4th_Millennium_BCE` or `Prehistory` (before 4000 BCE)
+- 1900 is the last year of the 19th century
 
 **Examples:**
 - Napoleon (1769-1821) → `UH::Period::18th_Century` + `UH::Period::19th_Century`
+- Franz Schubert (1797-1828) → `UH::Period::19th_Century` (a child in the 18th century)
 - WWI (1914-1918) → `UH::Period::20th_Century`
 - Roman Republic (509-27 BCE) → Multiple century tags as appropriate for specific content
 

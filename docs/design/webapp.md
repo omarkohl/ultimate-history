@@ -205,6 +205,9 @@ tag(name PRIMARY KEY, description) -- vocabulary, from src/data/tags.csv
   or `summary` (as `validate_format.py`), no leading/trailing whitespace, valid dates, no end before
   the start. A name or description that a relation cell cannot give back on load (for example an
   undated event `A: B`) is refused, also when the change is in the target note.
+- **Period tags follow from the dates:** each century of an event, and of a person from the age of 20.
+  A fixed rule, because "active period" was a different choice for each note. `/api/validate` reports
+  differences; they are not errors, so a date can change without its tags in the same changeset.
 - **Tag vocabulary** moves from `CONTRIBUTING.md` into `src/data/tags.csv` (name,
   description). It lists every allowed tag explicitly, parents included
   (`UH::Region::Europe` is in use). Descriptions come from `CONTRIBUTING.md` only.

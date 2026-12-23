@@ -31,7 +31,7 @@ curl -s "$API/api/notes?q=bismarck"      # id, guid, type, title, dates. Filters
 curl -s "$API/api/notes/<id>"            # all fields, version, outgoing + incoming relations
 curl -s "$API/api/notes/<id>/candidates" # related candidates by time overlap and shared tags
 curl -s "$API/api/tags"                  # valid tags with usage counts
-curl -s "$API/api/validate"              # all problems + notes with free stars
+curl -s "$API/api/validate"              # all problems + notes with free stars + wrong period tags
 ```
 
 `<id>` is the `id` of a search result (path parameter). JSON bodies use the `guid`. Ambiguous names are never guessed: pick the right result yourself.
@@ -148,9 +148,10 @@ Examples:
 - `UH::Period::Prehistory`
 
 **Guidelines:**
-- Tag based on when the event **primarily occurred**
-- For events spanning centuries, use multiple period tags
-- For persons, tag based on their **active period**
+- Events: every century in which the event took place
+- Persons: every century in which the person lived at the age of 20 or more (Kepler, 1571–1630: 16th and 17th; Schubert, 1797–1828: only 19th). If a person died younger, the century of death
+- `UH::Period::Prehistory` before 4000 BCE; 1900 is in the 19th century
+- `GET /api/validate` lists the notes whose tags do not follow the rule (`period_tags`)
 
 ### Theme Tags (Curated List)
 

@@ -1743,6 +1743,40 @@
           }
         ]
       },
+      "PeriodTagsOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "guid": {
+            "type": "string",
+            "title": "Guid"
+          },
+          "missing": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing"
+          },
+          "extra": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Extra"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "guid",
+          "missing",
+          "extra"
+        ],
+        "title": "PeriodTagsOut"
+      },
       "QueryIn": {
         "properties": {
           "sql": {
@@ -2361,12 +2395,20 @@
             },
             "type": "array",
             "title": "Free Slots"
+          },
+          "period_tags": {
+            "items": {
+              "$ref": "#/components/schemas/PeriodTagsOut"
+            },
+            "type": "array",
+            "title": "Period Tags"
           }
         },
         "type": "object",
         "required": [
           "errors",
-          "free_slots"
+          "free_slots",
+          "period_tags"
         ],
         "title": "ValidateOut"
       },

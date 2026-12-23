@@ -40,7 +40,7 @@ from uh.model import (
 from uh.publish import Publisher
 from uh.store import MAX_UPLOAD_BYTES, FilesInvalidError, Store, UploadError
 from uh.sync import SyncError, SyncResult, import_anki, sync
-from uh.validation import Error, check_files
+from uh.validation import Error, check_files, period_mismatches
 
 MAX_JSON_BYTES = 1_000_000
 UPLOAD_OVERHEAD = 100_000
@@ -161,9 +161,17 @@ class SyncOut(BaseModel):
     errors: list[ErrorOut]
 
 
+class PeriodTagsOut(BaseModel):
+    id: str
+    guid: str
+    missing: list[str]
+    extra: list[str]
+
+
 class ValidateOut(BaseModel):
     errors: list[ErrorOut]
     free_slots: list[FreeSlotsOut]
+    period_tags: list[PeriodTagsOut]
 
 
 class StatusOut(BaseModel):
@@ -669,7 +677,17 @@ def build_api(
     def validate_all() -> ValidateOut:
         errors = check_files(store.read_files(), store.media_files())
         return ValidateOut(
-            errors=[error_out(e) for e in errors], free_slots=free_slots(store.dataset)
+            errors=[error_out(e) for e in errors],
+            free_slots=free_slots(store.dataset),
+            period_tags=[
+                PeriodTagsOut(
+                    id=note_id(m.guid),
+                    guid=m.guid,
+                    missing=list(m.missing),
+                    extra=list(m.extra),
+                )
+                for m in period_mismatches(store.dataset)
+            ],
         )
 
     @api.post("/sync")

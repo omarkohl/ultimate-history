@@ -14,6 +14,7 @@ from uh.dates import is_before, year_of
 from uh.model import MAX_IMPORTANT, Dataset, Note, NoteType
 
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png")
+ADULT_AGE = 20
 _MEDIA_EXTENSIONS = (*IMAGE_EXTENSIONS, ".gif")
 _CLOZE = re.compile(r"\{\{c[1-9]\d*::.+?\}\}", re.DOTALL)
 _NAME_FIELDS: dict[NoteType, str] = {
@@ -55,6 +56,53 @@ def normalize_name(name: str) -> str:
     name = re.sub(r"[^\w\s-]", "", name)
     name = name.lower().strip().replace(" ", "-")
     return re.sub(r"-+", "-", name)
+
+
+def _period(year: int) -> str:
+    if year < -4000:
+        return "UH::Period::Prehistory"
+    if year < -3000:
+        return "UH::Period::4th_Millennium_BCE"
+    century = (abs(year) - 1) // 100 + 1
+    teen = 10 < century % 100 < 14
+    suffix = "th" if teen else {1: "st", 2: "nd", 3: "rd"}.get(century % 10, "th")
+    era = "_BCE" if year < 0 else ""
+    return f"UH::Period::{century}{suffix}_Century{era}"
+
+
+def periods_of(note: Note) -> set[str] | None:
+    """The period tags that follow from the dates; None if the dates do not tell."""
+    try:
+        start, end = year_of(note.date_start), year_of(note.date_end)
+    except ValueError:
+        return None
+    if start is None:
+        return None
+    if note.type == "person" and start >= -4000:
+        if end is None:
+            return None
+        adult = start + ADULT_AGE
+        start = min(adult + 1 if start < 0 <= adult else adult, end)
+    years = range(max(start, -4001), max(start, end or start, -4001) + 1)
+    return {_period(y) for y in years if y != 0}
+
+
+@dataclass(frozen=True)
+class PeriodMismatch:
+    guid: str
+    missing: tuple[str, ...]
+    extra: tuple[str, ...]
+
+
+def period_mismatches(dataset: Dataset) -> list[PeriodMismatch]:
+    out: list[PeriodMismatch] = []
+    for note in dataset.notes:
+        want = periods_of(note)
+        have = {t for t in note.tags if t.startswith("UH::Period::")}
+        if want is not None and want != have:
+            missing, extra = sorted(want - have), sorted(have - want)
+            out.append(PeriodMismatch(note.guid, tuple(missing), tuple(extra)))
+    return out
 
 
 def image_name(note: Note, extension: str) -> str:

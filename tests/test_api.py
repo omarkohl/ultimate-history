@@ -7,6 +7,7 @@ import time
 import typing
 import urllib.error
 import urllib.request
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -270,6 +271,25 @@ def test_validate_reports_data_errors_and_curation_candidates(tmp_path: Path) ->
             "kind": "person",
             "free": 4,
             "extra_relations": 1,
+        }
+    ]
+
+
+def test_validate_lists_period_tags_that_do_not_fit_the_dates(tmp_path: Path) -> None:
+    kepler = person("p1", "Kepler", date_start="1571", date_end="1630")
+    tags = (
+        "UH::Region::Europe",
+        "UH::Period::17th_Century",
+        "UH::Period::19th_Century",
+    )
+    ds = dataset(replace(kepler, tags=tags), person("p2", "Undated"))
+    report = client_for(make_repo(tmp_path, ds)).get("/api/validate").json()
+    assert report["period_tags"] == [
+        {
+            "guid": "p1",
+            "id": nid("p1"),
+            "missing": ["UH::Period::16th_Century"],
+            "extra": ["UH::Period::19th_Century"],
         }
     ]
 
