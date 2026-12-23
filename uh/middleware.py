@@ -13,10 +13,12 @@ def error_body(
 class SecurityMiddleware:
     """Host and Origin checks (design 4, Security) and request body size caps."""
 
-    def __init__(self, app: ASGIApp, port: int, max_json: int, max_upload: int) -> None:
+    def __init__(
+        self, app: ASGIApp, origins: set[str], max_json: int, max_upload: int
+    ) -> None:
         self.app = app
-        self.hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
-        self.origins = {f"http://{host}" for host in self.hosts}
+        self.origins = origins
+        self.hosts = {origin.split("://")[1] for origin in origins}
         self.max_json = max_json
         self.max_upload = max_upload
 

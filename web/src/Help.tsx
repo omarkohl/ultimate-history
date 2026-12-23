@@ -1,7 +1,12 @@
 import { useDialogFocus } from "./hooks";
-import { helpRows } from "./lib/keymap";
+import { helpRows, type Action } from "./lib/keymap";
 
-export function Help({ onClose }: { onClose: () => void }) {
+interface Props {
+  allowed: (action: Action) => boolean;
+  onClose: () => void;
+}
+
+export function Help({ allowed, onClose }: Props) {
   const dialog = useDialogFocus();
   return (
     <div className="overlay" onClick={onClose}>
@@ -15,7 +20,7 @@ export function Help({ onClose }: { onClose: () => void }) {
       >
         <table>
           <tbody>
-            {helpRows().map((r) => (
+            {helpRows(allowed).map((r) => (
               <tr key={r.keys}>
                 <th scope="row">
                   <kbd>{r.keys}</kbd>

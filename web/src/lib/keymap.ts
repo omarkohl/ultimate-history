@@ -125,11 +125,15 @@ export function resolveKey(input: KeyInput): Action | null {
   return action;
 }
 
-export function helpRows(): { keys: string; description: string }[] {
-  return BINDINGS.filter((b) => b.keys !== "").map(({ keys, description }) => ({
-    keys,
-    description,
-  }));
+export function helpRows(
+  allowed: (action: Action) => boolean = () => true,
+): { keys: string; description: string }[] {
+  return BINDINGS.filter((b) => b.keys !== "" && allowed(b.action)).map(
+    ({ keys, description }) => ({
+      keys,
+      description,
+    }),
+  );
 }
 
 const ACTIONS = new Set<string>(BINDINGS.map((b) => b.action));

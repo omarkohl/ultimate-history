@@ -40,6 +40,8 @@ Every change is validated and written to the CSV files at once (design section 3
 with `jj diff`. The server only accepts requests with a local `Host`, and write requests with
 no `Origin` or its own. Bodies over 1 MB (uploads over 10 MB) are refused.
 
+`uv run main.py serve-hosted` is the public server with login and git commits: [hosting.md](hosting.md).
+
 ## Web app (`web/`)
 
 React + TypeScript + Vite (npm, Node >= 22.12). `serve` runs `npm ci` if `web/node_modules`
@@ -109,8 +111,8 @@ fails on a sample. ESLint disables need a reason: `// eslint-disable-next-line r
 
 ## End-to-end tests
 
-`uv run main.py test-e2e` builds the UI, copies the repo to a temp dir, starts `serve` there and
-runs Playwright (`web/e2e/`, Chromium) against it, so nothing touches `src/data/`. Extra
+`uv run main.py test-e2e` builds the UI, copies the repo to a temp dir, starts `serve` and a
+read-only `serve-hosted` there and runs Playwright (`web/e2e/`, Chromium) against it, so nothing touches `src/data/`. Extra
 arguments go to Playwright (`-g name`). Install the browser once with
 `npx --prefix web playwright install chromium`. Tests seed their notes through the API, navigate
 with clicks and keys (palette, never URLs with ids) and find elements by role, label or text.

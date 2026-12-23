@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { makeNote } from "../../test/notes";
-import { plainText, titleOf } from "./text";
+import { plainText, readableText, titleOf } from "./text";
 
 describe("plainText", () => {
   it.each([
@@ -18,5 +18,13 @@ describe("titleOf", () => {
     expect(titleOf(makeNote("p", { name: "<i>Name</i>" }))).toBe("Name");
     expect(titleOf(makeNote("q", { name: "", question: "Who?" }))).toBe("Who?");
     expect(titleOf(makeNote("c", { name: "", text: "{{c1::x}}" }))).toBe("x");
+  });
+});
+
+describe("readableText", () => {
+  it("keeps the line breaks of HTML fields", () => {
+    expect(readableText("one<br>two &amp; <i>three</i>")).toBe(
+      "one\ntwo & three",
+    );
   });
 });

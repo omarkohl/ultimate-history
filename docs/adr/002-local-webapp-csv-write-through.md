@@ -67,4 +67,4 @@ Replace Neo4j with a small web app in this repo:
 - Each edit writes files, so the working copy changes while agents and humans work.
   Many small edits make one diff, not a history (use `jj` for checkpoints).
 - Invalid files (merge conflict, bad Excel edit) block writes until fixed.
-- Source of truth for a hosted version is still open (git via bot, or DB).
+- Source of truth for a hosted version was left open; decided in [ADR 003](003-hosted-version.md).

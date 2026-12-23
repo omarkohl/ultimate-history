@@ -19,6 +19,11 @@ export function plainText(html: string): string {
     .trim();
 }
 
+/** Like plainText, but line breaks stay. */
+export function readableText(html: string): string {
+  return plainText(html.replace(/<br\s*\/?>|<\/(?:p|div|li)>/gi, "\n"));
+}
+
 export function titleOf(note: Note): string {
   return plainText(note.name || note.question || note.text);
 }

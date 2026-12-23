@@ -4,6 +4,7 @@ import { statusStore, summarize } from "./lib/status";
 import { snapshotStore } from "./lib/store";
 
 const SHOWN_ERRORS = 20;
+const PUBLISH_CHECK_MS = 5000;
 
 export function StatusBar() {
   const revision = useStore(snapshotStore, (s) => s.snapshot?.revision);
@@ -16,6 +17,19 @@ export function StatusBar() {
   useEffect(() => {
     void statusStore.getState().refresh();
   }, [revision]);
+
+  const publishing = running === null && (status?.unpublished ?? 0) > 0;
+  useEffect(() => {
+    if (!publishing) {
+      return;
+    }
+    const timer = setInterval(() => {
+      void statusStore.getState().refresh();
+    }, PUBLISH_CHECK_MS);
+    return () => {
+      clearInterval(timer);
+    };
+  }, [publishing]);
 
   const errors = [
     ...(status?.files_valid === false ? status.errors : []),

@@ -113,4 +113,9 @@ describe("helpRows", () => {
     });
     expect(rows.every((r) => r.keys !== "" && r.description !== "")).toBe(true);
   });
+
+  it("leaves out what is not allowed", () => {
+    const rows = helpRows((action) => action !== "undo");
+    expect(rows.map((r) => r.keys)).not.toContain("u");
+  });
 });

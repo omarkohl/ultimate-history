@@ -46,6 +46,15 @@ export function summarize(
   if (!status.files_valid) {
     return `Data files are invalid (${plural(status.errors.length, "error")}); writes are refused`;
   }
+  if (status.unpublished != null) {
+    const waiting =
+      status.unpublished === 0
+        ? "All edits are in the review branch"
+        : `Saved; ${plural(status.unpublished, "edit")} on the way to the review branch`;
+    return status.merge_failed
+      ? `${waiting}. The latest main version could not be merged: see the server log`
+      : waiting;
+  }
   const last = status.last_sync;
   if (last === null) {
     return "No sync yet";

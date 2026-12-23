@@ -21,7 +21,9 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.middleware.sessions import SessionMiddleware
 
+from uh.auth import AccessMiddleware, Hosting, auth_router, user_of
 from uh.changeset import Changeset, Errors, Result
 from uh.dates import year_of
 from uh.index import QueryError
@@ -35,12 +37,14 @@ from uh.model import (
     guid_of,
     note_id,
 )
+from uh.publish import Publisher
 from uh.store import MAX_UPLOAD_BYTES, FilesInvalidError, Store, UploadError
 from uh.sync import SyncError, SyncResult, import_anki, sync
 from uh.validation import Error, check_files
 
 MAX_JSON_BYTES = 1_000_000
 UPLOAD_OVERHEAD = 100_000
+SESSION_SECONDS = 30 * 24 * 3600
 CONFLICT_CODES = {"version_conflict", "has_incoming_relations", "media_conflict"}
 
 
@@ -167,6 +171,15 @@ class StatusOut(BaseModel):
     files_valid: bool
     errors: list[ErrorOut]
     last_sync: LastSyncOut | None
+    unpublished: int | None = None
+    merge_failed: bool = False
+
+
+class SessionOut(BaseModel):
+    hosted: bool
+    can_edit: bool
+    can_login: bool
+    user: str | None
 
 
 class QueryIn(BaseModel):
@@ -409,17 +422,46 @@ async def event_stream(store: Store, poll: float = 0.5) -> AsyncGenerator[str]:
         await asyncio.sleep(poll)
 
 
-def build_api(store: Store, port: int, ui_dir: Path | None = None) -> FastAPI:
+def actor_of(request: Request) -> str:
+    user = user_of(request.scope)
+    return user.author if user else "local"
+
+
+Actor = Annotated[str, Depends(actor_of)]
+
+
+def build_api(
+    store: Store,
+    port: int,
+    ui_dir: Path | None = None,
+    hosting: Hosting | None = None,
+    publisher: Publisher | None = None,
+) -> FastAPI:
     boot = uuid.uuid4().hex[:8]
     app = FastAPI(
-        title="Ultimate History", description="Local API for the history deck data."
+        title="Ultimate History",
+        description="API for the history deck data.",
+        docs_url=None if hosting else "/docs",
+        redoc_url=None if hosting else "/redoc",
     )
+    local = {f"http://127.0.0.1:{port}", f"http://localhost:{port}"}
     app.add_middleware(
         SecurityMiddleware,
-        port=port,
+        origins={hosting.public_url} if hosting else local,
         max_json=MAX_JSON_BYTES,
         max_upload=MAX_UPLOAD_BYTES + UPLOAD_OVERHEAD,
     )
+    if hosting:
+        app.add_middleware(AccessMiddleware, hosting=hosting)
+        app.add_middleware(
+            SessionMiddleware,
+            secret_key=hosting.session_secret,
+            max_age=SESSION_SECONDS,
+            https_only=hosting.https,
+        )
+        if hosting.client_id:
+            app.include_router(auth_router(hosting))
+    snapshots: dict[str, str] = {}
 
     last_sync: list[LastSyncOut | None] = [None]
 
@@ -437,13 +479,11 @@ def build_api(store: Store, port: int, ui_dir: Path | None = None) -> FastAPI:
             raise ApiError(404, "not_found", f"no note with id {id_!r}")
         return guid
 
-    def run(
-        ops: list[dict[str, Any]], dry_run: bool = False
-    ) -> ResultOut | JSONResponse:
-        return finish(Changeset.model_validate({"ops": ops, "dry_run": dry_run}))
+    def run(ops: list[dict[str, Any]], actor: str) -> ResultOut | JSONResponse:
+        return finish(Changeset.model_validate({"ops": ops}), actor)
 
-    def finish(changeset: Changeset) -> ResultOut | JSONResponse:
-        result = store.write(changeset)
+    def finish(changeset: Changeset, actor: str) -> ResultOut | JSONResponse:
+        result = store.write(changeset, actor)
         if isinstance(result, Errors):
             status = (
                 409 if any(e.code in CONFLICT_CODES for e in result.errors) else 422
@@ -479,15 +519,19 @@ def build_api(store: Store, port: int, ui_dir: Path | None = None) -> FastAPI:
         offered = [v.strip().removeprefix("W/") for v in header.split(",")]
         if etag in offered or "*" in offered:
             return Response(status_code=304, headers={"ETag": etag})
-        body = SnapshotOut(
-            boot=boot,
-            revision=revision,
-            notes=[note_out(ds, n) for n in ds.notes],
-            relations=[relation_out(ds, r) for r in ds.relations],
-            tags=[TagOut(name=t.name, description=t.description) for t in ds.tags],
-        )
+        body = snapshots.get(etag)
+        if body is None:
+            body = SnapshotOut(
+                boot=boot,
+                revision=revision,
+                notes=[note_out(ds, n) for n in ds.notes],
+                relations=[relation_out(ds, r) for r in ds.relations],
+                tags=[TagOut(name=t.name, description=t.description) for t in ds.tags],
+            ).model_dump_json()
+            snapshots.clear()
+            snapshots[etag] = body
         return Response(
-            body.model_dump_json(),
+            body,
             media_type="application/json",
             headers={"ETag": etag},
         )
@@ -520,17 +564,18 @@ def build_api(store: Store, port: int, ui_dir: Path | None = None) -> FastAPI:
         return candidates(store.dataset, note)
 
     @api.post("/notes", response_model=ResultOut, responses=FAILED)
-    def create_note(body: CreateIn) -> ResultOut | JSONResponse:
-        return run([{"op": "create_note", **body.model_dump()}])
+    def create_note(body: CreateIn, actor: Actor) -> ResultOut | JSONResponse:
+        return run([{"op": "create_note", **body.model_dump()}], actor)
 
     @api.patch("/notes/{id}", response_model=ResultOut, responses=FAILED)
-    def patch_note(id: str, body: PatchIn) -> ResultOut | JSONResponse:
+    def patch_note(id: str, body: PatchIn, actor: Actor) -> ResultOut | JSONResponse:
         guid = guid_param(id)
-        return run([{"op": "update_note", "note": {"guid": guid}, **body.model_dump()}])
+        op = {"op": "update_note", "note": {"guid": guid}, **body.model_dump()}
+        return run([op], actor)
 
     @api.delete("/notes/{id}", response_model=ResultOut, responses=FAILED)
     def delete_note(
-        id: str, version: str | None = None, force: bool = False
+        id: str, actor: Actor, version: str | None = None, force: bool = False
     ) -> ResultOut | JSONResponse:
         guid = guid_param(id)
         return run(
@@ -541,14 +586,15 @@ def build_api(store: Store, port: int, ui_dir: Path | None = None) -> FastAPI:
                     "version": version,
                     "force": force,
                 }
-            ]
+            ],
+            actor,
         )
 
     @api.put(
         "/notes/{id}/relations/{target_id}", response_model=ResultOut, responses=FAILED
     )
     def put_relation(
-        id: str, target_id: str, body: RelationIn
+        id: str, target_id: str, body: RelationIn, actor: Actor
     ) -> ResultOut | JSONResponse:
         source, target = guid_param(id), guid_param(target_id)
         return run(
@@ -559,13 +605,16 @@ def build_api(store: Store, port: int, ui_dir: Path | None = None) -> FastAPI:
                     "target": {"guid": target},
                     **body.model_dump(),
                 }
-            ]
+            ],
+            actor,
         )
 
     @api.delete(
         "/notes/{id}/relations/{target_id}", response_model=ResultOut, responses=FAILED
     )
-    def delete_relation(id: str, target_id: str) -> ResultOut | JSONResponse:
+    def delete_relation(
+        id: str, target_id: str, actor: Actor
+    ) -> ResultOut | JSONResponse:
         source, target = guid_param(id), guid_param(target_id)
         return run(
             [
@@ -574,12 +623,13 @@ def build_api(store: Store, port: int, ui_dir: Path | None = None) -> FastAPI:
                     "source": {"guid": source},
                     "target": {"guid": target},
                 }
-            ]
+            ],
+            actor,
         )
 
     @api.post("/changesets", response_model=ResultOut, responses=FAILED)
-    def post_changeset(changeset: Changeset) -> ResultOut | JSONResponse:
-        return finish(changeset)
+    def post_changeset(changeset: Changeset, actor: Actor) -> ResultOut | JSONResponse:
+        return finish(changeset, actor)
 
     def save_upload(file: UploadFile) -> str:
         data = file.file.read(MAX_UPLOAD_BYTES + 1)
@@ -595,7 +645,7 @@ def build_api(store: Store, port: int, ui_dir: Path | None = None) -> FastAPI:
 
     @api.post("/notes/{id}/picture", response_model=ResultOut, responses=FAILED)
     def post_picture(
-        id: str, file: UploadFile, alt: Annotated[str, Form()] = ""
+        id: str, file: UploadFile, actor: Actor, alt: Annotated[str, Form()] = ""
     ) -> ResultOut | JSONResponse:
         guid = guid_param(id)
         upload_id = save_upload(file)
@@ -607,12 +657,13 @@ def build_api(store: Store, port: int, ui_dir: Path | None = None) -> FastAPI:
                     "upload_id": upload_id,
                     "alt": alt,
                 }
-            ]
+            ],
+            actor,
         )
 
     @api.delete("/notes/{id}/picture", response_model=ResultOut, responses=FAILED)
-    def delete_picture(id: str) -> ResultOut | JSONResponse:
-        return run([{"op": "remove_picture", "note": {"guid": guid_param(id)}}])
+    def delete_picture(id: str, actor: Actor) -> ResultOut | JSONResponse:
+        return run([{"op": "remove_picture", "note": {"guid": guid_param(id)}}], actor)
 
     @api.get("/validate")
     def validate_all() -> ValidateOut:
@@ -672,6 +723,20 @@ def build_api(store: Store, port: int, ui_dir: Path | None = None) -> FastAPI:
             files_valid=not store.file_errors,
             errors=[error_out(e) for e in store.file_errors],
             last_sync=last_sync[0],
+            unpublished=publisher.unpublished if publisher else None,
+            merge_failed=publisher.merge_failed if publisher else False,
+        )
+
+    @api.get("/session")
+    def session(request: Request) -> SessionOut:
+        if hosting is None:
+            return SessionOut(hosted=False, can_edit=True, can_login=False, user=None)
+        user = user_of(request.scope)
+        return SessionOut(
+            hosted=True,
+            can_edit=hosting.may_edit(user),
+            can_login=hosting.client_id != "",
+            user=user.login if user else None,
         )
 
     @api.get("/events")

@@ -15,6 +15,7 @@ function status(over: Partial<Status> = {}): Status {
     files_valid: true,
     errors: [],
     last_sync: null,
+    merge_failed: false,
     ...over,
   };
 }
@@ -155,6 +156,18 @@ describe("summarize", () => {
   it("says when nothing ran yet", () => {
     expect(summarize(status(), null)).toBe("No sync yet");
     expect(summarize(null, null)).toBe("");
+  });
+
+  it("tells editors of a server where their edits are", () => {
+    expect(summarize(status({ unpublished: 0 }), null)).toBe(
+      "All edits are in the review branch",
+    );
+    expect(summarize(status({ unpublished: 2 }), null)).toBe(
+      "Saved; 2 edits on the way to the review branch",
+    );
+    expect(
+      summarize(status({ unpublished: 0, merge_failed: true }), null),
+    ).toContain("could not be merged");
   });
 
   it("shows the busy state", () => {

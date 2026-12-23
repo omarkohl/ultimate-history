@@ -1,0 +1,14 @@
+*
+!main.py
+!pyproject.toml
+!uv.lock
+!README.md
+!uh
+!web
+web/node_modules
+web/dist
+web/coverage
+web/test-results
+web/playwright-report
+**/__pycache__
+**/.env

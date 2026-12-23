@@ -1,0 +1,42 @@
+import { expect, test } from "@playwright/test";
+
+test("a visitor browses the site and cannot edit", async ({ page }) => {
+  const problems: string[] = [];
+  page.on("console", (m) => {
+    if (m.type() === "error") {
+      problems.push(m.text());
+    }
+  });
+  await page.goto(process.env.E2E_HOSTED_URL ?? "");
+  const axis = page.getByRole("region", { name: "Explore" });
+  await expect(axis).toBeVisible();
+  await expect(page.getByRole("group", { name: "Data gaps" })).toHaveCount(0);
+
+  await page.keyboard.press("Control+k");
+  await page
+    .getByRole("combobox", { name: "Search notes and actions" })
+    .fill("Otto von Bismarck");
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Otto von Bismarck" }),
+  ).toBeVisible();
+  const related = page.getByRole("list", { name: "Related" });
+  await expect(related.getByRole("link").first()).toBeVisible();
+  await expect(
+    page.getByRole("complementary", { name: "Graph" }),
+  ).toBeVisible();
+
+  for (const name of [/^Edit/, /^Remove/, /^Delete/, /^Sync/, /^Add/]) {
+    await expect(page.getByRole("button", { name })).toHaveCount(0);
+  }
+  await page.keyboard.press("n");
+  await page.keyboard.press("e");
+  await expect(page.getByRole("form")).toHaveCount(0);
+  await expect(page.getByRole("textbox", { name: "Known for" })).toHaveCount(0);
+
+  await related.getByRole("link").first().click();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Otto von Bismarck" }),
+  ).toHaveCount(0);
+  expect(problems).toEqual([]);
+});

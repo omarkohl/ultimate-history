@@ -56,6 +56,7 @@ class Store:
         self.index = Index(self.dataset)
         self.file_errors: tuple[Error, ...] = ()
         self.revision = 0
+        self.on_write: Callable[[Result, str], None] | None = None
         self._lock = threading.RLock()
         self._signature: tuple[tuple[int, int] | None, ...] = ()
         self._load()
@@ -135,6 +136,8 @@ class Store:
             assert isinstance(result, Result)
             if not result.dry_run:
                 self._commit(result)
+                if self.on_write:
+                    self.on_write(result, actor)
             return result
 
     def _upload(self, upload_id: str) -> Path | None:

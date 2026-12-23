@@ -17,7 +17,7 @@
 
 ### Non-goals (v1)
 
-- Hosting, accounts, permissions.
+- Hosting, accounts, permissions (added later, §9).
 - Anki card preview. Image editing (crop, resize).
 - Replacing brain-brew or the CrowdAnki build.
 
@@ -111,7 +111,7 @@ Rejected:
   | Layer | Modules | May import |
   |---|---|---|
   | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset` | domain, stdlib without I/O, `pydantic` |
-  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index), `sync` (subprocess), `api` (HTTP), `cli` | domain, other adapters below them |
+  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index), `sync` (subprocess) and `publish` (git), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
   | composition root | `app` | everything |
 
   The domain does no I/O and reads no clock, randomness or environment. The codec
@@ -443,28 +443,26 @@ and two columns by date read better than a circle, so it is own code too (`hoodL
 - Excel quirks (BOM, CRLF, minimal quoting) are accepted on load. Writes always produce
   canonical CSV. `validate --auto-fix` stays available.
 
-## 9. Hosted version (future): decisions that keep it open
+## 9. Hosted version
 
-Kept open by v1:
+Decision and alternatives: [ADR 003](../adr/003-hosted-version.md). Operation:
+[hosting.md](../hosting.md). `main.py serve-hosted` is the same app with three additions:
 
-- All writes go through `apply(changeset, actor)` → add auth, roles and an audit log there.
-- Per-note `version` + `409` → safe multi-user editing.
-- UI uses only HTTP and media URLs, no file system assumptions.
-- `/api/query` is local-only (disabled when hosted).
-- The store is behind one interface. A hosted version can write to a git worktree (path 1
-  below) or to a DB.
+- **`auth`:** GitHub login (`/auth/login`, `/auth/callback`, `/auth/logout`), a signed session
+  cookie, and `AccessMiddleware`, which decides before a body is read:
 
-**Unresolved: source of truth when hosted.** Two paths:
+  | Who | May |
+  |---|---|
+  | visitor | all reads except `/api/validate` and `/api/events` |
+  | editor (`UH_EDITORS`) | also these and all writes |
+  | nobody | `/api/query`, `/api/sync`, `/api/import-anki` (local app only) |
 
-1. **Git stays canonical.** Hosted edits become commits/PRs made by a bot.
-   Review = PR review. Excel PRs keep working. One source of truth forever.
-   Cost: write latency, git plumbing on the server.
-2. **DB becomes canonical.** CSV is a periodic export. Excel/Anki PRs must be imported
-   and merged into a DB that does not get reset. Two-way sync is the hard part.
-
-Path 1 is preferred: it also gives review of edits, which matters because accuracy is
-fundamental. It is the v1 write-through model plus a bot that commits. Decide when
-hosting starts.
+  A new write route is closed for visitors by default. It also sets the security headers.
+- **`publish`:** the store calls it after each write; it commits, pushes and merges `main`. A git
+  error never fails an edit: the files are written, the next cycle tries again.
+- **`GET /api/session`:** `{hosted, can_edit, can_login, user}`. The UI shows visitors a read view
+  without edit controls and data gaps, and starts on the time axis. `allows()` filters keys, help and
+  palette.
 
 ## 10. Phases
 

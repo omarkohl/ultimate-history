@@ -3,7 +3,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from uh.app import create_store, openapi_json
+from uh.app import create_store, openapi_json, serve_hosted
 from uh.app import serve as serve_app
 from uh.cli import sync_command, validate_command
 
@@ -55,6 +55,11 @@ def serve() -> None:
     serve_app(sys.argv[2:])
 
 
+def hosted() -> None:
+    """Start the public server; settings come from the environment."""
+    serve_hosted()
+
+
 def gen_api() -> None:
     """Write web/openapi.json and the generated TypeScript API types."""
     web = Path(__file__).resolve().parent / "web"
@@ -103,6 +108,7 @@ def main() -> None:
         print("  serve               Start the local web app and API (127.0.0.1)")
         print("                      Use --port <n> (or UH_PORT), --no-ui")
         print(
+            "  serve-hosted        Public server, set up by UH_* variables\n"
             "  gen-api             Write web/openapi.json and web/src/lib/api-types.ts"
         )
         print("  check               Run all checks, stop at the first failure")
@@ -118,6 +124,7 @@ def main() -> None:
         "anki-to-source": anki_to_source,
         "validate": validate,
         "serve": serve,
+        "serve-hosted": hosted,
         "gen-api": gen_api,
         "check": check,
         "fix": fix,

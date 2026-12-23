@@ -15,13 +15,15 @@ const NO_LINKS: Link[] = [];
 interface Props {
   notes: Note[];
   relations: Relation[];
+  curating: boolean;
   onOpen: (id: string) => void;
 }
 
-export function Explore({ notes, relations, onOpen }: Props) {
+export function Explore({ notes, relations, curating, onOpen }: Props) {
   const text = useStore(exploreStore, (s) => s.text);
   const tag = useStore(exploreStore, (s) => s.tag);
-  const gap = useStore(exploreStore, (s) => s.gap);
+  const chosenGap = useStore(exploreStore, (s) => s.gap);
+  const gap = curating ? chosenGap : null;
   const [active, setActive] = useState<string | null>(null);
 
   const timeline = useMemo(
@@ -97,21 +99,23 @@ export function Explore({ notes, relations, onOpen }: Props) {
             </optgroup>
           ))}
         </select>
-        <div role="group" aria-label="Data gaps" className="explore-gaps">
-          {GAP_KINDS.map((kind) => (
-            <button
-              key={kind}
-              type="button"
-              aria-pressed={gap === kind}
-              disabled={counts[kind] === 0 && gap !== kind}
-              onClick={() => {
-                exploreStore.setState({ gap: gap === kind ? null : kind });
-              }}
-            >
-              {GAP_LABELS[kind]} ({counts[kind]})
-            </button>
-          ))}
-        </div>
+        {curating && (
+          <div role="group" aria-label="Data gaps" className="explore-gaps">
+            {GAP_KINDS.map((kind) => (
+              <button
+                key={kind}
+                type="button"
+                aria-pressed={gap === kind}
+                disabled={counts[kind] === 0 && gap !== kind}
+                onClick={() => {
+                  exploreStore.setState({ gap: gap === kind ? null : kind });
+                }}
+              >
+                {GAP_LABELS[kind]} ({counts[kind]})
+              </button>
+            ))}
+          </div>
+        )}
         <span role="status">
           {items.length} of {timeline.items.length} notes
           {timeline.undated.length > 0 && (
@@ -145,7 +149,11 @@ export function Explore({ notes, relations, onOpen }: Props) {
           />
         )}
         {activeItem && (
-          <ExploreCard item={activeItem} links={links} gaps={gaps} />
+          <ExploreCard
+            item={activeItem}
+            links={links}
+            gaps={curating ? gaps : null}
+          />
         )}
       </div>
     </section>

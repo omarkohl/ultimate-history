@@ -1,18 +1,24 @@
 import argparse
 import json
 import os
+import secrets
 import shutil
 import subprocess
 import sys
 import tempfile
-from dataclasses import dataclass
+import threading
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import urlparse
 
 import uvicorn
 from brain_brew.utils import generate_anki_guid
 from fastapi import FastAPI
 
 from uh.api import build_api
+from uh.auth import Hosting, github_fetcher
+from uh.publish import Publisher
 from uh.store import Store
 
 DEFAULT_PORT = 8765
@@ -101,3 +107,85 @@ def serve(argv: list[str]) -> None:
     uvicorn.run(
         app, host=HOST, port=config.port, timeout_graceful_shutdown=GRACE_SECONDS
     )
+
+
+HOSTED_CLONE = "/data/repo"
+MIN_SECRET = 32
+UPSTREAM_CHECK_SECONDS = 300
+STOP_SECONDS = 30
+
+
+@dataclass(frozen=True)
+class HostedConfig:
+    hosting: Hosting
+    clone: Path
+    remote: str
+    branch: str
+    upstream: str
+    token: str = field(repr=False)
+    bind: str
+    port: int
+
+
+def hosted_config(env: Mapping[str, str]) -> HostedConfig:
+    def need(name: str, why: str) -> str:
+        return env.get(name) or sys.exit(f"{name} is not set: {why}")
+
+    public_url = need("UH_PUBLIC_URL", "the address of the site").rstrip("/")
+    parts = urlparse(public_url)
+    if parts.scheme not in ("http", "https") or not parts.netloc or parts.path:
+        sys.exit("UH_PUBLIC_URL must look like https://history.example.org")
+    client_id = env.get("UH_GITHUB_CLIENT_ID", "")
+    client_secret = session_secret = ""
+    if client_id:
+        client_secret = need("UH_GITHUB_CLIENT_SECRET", "login needs it")
+        session_secret = need("UH_SESSION_SECRET", "login needs it")
+        if len(session_secret) < MIN_SECRET:
+            sys.exit(f"UH_SESSION_SECRET needs at least {MIN_SECRET} characters")
+    editors = (e.strip().lower() for e in env.get("UH_EDITORS", "").split(","))
+    branch = env.get("UH_GIT_BRANCH") or "web-edits"
+    upstream = env.get("UH_GIT_UPSTREAM") or "main"
+    if branch == upstream:
+        sys.exit("UH_GIT_BRANCH must not be the upstream branch: edits need a review")
+    return HostedConfig(
+        hosting=Hosting(
+            public_url=public_url,
+            session_secret=session_secret or secrets.token_urlsafe(MIN_SECRET),
+            client_id=client_id,
+            editors=frozenset(e for e in editors if e),
+            fetch_user=github_fetcher(client_id, client_secret),
+        ),
+        clone=Path(env.get("UH_CLONE_DIR") or HOSTED_CLONE),
+        remote=need("UH_GIT_REMOTE", "the repository with the data"),
+        branch=branch,
+        upstream=upstream,
+        token=env.get("UH_GIT_TOKEN", ""),
+        bind=env.get("UH_BIND") or "0.0.0.0",
+        port=int(env.get("UH_PORT") or DEFAULT_PORT),
+    )
+
+
+def serve_hosted() -> None:
+    config = hosted_config(os.environ)
+    publisher = Publisher(
+        config.clone, config.remote, config.branch, config.upstream, config.token
+    )
+    publisher.prepare()
+    store = create_store(config.clone)
+    publisher.attach(store)
+    ui_dir = REPO_DIR / "web" / "dist"
+    app = build_api(store, config.port, ui_dir, config.hosting, publisher)
+    worker = threading.Thread(
+        target=publisher.run, args=(UPSTREAM_CHECK_SECONDS,), daemon=True
+    )
+    worker.start()
+    try:
+        uvicorn.run(
+            app,
+            host=config.bind,
+            port=config.port,
+            timeout_graceful_shutdown=GRACE_SECONDS,
+        )
+    finally:
+        publisher.stop()
+        worker.join(STOP_SECONDS)

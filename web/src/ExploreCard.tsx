@@ -4,7 +4,7 @@ import type { Link, TimelineItem } from "./lib/timeline";
 interface Props {
   item: TimelineItem;
   links: Link[];
-  gaps: Gaps;
+  gaps: Gaps | null;
 }
 
 export function ExploreCard({ item, links, gaps }: Props) {
@@ -21,7 +21,7 @@ export function ExploreCard({ item, links, gaps }: Props) {
           <span>
             {links.length} related{oneWay > 0 && `, ${String(oneWay)} one-way`}
           </span>
-          {[...(gaps.get(item.guid) ?? [])].map((kind) => (
+          {[...(gaps?.get(item.guid) ?? [])].map((kind) => (
             <span key={kind} className="gap-badge">
               {GAP_LABELS[kind]}
             </span>

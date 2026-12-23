@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Ultimate History",
-    "description": "Local API for the history deck data.",
+    "description": "API for the history deck data.",
     "version": "0.1.0"
   },
   "paths": {
@@ -831,6 +831,24 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/StatusOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/session": {
+      "get": {
+        "summary": "Session",
+        "operationId": "session_api_session_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionOut"
                 }
               }
             }
@@ -1954,6 +1972,41 @@
         ],
         "title": "ResultOut"
       },
+      "SessionOut": {
+        "properties": {
+          "hosted": {
+            "type": "boolean",
+            "title": "Hosted"
+          },
+          "can_edit": {
+            "type": "boolean",
+            "title": "Can Edit"
+          },
+          "can_login": {
+            "type": "boolean",
+            "title": "Can Login"
+          },
+          "user": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hosted",
+          "can_edit",
+          "can_login",
+          "user"
+        ],
+        "title": "SessionOut"
+      },
       "SetPicture": {
         "properties": {
           "op": {
@@ -2133,6 +2186,22 @@
                 "type": "null"
               }
             ]
+          },
+          "unpublished": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unpublished"
+          },
+          "merge_failed": {
+            "type": "boolean",
+            "title": "Merge Failed",
+            "default": false
           }
         },
         "type": "object",

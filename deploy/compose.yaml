@@ -1,0 +1,34 @@
+name: ultimate-history
+
+services:
+  app:
+    build: ..
+    env_file: hosted.env
+    volumes:
+      - data:/data
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  proxy:
+    image: caddy:2
+    environment:
+      UH_PUBLIC_URL: ${UH_PUBLIC_URL:?start with --env-file hosted.env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    depends_on:
+      - app
+    restart: unless-stopped
+
+volumes:
+  data:
+  certificates:

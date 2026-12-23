@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Development
 - Neo4j and its scripts removed; a local web app with an HTTP API replaces them
+- The web app can be hosted: visitors browse, listed GitHub users edit (docs/hosting.md)
 
 ## [0.4.0] - 2026-01-20
 

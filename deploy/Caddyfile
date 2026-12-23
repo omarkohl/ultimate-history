@@ -1,0 +1,4 @@
+{$UH_PUBLIC_URL} {
+	encode zstd gzip
+	reverse_proxy app:8765
+}

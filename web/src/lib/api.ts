@@ -1,6 +1,7 @@
 import type { components } from "./api-types";
 
 export type Status = components["schemas"]["StatusOut"];
+export type Session = components["schemas"]["SessionOut"];
 export type Snapshot = components["schemas"]["SnapshotOut"];
 export type Note = components["schemas"]["NoteOut"];
 export type Relation = components["schemas"]["RelationOut"];
@@ -38,6 +39,23 @@ export async function getStatus(
     throw new ApiError(response.status);
   }
   return (await response.json()) as Status;
+}
+
+export async function getSession(
+  fetchFn: typeof fetch = fetch,
+): Promise<Session> {
+  const response = await fetchFn("/api/session");
+  if (!response.ok) {
+    throw await failure(response);
+  }
+  return (await response.json()) as Session;
+}
+
+export async function postLogout(fetchFn: typeof fetch = fetch): Promise<void> {
+  const response = await fetchFn("/auth/logout", { method: "POST" });
+  if (!response.ok) {
+    throw await failure(response);
+  }
 }
 
 export async function getSnapshot(

@@ -40,9 +40,9 @@ LAYERS = (
     ),
     Layer("index", ("index",)),
     Layer("store", ("store",)),
-    Layer("sync", ("sync",)),
-    Layer("api", ("api", "middleware")),
-    Layer("adapters", ("cli",)),
+    Layer("sync", ("sync", "publish")),
+    Layer("api", ("api", "auth", "middleware")),
+    Layer("adapters", ("cli", "health")),
     Layer("root", ("app",)),
 )
 

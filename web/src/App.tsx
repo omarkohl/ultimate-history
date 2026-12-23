@@ -7,12 +7,14 @@ import {
   type CSSProperties,
 } from "react";
 import { useStore } from "zustand";
+import { Account } from "./Account";
 import { Graph } from "./Graph";
 import { Help } from "./Help";
 import { useExploring, useKeymap, useRouteNoteId } from "./hooks";
 import { Explore } from "./Explore";
 import { NoteDetail } from "./NoteDetail";
 import { NewNote } from "./NewNote";
+import { NoteView } from "./NoteView";
 import { NoteList } from "./NoteList";
 import { Palette } from "./Palette";
 import { Splitter } from "./Splitter";
@@ -24,6 +26,7 @@ import { buildGraph } from "./lib/graph";
 import { filterNotes, stepId } from "./lib/list";
 import { EXPLORE_HASH, noteHash } from "./lib/route";
 import type { PaletteAction, PaletteEntry } from "./lib/search";
+import { allows, sessionStore } from "./lib/session";
 import { statusStore } from "./lib/status";
 import { snapshotStore } from "./lib/store";
 import { panelStore } from "./panel-store";
@@ -63,6 +66,8 @@ export function App() {
   const byId = useStore(snapshotStore, (s) => s.byId);
   const byGuid = useStore(snapshotStore, (s) => s.byGuid);
   const byType = useStore(snapshotStore, (s) => s.byType);
+  const session = useStore(sessionStore, (s) => s.session);
+  const canEdit = session?.can_edit === true;
   const running = useStore(statusStore, (s) => s.running);
   const routeId = useRouteNoteId();
   const exploring = useExploring();
@@ -77,10 +82,23 @@ export function App() {
   const focusListNext = useRef(false);
 
   useEffect(() => {
-    const { load, startLive } = snapshotStore.getState();
-    void load();
-    return startLive();
+    void snapshotStore.getState().load();
+    void sessionStore.getState().load();
   }, []);
+  useEffect(
+    () => (canEdit ? snapshotStore.getState().startLive() : undefined),
+    [canEdit],
+  );
+  const visiting = session !== null && !canEdit;
+  useEffect(() => {
+    if (visiting && ["", "#", "#/"].includes(window.location.hash)) {
+      window.location.replace(EXPLORE_HASH);
+    }
+  }, [visiting]);
+  const allowed = useCallback(
+    (action: string) => session !== null && allows(session, action),
+    [session],
+  );
 
   const visible = useMemo(
     () => filterNotes(byType[type], { text, tag }),
@@ -159,7 +177,7 @@ export function App() {
         }
         return true;
       }
-      if (overlay !== null) {
+      if (overlay !== null || !allowed(action)) {
         return false;
       }
       if (exploring && !EXPLORE_ACTIONS.has(action)) {
@@ -217,9 +235,21 @@ export function App() {
       }
       return true;
     },
-    [exploring, go, overlay, routeId, showType, toggleExplore, type, visible],
+    [
+      allowed,
+      exploring,
+      go,
+      overlay,
+      routeId,
+      showType,
+      toggleExplore,
+      type,
+      visible,
+    ],
   );
   useKeymap(run);
+
+  const ready = status === "ready" && session !== null;
 
   const pick = (entry: PaletteEntry) => {
     setOverlay(null);
@@ -273,25 +303,32 @@ export function App() {
         >
           Explore
         </a>
-        <span>{snapshot ? `Revision ${String(snapshot.revision)}` : ""}</span>
-        <button
-          type="button"
-          aria-disabled={running !== null}
-          onClick={() => {
-            void statusStore.getState().run("sync");
-          }}
-        >
-          Sync
-        </button>
-        <button
-          type="button"
-          aria-disabled={running !== null}
-          onClick={() => {
-            void statusStore.getState().run("import-anki");
-          }}
-        >
-          Import Anki edits
-        </button>
+        <span>
+          {snapshot && canEdit ? `Revision ${String(snapshot.revision)}` : ""}
+        </span>
+        {allowed("sync") && (
+          <>
+            <button
+              type="button"
+              aria-disabled={running !== null}
+              onClick={() => {
+                void statusStore.getState().run("sync");
+              }}
+            >
+              Sync
+            </button>
+            <button
+              type="button"
+              aria-disabled={running !== null}
+              onClick={() => {
+                void statusStore.getState().run("import-anki");
+              }}
+            >
+              Import Anki edits
+            </button>
+          </>
+        )}
+        {session?.hosted && <Account session={session} />}
         <button
           type="button"
           onClick={() => {
@@ -314,17 +351,18 @@ export function App() {
           </button>
         </p>
       )}
-      {(status === "idle" || status === "loading") && <p>Loading...</p>}
-      {status === "ready" && exploring && (
+      {!ready && status !== "error" && <p>Loading...</p>}
+      {ready && exploring && (
         <main className="explore-main">
           <Explore
             notes={snapshot?.notes ?? []}
             relations={snapshot?.relations ?? []}
+            curating={canEdit}
             onOpen={go}
           />
         </main>
       )}
-      {status === "ready" && !exploring && (
+      {ready && !exploring && (
         <main
           style={
             {
@@ -361,7 +399,13 @@ export function App() {
           </section>
           <Splitter panel="list" label="Resize the list" side="left" />
           <section aria-label="Detail">
-            {creating !== null ? (
+            {!canEdit ? (
+              <NoteView
+                note={current}
+                relations={snapshot?.relations ?? []}
+                byGuid={byGuid}
+              />
+            ) : creating !== null ? (
               <NewNote
                 type={creating}
                 vocabulary={snapshot?.tags ?? []}
@@ -414,11 +458,11 @@ export function App() {
           {notice.text}
         </p>
       )}
-      <StatusBar />
+      {canEdit && <StatusBar />}
       {overlay === "palette" && (
         <Palette
           notes={snapshot?.notes ?? []}
-          actions={PALETTE_ACTIONS}
+          actions={PALETTE_ACTIONS.filter((a) => allowed(a.id))}
           onPick={pick}
           onClose={() => {
             setOverlay(null);
@@ -427,6 +471,7 @@ export function App() {
       )}
       {overlay === "help" && (
         <Help
+          allowed={allowed}
           onClose={() => {
             setOverlay(null);
           }}
