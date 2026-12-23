@@ -9,10 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Dates can be exact (`18 June 1815`) or have a month (`June 1815`); `c.` marks an estimated year, month or day
+- Exact dates for 200 persons and events
+- 59 relations, mainly for persons and events that had few; 210 more stored relations are on the cards
 - Date cards remind you that you choose the precision of your answer
 
 ### Changed
 - Each relation is important or not; the important ones are on the cards
+- Period tags follow a fixed rule (persons: from the age of 20); 24 notes changed
 
 ### Development
 - Neo4j and its scripts removed; a local web app with an HTTP API replaces them
