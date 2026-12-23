@@ -7,6 +7,7 @@ import {
   type NoteGraph,
 } from "./lib/graph";
 import { noteHash } from "./lib/route";
+import { Arrow } from "./Way";
 
 const IMPORTANT = "Important: on the Anki card";
 
@@ -20,30 +21,6 @@ const Star = () => (
     ★{" "}
   </span>
 );
-
-function OneWay({
-  from,
-  to,
-  left,
-}: {
-  from: string;
-  to: string;
-  left: boolean;
-}) {
-  return (
-    <span className="one-way" title={`One-way: ${from} → ${to}`}>
-      <svg viewBox="0 0 16 16" aria-hidden="true">
-        <path
-          d={
-            left
-              ? "M12 8H4M7.5 4.5 4 8l3.5 3.5"
-              : "M4 8h8M8.5 4.5 12 8l-3.5 3.5"
-          }
-        />
-      </svg>
-    </span>
-  );
-}
 
 export function Graph({ guid, graph }: Props) {
   const [selected, setSelected] = useState<string | null>(null);
@@ -177,16 +154,14 @@ export function Graph({ guid, graph }: Props) {
                 </span>
               )}
               {n.from === null && (
-                <OneWay
-                  from={center.label}
-                  to={n.label}
+                <Arrow
+                  title={`One-way: ${center.label} → ${n.label}`}
                   left={i < left.length}
                 />
               )}
               {n.to === null && (
-                <OneWay
-                  from={n.label}
-                  to={center.label}
+                <Arrow
+                  title={`One-way: ${n.label} → ${center.label}`}
                   left={i >= left.length}
                 />
               )}

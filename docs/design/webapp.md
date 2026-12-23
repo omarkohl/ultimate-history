@@ -373,6 +373,7 @@ v1 features:
 - Relations editor: autocomplete target, edit description. A group for persons and one for events, each with
   "★ 3 of 5" (the limit is per target type), important ones first. A star or the `a` key toggles `important`.
   "Also add reverse" toggle with its own description field (prefilled if B→A exists).
+  A row shows both descriptions, → and ←, and both can be edited there.
   A relation without a reverse shows it in its row: create the reverse, or keep it one-way. Incoming relations are
   listed only when they have no reverse, with the same actions.
 - Picture: drop a file, choose a file, or paste (`Ctrl+V`) an image on a person.

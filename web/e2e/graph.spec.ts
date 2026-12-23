@@ -163,13 +163,34 @@ test("a relation without a reverse offers the same from both notes", async ({
   await expect(
     relations.getByRole("button", { name: "Important: E2E Backlink Target" }),
   ).toBeFocused();
+  await expect(
+    relations.getByRole("button", {
+      name: "Edit description for E2E Backlink Target",
+    }),
+  ).toHaveText("taught them");
+  const back = relations.getByRole("button", {
+    name: "Edit description from E2E Backlink Target",
+  });
+  await expect(back).toHaveText("was their pupil");
+  await back.click();
+  await page.keyboard.press("End");
+  await page.keyboard.type(" in 1820");
+  await page.keyboard.press("Enter");
+  await expect(back).toHaveText("was their pupil in 1820");
+  await expect
+    .poll(() => dataFile("relation_extra.csv") + dataFile("person.csv"))
+    .toContain("was their pupil in 1820");
 
   await openThroughPalette(page, "E2E Backlink Target");
   await expect(
     relations.getByRole("button", {
       name: "Edit description for E2E Backlink Source",
     }),
-  ).toHaveText("was their pupil");
+  ).toHaveText("was their pupil in 1820");
   await expect(oneWayTitle).toHaveCount(0);
-  await expect(relations.getByText("taught them")).toHaveCount(0);
+  await expect(
+    relations.getByRole("button", {
+      name: "Edit description from E2E Backlink Source",
+    }),
+  ).toHaveText("taught them");
 });

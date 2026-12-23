@@ -882,6 +882,37 @@ textarea.raw {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.arrow {
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: var(--surface);
+  border: 1.5px solid var(--text-muted);
+  border-radius: 50%;
+}
+.arrow svg {
+  display: block;
+}
+.arrow path {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.way {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0 var(--space-2);
+  margin-top: 0.15rem;
+}
+.way .arrow {
+  margin-top: 0.15rem;
+}
+.way:has(input) .arrow {
+  margin-top: 0.5rem;
+}
 .reverse-draft {
   grid-area: 2 / 2 / auto / -1;
 }
@@ -1161,31 +1192,22 @@ footer p[role="alert"] {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
-.graph-node .one-way {
+.graph-node .arrow {
   position: absolute;
   top: 50%;
   right: -15px;
-  display: block;
-  width: 18px;
-  height: 18px;
-  background: var(--surface);
-  border: 1.5px solid var(--text-muted);
-  border-radius: 50%;
   transform: translateY(-50%);
 }
-.graph-node.on-right .one-way {
+.graph-node.on-right .arrow {
   right: auto;
   left: -15px;
 }
-.graph-node .one-way svg {
+.graph-node .arrow svg {
   position: static;
-  display: block;
 }
-.graph-node .one-way path {
+.graph-node .arrow path {
   stroke: var(--text);
   stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 .graph-node.is-selected,
 .graph-node:focus-visible {

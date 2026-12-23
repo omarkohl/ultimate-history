@@ -25,7 +25,8 @@ import {
 } from "./lib/relations";
 import type { createEditActions } from "./lib/edit-actions";
 import type { ApplyOutcome } from "./lib/store";
-import { plainText } from "./lib/text";
+import { plainText, titleOf } from "./lib/text";
+import { Way } from "./Way";
 
 type Actions = ReturnType<typeof createEditActions>;
 
@@ -64,6 +65,26 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
   };
 
   const messagesOf = (key: string) => (errors[key] ?? []).map((e) => e.message);
+  const here = plainText(titleOf(note));
+  const describe = (r: Relation, key: string) => {
+    const outgoing = r.source_guid === note.guid;
+    return (
+      <Description
+        here={here}
+        other={plainText(outgoing ? r.target_title : r.source_title)}
+        direction={outgoing ? "to" : "from"}
+        value={r.description}
+        onSave={async (text) =>
+          (
+            await report(
+              key,
+              actions.setRelation(r.source_guid, r.target_guid, text, {}),
+            )
+          ).ok
+        }
+      />
+    );
+  };
   const missingReverse = (r: Relation, key: string) => {
     const outgoing = r.source_guid === note.guid;
     const other = outgoing ? r.target_guid : r.source_guid;
@@ -75,6 +96,7 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
     }
     return (
       <MissingReverse
+        here={here}
         title={plainText(outgoing ? r.target_title : r.source_title)}
         direction={outgoing ? "from" : "to"}
         oneWay={r.one_way}
@@ -102,36 +124,38 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
       />
     );
   };
-  const row = (r: Relation) => (
-    <RelationRow
-      key={r.target_guid}
-      relation={r}
-      errors={messagesOf(`row:${r.target_guid}`)}
-      reverse={missingReverse(r, `row:${r.target_guid}`)}
-      onToggle={() => {
-        keepFocus.current = r.target_guid;
-        void report(
-          `row:${r.target_guid}`,
-          actions.toggleAnki(r.source_guid, r.target_guid),
-        );
-      }}
-      onDescription={async (description) =>
-        (
-          await report(
+  const row = (r: Relation) => {
+    const back = reverseOf(relations, note.guid, r.target_guid);
+    return (
+      <RelationRow
+        key={r.target_guid}
+        relation={r}
+        errors={messagesOf(`row:${r.target_guid}`)}
+        hasBack={back !== undefined}
+        descriptions={
+          <>
+            {describe(r, `row:${r.target_guid}`)}
+            {back && describe(back, `row:${r.target_guid}`)}
+          </>
+        }
+        reverse={missingReverse(r, `row:${r.target_guid}`)}
+        onToggle={() => {
+          keepFocus.current = r.target_guid;
+          void report(
             `row:${r.target_guid}`,
-            actions.setRelation(r.source_guid, r.target_guid, description, {}),
-          )
-        ).ok
-      }
-      onRemove={() => {
-        keepFocus.current = null;
-        void report(
-          `row:${r.target_guid}`,
-          actions.removeRelation(r.source_guid, r.target_guid),
-        ).then(() => addInput.current?.focus());
-      }}
-    />
-  );
+            actions.toggleAnki(r.source_guid, r.target_guid),
+          );
+        }}
+        onRemove={() => {
+          keepFocus.current = null;
+          void report(
+            `row:${r.target_guid}`,
+            actions.removeRelation(r.source_guid, r.target_guid),
+          ).then(() => addInput.current?.focus());
+        }}
+      />
+    );
+  };
   const placed = new Set([
     "add",
     ...groups.outgoing.flatMap((g) =>
@@ -179,12 +203,10 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
         <RelationList key={g.type} group={g} incoming>
           {g.relations.map((r) => (
             <li key={r.source_guid}>
-              <span className="lead" aria-hidden="true">
-                ←
-              </span>
+              <span className="lead" />
               <div>
                 <a href={noteHash(r.source_id)}>{plainText(r.source_title)}</a>
-                <p>{r.description || "(no description)"}</p>
+                {describe(r, `reverse:${r.source_guid}`)}
               </div>
               {missingReverse(r, `reverse:${r.source_guid}`)}
               <Errors messages={messagesOf(`reverse:${r.source_guid}`)} />
@@ -197,6 +219,7 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
 }
 
 interface MissingReverseProps {
+  here: string;
   title: string;
   direction: "to" | "from";
   oneWay: boolean;
@@ -206,6 +229,7 @@ interface MissingReverseProps {
 
 /** A chip is a state, a button is an action. */
 function MissingReverse({
+  here,
   title,
   direction,
   oneWay,
@@ -233,15 +257,17 @@ function MissingReverse({
   if (open) {
     return (
       <div className="reverse-draft">
-        <DescriptionInput
-          label={`Description of the reverse ${direction} ${title}`}
-          placeholder="Reverse description"
-          initial=""
-          onSave={onCreate}
-          onClose={() => {
-            setOpen(false);
-          }}
-        />
+        <Way here={here} other={title} direction={direction}>
+          <DescriptionInput
+            label={`Description of the reverse ${direction} ${title}`}
+            placeholder="Reverse description"
+            initial=""
+            onSave={onCreate}
+            onClose={() => {
+              setOpen(false);
+            }}
+          />
+        </Way>
       </div>
     );
   }
@@ -329,24 +355,70 @@ function DescriptionInput({
   );
 }
 
+interface DescriptionProps {
+  here: string;
+  other: string;
+  direction: "to" | "from";
+  value: string;
+  onSave: (description: string) => Promise<boolean>;
+}
+
+function Description({
+  here,
+  other,
+  direction,
+  value,
+  onSave,
+}: DescriptionProps) {
+  const [editing, setEditing] = useState(false);
+  const name = `${direction === "to" ? "for" : "from"} ${other}`;
+  return (
+    <Way here={here} other={other} direction={direction}>
+      {editing ? (
+        <DescriptionInput
+          label={`Description ${name}`}
+          initial={value}
+          onSave={async (text) => text === value || (await onSave(text))}
+          onClose={() => {
+            setEditing(false);
+          }}
+        />
+      ) : (
+        <button
+          type="button"
+          className="field-value inline"
+          data-edit="description"
+          aria-label={`Edit description ${name}`}
+          onClick={() => {
+            setEditing(true);
+          }}
+        >
+          {value || "(no description)"}
+        </button>
+      )}
+    </Way>
+  );
+}
+
 interface RowProps {
   relation: Relation;
   errors: string[];
+  hasBack: boolean;
+  descriptions: ReactNode;
   reverse: ReactNode;
   onToggle: () => void;
-  onDescription: (description: string) => Promise<boolean>;
   onRemove: () => void;
 }
 
 function RelationRow({
   relation,
   errors,
+  hasBack,
+  descriptions,
   reverse,
   onToggle,
-  onDescription,
   onRemove,
 }: RowProps) {
-  const [editing, setEditing] = useState(false);
   const title = plainText(relation.target_title);
   return (
     <li data-relation={relation.target_guid}>
@@ -361,36 +433,17 @@ function RelationRow({
       </button>
       <div>
         <a href={noteHash(relation.target_id)}>{title}</a>
-        {editing ? (
-          <DescriptionInput
-            label={`Description for ${title}`}
-            initial={relation.description}
-            onSave={async (text) =>
-              text === relation.description || (await onDescription(text))
-            }
-            onClose={() => {
-              setEditing(false);
-            }}
-          />
-        ) : (
-          <button
-            type="button"
-            className="field-value inline"
-            data-edit="description"
-            aria-label={`Edit description for ${title}`}
-            onClick={() => {
-              setEditing(true);
-            }}
-          >
-            {relation.description || "(no description)"}
-          </button>
-        )}
+        {descriptions}
       </div>
       {reverse}
       <button
         type="button"
         className="quiet"
-        title="Remove this relation"
+        title={
+          hasBack
+            ? "Remove the relation → from this note; the relation ← stays"
+            : "Remove this relation"
+        }
         aria-label={`Remove relation to ${title}`}
         onClick={onRemove}
       >

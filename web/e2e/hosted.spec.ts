@@ -25,6 +25,9 @@ test("a visitor browses the site and cannot edit", async ({ page }) => {
     exact: true,
   });
   await expect(related.getByRole("link").first()).toBeVisible();
+  for (const way of [/^Otto von Bismarck → /, / → Otto von Bismarck$/]) {
+    await expect(related.getByRole("img", { name: way }).first()).toBeVisible();
+  }
   await expect(
     page.getByRole("complementary", { name: "Graph" }),
   ).toBeVisible();

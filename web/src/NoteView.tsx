@@ -1,8 +1,9 @@
 import { Html } from "./Html";
 import type { Note, Relation } from "./lib/api";
 import { editFields, fieldLabel, fieldValue } from "./lib/editor";
-import { relationGroups } from "./lib/relations";
+import { relationGroups, reverseOf } from "./lib/relations";
 import { RelationList } from "./RelationList";
+import { Way } from "./Way";
 import { noteHash } from "./lib/route";
 import { plainText, titleOf, withoutCloze } from "./lib/text";
 
@@ -18,6 +19,21 @@ export function NoteView({ note, relations, byGuid }: Props) {
     return <p>Select a note.</p>;
   }
   const groups = relationGroups(relations, byGuid, note.guid);
+  const way = (r: Relation | undefined) => {
+    if (!r) {
+      return null;
+    }
+    const to = r.source_guid === note.guid;
+    return (
+      <Way
+        here={plainText(to ? r.source_title : r.target_title)}
+        other={plainText(to ? r.target_title : r.source_title)}
+        direction={to ? "to" : "from"}
+      >
+        <p>{plainText(r.description)}</p>
+      </Way>
+    );
+  };
   return (
     <article>
       <h2>{titleOf(note)}</h2>
@@ -66,7 +82,8 @@ export function NoteView({ note, relations, byGuid }: Props) {
                   <a href={noteHash(r.target_id)}>
                     {plainText(r.target_title)}
                   </a>
-                  <p>{plainText(r.description)}</p>
+                  {way(r)}
+                  {way(reverseOf(relations, note.guid, r.target_guid))}
                 </div>
               </li>
             ))}
@@ -77,14 +94,12 @@ export function NoteView({ note, relations, byGuid }: Props) {
           <RelationList key={g.type} group={g} incoming>
             {g.relations.map((r) => (
               <li key={r.source_guid}>
-                <span className="lead" aria-hidden="true">
-                  ←
-                </span>
+                <span className="lead" />
                 <div>
                   <a href={noteHash(r.source_id)}>
                     {plainText(r.source_title)}
                   </a>
-                  <p>{plainText(r.description)}</p>
+                  {way(r)}
                 </div>
               </li>
             ))}

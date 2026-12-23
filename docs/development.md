@@ -75,8 +75,9 @@ relation row, the tags, the picture, the dialog, or below the Sync button. A ref
 first wrong field. Only undo has no place of its own; it uses the notice.
 
 Relations (`Relations.tsx`, `lib/relations.ts`): one group for persons and one for events, each with its
-number; important relations come first. A star (or `a` on a focused row) toggles `important`, the
-description edits in place, `r` focuses the add form (target with autocomplete, description, "Also add
+number; important relations come first. A row has the description of each direction, with the round arrow of the
+graph (`Way.tsx`): → from the open note, ← back to it. A star (or `a` on a focused row) toggles `important`, the
+descriptions edit in place, `r` focuses the add form (target with autocomplete, description, "Also add
 reverse"). A relation without a reverse offers "Create reverse" (asks for the description) or "Keep one-way" (no
 reverse needed, `one_way`); the latter is then shown as a chip. "One-way from other notes" lists the incoming relations
 without a reverse, with the same choices; an incoming relation with a reverse is not listed. The error of a relation save is in its row. Saves of tags and
