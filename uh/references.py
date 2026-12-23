@@ -1,5 +1,6 @@
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 
 
 @dataclass(frozen=True)
@@ -15,6 +16,8 @@ def _dated(text: str) -> bool:
     return bool(parens) and bool(re.search(r"\d", parens[-1]))
 
 
+# Each save checks and writes all relations again, nearly all unchanged.
+@lru_cache(maxsize=16384)
 def parse_reference(value: str) -> Reference:
     value = value.strip()
     if not value:

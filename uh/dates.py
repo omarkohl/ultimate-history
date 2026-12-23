@@ -1,5 +1,6 @@
 import re
 from dataclasses import dataclass, replace
+from functools import lru_cache
 
 _MONTH_DAYS = {
     "January": 31,
@@ -32,6 +33,7 @@ class _Date:
     estimated: bool
 
 
+@lru_cache(maxsize=4096)
 def _parse(raw: str) -> _Date:
     m = _DATE.fullmatch(raw)
     day = int(m.group(2)) if m and m.group(2) else None
@@ -48,6 +50,7 @@ def year_of(raw: str) -> int | None:
     return None if raw == "" else _parse(raw).year
 
 
+@lru_cache(maxsize=4096)
 def short_date(raw: str) -> str:
     """The date without day and month, as relations show it."""
     try:
