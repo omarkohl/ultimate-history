@@ -11,10 +11,15 @@ import {
 import {
   anchorAt,
   axisSize,
+  BUCKET_YEARS,
   emptyPeriods,
+  formatPeriod,
+  periodBetween,
   px,
   ticks,
+  yearAt,
   type Axis,
+  type Period,
   type Pos,
 } from "./lib/axis";
 import { exploreStore } from "./lib/explore";
@@ -26,6 +31,7 @@ import {
   layoutScale,
   neighborItem,
   packRows,
+  periodScale,
   type Link,
   type Timeline,
   type TimelineItem,
@@ -83,13 +89,69 @@ interface AxisProps {
   axis: Axis;
   scale: number;
   items: TimelineItem[];
+  filtered: boolean;
+  period: Period | null;
+  onPeriod: (period: Period | null) => void;
 }
 
-function AxisHeader({ axis, scale, items }: AxisProps) {
+function AxisHeader({
+  axis,
+  scale,
+  items,
+  filtered,
+  period,
+  onPeriod,
+}: AxisProps) {
+  const [drag, setDrag] = useState<{
+    x: number;
+    at: number;
+    to: number;
+  } | null>(null);
+  const yearOfEvent = (e: React.PointerEvent) =>
+    yearAt(
+      axis,
+      e.clientX - e.currentTarget.getBoundingClientRect().left,
+      scale,
+    );
+  const shown = drag ? periodBetween(drag.at, drag.to, scale) : period;
   const buckets = useMemo(() => density(items, axis), [items, axis]);
   const most = Math.max(1, ...buckets.map((b) => b.count));
   return (
-    <div className="tl-axis" style={{ height: HEADER }}>
+    <div
+      className="tl-axis"
+      role="group"
+      aria-label="Select a period"
+      title="Click a bar or drag over the years to show only that period"
+      style={{ height: HEADER }}
+      onPointerDown={(e) => {
+        e.stopPropagation();
+        if (e.button === 0) {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          const at = yearOfEvent(e);
+          setDrag({ x: e.clientX, at, to: at });
+        }
+      }}
+      onPointerMove={(e) => {
+        if (drag) {
+          const moved =
+            drag.to !== drag.at || Math.abs(e.clientX - drag.x) > DRAG_PX;
+          setDrag({ ...drag, to: moved ? yearOfEvent(e) : drag.at });
+        }
+      }}
+      onPointerUp={() => {
+        if (drag && shown) {
+          const again =
+            drag.to === drag.at &&
+            shown.from === period?.from &&
+            shown.to === period.to;
+          onPeriod(again ? null : shown);
+        }
+        setDrag(null);
+      }}
+      onPointerCancel={() => {
+        setDrag(null);
+      }}
+    >
       {ticks(axis, scale).map((t) => (
         <span key={t.year} className="tl-tick" style={placed(t.at, t.at)}>
           {t.label}
@@ -98,14 +160,22 @@ function AxisHeader({ axis, scale, items }: AxisProps) {
       {buckets.map((b) => (
         <span
           key={b.year}
-          className={`tl-bucket${b.thin ? " is-thin" : ""}`}
+          className={`tl-bucket${b.thin && !filtered ? " is-thin" : ""}`}
           style={{
             ...placed(b.start, b.end),
             height: 2 + (DENSITY_PX * b.count) / most,
           }}
-          title={`${String(b.year)}–${String(b.year + 24)}: ${String(b.count)} notes`}
+          title={`${formatPeriod({ from: b.year, to: b.year + BUCKET_YEARS })}: ${String(b.count)} notes. Click to show only these years, drag to select more.`}
         />
       ))}
+      {shown && (
+        <span
+          className="tl-period"
+          style={placed(axis.position(shown.from), axis.position(shown.to))}
+        >
+          <span>{formatPeriod(shown)}</span>
+        </span>
+      )}
     </div>
   );
 }
@@ -171,19 +241,26 @@ const guidAt = (target: EventTarget) =>
 interface Props {
   timeline: Timeline;
   items: TimelineItem[];
+  /** The notes that match without the period, for the density bars. */
+  anyPeriod: TimelineItem[];
   active: string | null;
   related: Map<string, Link>;
   onActive: (guid: string | null) => void;
   onOpen: (guid: string) => void;
+  period: Period | null;
+  onPeriod: (period: Period | null) => void;
 }
 
 export function ExploreTimeline({
   timeline,
   items,
+  anyPeriod,
   active,
   related,
   onActive,
   onOpen,
+  period,
+  onPeriod,
 }: Props) {
   const { axis } = timeline;
   const scroller = useRef<HTMLDivElement>(null);
@@ -229,7 +306,15 @@ export function ExploreTimeline({
 
   const fitAll = () => {
     const el = scroller.current;
-    if (el) {
+    if (el && period) {
+      const next = periodScale(axis, period, el.clientWidth);
+      const at = axis.position(period.from);
+      anchor.current = { at, x: el.clientWidth * 0.05 };
+      if (next === scale) {
+        el.scrollLeft = px(at, scale) - anchor.current.x;
+      }
+      setScale(next);
+    } else if (el) {
       anchor.current = { at: { u: 0, c: 0 }, x: 0 };
       setScale(fitScale(axis, el.clientWidth));
     }
@@ -289,6 +374,30 @@ export function ExploreTimeline({
       el.scrollTop += to - from;
     }
   }, [layout, active]);
+
+  const shownItems = useRef(items);
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    const first = items[0];
+    if (!el || !first || shownItems.current === items) {
+      return;
+    }
+    shownItems.current = items;
+    const k = rendered.current;
+    const inView = (i: TimelineItem) => {
+      const top = (layout.tops.get(i.guid) ?? 0) - el.scrollTop;
+      return (
+        px(i.to, k) + labelWidth(i) > el.scrollLeft &&
+        px(i.from, k) < el.scrollLeft + el.clientWidth &&
+        top > HEADER - ROW &&
+        top < el.clientHeight
+      );
+    };
+    if (!items.some(inView)) {
+      el.scrollLeft = px(first.from, k) - el.clientWidth / 4;
+      el.scrollTop = (layout.tops.get(first.guid) ?? 0) - el.clientHeight / 3;
+    }
+  }, [items, layout]);
 
   const remember = () => {
     const el = scroller.current;
@@ -444,7 +553,23 @@ export function ExploreTimeline({
             } as CSSProperties
           }
         >
-          <AxisHeader axis={axis} scale={scale} items={items} />
+          <AxisHeader
+            axis={axis}
+            scale={scale}
+            items={anyPeriod}
+            filtered={anyPeriod.length < timeline.items.length}
+            period={period}
+            onPeriod={onPeriod}
+          />
+          {period && (
+            <span
+              className="tl-band"
+              style={placed(
+                axis.position(period.from),
+                axis.position(period.to),
+              )}
+            />
+          )}
           <Periods axis={axis} />
           {layout.headings.map((h) => (
             <h3 key={h.label} className="tl-heading" style={{ top: h.top }}>
@@ -488,7 +613,15 @@ export function ExploreTimeline({
         >
           −
         </button>
-        <button type="button" title="Show all years (0)" onClick={fitAll}>
+        <button
+          type="button"
+          title={
+            period
+              ? `Fit ${formatPeriod(period)} to the window (0)`
+              : "Show all years (0)"
+          }
+          onClick={fitAll}
+        >
           Fit
         </button>
         <button

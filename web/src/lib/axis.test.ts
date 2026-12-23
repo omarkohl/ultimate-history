@@ -4,9 +4,12 @@ import {
   axisSize,
   buildAxis,
   emptyPeriods,
+  formatPeriod,
   formatYear,
+  periodBetween,
   px,
   ticks,
+  yearAt,
   yearOf,
 } from "./axis";
 
@@ -147,5 +150,41 @@ describe("formatYear", () => {
     [-7_000_000, "7M BCE"],
   ])("writes %d", (year, label) => {
     expect(formatYear(year)).toBe(label);
+  });
+});
+
+describe("yearAt", () => {
+  const axis = buildAxis([
+    { start: -500, end: -400 },
+    { start: 1500, end: 1900 },
+  ]);
+
+  it("is the inverse of the place of a year, also between the segments", () => {
+    for (const year of [-500, -450, -400, 0, 1000, 1500, 1789, 1900]) {
+      expect(yearAt(axis, px(axis.position(year), 3), 3)).toBeCloseTo(year, 6);
+    }
+  });
+
+  it("stays on the axis", () => {
+    expect(yearAt(axis, -50, 3)).toBe(-500);
+    expect(yearAt(axis, 1e6, 3)).toBe(1900);
+  });
+});
+
+describe("periodBetween", () => {
+  it("takes the whole bar of the density for a click", () => {
+    expect(periodBetween(1812, 1812, 5)).toEqual({ from: 1800, to: 1825 });
+    expect(periodBetween(-3, -3, 5)).toEqual({ from: -25, to: 0 });
+  });
+
+  it("snaps a drag to the marks, in both directions", () => {
+    expect(periodBetween(1812, 1861, 5)).toEqual({ from: 1800, to: 1875 });
+    expect(periodBetween(1861, 1812, 5)).toEqual({ from: 1800, to: 1875 });
+    expect(periodBetween(1812.4, 1816.2, 30)).toEqual({ from: 1812, to: 1818 });
+  });
+
+  it("is named by its first and last year", () => {
+    expect(formatPeriod({ from: 1800, to: 1825 })).toBe("1800–1824");
+    expect(formatPeriod({ from: -25, to: 25 })).toBe("25 BCE–24");
   });
 });

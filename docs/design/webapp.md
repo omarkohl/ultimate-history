@@ -365,7 +365,8 @@ URLs: `#/note/<id>`, so browser back/forward work.
 v1 features:
 
 - Command palette (`Ctrl+K`): fuzzy jump to any note, and all actions.
-- List per type with tag/text filter, sorted like the CSV.
+- List per type, sorted like the CSV. One search field for names and tags, a menu to select several tags.
+  An active filter is always visible, with the number of hidden notes.
 - Detail editor: fields show as rendered HTML. Inline edit as simple text (line breaks, `*italic*`,
   `**bold**`, Markdown links) or as raw HTML, with a preview. No WYSIWYG editor: browsers rewrite the
   HTML (`<div>`, `&nbsp;`), so a small edit would change unrelated parts of the CSV cell.

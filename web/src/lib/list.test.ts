@@ -26,12 +26,17 @@ function note(over: Partial<Note>): Note {
 }
 
 const notes = [
-  note({ id: "a", type: "person", name: "Napoleon", tags: ["Europe::France"] }),
+  note({
+    id: "a",
+    type: "person",
+    name: "Napoleon",
+    tags: ["UH::Region::Europe::France"],
+  }),
   note({
     id: "b",
     type: "event",
     name: "Battle of Waterloo",
-    tags: ["Europe"],
+    tags: ["UH::Region::Europe", "UH::Period::19th"],
   }),
   note({
     id: "c",
@@ -39,7 +44,12 @@ const notes = [
     question: "Who won Waterloo?",
     answer: "Allies",
   }),
-  note({ id: "d", type: "person", name: "Wellington", tags: ["Europe::UK"] }),
+  note({
+    id: "d",
+    type: "person",
+    name: "Wellington",
+    tags: ["UH::Region::Europe::UK"],
+  }),
 ];
 
 const ids = (ns: Note[]) => ns.map((n) => n.id);
@@ -59,13 +69,23 @@ describe("filterNotes", () => {
   });
 
   it("matches a tag and its child tags", () => {
-    expect(ids(filterNotes(notes, { tag: "Europe" }))).toEqual(["a", "b", "d"]);
-    expect(ids(filterNotes(notes, { tag: "Europe::France" }))).toEqual(["a"]);
-    expect(ids(filterNotes(notes, { tag: "Eur" }))).toEqual([]);
+    const tagged = (...tags: string[]) => ids(filterNotes(notes, { tags }));
+    expect(tagged("UH::Region::Europe")).toEqual(["a", "b", "d"]);
+    expect(tagged("UH::Region::Europe::France")).toEqual(["a"]);
+    expect(tagged("UH::Region::Eur")).toEqual([]);
+  });
+
+  it("takes any tag of one category, but every category", () => {
+    const tagged = (...tags: string[]) => ids(filterNotes(notes, { tags }));
+    const uk = "UH::Region::Europe::UK";
+    expect(tagged("UH::Region::Europe::France", uk)).toEqual(["a", "d"]);
+    expect(tagged("UH::Region::Europe", "UH::Period::19th")).toEqual(["b"]);
+    expect(tagged(uk, "UH::Period::19th")).toEqual([]);
   });
 
   it("combines filters", () => {
-    const f = { type: "person", tag: "Europe::UK", text: "well" } as const;
+    const tags = ["UH::Region::Europe::UK"];
+    const f = { type: "person", tags, text: "well" } as const;
     expect(ids(filterNotes(notes, f))).toEqual(["d"]);
   });
 });

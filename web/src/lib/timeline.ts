@@ -1,9 +1,17 @@
 import type { Note, Relation } from "./api";
 import { plainText } from "./text";
-import { axisSize, buildAxis, px, yearOf, type Axis, type Pos } from "./axis";
+import {
+  axisSize,
+  BUCKET_YEARS,
+  buildAxis,
+  px,
+  yearOf,
+  type Axis,
+  type Period,
+  type Pos,
+} from "./axis";
 
 const ROW_GAP_PX = 6;
-const BUCKET_YEARS = 25;
 const THIN_COUNT = 2;
 const MAX_SCALE = 40;
 
@@ -145,6 +153,10 @@ export function packRows(
   return { rows, count: ends.length };
 }
 
+export function inPeriod(item: TimelineItem, { from, to }: Period): boolean {
+  return item.start < to && (item.end ?? item.start) >= from;
+}
+
 export function density(items: TimelineItem[], axis: Axis): Bucket[] {
   return axis.segments.flatMap((s) => {
     const buckets: Bucket[] = [];
@@ -154,8 +166,8 @@ export function density(items: TimelineItem[], axis: Axis): Bucket[] {
     const first = Math.floor(s.from / BUCKET_YEARS) * BUCKET_YEARS;
     for (let year = first; year <= s.to; year += BUCKET_YEARS) {
       const next = year + BUCKET_YEARS;
-      const count = items.filter(
-        (i) => i.start < next && (i.end ?? i.start) >= year,
+      const count = items.filter((i) =>
+        inPeriod(i, { from: year, to: next }),
       ).length;
       buckets.push({
         year,
@@ -175,6 +187,19 @@ export function fitScale(axis: Axis, width: number): number {
   return years === 0
     ? MAX_SCALE
     : Math.min(Math.max((width - fixed) / years, 0.2), MAX_SCALE);
+}
+
+/** The scale at which the period fills most of the width. */
+export function periodScale(axis: Axis, period: Period, width: number): number {
+  const from = axis.position(period.from);
+  const to = axis.position(period.to);
+  const years = to.u - from.u;
+  return years <= 0
+    ? MAX_SCALE
+    : Math.min(
+        Math.max((width * 0.9 - (to.c - from.c)) / years, 0.2),
+        MAX_SCALE,
+      );
 }
 
 export function clampScale(scale: number, min: number): number {

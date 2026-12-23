@@ -8,6 +8,8 @@ import {
 } from "react";
 import { useStore } from "zustand";
 import { Account } from "./Account";
+import { FilterBox } from "./FilterBox";
+import { chipsOf, FilterStatus } from "./FilterStatus";
 import { Graph } from "./Graph";
 import { Help } from "./Help";
 import { useExploring, useKeymap, useRouteNoteId } from "./hooks";
@@ -21,14 +23,15 @@ import { Splitter } from "./Splitter";
 import { StatusBar } from "./StatusBar";
 import type { NoteType } from "./lib/api";
 import { actionNoteType, isAction, type Action } from "./lib/keymap";
-import { exploreStore } from "./lib/explore";
+import { exploreStore, isExploreFiltered } from "./lib/explore";
 import { buildGraph } from "./lib/graph";
-import { filterNotes, stepId } from "./lib/list";
+import { filterNotes, isFiltered, NO_FILTER, stepId } from "./lib/list";
 import { EXPLORE_HASH, noteHash } from "./lib/route";
 import type { PaletteAction, PaletteEntry } from "./lib/search";
 import { allows, sessionStore } from "./lib/session";
 import { statusStore } from "./lib/status";
 import { snapshotStore } from "./lib/store";
+import { tagGroups } from "./lib/tags";
 import { titleOf } from "./lib/text";
 import { panelStore } from "./panel-store";
 
@@ -75,8 +78,7 @@ export function App() {
   const listWidth = useStore(panelStore, (s) => s.list);
   const graphWidth = useStore(panelStore, (s) => s.graph);
   const [type, setType] = useState<NoteType>("person");
-  const [text, setText] = useState("");
-  const [tag, setTag] = useState("");
+  const [filter, setFilter] = useState(NO_FILTER);
   const [creating, setCreating] = useState<NoteType | null>(null);
   const [overlay, setOverlay] = useState<"palette" | "help" | null>(null);
   const [notice, setNotice] = useState({ text: "", n: 0 });
@@ -102,9 +104,19 @@ export function App() {
   );
 
   const visible = useMemo(
-    () => filterNotes(byType[type], { text, tag }),
-    [byType, type, text, tag],
+    () => filterNotes(byType[type], filter),
+    [byType, type, filter],
   );
+  const filtered = isFiltered(filter);
+  const exploreFiltered = useStore(exploreStore, (s) =>
+    isExploreFiltered(s.filter),
+  );
+  const tabCount = (t: NoteType) => {
+    const all = String(byType[t].length);
+    return filtered
+      ? `${String(filterNotes(byType[t], filter).length)} of ${all}`
+      : all;
+  };
   const current = routeId === null ? null : (byId.get(routeId) ?? null);
   const context = exploring
     ? "Explore"
@@ -145,10 +157,7 @@ export function App() {
     () => buildGraph(snapshot?.notes ?? [], snapshot?.relations ?? []),
     [snapshot],
   );
-  const tags = useMemo(
-    () => [...new Set(byType[type].flatMap((n) => n.tags))].sort(),
-    [byType, type],
-  );
+  const tags = useMemo(() => tagGroups(byType[type]), [byType, type]);
 
   const go = useCallback((id: string | null) => {
     if (id !== null) {
@@ -302,7 +311,7 @@ export function App() {
                 showType(t.type);
               }}
             >
-              {i + 1} {t.label} ({byType[t.type].length})
+              {i + 1} {t.label} ({tabCount(t.type)})
             </button>
           ))}
         </nav>
@@ -317,6 +326,11 @@ export function App() {
           }}
         >
           Explore
+          {exploreFiltered && (
+            <small className="filter-mark" title="A filter hides notes there">
+              filtered
+            </small>
+          )}
         </a>
         <span>
           {snapshot && canEdit ? `Revision ${String(snapshot.revision)}` : ""}
@@ -387,29 +401,24 @@ export function App() {
           }
         >
           <section aria-label="List">
-            <input
-              data-filter
-              aria-label="Filter text"
-              placeholder="Filter (/)"
-              value={text}
-              onChange={(e) => {
-                setText(e.target.value);
-              }}
-            />
-            <input
-              aria-label="Filter tag"
-              placeholder="Tag"
-              list="tags"
-              value={tag}
-              onChange={(e) => {
-                setTag(e.target.value);
-              }}
-            />
-            <datalist id="tags">
-              {tags.map((t) => (
-                <option key={t} value={t} />
-              ))}
-            </datalist>
+            <div className="list-head">
+              <FilterBox
+                filter={filter}
+                groups={tags}
+                shown={visible.length}
+                onChange={setFilter}
+              />
+              {filtered && (
+                <FilterStatus
+                  shown={visible.length}
+                  total={byType[type].length}
+                  chips={chipsOf(filter, setFilter)}
+                  onClear={() => {
+                    setFilter(NO_FILTER);
+                  }}
+                />
+              )}
+            </div>
             <NoteList notes={visible} currentId={routeId} />
           </section>
           <Splitter panel="list" label="Resize the list" side="left" />

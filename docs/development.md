@@ -91,13 +91,20 @@ descriptions, click to open it. Keys: `g`, arrows, `Enter`. The middle stays in 
 Drag the borders of the list and the graph to resize them (keys on the focused border: left, right,
 `Home`, `End`; `Enter` or a double-click resets). `lib/panels.ts` keeps the widths in the browser.
 
+Filters (`FilterBox.tsx`, `FilterStatus.tsx`, `lib/tags.ts`): the list and the time axis have the same box. The
+search field filters by name and suggests tags; the "Tags" menu selects several. Both write the same filter.
+Tags of one category are alternatives, each category must match. While a filter hides notes, a bar says
+how many, with one chip for each filter; the type buttons and the Explore link show it too.
+
 Explore (`v` or "Explore", `#/explore`): the persons and events on a time axis. `Explore.tsx` holds the
 filters, the data gaps (`lib/gaps.ts`), the relations of the active note and the info card;
 `ExploreTimeline.tsx` draws the axis. `lib/explore.ts` keeps filters and
 position during a trip to the editor. `lib/axis.ts` maps years to places: a period of more than 150
 years without notes gets a fixed width. `lib/timeline.ts` packs the rows. Only CSS
 (`--k`) computes the item positions, so a zoom step does not render the items again. Keys there:
-arrows, `Home`, `End`, `+`, `-`, `0` (all years), `Enter` (editor); `Ctrl`+wheel zooms, drag pans.
+arrows, `Home`, `End`, `+`, `-`, `0` (all years, or the selected period), `Enter` (editor); `Ctrl`+wheel zooms, drag pans.
+A click on a bar of the time bar or a drag over it selects a period (again: all years); notes that were there for a
+part of it stay.
 
 Undo (`u`): the store keeps a stack of the `inverse` changesets of successful changes (edits,
 relations, pictures; not dry runs or undo itself). `u` waits for pending saves, then sends the

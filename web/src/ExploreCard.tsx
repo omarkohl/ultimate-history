@@ -4,10 +4,12 @@ import type { Link, TimelineItem } from "./lib/timeline";
 interface Props {
   item: TimelineItem;
   links: Link[];
+  /** Related notes that the filters hide. */
+  hidden: number;
   gaps: Gaps | null;
 }
 
-export function ExploreCard({ item, links, gaps }: Props) {
+export function ExploreCard({ item, links, hidden, gaps }: Props) {
   const oneWay = links.filter((l) => l.oneWay).length;
   return (
     <aside className="explore-card" aria-label="Selected note">
@@ -20,6 +22,7 @@ export function ExploreCard({ item, links, gaps }: Props) {
         <p className="explore-facts">
           <span>
             {links.length} related{oneWay > 0 && `, ${String(oneWay)} one-way`}
+            {hidden > 0 && `, ${String(hidden)} hidden by the filters`}
           </span>
           {[...(gaps?.get(item.guid) ?? [])].map((kind) => (
             <span key={kind} className="gap-badge">

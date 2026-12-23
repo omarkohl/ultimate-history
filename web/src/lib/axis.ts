@@ -15,6 +15,8 @@ const MONTHS = [
 const DATE = new RegExp(
   `^(?:c\\. )?(?:(?:(\\d{1,2}) )?(${MONTHS.join("|")}) )?([1-9]\\d{0,2}(?:,\\d{3})+|[1-9]\\d*)( BCE)?$`,
 );
+/** The width of a bar in the density of the axis. */
+export const BUCKET_YEARS = 25;
 const EMPTY_YEARS = 150;
 const EMPTY_PX = 84;
 const EDGE_PX = 24;
@@ -135,6 +137,42 @@ export function anchorAt(axis: Axis, x: number, scale: number): Pos {
     : { u: end.u, c: x - end.u * scale };
 }
 
+/** The inverse of `position`: the year at a pixel. */
+export function yearAt(axis: Axis, x: number, scale: number): number {
+  const i = axis.segments.findLastIndex((q) => px(q.at, scale) <= x);
+  const s = axis.segments[Math.max(i, 0)];
+  if (!s || i === -1) {
+    return s?.from ?? 0;
+  }
+  const year = s.from + (x - px(s.at, scale)) / scale;
+  const next = axis.segments[i + 1];
+  if (year <= s.to || !next) {
+    return Math.min(year, s.to);
+  }
+  const part = (x - px(endOf(s), scale)) / EMPTY_PX;
+  return s.to + part * (next.from - s.to);
+}
+
+export interface Period {
+  from: number;
+  /** The first year after the period. */
+  to: number;
+}
+
+/** A click takes one bar of the density; a drag snaps to the marks of the axis. */
+export function periodBetween(a: number, b: number, scale: number): Period {
+  const step = a === b ? BUCKET_YEARS : Math.min(tickStep(scale), BUCKET_YEARS);
+  const from = Math.floor(Math.min(a, b) / step) * step;
+  return {
+    from,
+    to: Math.max(Math.ceil(Math.max(a, b) / step) * step, from + step),
+  };
+}
+
+export function formatPeriod({ from, to }: Period): string {
+  return `${formatYear(from)}–${formatYear(to - 1)}`;
+}
+
 export function emptyPeriods(axis: Axis): EmptyPeriod[] {
   return axis.segments.slice(1).flatMap((next, i) => {
     const s = axis.segments[i];
@@ -155,8 +193,12 @@ export function formatYear(place: number): string {
     : `${n >= 10_000 ? n.toLocaleString("en-US") : String(n)} BCE`;
 }
 
+function tickStep(scale: number): number {
+  return STEPS.find((s) => s * scale >= MIN_TICK_PX) ?? 1000;
+}
+
 export function ticks(axis: Axis, scale: number): Tick[] {
-  const step = STEPS.find((s) => s * scale >= MIN_TICK_PX) ?? 1000;
+  const step = tickStep(scale);
   return axis.segments.flatMap((s) => {
     const years: number[] = [];
     for (let y = Math.ceil(s.from / step) * step; y <= s.to; y += step) {

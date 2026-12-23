@@ -5,9 +5,11 @@ import {
   buildTimeline,
   density,
   fitScale,
+  inPeriod,
   layoutScale,
   neighborItem,
   packRows,
+  periodScale,
   type TimelineItem,
 } from "./timeline";
 
@@ -169,6 +171,31 @@ describe("fitScale", () => {
     const scale = fitScale(t.axis, 1000);
     expect(last && px(last.to, scale)).toBeLessThanOrEqual(1000);
     expect(last && px(last.to, scale)).toBeGreaterThan(700);
+  });
+});
+
+describe("a selected period", () => {
+  const t = buildTimeline(
+    [
+      makeNote("a", { date_start: "1800", date_end: "1900" }),
+      makeNote("b", { date_start: "1850", date_end: "" }),
+      makeNote("c", { date_start: "1700", date_end: "1750" }),
+    ],
+    [],
+  );
+
+  it("has every note that was there for a part of it", () => {
+    const inside = (from: number, to: number) =>
+      t.items.filter((i) => inPeriod(i, { from, to })).map((i) => i.guid);
+    expect(inside(1825, 1850)).toEqual(["a"]);
+    expect(inside(1850, 1851)).toEqual(["a", "b"]);
+    expect(inside(1750, 1800)).toEqual(["c"]);
+  });
+
+  it("fits into the width", () => {
+    const scale = periodScale(t.axis, { from: 1800, to: 1850 }, 1000);
+    const at = (year: number) => px(t.axis.position(year), scale);
+    expect(at(1850) - at(1800)).toBeCloseTo(900);
   });
 });
 

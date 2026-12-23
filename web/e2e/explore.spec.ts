@@ -36,17 +36,21 @@ test("filters stay after a trip to the editor", async ({ page, request }) => {
   expect(put.ok(), await put.text()).toBe(true);
   await openApp(page);
   await page.getByRole("link", { name: "Explore" }).click();
-  const filter = page.getByRole("searchbox", { name: "Filter by name" });
+  const filter = page.getByRole("combobox", { name: "Search names and tags" });
   await expect(filter).toBeVisible();
   await page.keyboard.press("/");
   await expect(filter).toBeFocused();
   await page.keyboard.type("e2e filter");
   await expect(axis(page).getByRole("link")).toHaveCount(2);
+  await expect(page.getByText(/^Filter on: 2 of \d+ shown/)).toBeVisible();
 
   await bar(page, "E2E Filter Two").click();
   await expect(
     page.getByRole("heading", { level: 2, name: "E2E Filter Two" }),
   ).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Explore/ })).toContainText(
+    "filtered",
+  );
   await page.goBack();
   await expect(axis(page).getByRole("link")).toHaveCount(2);
   await expect(bar(page, "E2E Filter Two")).toBeFocused();
@@ -87,4 +91,39 @@ test("a type key leaves the time axis for the list", async ({ page }) => {
     "aria-pressed",
     "true",
   );
+});
+
+test("a click or a drag on the time bar shows only that period", async ({
+  page,
+  request,
+}) => {
+  await seedPerson(request, "E2E Period Person");
+  await openThroughPalette(page, "E2E Period Person");
+  await page.keyboard.press("v");
+  const own = bar(page, "E2E Period Person");
+  await expect(own).toBeFocused();
+  const header = page.getByRole("group", { name: "Select a period" });
+  const box = await own.boundingBox();
+  const top = (await header.boundingBox())?.y ?? 0;
+  const x = (years: number) => (box?.x ?? 0) + ((box?.width ?? 0) * years) / 50;
+
+  await page.mouse.click(x(10), top + 40);
+  const chips = page.getByRole("list", { name: "Active filters" });
+  await expect(chips).toHaveText(/1800–1824/);
+  await expect(own).toBeAttached();
+
+  await page.mouse.move(x(60), top + 40);
+  await page.mouse.down();
+  await page.mouse.move(x(90), top + 40, { steps: 4 });
+  await page.mouse.up();
+  await expect(chips).toHaveText(/1850–1899/);
+  await expect(own).toBeAttached();
+  await page.mouse.click(x(60), top + 40);
+  await page.mouse.click(x(80), top + 40);
+  await expect(chips).toHaveText(/1875–1899/);
+  await expect(own).toHaveCount(0);
+
+  await page.mouse.click(x(80), top + 40);
+  await expect(chips).toHaveCount(0);
+  await expect(own).toBeAttached();
 });

@@ -2,8 +2,16 @@ import { useCallback, useMemo, useState } from "react";
 import { useStore } from "zustand";
 import { ExploreCard } from "./ExploreCard";
 import { ExploreTimeline } from "./ExploreTimeline";
+import { FilterBox } from "./FilterBox";
+import { chipsOf, FilterStatus } from "./FilterStatus";
 import type { Note, Relation } from "./lib/api";
-import { exploreStore } from "./lib/explore";
+import { formatPeriod } from "./lib/axis";
+import {
+  exploreStore,
+  isExploreFiltered,
+  NO_EXPLORE_FILTER,
+  type ExploreFilter,
+} from "./lib/explore";
 import {
   countGaps,
   findGaps,
@@ -13,8 +21,11 @@ import {
 } from "./lib/gaps";
 import { filterNotes } from "./lib/list";
 import { tagGroups } from "./lib/tags";
-import { buildTimeline, type Link } from "./lib/timeline";
+import { buildTimeline, inPeriod, type Link } from "./lib/timeline";
 
+const setFilter = (filter: ExploreFilter) => {
+  exploreStore.setState({ filter });
+};
 const GAP_KINDS = Object.keys(GAP_LABELS) as GapKind[];
 const NO_LINKS: Link[] = [];
 
@@ -26,10 +37,8 @@ interface Props {
 }
 
 export function Explore({ notes, relations, curating, onOpen }: Props) {
-  const text = useStore(exploreStore, (s) => s.text);
-  const tag = useStore(exploreStore, (s) => s.tag);
-  const chosenGap = useStore(exploreStore, (s) => s.gap);
-  const gap = curating ? chosenGap : null;
+  const filter = useStore(exploreStore, (s) => s.filter);
+  const { period, gap } = filter;
   const [active, setActive] = useState<string | null>(null);
 
   const timeline = useMemo(
@@ -49,13 +58,45 @@ export function Explore({ notes, relations, curating, onOpen }: Props) {
     () => tagGroups(notes.filter((n) => byGuid.has(n.guid))),
     [notes, byGuid],
   );
-  const items = useMemo(() => {
-    const shown = new Set(filterNotes(notes, { text, tag }).map((n) => n.guid));
+  const anyPeriod = useMemo(() => {
+    const shown = new Set(filterNotes(notes, filter).map((n) => n.guid));
     return timeline.items.filter(
       (i) => shown.has(i.guid) && (gap === null || gaps.get(i.guid)?.has(gap)),
     );
-  }, [notes, timeline, gaps, text, tag, gap]);
+  }, [notes, timeline, gaps, filter, gap]);
+  const items = useMemo(
+    () =>
+      period === null
+        ? anyPeriod
+        : anyPeriod.filter((i) => inPeriod(i, period)),
+    [anyPeriod, period],
+  );
+  const shownGaps = GAP_KINDS.filter((k) => counts[k] > 0 || gap === k);
+  const chips = [
+    ...chipsOf(filter, setFilter),
+    ...(period === null
+      ? []
+      : [
+          {
+            label: formatPeriod(period),
+            onRemove: () => {
+              setFilter({ ...filter, period: null });
+            },
+          },
+        ]),
+    ...(gap === null
+      ? []
+      : [
+          {
+            label: GAP_LABELS[gap],
+            onRemove: () => {
+              setFilter({ ...filter, gap: null });
+            },
+          },
+        ]),
+  ];
 
+  const shownGuids = useMemo(() => new Set(items.map((i) => i.guid)), [items]);
   const activeItem = active === null ? undefined : byGuid.get(active);
   const links = timeline.links.get(activeItem?.guid ?? "") ?? NO_LINKS;
   const related = useMemo(
@@ -77,88 +118,71 @@ export function Explore({ notes, relations, curating, onOpen }: Props) {
   return (
     <section className="explore" aria-label="Explore">
       <div className="explore-bar">
-        <input
-          type="search"
-          data-filter
-          aria-label="Filter by name"
-          placeholder="Filter by name (/)"
-          value={text}
-          onChange={(e) => {
-            exploreStore.setState({ text: e.target.value });
-          }}
+        <FilterBox
+          filter={filter}
+          groups={tags}
+          shown={items.length}
+          onChange={setFilter}
         />
-        <select
-          aria-label="Tag"
-          value={tag}
-          onChange={(e) => {
-            exploreStore.setState({ tag: e.target.value });
-          }}
-        >
-          <option value="">All tags</option>
-          {tags.map((g) => (
-            <optgroup key={g.category} label={g.category}>
-              {g.tags.map((t) => (
-                <option key={t.tag} value={t.tag}>
-                  {t.label}
-                </option>
-              ))}
-            </optgroup>
-          ))}
-        </select>
-        {curating && (
+        {curating && shownGaps.length > 0 && (
           <div role="group" aria-label="Data gaps" className="explore-gaps">
-            {GAP_KINDS.map((kind) => (
+            <span>To do:</span>
+            {shownGaps.map((kind) => (
               <button
                 key={kind}
                 type="button"
                 aria-pressed={gap === kind}
                 title={GAP_HINTS[kind]}
-                disabled={counts[kind] === 0 && gap !== kind}
                 onClick={() => {
-                  exploreStore.setState({ gap: gap === kind ? null : kind });
+                  setFilter({ ...filter, gap: gap === kind ? null : kind });
                 }}
               >
-                {GAP_LABELS[kind]} ({counts[kind]})
+                {GAP_LABELS[kind]} <span className="count">{counts[kind]}</span>
               </button>
             ))}
           </div>
         )}
-        <span role="status">
-          {items.length} of {timeline.items.length} notes
+        <span className="explore-total">
+          {timeline.items.length} notes
           {timeline.undated.length > 0 && (
             <span title={timeline.undated.map((n) => n.name).join("\n")}>
-              , {timeline.undated.length} without a date
+              , {timeline.undated.length} more without a date
             </span>
           )}
         </span>
       </div>
+      {isExploreFiltered(filter) && (
+        <FilterStatus
+          shown={items.length}
+          total={timeline.items.length}
+          chips={chips}
+          onClear={() => {
+            setFilter(NO_EXPLORE_FILTER);
+          }}
+        />
+      )}
       <div className="explore-view">
-        {items.length === 0 ? (
-          <p className="explore-empty">
-            No note matches.{" "}
-            <button
-              type="button"
-              onClick={() => {
-                exploreStore.setState({ text: "", tag: "", gap: null });
-              }}
-            >
-              Clear filters
-            </button>
-          </p>
-        ) : (
-          <ExploreTimeline
-            timeline={timeline}
-            items={items}
-            active={active}
-            related={related}
-            onActive={setActive}
-            onOpen={open}
-          />
+        {items.length === 0 && (
+          <p className="explore-empty">No note matches the filters.</p>
         )}
+        <ExploreTimeline
+          timeline={timeline}
+          items={items}
+          anyPeriod={anyPeriod}
+          active={active}
+          related={related}
+          onActive={setActive}
+          onOpen={open}
+          period={period}
+          onPeriod={(next) => {
+            setFilter({ ...filter, period: next });
+          }}
+        />
         {activeItem && (
           <ExploreCard
             item={activeItem}
             links={links}
+            hidden={links.filter((l) => !shownGuids.has(l.guid)).length}
             gaps={curating ? gaps : null}
           />
         )}
