@@ -1,4 +1,5 @@
 import { GAP_LABELS, type Gaps } from "./lib/gaps";
+import { noteHash } from "./lib/route";
 import type { Link, TimelineItem } from "./lib/timeline";
 
 interface Props {
@@ -7,12 +8,26 @@ interface Props {
   /** Related notes that the filters hide. */
   hidden: number;
   gaps: Gaps | null;
+  pinned: boolean;
+  onOpen: () => void;
+  onClose: () => void;
 }
 
-export function ExploreCard({ item, links, hidden, gaps }: Props) {
+export function ExploreCard({
+  item,
+  links,
+  hidden,
+  gaps,
+  pinned,
+  onOpen,
+  onClose,
+}: Props) {
   const oneWay = links.filter((l) => l.oneWay).length;
   return (
-    <aside className="explore-card" aria-label="Selected note">
+    <aside
+      className={pinned ? "explore-card is-pinned" : "explore-card"}
+      aria-label="Selected note"
+    >
       {item.picture !== "" && (
         <img src={`/media/${encodeURIComponent(item.picture)}`} alt="" />
       )}
@@ -30,7 +45,34 @@ export function ExploreCard({ item, links, hidden, gaps }: Props) {
             </span>
           ))}
         </p>
+        {!pinned && <p className="hint">Click the note to keep it selected.</p>}
       </div>
+      {pinned && (
+        <div className="explore-card-actions">
+          <button
+            type="button"
+            className="quiet"
+            aria-label="Close"
+            title="Clear the selection (Esc)"
+            onClick={onClose}
+          >
+            ✕
+          </button>
+          <a
+            className="button"
+            href={noteHash(item.id)}
+            title="Open this note (Enter or double-click)"
+            onClick={(e) => {
+              if (!(e.ctrlKey || e.metaKey || e.shiftKey)) {
+                e.preventDefault();
+                onOpen();
+              }
+            }}
+          >
+            {gaps === null ? "Open" : "Edit"}
+          </a>
+        </div>
+      )}
     </aside>
   );
 }

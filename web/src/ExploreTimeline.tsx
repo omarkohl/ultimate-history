@@ -265,6 +265,8 @@ interface Props {
   active: string | null;
   related: Map<string, Link>;
   onActive: (guid: string | null) => void;
+  /** Keeps a note active while the pointer moves on. */
+  onPin: (guid: string | null) => void;
   onOpen: (guid: string) => void;
   period: Period | null;
   onPeriod: (period: Period | null) => void;
@@ -277,6 +279,7 @@ export function ExploreTimeline({
   active,
   related,
   onActive,
+  onPin,
   onOpen,
   period,
   onPeriod,
@@ -483,6 +486,7 @@ export function ExploreTimeline({
       if (guid === null) {
         return;
       }
+      onPin(null);
       const el = scroller.current?.querySelector<HTMLElement>(
         `[data-guid="${CSS.escape(guid)}"]`,
       );
@@ -553,11 +557,20 @@ export function ExploreTimeline({
         }}
         onClick={(e) => {
           const guid = guidAt(e.target);
-          if (
-            guid !== null &&
-            !(e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented)
-          ) {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) {
+            return;
+          }
+          if (guid !== null) {
             e.preventDefault();
+            const byKeyboard = e.detail === 0;
+            (byKeyboard ? onOpen : onPin)(guid);
+          } else if (!(e.target as Element).closest(".tl-axis")) {
+            onPin(null);
+          }
+        }}
+        onDoubleClick={(e) => {
+          const guid = guidAt(e.target);
+          if (guid !== null) {
             onOpen(guid);
           }
         }}

@@ -39,7 +39,8 @@ interface Props {
 export function Explore({ notes, relations, curating, onOpen }: Props) {
   const filter = useStore(exploreStore, (s) => s.filter);
   const { period, gap } = filter;
-  const [active, setActive] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [pinned, setPinned] = useState(() => exploreStore.getState().focus);
 
   const timeline = useMemo(
     () => buildTimeline(notes, relations),
@@ -97,6 +98,8 @@ export function Explore({ notes, relations, curating, onOpen }: Props) {
   ];
 
   const shownGuids = useMemo(() => new Set(items.map((i) => i.guid)), [items]);
+  const isPinned = pinned !== null && byGuid.has(pinned);
+  const active = isPinned ? pinned : hovered;
   const activeItem = active === null ? undefined : byGuid.get(active);
   const links = timeline.links.get(activeItem?.guid ?? "") ?? NO_LINKS;
   const related = useMemo(
@@ -114,6 +117,14 @@ export function Explore({ notes, relations, curating, onOpen }: Props) {
     },
     [byGuid, onOpen],
   );
+
+  const pin = (guid: string | null) => {
+    setPinned(guid);
+    setHovered(null);
+    if (guid !== null) {
+      exploreStore.setState({ focus: guid });
+    }
+  };
 
   return (
     <section className="explore" aria-label="Explore">
@@ -161,7 +172,15 @@ export function Explore({ notes, relations, curating, onOpen }: Props) {
           }}
         />
       )}
-      <div className="explore-view">
+      <div
+        className="explore-view"
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && isPinned) {
+            e.stopPropagation();
+            pin(null);
+          }
+        }}
+      >
         {items.length === 0 && (
           <p className="explore-empty">No note matches the filters.</p>
         )}
@@ -171,7 +190,8 @@ export function Explore({ notes, relations, curating, onOpen }: Props) {
           anyPeriod={anyPeriod}
           active={active}
           related={related}
-          onActive={setActive}
+          onActive={setHovered}
+          onPin={pin}
           onOpen={open}
           period={period}
           onPeriod={(next) => {
@@ -184,6 +204,13 @@ export function Explore({ notes, relations, curating, onOpen }: Props) {
             links={links}
             hidden={links.filter((l) => !shownGuids.has(l.guid)).length}
             gaps={curating ? gaps : null}
+            pinned={isPinned}
+            onOpen={() => {
+              open(activeItem.guid);
+            }}
+            onClose={() => {
+              pin(null);
+            }}
           />
         )}
       </div>

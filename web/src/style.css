@@ -1327,6 +1327,9 @@ main > .explore {
   box-shadow: var(--shadow);
   pointer-events: none;
 }
+.explore-card.is-pinned {
+  pointer-events: auto;
+}
 .explore-card img {
   width: 4.5rem;
   height: 5.5rem;
@@ -1337,6 +1340,36 @@ main > .explore {
 .explore-card p {
   margin: var(--space-1) 0 0;
   font-size: var(--fs-sm);
+}
+.explore-card > div:not(.explore-card-actions) {
+  flex: 1;
+}
+.explore-card-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.explore-card-actions .quiet {
+  padding: 0 0.45rem;
+  color: var(--text-muted);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.explore-card-actions .button {
+  padding: 0.3rem 0.9rem;
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--accent);
+  border-radius: var(--radius);
+}
+.explore-card-actions .button:hover {
+  filter: brightness(1.08);
+}
+.explore-card .hint {
+  color: var(--text-muted);
 }
 .explore-facts {
   display: flex;

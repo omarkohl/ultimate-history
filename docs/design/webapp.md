@@ -438,7 +438,7 @@ text becomes unreadable. In our timeline a zoom stretches only the time, items a
 (keyboard, screen reader, new tab) and the code is 3 kB (Cytoscape.js: 139 kB). `graphology` stays the
 client graph model. To do before about 2,000 notes: render only the visible rows.
 
-**First user: the curator.** A click opens the editor. The view shows data gaps: notes without
+**First user: the curator.** A click keeps a note selected, its card opens the editor. The view shows data gaps: notes without
 relations, missing reverse relations, room on the card, periods with few or no notes.
 
 The neighborhood graph used React Flow first. Its fixed top handles made all arrows start at the top,

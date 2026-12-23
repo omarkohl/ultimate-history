@@ -24,6 +24,52 @@ test("v shows the open note on the time axis and goes back to the editor", async
   ).toBeVisible();
 });
 
+test("a click keeps a note selected, Edit opens it", async ({
+  page,
+  request,
+}) => {
+  await seedPerson(request, "E2E Pin One");
+  await seedPerson(request, "E2E Pin Two");
+  await openApp(page);
+  await page.getByRole("link", { name: "Explore" }).click();
+  await expect(axis(page)).toBeFocused();
+  await page
+    .getByRole("combobox", { name: "Search names and tags" })
+    .fill("e2e pin");
+  await expect(axis(page).getByRole("link")).toHaveCount(2);
+  const one = bar(page, "E2E Pin One");
+  const two = bar(page, "E2E Pin Two");
+  const card = page.getByRole("complementary", { name: "Selected note" });
+
+  await one.hover();
+  await expect(card).toContainText("E2E Pin One");
+  await two.hover();
+  await expect(card).toContainText("E2E Pin Two");
+
+  await one.click();
+  await two.hover();
+  await page.mouse.wheel(0, 50);
+  await expect(card).toContainText("E2E Pin One");
+  await page.keyboard.press("Escape");
+  await expect(card).toHaveCount(0);
+
+  await two.click();
+  await card.getByRole("button", { name: "Close" }).click();
+  await expect(card).toHaveCount(0);
+
+  await one.click();
+  await card.getByRole("link", { name: "Edit" }).click();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "E2E Pin One" }),
+  ).toBeVisible();
+  await page.goBack();
+  await expect(card).toContainText("E2E Pin One");
+  await two.dblclick();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "E2E Pin Two" }),
+  ).toBeVisible();
+});
+
 test("filters stay after a trip to the editor", async ({ page, request }) => {
   await seedPerson(request, "E2E Filter One");
   await seedPerson(request, "E2E Filter Two");
@@ -45,6 +91,7 @@ test("filters stay after a trip to the editor", async ({ page, request }) => {
   await expect(page.getByText(/^Filter on: 2 of \d+ shown/)).toBeVisible();
 
   await bar(page, "E2E Filter Two").click();
+  await page.getByRole("link", { name: "Edit", exact: true }).click();
   await expect(
     page.getByRole("heading", { level: 2, name: "E2E Filter Two" }),
   ).toBeVisible();
