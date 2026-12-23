@@ -1,4 +1,11 @@
-import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { Errors } from "./Errors";
 import { RelationList } from "./RelationList";
 import { useClickOutside } from "./hooks";
@@ -57,11 +64,50 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
   };
 
   const messagesOf = (key: string) => (errors[key] ?? []).map((e) => e.message);
+  const missingReverse = (r: Relation, key: string) => {
+    const outgoing = r.source_guid === note.guid;
+    const other = outgoing ? r.target_guid : r.source_guid;
+    if (
+      !canHaveReverse(byGuid.get(r.source_guid)?.type ?? "qa") ||
+      reverseOf(relations, r.source_guid, r.target_guid)
+    ) {
+      return null;
+    }
+    return (
+      <MissingReverse
+        title={plainText(outgoing ? r.target_title : r.source_title)}
+        direction={outgoing ? "from" : "to"}
+        oneWay={r.one_way}
+        onCreate={async (description) => {
+          keepFocus.current = other;
+          return (
+            await report(
+              key,
+              actions.setRelation(
+                r.target_guid,
+                r.source_guid,
+                description,
+                {},
+              ),
+            )
+          ).ok;
+        }}
+        onOneWay={(oneWay) => {
+          keepFocus.current = other;
+          void report(
+            key,
+            actions.markOneWay(r.source_guid, r.target_guid, oneWay),
+          );
+        }}
+      />
+    );
+  };
   const row = (r: Relation) => (
     <RelationRow
       key={r.target_guid}
       relation={r}
       errors={messagesOf(`row:${r.target_guid}`)}
+      reverse={missingReverse(r, `row:${r.target_guid}`)}
       onToggle={() => {
         keepFocus.current = r.target_guid;
         void report(
@@ -128,7 +174,7 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
           )
         }
       />
-      {groups.incoming.length > 0 && <h3>From other notes to this one</h3>}
+      {groups.incoming.length > 0 && <h3>One-way from other notes</h3>}
       {groups.incoming.map((g) => (
         <RelationList key={g.type} group={g} incoming>
           {g.relations.map((r) => (
@@ -140,25 +186,7 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
                 <a href={noteHash(r.source_id)}>{plainText(r.source_title)}</a>
                 <p>{r.description || "(no description)"}</p>
               </div>
-              {canHaveReverse(byGuid.get(r.source_guid)?.type ?? "qa") &&
-                !reverseOf(relations, r.source_guid, note.guid) && (
-                  <MissingReverse
-                    title={plainText(r.source_title)}
-                    oneWay={r.one_way}
-                    onCreate={() => {
-                      void report(
-                        `reverse:${r.source_guid}`,
-                        actions.setRelation(note.guid, r.source_guid, "", {}),
-                      );
-                    }}
-                    onOneWay={(oneWay) => {
-                      void report(
-                        `reverse:${r.source_guid}`,
-                        actions.markOneWay(r.source_guid, note.guid, oneWay),
-                      );
-                    }}
-                  />
-                )}
+              {missingReverse(r, `reverse:${r.source_guid}`)}
               <Errors messages={messagesOf(`reverse:${r.source_guid}`)} />
             </li>
           ))}
@@ -170,18 +198,21 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
 
 interface MissingReverseProps {
   title: string;
+  direction: "to" | "from";
   oneWay: boolean;
-  onCreate: () => void;
+  onCreate: (description: string) => Promise<boolean>;
   onOneWay: (oneWay: boolean) => void;
 }
 
 /** A chip is a state, a button is an action. */
 function MissingReverse({
   title,
+  direction,
   oneWay,
   onCreate,
   onOneWay,
 }: MissingReverseProps) {
+  const [open, setOpen] = useState(false);
   if (oneWay) {
     return (
       <span className="chip" title="One-way on purpose: no reverse is needed">
@@ -199,13 +230,34 @@ function MissingReverse({
       </span>
     );
   }
+  if (open) {
+    return (
+      <div className="reverse-draft">
+        <DescriptionInput
+          label={`Description of the reverse ${direction} ${title}`}
+          placeholder="Reverse description"
+          initial=""
+          onSave={onCreate}
+          onClose={() => {
+            setOpen(false);
+          }}
+        />
+      </div>
+    );
+  }
   return (
     <span className="row-actions">
       <button
         type="button"
-        aria-label={`Create reverse to ${title}`}
-        title="Add the relation from this note back to that one"
-        onClick={onCreate}
+        aria-label={`Create reverse ${direction} ${title}`}
+        title={
+          direction === "to"
+            ? "Add the relation from this note back to that one"
+            : "Add the relation from that note back to this one"
+        }
+        onClick={() => {
+          setOpen(true);
+        }}
       >
         Create reverse
       </button>
@@ -223,9 +275,64 @@ function MissingReverse({
   );
 }
 
+interface DescriptionInputProps {
+  label: string;
+  placeholder?: string;
+  initial: string;
+  onSave: (description: string) => Promise<boolean>;
+  onClose: () => void;
+}
+
+/** `Enter` always saves; a click outside saves only a changed text. */
+function DescriptionInput({
+  label,
+  placeholder,
+  initial,
+  onSave,
+  onClose,
+}: DescriptionInputProps) {
+  const [draft, setDraft] = useState(initial);
+  const input = useRef<HTMLInputElement>(null);
+  const save = async () => {
+    if (await onSave(draft.trim())) {
+      onClose();
+    }
+  };
+  useClickOutside(input, true, () => {
+    if (draft.trim() === initial) {
+      onClose();
+    } else {
+      void save();
+    }
+  });
+  return (
+    <input
+      ref={input}
+      autoFocus
+      aria-label={label}
+      placeholder={placeholder}
+      value={draft}
+      onChange={(e) => {
+        setDraft(e.target.value);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          void save();
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          e.stopPropagation();
+          onClose();
+        }
+      }}
+    />
+  );
+}
+
 interface RowProps {
   relation: Relation;
   errors: string[];
+  reverse: ReactNode;
   onToggle: () => void;
   onDescription: (description: string) => Promise<boolean>;
   onRemove: () => void;
@@ -234,25 +341,13 @@ interface RowProps {
 function RelationRow({
   relation,
   errors,
+  reverse,
   onToggle,
   onDescription,
   onRemove,
 }: RowProps) {
-  const [draft, setDraft] = useState<string | null>(null);
-  const input = useRef<HTMLInputElement>(null);
+  const [editing, setEditing] = useState(false);
   const title = plainText(relation.target_title);
-  const save = async () => {
-    if (draft === null) {
-      return;
-    }
-    if (
-      draft.trim() === relation.description ||
-      (await onDescription(draft.trim()))
-    ) {
-      setDraft(null);
-    }
-  };
-  useClickOutside(input, draft !== null, () => void save());
   return (
     <li data-relation={relation.target_guid}>
       <button
@@ -266,40 +361,32 @@ function RelationRow({
       </button>
       <div>
         <a href={noteHash(relation.target_id)}>{title}</a>
-        {draft === null ? (
+        {editing ? (
+          <DescriptionInput
+            label={`Description for ${title}`}
+            initial={relation.description}
+            onSave={async (text) =>
+              text === relation.description || (await onDescription(text))
+            }
+            onClose={() => {
+              setEditing(false);
+            }}
+          />
+        ) : (
           <button
             type="button"
             className="field-value inline"
             data-edit="description"
             aria-label={`Edit description for ${title}`}
             onClick={() => {
-              setDraft(relation.description);
+              setEditing(true);
             }}
           >
             {relation.description || "(no description)"}
           </button>
-        ) : (
-          <input
-            ref={input}
-            autoFocus
-            aria-label={`Description for ${title}`}
-            value={draft}
-            onChange={(e) => {
-              setDraft(e.target.value);
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                void save();
-              } else if (e.key === "Escape") {
-                e.preventDefault();
-                e.stopPropagation();
-                setDraft(null);
-              }
-            }}
-          />
         )}
       </div>
+      {reverse}
       <button
         type="button"
         className="quiet"
@@ -307,10 +394,18 @@ function RelationRow({
         aria-label={`Remove relation to ${title}`}
         onClick={onRemove}
       >
-        ✕
+        <TrashIcon />
       </button>
       <Errors messages={errors} />
     </li>
+  );
+}
+
+function TrashIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M2.5 4.5h11M6 4.5V2.5h4v2M4 4.5l.6 9h6.8l.6-9M6.7 7v4M9.3 7v4" />
+    </svg>
   );
 }
 

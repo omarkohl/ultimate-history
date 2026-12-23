@@ -95,11 +95,14 @@ describe("relationGroups", () => {
         ["person", 1, ["p2", "p1"]],
         ["event", 1, ["e1"]],
       ],
-      incoming: [
-        ["person", ["p2"]],
-        ["event", ["e2"]],
-      ],
+      incoming: [["event", ["e2"]]],
     });
+  });
+
+  it("lists an incoming relation only when there is none back", () => {
+    const both = [rel("s", "p1"), rel("p1", "s")];
+    expect(view(both).incoming).toEqual([]);
+    expect(view(both.slice(1)).incoming).toEqual([["person", ["p1"]]]);
   });
 
   it("puts relations from question and cloze cards in one last group", () => {

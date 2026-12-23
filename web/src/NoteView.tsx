@@ -1,7 +1,7 @@
 import { Html } from "./Html";
 import type { Note, Relation } from "./lib/api";
 import { editFields, fieldLabel, fieldValue } from "./lib/editor";
-import { relationGroups, reverseOf } from "./lib/relations";
+import { relationGroups } from "./lib/relations";
 import { RelationList } from "./RelationList";
 import { noteHash } from "./lib/route";
 import { plainText, titleOf, withoutCloze } from "./lib/text";
@@ -18,14 +18,6 @@ export function NoteView({ note, relations, byGuid }: Props) {
     return <p>Select a note.</p>;
   }
   const groups = relationGroups(relations, byGuid, note.guid);
-  const incoming = groups.incoming
-    .map((g) => ({
-      ...g,
-      relations: g.relations.filter(
-        (r) => !reverseOf(relations, r.source_guid, note.guid),
-      ),
-    }))
-    .filter((g) => g.relations.length > 0);
   return (
     <article>
       <h2>{titleOf(note)}</h2>
@@ -80,8 +72,8 @@ export function NoteView({ note, relations, byGuid }: Props) {
             ))}
           </RelationList>
         ))}
-        {incoming.length > 0 && <h3>From other notes to this one</h3>}
-        {incoming.map((g) => (
+        {groups.incoming.length > 0 && <h3>One-way from other notes</h3>}
+        {groups.incoming.map((g) => (
           <RelationList key={g.type} group={g} incoming>
             {g.relations.map((r) => (
               <li key={r.source_guid}>

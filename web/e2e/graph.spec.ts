@@ -108,3 +108,68 @@ test("a relation can be one-way on purpose", async ({ page, request }) => {
     .poll(() => dataFile("relation_one_way.csv"))
     .not.toContain("E2E Oneway Source");
 });
+
+test("a relation without a reverse offers the same from both notes", async ({
+  page,
+  request,
+}) => {
+  const a = await seedPerson(request, "E2E Backlink Source");
+  const b = await seedPerson(request, "E2E Backlink Target");
+  const put = await request.put(`/api/notes/${a.id}/relations/${b.id}`, {
+    data: { description: "taught them" },
+  });
+  expect(put.ok(), await put.text()).toBe(true);
+  const relations = page.getByRole("region", { name: "Relations" });
+  const oneWayTitle = relations.getByRole("heading", {
+    name: "One-way from other notes",
+  });
+
+  await openThroughPalette(page, "E2E Backlink Source");
+  await relations
+    .getByRole("button", { name: "Keep one-way: E2E Backlink Target" })
+    .click();
+  await expect
+    .poll(() => dataFile("relation_one_way.csv"))
+    .toContain("E2E Backlink Source");
+  await relations
+    .getByRole("button", {
+      name: "Remove the one-way mark: E2E Backlink Target",
+    })
+    .click();
+  await expect
+    .poll(() => dataFile("relation_one_way.csv"))
+    .not.toContain("E2E Backlink Source");
+  await expect(oneWayTitle).toHaveCount(0);
+
+  await openThroughPalette(page, "E2E Backlink Target");
+  await expect(oneWayTitle).toBeVisible();
+  await expect(
+    relations.getByRole("button", {
+      name: "Create reverse to E2E Backlink Source",
+    }),
+  ).toBeVisible();
+
+  await openThroughPalette(page, "E2E Backlink Source");
+  const create = relations.getByRole("button", {
+    name: "Create reverse from E2E Backlink Target",
+  });
+  await create.click();
+  await page.keyboard.press("Escape");
+  await create.click();
+  await page.keyboard.type("was their pupil");
+  await page.keyboard.press("Enter");
+  await expect(create).toHaveCount(0);
+  await expect(oneWayTitle).toHaveCount(0);
+  await expect(
+    relations.getByRole("button", { name: "Important: E2E Backlink Target" }),
+  ).toBeFocused();
+
+  await openThroughPalette(page, "E2E Backlink Target");
+  await expect(
+    relations.getByRole("button", {
+      name: "Edit description for E2E Backlink Source",
+    }),
+  ).toHaveText("was their pupil");
+  await expect(oneWayTitle).toHaveCount(0);
+  await expect(relations.getByText("taught them")).toHaveCount(0);
+});

@@ -20,6 +20,7 @@ export interface RelationGroup {
 
 export interface RelationGroups {
   outgoing: RelationGroup[];
+  /** Only those without a relation back. */
   incoming: RelationGroup[];
   hint: string | null;
 }
@@ -64,7 +65,10 @@ export function relationGroups(
   return {
     outgoing,
     incoming: group(
-      relations.filter((r) => r.target_guid === guid),
+      relations.filter(
+        (r) =>
+          r.target_guid === guid && !reverseOf(relations, r.source_guid, guid),
+      ),
       (r) => r.source_guid,
     ),
     hint:

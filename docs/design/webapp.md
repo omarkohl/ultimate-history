@@ -373,7 +373,8 @@ v1 features:
 - Relations editor: autocomplete target, edit description. A group for persons and one for events, each with
   "★ 3 of 5" (the limit is per target type), important ones first. A star or the `a` key toggles `important`.
   "Also add reverse" toggle with its own description field (prefilled if B→A exists).
-  Relations from other notes shown in the same format with a "create reverse" action.
+  A relation without a reverse shows it in its row: create the reverse, or keep it one-way. Incoming relations are
+  listed only when they have no reverse, with the same actions.
 - Picture: drop a file, choose a file, or paste (`Ctrl+V`) an image on a person.
   The description of the current picture (alt text) is a field like the others. The editor reminds the user to fill `source & license`.
 - Neighborhood graph: click a node to navigate. The side panels are resizable.
