@@ -39,9 +39,9 @@ Done: strict ruff/mypy/pytest, `main.py check`, CI, commit hook, agent rules in
 
 ### 1.2 Dates and references — `feat: parse dates and relation references`
 
-- [ ] `uh/dates.py`: `year_of(raw) -> int | None` for the formats in design §5; error for
+- [x] `uh/dates.py`: `year_of(raw) -> int | None` for the formats in design §5; error for
       others. Unit tests for each format, incl. `c. 1,700,000 BCE`, empty, invalid.
-- [ ] `uh/references.py`: parse and format `Name (dates): description`, names with
+- [x] `uh/references.py`: parse and format `Name (dates): description`, names with
       parentheses, empty description. Port the behavior of `tools/utils.py`
       `parse_reference` / `format_reference`, tests first.
 
