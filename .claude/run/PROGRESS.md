@@ -79,26 +79,18 @@
 
 ## Blocked
 
-- 4.1: Waiting for user decision: React Flow or Cytoscape for the explore view; how to run both prototypes; the comparison. I did not choose.
-  - Run: `uv run main.py serve`, open `http://127.0.0.1:8765/#/explore/flow` or `#/explore/cytoscape`
-    (link "Explore" in the header; the two links on the page switch library). Same layout code for both
-    (`web/src/lib/timeline.ts`: x = year, lanes by greedy packing, tested). Read only; nothing is written.
-  - Data: 204 nodes (persons and events with a date), 855 edges. 124 persons, 80 events. Most dates are
-    1750-1920, so lanes stack to about 50 rows. Notes before 1600 stand at the left edge. This is a
-    layout problem, not a library problem: both need tuning (scale, lanes by tag or type, zoom level).
-  - Measured (headless Chromium, 1400x800, one machine, one run, by an ad-hoc script that is not committed; the "ready" timers start at different points: React Flow at first render of the component, Cytoscape at the start of the effect that creates the instance, so compare them only roughly):
-    - Ready (render to 2 frames): React Flow 523 ms, Cytoscape 356 ms.
-    - Zoom and pan with 20 wheel steps, 60 drag moves, 20 wheel steps: both median 16.7 ms per frame.
-      React Flow p95 33 ms, max 67 ms. Cytoscape p95 17 ms, max 33 ms. React Flow has 4895 DOM nodes
-      (`onlyRenderVisibleElements` on); Cytoscape has 38 (one canvas).
-    - Bundle (minified, gzip): React Flow 178 kB (57 kB), shared with the neighborhood graph, so no new
-      cost. Cytoscape 437 kB (137 kB), a lazy chunk, new cost (cytoscape 3.34.3).
-  - Layout fit: both take preset positions, so both fit. React Flow: cards are React components (name,
-    dates, known for, later a portrait), easy to style. Cytoscape: boxes with a text label only; a portrait
-    needs background images or a plugin. Cytoscape has graph algorithms; graphology already gives us those.
-  - Keyboard and screen reader: React Flow nodes are focusable (one Tab stop per node, 204); Enter only
-    selects, it does not open the note (needs own handler). Cytoscape is one canvas: no accessible
-    nodes. I added a keyboard handler (arrows step through nodes, Enter opens the note, live region names
-    the node); the same handler would work for React Flow.
-  - Both: click on a node opens the note. Not tested: 2,000 nodes (design 7.1 expects maybe that later).
-  - Difference: Cytoscape recreates its instance when the snapshot changes (React Flow updates in place), so a live revision resets zoom and pan there.
+- 4.1: Waiting for the user: which of the three explore prototypes stays. The user wants all three
+  for now, and the curator as the first user.
+  - Run: `uv run main.py serve`, then press `v`. The links at the top left switch the view.
+  - Measured in headless Chromium, 1500x900, one run, frame time p95 / max in ms. "x10" repeats the
+    data ten times in the browser (2,240 persons and events).
+
+    | View | Ready | Zoom | Pan | Hover | x10 zoom | x10 pan | x10 hover | Code (gzip) |
+    |---|---|---|---|---|---|---|---|---|
+    | Own timeline | 400 | 17 / 33 | 17 / 17 | 17 / 33 | 117 / 200 | 17 / 17 | 17 / 17 | 3 kB |
+    | React Flow | 430 | 17 / 50 | 17 / 50 | 50 / 83 | 17 / 400 | 300 / 433 | 633 / 633 | 57 kB, shared with the graph |
+    | Cytoscape.js | 486 | 17 / 33 | 17 / 17 | 17 / 33 | 17 / 33 | 67 / 83 | 83 / 100 | 139 kB |
+  - Own timeline: text keeps its size, items are links (keyboard, screen reader, new tab), shows
+    periods with few notes. To do before 2,000 notes: render only the visible rows.
+  - React Flow: richest cards; text shrinks with the zoom.
+  - Cytoscape.js: fast at any size; no accessible nodes, simple boxes.

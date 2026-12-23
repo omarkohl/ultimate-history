@@ -17,6 +17,7 @@ export type Action =
   | "new-note"
   | "toggle-anki"
   | "undo"
+  | "explore"
   | "sync"
   | "help";
 
@@ -94,6 +95,12 @@ const BINDINGS: Binding[] = [
     description: 'Toggle "in Anki" on focused relation',
   },
   { combos: ["u"], action: "undo", keys: "u", description: "Undo last change" },
+  {
+    combos: ["v"],
+    action: "explore",
+    keys: "v",
+    description: "Switch between the time axis and the editor",
+  },
   { combos: ["Ctrl+s"], action: "sync", keys: "Ctrl+S", description: "Sync" },
   { combos: ["?"], action: "help", keys: "?", description: "Show this help" },
 ];

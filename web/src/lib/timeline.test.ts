@@ -1,140 +1,211 @@
 import { describe, expect, it } from "vitest";
-import type { Note, Relation } from "./api";
-import { buildTimeline, yearOf } from "./timeline";
+import { makeNote, makeRelation } from "../../test/notes";
+import { px } from "./axis";
+import {
+  buildTimeline,
+  cardLayout,
+  density,
+  fitScale,
+  layoutScale,
+  neighborItem,
+  packRows,
+  type TimelineItem,
+} from "./timeline";
 
-function note(guid: string, over: Partial<Note> = {}): Note {
-  return {
-    id: guid,
-    guid,
-    type: "person",
-    name: guid,
-    known_for: "",
-    summary: "",
-    date_start: "1800",
-    date_end: "",
-    picture: "",
-    picture_alt: "",
-    question: "",
-    answer: "",
-    text: "",
-    notes: "",
-    source_license: "",
-    tags: [],
-    version: "v",
-    ...over,
-  };
+const label = () => 100;
+
+function extent(item: TimelineItem, scale: number): [number, number] {
+  const start = px(item.from, scale);
+  return [start, Math.max(px(item.to, scale), start + label())];
 }
 
-function rel(source: string, target: string): Relation {
-  return {
-    source_id: source,
-    source_guid: source,
-    source_title: source,
-    target_id: target,
-    target_guid: target,
-    target_title: target,
-    description: "",
-    in_anki: false,
-  };
+function overlaps(items: TimelineItem[], rows: Map<string, number>, k: number) {
+  return items.some((a, i) =>
+    items.slice(i + 1).some((b) => {
+      const [aStart, aEnd] = extent(a, k);
+      const [bStart, bEnd] = extent(b, k);
+      return (
+        rows.get(a.guid) === rows.get(b.guid) && aStart < bEnd && bStart < aEnd
+      );
+    }),
+  );
 }
-
-describe("yearOf", () => {
-  it.each([
-    ["1815", 1815],
-    ["c. 1760", 1760],
-    ["1,700,000 BCE", -1700000],
-    ["44 BCE", -44],
-    ["", null],
-    ["soon", null],
-  ])("reads %s", (raw, year) => {
-    expect(yearOf(raw)).toBe(year);
-  });
-});
 
 describe("buildTimeline", () => {
-  it("places items by year and skips notes without a date", () => {
+  it("places dated persons and events by start year and counts the rest", () => {
     const t = buildTimeline(
       [
-        note("a", { date_start: "1800" }),
-        note("b", { date_start: "1900" }),
-        note("c", { date_start: "" }),
-        note("d", { type: "qa", date_start: "1850" }),
+        makeNote("late", { date_start: "1900" }),
+        makeNote("early", { type: "event", date_start: "1800" }),
+        makeNote("undated", { date_start: "" }),
+        makeNote("question", { type: "qa" }),
       ],
       [],
     );
-    expect(t.items.map((i) => i.guid)).toEqual(["a", "b"]);
-    const [a, b] = t.items;
-    expect(b?.x).toBeGreaterThan(a?.x ?? 0);
+    expect(t.items.map((i) => i.guid)).toEqual(["early", "late"]);
+    expect(t.undated.map((n) => n.guid)).toEqual(["undated"]);
   });
 
-  it("gives a span a width and a point the minimum width", () => {
+  it("shows known for of a person and the summary of an event", () => {
     const t = buildTimeline(
       [
-        note("span", { date_start: "1800", date_end: "1850" }),
-        note("point", { date_start: "1900" }),
+        makeNote("p", { known_for: "a deed", date_end: "1850" }),
+        makeNote("e", { type: "event", summary: "a battle" }),
       ],
       [],
     );
-    const span = t.items.find((i) => i.guid === "span");
-    const point = t.items.find((i) => i.guid === "point");
-    expect(span?.width).toBeGreaterThan(point?.width ?? 0);
+    const text = Object.fromEntries(t.items.map((i) => [i.guid, i.text]));
+    expect(text).toEqual({ p: "a deed", e: "a battle" });
+    expect(t.items.find((i) => i.guid === "p")?.dates).toBe("1800–1850");
   });
 
-  it("puts overlapping items in different lanes", () => {
+  it("shows names and texts without HTML", () => {
     const t = buildTimeline(
-      [
-        note("a", { date_start: "1800", date_end: "1850" }),
-        note("b", { date_start: "1820", date_end: "1870" }),
-        note("c", { date_start: "1900" }),
-      ],
+      [makeNote("a", { name: "The <i>Test</i>", known_for: "<b>x</b> & y" })],
       [],
     );
-    const lane = (g: string) => t.items.find((i) => i.guid === g)?.y;
-    expect(lane("a")).not.toBe(lane("b"));
-    expect(lane("c")).toBe(lane("a"));
+    expect(t.items[0]?.name).toBe("The Test");
+    expect(t.items[0]?.text).toBe("x & y");
   });
 
-  it("keeps very early items at the left edge", () => {
+  it("links related items once and marks a missing direction", () => {
     const t = buildTimeline(
       [
-        note("old", { date_start: "1,700,000 BCE" }),
-        note("new", { date_start: "1800" }),
+        makeNote("a"),
+        makeNote("b"),
+        makeNote("c"),
+        makeNote("d", { date_start: "" }),
       ],
-      [],
+      [
+        makeRelation("a", "b", { in_anki: true }),
+        makeRelation("b", "a"),
+        makeRelation("c", "a"),
+        makeRelation("a", "d"),
+        makeRelation("a", "a"),
+      ],
     );
-    const old = t.items.find((i) => i.guid === "old");
-    expect(old?.x).toBeLessThan(0);
-    expect(t.width).toBeLessThan(10000);
-  });
-
-  it("keeps only relations between placed items", () => {
-    const t = buildTimeline(
-      [note("a"), note("b"), note("c", { date_start: "" })],
-      [rel("a", "b"), rel("a", "c"), rel("a", "a")],
-    );
-    expect(t.edges.map((e) => [e.source, e.target])).toEqual([["a", "b"]]);
+    expect(t.links.get("a")).toEqual([
+      { guid: "b", inAnki: true, oneWay: false },
+      { guid: "c", inAnki: false, oneWay: true },
+    ]);
+    expect(t.links.get("c")).toEqual([
+      { guid: "a", inAnki: false, oneWay: true },
+    ]);
+    expect(t.links.get("d")).toBeUndefined();
   });
 });
 
-describe("buildTimeline edge cases", () => {
-  it("ends a span that starts before the first year at its end year", () => {
-    const t = buildTimeline(
-      [note("a", { date_start: "1000", date_end: "1700" })],
-      [],
-    );
-    expect(t.items[0]?.width).toBe(1010);
+describe("packRows", () => {
+  const { items } = buildTimeline(
+    Array.from({ length: 60 }, (_, i) =>
+      makeNote(`n${String(i)}`, {
+        date_start: String(1700 + ((i * 37) % 200)),
+        date_end: String(1700 + ((i * 37) % 200) + ((i * 13) % 70)),
+      }),
+    ),
+    [],
+  );
+
+  it("never lets two items of a row overlap, up to the next layout scale", () => {
+    const scale = 2;
+    const { rows } = packRows(items, scale, label);
+    for (const k of [scale, scale * 1.2, scale * 1.41]) {
+      expect(overlaps(items, rows, k)).toBe(false);
+    }
   });
 
-  it("counts persons and events it cannot place", () => {
+  it("needs fewer rows when there is more room", () => {
+    const far = packRows(items, 1, label).count;
+    const near = packRows(items, 20, label).count;
+    expect(near).toBeLessThan(far);
+  });
+
+  it("uses a layout scale that is not above the real scale", () => {
+    for (const k of [0.3, 1, 1.4, 1.42, 3.9, 30]) {
+      expect(layoutScale(k)).toBeLessThanOrEqual(k * 1.0001);
+      expect(layoutScale(k) * 1.4143).toBeGreaterThan(k);
+    }
+  });
+});
+
+describe("cardLayout", () => {
+  it("gives every item a box and no two boxes overlap", () => {
     const t = buildTimeline(
       [
-        note("a"),
-        note("b", { date_start: "", date_end: "1900" }),
-        note("c", { type: "event", date_start: "" }),
-        note("d", { type: "qa", date_start: "" }),
+        makeNote("a", { date_end: "1850" }),
+        makeNote("b", { date_start: "1810", date_end: "1870" }),
+        makeNote("e", { type: "event", date_start: "1805" }),
       ],
       [],
     );
-    expect(t.skipped).toBe(2);
+    const boxes = cardLayout(t.items);
+    expect(boxes).toHaveLength(3);
+    const [a, b, c] = boxes.map((x) => x.y);
+    expect(new Set([a, b, c]).size).toBe(3);
+  });
+});
+
+describe("density", () => {
+  it("counts the notes of each period and marks thin periods", () => {
+    const t = buildTimeline(
+      [
+        makeNote("a", { date_end: "1849" }),
+        makeNote("b", { date_start: "1810", date_end: "1820" }),
+        makeNote("c", { date_start: "1812", date_end: "1820" }),
+      ],
+      [],
+    );
+    const buckets = density(t.items, t.axis);
+    expect(buckets.map((b) => [b.year, b.count, b.thin])).toEqual([
+      [1800, 3, false],
+      [1825, 1, true],
+    ]);
+  });
+});
+
+describe("fitScale", () => {
+  it("shows the whole axis in the given width", () => {
+    const t = buildTimeline(
+      [
+        makeNote("a", { date_end: "1900" }),
+        makeNote("b", { date_start: "50" }),
+      ],
+      [],
+    );
+    const last = t.items.at(-1);
+    const scale = fitScale(t.axis, 1000);
+    expect(last && px(last.to, scale)).toBeLessThanOrEqual(1000);
+    expect(last && px(last.to, scale)).toBeGreaterThan(700);
+  });
+});
+
+describe("neighborItem", () => {
+  const { items } = buildTimeline(
+    [
+      makeNote("a", { date_end: "1810" }),
+      makeNote("b", { date_start: "1850", date_end: "1860" }),
+      makeNote("c", { date_start: "1852", date_end: "1870" }),
+    ],
+    [],
+  );
+  const rows = new Map([
+    ["a", 0],
+    ["b", 0],
+    ["c", 1],
+  ]);
+
+  it.each([
+    ["a", "ArrowRight", "b"],
+    ["b", "ArrowLeft", "a"],
+    ["b", "ArrowDown", "c"],
+    ["c", "ArrowUp", "b"],
+    ["a", "ArrowLeft", null],
+    ["c", "ArrowDown", null],
+    ["a", "x", null],
+    [null, "ArrowRight", "a"],
+    ["b", "Home", "a"],
+    ["a", "End", "c"],
+  ])("from %s with %s", (from, key, to) => {
+    expect(neighborItem(items, rows, from, key)).toBe(to);
   });
 });

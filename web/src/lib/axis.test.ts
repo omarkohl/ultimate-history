@@ -1,0 +1,132 @@
+import { describe, expect, it } from "vitest";
+import {
+  anchorAt,
+  axisSize,
+  buildAxis,
+  emptyPeriods,
+  formatYear,
+  px,
+  ticks,
+  yearOf,
+} from "./axis";
+
+const at = (axis: ReturnType<typeof buildAxis>, year: number, scale: number) =>
+  px(axis.position(year), scale);
+
+describe("yearOf", () => {
+  it.each([
+    ["1815", 1815],
+    ["c. 1760", 1760],
+    ["1,700,000 BCE", -1700000],
+    ["44 BCE", -44],
+    ["", null],
+    ["soon", null],
+  ])("reads %s", (raw, year) => {
+    expect(yearOf(raw)).toBe(year);
+  });
+});
+
+describe("the axis", () => {
+  it("is linear inside a period with notes", () => {
+    const axis = buildAxis([{ start: 1800, end: 1900 }]);
+    expect(at(axis, 1850, 4) - at(axis, 1800, 4)).toBe(200);
+    expect(at(axis, 1900, 4) - at(axis, 1850, 4)).toBe(200);
+  });
+
+  it("gives an empty period a fixed width at every scale", () => {
+    const axis = buildAxis([
+      { start: 100, end: 160 },
+      { start: 1800, end: 1900 },
+    ]);
+    const width = (scale: number) =>
+      at(axis, 1800, scale) - at(axis, 160, scale);
+    expect(width(1)).toBe(width(20));
+    expect(width(1)).toBeLessThan(200);
+  });
+
+  it("keeps the order of years, also inside an empty period", () => {
+    const axis = buildAxis([
+      { start: -1_700_000, end: null },
+      { start: 100, end: 160 },
+      { start: 1800, end: 1900 },
+    ]);
+    const xs = [-2_000_000, -1_700_000, -5000, 100, 160, 900, 1800, 1900, 2000];
+    const positions = xs.map((y) => at(axis, y, 3));
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    expect(at(axis, 900, 3)).toBeGreaterThan(at(axis, 160, 3));
+    expect(at(axis, 900, 3)).toBeLessThan(at(axis, 1800, 3));
+  });
+
+  it("does not stretch the axis for a span of many thousand years", () => {
+    const axis = buildAxis([
+      { start: -1_700_000, end: -10_000 },
+      { start: 1800, end: 1900 },
+    ]);
+    expect(axisSize(axis, 4)).toBeLessThan(1000);
+  });
+
+  it("names the empty periods", () => {
+    const axis = buildAxis([
+      { start: 100, end: 160 },
+      { start: 1800, end: 1900 },
+    ]);
+    expect(emptyPeriods(axis).map((p) => [p.from, p.to])).toEqual([
+      [160, 1800],
+    ]);
+  });
+
+  it("works without notes", () => {
+    const axis = buildAxis([]);
+    expect(axisSize(axis, 4)).toBeGreaterThanOrEqual(0);
+    expect(ticks(axis, 4)).toEqual([]);
+    expect(at(axis, 1800, 4)).toBeGreaterThanOrEqual(0);
+  });
+});
+
+describe("anchorAt", () => {
+  it("finds the same place again after a zoom", () => {
+    const axis = buildAxis([
+      { start: 100, end: 160 },
+      { start: 1800, end: 1900 },
+    ]);
+    const year = axis.position(1850);
+    expect(px(anchorAt(axis, px(year, 4), 4), 9)).toBeCloseTo(px(year, 9));
+    const empty = axis.position(900);
+    expect(px(anchorAt(axis, px(empty, 4), 4), 9)).toBeCloseTo(px(empty, 9));
+  });
+});
+
+describe("ticks", () => {
+  const axis = buildAxis([{ start: 1789, end: 1914 }]);
+
+  it("uses round years and more of them at a larger scale", () => {
+    const wide = ticks(axis, 2).map((t) => t.year);
+    const close = ticks(axis, 20).map((t) => t.year);
+    expect(wide).toContain(1800);
+    expect(close.length).toBeGreaterThan(wide.length);
+    expect(wide.every((y) => y >= 1789 && y <= 1914)).toBe(true);
+  });
+
+  it("keeps the labels apart", () => {
+    const xs = ticks(axis, 3).map((t) => px(t.at, 3));
+    const steps = xs.slice(1).map((x, i) => x - (xs[i] ?? 0));
+    expect(Math.min(...steps)).toBeGreaterThanOrEqual(60);
+  });
+
+  it("labels a single early date", () => {
+    const early = buildAxis([{ start: -1_750_000, end: null }]);
+    expect(ticks(early, 4).map((t) => t.label)).toEqual(["1.75M BCE"]);
+  });
+});
+
+describe("formatYear", () => {
+  it.each([
+    [1815, "1815"],
+    [-44, "44 BCE"],
+    [0, "1"],
+    [-10_000, "10,000 BCE"],
+    [-7_000_000, "7M BCE"],
+  ])("writes %d", (year, label) => {
+    expect(formatYear(year)).toBe(label);
+  });
+});

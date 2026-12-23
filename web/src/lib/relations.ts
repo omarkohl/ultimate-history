@@ -1,7 +1,7 @@
 import type { ApiErrorItem, Changeset, Note, NoteType, Relation } from "./api";
 import type { ApplyOutcome } from "./store";
 
-const MAX_IN_ANKI = 5;
+export const MAX_IN_ANKI = 5;
 const TARGET_TYPES: NoteType[] = ["person", "event"];
 
 export interface RelationGroups {

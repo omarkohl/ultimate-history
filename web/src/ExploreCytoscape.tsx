@@ -1,106 +1,168 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import cytoscape from "cytoscape";
+import { exploreStore, type ViewProps } from "./lib/explore";
 import { moveSelection } from "./lib/graph";
-import type { Timeline } from "./lib/timeline";
+import { cardLayout } from "./lib/timeline";
 
-interface Props {
-  timeline: Timeline;
-  onOpen: (id: string) => void;
-  onReady: (ms: string) => void;
+const START_ZOOM = 0.8;
+
+function themeStyle(): cytoscape.StylesheetJson {
+  const css = getComputedStyle(document.documentElement);
+  const token = (name: string) => css.getPropertyValue(name).trim();
+  return [
+    {
+      selector: "node",
+      style: {
+        shape: "round-rectangle",
+        width: "data(w)",
+        height: "data(h)",
+        "background-color": token("--person"),
+        "border-width": 1,
+        "border-color": token("--border-strong"),
+        color: token("--text"),
+        label: "data(label)",
+        "text-wrap": "wrap",
+        "text-max-width": "180px",
+        "text-valign": "center",
+        "font-size": 13,
+        "min-zoomed-font-size": 6,
+      },
+    },
+    {
+      selector: "node[type = 'event']",
+      style: { "background-color": token("--event") },
+    },
+    {
+      selector: "node.active",
+      style: { "border-width": 3, "border-color": token("--accent") },
+    },
+    { selector: ".dim", style: { opacity: 0.2 } },
+    {
+      selector: "edge",
+      style: {
+        "curve-style": "straight",
+        width: 2,
+        "line-color": token("--text-muted"),
+      },
+    },
+    { selector: "edge.in-anki", style: { "line-color": token("--accent") } },
+    { selector: "edge.one-way", style: { "line-style": "dashed" } },
+  ];
 }
 
-const COLORS = { person: "#cfe3ff", event: "#ffe3c2" } as const;
-
-export default function ExploreCytoscape({ timeline, onOpen, onReady }: Props) {
+export default function ExploreCytoscape({
+  items,
+  active,
+  related,
+  onActive,
+  onOpen,
+}: ViewProps) {
   const container = useRef<HTMLDivElement>(null);
   const cy = useRef<cytoscape.Core | null>(null);
-  const [selected, setSelected] = useState<string | null>(null);
-  const byGuid = useMemo(
-    () => new Map(timeline.items.map((i) => [i.guid, i])),
-    [timeline],
-  );
-  const order = useMemo(() => timeline.items.map((i) => i.guid), [timeline]);
+  const boxes = useMemo(() => cardLayout(items), [items]);
+  const order = useMemo(() => items.map((i) => i.guid), [items]);
 
   useEffect(() => {
-    const start = performance.now();
+    const saved = exploreStore.getState().cytoscape;
     const instance = cytoscape({
       container: container.current,
-      elements: [
-        ...timeline.items.map((i) => ({
-          group: "nodes" as const,
-          data: {
-            id: i.guid,
-            label: `${i.name}\n${i.dates}`,
-            w: i.width,
-            h: i.height,
-            color: COLORS[i.type === "event" ? "event" : "person"],
-          },
-          position: { x: i.x + i.width / 2, y: i.y + i.height / 2 },
-        })),
-        ...timeline.edges.map((e) => ({
-          group: "edges" as const,
-          data: {
-            id: e.id,
-            source: e.source,
-            target: e.target,
-            inAnki: e.inAnki,
-          },
-        })),
-      ],
       layout: { name: "preset" },
       minZoom: 0.05,
-      style: [
-        {
-          selector: "node",
-          style: {
-            shape: "round-rectangle",
-            width: "data(w)",
-            height: "data(h)",
-            "background-color": "data(color)",
-            "border-width": 1,
-            "border-color": "#888",
-            label: "data(label)",
-            "text-wrap": "wrap",
-            "text-valign": "center",
-            "font-size": 12,
-          },
-        },
-        {
-          selector: "node:selected",
-          style: { "border-width": 3, "border-color": "#36c" },
-        },
-        {
-          selector: "edge",
-          style: {
-            "curve-style": "haystack",
-            width: 1,
-            opacity: 0.2,
-            "line-color": "#555",
-          },
-        },
-        { selector: "edge[?inAnki]", style: { width: 2, opacity: 0.6 } },
-      ],
+      maxZoom: 4,
+      zoom: saved?.zoom ?? START_ZOOM,
+      ...(saved ? { pan: saved.pan } : {}),
+      autoungrabify: true,
+      boxSelectionEnabled: false,
+      style: themeStyle(),
     });
     cy.current = instance;
-    instance.nodes().forEach((node) => {
-      node.on("tap", () => {
-        const item = byGuid.get(node.id());
-        if (item) {
-          onOpen(item.id);
-        }
-      });
+    instance.on("tap", "node", (e) => {
+      onOpen((e.target as cytoscape.NodeSingular).id());
     });
-    instance.fit(undefined, 20);
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        onReady((performance.now() - start).toFixed(0));
-      });
+    instance.on("mouseover", "node", (e) => {
+      onActive((e.target as cytoscape.NodeSingular).id());
     });
+    instance.on("mouseout", "node", () => {
+      onActive(null);
+    });
+    const dark = window.matchMedia("(prefers-color-scheme: dark)");
+    const restyle = () => {
+      instance.style(themeStyle());
+    };
+    dark.addEventListener("change", restyle);
     return () => {
+      dark.removeEventListener("change", restyle);
+      if (instance.nodes().nonempty()) {
+        exploreStore.setState({
+          cytoscape: { pan: { ...instance.pan() }, zoom: instance.zoom() },
+        });
+      }
       instance.destroy();
       cy.current = null;
+      onActive(null);
     };
-  }, [timeline, byGuid, onOpen, onReady]);
+  }, [onActive, onOpen]);
+
+  useEffect(() => {
+    const instance = cy.current;
+    if (!instance) {
+      return;
+    }
+    const first = instance.nodes().empty();
+    instance.batch(() => {
+      instance.elements().remove();
+      instance.add(
+        boxes.map(({ item, x, y, width, height }) => ({
+          group: "nodes" as const,
+          data: {
+            id: item.guid,
+            type: item.type,
+            label: `${item.name}\n${item.dates}`,
+            w: width,
+            h: height,
+          },
+          position: { x: x + width / 2, y: y + height / 2 },
+        })),
+      );
+    });
+    const { cytoscape: saved, focus } = exploreStore.getState();
+    if (first && !saved) {
+      const start =
+        focus !== null && instance.getElementById(focus).nonempty()
+          ? instance.getElementById(focus)
+          : instance.nodes().eq(Math.floor(boxes.length / 2));
+      instance.center(start);
+    }
+  }, [boxes, onActive, onOpen]);
+
+  useEffect(() => {
+    const instance = cy.current;
+    if (!instance) {
+      return;
+    }
+    instance.batch(() => {
+      instance.edges().remove();
+      instance.nodes().removeClass("active dim");
+      const node = active === null ? null : instance.getElementById(active);
+      if (!node?.nonempty()) {
+        return;
+      }
+      node.addClass("active");
+      instance
+        .nodes()
+        .filter((n) => n.id() !== active && !related.has(n.id()))
+        .addClass("dim");
+      instance.add(
+        [...related.values()]
+          .filter((l) => instance.getElementById(l.guid).nonempty())
+          .map((l) => ({
+            group: "edges" as const,
+            data: { source: node.id(), target: l.guid },
+            classes: `${l.inAnki ? "in-anki" : ""} ${l.oneWay ? "one-way" : ""}`,
+          })),
+      );
+    });
+  }, [boxes, active, related, onActive, onOpen]);
 
   return (
     <div
@@ -109,28 +171,23 @@ export default function ExploreCytoscape({ timeline, onOpen, onReady }: Props) {
       role="group"
       aria-label="Time axis, Cytoscape.js"
       onKeyDown={(e) => {
-        const item = selected === null ? null : byGuid.get(selected);
-        if (e.key === "Enter" && item) {
-          onOpen(item.id);
+        if (e.key === "Enter" && active !== null) {
+          onOpen(active);
         } else {
-          const next = moveSelection(order, selected, e.key);
-          if (next === null) {
+          const next = moveSelection(order, active, e.key);
+          const instance = cy.current;
+          if (next === null || !instance) {
             return;
           }
-          setSelected(next);
-          cy.current?.$(":selected").unselect();
-          const node = cy.current?.getElementById(next);
-          node?.select();
-          if (node) {
-            cy.current?.center(node);
-          }
+          onActive(next);
+          instance.center(instance.getElementById(next));
         }
         e.preventDefault();
       }}
     >
       <div ref={container} className="explore-cy" />
-      <p className="graph-selection" aria-live="polite">
-        {selected === null ? "" : byGuid.get(selected)?.name}
+      <p className="sr-only" aria-live="polite">
+        {items.find((i) => i.guid === active)?.name}
       </p>
     </div>
   );

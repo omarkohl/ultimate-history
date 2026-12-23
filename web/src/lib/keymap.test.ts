@@ -37,6 +37,7 @@ describe("resolveKey", () => {
     ["n", "new-note"],
     ["a", "toggle-anki"],
     ["u", "undo"],
+    ["v", "explore"],
     ["Escape", "cancel"],
   ])("plain %s is %s", (k, action) => {
     expect(resolveKey(key(k))).toBe(action);

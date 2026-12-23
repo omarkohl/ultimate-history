@@ -1,81 +1,126 @@
-import { useEffect, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 import {
+  Controls,
   Handle,
   Position,
   ReactFlow,
+  useStore,
   type Edge,
   type Node,
   type NodeProps,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import type { Timeline, TimelineItem } from "./lib/timeline";
+import { exploreStore, type ViewProps } from "./lib/explore";
+import { cardLayout, type TimelineItem } from "./lib/timeline";
 
-interface Props {
-  timeline: Timeline;
-  onOpen: (id: string) => void;
-  onReady: (ms: string) => void;
-}
+const DETAIL_ZOOM = 0.55;
+const START_ZOOM = 0.8;
 
 type CardNode = Node<{ item: TimelineItem }, "card">;
 
-function Card({ data }: NodeProps<CardNode>) {
+const Card = memo(function Card({ data }: NodeProps<CardNode>) {
   const { item } = data;
+  const detailed = useStore((s) => s.transform[2] > DETAIL_ZOOM);
   return (
-    <div className={`card card-${item.type}`} style={{ width: item.width }}>
+    <div className={`card card-${item.type}${detailed ? "" : " card-far"}`}>
       <Handle type="target" position={Position.Left} isConnectable={false} />
       <strong>{item.name}</strong>
-      <div>{item.dates}</div>
-      <div className="card-known">{item.knownFor}</div>
+      {detailed && (
+        <>
+          <div>{item.dates}</div>
+          <div className="card-known">{item.text}</div>
+        </>
+      )}
       <Handle type="source" position={Position.Right} isConnectable={false} />
     </div>
   );
-}
+});
 
 const NODE_TYPES = { card: Card };
 
-export default function ExploreFlow({ timeline, onOpen, onReady }: Props) {
-  const [start] = useState(() => performance.now());
-  useEffect(() => {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        onReady((performance.now() - start).toFixed(0));
-      });
-    });
-  }, [onReady, start]);
-
-  const nodes = useMemo<CardNode[]>(
+export default function ExploreFlow({
+  items,
+  active,
+  related,
+  onActive,
+  onOpen,
+}: ViewProps) {
+  const boxes = useMemo(() => cardLayout(items), [items]);
+  const base = useMemo<CardNode[]>(
     () =>
-      timeline.items.map((item) => ({
+      boxes.map(({ item, x, y, width, height }) => ({
         id: item.guid,
         type: "card",
-        position: { x: item.x, y: item.y },
+        position: { x, y },
         data: { item },
-        width: item.width,
-        height: item.height,
+        width,
+        height,
+        ariaLabel: `${item.name}, ${item.dates}, ${item.type}`,
       })),
-    [timeline],
+    [boxes],
   );
-  const edges = useMemo<Edge[]>(
+  const shown = active !== null && base.some((n) => n.id === active);
+  const nodes = useMemo(
     () =>
-      timeline.edges.map((e) => ({
-        id: e.id,
-        source: e.source,
-        target: e.target,
-        type: "straight",
-        style: {
-          strokeWidth: e.inAnki ? 2 : 1,
-          opacity: e.inAnki ? 0.6 : 0.2,
-        },
-      })),
-    [timeline],
+      shown
+        ? base.map((n) =>
+            n.id === active || related.has(n.id)
+              ? n
+              : { ...n, className: "is-dim" },
+          )
+        : base,
+    [base, shown, active, related],
   );
-  const idOf = useMemo(
-    () => new Map(timeline.items.map((i) => [i.guid, i.id])),
-    [timeline],
+  const edges = useMemo<Edge[]>(() => {
+    const visible = new Set(base.map((n) => n.id));
+    return shown
+      ? [...related.values()]
+          .filter((l) => visible.has(l.guid))
+          .map((l) => ({
+            id: l.guid,
+            source: active,
+            target: l.guid,
+            className: `${l.inAnki ? "in-anki" : ""} ${l.oneWay ? "one-way" : ""}`,
+          }))
+      : [];
+  }, [base, shown, active, related]);
+
+  const [start] = useState(() => {
+    const { flow, focus } = exploreStore.getState();
+    const box =
+      boxes.find((b) => b.item.guid === focus) ??
+      boxes[Math.floor(boxes.length / 2)];
+    return (
+      flow ?? {
+        x: window.innerWidth / 2 - (box?.x ?? 0) * START_ZOOM,
+        y: window.innerHeight / 3 - (box?.y ?? 0) * START_ZOOM,
+        zoom: START_ZOOM,
+      }
+    );
+  });
+  useEffect(
+    () => () => {
+      onActive(null);
+    },
+    [onActive],
   );
 
   return (
-    <div className="explore-canvas" aria-label="Time axis, React Flow">
+    <div
+      className="explore-canvas"
+      role="group"
+      aria-label="Time axis, React Flow"
+      onKeyDownCapture={(e) => {
+        const node =
+          e.target instanceof Element
+            ? e.target.closest<HTMLElement>(".react-flow__node")
+            : null;
+        if (e.key === "Enter" && node?.dataset.id !== undefined) {
+          e.stopPropagation();
+          onOpen(node.dataset.id);
+        }
+      }}
+    >
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -84,15 +129,24 @@ export default function ExploreFlow({ timeline, onOpen, onReady }: Props) {
         nodesConnectable={false}
         edgesFocusable={false}
         onlyRenderVisibleElements
+        attributionPosition="top-right"
         minZoom={0.05}
-        fitView
-        onNodeClick={(_, n) => {
-          const id = idOf.get(n.id);
-          if (id !== undefined) {
-            onOpen(id);
-          }
+        defaultViewport={start}
+        onMoveEnd={(_, viewport) => {
+          exploreStore.setState({ flow: viewport });
         }}
-      />
+        onNodeMouseEnter={(_, n) => {
+          onActive(n.id);
+        }}
+        onNodeMouseLeave={() => {
+          onActive(null);
+        }}
+        onNodeClick={(_, n) => {
+          onOpen(n.id);
+        }}
+      >
+        <Controls position="bottom-right" showInteractive={false} />
+      </ReactFlow>
     </div>
   );
 }

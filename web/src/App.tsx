@@ -9,7 +9,7 @@ import {
 } from "react";
 import { useStore } from "zustand";
 import { Help } from "./Help";
-import { useExploreLib, useKeymap, useRouteNoteId } from "./hooks";
+import { useExploreView, useKeymap, useRouteNoteId } from "./hooks";
 import { Explore } from "./Explore";
 import { NoteDetail } from "./NoteDetail";
 import { NewNote } from "./NewNote";
@@ -18,9 +18,10 @@ import { Palette } from "./Palette";
 import { StatusBar } from "./StatusBar";
 import type { NoteType } from "./lib/api";
 import { actionNoteType, isAction, type Action } from "./lib/keymap";
+import { exploreStore } from "./lib/explore";
 import { buildGraph } from "./lib/graph";
 import { filterNotes, stepId } from "./lib/list";
-import { noteHash } from "./lib/route";
+import { exploreHash, noteHash } from "./lib/route";
 import type { PaletteAction, PaletteEntry } from "./lib/search";
 import { statusStore } from "./lib/status";
 import { snapshotStore } from "./lib/store";
@@ -36,10 +37,24 @@ const TYPES: { type: NoteType; label: string }[] = [
 
 const PALETTE_ACTIONS: PaletteAction[] = [
   { id: "help", label: "Show keyboard help" },
+  { id: "explore", label: "Switch between time axis and editor (v)" },
   { id: "sync", label: "Sync with Anki (Ctrl+S)" },
   { id: "import-anki", label: "Import Anki edits" },
   ...TYPES.map((t) => ({ id: `type-${t.type}`, label: `Show ${t.label}` })),
 ];
+
+const EXPLORE_ACTIONS = new Set<Action>([
+  "palette",
+  "help",
+  "sync",
+  "undo",
+  "filter",
+  "explore",
+  "type-person",
+  "type-event",
+  "type-qa",
+  "type-cloze",
+]);
 
 export function App() {
   const status = useStore(snapshotStore, (s) => s.status);
@@ -50,14 +65,14 @@ export function App() {
   const byType = useStore(snapshotStore, (s) => s.byType);
   const running = useStore(statusStore, (s) => s.running);
   const routeId = useRouteNoteId();
-  const exploreLib = useExploreLib();
+  const exploreView = useExploreView();
+  const exploring = exploreView !== null;
   const [type, setType] = useState<NoteType>("person");
   const [text, setText] = useState("");
   const [tag, setTag] = useState("");
   const [creating, setCreating] = useState<NoteType | null>(null);
   const [overlay, setOverlay] = useState<"palette" | "help" | null>(null);
   const [notice, setNotice] = useState({ text: "", n: 0 });
-  const filterInput = useRef<HTMLInputElement>(null);
   const focusListNext = useRef(false);
 
   useEffect(() => {
@@ -111,6 +126,29 @@ export function App() {
     }
   }, []);
 
+  const showType = useCallback(
+    (next: NoteType) => {
+      setType(next);
+      if (exploring) {
+        window.location.hash = "#/";
+      }
+    },
+    [exploring],
+  );
+
+  const toggleExplore = useCallback(() => {
+    if (exploring) {
+      const last = exploreStore.getState().focus;
+      const note = last === null ? undefined : byGuid.get(last);
+      window.location.hash = note ? noteHash(note.id) : "#/";
+    } else {
+      if (current) {
+        exploreStore.setState({ focus: current.guid });
+      }
+      window.location.hash = exploreHash("timeline");
+    }
+  }, [exploring, byGuid, current]);
+
   const run = useCallback(
     (action: Action): boolean => {
       if (action === "cancel") {
@@ -123,11 +161,14 @@ export function App() {
       if (overlay !== null) {
         return false;
       }
+      if (exploring && !EXPLORE_ACTIONS.has(action)) {
+        return false;
+      }
       const actionType = actionNoteType(action);
       if (action === "next" || action === "prev") {
         go(stepId(visible, routeId, action === "next" ? 1 : -1));
       } else if (actionType !== null) {
-        setType(actionType);
+        showType(actionType);
       } else if (action === "palette") {
         setOverlay("palette");
       } else if (action === "help") {
@@ -148,7 +189,9 @@ export function App() {
             setNotice((old) => ({ text, n: old.n + 1 }));
           });
       } else if (action === "filter") {
-        filterInput.current?.focus();
+        document.querySelector<HTMLElement>("[data-filter]")?.focus();
+      } else if (action === "explore") {
+        toggleExplore();
       } else if (action === "new-note") {
         setCreating(type);
       } else if (action === "add-relation") {
@@ -173,7 +216,7 @@ export function App() {
       }
       return true;
     },
-    [go, overlay, routeId, type, visible],
+    [exploring, go, overlay, routeId, showType, toggleExplore, type, visible],
   );
   useKeymap(run);
 
@@ -190,9 +233,11 @@ export function App() {
     } else if (isAction(entry.id)) {
       const picked = actionNoteType(entry.id);
       if (picked !== null) {
-        setType(picked);
+        showType(picked);
       } else if (entry.id === "help") {
         setOverlay("help");
+      } else if (entry.id === "explore") {
+        toggleExplore();
       }
     }
   };
@@ -206,16 +251,27 @@ export function App() {
             <button
               key={t.type}
               type="button"
-              aria-pressed={t.type === type}
+              aria-pressed={!exploring && t.type === type}
               onClick={() => {
-                setType(t.type);
+                showType(t.type);
               }}
             >
               {i + 1} {t.label} ({byType[t.type].length})
             </button>
           ))}
         </nav>
-        <a href="#/explore/flow">Explore</a>
+        <a
+          href={exploreHash("timeline")}
+          aria-current={exploring ? "true" : undefined}
+          onClick={(e) => {
+            if (!exploring && !(e.ctrlKey || e.metaKey || e.shiftKey)) {
+              e.preventDefault();
+              toggleExplore();
+            }
+          }}
+        >
+          Explore
+        </a>
         <span>{snapshot ? `Revision ${String(snapshot.revision)}` : ""}</span>
         <button
           type="button"
@@ -258,21 +314,21 @@ export function App() {
         </p>
       )}
       {(status === "idle" || status === "loading") && <p>Loading...</p>}
-      {status === "ready" && exploreLib !== null && (
+      {status === "ready" && exploreView !== null && (
         <main className="explore-main">
           <Explore
-            lib={exploreLib}
+            view={exploreView}
             notes={snapshot?.notes ?? []}
             relations={snapshot?.relations ?? []}
             onOpen={go}
           />
         </main>
       )}
-      {status === "ready" && exploreLib === null && (
+      {status === "ready" && exploreView === null && (
         <main>
           <section aria-label="List">
             <input
-              ref={filterInput}
+              data-filter
               aria-label="Filter text"
               placeholder="Filter (/)"
               value={text}

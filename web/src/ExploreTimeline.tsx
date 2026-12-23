@@ -1,0 +1,495 @@
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
+import {
+  anchorAt,
+  axisSize,
+  emptyPeriods,
+  px,
+  ticks,
+  type Axis,
+  type Pos,
+} from "./lib/axis";
+import { exploreStore, type ViewProps } from "./lib/explore";
+import { noteHash } from "./lib/route";
+import {
+  clampScale,
+  density,
+  fitScale,
+  layoutScale,
+  neighborItem,
+  packRows,
+  type Link,
+  type TimelineItem,
+} from "./lib/timeline";
+
+const START_SCALE = 5;
+const ROW = 26;
+const HEADER = 58;
+const HEADING = 30;
+const DENSITY_PX = 26;
+const MAX_LABEL = 230;
+const ZOOM_STEP = 1.4;
+const DRAG_PX = 4;
+
+const labelWidth = (item: TimelineItem) =>
+  Math.min(item.name.length * 7 + 18, MAX_LABEL);
+
+/** CSS computes the pixels from `--k`, so a zoom does not render the items. */
+function placed(from: Pos, to: Pos, top?: number): CSSProperties {
+  return {
+    "--u": from.u,
+    "--c": from.c,
+    "--du": to.u - from.u,
+    "--dc": to.c - from.c,
+    ...(top === undefined ? {} : { top }),
+  } as CSSProperties;
+}
+
+interface BarProps {
+  item: TimelineItem;
+  top: number;
+  mark: "active" | "related" | null;
+  tabbable: boolean;
+}
+
+const Bar = memo(function Bar({ item, top, mark, tabbable }: BarProps) {
+  return (
+    <a
+      className={`tl-item tl-${item.type}${mark === null ? "" : ` is-${mark}`}`}
+      style={placed(item.from, item.to, top)}
+      href={noteHash(item.id)}
+      data-guid={item.guid}
+      tabIndex={tabbable ? 0 : -1}
+      draggable={false}
+      aria-label={`${item.name}, ${item.dates}, ${item.type}`}
+    >
+      <span className="tl-label" style={{ maxWidth: MAX_LABEL }}>
+        {item.name}
+      </span>
+    </a>
+  );
+});
+
+interface AxisProps {
+  axis: Axis;
+  scale: number;
+  items: TimelineItem[];
+}
+
+function AxisHeader({ axis, scale, items }: AxisProps) {
+  const buckets = useMemo(() => density(items, axis), [items, axis]);
+  const most = Math.max(1, ...buckets.map((b) => b.count));
+  return (
+    <div className="tl-axis" style={{ height: HEADER }}>
+      {ticks(axis, scale).map((t) => (
+        <span key={t.year} className="tl-tick" style={placed(t.at, t.at)}>
+          {t.label}
+        </span>
+      ))}
+      {buckets.map((b) => (
+        <span
+          key={b.year}
+          className={`tl-bucket${b.thin ? " is-thin" : ""}`}
+          style={{
+            ...placed(b.start, b.end),
+            height: 2 + (DENSITY_PX * b.count) / most,
+          }}
+          title={`${String(b.year)}–${String(b.year + 24)}: ${String(b.count)} notes`}
+        />
+      ))}
+    </div>
+  );
+}
+
+const Periods = memo(function Periods({ axis }: { axis: Axis }) {
+  return emptyPeriods(axis).map((p) => (
+    <span
+      key={p.from}
+      className="tl-empty"
+      style={placed(p.start, p.end)}
+      title={`No notes between ${axisLabel(p.from)} and ${axisLabel(p.to)}`}
+    >
+      <span>no notes</span>
+    </span>
+  ));
+});
+
+const axisLabel = (year: number) =>
+  year < 0 ? `${(-year).toLocaleString("en-US")} BCE` : String(year);
+
+interface EdgeProps {
+  source: TimelineItem;
+  items: Map<string, TimelineItem>;
+  related: Map<string, Link>;
+  tops: Map<string, number>;
+  scale: number;
+}
+
+function Edges({ source, items, related, tops, scale }: EdgeProps) {
+  const point = (i: TimelineItem) => ({
+    x: px(i.from, scale) + 6,
+    y: (tops.get(i.guid) ?? 0) + ROW / 2 - 2,
+  });
+  const a = point(source);
+  return (
+    <svg className="tl-edges" aria-hidden="true">
+      {[...related.values()].flatMap((link) => {
+        const item = items.get(link.guid);
+        if (!item) {
+          return [];
+        }
+        const b = point(item);
+        const mid = (a.y + b.y) / 2;
+        return [
+          <path
+            key={link.guid}
+            className={`${link.inAnki ? "in-anki" : ""} ${link.oneWay ? "one-way" : ""}`}
+            d={`M${String(a.x)} ${String(a.y)} C${String(a.x)} ${String(mid)} ${String(b.x)} ${String(mid)} ${String(b.x)} ${String(b.y)}`}
+          />,
+        ];
+      })}
+    </svg>
+  );
+}
+
+const guidAt = (target: EventTarget) =>
+  target instanceof Element
+    ? (target.closest<HTMLElement>("[data-guid]")?.dataset.guid ?? null)
+    : null;
+
+export default function ExploreTimeline({
+  timeline,
+  items,
+  active,
+  related,
+  onActive,
+  onOpen,
+}: ViewProps) {
+  const { axis } = timeline;
+  const scroller = useRef<HTMLDivElement>(null);
+  const anchor = useRef<{ at: Pos; x: number } | null>(null);
+  const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const dragged = useRef(false);
+  const [scale, setScale] = useState(
+    () => exploreStore.getState().timeline?.scale ?? START_SCALE,
+  );
+  const rendered = useRef(scale);
+  const [focused, setFocused] = useState(() => exploreStore.getState().focus);
+
+  const packedFor = layoutScale(scale);
+  const layout = useMemo(() => {
+    const tops = new Map<string, number>();
+    const rows = new Map<string, number>();
+    const headings: { label: string; top: number }[] = [];
+    let row = 0;
+    let top = HEADER;
+    for (const type of ["event", "person"] as const) {
+      const group = items.filter((i) => i.type === type);
+      if (group.length === 0) {
+        continue;
+      }
+      const packed = packRows(group, packedFor, labelWidth);
+      headings.push({
+        label: `${type === "event" ? "Events" : "Persons"} (${String(group.length)})`,
+        top,
+      });
+      for (const [guid, r] of packed.rows) {
+        rows.set(guid, row + r);
+        tops.set(guid, top + HEADING + r * ROW);
+      }
+      row += packed.count;
+      top += HEADING + packed.count * ROW;
+    }
+    return { tops, rows, headings, height: top + ROW };
+  }, [items, packedFor]);
+  const byGuid = useMemo(() => new Map(items.map((i) => [i.guid, i])), [items]);
+  const activeItem = active === null ? undefined : byGuid.get(active);
+  const tabStop =
+    focused !== null && byGuid.has(focused) ? focused : items[0]?.guid;
+
+  const fitAll = () => {
+    const el = scroller.current;
+    if (el) {
+      anchor.current = { at: { u: 0, c: 0 }, x: 0 };
+      setScale(fitScale(axis, el.clientWidth));
+    }
+  };
+
+  const zoom = useCallback(
+    (factor: number, clientX?: number) => {
+      const el = scroller.current;
+      if (!el) {
+        return;
+      }
+      const x =
+        clientX === undefined
+          ? el.clientWidth / 2
+          : clientX - el.getBoundingClientRect().left;
+      const fit = fitScale(axis, el.clientWidth);
+      anchor.current = {
+        at: anchorAt(axis, el.scrollLeft + x, rendered.current),
+        x,
+      };
+      setScale((s) => clampScale(s * factor, fit));
+    },
+    [axis],
+  );
+
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    rendered.current = scale;
+    if (el && anchor.current) {
+      el.scrollLeft = px(anchor.current.at, scale) - anchor.current.x;
+      anchor.current = null;
+    }
+  }, [scale]);
+
+  const tops = useRef(layout.tops);
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    const before = tops.current;
+    tops.current = layout.tops;
+    if (!el || before === layout.tops) {
+      return;
+    }
+    const middle = el.scrollTop + el.clientHeight / 2;
+    const distance = (guid: string) =>
+      Math.abs((before.get(guid) ?? Infinity) - middle);
+    const kept =
+      active !== null && distance(active) < el.clientHeight / 2
+        ? active
+        : [...layout.tops.keys()].reduce<string | null>(
+            (best, guid) =>
+              best === null || distance(guid) < distance(best) ? guid : best,
+            null,
+          );
+    const from = before.get(kept ?? "");
+    const to = layout.tops.get(kept ?? "");
+    if (from !== undefined && to !== undefined) {
+      el.scrollTop += to - from;
+    }
+  }, [layout, active]);
+
+  const remember = () => {
+    const el = scroller.current;
+    if (el) {
+      exploreStore.setState({
+        timeline: {
+          scale: rendered.current,
+          left: el.scrollLeft,
+          top: el.scrollTop,
+        },
+      });
+    }
+  };
+
+  const opened = useRef(false);
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    if (!el || opened.current) {
+      return;
+    }
+    opened.current = true;
+    const { timeline: saved, focus } = exploreStore.getState();
+    const middle = items[Math.floor(items.length / 2)];
+    el.scrollLeft =
+      saved?.left ?? (middle ? px(middle.from, scale) - el.clientWidth / 2 : 0);
+    el.scrollTop = saved?.top ?? 0;
+    const target =
+      focus === null
+        ? null
+        : el.querySelector<HTMLElement>(`[data-guid="${CSS.escape(focus)}"]`);
+    target?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (!document.activeElement?.matches("input, select")) {
+      (target ?? el).focus({ preventScroll: true });
+    }
+  }, [items, scale]);
+
+  useEffect(() => {
+    const el = scroller.current;
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        const factor = Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) / 200);
+        zoom(factor, e.clientX);
+      }
+    };
+    el?.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      el?.removeEventListener("wheel", onWheel);
+    };
+  }, [zoom]);
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) {
+      return;
+    }
+    if (e.key === "+" || e.key === "=") {
+      zoom(ZOOM_STEP);
+    } else if (e.key === "-") {
+      zoom(1 / ZOOM_STEP);
+    } else if (e.key === "0") {
+      fitAll();
+    } else {
+      const guid = neighborItem(items, layout.rows, focused, e.key);
+      if (guid === null) {
+        return;
+      }
+      const el = scroller.current?.querySelector<HTMLElement>(
+        `[data-guid="${CSS.escape(guid)}"]`,
+      );
+      el?.focus({ preventScroll: true });
+      el?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+    e.preventDefault();
+  };
+
+  return (
+    <>
+      <div
+        ref={scroller}
+        className={`tl${activeItem ? " has-active" : ""}`}
+        role="group"
+        aria-label="Time axis"
+        tabIndex={-1}
+        onScroll={remember}
+        onKeyDown={onKeyDown}
+        onFocus={(e) => {
+          const guid = guidAt(e.target);
+          if (guid !== null) {
+            setFocused(guid);
+            onActive(guid);
+          }
+        }}
+        onPointerOver={(e) => {
+          if (!drag.current?.moved) {
+            onActive(guidAt(e.target));
+          }
+        }}
+        onPointerLeave={() => {
+          onActive(null);
+        }}
+        onPointerDown={(e) => {
+          dragged.current = false;
+          if (e.pointerType === "mouse" && e.button === 0) {
+            drag.current = { x: e.clientX, y: e.clientY, moved: false };
+          }
+        }}
+        onPointerMove={(e) => {
+          const d = drag.current;
+          const el = scroller.current;
+          if (!d || !el) {
+            return;
+          }
+          const dx = e.clientX - d.x;
+          const dy = e.clientY - d.y;
+          if (d.moved || Math.hypot(dx, dy) > DRAG_PX) {
+            if (!d.moved) {
+              el.setPointerCapture(e.pointerId);
+            }
+            el.scrollLeft -= dx;
+            el.scrollTop -= dy;
+            drag.current = { x: e.clientX, y: e.clientY, moved: true };
+          }
+        }}
+        onPointerUp={() => {
+          dragged.current = drag.current?.moved === true;
+          drag.current = null;
+        }}
+        onClickCapture={(e) => {
+          if (dragged.current) {
+            dragged.current = false;
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }}
+        onClick={(e) => {
+          const guid = guidAt(e.target);
+          if (
+            guid !== null &&
+            !(e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented)
+          ) {
+            e.preventDefault();
+            onOpen(guid);
+          }
+        }}
+      >
+        <div
+          className="tl-content"
+          style={
+            {
+              "--k": scale,
+              width: axisSize(axis, scale) + MAX_LABEL,
+              height: layout.height,
+            } as CSSProperties
+          }
+        >
+          <AxisHeader axis={axis} scale={scale} items={items} />
+          <Periods axis={axis} />
+          {layout.headings.map((h) => (
+            <h3 key={h.label} className="tl-heading" style={{ top: h.top }}>
+              <span>{h.label}</span>
+            </h3>
+          ))}
+          {activeItem && (
+            <Edges
+              source={activeItem}
+              items={byGuid}
+              related={related}
+              tops={layout.tops}
+              scale={scale}
+            />
+          )}
+          {items.map((i) => (
+            <Bar
+              key={i.guid}
+              item={i}
+              top={layout.tops.get(i.guid) ?? 0}
+              mark={
+                i.guid === active
+                  ? "active"
+                  : related.has(i.guid)
+                    ? "related"
+                    : null
+              }
+              tabbable={i.guid === tabStop}
+            />
+          ))}
+        </div>
+      </div>
+      <div className="explore-zoom" role="group" aria-label="Zoom">
+        <button
+          type="button"
+          aria-label="Zoom out"
+          title="Zoom out (-)"
+          onClick={() => {
+            zoom(1 / ZOOM_STEP);
+          }}
+        >
+          −
+        </button>
+        <button type="button" title="Show all years (0)" onClick={fitAll}>
+          Fit
+        </button>
+        <button
+          type="button"
+          aria-label="Zoom in"
+          title="Zoom in (+, Ctrl+wheel)"
+          onClick={() => {
+            zoom(ZOOM_STEP);
+          }}
+        >
+          +
+        </button>
+      </div>
+    </>
+  );
+}

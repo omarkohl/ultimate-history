@@ -93,3 +93,34 @@ test("saving a field stays under the round-trip budget", async ({
   );
   expect(median(times)).toBeLessThan(SAVE_BUDGET_MS);
 });
+
+test("a zoom step on the time axis stays under the keystroke budget", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.keyboard.press("v");
+  const axis = page.getByRole("group", { name: "Time axis" });
+  await expect(axis).toBeFocused();
+
+  const times: number[] = [];
+  for (let i = 0; i < RUNS; i++) {
+    const key = i % 2 === 0 ? "+" : "-";
+    times.push(
+      await axis.evaluate(async (el, k) => {
+        const width = () => el.scrollWidth;
+        const before = width();
+        const start = performance.now();
+        el.dispatchEvent(
+          new KeyboardEvent("keydown", { key: k, bubbles: true }),
+        );
+        while (width() === before) {
+          await new Promise(requestAnimationFrame);
+        }
+        return performance.now() - start;
+      }, key),
+    );
+  }
+
+  console.log(`zoom median ${median(times).toFixed(1)} ms`);
+  expect(median(times)).toBeLessThan(KEY_BUDGET_MS);
+});

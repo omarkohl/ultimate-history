@@ -16,11 +16,15 @@ export function noteHash(id: string): string {
   return PREFIX + encodeURIComponent(id);
 }
 
-export type ExploreLib = "flow" | "cytoscape";
+const EXPLORE = "#/explore";
+const EXPLORE_VIEWS = ["timeline", "flow", "cytoscape"] as const;
 
-export function parseExplore(hash: string): ExploreLib | null {
-  if (hash === "#/explore/flow") {
-    return "flow";
-  }
-  return hash === "#/explore/cytoscape" ? "cytoscape" : null;
+export type ExploreView = (typeof EXPLORE_VIEWS)[number];
+
+export function exploreHash(view: ExploreView): string {
+  return view === "timeline" ? EXPLORE : `${EXPLORE}/${view}`;
+}
+
+export function parseExplore(hash: string): ExploreView | null {
+  return EXPLORE_VIEWS.find((view) => exploreHash(view) === hash) ?? null;
 }

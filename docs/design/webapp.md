@@ -376,6 +376,7 @@ Keyboard (all actions reachable without mouse; `?` shows the list):
 | `n` | new note of current type |
 | `a` | toggle "in Anki" on focused relation |
 | `u` | undo last change (inverse changeset) |
+| `v` | switch between the time axis and the editor |
 | `Ctrl+S` | sync |
 
 Speed budget: any keystroke action < 50 ms; edit round-trip < 200 ms on localhost.
@@ -426,7 +427,12 @@ cards (portrait + name + dates + text) are harder to make beautiful, and that is
 goal of the explore view.
 
 **Check before phase 4:** a prototype of the time-axis view with real data, in React Flow
-and in Cytoscape.js, to confirm the decision.
+and in Cytoscape.js, to confirm the decision. A third prototype is our own timeline (HTML and
+CSS, no library): there a zoom stretches only the time, so text keeps its size. All three stay until
+the decision.
+
+**First user: the curator.** A click opens the editor. The view shows data gaps: notes without
+relations, missing reverse relations, free Anki slots, periods with few or no notes.
 
 Phase 3 already uses React Flow for the small neighborhood graph. This tests it early.
 

@@ -1,0 +1,52 @@
+import { describe, expect, it } from "vitest";
+import { makeNote, makeRelation } from "../../test/notes";
+import { countGaps, findGaps } from "./gaps";
+
+const kinds = (gaps: ReturnType<typeof findGaps>, guid: string) => [
+  ...(gaps.get(guid) ?? []),
+];
+
+describe("findGaps", () => {
+  it("finds notes that relate to nothing", () => {
+    const gaps = findGaps(
+      [makeNote("a"), makeNote("b"), makeNote("alone")],
+      [makeRelation("a", "b"), makeRelation("b", "a")],
+    );
+    expect(kinds(gaps, "alone")).toEqual(["no-relations"]);
+    expect(kinds(gaps, "a")).not.toContain("no-relations");
+  });
+
+  it("finds notes that do not relate back, but not for questions", () => {
+    const gaps = findGaps(
+      [makeNote("a"), makeNote("b"), makeNote("q", { type: "qa" })],
+      [makeRelation("a", "b"), makeRelation("q", "a")],
+    );
+    expect(kinds(gaps, "b")).toEqual(["missing-reverse"]);
+    expect(kinds(gaps, "a")).not.toContain("missing-reverse");
+  });
+
+  it("finds a free Anki slot only when a stored relation can fill it", () => {
+    const targets = Array.from({ length: 6 }, (_, i) =>
+      makeNote(`t${String(i)}`),
+    );
+    const full = targets.map((t, i) =>
+      makeRelation("a", t.guid, { in_anki: i < 5 }),
+    );
+    const notes = [makeNote("a"), ...targets];
+    expect(kinds(findGaps(notes, full), "a")).not.toContain("free-slots");
+    const free = full.map((r, i) => ({ ...r, in_anki: i < 4 }));
+    expect(kinds(findGaps(notes, free), "a")).toContain("free-slots");
+  });
+
+  it("counts the notes of each kind", () => {
+    const gaps = findGaps(
+      [makeNote("a"), makeNote("b"), makeNote("alone")],
+      [makeRelation("a", "b", { in_anki: true })],
+    );
+    expect(countGaps(gaps)).toEqual({
+      "no-relations": 1,
+      "missing-reverse": 1,
+      "free-slots": 0,
+    });
+  });
+});

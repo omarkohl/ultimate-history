@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { noteHash, parseExplore, parseHash } from "./route";
+import { exploreHash, noteHash, parseExplore, parseHash } from "./route";
 
 describe("route", () => {
   it("parses a note hash", () => {
@@ -20,10 +20,16 @@ describe("route", () => {
 });
 
 describe("explore route", () => {
-  it("parses the library", () => {
-    expect(parseExplore("#/explore/flow")).toBe("flow");
-    expect(parseExplore("#/explore/cytoscape")).toBe("cytoscape");
+  it("opens the own timeline by default and the libraries by name", () => {
+    expect(parseExplore("#/explore")).toBe("timeline");
+    expect(parseExplore(exploreHash("timeline"))).toBe("timeline");
+    expect(parseExplore(exploreHash("flow"))).toBe("flow");
+    expect(parseExplore(exploreHash("cytoscape"))).toBe("cytoscape");
+  });
+
+  it("is off for other hashes", () => {
     expect(parseExplore("#/explore/other")).toBeNull();
     expect(parseExplore("#/note/x")).toBeNull();
+    expect(parseExplore("")).toBeNull();
   });
 });

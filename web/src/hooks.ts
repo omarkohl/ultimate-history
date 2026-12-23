@@ -1,6 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { resolveKey, type Action } from "./lib/keymap";
-import { parseExplore, parseHash, type ExploreLib } from "./lib/route";
+import { parseExplore, parseHash, type ExploreView } from "./lib/route";
 
 function subscribeHash(cb: () => void): () => void {
   window.addEventListener("hashchange", cb);
@@ -14,7 +14,7 @@ export function useRouteNoteId(): string | null {
   return parseHash(hash).noteId;
 }
 
-export function useExploreLib(): ExploreLib | null {
+export function useExploreView(): ExploreView | null {
   const hash = useSyncExternalStore(subscribeHash, () => window.location.hash);
   return parseExplore(hash);
 }
