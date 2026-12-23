@@ -9,7 +9,8 @@ import {
 } from "react";
 import { useStore } from "zustand";
 import { Help } from "./Help";
-import { useKeymap, useRouteNoteId } from "./hooks";
+import { useExploreLib, useKeymap, useRouteNoteId } from "./hooks";
+import { Explore } from "./Explore";
 import { NoteDetail } from "./NoteDetail";
 import { NewNote } from "./NewNote";
 import { NoteList } from "./NoteList";
@@ -49,6 +50,7 @@ export function App() {
   const byType = useStore(snapshotStore, (s) => s.byType);
   const running = useStore(statusStore, (s) => s.running);
   const routeId = useRouteNoteId();
+  const exploreLib = useExploreLib();
   const [type, setType] = useState<NoteType>("person");
   const [text, setText] = useState("");
   const [tag, setTag] = useState("");
@@ -213,6 +215,7 @@ export function App() {
             </button>
           ))}
         </nav>
+        <a href="#/explore/flow">Explore</a>
         <span>{snapshot ? `Revision ${String(snapshot.revision)}` : ""}</span>
         <button
           type="button"
@@ -255,7 +258,17 @@ export function App() {
         </p>
       )}
       {(status === "idle" || status === "loading") && <p>Loading...</p>}
-      {status === "ready" && (
+      {status === "ready" && exploreLib !== null && (
+        <main className="explore-main">
+          <Explore
+            lib={exploreLib}
+            notes={snapshot?.notes ?? []}
+            relations={snapshot?.relations ?? []}
+            onOpen={go}
+          />
+        </main>
+      )}
+      {status === "ready" && exploreLib === null && (
         <main>
           <section aria-label="List">
             <input

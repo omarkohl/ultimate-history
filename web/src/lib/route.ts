@@ -15,3 +15,12 @@ export function parseHash(hash: string): { noteId: string | null } {
 export function noteHash(id: string): string {
   return PREFIX + encodeURIComponent(id);
 }
+
+export type ExploreLib = "flow" | "cytoscape";
+
+export function parseExplore(hash: string): ExploreLib | null {
+  if (hash === "#/explore/flow") {
+    return "flow";
+  }
+  return hash === "#/explore/cytoscape" ? "cytoscape" : null;
+}

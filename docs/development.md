@@ -80,6 +80,9 @@ Neighborhood graph (`Graph.tsx`, `lib/graph.ts`): a graphology graph of the snap
 the current note and its 1-hop neighbors (both directions, thick edge = in Anki). Click a neighbor,
 or `g`, arrows to select and `Enter`, to open it (right/down: next neighbor in name order, left/up: previous).
 
+Explore prototypes (`Explore.tsx`, `lib/timeline.ts`): `#/explore/flow` and `#/explore/cytoscape` show the
+time-axis view of persons and events in React Flow and in Cytoscape.js, for comparison. Not final.
+
 Undo (`u`): the store keeps a stack of the `inverse` changesets of successful changes (edits,
 relations, pictures; not dry runs or undo itself). `u` waits for pending saves, then sends the
 newest one; undos run one after another. Only the `update_note` and `delete_note` inverses carry a
