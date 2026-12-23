@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useStore } from "zustand";
 import { Help } from "./Help";
 import { useKeymap, useRouteNoteId } from "./hooks";
@@ -9,11 +17,14 @@ import { Palette } from "./Palette";
 import { StatusBar } from "./StatusBar";
 import type { NoteType } from "./lib/api";
 import { actionNoteType, isAction, type Action } from "./lib/keymap";
+import { buildGraph } from "./lib/graph";
 import { filterNotes, stepId } from "./lib/list";
 import { noteHash } from "./lib/route";
 import type { PaletteAction, PaletteEntry } from "./lib/search";
 import { statusStore } from "./lib/status";
 import { snapshotStore } from "./lib/store";
+
+const Graph = lazy(() => import("./Graph"));
 
 const TYPES: { type: NoteType; label: string }[] = [
   { type: "person", label: "Persons" },
@@ -71,6 +82,10 @@ export function App() {
       document.querySelector<HTMLElement>(".note-list a")?.focus();
     }
   });
+  const graph = useMemo(
+    () => buildGraph(snapshot?.notes ?? [], snapshot?.relations ?? []),
+    [snapshot],
+  );
   const tags = useMemo(
     () => [...new Set(byType[type].flatMap((n) => n.tags))].sort(),
     [byType, type],
@@ -111,6 +126,8 @@ export function App() {
         setCreating(type);
       } else if (action === "add-relation") {
         document.querySelector<HTMLElement>("[data-add-relation]")?.focus();
+      } else if (action === "graph") {
+        document.querySelector<HTMLElement>("[data-graph]")?.focus();
       } else if (action === "toggle-anki") {
         document.activeElement
           ?.closest("[data-relation]")
@@ -283,7 +300,16 @@ export function App() {
             )}
           </section>
           <aside aria-label="Graph">
-            <p>Graph (coming later)</p>
+            {current !== null && creating === null && (
+              <Suspense fallback={<p>Loading graph...</p>}>
+                <Graph
+                  key={current.guid}
+                  guid={current.guid}
+                  graph={graph}
+                  onOpen={go}
+                />
+              </Suspense>
+            )}
           </aside>
         </main>
       )}

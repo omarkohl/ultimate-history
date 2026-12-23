@@ -76,6 +76,10 @@ Pictures (`Picture.tsx`, `lib/picture.ts`): persons only. Drop a file on the pic
 text of "Alt text for the next picture" go to `POST /api/notes/{id}/picture`; one upload runs at a
 time. A reminder shows while a picture has no `source & license`.
 
+Neighborhood graph (`Graph.tsx`, `lib/graph.ts`): a graphology graph of the snapshot; React Flow draws
+the current note and its 1-hop neighbors (both directions, thick edge = in Anki). Click a neighbor,
+or `g`, arrows to select and `Enter`, to open it (right/down: next neighbor in name order, left/up: previous).
+
 Sync (`Ctrl+S`, the header buttons or the palette) and "Import Anki edits" run through
 `lib/status.ts` (`POST /api/sync`, `/api/import-anki`). `StatusBar.tsx` shows the file errors of
 `/api/status`, the last sync and its validation errors (20 at most); it refreshes with every revision.

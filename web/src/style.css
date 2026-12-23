@@ -169,3 +169,25 @@ footer p,
 footer ul {
   margin: 0;
 }
+main > aside {
+  padding: 0;
+  position: relative;
+}
+.graph {
+  height: 100%;
+}
+.graph:focus-visible {
+  outline: 2px solid #36c;
+  outline-offset: -2px;
+}
+.graph .graph-selected {
+  outline: 3px solid #36c;
+}
+.graph-selection {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  padding: 0.2rem 0.5rem;
+  background: Canvas;
+}
