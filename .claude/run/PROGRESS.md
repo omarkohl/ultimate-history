@@ -27,8 +27,14 @@
 
 - 1.8: `serve` stops open SSE connections after 2 s on shutdown (`timeout_graceful_shutdown`). The snapshot ETag has a per-start id. BLOB values from `/api/query` are returned as hex.
 - 1.9: `sync`/`import_anki` take the `Store` (repo dir from `store.repo_dir`); `Store.locked()` and `Store.canonicalize()` added. Sync sits between `store` and `api` in the layers. Validation errors give 200 `{errors}`; a failing brain-brew run gives 500 `sync_failed`. `main.py sync` prints errors and exits 1. `/api/status` `last_sync` holds the last sync result (time, ok, error count, message; in memory). Brain-brew has a 600 s timeout; timeout and start failure become `SyncError`. `canonicalize` writes only when files load, and a loadable dataset has all six files, so it cannot create stray files.
+- 2.1: `typescript` is 6.0.3, not 7.x: typescript-eslint 8.72 supports `<6.1.0` only. `openapi-typescript` asks for TS 5, so `overrides` in `package.json` maps it to the root version.
+- 2.1: `main.py check` has a `web` target (`npm ci` + `npm run check`). CI has own jobs `web` and `generated-api` (runs `gen-api`, fails on a diff). Node 22 in CI.
+- 2.1: `web/test/depcruise.test.ts` proves each dependency-cruiser rule on fixtures in `web/test/fixtures/depcruise/`.
+- 2.1: `ensure_ui_built` (in `uh/app.py`) exits with a hint to use `--no-ui` when `npm` is missing.
 
 ## For review
+
+- 2.1: very new npm releases (under 2 weeks, pinned in `web/package-lock.json`): vite 8.3.5 (21 Oct), react and react-dom 19.3.1 (20 Oct), eslint-plugin-react-hooks 7.1.1 (20 Oct), typescript-eslint 8.72.0 (21 Oct), vitest and @vitest/coverage-v8 5.0.5 (15 Oct), dependency-cruiser 18.7.0 (19 Oct), eslint 10.13.0, prettier 3.9.10.
 
 - 1.8: fastapi, starlette, uvicorn and httpx2 are very new releases. `uv.lock` pins the exact versions; review them before relying on them.
 

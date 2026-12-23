@@ -18,3 +18,12 @@ updates:
     groups:
       all:
         patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 7
+    groups:
+      all:
+        patterns: ["*"]

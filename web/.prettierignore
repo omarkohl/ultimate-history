@@ -1,0 +1,7 @@
+dist
+coverage
+node_modules
+openapi.json
+package-lock.json
+src/lib/api-types.ts
+test/fixtures

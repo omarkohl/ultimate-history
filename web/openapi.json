@@ -1,0 +1,2144 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ultimate History",
+    "description": "Local API for the history deck data.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/snapshot": {
+      "get": {
+        "summary": "Snapshot",
+        "operationId": "snapshot_api_snapshot_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/notes": {
+      "get": {
+        "summary": "Find Notes",
+        "operationId": "find_notes_api_notes_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Type"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tag"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NoteHit"
+                  },
+                  "title": "Response Find Notes Api Notes Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Note",
+        "operationId": "create_note_api_notes_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/notes/{id}": {
+      "get": {
+        "summary": "Get Note",
+        "operationId": "get_note_api_notes__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoteDetailOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Patch Note",
+        "operationId": "patch_note_api_notes__id__patch",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Note",
+        "operationId": "delete_note_api_notes__id__delete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Version"
+            }
+          },
+          {
+            "name": "force",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Force"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/notes/{id}/candidates": {
+      "get": {
+        "summary": "Get Candidates",
+        "operationId": "get_candidates_api_notes__id__candidates_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NoteHit"
+                  },
+                  "title": "Response Get Candidates Api Notes  Id  Candidates Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/notes/{id}/relations/{target_id}": {
+      "put": {
+        "summary": "Put Relation",
+        "operationId": "put_relation_api_notes__id__relations__target_id__put",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "target_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Target Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RelationIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Relation",
+        "operationId": "delete_relation_api_notes__id__relations__target_id__delete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "target_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Target Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/changesets": {
+      "post": {
+        "summary": "Post Changeset",
+        "operationId": "post_changeset_api_changesets_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Changeset"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/uploads": {
+      "post": {
+        "summary": "Post Upload",
+        "operationId": "post_upload_api_uploads_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_post_upload_api_uploads_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/notes/{id}/picture": {
+      "post": {
+        "summary": "Post Picture",
+        "operationId": "post_picture_api_notes__id__picture_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_post_picture_api_notes__id__picture_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Picture",
+        "operationId": "delete_picture_api_notes__id__picture_delete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
+    "/api/validate": {
+      "get": {
+        "summary": "Validate All",
+        "operationId": "validate_all_api_validate_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidateOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sync": {
+      "post": {
+        "summary": "Post Sync",
+        "operationId": "post_sync_api_sync_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/import-anki": {
+      "post": {
+        "summary": "Post Import Anki",
+        "operationId": "post_import_anki_api_import_anki_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tags": {
+      "get": {
+        "summary": "Tags",
+        "operationId": "tags_api_tags_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TagUsageOut"
+                  },
+                  "type": "array",
+                  "title": "Response Tags Api Tags Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/query": {
+      "post": {
+        "summary": "Query",
+        "operationId": "query_api_query_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QueryIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/status": {
+      "get": {
+        "summary": "Status",
+        "operationId": "status_api_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/events": {
+      "get": {
+        "summary": "Events",
+        "operationId": "events_api_events_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/media/{file}": {
+      "get": {
+        "summary": "Media",
+        "operationId": "media_media__file__get",
+        "parameters": [
+          {
+            "name": "file",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "File"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Body_post_picture_api_notes__id__picture_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "alt": {
+            "type": "string",
+            "title": "Alt",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_post_picture_api_notes__id__picture_post"
+      },
+      "Body_post_upload_api_uploads_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_post_upload_api_uploads_post"
+      },
+      "Changeset": {
+        "properties": {
+          "actor": {
+            "type": "string",
+            "title": "Actor",
+            "default": "local"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "title": "Dry Run",
+            "default": false
+          },
+          "ops": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CreateNote"
+                },
+                {
+                  "$ref": "#/components/schemas/UpdateNote"
+                },
+                {
+                  "$ref": "#/components/schemas/DeleteNote"
+                },
+                {
+                  "$ref": "#/components/schemas/SetRelation"
+                },
+                {
+                  "$ref": "#/components/schemas/DeleteRelation"
+                },
+                {
+                  "$ref": "#/components/schemas/SetPicture"
+                },
+                {
+                  "$ref": "#/components/schemas/RemovePicture"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "op",
+                "mapping": {
+                  "create_note": "#/components/schemas/CreateNote",
+                  "delete_note": "#/components/schemas/DeleteNote",
+                  "delete_relation": "#/components/schemas/DeleteRelation",
+                  "remove_picture": "#/components/schemas/RemovePicture",
+                  "set_picture": "#/components/schemas/SetPicture",
+                  "set_relation": "#/components/schemas/SetRelation",
+                  "update_note": "#/components/schemas/UpdateNote"
+                }
+              }
+            },
+            "type": "array",
+            "title": "Ops"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ops"
+        ],
+        "title": "Changeset"
+      },
+      "CreateIn": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "person",
+              "event",
+              "qa",
+              "cloze"
+            ],
+            "title": "Type"
+          },
+          "fields": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Fields",
+            "default": {}
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags",
+            "default": []
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "CreateIn",
+        "examples": [
+          {
+            "fields": {
+              "known_for": "An obviously fake example",
+              "name": "Test Person A"
+            },
+            "ref": "new1",
+            "tags": [
+              "UH::Period::19th_Century",
+              "UH::Region::Europe"
+            ],
+            "type": "person"
+          }
+        ]
+      },
+      "CreateNote": {
+        "properties": {
+          "op": {
+            "type": "string",
+            "const": "create_note",
+            "title": "Op"
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref"
+          },
+          "guid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "person",
+              "event",
+              "qa",
+              "cloze"
+            ],
+            "title": "Type"
+          },
+          "fields": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Fields",
+            "default": {}
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "op",
+          "type"
+        ],
+        "title": "CreateNote",
+        "examples": [
+          {
+            "fields": {
+              "date_end": "1850",
+              "date_start": "1800",
+              "known_for": "An obviously fake example",
+              "name": "Test Person A"
+            },
+            "op": "create_note",
+            "ref": "new1",
+            "tags": [
+              "UH::Period::19th_Century",
+              "UH::Region::Europe"
+            ],
+            "type": "person"
+          }
+        ]
+      },
+      "DeleteNote": {
+        "properties": {
+          "op": {
+            "type": "string",
+            "const": "delete_note",
+            "title": "Op"
+          },
+          "note": {
+            "$ref": "#/components/schemas/NoteRef"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "force": {
+            "type": "boolean",
+            "title": "Force",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "op",
+          "note"
+        ],
+        "title": "DeleteNote",
+        "examples": [
+          {
+            "force": false,
+            "note": {
+              "guid": "ABC123"
+            },
+            "op": "delete_note",
+            "version": "0123456789abcdef"
+          }
+        ]
+      },
+      "DeleteRelation": {
+        "properties": {
+          "op": {
+            "type": "string",
+            "const": "delete_relation",
+            "title": "Op"
+          },
+          "source": {
+            "$ref": "#/components/schemas/NoteRef"
+          },
+          "target": {
+            "$ref": "#/components/schemas/NoteRef"
+          }
+        },
+        "type": "object",
+        "required": [
+          "op",
+          "source",
+          "target"
+        ],
+        "title": "DeleteRelation",
+        "examples": [
+          {
+            "op": "delete_relation",
+            "source": {
+              "guid": "ABC123"
+            },
+            "target": {
+              "guid": "DEF456"
+            }
+          }
+        ]
+      },
+      "ErrorOut": {
+        "properties": {
+          "op": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Op"
+          },
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "op",
+          "field",
+          "code",
+          "message"
+        ],
+        "title": "ErrorOut"
+      },
+      "ErrorsOut": {
+        "properties": {
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorOut"
+            },
+            "type": "array",
+            "title": "Errors"
+          }
+        },
+        "type": "object",
+        "required": [
+          "errors"
+        ],
+        "title": "ErrorsOut"
+      },
+      "FreeSlotsOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "guid": {
+            "type": "string",
+            "title": "Guid"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "free": {
+            "type": "integer",
+            "title": "Free"
+          },
+          "extra_relations": {
+            "type": "integer",
+            "title": "Extra Relations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "guid",
+          "kind",
+          "free",
+          "extra_relations"
+        ],
+        "title": "FreeSlotsOut"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LastSyncOut": {
+        "properties": {
+          "at": {
+            "type": "string",
+            "title": "At"
+          },
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          },
+          "error_count": {
+            "type": "integer",
+            "title": "Error Count"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "at",
+          "ok",
+          "error_count",
+          "message"
+        ],
+        "title": "LastSyncOut"
+      },
+      "MediaOut": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "new_name": {
+            "type": "string",
+            "title": "New Name"
+          },
+          "upload_id": {
+            "type": "string",
+            "title": "Upload Id"
+          },
+          "keep_as": {
+            "type": "string",
+            "title": "Keep As"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "name",
+          "new_name",
+          "upload_id",
+          "keep_as"
+        ],
+        "title": "MediaOut"
+      },
+      "NoteDetailOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "guid": {
+            "type": "string",
+            "title": "Guid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "person",
+              "event",
+              "qa",
+              "cloze"
+            ],
+            "title": "Type"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "known_for": {
+            "type": "string",
+            "title": "Known For"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "date_start": {
+            "type": "string",
+            "title": "Date Start"
+          },
+          "date_end": {
+            "type": "string",
+            "title": "Date End"
+          },
+          "picture": {
+            "type": "string",
+            "title": "Picture"
+          },
+          "picture_alt": {
+            "type": "string",
+            "title": "Picture Alt"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes"
+          },
+          "source_license": {
+            "type": "string",
+            "title": "Source License"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "outgoing": {
+            "items": {
+              "$ref": "#/components/schemas/RelationOut"
+            },
+            "type": "array",
+            "title": "Outgoing"
+          },
+          "incoming": {
+            "items": {
+              "$ref": "#/components/schemas/RelationOut"
+            },
+            "type": "array",
+            "title": "Incoming"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "guid",
+          "type",
+          "name",
+          "known_for",
+          "summary",
+          "date_start",
+          "date_end",
+          "picture",
+          "picture_alt",
+          "question",
+          "answer",
+          "text",
+          "notes",
+          "source_license",
+          "tags",
+          "version",
+          "outgoing",
+          "incoming"
+        ],
+        "title": "NoteDetailOut"
+      },
+      "NoteHit": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "guid": {
+            "type": "string",
+            "title": "Guid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "person",
+              "event",
+              "qa",
+              "cloze"
+            ],
+            "title": "Type"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "date_start": {
+            "type": "string",
+            "title": "Date Start"
+          },
+          "date_end": {
+            "type": "string",
+            "title": "Date End"
+          },
+          "shared_tags": {
+            "type": "integer",
+            "title": "Shared Tags",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "guid",
+          "type",
+          "title",
+          "date_start",
+          "date_end"
+        ],
+        "title": "NoteHit"
+      },
+      "NoteRef": {
+        "properties": {
+          "guid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guid"
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref"
+          }
+        },
+        "type": "object",
+        "title": "NoteRef",
+        "examples": [
+          {
+            "guid": "ABC123"
+          },
+          {
+            "ref": "new1"
+          }
+        ]
+      },
+      "PatchIn": {
+        "properties": {
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "fields": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Fields",
+            "default": {}
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "title": "PatchIn",
+        "examples": [
+          {
+            "fields": {
+              "notes": "A new note"
+            },
+            "version": "0123456789abcdef"
+          }
+        ]
+      },
+      "QueryIn": {
+        "properties": {
+          "sql": {
+            "type": "string",
+            "title": "Sql"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sql"
+        ],
+        "title": "QueryIn",
+        "examples": [
+          {
+            "sql": "SELECT guid, name FROM note WHERE type = 'person' LIMIT 5"
+          }
+        ]
+      },
+      "QueryOut": {
+        "properties": {
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Columns"
+          },
+          "rows": {
+            "items": {
+              "items": {},
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Rows"
+          }
+        },
+        "type": "object",
+        "required": [
+          "columns",
+          "rows"
+        ],
+        "title": "QueryOut"
+      },
+      "RelationIn": {
+        "properties": {
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "in_anki": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "In Anki"
+          },
+          "reverse_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reverse Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "description"
+        ],
+        "title": "RelationIn",
+        "examples": [
+          {
+            "description": "why the target matters to the source",
+            "in_anki": true,
+            "reverse_description": "optional, creates the other direction"
+          }
+        ]
+      },
+      "RelationOut": {
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "title": "Source Id"
+          },
+          "source_guid": {
+            "type": "string",
+            "title": "Source Guid"
+          },
+          "source_title": {
+            "type": "string",
+            "title": "Source Title"
+          },
+          "target_id": {
+            "type": "string",
+            "title": "Target Id"
+          },
+          "target_guid": {
+            "type": "string",
+            "title": "Target Guid"
+          },
+          "target_title": {
+            "type": "string",
+            "title": "Target Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "in_anki": {
+            "type": "boolean",
+            "title": "In Anki"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source_id",
+          "source_guid",
+          "source_title",
+          "target_id",
+          "target_guid",
+          "target_title",
+          "description",
+          "in_anki"
+        ],
+        "title": "RelationOut"
+      },
+      "RemovePicture": {
+        "properties": {
+          "op": {
+            "type": "string",
+            "const": "remove_picture",
+            "title": "Op"
+          },
+          "note": {
+            "$ref": "#/components/schemas/NoteRef"
+          }
+        },
+        "type": "object",
+        "required": [
+          "op",
+          "note"
+        ],
+        "title": "RemovePicture",
+        "examples": [
+          {
+            "note": {
+              "guid": "ABC123"
+            },
+            "op": "remove_picture"
+          }
+        ]
+      },
+      "ResultOut": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "title": "Dry Run"
+          },
+          "created": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Created"
+          },
+          "relations": {
+            "items": {
+              "$ref": "#/components/schemas/RelationOut"
+            },
+            "type": "array",
+            "title": "Relations"
+          },
+          "versions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Versions"
+          },
+          "media": {
+            "items": {
+              "$ref": "#/components/schemas/MediaOut"
+            },
+            "type": "array",
+            "title": "Media"
+          },
+          "inverse": {
+            "$ref": "#/components/schemas/Changeset"
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision",
+          "dry_run",
+          "created",
+          "relations",
+          "versions",
+          "media",
+          "inverse"
+        ],
+        "title": "ResultOut"
+      },
+      "SetPicture": {
+        "properties": {
+          "op": {
+            "type": "string",
+            "const": "set_picture",
+            "title": "Op"
+          },
+          "note": {
+            "$ref": "#/components/schemas/NoteRef"
+          },
+          "upload_id": {
+            "type": "string",
+            "title": "Upload Id"
+          },
+          "alt": {
+            "type": "string",
+            "title": "Alt",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "op",
+          "note",
+          "upload_id"
+        ],
+        "title": "SetPicture",
+        "examples": [
+          {
+            "alt": "Describe the picture",
+            "note": {
+              "guid": "ABC123"
+            },
+            "op": "set_picture",
+            "upload_id": "0123456789abcdef.png"
+          }
+        ]
+      },
+      "SetRelation": {
+        "properties": {
+          "op": {
+            "type": "string",
+            "const": "set_relation",
+            "title": "Op"
+          },
+          "source": {
+            "$ref": "#/components/schemas/NoteRef"
+          },
+          "target": {
+            "$ref": "#/components/schemas/NoteRef"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "in_anki": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "In Anki"
+          },
+          "reverse_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reverse Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "op",
+          "source",
+          "target",
+          "description"
+        ],
+        "title": "SetRelation",
+        "examples": [
+          {
+            "description": "why the target matters to the source",
+            "op": "set_relation",
+            "reverse_description": "optional, creates the other direction",
+            "source": {
+              "ref": "new1"
+            },
+            "target": {
+              "guid": "ABC123"
+            }
+          }
+        ]
+      },
+      "StatusOut": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "files_valid": {
+            "type": "boolean",
+            "title": "Files Valid"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorOut"
+            },
+            "type": "array",
+            "title": "Errors"
+          },
+          "last_sync": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LastSyncOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision",
+          "files_valid",
+          "errors",
+          "last_sync"
+        ],
+        "title": "StatusOut"
+      },
+      "SyncOut": {
+        "properties": {
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorOut"
+            },
+            "type": "array",
+            "title": "Errors"
+          }
+        },
+        "type": "object",
+        "required": [
+          "errors"
+        ],
+        "title": "SyncOut"
+      },
+      "TagUsageOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "count"
+        ],
+        "title": "TagUsageOut"
+      },
+      "UpdateNote": {
+        "properties": {
+          "op": {
+            "type": "string",
+            "const": "update_note",
+            "title": "Op"
+          },
+          "note": {
+            "$ref": "#/components/schemas/NoteRef"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "fields": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Fields",
+            "default": {}
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "op",
+          "note"
+        ],
+        "title": "UpdateNote",
+        "examples": [
+          {
+            "fields": {
+              "known_for": "A corrected fact"
+            },
+            "note": {
+              "guid": "ABC123"
+            },
+            "op": "update_note",
+            "version": "0123456789abcdef"
+          }
+        ]
+      },
+      "UploadOut": {
+        "properties": {
+          "upload_id": {
+            "type": "string",
+            "title": "Upload Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "upload_id"
+        ],
+        "title": "UploadOut"
+      },
+      "ValidateOut": {
+        "properties": {
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorOut"
+            },
+            "type": "array",
+            "title": "Errors"
+          },
+          "free_slots": {
+            "items": {
+              "$ref": "#/components/schemas/FreeSlotsOut"
+            },
+            "type": "array",
+            "title": "Free Slots"
+          }
+        },
+        "type": "object",
+        "required": [
+          "errors",
+          "free_slots"
+        ],
+        "title": "ValidateOut"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

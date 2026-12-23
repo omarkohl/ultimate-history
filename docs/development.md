@@ -28,7 +28,7 @@ uv run main.py validate --auto-fix
 ## Local web app and API
 
 ```bash
-uv run main.py serve             # 127.0.0.1:8765, API + built UI if web/dist exists
+uv run main.py serve             # 127.0.0.1:8765, API + UI (builds web/dist when needed)
 uv run main.py serve --no-ui     # API only (no Node needed)
 uv run main.py serve --port 8766 # or UH_PORT=8766, one server per checkout
 ```
@@ -40,12 +40,28 @@ Every change is validated and written to the CSV files at once (design section 3
 with `jj diff`. The server only accepts requests with a local `Host`, and write requests with
 no `Origin` or its own. Bodies over 1 MB (uploads over 10 MB) are refused.
 
+## Web app (`web/`)
+
+React + TypeScript + Vite (npm, Node >= 22.12). `serve` runs `npm ci` if `web/node_modules`
+is missing and `npm run build` if `web/dist` is missing or older than the sources.
+For development run `uv run main.py serve --no-ui` and `npm run dev` in `web/`; the Vite
+dev server proxies `/api` and `/media` to port 8765.
+
+`web/openapi.json` and `web/src/lib/api-types.ts` are generated and committed. After an API
+change run `uv run main.py gen-api` (CI fails on a diff). Only `src/lib/api.ts` imports
+the generated types.
+
+In `web/`: `npm run check` (prettier, eslint `strictTypeChecked` with zero warnings, tsc,
+dependency-cruiser, vitest with 90 % coverage on `src/lib/**`), `npm run fix`. Dependency
+rules are in `web/.dependency-cruiser.cjs`; `web/test/depcruise.test.ts` proves each one
+fails on a sample. ESLint disables need a reason: `// eslint-disable-next-line rule -- why`.
+
 ## Checks
 
 ```bash
 uv run main.py check         # all checks, stops at the first failure
 uv run main.py fix           # format + lint fix
-uv run main.py format-check  # or: format, lint, typecheck, test, validate
+uv run main.py format-check  # or: format, lint, typecheck, test, validate, web
 ```
 
 CI runs each target as its own job. A Claude Code hook

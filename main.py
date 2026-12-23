@@ -3,7 +3,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from uh.app import create_store
+from uh.app import create_store, openapi_json
 from uh.app import serve as serve_app
 from uh.cli import sync_command, validate_command
 
@@ -14,8 +14,9 @@ COMMANDS = {
     "typecheck": "uv run mypy",
     "test": "uv run pytest",
     "validate": "uv run main.py validate",
+    "web": "npm ci --prefix web && npm run --prefix web check",
 }
-CHECK_ORDER = ["format-check", "lint", "typecheck", "test", "validate"]
+CHECK_ORDER = ["format-check", "lint", "typecheck", "test", "validate", "web"]
 
 
 def run(cmd: str) -> None:
@@ -43,6 +44,13 @@ def validate() -> None:
 def serve() -> None:
     """Start the local web app and API on 127.0.0.1."""
     serve_app(sys.argv[2:])
+
+
+def gen_api() -> None:
+    """Write web/openapi.json and the generated TypeScript API types."""
+    web = Path(__file__).resolve().parent / "web"
+    (web / "openapi.json").write_text(openapi_json(), encoding="utf-8")
+    run("npm run --prefix web gen-api")
 
 
 def check() -> None:
@@ -81,10 +89,13 @@ def main() -> None:
         print("  anki-to-source      Import Anki changes back to source")
         print("  validate            Validate references in CSV files")
         print("                      Use --auto-fix to automatically apply fixes")
-        print("  format, format-check, lint, typecheck, test")
+        print("  format, format-check, lint, typecheck, test, web")
         print("                      Single checks")
         print("  serve               Start the local web app and API (127.0.0.1)")
         print("                      Use --port <n> (or UH_PORT), --no-ui")
+        print(
+            "  gen-api             Write web/openapi.json and web/src/lib/api-types.ts"
+        )
         print("  check               Run all checks, stop at the first failure")
         print("  fix                 Format and fix lint errors")
         print("  bump-version        Bump version in description.html")
@@ -98,6 +109,7 @@ def main() -> None:
         "anki-to-source": anki_to_source,
         "validate": validate,
         "serve": serve,
+        "gen-api": gen_api,
         "check": check,
         "fix": fix,
         "bump-version": bump_version,

@@ -37,21 +37,21 @@ sync, agent skill, Neo4j removal (see jj log).
 
 ### 2.1 Frontend guardrails — `chore: web app scaffold with strict checks`
 
-- [ ] `web/`: Vite + React + TypeScript (npm). `tsconfig` `strict`,
+- [x] `web/`: Vite + React + TypeScript (npm). `tsconfig` `strict`,
       `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`.
-- [ ] ESLint `typescript-eslint` `strictTypeChecked` + `react-hooks`, all rules errors,
+- [x] ESLint `typescript-eslint` `strictTypeChecked` + `react-hooks`, all rules errors,
       `--max-warnings 0`; per-line disables need `-- reason`
       (`eslint-comments/require-description`). Prettier. Vitest, coverage 90 % on
       `web/src/lib/**`.
-- [ ] dependency-cruiser: no cycles; `src/lib/**` does not import React or components;
+- [x] dependency-cruiser: no cycles; `src/lib/**` does not import React or components;
       only `src/lib/api.ts` imports the generated API types; each rule with a reason and
       shown to fail on a sample.
-- [ ] Generated artifacts committed: `main.py gen-api` writes `web/openapi.json` (from
+- [x] Generated artifacts committed: `main.py gen-api` writes `web/openapi.json` (from
       `app.openapi()`, no server needed) and `web/src/lib/api-types.ts`
       (`openapi-typescript`). CI job regenerates and fails on a diff.
-- [ ] npm scripts `check` / `fix`; `main.py check` and CI run `npm ci` + `npm run check`
+- [x] npm scripts `check` / `fix`; `main.py check` and CI run `npm ci` + `npm run check`
       (own CI job). Dependabot adds `npm`.
-- [ ] `serve` builds the SPA when needed (design §4) and serves `web/dist`; Vite dev
+- [x] `serve` builds the SPA when needed (design §4) and serves `web/dist`; Vite dev
       server proxies `/api` and `/media`. `web/node_modules`, `web/dist` gitignored.
 
 ### 2.2 Data layer — `feat(web): snapshot store with live updates`
