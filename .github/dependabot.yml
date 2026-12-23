@@ -9,6 +9,9 @@ updates:
     groups:
       all:
         patterns: ["*"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -18,8 +21,32 @@ updates:
     groups:
       all:
         patterns: ["*"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
   - package-ecosystem: npm
     directory: /web
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 7
+    groups:
+      all:
+        patterns: ["*"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 7
+    groups:
+      all:
+        patterns: ["*"]
+  - package-ecosystem: docker-compose
+    directory: /deploy
     schedule:
       interval: daily
     cooldown:
