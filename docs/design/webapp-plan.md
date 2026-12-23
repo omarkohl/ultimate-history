@@ -42,17 +42,17 @@ the three Neo4j scripts.
 
 ### 0.1 Python checks — `chore: strict Python lint, types and tests`
 
-- [ ] Dev dependencies: `pytest`, `pytest-cov`, `mypy`.
-- [ ] Ruff in `pyproject.toml`: `select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF",
+- [x] Dev dependencies: `pytest`, `pytest-cov`, `mypy`.
+- [x] Ruff in `pyproject.toml`: `select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF",
       "PT", "N", "TID"]`, `ignore = ["RUF001", "RUF002", "RUF003"]` (the data uses `–`
       on purpose). Every rule is an error.
-- [ ] Fix all findings in the legacy scripts (`tools/`, `rename_images.py`). Only
+- [x] Fix all findings in the legacy scripts (`tools/`, `rename_images.py`). Only
       exemption: the three Neo4j scripts, excluded by name with the comment
       "deleted in task 1.11". Check that the exclusion matches exactly those three files.
-- [ ] mypy: `strict = true`, `files = ["uh", "tests", "main.py"]`.
-- [ ] pytest: `testpaths = ["tests"]`, `--strict-markers`,
+- [x] mypy: `strict = true`, `files = ["uh", "tests", "main.py"]`.
+- [x] pytest: `testpaths = ["tests"]`, `--strict-markers`,
       `--cov=uh --cov-branch --cov-fail-under=90`.
-- [ ] `uh/__init__.py` (empty), `tests/test_smoke.py`. Type-annotate `main.py`.
+- [x] `uh/__init__.py` (empty), `tests/test_smoke.py`. Type-annotate `main.py`.
 
 Done when: format check, lint, mypy and pytest pass.
 

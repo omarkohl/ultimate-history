@@ -3,8 +3,8 @@
 
 import csv
 import re
-from pathlib import Path
 from html.parser import HTMLParser
+from pathlib import Path
 
 
 class ImgTagParser(HTMLParser):
@@ -50,7 +50,7 @@ def main():
     rename_map = {}  # old_filename -> new_filename
     rows = []
 
-    with open(csv_path, "r", encoding="utf-8") as f:
+    with open(csv_path, encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:
             rows.append(row)

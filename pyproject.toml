@@ -12,5 +12,30 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "mypy>=2.4.0",
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
     "ruff>=0.14.7",
 ]
+
+[tool.ruff]
+extend-exclude = [
+    # deleted in task 1.11
+    "tools/csv_to_neo4j.py",
+    "tools/neo4j_query.py",
+    "tools/neo4j_to_csv.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PT", "N", "TID"]
+# the data uses en dashes on purpose
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+strict = true
+files = ["uh", "tests", "main.py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-markers --cov=uh --cov-branch --cov-fail-under=90"

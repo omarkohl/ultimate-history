@@ -4,15 +4,16 @@ import csv
 import re
 from difflib import SequenceMatcher
 from pathlib import Path
-from typing import Optional, TextIO
+from typing import TextIO
 
 
 def parse_reference(
     value: str,
-) -> tuple[str, Optional[str], Optional[str], Optional[str]]:
+) -> tuple[str, str | None, str | None, str | None]:
     """Parse a reference in format 'NAME (DATE[ - DATE]): RELATIONSHIP'.
 
-    Name can contain parentheses, e.g., "Unification of Italy (Risorgimento) (1848–1871): description"
+    Name can contain parentheses, e.g.,
+    "Unification of Italy (Risorgimento) (1848–1871): description"
     The dates are in the LAST set of parentheses before the separator.
 
     Returns: (name, date1, date2, relationship)
@@ -80,9 +81,9 @@ def parse_reference(
 
 def format_reference(
     name: str,
-    date1: Optional[str],
-    date2: Optional[str],
-    relationship: Optional[str],
+    date1: str | None,
+    date2: str | None,
+    relationship: str | None,
 ) -> str:
     """Format a reference in standard format: NAME (DATE[ - DATE]): RELATIONSHIP."""
     result = name
@@ -96,7 +97,7 @@ def format_reference(
     return result
 
 
-def fuzzy_match(name: str, candidates: dict, threshold: float = 0.8) -> Optional[str]:
+def fuzzy_match(name: str, candidates: dict, threshold: float = 0.8) -> str | None:
     """Find the best fuzzy match for a name among candidates.
 
     Args:
@@ -110,7 +111,7 @@ def fuzzy_match(name: str, candidates: dict, threshold: float = 0.8) -> Optional
     best_match = None
     best_ratio = 0.0
 
-    for candidate in candidates.keys():
+    for candidate in candidates:
         ratio = SequenceMatcher(None, name.lower(), candidate.lower()).ratio()
         if ratio > best_ratio and ratio >= threshold:
             best_ratio = ratio

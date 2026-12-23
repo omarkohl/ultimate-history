@@ -2,7 +2,6 @@
 """Common validation utilities and classes shared across validators."""
 
 from dataclasses import dataclass
-from typing import Optional
 
 
 @dataclass
@@ -13,4 +12,4 @@ class ValidationError:
     error_type: str
     message: str
     current_value: str
-    suggested_fix: Optional[str] = None
+    suggested_fix: str | None = None

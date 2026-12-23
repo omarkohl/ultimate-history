@@ -6,7 +6,6 @@ import csv
 import re
 from collections import defaultdict
 from pathlib import Path
-from typing import Optional
 
 from model import Event, Person
 from utils import (
@@ -31,7 +30,7 @@ class ReferenceValidator:
     def load_people(self):
         """Load all people from Person.csv."""
         person_file = self.data_dir / "person.csv"
-        with open(person_file, "r", encoding="utf-8") as f:
+        with open(person_file, encoding="utf-8") as f:
             reader = csv.DictReader(f)
             for row in reader:
                 name = row["name"].strip()
@@ -45,7 +44,7 @@ class ReferenceValidator:
     def load_events(self):
         """Load all events from Event.csv."""
         event_file = self.data_dir / "event.csv"
-        with open(event_file, "r", encoding="utf-8") as f:
+        with open(event_file, encoding="utf-8") as f:
             reader = csv.DictReader(f)
             for row in reader:
                 name = row["name"].strip()
@@ -60,9 +59,9 @@ class ReferenceValidator:
         self,
         value: str,
         name: str,
-        date1: Optional[str],
-        date2: Optional[str],
-        relationship: Optional[str],
+        date1: str | None,
+        date2: str | None,
+        relationship: str | None,
     ) -> bool:
         """Check if the reference follows the standard format."""
         expected = format_reference(name, date1, date2, relationship)
@@ -78,7 +77,7 @@ class ReferenceValidator:
 
     def validate_person_reference(
         self, csv_file: str, row_num: int, column: str, value: str
-    ) -> Optional[str]:
+    ) -> str | None:
         """Validate a person reference and return suggested fix if needed."""
         if not value or not value.strip():
             return None
@@ -87,23 +86,28 @@ class ReferenceValidator:
         if not name:
             return None
 
-        # Check if this looks unparseable (has dates/relationship mixed with dashes in wrong places)
-        # If name equals the full value and value has parentheses, it's likely unparseable
-        if name == value and "(" in value and ")" in value:
-            # Check if there's a dash separator that's not a colon
-            if " – " in value or " — " in value:
-                self.errors.append(
-                    ValidationError(
-                        csv_file=csv_file,
-                        row_num=row_num,
-                        column=column,
-                        error_type="unparseable",
-                        message="Cannot parse reference - please manually add colon separator",
-                        current_value=value,
-                        suggested_fix=None,
-                    )
+        # Name equal to the full value with parentheses and a dash separator
+        # instead of a colon is unparseable
+        if (
+            name == value
+            and "(" in value
+            and ")" in value
+            and (" – " in value or " — " in value)
+        ):
+            self.errors.append(
+                ValidationError(
+                    csv_file=csv_file,
+                    row_num=row_num,
+                    column=column,
+                    error_type="unparseable",
+                    message=(
+                        "Cannot parse reference - please manually add colon separator"
+                    ),
+                    current_value=value,
+                    suggested_fix=None,
                 )
-                return None
+            )
+            return None
 
         fix_needed = None
 
@@ -185,7 +189,7 @@ class ReferenceValidator:
 
     def validate_event_reference(
         self, csv_file: str, row_num: int, column: str, value: str
-    ) -> Optional[str]:
+    ) -> str | None:
         """Validate an event reference and return suggested fix if needed."""
         if not value or not value.strip():
             return None
@@ -194,23 +198,28 @@ class ReferenceValidator:
         if not name:
             return None
 
-        # Check if this looks unparseable (has dates/relationship mixed with dashes in wrong places)
-        # If name equals the full value and value has parentheses, it's likely unparseable
-        if name == value and "(" in value and ")" in value:
-            # Check if there's a dash separator that's not a colon
-            if " – " in value or " — " in value:
-                self.errors.append(
-                    ValidationError(
-                        csv_file=csv_file,
-                        row_num=row_num,
-                        column=column,
-                        error_type="unparseable",
-                        message="Cannot parse reference - please manually add colon separator",
-                        current_value=value,
-                        suggested_fix=None,
-                    )
+        # Name equal to the full value with parentheses and a dash separator
+        # instead of a colon is unparseable
+        if (
+            name == value
+            and "(" in value
+            and ")" in value
+            and (" – " in value or " — " in value)
+        ):
+            self.errors.append(
+                ValidationError(
+                    csv_file=csv_file,
+                    row_num=row_num,
+                    column=column,
+                    error_type="unparseable",
+                    message=(
+                        "Cannot parse reference - please manually add colon separator"
+                    ),
+                    current_value=value,
+                    suggested_fix=None,
                 )
-                return None
+            )
+            return None
 
         fix_needed = None
 
@@ -296,7 +305,7 @@ class ReferenceValidator:
         Returns dict of (row_num, column) -> suggested_fix for auto-fix mode.
         """
         fixes = {}
-        with open(csv_file, "r", encoding="utf-8") as f:
+        with open(csv_file, encoding="utf-8") as f:
             reader = csv.DictReader(f)
             for row_num, row in enumerate(reader, start=2):  # Start at 2 (1 is header)
                 for column, value in row.items():
@@ -318,13 +327,13 @@ class ReferenceValidator:
     def apply_fixes(self, csv_file: Path, fixes: dict[tuple[int, str], str]):
         """Apply fixes to a CSV file."""
         rows = []
-        with open(csv_file, "r", encoding="utf-8") as f:
+        with open(csv_file, encoding="utf-8") as f:
             reader = csv.DictReader(f)
             fieldnames = reader.fieldnames
             if fieldnames is None:
                 raise ValueError(f"No fieldnames found in {csv_file}")
             for row_num, row in enumerate(reader, start=2):
-                for column in row.keys():
+                for column in row:
                     if (row_num, column) in fixes:
                         row[column] = fixes[(row_num, column)]
                 rows.append(row)
@@ -352,7 +361,7 @@ class ReferenceValidator:
 
         person_file = self.data_dir / "person.csv"
         rows = []
-        with open(person_file, "r", encoding="utf-8") as f:
+        with open(person_file, encoding="utf-8") as f:
             reader = csv.DictReader(f)
             fieldnames = reader.fieldnames
             if fieldnames is None:
@@ -394,7 +403,7 @@ class ReferenceValidator:
 
         event_file = self.data_dir / "event.csv"
         rows = []
-        with open(event_file, "r", encoding="utf-8") as f:
+        with open(event_file, encoding="utf-8") as f:
             reader = csv.DictReader(f)
             fieldnames = reader.fieldnames
             if fieldnames is None:

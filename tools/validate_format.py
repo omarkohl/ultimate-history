@@ -29,7 +29,7 @@ class FormatValidator:
         # Check quoting by reading raw file
         self.check_quoting(csv_file)
 
-        with open(csv_file, "r", encoding="utf-8") as f:
+        with open(csv_file, encoding="utf-8") as f:
             reader = csv.DictReader(f)
             fieldnames = reader.fieldnames
             if fieldnames is None:
@@ -53,7 +53,7 @@ class FormatValidator:
         """Check if all fields in the CSV are properly quoted."""
         csv_name = csv_file.name
 
-        with open(csv_file, "r", encoding="utf-8") as f:
+        with open(csv_file, encoding="utf-8") as f:
             lines = f.readlines()
 
         if not lines:
@@ -209,7 +209,9 @@ class FormatValidator:
         values = [row.get(sort_key, "") for row in rows]
         sorted_values = sorted(values, key=str.lower)
 
-        for i, (current, expected) in enumerate(zip(values, sorted_values)):
+        for i, (current, expected) in enumerate(
+            zip(values, sorted_values, strict=False)
+        ):
             if current != expected:
                 row_num = i + 2  # +2 for 1-indexed and header row
                 self.errors.append(
@@ -218,7 +220,10 @@ class FormatValidator:
                         row_num=row_num,
                         column=sort_key,
                         error_type="row_order",
-                        message=f"Row out of order: '{current[:30]}' should come after rows starting with '{expected[:20]}...'",
+                        message=(
+                            f"Row out of order: '{current[:30]}' should come after "
+                            f"rows starting with '{expected[:20]}...'"
+                        ),
                         current_value=current,
                         suggested_fix=None,  # Fix is handled by sorting all rows
                     )
@@ -334,19 +339,20 @@ class FormatValidator:
             print(f"⚠ {len(unfixed)} issues require manual review:")
             for error in unfixed:
                 print(
-                    f"  {error.csv_file}:{error.row_num} [{error.column}] - {error.message}"
+                    f"  {error.csv_file}:{error.row_num} [{error.column}]"
+                    f" - {error.message}"
                 )
 
     def apply_fixes(self, csv_file: Path, fixes: dict[tuple[int, str], str]):
         """Apply fixes to a CSV file."""
         rows = []
-        with open(csv_file, "r", encoding="utf-8") as f:
+        with open(csv_file, encoding="utf-8") as f:
             reader = csv.DictReader(f)
             fieldnames = reader.fieldnames
             if fieldnames is None:
                 raise ValueError(f"No fieldnames found in {csv_file}")
             for row_num, row in enumerate(reader, start=2):
-                for column in row.keys():
+                for column in row:
                     if (row_num, column) in fixes:
                         row[column] = fixes[(row_num, column)]
                 rows.append(row)
@@ -366,7 +372,9 @@ class FormatValidator:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Validate CSV file formatting (tags ordering, whitespace, duplicates)"
+        description=(
+            "Validate CSV file formatting (tags ordering, whitespace, duplicates)"
+        )
     )
     parser.add_argument(
         "--auto-fix",

@@ -2,7 +2,6 @@
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from typing import Optional
 
 
 @dataclass
@@ -10,8 +9,8 @@ class Relationship:
     """A relationship to another note."""
 
     target_name: str
-    target_guid: Optional[str]
-    description: Optional[str]
+    target_guid: str | None
+    description: str | None
 
 
 @dataclass
@@ -46,8 +45,8 @@ class Person(Note):
     """A Person note."""
 
     name: str = ""
-    birth: Optional[str] = None
-    death: Optional[str] = None
+    birth: str | None = None
+    death: str | None = None
 
     def get_display_name(self) -> str:
         return self.name
@@ -61,8 +60,8 @@ class Event(Note):
     """An Event note."""
 
     name: str = ""
-    start: Optional[str] = None
-    end: Optional[str] = None
+    start: str | None = None
+    end: str | None = None
 
     def get_display_name(self) -> str:
         return self.name

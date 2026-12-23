@@ -90,7 +90,7 @@ class ImageValidator:
         csv_name = csv_file.name
 
         # Read CSV
-        with open(csv_file, "r", encoding="utf-8") as f:
+        with open(csv_file, encoding="utf-8") as f:
             reader = csv.DictReader(f)
             fieldnames = reader.fieldnames
             if fieldnames is None:
@@ -129,7 +129,10 @@ class ImageValidator:
                         row_num=row_num,
                         column="picture",
                         error_type="missing_file",
-                        message=f"Image file '{image_filename}' referenced but not found in {self.media_dir}",
+                        message=(
+                            f"Image file '{image_filename}' referenced "
+                            f"but not found in {self.media_dir}"
+                        ),
                         current_value=image_filename,
                         suggested_fix=None,
                     )
@@ -146,7 +149,10 @@ class ImageValidator:
                         row_num=row_num,
                         column="picture",
                         error_type="invalid_format",
-                        message=f"Image filename '{image_filename}' does not follow naming convention",
+                        message=(
+                            f"Image filename '{image_filename}' "
+                            "does not follow naming convention"
+                        ),
                         current_value=image_filename,
                         suggested_fix=expected_filename,
                     )
@@ -164,7 +170,10 @@ class ImageValidator:
                     row_num=0,
                     column="picture",
                     error_type="unreferenced_file",
-                    message=f"Image file '{filename}' exists in {self.media_dir} but is not referenced in CSV",
+                    message=(
+                        f"Image file '{filename}' exists in {self.media_dir} "
+                        "but is not referenced in CSV"
+                    ),
                     current_value=filename,
                     suggested_fix=None,
                 )

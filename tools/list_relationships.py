@@ -9,7 +9,7 @@ from collections import defaultdict
 from difflib import SequenceMatcher
 from pathlib import Path
 
-from model import Cloze, Event, Note, Person, QA, Relationship
+from model import QA, Cloze, Event, Note, Person, Relationship
 from utils import parse_reference
 
 
@@ -28,7 +28,7 @@ class RelationshipAnalyzer:
         if not csv_path.exists():
             return
 
-        with open(csv_path, "r", encoding="utf-8") as f:
+        with open(csv_path, encoding="utf-8") as f:
             reader = csv.DictReader(f)
             for row in reader:
                 guid = row["guid"].strip()
@@ -172,7 +172,10 @@ class RelationshipAnalyzer:
         incoming_count = len(self.incoming_relationships.get(note.guid, []))
         total = note.total_relationships(incoming_count)
 
-        return f"[{note.get_note_type()}] {display_name} ({note.guid}) - {total} relationships"
+        return (
+            f"[{note.get_note_type()}] {display_name} ({note.guid})"
+            f" - {total} relationships"
+        )
 
     def format_relationship(self, rel: Relationship, target_note: Note | None) -> str:
         """Format a single relationship."""
@@ -247,7 +250,8 @@ class RelationshipAnalyzer:
                         else ""
                     )
                     print(
-                        f"    ← [{source_note.get_note_type()}] {source_display} ({source_note.guid}){rel_desc}"
+                        f"    ← [{source_note.get_note_type()}] {source_display} "
+                        f"({source_note.guid}){rel_desc}"
                     )
 
             print()
