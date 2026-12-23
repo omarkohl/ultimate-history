@@ -12,10 +12,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Exact dates for 200 persons and events
 - 59 relations, mainly for persons and events that had few; 210 more stored relations are on the cards
 - Date cards remind you that you choose the precision of your answer
+- Between the wars: Weimar Republic, League of Nations, Turkish War of Independence, Treaty of Lausanne, Formation of the Soviet Union, March on Rome, Beer Hall Putsch, Locarno Treaties, Great Depression, Japanese Invasion of Manchuria, Appointment of Hitler as Chancellor, New Deal, Great Purge, Second Italo-Ethiopian War, Spanish Civil War, Second Sino-Japanese War, Anschluss, Munich Agreement, Kristallnacht, Molotov–Ribbentrop Pact
+- World War II: World War II, Battle of France, Battle of Britain, Operation Barbarossa, Attack on Pearl Harbor, The Holocaust, Battle of Stalingrad, Normandy Landings, Yalta Conference, Atomic Bombings of Hiroshima and Nagasaki
+- Leaders of that time: Joseph Stalin, Benito Mussolini, Adolf Hitler, Gustav Stresemann, Franklin D. Roosevelt, Hirohito, Chiang Kai-shek, Haile Selassie, Francisco Franco, Neville Chamberlain, Winston Churchill, Charles de Gaulle, Georgy Zhukov, Dwight D. Eisenhower, Harry S. Truman
+- 18th century: Seven Years' War, American Revolutionary War, Declaration of Independence of the United States, Haitian Revolution, Voltaire, Jean-Jacques Rousseau, Frederick the Great, Catherine the Great, George Washington, Lafayette, Toussaint Louverture
+- Modern East Asia: Meiji Restoration, Xinhai Revolution, Emperor Meiji, Sun Yat-sen
 
 ### Changed
 - Each relation is important or not; the important ones are on the cards
 - Period tags follow a fixed rule (persons: from the age of 20); 24 notes changed
+- Corrected facts in more than 20 notes and several relations, for example the origin of "They shall not pass" and Cavour's role at the Congress of Paris
+- Specific region tags and theme tags for 143 notes
 
 ### Development
 - Neo4j and its scripts removed; a local web app with an HTTP API replaces them
