@@ -4,16 +4,24 @@ import type { ApplyOutcome } from "./store";
 export const MAX_IMPORTANT = 5;
 const TARGET_TYPES: NoteType[] = ["person", "event"];
 
-export interface RelationGroups {
-  important: Relation[];
-  other: Relation[];
-  incoming: Relation[];
-  heading: string;
-  hint: string | null;
+type GroupType = "person" | "event" | "card";
+
+export const GROUP_TITLES: Record<GroupType, string> = {
+  person: "Persons",
+  event: "Events",
+  card: "Cards",
+};
+
+export interface RelationGroup {
+  type: GroupType;
+  relations: Relation[];
+  important: number;
 }
 
-function plural(n: number, word: string): string {
-  return `${String(n)} ${word}${n === 1 ? "" : "s"}`;
+export interface RelationGroups {
+  outgoing: RelationGroup[];
+  incoming: RelationGroup[];
+  hint: string | null;
 }
 
 export function relationGroups(
@@ -21,28 +29,47 @@ export function relationGroups(
   byGuid: Map<string, Note>,
   guid: string,
 ): RelationGroups {
-  const outgoing = relations.filter((r) => r.source_guid === guid);
-  const important = outgoing.filter((r) => r.important);
-  const other = outgoing.filter((r) => !r.important);
-  const used = (type: NoteType) =>
-    important.filter((r) => byGuid.get(r.target_guid)?.type === type).length;
-  const free = (type: NoteType) => MAX_IMPORTANT - used(type);
-
-  const freeSlots = free("person") + free("event");
-  const candidates = other.filter((r) => {
-    const type = byGuid.get(r.target_guid)?.type;
-    return type !== undefined && free(type) > 0;
-  }).length;
-  const slotCount = (type: NoteType, word: string) =>
-    `${String(used(type))}/${String(MAX_IMPORTANT)} ${word}`;
+  const group = (
+    list: Relation[],
+    other: (r: Relation) => string,
+  ): RelationGroup[] => {
+    const typeOf = (r: Relation): GroupType => {
+      const type = byGuid.get(other(r))?.type;
+      return type === "person" || type === "event" ? type : "card";
+    };
+    return (["person", "event", "card"] as const).flatMap((type) => {
+      const same = list.filter((r) => typeOf(r) === type);
+      const important = same.filter((r) => r.important);
+      const rest = same.filter((r) => !r.important);
+      return same.length === 0
+        ? []
+        : [
+            {
+              type,
+              relations: [...important, ...rest],
+              important: important.length,
+            },
+          ];
+    });
+  };
+  const outgoing = group(
+    relations.filter((r) => r.source_guid === guid),
+    (r) => r.target_guid,
+  );
+  const room = outgoing
+    .map((g) =>
+      Math.min(MAX_IMPORTANT - g.important, g.relations.length - g.important),
+    )
+    .reduce((sum, n) => sum + n, 0);
   return {
-    important,
-    other,
-    incoming: relations.filter((r) => r.target_guid === guid),
-    heading: `Important (${slotCount("person", "persons")}, ${slotCount("event", "events")})`,
+    outgoing,
+    incoming: group(
+      relations.filter((r) => r.target_guid === guid),
+      (r) => r.source_guid,
+    ),
     hint:
-      freeSlots > 0 && candidates > 0
-        ? `${plural(freeSlots, "free star")}, ${plural(candidates, "candidate")}`
+      room > 0
+        ? `The card has room: ${String(room)} more relation${room === 1 ? "" : "s"} can be important.`
         : null,
   };
 }
@@ -168,7 +195,7 @@ export function addNotice(
 ): string | null {
   const added = relations.find((r) => r.target_guid === target);
   return added && !added.important
-    ? "Added to Other: no free star for this type."
+    ? `Added, but not as important: the card already has ${String(MAX_IMPORTANT)} of this type.`
     : null;
 }
 

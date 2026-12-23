@@ -2,6 +2,7 @@ import { Html } from "./Html";
 import type { Note, Relation } from "./lib/api";
 import { editFields, fieldLabel, fieldValue } from "./lib/editor";
 import { relationGroups, reverseOf } from "./lib/relations";
+import { RelationList } from "./RelationList";
 import { noteHash } from "./lib/route";
 import { plainText, titleOf, withoutCloze } from "./lib/text";
 
@@ -17,20 +18,14 @@ export function NoteView({ note, relations, byGuid }: Props) {
     return <p>Select a note.</p>;
   }
   const groups = relationGroups(relations, byGuid, note.guid);
-  const related = [
-    ...[...groups.important, ...groups.other].map((r) => ({
-      id: r.target_id,
-      title: r.target_title,
-      text: r.description,
-    })),
-    ...groups.incoming
-      .filter((r) => !reverseOf(relations, r.source_guid, note.guid))
-      .map((r) => ({
-        id: r.source_id,
-        title: r.source_title,
-        text: `(about this note) ${r.description}`,
-      })),
-  ];
+  const incoming = groups.incoming
+    .map((g) => ({
+      ...g,
+      relations: g.relations.filter(
+        (r) => !reverseOf(relations, r.source_guid, note.guid),
+      ),
+    }))
+    .filter((g) => g.relations.length > 0);
   return (
     <article>
       <h2>{titleOf(note)}</h2>
@@ -64,15 +59,45 @@ export function NoteView({ note, relations, byGuid }: Props) {
         </ul>
       </div>
       <section aria-label="Relations" className="relations">
-        <h3>Related ({related.length})</h3>
-        <ul aria-label="Related">
-          {related.map((r) => (
-            <li key={r.id}>
-              <a href={noteHash(r.id)}>{plainText(r.title)}</a>{" "}
-              <small>{plainText(r.text)}</small>
-            </li>
-          ))}
-        </ul>
+        <h3>Relations</h3>
+        {groups.outgoing.map((g) => (
+          <RelationList key={g.type} group={g}>
+            {g.relations.map((r) => (
+              <li key={r.target_guid}>
+                <span
+                  className="lead star"
+                  title={r.important ? "Important: on the Anki card" : ""}
+                >
+                  {r.important && "★"}
+                </span>
+                <div>
+                  <a href={noteHash(r.target_id)}>
+                    {plainText(r.target_title)}
+                  </a>
+                  <p>{plainText(r.description)}</p>
+                </div>
+              </li>
+            ))}
+          </RelationList>
+        ))}
+        {incoming.length > 0 && <h3>From other notes to this one</h3>}
+        {incoming.map((g) => (
+          <RelationList key={g.type} group={g} incoming>
+            {g.relations.map((r) => (
+              <li key={r.source_guid}>
+                <span className="lead" aria-hidden="true">
+                  ←
+                </span>
+                <div>
+                  <a href={noteHash(r.source_id)}>
+                    {plainText(r.source_title)}
+                  </a>
+                  <p>{plainText(r.description)}</p>
+                </div>
+              </li>
+            ))}
+          </RelationList>
+        ))}
       </section>
     </article>
   );

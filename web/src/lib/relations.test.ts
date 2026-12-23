@@ -61,53 +61,80 @@ describe("relationGroups", () => {
     note("e2", { type: "event" }),
   ];
 
-  it("splits outgoing by flag and counts slots per target type", () => {
-    const groups = relationGroups(
-      [
-        rel("s", "p1", { important: true }),
+  const view = (relations: Relation[], all = notes) => {
+    const { outgoing, incoming, hint } = relationGroups(
+      relations,
+      byGuid(all),
+      "s",
+    );
+    return {
+      outgoing: outgoing.map((g) => [
+        g.type,
+        g.important,
+        g.relations.map((r) => r.target_guid),
+      ]),
+      incoming: incoming.map((g) => [
+        g.type,
+        g.relations.map((r) => r.source_guid),
+      ]),
+      hint,
+    };
+  };
+
+  it("separates persons and events, the important ones first", () => {
+    expect(
+      view([
         rel("s", "e1", { important: true }),
-        rel("s", "p2"),
+        rel("s", "p1"),
+        rel("s", "p2", { important: true }),
+        rel("e2", "s"),
         rel("p2", "s"),
+      ]),
+    ).toMatchObject({
+      outgoing: [
+        ["person", 1, ["p2", "p1"]],
+        ["event", 1, ["e1"]],
       ],
-      byGuid(notes),
-      "s",
-    );
-
-    expect(groups.important.map((r) => r.target_guid)).toEqual(["p1", "e1"]);
-    expect(groups.other.map((r) => r.target_guid)).toEqual(["p2"]);
-    expect(groups.incoming.map((r) => r.source_guid)).toEqual(["p2"]);
-    expect(groups.heading).toBe("Important (1/5 persons, 1/5 events)");
+      incoming: [
+        ["person", ["p2"]],
+        ["event", ["e2"]],
+      ],
+    });
   });
 
-  it("hints at free slots only when candidates could fill them", () => {
-    const some = relationGroups(
-      [rel("s", "p1", { important: true }), rel("s", "p2")],
-      byGuid(notes),
-      "s",
-    );
-    expect(some.hint).toBe("9 free stars, 1 candidate");
-
-    const none = relationGroups(
-      [rel("s", "p1", { important: true })],
-      byGuid(notes),
-      "s",
-    );
-    expect(none.hint).toBeNull();
+  it("puts relations from question and cloze cards in one last group", () => {
+    const all = [
+      ...notes,
+      note("q", { type: "qa" }),
+      note("c", { type: "cloze" }),
+    ];
+    expect(
+      view([rel("c", "s"), rel("e1", "s"), rel("q", "s")], all).incoming,
+    ).toEqual([
+      ["event", ["e1"]],
+      ["card", ["c", "q"]],
+    ]);
   });
 
-  it("does not count a candidate whose type has no free slot", () => {
+  it("says when the card has room for a stored relation", () => {
+    const important = rel("s", "p1", { important: true });
+    expect(view([important, rel("s", "p2")]).hint).toBe(
+      "The card has room: 1 more relation can be important.",
+    );
+    expect(view([important]).hint).toBeNull();
+  });
+
+  it("does not count relations of a type that has no room", () => {
     const people = Array.from({ length: 6 }, (_, i) => note(`q${String(i)}`));
     const relations = [
       ...people.slice(0, 5).map((p) => rel("s", p.guid, { important: true })),
       rel("s", "q5"),
       rel("s", "e1"),
+      rel("s", "e2"),
     ];
-    const groups = relationGroups(
-      relations,
-      byGuid([...notes, ...people]),
-      "s",
+    expect(view(relations, [...notes, ...people]).hint).toBe(
+      "The card has room: 2 more relations can be important.",
     );
-    expect(groups.hint).toBe("5 free stars, 1 candidate");
   });
 });
 
@@ -182,7 +209,9 @@ describe("choiceProblem", () => {
 describe("addNotice", () => {
   it("tells when the new relation is not important", () => {
     expect(addNotice([rel("a", "b", { important: true })], "b")).toBeNull();
-    expect(addNotice([rel("a", "b")], "b")).toMatch(/Other.*no free star/);
+    expect(addNotice([rel("a", "b")], "b")).toMatch(
+      /not as important.*already has 5/,
+    );
     expect(addNotice([], "b")).toBeNull();
   });
 });

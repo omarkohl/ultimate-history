@@ -8,10 +8,19 @@ import {
 } from "./lib/graph";
 import { noteHash } from "./lib/route";
 
+const HEAD = 13;
+const IMPORTANT = "Important: on the Anki card";
+
 interface Props {
   guid: string;
   graph: NoteGraph;
 }
+
+const Star = () => (
+  <span className="star" title={IMPORTANT}>
+    ★{" "}
+  </span>
+);
 
 export function Graph({ guid, graph }: Props) {
   const [selected, setSelected] = useState<string | null>(null);
@@ -83,20 +92,6 @@ export function Graph({ guid, graph }: Props) {
       >
         <div className="graph-content" style={{ height: layout.height }}>
           <svg aria-hidden="true">
-            <defs>
-              <marker
-                id="graph-arrow"
-                viewBox="0 0 8 8"
-                refX="7"
-                refY="4"
-                markerWidth="7"
-                markerHeight="7"
-                markerUnits="userSpaceOnUse"
-                orient="auto-start-reverse"
-              >
-                <path d="M0 0.5 L7.5 4 L0 7.5 z" />
-              </marker>
-            </defs>
             {neighbors.map((n, i) => {
               const p = placed[i];
               if (!p) {
@@ -104,14 +99,22 @@ export function Graph({ guid, graph }: Props) {
               }
               const { x1, y1, x2, y2 } = p.edge;
               const mid = (x1 + x2) / 2;
+              const oneWay = n.from === null || n.to === null;
+              const tip = x2 + (x1 > x2 ? HEAD : -HEAD);
+              const [point, base] = n.from === null ? [x2, tip] : [tip, x2];
               return (
-                <path
-                  key={n.guid}
-                  className={`graph-edge${mark(n)}`}
-                  d={`M${String(x1)} ${String(y1)} C${String(mid)} ${String(y1)} ${String(mid)} ${String(y2)} ${String(x2)} ${String(y2)}`}
-                  markerEnd={n.from === null ? "url(#graph-arrow)" : undefined}
-                  markerStart={n.to === null ? "url(#graph-arrow)" : undefined}
-                />
+                <g key={n.guid} className={`graph-edge${mark(n)}`}>
+                  <path
+                    className={oneWay ? "one-way" : undefined}
+                    d={`M${String(x1)} ${String(y1)} C${String(mid)} ${String(y1)} ${String(mid)} ${String(y2)} ${String(x2)} ${String(y2)}`}
+                  />
+                  {oneWay && (
+                    <path
+                      className="graph-head"
+                      d={`M${String(point)} ${String(y2)} L${String(base)} ${String(y2 - HEAD / 2)} V${String(y2 + HEAD / 2)} z`}
+                    />
+                  )}
+                </g>
               );
             })}
           </svg>
@@ -142,7 +145,12 @@ export function Graph({ guid, graph }: Props) {
               tabIndex={-1}
               draggable={false}
               title={n.label}
-              aria-label={[n.label, n.dates, n.type]
+              aria-label={[
+                n.label,
+                n.dates,
+                n.type,
+                n.important ? "important" : "",
+              ]
                 .filter((part) => part !== "")
                 .join(", ")}
               style={{
@@ -159,6 +167,11 @@ export function Graph({ guid, graph }: Props) {
               }}
             >
               <span>{n.label}</span>
+              {n.important && (
+                <span className="star" title={IMPORTANT}>
+                  ★
+                </span>
+              )}
             </a>
           ))}
         </div>
@@ -170,12 +183,14 @@ export function Graph({ guid, graph }: Props) {
             {shown.to !== null && (
               <p>
                 <span title={`${center.label} to ${shown.label}`}>→</span>{" "}
+                {shown.important && <Star />}
                 {shown.to || "(no description)"}
               </p>
             )}
             {shown.from !== null && (
               <p>
                 <span title={`${shown.label} to ${center.label}`}>←</span>{" "}
+                {shown.importantBack && <Star />}
                 {shown.from || "(no description)"}
               </p>
             )}
@@ -184,7 +199,7 @@ export function Graph({ guid, graph }: Props) {
           <p>
             {neighbors.length === 0
               ? "No relations yet."
-              : "Point at a note to read its relation. An arrow shows a one-way relation."}
+              : "Point at a note to read its relation. ★ is important. A dashed line with an arrow is a one-way relation."}
           </p>
         )}
       </div>

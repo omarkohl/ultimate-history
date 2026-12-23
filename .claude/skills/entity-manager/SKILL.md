@@ -31,7 +31,7 @@ curl -s "$API/api/notes?q=bismarck"      # id, guid, type, title, dates. Filters
 curl -s "$API/api/notes/<id>"            # all fields, version, outgoing + incoming relations
 curl -s "$API/api/notes/<id>/candidates" # related candidates by time overlap and shared tags
 curl -s "$API/api/tags"                  # valid tags with usage counts
-curl -s "$API/api/validate"              # all problems + notes with free stars + wrong period tags
+curl -s "$API/api/validate"              # all problems + notes with room for important relations + wrong period tags
 ```
 
 `<id>` is the `id` of a search result (path parameter). JSON bodies use the `guid`. Ambiguous names are never guessed: pick the right result yourself.

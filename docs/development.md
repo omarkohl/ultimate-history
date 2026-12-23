@@ -71,10 +71,11 @@ only as raw HTML. Several fields can be open; `saveField` in `edit-actions.ts` k
 causing version conflicts. Values are trimmed. Tags save at once; `n` opens the new-note form.
 Server errors show next to their field.
 
-Relations (`Relations.tsx`, `lib/relations.ts`): groups "Important" and "Other", a star (or `a` on a
-focused row) toggles `important`, the description edits in place, `r` focuses the add form (target
-with autocomplete, description, "Also add reverse"). Incoming relations link to their source and
-offer "Create reverse" or "One-way" (no reverse needed, `one_way`). Every error of a relation save is shown in the section. Saves of tags and
+Relations (`Relations.tsx`, `lib/relations.ts`): one group for persons and one for events, each with its
+number; important relations come first. A star (or `a` on a focused row) toggles `important`, the
+description edits in place, `r` focuses the add form (target with autocomplete, description, "Also add
+reverse"). Relations from other notes have the same format and offer "Create reverse" or "One-way" (no
+reverse needed, `one_way`). Every error of a relation save is shown in the section. Saves of tags and
 relations run one after another (`edit-actions.ts`); a toggle reads the state the previous save made.
 
 Pictures (`Picture.tsx`, `lib/picture.ts`): persons only. Drop a file on the picture box, choose one
@@ -84,8 +85,8 @@ time. "Picture description" (`picture_alt`, plain text for screen readers) belon
 A reminder shows while a picture has no `source & license`.
 
 Neighborhood graph (`Graph.tsx`, `lib/graph.ts`, own SVG and HTML): the open note in the middle, its
-persons left, events and cards right, both by date. A line without an arrow is a relation in both
-directions, an arrow is a one-way relation, a thick line is important. Point at a neighbor to read both
+persons left, events and cards right, both by date. A star and a thick line mean important (on the card of
+the open note). A dashed line with an arrow at the neighbor is a one-way relation. Point at a neighbor to read both
 descriptions, click to open it. Keys: `g`, arrows, `Enter`. The middle stays in view while long columns scroll.
 Drag the borders of the list and the graph to resize them (keys on the focused border: left, right,
 `Home`, `End`; `Enter` or a double-click resets). `lib/panels.ts` keeps the widths in the browser.

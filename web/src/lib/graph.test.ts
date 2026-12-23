@@ -51,6 +51,11 @@ describe("neighborhood", () => {
     expect(c?.important).toBe(false);
   });
 
+  it("tells which of the two cards shows the relation", () => {
+    const a = neighborhood(graph, "B")?.left.find((n) => n.guid === "A");
+    expect(a).toMatchObject({ important: false, importantBack: true });
+  });
+
   it("ignores self-relations and relations to unknown notes", () => {
     const g = buildGraph(
       [makeNote("A")],

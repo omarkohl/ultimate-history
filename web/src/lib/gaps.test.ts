@@ -33,7 +33,7 @@ describe("findGaps", () => {
     expect(kinds(gaps, "b")).toEqual([]);
   });
 
-  it("finds a free star only when a stored relation can fill it", () => {
+  it("finds room on the card only when a stored relation can fill it", () => {
     const targets = Array.from({ length: 6 }, (_, i) =>
       makeNote(`t${String(i)}`),
     );

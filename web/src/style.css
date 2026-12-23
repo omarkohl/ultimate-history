@@ -19,6 +19,9 @@
   --warn-soft: #fff3d6;
   --person: #d3e2fb;
   --event: #fbe0bd;
+  --person-strong: #5b8def;
+  --event-strong: #e0963a;
+  --star: #b26a00;
   --backdrop: rgb(15 20 30 / 0.5);
   --shadow: 0 8px 28px rgb(15 20 30 / 0.2);
   --shadow-sm: 0 1px 2px rgb(15 20 30 / 0.08);
@@ -58,6 +61,9 @@
     --warn-soft: #3a2f14;
     --person: #29406b;
     --event: #5c4119;
+    --person-strong: #6d97e8;
+    --event-strong: #c98a3c;
+    --star: #ffc857;
     --backdrop: rgb(0 0 0 / 0.6);
     --shadow: 0 8px 28px rgb(0 0 0 / 0.5);
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
@@ -223,7 +229,7 @@ button[aria-pressed="true"]:hover {
   color: var(--text-muted);
 }
 [aria-label^="Important"][aria-pressed="true"] {
-  color: var(--warn);
+  color: var(--star);
   background: transparent;
 }
 [aria-label^="Important"][aria-pressed]:hover {
@@ -499,7 +505,8 @@ dd {
   margin: 0;
 }
 .field-value.inline {
-  margin: 0;
+  display: block;
+  margin: 0 -0.3rem;
   padding: 0.1rem 0.3rem;
   color: var(--text-muted);
   font-size: var(--fs-sm);
@@ -603,31 +610,84 @@ textarea.raw {
   padding: 0;
   margin: 0;
 }
-.relations li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-1) var(--space-2);
-  padding: var(--space-1) 0;
-  border-bottom: 1px solid var(--border);
+.relation-group {
+  margin-top: var(--space-3);
+  border-left: 4px solid var(--border-strong);
+  border-radius: 4px;
 }
-.relations li > small {
-  display: block;
-  color: var(--text-muted);
+.relation-group.is-person {
+  border-left-color: var(--person-strong);
+}
+.relation-group.is-event {
+  border-left-color: var(--event-strong);
+}
+.relation-group h4 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 2px var(--space-2);
+  color: var(--text);
+  background: var(--surface-2);
+}
+.is-person > h4 {
+  background: var(--person);
+}
+.is-event > h4 {
+  background: var(--event);
+}
+.relation-group h4 .count {
+  padding: 0 0.45rem;
+  background: var(--surface);
+  border-radius: 999px;
+}
+.relation-group h4 small {
+  margin-left: auto;
+  color: inherit;
+}
+.relations li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 var(--space-1);
+  padding: var(--space-1) var(--space-1);
+  border-bottom: 1px solid var(--border);
 }
 .relations li:last-child {
   border-bottom: 0;
 }
-.relations li > button:not([aria-label^="Important"]):not(.field-value) {
+.relations li p {
+  margin: 0;
+  padding: 0.1rem 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.relations .lead {
+  text-align: center;
+  color: var(--text-muted);
+}
+.relations li > .quiet {
+  padding: 0 0.45rem;
+  color: var(--text-muted);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.relations li > .quiet:hover {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.row-actions {
+  display: flex;
+  gap: var(--space-1);
+}
+.row-actions button {
   padding: 0 0.5rem;
   font-size: var(--fs-sm);
 }
-.relations li > button[aria-label^="Remove"] {
-  margin-left: auto;
-}
-.relations li input {
-  flex: 1;
-  min-width: 10rem;
+.star,
+.relations .star {
+  color: var(--star);
 }
 .relations form {
   display: grid;
@@ -844,22 +904,36 @@ footer p[role="alert"] {
   inset: 0;
   width: 100%;
   height: 100%;
-  fill: context-stroke;
 }
 .graph-edge {
   fill: none;
-  stroke: color-mix(in srgb, var(--text-muted) 65%, transparent);
+  color: var(--text-muted);
+  stroke: currentColor;
   stroke-width: 1.5;
   transition: opacity var(--speed);
 }
 .graph-edge.is-important {
   stroke-width: 2.5;
 }
+.graph-edge .one-way {
+  stroke-dasharray: 5 4;
+}
+.graph-edge .graph-head {
+  fill: currentColor;
+  stroke: none;
+}
 .graph-edge.is-selected {
-  stroke: var(--accent);
+  color: var(--accent);
 }
 .has-selected .graph-edge:not(.is-selected) {
-  opacity: 0.45;
+  opacity: 0.35;
+}
+.graph-node .star {
+  display: inline;
+  flex: none;
+  overflow: visible;
+  margin-left: auto;
+  padding-left: 4px;
 }
 .graph-node {
   position: absolute;

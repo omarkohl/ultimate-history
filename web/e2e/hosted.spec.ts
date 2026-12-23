@@ -20,7 +20,10 @@ test("a visitor browses the site and cannot edit", async ({ page }) => {
   await expect(
     page.getByRole("heading", { level: 2, name: "Otto von Bismarck" }),
   ).toBeVisible();
-  const related = page.getByRole("list", { name: "Related" });
+  const related = page.getByRole("list", {
+    name: "Persons",
+    exact: true,
+  });
   await expect(related.getByRole("link").first()).toBeVisible();
   await expect(
     page.getByRole("complementary", { name: "Graph" }),

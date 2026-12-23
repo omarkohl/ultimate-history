@@ -258,7 +258,7 @@ Behavior:
 - A new relation gets `important = true` if a slot is free, else `false`. `important = true`
   on a full note is an error. The API response and the UI say which.
 - Removing an `important` relation does not promote another one automatically. The UI shows
-  "2 free stars, 4 candidates".
+  "The card has room: 2 more relations can be important".
 - Reverse relations: each direction has its own `important` flag. The rule is: store both directions and
   star only the important ones.
 - **One-way on purpose:** sometimes the target is only background ("contemporary period") and a reverse
@@ -266,7 +266,7 @@ Behavior:
   reverse relation removes the mark. The marks are in `src/data/relation_one_way.csv` (`source guid`,
   `source`, `target guid`, `target`; the names are labels for humans), because the relation cells are
   card text. brain-brew does not read the file. A mark without its relation is dropped on load.
-- Validation report lists notes with free stars and extra relations available (a
+- Validation report lists notes with room on the card and stored relations to fill it (a
   curation to-do list).
 
 ## 6. API (for agents and the UI)
@@ -369,10 +369,10 @@ v1 features:
 - Detail editor: fields show as rendered HTML. Inline edit as simple text (line breaks, `*italic*`,
   `**bold**`, Markdown links) or as raw HTML, with a preview. No WYSIWYG editor: browsers rewrite the
   HTML (`<div>`, `&nbsp;`), so a small edit would change unrelated parts of the CSV cell.
-- Relations editor: autocomplete target, edit description. Two groups: "Important (3/5 persons, 1/5 events)"
-  (the limit is per target type) and "Other". A star toggles `important`; drag or `a` key moves between groups.
+- Relations editor: autocomplete target, edit description. A group for persons and one for events, each with
+  "★ 3 of 5" (the limit is per target type), important ones first. A star or the `a` key toggles `important`.
   "Also add reverse" toggle with its own description field (prefilled if B→A exists).
-  Incoming relations shown with a jump link and a "create reverse" action.
+  Relations from other notes shown in the same format with a "create reverse" action.
 - Picture: drop a file, choose a file, or paste (`Ctrl+V`) an image on a person.
   The description of the current picture (alt text) is a field like the others. The editor reminds the user to fill `source & license`.
 - Neighborhood graph: click a node to navigate. The side panels are resizable.
@@ -437,7 +437,7 @@ text becomes unreadable. In our timeline a zoom stretches only the time, items a
 client graph model. To do before about 2,000 notes: render only the visible rows.
 
 **First user: the curator.** A click opens the editor. The view shows data gaps: notes without
-relations, missing reverse relations, free stars, periods with few or no notes.
+relations, missing reverse relations, room on the card, periods with few or no notes.
 
 The neighborhood graph used React Flow first. Its fixed top handles made all arrows start at the top,
 and two columns by date read better than a circle, so it is own code too (`hoodLayout`).

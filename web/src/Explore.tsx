@@ -4,7 +4,13 @@ import { ExploreCard } from "./ExploreCard";
 import { ExploreTimeline } from "./ExploreTimeline";
 import type { Note, Relation } from "./lib/api";
 import { exploreStore } from "./lib/explore";
-import { countGaps, findGaps, GAP_LABELS, type GapKind } from "./lib/gaps";
+import {
+  countGaps,
+  findGaps,
+  GAP_HINTS,
+  GAP_LABELS,
+  type GapKind,
+} from "./lib/gaps";
 import { filterNotes } from "./lib/list";
 import { tagGroups } from "./lib/tags";
 import { buildTimeline, type Link } from "./lib/timeline";
@@ -106,6 +112,7 @@ export function Explore({ notes, relations, curating, onOpen }: Props) {
                 key={kind}
                 type="button"
                 aria-pressed={gap === kind}
+                title={GAP_HINTS[kind]}
                 disabled={counts[kind] === 0 && gap !== kind}
                 onClick={() => {
                   exploreStore.setState({ gap: gap === kind ? null : kind });

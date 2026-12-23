@@ -7,7 +7,14 @@ export type Gaps = Map<string, Set<GapKind>>;
 export const GAP_LABELS: Record<GapKind, string> = {
   "no-relations": "No relations",
   "missing-reverse": "Missing reverse relation",
-  "free-slots": "Free star",
+  "free-slots": "Room on the card",
+};
+
+export const GAP_HINTS: Record<GapKind, string> = {
+  "no-relations": "Notes without any relation",
+  "missing-reverse":
+    "Another note has a relation to these notes, but there is none back, and it is not marked as one-way",
+  "free-slots": `An Anki card shows at most ${String(MAX_IMPORTANT)} important persons and ${String(MAX_IMPORTANT)} important events. These notes have free places and stored relations that could fill them: mark those with a star.`,
 };
 
 /** What a curator can still add to each note. */

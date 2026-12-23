@@ -1,9 +1,11 @@
 import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { RelationList } from "./RelationList";
 import { useClickOutside } from "./hooks";
 import type { Note, Relation } from "./lib/api";
 import { noteHash } from "./lib/route";
 import {
   addNotice,
+  MAX_IMPORTANT,
   canHaveReverse,
   choiceProblem,
   relationGroups,
@@ -94,10 +96,15 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
           ))}
         </div>
       )}
-      <h4>{groups.heading}</h4>
-      <ul aria-label="Important">{groups.important.map(row)}</ul>
-      <h4>Other ({groups.other.length})</h4>
-      <ul aria-label="Other">{groups.other.map(row)}</ul>
+      {groups.outgoing.map((g) => (
+        <RelationList
+          key={g.type}
+          group={g}
+          note={`★ ${String(g.important)} of ${String(MAX_IMPORTANT)}`}
+        >
+          {g.relations.map(row)}
+        </RelationList>
+      ))}
       {groups.hint !== null && <p className="hint">{groups.hint}</p>}
       <AddRelation
         note={note}
@@ -113,50 +120,58 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
           )
         }
       />
-      <h4>Incoming ({groups.incoming.length})</h4>
-      <ul aria-label="Incoming">
-        {groups.incoming.map((r) => (
-          <li key={r.source_guid}>
-            <a href={noteHash(r.source_id)}>{plainText(r.source_title)}</a>
-            {r.description !== "" && `: ${r.description}`}{" "}
-            {canHaveReverse(byGuid.get(r.source_guid)?.type ?? "qa") &&
-              !reverseOf(relations, r.source_guid, note.guid) && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      void report(
-                        `reverse:${r.source_guid}`,
-                        actions.setRelation(note.guid, r.source_guid, "", {}),
-                      );
-                    }}
-                  >
-                    Create reverse to {plainText(r.source_title)}
-                  </button>{" "}
-                  <button
-                    type="button"
-                    className="one-way"
-                    aria-pressed={r.one_way}
-                    aria-label={`One-way on purpose: ${plainText(r.source_title)}`}
-                    title="No reverse relation is needed; do not list it as missing"
-                    onClick={() => {
-                      void report(
-                        `reverse:${r.source_guid}`,
-                        actions.markOneWay(
-                          r.source_guid,
-                          note.guid,
-                          !r.one_way,
-                        ),
-                      );
-                    }}
-                  >
-                    One-way
-                  </button>
-                </>
-              )}
-          </li>
-        ))}
-      </ul>
+      {groups.incoming.length > 0 && <h3>From other notes to this one</h3>}
+      {groups.incoming.map((g) => (
+        <RelationList key={g.type} group={g} incoming>
+          {g.relations.map((r) => (
+            <li key={r.source_guid}>
+              <span className="lead" aria-hidden="true">
+                ←
+              </span>
+              <div>
+                <a href={noteHash(r.source_id)}>{plainText(r.source_title)}</a>
+                <p>{r.description || "(no description)"}</p>
+              </div>
+              {canHaveReverse(byGuid.get(r.source_guid)?.type ?? "qa") &&
+                !reverseOf(relations, r.source_guid, note.guid) && (
+                  <span className="row-actions">
+                    <button
+                      type="button"
+                      aria-label={`Create reverse to ${plainText(r.source_title)}`}
+                      title="Add the relation from this note back to that one"
+                      onClick={() => {
+                        void report(
+                          `reverse:${r.source_guid}`,
+                          actions.setRelation(note.guid, r.source_guid, "", {}),
+                        );
+                      }}
+                    >
+                      Create reverse
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={r.one_way}
+                      aria-label={`One-way on purpose: ${plainText(r.source_title)}`}
+                      title="No reverse relation is needed; do not list it as missing"
+                      onClick={() => {
+                        void report(
+                          `reverse:${r.source_guid}`,
+                          actions.markOneWay(
+                            r.source_guid,
+                            note.guid,
+                            !r.one_way,
+                          ),
+                        );
+                      }}
+                    >
+                      One-way
+                    </button>
+                  </span>
+                )}
+            </li>
+          ))}
+        </RelationList>
+      ))}
     </section>
   );
 }
@@ -199,47 +214,51 @@ function RelationRow({
         onClick={onToggle}
       >
         {relation.important ? "★" : "☆"}
-      </button>{" "}
-      <a href={noteHash(relation.target_id)}>{title}</a>{" "}
-      {draft === null ? (
-        <button
-          type="button"
-          className="field-value inline"
-          data-edit="description"
-          aria-label={`Edit description for ${title}`}
-          onClick={() => {
-            setDraft(relation.description);
-          }}
-        >
-          {relation.description || "(no description)"}
-        </button>
-      ) : (
-        <input
-          ref={input}
-          autoFocus
-          aria-label={`Description for ${title}`}
-          value={draft}
-          onChange={(e) => {
-            setDraft(e.target.value);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              void save();
-            } else if (e.key === "Escape") {
-              e.preventDefault();
-              e.stopPropagation();
-              setDraft(null);
-            }
-          }}
-        />
-      )}{" "}
+      </button>
+      <div>
+        <a href={noteHash(relation.target_id)}>{title}</a>
+        {draft === null ? (
+          <button
+            type="button"
+            className="field-value inline"
+            data-edit="description"
+            aria-label={`Edit description for ${title}`}
+            onClick={() => {
+              setDraft(relation.description);
+            }}
+          >
+            {relation.description || "(no description)"}
+          </button>
+        ) : (
+          <input
+            ref={input}
+            autoFocus
+            aria-label={`Description for ${title}`}
+            value={draft}
+            onChange={(e) => {
+              setDraft(e.target.value);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                void save();
+              } else if (e.key === "Escape") {
+                e.preventDefault();
+                e.stopPropagation();
+                setDraft(null);
+              }
+            }}
+          />
+        )}
+      </div>
       <button
         type="button"
+        className="quiet"
+        title="Remove this relation"
         aria-label={`Remove relation to ${title}`}
         onClick={onRemove}
       >
-        Remove
+        ✕
       </button>
     </li>
   );

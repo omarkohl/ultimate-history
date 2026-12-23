@@ -27,7 +27,9 @@ export interface Neighbor extends HoodNode {
   /** Descriptions of center -> neighbor and neighbor -> center, null if absent. */
   to: string | null;
   from: string | null;
+  /** On the card of the center, on the card of the neighbor. */
   important: boolean;
+  importantBack: boolean;
 }
 
 export interface Neighborhood {
@@ -86,7 +88,8 @@ export function neighborhood(
         ...graph.getNodeAttributes(g),
         to: to?.description ?? null,
         from: from?.description ?? null,
-        important: to?.important === true || from?.important === true,
+        important: to?.important === true,
+        importantBack: from?.important === true,
       };
     })
     .sort((a, b) =>
