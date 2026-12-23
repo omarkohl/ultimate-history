@@ -35,76 +35,8 @@ this plan:
 
 ## Phase 0: Guardrails
 
-State today: no tests, no CI, no type checker, ruff with default rules only (passes),
-no hooks, `.claude/settings.json` gitignored. `main.py validate` passes.
-Strict ruff rules find ~54 issues in the legacy scripts (most auto-fixable) and ~87 in
-the three Neo4j scripts.
-
-### 0.1 Python checks — `chore: strict Python lint, types and tests`
-
-- [x] Dev dependencies: `pytest`, `pytest-cov`, `mypy`.
-- [x] Ruff in `pyproject.toml`: `select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF",
-      "PT", "N", "TID"]`, `ignore = ["RUF001", "RUF002", "RUF003"]` (the data uses `–`
-      on purpose). Every rule is an error.
-- [x] Fix all findings in the legacy scripts (`tools/`, `rename_images.py`). Only
-      exemption: the three Neo4j scripts, excluded by name with the comment
-      "deleted in task 1.11". Check that the exclusion matches exactly those three files.
-- [x] mypy: `strict = true`, `files = ["uh", "tests", "main.py"]`.
-- [x] pytest: `testpaths = ["tests"]`, `--strict-markers`,
-      `--cov=uh --cov-branch --cov-fail-under=90`.
-- [x] `uh/__init__.py` (empty), `tests/test_smoke.py`. Type-annotate `main.py`.
-
-Done when: format check, lint, mypy and pytest pass.
-
-### 0.2 One command, everywhere — `chore: check targets, CI, commit gate`
-
-- [x] `main.py` targets: `format`, `format-check`, `lint`, `typecheck`, `test`,
-      `validate`, `fix` (format + lint fix), and `check` = all checks in order, stop on
-      the first failure, print which target failed. Later phases add web targets to
-      `check`.
-- [x] Tests that enumerate repo files:
-  - [x] every relative link in a tracked `*.md` file points to an existing file.
-  - [x] every `noqa` / `type: ignore` has a reason in the same comment (choose a format
-        that ruff and mypy still parse; prove it with a sample).
-- [x] `.github/workflows/check.yml`: on push and pull request; `uv sync --locked`; one
-      job per target (`format-check`, `lint`, `typecheck`, `test`, `validate`), each
-      `uv run main.py <target>`.
-- [x] `.github/dependabot.yml`: ecosystems `uv` and `github-actions` (Phase 2 adds `npm`),
-      daily, one group for all dependencies, cooldown 7 days. Every ignore or pin has a
-      comment with the blocking issue.
-- [x] `.claude/hooks/check-before-commit.sh`: reads the hook JSON from stdin; if the Bash
-      command starts with `jj commit` or `jj squash`, runs `uv run main.py check`; on
-      failure prints the output to stderr and exits 2 (blocks the commit).
-- [x] Remove `.claude/settings.json` from `.gitignore`. Register the hook in it as
-      `PreToolUse` (matcher `Bash`) and commit the file.
-- [x] `docs/development.md` "Checks" section: the targets, and how to run one test
-      (`uv run pytest tests/test_x.py`, `::test_name`, `-k name`).
-
-Done when: a deliberate lint error makes `check` fail and the hook block `jj commit`;
-a broken doc link and a `noqa` without reason each fail `test`.
-
-### 0.3 Agent instructions — `docs: agent rules as an index in CLAUDE.md`
-
-Rewrite `.claude/CLAUDE.md` as a short index (keep its current content). Add:
-
-- [ ] Gate: `uv run main.py check` must pass before every commit. Never weaken a check to
-      pass it (no new suppression, skip, xfail, lowered threshold, removed rule or deleted
-      test) without the user's approval. Suppressions are per line, with a reason.
-- [ ] TDD, mandatory: write the test, run it and **read the failure output** (it must fail
-      for the expected reason), write the minimum code, run it green, refactor without
-      changing the test. Exceptions: pure styling, refactors already covered.
-- [ ] Tests: behavior through public entry points (store, HTTP API), real files in a temp
-      dir, factories with minimal valid notes. Unit tests only for parsers. A test that
-      breaks on an internal rename with no visible change is a bad test. No assertions on
-      calls of internal helpers. No shared state between tests.
-- [ ] Comments: at most one per ~50 new lines, two lines each; these are limits, not
-      targets. Zero is normal. Delete test: cover the comment; if the code says the same,
-      delete it. Forbidden: comments that narrate code, docstrings that repeat types.
-- [ ] Commits: self-review the diff (`jj diff`) before you report done. Never push without
-      explicit permission, each time.
-- [ ] Docs, ADRs and the skill change in the same commit as the behavior they describe.
-- [ ] These rules override consistency with surrounding (legacy) code.
-- [ ] Links: design doc, ADRs, `docs/development.md` (checks, one test, workflow).
+Done: strict ruff/mypy/pytest, `main.py check`, CI, commit hook, agent rules in
+`.claude/CLAUDE.md` (see jj log).
 
 ---
 

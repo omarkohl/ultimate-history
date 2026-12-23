@@ -2,6 +2,14 @@
 
 Anki deck for learning human history, collaboratively edited.
 
+## Index
+
+- Design: [docs/design/webapp.md](../docs/design/webapp.md), plan: [docs/design/webapp-plan.md](../docs/design/webapp-plan.md)
+- Decisions: [docs/adr/](../docs/adr/)
+- Checks, running one test, workflow: [docs/development.md](../docs/development.md)
+
+These rules override consistency with surrounding (legacy) code.
+
 ## Historical Accuracy
 
 **Accuracy is absolutely fundamental.** When adding or editing any historical data:
@@ -37,6 +45,39 @@ Use `uv run main.py <command>`:
 ## Security
 
 - **NEVER read the `.env` file** - It contains sensitive credentials (Neo4j passwords, API keys). Use environment variables that are already loaded.
+
+## Checks
+
+- `uv run main.py check` must pass before every commit.
+- Never weaken a check to pass it: no new suppression, skip, xfail, lowered threshold,
+  removed rule or deleted test without the user's approval. Suppressions are per line,
+  with a reason in the same comment.
+
+## Tests (TDD, mandatory)
+
+1. Write the test. Run it and **read the failure output**: it must fail for the expected reason.
+2. Write the minimum code. Run the test green.
+3. Refactor without changing the test.
+
+Exceptions: pure styling, refactors already covered by tests.
+
+- Test behavior through public entry points (store, HTTP API).
+- Use real files in a temp dir and factories with minimal valid notes.
+- Unit tests only for parsers.
+- A test that breaks on an internal rename with no visible change is a bad test.
+- No assertions on calls of internal helpers. No shared state between tests.
+
+## Comments
+
+- At most one per ~50 new lines, two lines each. These are limits, not targets. Zero is normal.
+- Delete test: cover the comment. If the code says the same, delete it.
+- Forbidden: comments that narrate code, docstrings that repeat types.
+
+## Commits and docs
+
+- Self-review the diff (`jj diff`) before you report done.
+- Never push without explicit permission, each time.
+- Docs, ADRs and the skill change in the same commit as the behavior they describe.
 
 ## Python Code Standards
 
