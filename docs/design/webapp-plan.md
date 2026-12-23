@@ -58,26 +58,26 @@ Done when: format check, lint, mypy and pytest pass.
 
 ### 0.2 One command, everywhere — `chore: check targets, CI, commit gate`
 
-- [ ] `main.py` targets: `format`, `format-check`, `lint`, `typecheck`, `test`,
+- [x] `main.py` targets: `format`, `format-check`, `lint`, `typecheck`, `test`,
       `validate`, `fix` (format + lint fix), and `check` = all checks in order, stop on
       the first failure, print which target failed. Later phases add web targets to
       `check`.
-- [ ] Tests that enumerate repo files:
-  - [ ] every relative link in a tracked `*.md` file points to an existing file.
-  - [ ] every `noqa` / `type: ignore` has a reason in the same comment (choose a format
+- [x] Tests that enumerate repo files:
+  - [x] every relative link in a tracked `*.md` file points to an existing file.
+  - [x] every `noqa` / `type: ignore` has a reason in the same comment (choose a format
         that ruff and mypy still parse; prove it with a sample).
-- [ ] `.github/workflows/check.yml`: on push and pull request; `uv sync --locked`; one
+- [x] `.github/workflows/check.yml`: on push and pull request; `uv sync --locked`; one
       job per target (`format-check`, `lint`, `typecheck`, `test`, `validate`), each
       `uv run main.py <target>`.
-- [ ] `.github/dependabot.yml`: ecosystems `uv` and `github-actions` (Phase 2 adds `npm`),
+- [x] `.github/dependabot.yml`: ecosystems `uv` and `github-actions` (Phase 2 adds `npm`),
       daily, one group for all dependencies, cooldown 7 days. Every ignore or pin has a
       comment with the blocking issue.
-- [ ] `.claude/hooks/check-before-commit.sh`: reads the hook JSON from stdin; if the Bash
+- [x] `.claude/hooks/check-before-commit.sh`: reads the hook JSON from stdin; if the Bash
       command starts with `jj commit` or `jj squash`, runs `uv run main.py check`; on
       failure prints the output to stderr and exits 2 (blocks the commit).
-- [ ] Remove `.claude/settings.json` from `.gitignore`. Register the hook in it as
+- [x] Remove `.claude/settings.json` from `.gitignore`. Register the hook in it as
       `PreToolUse` (matcher `Bash`) and commit the file.
-- [ ] `docs/development.md` "Checks" section: the targets, and how to run one test
+- [x] `docs/development.md` "Checks" section: the targets, and how to run one test
       (`uv run pytest tests/test_x.py`, `::test_name`, `-k name`).
 
 Done when: a deliberate lint error makes `check` fail and the hook block `jj commit`;

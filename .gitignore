@@ -1,7 +1,6 @@
 __pycache__
 .~lock.*#
 .env
-.claude/settings.json
 .coverage
 .mypy_cache/
 .pytest_cache/

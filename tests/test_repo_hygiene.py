@@ -1,0 +1,201 @@
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import tokenize
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+SUPPRESSION = re.compile(r"#\s*(noqa\b|type:\s*ignore\b)")
+SUPPRESSION_WITH_REASON = re.compile(
+    r"#\s*(noqa(:\s*[A-Z0-9, ]+?)?|type:\s*ignore(\[[a-z0-9\-, ]+\])?)\s+#\s*\S"
+)
+FILE_SUPPRESSION = re.compile(r"#\s*((ruff|flake8):\s*noqa\b|mypy:)")
+
+
+def repo_files(*patterns: str) -> list[Path]:
+    out = subprocess.run(
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard", *patterns],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    return [ROOT / line for line in out.splitlines() if (ROOT / line).exists()]
+
+
+def broken_links(md_file: Path) -> list[str]:
+    broken = []
+    in_fence = False
+    for line in md_file.read_text(encoding="utf-8").splitlines():
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+        if in_fence:
+            continue
+        for target in LINK.findall(line):
+            if re.match(r"[a-z][a-z0-9+.-]*:", target) or target.startswith("#"):
+                continue
+            path = target.split("#", 1)[0]
+            if not (md_file.parent / path).exists():
+                broken.append(target)
+    return broken
+
+
+def bad_suppressions(source: str) -> list[int]:
+    lines = []
+    for token in tokenize.generate_tokens(io.StringIO(source).readline):
+        if token.type != tokenize.COMMENT:
+            continue
+        if FILE_SUPPRESSION.search(token.string) or (
+            SUPPRESSION.search(token.string)
+            and not SUPPRESSION_WITH_REASON.search(token.string)
+        ):
+            lines.append(token.start[0])
+    return lines
+
+
+def test_markdown_links_point_to_existing_files() -> None:
+    broken = [
+        f"{f.relative_to(ROOT)}: {target}"
+        for f in repo_files("*.md")
+        for target in broken_links(f)
+    ]
+    assert broken == []
+
+
+def test_broken_link_is_detected(tmp_path: Path) -> None:
+    doc = tmp_path / "doc.md"
+    doc.write_text("[ok](doc.md#a) [web](https://x.org) [bad](missing.md#b)\n")
+    assert broken_links(doc) == ["missing.md#b"]
+
+
+def test_links_in_code_fences_are_ignored(tmp_path: Path) -> None:
+    doc = tmp_path / "doc.md"
+    doc.write_text("```\n[bad](missing.md)\n```\n")
+    assert broken_links(doc) == []
+
+
+def test_suppressions_are_per_line_with_a_reason() -> None:
+    missing = [
+        f"{f.relative_to(ROOT)}:{n}"
+        for f in repo_files("*.py")
+        for n in bad_suppressions(f.read_text(encoding="utf-8"))
+    ]
+    assert missing == []
+
+
+@pytest.mark.parametrize(
+    "comment",
+    [
+        "# noqa",
+        "# noqa: F401",
+        "# type: ignore",
+        "# type: ignore[assignment]",
+        "# noqa: F401 -- reason",
+        "# noqa: F401  #",
+    ],
+)
+def test_suppression_without_reason_is_detected(comment: str) -> None:
+    assert bad_suppressions(f"x = 1  {comment}\n") == [1]
+
+
+@pytest.mark.parametrize(
+    "comment",
+    [
+        "# noqa: F401  # reason",
+        "# noqa: E501, F401  # reason",
+        "# noqa  # reason",
+        "# type: ignore[assignment]  # reason",
+        "# type: ignore  # reason",
+    ],
+)
+def test_suppression_with_reason_is_accepted(comment: str) -> None:
+    assert bad_suppressions(f"x = 1  {comment}\n") == []
+
+
+@pytest.mark.parametrize(
+    "comment",
+    [
+        "# ruff: noqa  # reason",
+        "# ruff: noqa: E501  # reason",
+        "# flake8: noqa  # reason",
+        "# mypy: ignore-errors  # reason",
+    ],
+)
+def test_file_level_suppression_is_detected(comment: str) -> None:
+    assert bad_suppressions(f"{comment}\nx = 1\n") == [1]
+
+
+def test_strings_mentioning_noqa_are_not_suppressions() -> None:
+    assert bad_suppressions('x = "# noqa"\n') == []
+
+
+def test_reason_format_is_understood_by_ruff_and_mypy(tmp_path: Path) -> None:
+    sample = tmp_path / "sample.py"
+    sample.write_text(
+        "import os  # noqa: F401  # reason\n"
+        'x: int = "a"  # type: ignore[assignment]  # reason\n'
+    )
+    ruff = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "ruff",
+            "check",
+            "--isolated",
+            "--select",
+            "F,RUF100",
+            str(sample),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    mypy = subprocess.run(
+        [sys.executable, "-m", "mypy", "--strict", "--no-incremental", str(sample)],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert (ruff.returncode, mypy.returncode) == (0, 0), ruff.stdout + mypy.stdout
+
+
+def run_commit_hook(tmp_path: Path, command: str) -> int:
+    (tmp_path / "main.py").write_text("import sys\nsys.exit(1)\n")
+    return subprocess.run(
+        [ROOT / ".claude" / "hooks" / "check-before-commit.sh"],
+        input=json.dumps({"tool_input": {"command": command}}),
+        env={**os.environ, "CLAUDE_PROJECT_DIR": str(tmp_path)},
+        capture_output=True,
+        text=True,
+        check=False,
+    ).returncode
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "jj commit -m x",
+        "jj squash",
+        "  jj squash --into wr",
+        "cd /repo && jj commit -m x",
+        "jj --no-pager -R . commit",
+        "git commit -m x",
+        "cd /repo && git -C . commit --amend",
+    ],
+)
+def test_commit_hook_blocks_commit_when_check_fails(
+    tmp_path: Path, command: str
+) -> None:
+    assert run_commit_hook(tmp_path, command) == 2
+
+
+@pytest.mark.parametrize("command", ["jj log", "jj new", "git status", "git log"])
+def test_commit_hook_ignores_other_commands(tmp_path: Path, command: str) -> None:
+    assert run_commit_hook(tmp_path, command) == 0

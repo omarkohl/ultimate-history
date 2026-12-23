@@ -2,6 +2,16 @@
 import subprocess
 import sys
 
+COMMANDS = {
+    "format": "uv run ruff format",
+    "format-check": "uv run ruff format --check",
+    "lint": "uv run ruff check",
+    "typecheck": "uv run mypy",
+    "test": "uv run pytest",
+    "validate": "uv run main.py validate",
+}
+CHECK_ORDER = ["format-check", "lint", "typecheck", "test", "validate"]
+
 
 def run(cmd: str) -> None:
     """Run a shell command and exit if it fails."""
@@ -26,6 +36,22 @@ def validate() -> None:
     run(f"uv run python tools/validate_format.py {args}")
     run(f"uv run python tools/validate_references.py {args}")
     run(f"uv run python tools/validate_images.py {args}")
+
+
+def check() -> None:
+    """Run all checks; stop at the first failure."""
+    for target in CHECK_ORDER:
+        print(f"==> {target}", flush=True)
+        result = subprocess.run(COMMANDS[target], shell=True, check=False)
+        if result.returncode != 0:
+            print(f"check failed: {target}")
+            sys.exit(result.returncode)
+
+
+def fix() -> None:
+    """Format and fix lint errors."""
+    run("uv run ruff format")
+    run("uv run ruff check --fix")
 
 
 def list_relationships() -> None:
@@ -56,6 +82,10 @@ def main() -> None:
         print("  anki-to-source      Import Anki changes back to source")
         print("  validate            Validate references in CSV files")
         print("                      Use --auto-fix to automatically apply fixes")
+        print("  format, format-check, lint, typecheck, test")
+        print("                      Single checks")
+        print("  check               Run all checks, stop at the first failure")
+        print("  fix                 Format and fix lint errors")
         print("  list-relationships  List relationships between notes")
         print("                      Use --sort asc/desc, --search <term>, --limit <n>")
         print("  bump-version        Bump version in description.html")
@@ -68,9 +98,15 @@ def main() -> None:
         "source-to-anki": source_to_anki,
         "anki-to-source": anki_to_source,
         "validate": validate,
+        "check": check,
+        "fix": fix,
         "list-relationships": list_relationships,
         "bump-version": bump_version,
     }
+
+    if command in COMMANDS and command != "validate":
+        run(COMMANDS[command])
+        return
 
     if command not in commands:
         print(f"Unknown command: {command}")

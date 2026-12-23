@@ -30,6 +30,29 @@ uv run main.py list-relationships --sort asc --limit 10  # Show least connected
 uv run main.py list-relationships --search "Napoleon"   # Filter by search term
 ```
 
+## Checks
+
+```bash
+uv run main.py check         # all checks, stops at the first failure
+uv run main.py fix           # format + lint fix
+uv run main.py format-check  # or: format, lint, typecheck, test, validate
+```
+
+CI runs each target as its own job. A Claude Code hook
+(`.claude/hooks/check-before-commit.sh`) runs `check` before `git commit`, `jj commit` and
+`jj squash`.
+
+Run one test:
+
+```bash
+uv run pytest tests/test_x.py
+uv run pytest tests/test_x.py::test_name
+uv run pytest -k name
+```
+
+Suppressions are per line, with a reason in the same comment (no `# ruff: noqa`, `# mypy:`):
+`# noqa: E501  # reason`, `# type: ignore[code]  # reason`.
+
 ## Releasing a New Version
 
 1. Bump the version:
