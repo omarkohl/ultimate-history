@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 NoteType = Literal["person", "event", "qa", "cloze"]
-MAX_IN_ANKI = 5
+MAX_IMPORTANT = 5
 
 
 @dataclass(frozen=True)
@@ -35,7 +35,7 @@ class Relation:
     source: str
     target: str
     description: str = ""
-    in_anki: bool = False
+    important: bool = False
     one_way: bool = False
 
 
@@ -76,7 +76,7 @@ def note_version(note: Note, outgoing: Iterable[Relation]) -> str:
     """Hash of the note's content; targets are GUIDs, so target renames do not count."""
     payload = {
         "note": {**note.__dict__, "tags": sorted(note.tags)},
-        "relations": sorted([r.target, r.description, r.in_anki] for r in outgoing),
+        "relations": sorted([r.target, r.description, r.important] for r in outgoing),
     }
     blob = json.dumps(payload, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(blob.encode()).hexdigest()[:16]

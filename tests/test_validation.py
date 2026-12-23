@@ -32,8 +32,8 @@ def test_more_than_five_in_anki_relations_per_type() -> None:
     notes = [person(f"t{i}", f"T{i}") for i in range(6)]
     rels = tuple(Relation("p1", f"t{i}", "", True) for i in range(6))
     ds = dataset(person("p1", "A"), *notes, relations=rels)
-    assert codes(validate(ds, [])) == {"too_many_in_anki"}
-    extra = tuple(replace(r, in_anki=r.target != "t5") for r in rels)
+    assert codes(validate(ds, [])) == {"too_many_important"}
+    extra = tuple(replace(r, important=r.target != "t5") for r in rels)
     assert validate(replace(ds, relations=extra), []) == []
 
 

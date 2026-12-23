@@ -44,7 +44,7 @@ function rel(source: string, target: string, over: Partial<Relation> = {}) {
     target_guid: target,
     target_title: target,
     description: "",
-    in_anki: false,
+    important: false,
     one_way: false,
     ...over,
   };
@@ -64,8 +64,8 @@ describe("relationGroups", () => {
   it("splits outgoing by flag and counts slots per target type", () => {
     const groups = relationGroups(
       [
-        rel("s", "p1", { in_anki: true }),
-        rel("s", "e1", { in_anki: true }),
+        rel("s", "p1", { important: true }),
+        rel("s", "e1", { important: true }),
         rel("s", "p2"),
         rel("p2", "s"),
       ],
@@ -73,22 +73,22 @@ describe("relationGroups", () => {
       "s",
     );
 
-    expect(groups.inAnki.map((r) => r.target_guid)).toEqual(["p1", "e1"]);
+    expect(groups.important.map((r) => r.target_guid)).toEqual(["p1", "e1"]);
     expect(groups.other.map((r) => r.target_guid)).toEqual(["p2"]);
     expect(groups.incoming.map((r) => r.source_guid)).toEqual(["p2"]);
-    expect(groups.heading).toBe("In Anki (1/5 persons, 1/5 events)");
+    expect(groups.heading).toBe("Important (1/5 persons, 1/5 events)");
   });
 
   it("hints at free slots only when candidates could fill them", () => {
     const some = relationGroups(
-      [rel("s", "p1", { in_anki: true }), rel("s", "p2")],
+      [rel("s", "p1", { important: true }), rel("s", "p2")],
       byGuid(notes),
       "s",
     );
-    expect(some.hint).toBe("9 free Anki slots, 1 candidate");
+    expect(some.hint).toBe("9 free stars, 1 candidate");
 
     const none = relationGroups(
-      [rel("s", "p1", { in_anki: true })],
+      [rel("s", "p1", { important: true })],
       byGuid(notes),
       "s",
     );
@@ -98,7 +98,7 @@ describe("relationGroups", () => {
   it("does not count a candidate whose type has no free slot", () => {
     const people = Array.from({ length: 6 }, (_, i) => note(`q${String(i)}`));
     const relations = [
-      ...people.slice(0, 5).map((p) => rel("s", p.guid, { in_anki: true })),
+      ...people.slice(0, 5).map((p) => rel("s", p.guid, { important: true })),
       rel("s", "q5"),
       rel("s", "e1"),
     ];
@@ -107,7 +107,7 @@ describe("relationGroups", () => {
       byGuid([...notes, ...people]),
       "s",
     );
-    expect(groups.hint).toBe("5 free Anki slots, 1 candidate");
+    expect(groups.hint).toBe("5 free stars, 1 candidate");
   });
 });
 
@@ -180,9 +180,9 @@ describe("choiceProblem", () => {
 });
 
 describe("addNotice", () => {
-  it("tells when the new relation is not in Anki", () => {
-    expect(addNotice([rel("a", "b", { in_anki: true })], "b")).toBeNull();
-    expect(addNotice([rel("a", "b")], "b")).toMatch(/Other.*no free Anki slot/);
+  it("tells when the new relation is not important", () => {
+    expect(addNotice([rel("a", "b", { important: true })], "b")).toBeNull();
+    expect(addNotice([rel("a", "b")], "b")).toMatch(/Other.*no free star/);
     expect(addNotice([], "b")).toBeNull();
   });
 });

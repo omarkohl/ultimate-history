@@ -5,7 +5,7 @@ from typing import Annotated, Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from uh.codec import source_label
-from uh.model import MAX_IN_ANKI, Dataset, Note, NoteType, Relation, note_id
+from uh.model import MAX_IMPORTANT, Dataset, Note, NoteType, Relation, note_id
 from uh.validation import IMAGE_EXTENSIONS, extension_of, image_name, validate_data
 
 COMMON_FIELDS = ("notes", "source_license")
@@ -120,7 +120,7 @@ class SetRelation(BaseModel):
     source: NoteRef
     target: NoteRef
     description: str
-    in_anki: bool | None = None
+    important: bool | None = None
     one_way: bool | None = None
     reverse_description: str | None = None
 
@@ -287,9 +287,9 @@ class _Run:
         used = sum(
             1
             for (s, t), r in self.rels.items()
-            if s == source and r.in_anki and self.notes[t].type == kind and t != skip
+            if s == source and r.important and self.notes[t].type == kind and t != skip
         )
-        return MAX_IN_ANKI - used
+        return MAX_IMPORTANT - used
 
     def run(self, op: Op) -> None:
         match op:
@@ -359,7 +359,7 @@ class _Run:
         if source is None or target is None:
             return
         ok = self.put_relation(
-            source, target, op.description, op.in_anki, ("target", "in_anki")
+            source, target, op.description, op.important, ("target", "important")
         )
         if ok and op.one_way is not None:
             rel = self.rels[(source, target)]
@@ -384,7 +384,7 @@ class _Run:
         source: str,
         target: str,
         description: str,
-        in_anki: bool | None,
+        important: bool | None,
         fields: tuple[str, str],
     ) -> bool:
         kind = self.notes[target].type
@@ -402,16 +402,16 @@ class _Run:
             return False
         existing = self.rels.get((source, target))
         free = self.free_slots(source, kind, skip=target) > 0
-        if in_anki is None:
-            in_anki = existing.in_anki if existing else free
-        if in_anki and not free:
+        if important is None:
+            important = existing.important if existing else free
+        if important and not free:
             name = source_label(self.notes[source])
-            msg = f"{name} already has {MAX_IN_ANKI} in_anki {kind} relations"
+            msg = f"{name} already has {MAX_IMPORTANT} important {kind} relations"
             self.fail(fields[1], "no_free_slot", msg, source)
             return False
         one_way = existing.one_way if existing else False
         self.rels[(source, target)] = Relation(
-            source, target, description, in_anki, one_way
+            source, target, description, important, one_way
         )
         back = self.rels.get((target, source))
         if back and back.one_way:
@@ -619,7 +619,7 @@ def _inverse(
         elif note.guid in uploaded and after.note(note.guid) is not None:
             ops.append(RemovePicture(op="remove_picture", note=NoteRef(guid=note.guid)))
     restore = [r for k, r in old_rels.items() if new_rels.get(k) != r]
-    restore.sort(key=lambda r: r.in_anki)
+    restore.sort(key=lambda r: r.important)
     for r in restore:
         ops.append(
             SetRelation(
@@ -627,7 +627,7 @@ def _inverse(
                 source=NoteRef(guid=r.source),
                 target=NoteRef(guid=r.target),
                 description=r.description,
-                in_anki=r.in_anki,
+                important=r.important,
                 one_way=r.one_way,
             )
         )

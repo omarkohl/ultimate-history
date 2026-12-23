@@ -29,7 +29,7 @@ from uh.dates import year_of
 from uh.index import QueryError
 from uh.middleware import SecurityMiddleware, error_body
 from uh.model import (
-    MAX_IN_ANKI,
+    MAX_IMPORTANT,
     Dataset,
     Note,
     NoteType,
@@ -76,7 +76,7 @@ class RelationOut(BaseModel):
     target_guid: str
     target_title: str
     description: str
-    in_anki: bool
+    important: bool
     one_way: bool
 
 
@@ -246,7 +246,7 @@ class RelationIn(BaseModel):
             "examples": [
                 {
                     "description": "why the target matters to the source",
-                    "in_anki": True,
+                    "important": True,
                     "reverse_description": "optional, creates the other direction",
                 }
             ]
@@ -254,7 +254,7 @@ class RelationIn(BaseModel):
     )
 
     description: str
-    in_anki: bool | None = None
+    important: bool | None = None
     one_way: bool | None = None
     reverse_description: str | None = None
 
@@ -313,7 +313,7 @@ def relation_out(ds: Dataset, r: Relation) -> RelationOut:
         target_guid=r.target,
         target_title=title_of(target) if target else "",
         description=r.description,
-        in_anki=r.in_anki,
+        important=r.important,
         one_way=r.one_way,
     )
 
@@ -397,15 +397,15 @@ def free_slots(ds: Dataset) -> list[FreeSlotsOut]:
                 for r in ds.outgoing(n.guid)
                 if (t := ds.note(r.target)) and t.type == kind
             ]
-            used = sum(1 for r in of_kind if r.in_anki)
+            used = sum(1 for r in of_kind if r.important)
             extra = len(of_kind) - used
-            if used < MAX_IN_ANKI and extra > 0:
+            if used < MAX_IMPORTANT and extra > 0:
                 out.append(
                     FreeSlotsOut(
                         id=note_id(n.guid),
                         guid=n.guid,
                         kind=kind,
-                        free=MAX_IN_ANKI - used,
+                        free=MAX_IMPORTANT - used,
                         extra_relations=extra,
                     )
                 )

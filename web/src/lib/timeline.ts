@@ -23,7 +23,7 @@ export interface TimelineItem {
 
 export interface Link {
   guid: string;
-  inAnki: boolean;
+  important: boolean;
   oneWay: boolean;
 }
 
@@ -69,13 +69,13 @@ function buildLinks(
     const back = kept.get(JSON.stringify([r.target_guid, r.source_guid]));
     add(r.source_guid, {
       guid: r.target_guid,
-      inAnki: r.in_anki || back?.in_anki === true,
+      important: r.important || back?.important === true,
       oneWay: !back,
     });
     if (!back) {
       add(r.target_guid, {
         guid: r.source_guid,
-        inAnki: r.in_anki,
+        important: r.important,
         oneWay: true,
       });
     }

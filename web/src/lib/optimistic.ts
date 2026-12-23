@@ -33,7 +33,7 @@ function setRelation(
     (r) => r.source_guid === op.source.guid && r.target_guid === op.target.guid,
   );
   const needsServer =
-    op.reverse_description != null || (op.in_anki == null && !old);
+    op.reverse_description != null || (op.important == null && !old);
   if (!source || !target || needsServer) {
     return snapshot;
   }
@@ -47,7 +47,7 @@ function setRelation(
     target_guid: target.guid,
     target_title: titleOf(target),
     description: op.description,
-    in_anki: op.in_anki ?? old?.in_anki ?? false,
+    important: op.important ?? old?.important ?? false,
     one_way: op.one_way ?? old?.one_way ?? false,
   };
   return {

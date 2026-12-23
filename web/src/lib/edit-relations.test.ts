@@ -52,7 +52,7 @@ function server(initial: Relation[] = [], limit = 5) {
     s: string,
     t: string,
     description: string,
-    inAnki: boolean | null | undefined,
+    important: boolean | null | undefined,
   ) => {
     const old = relations.find(
       (r) => r.source_guid === s && r.target_guid === t,
@@ -60,14 +60,14 @@ function server(initial: Relation[] = [], limit = 5) {
     const used = relations.filter(
       (r) =>
         r.source_guid === s &&
-        r.in_anki &&
+        r.important &&
         r !== old &&
         typeOf(r.target_guid) === typeOf(t),
     ).length;
-    const want = inAnki ?? old?.in_anki ?? used < limit;
+    const want = important ?? old?.important ?? used < limit;
     if (want && used >= limit) {
       throw new ApiError(422, [
-        { op: 0, field: "in_anki", code: "no_free_slot", message: "full" },
+        { op: 0, field: "important", code: "no_free_slot", message: "full" },
       ]);
     }
     const next = {
@@ -78,7 +78,7 @@ function server(initial: Relation[] = [], limit = 5) {
       target_guid: t,
       target_title: t,
       description,
-      in_anki: want,
+      important: want,
       one_way: false,
     };
     relations = [...relations.filter((r) => r !== old), next];
@@ -113,7 +113,7 @@ function server(initial: Relation[] = [], limit = 5) {
         } else if (op.op === "set_relation") {
           const s = op.source.guid ?? "";
           const t = op.target.guid ?? "";
-          put(s, t, op.description, op.in_anki);
+          put(s, t, op.description, op.important);
           if (op.reverse_description != null) {
             put(t, s, op.reverse_description, undefined);
           }
@@ -148,27 +148,27 @@ const link = (over: Partial<Relation>): Relation => ({
   target_guid: "b",
   target_title: "b",
   description: "",
-  in_anki: false,
+  important: false,
   one_way: false,
   ...over,
 });
 
 describe("relation actions", () => {
-  it("adds a relation in Anki when a slot is free", async () => {
+  it("marks a new relation as important when a star is free", async () => {
     const { s, actions } = await setup();
     const outcome = await actions.setRelation("a", "b", "friend", {});
     expect(outcome.ok).toBe(true);
     expect(s.relations()).toMatchObject([
-      { description: "friend", in_anki: true },
+      { description: "friend", important: true },
     ]);
   });
 
   it("toggles twice to the original state when pressed in quick succession", async () => {
-    const { s, actions } = await setup([link({ in_anki: true })]);
+    const { s, actions } = await setup([link({ important: true })]);
     const first = actions.toggleAnki("a", "b");
     const second = actions.toggleAnki("a", "b");
     await Promise.all([first, second]);
-    expect(s.relations()[0]?.in_anki).toBe(true);
+    expect(s.relations()[0]?.important).toBe(true);
     expect(s.seen).toHaveLength(2);
   });
 
@@ -181,8 +181,8 @@ describe("relation actions", () => {
     expect((await actions.markOneWay("a", "c", true)).ok).toBe(false);
   });
 
-  it("shows the server refusal when the Anki slots are full", async () => {
-    const { actions } = await setup([link({ in_anki: false })], 0);
+  it("shows the server refusal when all stars are used", async () => {
+    const { actions } = await setup([link({ important: false })], 0);
     const outcome = await actions.toggleAnki("a", "b");
     expect(outcome.ok).toBe(false);
     if (!outcome.ok) {
@@ -215,14 +215,14 @@ describe("relation actions", () => {
     ]);
   });
 
-  it("counts Anki slots per target type", async () => {
+  it("counts stars per target type", async () => {
     const { s, actions } = await setup([], 1);
     await actions.setRelation("a", "b", "", {});
     const event = await actions.setRelation("a", "e", "", {});
     const person = await actions.setRelation("a", "c", "", {});
-    expect(event.ok && event.result.relations[0]?.in_anki).toBe(true);
-    expect(person.ok && person.result.relations[0]?.in_anki).toBe(false);
-    expect(s.relations().filter((r) => r.in_anki)).toHaveLength(2);
+    expect(event.ok && event.result.relations[0]?.important).toBe(true);
+    expect(person.ok && person.result.relations[0]?.important).toBe(false);
+    expect(s.relations().filter((r) => r.important)).toHaveLength(2);
   });
 
   it("reports a toggle of a missing relation", async () => {

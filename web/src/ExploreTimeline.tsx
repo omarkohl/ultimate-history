@@ -154,7 +154,7 @@ function Edges({ source, items, related, tops, scale }: EdgeProps) {
         return [
           <path
             key={link.guid}
-            className={`${link.inAnki ? "in-anki" : ""} ${link.oneWay ? "one-way" : ""}`}
+            className={`${link.important ? "is-important" : ""} ${link.oneWay ? "one-way" : ""}`}
             d={`M${String(a.x)} ${String(a.y)} C${String(a.x)} ${String(mid)} ${String(b.x)} ${String(mid)} ${String(b.x)} ${String(b.y)}`}
           />,
         ];

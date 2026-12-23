@@ -146,7 +146,7 @@ def test_relation_endpoints(client: TestClient) -> None:
     )
     assert put.status_code == 200
     assert {
-        (r["source_guid"], r["target_guid"], r["in_anki"])
+        (r["source_guid"], r["target_guid"], r["important"])
         for r in put.json()["relations"]
     } == {
         ("p2", "e1", True),
@@ -588,7 +588,7 @@ def test_changeset_error_carries_the_guid_of_the_note(client: TestClient) -> Non
                     "source": {"guid": "p1"},
                     "target": {"guid": "p1"},
                     "description": "",
-                    "in_anki": True,
+                    "important": True,
                     "reverse_description": "x",
                 },
                 {

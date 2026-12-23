@@ -28,8 +28,8 @@ Replace Neo4j with a small web app in this repo:
   changesets with an `actor` and per-note versions.
 - **Agent interface:** HTTP API, discovered via `/openapi.json`.
 - **Frontend:** React + TypeScript SPA, keyboard-first. Node is required to run it.
-- **Relations:** unlimited. An `in_anki` flag selects max 5 per type for Anki.
-  Anki relations stay in the note CSV columns; others go to `src/data/relation_extra.csv`.
+- **Relations:** unlimited. An `important` flag selects max 5 per type for Anki.
+  Important relations stay in the note CSV columns; others go to `src/data/relation_extra.csv`.
   Relations use GUIDs internally, so renames propagate.
 - **brain-brew:** run as a subprocess (its CLI uses global state), only in "Sync".
 - **Graph views:** graphology as the client graph model, own SVG and HTML for rendering (the

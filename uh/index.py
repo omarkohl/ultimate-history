@@ -19,7 +19,7 @@ CREATE TABLE note (
     version TEXT
 );
 CREATE TABLE relation (
-    source_guid TEXT, target_guid TEXT, description TEXT, in_anki BOOLEAN,
+    source_guid TEXT, target_guid TEXT, description TEXT, important BOOLEAN,
     one_way BOOLEAN,
     PRIMARY KEY (source_guid, target_guid)
 );
@@ -99,7 +99,7 @@ class Index:
         self._db.executemany(
             "INSERT INTO relation VALUES (?,?,?,?,?)",
             [
-                (r.source, r.target, r.description, r.in_anki, r.one_way)
+                (r.source, r.target, r.description, r.important, r.one_way)
                 for r in dataset.relations
             ],
         )

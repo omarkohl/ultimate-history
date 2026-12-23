@@ -1,11 +1,11 @@
 import type { ApiErrorItem, Changeset, Note, NoteType, Relation } from "./api";
 import type { ApplyOutcome } from "./store";
 
-export const MAX_IN_ANKI = 5;
+export const MAX_IMPORTANT = 5;
 const TARGET_TYPES: NoteType[] = ["person", "event"];
 
 export interface RelationGroups {
-  inAnki: Relation[];
+  important: Relation[];
   other: Relation[];
   incoming: Relation[];
   heading: string;
@@ -22,11 +22,11 @@ export function relationGroups(
   guid: string,
 ): RelationGroups {
   const outgoing = relations.filter((r) => r.source_guid === guid);
-  const inAnki = outgoing.filter((r) => r.in_anki);
-  const other = outgoing.filter((r) => !r.in_anki);
+  const important = outgoing.filter((r) => r.important);
+  const other = outgoing.filter((r) => !r.important);
   const used = (type: NoteType) =>
-    inAnki.filter((r) => byGuid.get(r.target_guid)?.type === type).length;
-  const free = (type: NoteType) => MAX_IN_ANKI - used(type);
+    important.filter((r) => byGuid.get(r.target_guid)?.type === type).length;
+  const free = (type: NoteType) => MAX_IMPORTANT - used(type);
 
   const freeSlots = free("person") + free("event");
   const candidates = other.filter((r) => {
@@ -34,15 +34,15 @@ export function relationGroups(
     return type !== undefined && free(type) > 0;
   }).length;
   const slotCount = (type: NoteType, word: string) =>
-    `${String(used(type))}/${String(MAX_IN_ANKI)} ${word}`;
+    `${String(used(type))}/${String(MAX_IMPORTANT)} ${word}`;
   return {
-    inAnki,
+    important,
     other,
     incoming: relations.filter((r) => r.target_guid === guid),
-    heading: `In Anki (${slotCount("person", "persons")}, ${slotCount("event", "events")})`,
+    heading: `Important (${slotCount("person", "persons")}, ${slotCount("event", "events")})`,
     hint:
       freeSlots > 0 && candidates > 0
-        ? `${plural(freeSlots, "free Anki slot")}, ${plural(candidates, "candidate")}`
+        ? `${plural(freeSlots, "free star")}, ${plural(candidates, "candidate")}`
         : null,
   };
 }
@@ -98,7 +98,7 @@ export function setRelationChangeset(
   source: string,
   target: string,
   description: string,
-  options: { inAnki?: boolean; oneWay?: boolean; reverse?: string },
+  options: { important?: boolean; oneWay?: boolean; reverse?: string },
 ): Changeset {
   return changeset([
     {
@@ -106,7 +106,9 @@ export function setRelationChangeset(
       source: { guid: source },
       target: { guid: target },
       description,
-      ...(options.inAnki === undefined ? {} : { in_anki: options.inAnki }),
+      ...(options.important === undefined
+        ? {}
+        : { important: options.important }),
       ...(options.oneWay === undefined ? {} : { one_way: options.oneWay }),
       ...(options.reverse === undefined
         ? {}
@@ -120,7 +122,7 @@ export function toggleAnkiChangeset(relation: Relation): Changeset {
     relation.source_guid,
     relation.target_guid,
     relation.description,
-    { inAnki: !relation.in_anki },
+    { important: !relation.important },
   );
 }
 
@@ -165,8 +167,8 @@ export function addNotice(
   target: string,
 ): string | null {
   const added = relations.find((r) => r.target_guid === target);
-  return added && !added.in_anki
-    ? "Added to Other: no free Anki slot for this type."
+  return added && !added.important
+    ? "Added to Other: no free star for this type."
     : null;
 }
 

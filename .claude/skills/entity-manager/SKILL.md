@@ -31,21 +31,21 @@ curl -s "$API/api/notes?q=bismarck"      # id, guid, type, title, dates. Filters
 curl -s "$API/api/notes/<id>"            # all fields, version, outgoing + incoming relations
 curl -s "$API/api/notes/<id>/candidates" # related candidates by time overlap and shared tags
 curl -s "$API/api/tags"                  # valid tags with usage counts
-curl -s "$API/api/validate"              # all problems + notes with free Anki slots
+curl -s "$API/api/validate"              # all problems + notes with free stars
 ```
 
 `<id>` is the `id` of a search result (path parameter). JSON bodies use the `guid`. Ambiguous names are never guessed: pick the right result yourself.
 
-Read-only SQL for anything else. Tables: `note` (`guid`, `type`, `name`, `year_start`, `year_end`, ...), `relation` (`source_guid`, `target_guid`, `description`, `in_anki`, `one_way`), `note_tag` (`guid`, `tag`), `tag`.
+Read-only SQL for anything else. Tables: `note` (`guid`, `type`, `name`, `year_start`, `year_end`, ...), `relation` (`source_guid`, `target_guid`, `description`, `important`, `one_way`), `note_tag` (`guid`, `tag`), `tag`.
 
 ```bash
 curl -s $API/api/query -H 'Content-Type: application/json' -d '{"sql":
  "SELECT name, year_start FROM note WHERE type = '"'"'person'"'"' AND year_start BETWEEN 1789 AND 1815 ORDER BY year_start"}'
 curl -s $API/api/query -H 'Content-Type: application/json' -d '{"sql":
- "SELECT n.name, SUM(r.in_anki) AS in_anki, COUNT(*) AS total FROM note n JOIN relation r ON r.source_guid = n.guid GROUP BY n.guid HAVING total > in_anki"}'
+ "SELECT n.name, SUM(r.important) AS important, COUNT(*) AS total FROM note n JOIN relation r ON r.source_guid = n.guid GROUP BY n.guid HAVING total > important"}'
 ```
 
-The second query lists notes with relations that are not in Anki (curation).
+The second query lists notes with relations that are not important (curation).
 
 ## Writing: changesets
 
@@ -75,7 +75,7 @@ sed -i 's/"dry_run": true/"dry_run": false/' "$TMPDIR/cs.json"
 curl -s $API/api/changesets -H 'Content-Type: application/json' -d @"$TMPDIR/cs.json"   # real
 ```
 
-The result has `created` (new GUIDs by `ref`), `relations` (with the `in_anki` of each), `versions` and `inverse` (ops that undo the changeset).
+The result has `created` (new GUIDs by `ref`), `relations` (with the `important` of each), `versions` and `inverse` (ops that undo the changeset).
 
 Fields: person `name`, `known_for`, `date_start`, `date_end`, `notes`, `source_license`. Event `name`, `summary`, `date_start`, `date_end`, `notes`, `source_license`. QA `question`, `answer`, `notes`, `source_license`. Cloze `text`, `notes`, `source_license`. `tags` is the full list. `update_note` and `delete_note` need the `version` (missing: `version_required`). `update_note` takes the `version` from the note you read, partial `fields`, and `tags` that replaces the whole list.
 
@@ -83,7 +83,7 @@ Fields: person `name`, `known_for`, `date_start`, `date_end`, `notes`, `source_l
 
 Every error has the shape `{"errors": [{"op": 0, "field": "tags", "code": "...", "message": "..."}]}`; `op` is the index in `ops`; `guid` (only when present) is the note the error is about, while `message` names it as `Name (dates)`. Fix all of them and dry run again.
 
-- `422`: validation error (missing Region/Period tag, duplicate name, bad date, bad cloze, 6th `in_anki` relation, ...). Nothing was written. `ambiguous_name`: an undated name with `:`, `–` or a number in parentheses; add the date. `ambiguous_description`: the target has no date and the description has `(1815):`; rephrase it.
+- `422`: validation error (missing Region/Period tag, duplicate name, bad date, bad cloze, 6th `important` relation, ...). Nothing was written. `ambiguous_name`: an undated name with `:`, `–` or a number in parentheses; add the date. `ambiguous_description`: the target has no date and the description has `(1815):`; rephrase it.
 - `409 version_conflict`: the note changed since you read it (the human may edit in the UI). Read the note again, re-apply your change to the new state, retry. Never copy the new version in blindly.
 - `422 has_reverse`: `one_way` on a relation that has a reverse.
 - `409 has_incoming_relations`: other notes link to the note you delete. Delete those relations first, or use `"force": true` only if the user wants the notes unlinked.
@@ -108,9 +108,9 @@ Good:
 
 Reason: tags from the vocabulary and real dates, so the dry run passes.
 
-### Curation with `in_anki`
+### Curation with `important`
 
-A relation can be stored without being shown in Anki. A new relation gets `"in_anki": true` if the source has a free slot (max 5 persons + 5 events), else false. Set `in_anki` on `set_relation` to choose; `true` on a full note is an error. Deleting an `in_anki` relation does not promote another one: check `GET /api/validate` for notes with free slots and promote with `set_relation` (same description, `"in_anki": true`).
+Important relations (max 5 persons + 5 events per note) are shown on the Anki card; all others are only stored. A new relation gets `"important": true` if the source has a free slot, else false. Set `important` on `set_relation` to choose; `true` on a full note is an error. Deleting an `important` relation does not promote another one: check `GET /api/validate` for notes with free slots and promote with `set_relation` (same description, `"important": true`).
 
 ## Review
 
@@ -293,11 +293,11 @@ Relationships should be:
 
 ### When to Add Reverse Relationships
 
-**General rule: every relation has both directions (A → B and B → A), each with its own description.** Storage has no limit. Only Anki has one: at most 5 related people and 5 related events per note (`in_anki`). So do not leave a reverse out because it is less important; store it with `"in_anki": false`.
+**General rule: every relation has both directions (A → B and B → A), each with its own description.** Storage has no limit. Only the important ones have a limit, because they go on the Anki card: at most 5 related people and 5 related events per note (`important`). So do not leave a reverse out because it is less important; store it with `"important": false`.
 
 **Example of asymmetric significance:**
-- Franz Ferdinand -> his assassination: "was killed in this event that triggered World War I". The defining event of his life: `in_anki`.
-- World War I -> the assassination: a real fact about the war, but Verdun and Versailles matter more. Store it, `in_anki` only if a slot is free.
+- Franz Ferdinand -> his assassination: "was killed in this event that triggered World War I". The defining event of his life: `important`.
+- World War I -> the assassination: a real fact about the war, but other events can matter more. Compare it with the other relations of the war before you mark it as `important`.
 
 **Exception: one-way on purpose.** Skip the reverse when B is only the background of A, so that the reverse says nothing about B. Tests: "Would a good article about B mention A?" and "Can I write the description without 'also happened during'?" Two times no: mark it with `"one_way": true` on `set_relation` (A → B). It is then no longer listed as missing. Examples: Congress of Angostura → Victorian Era ("contemporary period"), Haydn → Age of Enlightenment (cultural climate). A later reverse relation removes the mark. QA and cloze cannot be targets, so they need no mark.
 

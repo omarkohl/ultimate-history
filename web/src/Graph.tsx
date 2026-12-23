@@ -48,7 +48,7 @@ export function Graph({ guid, graph }: Props) {
   const placed = [...layout.left, ...layout.right];
   const shown = neighbors.find((n) => n.guid === selected);
   const mark = (n: Neighbor) =>
-    `${n.inAnki ? " in-anki" : ""}${n.guid === selected ? " is-selected" : ""}`;
+    `${n.important ? " is-important" : ""}${n.guid === selected ? " is-selected" : ""}`;
 
   return (
     <div

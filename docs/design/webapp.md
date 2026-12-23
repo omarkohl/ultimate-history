@@ -178,7 +178,7 @@ note(
   version TEXT                     -- content hash, see §6
 )
 relation(source_guid, target_guid, description,   -- description may be empty
-         in_anki BOOLEAN,         -- selected for the Anki note (max 5 per type)
+         important BOOLEAN,         -- selected for the Anki note (max 5 per type)
          one_way BOOLEAN,         -- no reverse relation is needed (§5.1)
          PRIMARY KEY (source_guid, target_guid))
 note_tag(guid, tag)
@@ -199,7 +199,7 @@ tag(name PRIMARY KEY, description) -- vocabulary, from src/data/tags.csv
   without an estimated day or month. No "A or B" format: one field is one answer, so the less supported
   date goes into `notes`.
 - **Validation in the domain** (rejects the changeset): max 5 person + 5 event relations
-  with `in_anki` (no limit on others),
+  with `important` (no limit on others),
   no self-relation, target exists and has the right type, ≥1 Region and ≥1 Period tag,
   no tag twice, tags in the vocabulary (`tag` table), valid cloze syntax, a name (QA: question), no duplicate name, `known for`
   or `summary` (as `validate_format.py`), no leading/trailing whitespace, valid dates, no end before
@@ -222,16 +222,17 @@ tag(name PRIMARY KEY, description) -- vocabulary, from src/data/tags.csv
   `uh/validation.py`) in the same write, deletes the replaced file, and renames the file
   when the person is renamed. Allowed uploads: jpg, jpeg, png.
 
-### 5.1 Unlimited relations, 5 in Anki
+### 5.1 Unlimited relations, 5 important ones on the card
 
 The data stores any number of relations, for all note types (person, event, QA, cloze).
-Each relation has an `in_anki` flag. Max 5 person and 5 event relations per note can have
-it. Only those go into the Anki note.
+Each relation has an `important` flag (a star in the UI). Max 5 person and 5 event relations per
+note can have it. Exactly those go into the Anki note. The name says what the curator decides;
+the Anki note is the result.
 
 Storage in git:
 
 - **Decision:** the existing `related person 1–5` / `related event 1–5` columns hold
-  the `in_anki` relations, as today. A new file `src/data/relation_extra.csv` holds all
+  the `important` relations, as today. A new file `src/data/relation_extra.csv` holds all
   other relations. brain-brew does not read it (the recipe lists files explicitly).
 - Columns of `relation_extra.csv`: `source guid`, `source`, `target`, `description`.
   - `source guid` identifies the source. It is needed because QA and cloze notes have no
@@ -244,25 +245,25 @@ Storage in git:
   - Rows sorted by `source` (case-insensitive), then `target`.
   - A relation in both a column and the extra file, or a row whose source does not exist
     (for example deleted in Anki), is a load error.
-  - "Move to Anki" = move a row from the extra file to a column. The app does this.
-- Rejected: one `relation.csv` with all relations and an `in_anki` column, with the note
+  - "Mark as important" = move a row from the extra file to a column. The app does this.
+- Rejected: one `relation.csv` with all relations and an `important` column, with the note
   columns generated from it. Cleaner model, but contributors then see relations in two
   places, and an edit in the note columns conflicts with the relation file.
 
 Behavior:
 
-- A new relation gets `in_anki = true` if a slot is free, else `false`. `in_anki = true`
+- A new relation gets `important = true` if a slot is free, else `false`. `important = true`
   on a full note is an error. The API response and the UI say which.
-- Removing an `in_anki` relation does not promote another one automatically. The UI shows
-  "2 free Anki slots, 4 candidates".
-- Reverse relations: each direction has its own `in_anki` flag. The rule is: store both directions and
-  select only the important ones for Anki.
+- Removing an `important` relation does not promote another one automatically. The UI shows
+  "2 free stars, 4 candidates".
+- Reverse relations: each direction has its own `important` flag. The rule is: store both directions and
+  star only the important ones.
 - **One-way on purpose:** sometimes the target is only background ("contemporary period") and a reverse
   would say nothing about it. `one_way` marks these relations, so the data gaps do not list them. A
   reverse relation removes the mark. The marks are in `src/data/relation_one_way.csv` (`source guid`,
   `source`, `target guid`, `target`; the names are labels for humans), because the relation cells are
   card text. brain-brew does not read the file. A mark without its relation is dropped on load.
-- Validation report lists notes with free Anki slots and extra relations available (a
+- Validation report lists notes with free stars and extra relations available (a
   curation to-do list).
 
 ## 6. API (for agents and the UI)
@@ -289,7 +290,7 @@ GET    /api/notes/{id}/candidates        related candidates by time overlap + ta
 POST   /api/notes                        create (wraps a changeset)
 PATCH  /api/notes/{id}                   update fields, needs "version"
 DELETE /api/notes/{id}                   409 if incoming relations exist, ?force=true
-PUT    /api/notes/{id}/relations/{target_id}   {description, in_anki?, one_way?}, create or replace
+PUT    /api/notes/{id}/relations/{target_id}   {description, important?, one_way?}, create or replace
 DELETE /api/notes/{id}/relations/{target_id}
 POST   /api/changesets                   {actor?, ops: [...], dry_run} → result or all errors
 POST   /api/uploads                      multipart image → {upload_id}
@@ -315,7 +316,7 @@ earlier in the same changeset (`create_note` takes an optional `ref`).
 | `create_note` | `ref?`, `type`, `fields`, `tags` → returns the new `guid` |
 | `update_note` | `note`, `version`, `fields?` (partial), `tags?` (full list) |
 | `delete_note` | `note`, `version`, `force?` (also deletes incoming relations) |
-| `set_relation` | `source`, `target`, `description`, `in_anki?`, `one_way?`, `reverse_description?` |
+| `set_relation` | `source`, `target`, `description`, `important?`, `one_way?`, `reverse_description?` |
 | `delete_relation` | `source`, `target` |
 | `set_picture` | `note`, `upload_id`, `alt?` |
 | `remove_picture` | `note` |
@@ -329,7 +330,7 @@ Agent-oriented properties:
   nothing.
 - **Error responses** use one shape (`{errors: [{op, field, code, message, guid?}]}`, `guid` is the note concerned, `message` names it), so agents
   can fix and retry.
-- **Result** of a changeset: new GUIDs by `ref`, `in_anki` of each relation, new versions,
+- **Result** of a changeset: new GUIDs by `ref`, `important` of each relation, new versions,
   and the `inverse` ops (for undo).
 - **Read-only SQL** replaces ad-hoc Cypher. Agents write good SQL. Recursive CTEs cover
   graph walks at this scale. Enforced with `sqlite3` `set_authorizer` (read and function
@@ -346,7 +347,7 @@ Agent-oriented properties:
   Path params are therefore the note `id` = GUID in base64url without padding. Every
   note response has `guid` and `id`. JSON bodies use the plain GUID.
 - **Reverse relations:** `reverse_description` on `set_relation` also creates or replaces
-  B→A in the same changeset. Both Anki slot limits are checked.
+  B→A in the same changeset. Both limits of important relations are checked.
 
 ## 7. UI (v1, minimal)
 
@@ -363,8 +364,8 @@ v1 features:
 - Command palette (`Ctrl+K`): fuzzy jump to any note, and all actions.
 - List per type with tag/text filter, sorted like the CSV.
 - Detail editor: inline field edit, raw HTML in a textarea with preview.
-- Relations editor: autocomplete target, edit description. Two groups: "In Anki (3/5 persons, 1/5 events)"
-  (the limit is per target type) and "Other". A star toggles `in_anki`; drag or `a` key moves between groups.
+- Relations editor: autocomplete target, edit description. Two groups: "Important (3/5 persons, 1/5 events)"
+  (the limit is per target type) and "Other". A star toggles `important`; drag or `a` key moves between groups.
   "Also add reverse" toggle with its own description field (prefilled if B→A exists).
   Incoming relations shown with a jump link and a "create reverse" action.
 - Picture: drop a file, choose a file, or paste (`Ctrl+V`) an image on a person.
@@ -386,7 +387,7 @@ Keyboard (all actions reachable without mouse; `?` shows the list):
 | `r` | add relation |
 | `g` | focus graph, arrows to move, `Enter` to open |
 | `n` | new note of current type |
-| `a` | toggle "in Anki" on focused relation |
+| `a` | mark the focused relation as important |
 | `u` | undo last change (inverse changeset) |
 | `v` | switch between the time axis and the editor |
 | `Ctrl+S` | sync |
@@ -431,7 +432,7 @@ text becomes unreadable. In our timeline a zoom stretches only the time, items a
 client graph model. To do before about 2,000 notes: render only the visible rows.
 
 **First user: the curator.** A click opens the editor. The view shows data gaps: notes without
-relations, missing reverse relations, free Anki slots, periods with few or no notes.
+relations, missing reverse relations, free stars, periods with few or no notes.
 
 The neighborhood graph used React Flow first. Its fixed top handles made all arrows start at the top,
 and two columns by date read better than a circle, so it is own code too (`hoodLayout`).
@@ -474,7 +475,7 @@ Decision and alternatives: [ADR 003](../adr/003-hosted-version.md). Operation:
    `relation_extra.csv`), validation, changesets, store with write-through, SQL index,
    HTTP API, Sync, new skill. Remove Neo4j.
    → Agent flow works. Neo4j gone.
-2. **UI v1.** Snapshot, list, editor, relations (in Anki / other, reverse), picture
+2. **UI v1.** Snapshot, list, editor, relations (important / other, reverse), picture
    upload/paste, actions, palette, keys, SSE, status bar.
 3. **UI v1.1.** Neighborhood graph, undo.
 4. **Explore view** (§7.1).
@@ -491,7 +492,7 @@ Test behavior through public entry points; tests must not break on an internal r
   fake names). Results checked through the read endpoints or by reading the files.
   Covers: changesets (atomicity, dry-run, refs, 409, rename propagation, undo via
   `inverse`), every validation rule, write-through, reload on external change, invalid
-  files block writes, pictures, `in_anki` limit and split, Host/Origin checks, read-only SQL.
+  files block writes, pictures, `important` limit and split, Host/Origin checks, read-only SQL.
 - **Unit (rare):** parsers only — dates, references, codec details.
 - **Golden:** load + write of the real `src/data/` is byte-identical.
 - **Sync:** runs real brain-brew on a temp copy; files canonical and valid afterwards.

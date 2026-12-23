@@ -17,7 +17,7 @@ export function NoteView({ note, relations, byGuid }: Props) {
   }
   const groups = relationGroups(relations, byGuid, note.guid);
   const related = [
-    ...[...groups.inAnki, ...groups.other].map((r) => ({
+    ...[...groups.important, ...groups.other].map((r) => ({
       id: r.target_id,
       title: r.target_title,
       text: r.description,

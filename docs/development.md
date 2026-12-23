@@ -67,8 +67,8 @@ Editing: a field is a button (`e`/`Enter` opens it, `Ctrl+Enter` saves, `Esc` ca
 show a sandboxed HTML preview. Values are trimmed. Tags save at once; `n` opens the new-note form.
 Server errors show next to their field.
 
-Relations (`Relations.tsx`, `lib/relations.ts`): groups "In Anki" and "Other", a star (or `a` on a
-focused row) toggles `in_anki`, the description edits in place, `r` focuses the add form (target
+Relations (`Relations.tsx`, `lib/relations.ts`): groups "Important" and "Other", a star (or `a` on a
+focused row) toggles `important`, the description edits in place, `r` focuses the add form (target
 with autocomplete, description, "Also add reverse"). Incoming relations link to their source and
 offer "Create reverse" or "One-way" (no reverse needed, `one_way`). Every error of a relation save is shown in the section. Saves of tags and
 relations run one after another (`edit-actions.ts`); a toggle reads the state the previous save made.
@@ -80,7 +80,7 @@ time. A reminder shows while a picture has no `source & license`.
 
 Neighborhood graph (`Graph.tsx`, `lib/graph.ts`, own SVG and HTML): the open note in the middle, its
 persons left, events and cards right, both by date. A line without an arrow is a relation in both
-directions, an arrow is a one-way relation, a thick line is in Anki. Point at a neighbor to read both
+directions, an arrow is a one-way relation, a thick line is important. Point at a neighbor to read both
 descriptions, click to open it. Keys: `g`, arrows, `Enter`. The middle stays in view while long columns scroll.
 Drag the borders of the list and the graph to resize them (keys on the focused border: left, right,
 `Home`, `End`; `Enter` or a double-click resets). `lib/panels.ts` keeps the widths in the browser.
@@ -196,7 +196,7 @@ Tables (SQLite, built from the CSV files; see `SCHEMA` in `uh/index.py`):
 - `note`: guid, type (person, event, qa, cloze), name, known_for, summary, date_start,
   date_end, year_start, year_end, picture, picture_alt, question, answer, text, notes,
   source_license, version
-- `relation`: source_guid, target_guid, description, in_anki, one_way
+- `relation`: source_guid, target_guid, description, important, one_way
 - `note_tag`: guid, tag
 - `tag`: name, description
 

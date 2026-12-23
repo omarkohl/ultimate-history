@@ -199,7 +199,7 @@ def test_extra_source_resolved_by_label_when_guid_empty() -> None:
         b'"","Test Event A (c. 1,700,000 BCE)",'
         b'"Test Person B (1801\xe2\x80\x931851)","d"\n'
     )
-    rel = [r for r in decoded(files).relations if r.source == "e1" and not r.in_anki]
+    rel = [r for r in decoded(files).relations if r.source == "e1" and not r.important]
     assert rel == [Relation("e1", "p1", "d", False)]
 
 
@@ -271,7 +271,7 @@ def test_version_ignores_target_rename_but_not_own_changes() -> None:
     changed = Dataset(
         notes=ds.notes,
         relations=tuple(
-            Relation(r.source, r.target, "new", r.in_anki)
+            Relation(r.source, r.target, "new", r.important)
             if (r.source, r.target) == ("p1", "p2")
             else r
             for r in ds.relations

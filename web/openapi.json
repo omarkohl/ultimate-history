@@ -1792,7 +1792,7 @@
             "type": "string",
             "title": "Description"
           },
-          "in_anki": {
+          "important": {
             "anyOf": [
               {
                 "type": "boolean"
@@ -1801,7 +1801,7 @@
                 "type": "null"
               }
             ],
-            "title": "In Anki"
+            "title": "Important"
           },
           "one_way": {
             "anyOf": [
@@ -1834,7 +1834,7 @@
         "examples": [
           {
             "description": "why the target matters to the source",
-            "in_anki": true,
+            "important": true,
             "reverse_description": "optional, creates the other direction"
           }
         ]
@@ -1869,9 +1869,9 @@
             "type": "string",
             "title": "Description"
           },
-          "in_anki": {
+          "important": {
             "type": "boolean",
-            "title": "In Anki"
+            "title": "Important"
           },
           "one_way": {
             "type": "boolean",
@@ -1887,7 +1887,7 @@
           "target_guid",
           "target_title",
           "description",
-          "in_anki",
+          "important",
           "one_way"
         ],
         "title": "RelationOut"
@@ -2062,7 +2062,7 @@
             "type": "string",
             "title": "Description"
           },
-          "in_anki": {
+          "important": {
             "anyOf": [
               {
                 "type": "boolean"
@@ -2071,7 +2071,7 @@
                 "type": "null"
               }
             ],
-            "title": "In Anki"
+            "title": "Important"
           },
           "one_way": {
             "anyOf": [

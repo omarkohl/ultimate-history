@@ -211,7 +211,7 @@ def test_update_changes_only_given_fields_and_replaces_tags() -> None:
     ) == {(0, "unknown_field")}
 
 
-def test_new_relation_takes_a_free_anki_slot_else_is_extra() -> None:
+def test_new_relation_takes_a_free_star_else_is_extra() -> None:
     targets = [person(f"t{i}", f"T{i}") for i in range(6)]
     ds = dataset(person("p1", "A"), *targets)
     result = ok(
@@ -226,7 +226,7 @@ def test_new_relation_takes_a_free_anki_slot_else_is_extra() -> None:
             for i in range(6)
         ],
     )
-    assert [x.in_anki for x in result.relations] == [True] * 5 + [False]
+    assert [x.important for x in result.relations] == [True] * 5 + [False]
     full = result.dataset
     again = fails(
         full,
@@ -235,7 +235,7 @@ def test_new_relation_takes_a_free_anki_slot_else_is_extra() -> None:
             "source": g("p1"),
             "target": g("t5"),
             "description": "",
-            "in_anki": True,
+            "important": True,
         },
     )
     assert codes(again) == {(0, "no_free_slot")}
@@ -255,7 +255,7 @@ def test_replacing_a_relation_keeps_its_flag_unless_given() -> None:
             "source": g("p1"),
             "target": g("p2"),
             "description": "new",
-            "in_anki": False,
+            "important": False,
         },
     )
     assert Relation("p2", "p1", "new", False) in result.dataset.relations
@@ -493,7 +493,7 @@ def inverse_cases() -> dict[str, tuple[Dataset, list[dict[str, Any]]]]:
                     "source": g("p1"),
                     "target": g("p2"),
                     "description": "changed",
-                    "in_anki": False,
+                    "important": False,
                 },
                 {
                     "op": "set_relation",
@@ -549,14 +549,14 @@ def test_inverse_of_a_full_slot_swap_is_applicable() -> None:
             "source": g("p1"),
             "target": g("t0"),
             "description": "",
-            "in_anki": False,
+            "important": False,
         },
         {
             "op": "set_relation",
             "source": g("p1"),
             "target": g("t5"),
             "description": "",
-            "in_anki": True,
+            "important": True,
         },
     )
     undone = apply(result.dataset, result.inverse, guids())
@@ -649,7 +649,7 @@ def test_relation_errors_name_notes_and_keep_the_guid_apart() -> None:
                 "source": g("p1"),
                 "target": g(f"t{i}"),
                 "description": "",
-                "in_anki": True,
+                "important": True,
             }
             for i in range(5)
         ],
@@ -662,11 +662,11 @@ def test_relation_errors_name_notes_and_keep_the_guid_apart() -> None:
             "source": g("p1"),
             "target": g("t5"),
             "description": "",
-            "in_anki": True,
+            "important": True,
         },
     ).errors[0]
     assert slots.message == (
-        "Test Person A (1800–1850) already has 5 in_anki person relations"
+        "Test Person A (1800–1850) already has 5 important person relations"
     )
     assert slots.guid == "p1"
 

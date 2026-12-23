@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dates can be exact (`18 June 1815`) or have a month (`June 1815`); `c.` marks an estimated year, month or day
 - Date cards remind you that you choose the precision of your answer
 
+### Changed
+- Each relation is important or not; the important ones are on the cards
+
 ### Development
 - Neo4j and its scripts removed; a local web app with an HTTP API replaces them
 - The web app can be hosted: visitors browse, listed GitHub users edit (docs/hosting.md)

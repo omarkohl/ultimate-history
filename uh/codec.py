@@ -5,7 +5,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 
 from uh.dates import short_date
-from uh.model import MAX_IN_ANKI, Dataset, Note, NoteType, Relation, Tag
+from uh.model import MAX_IMPORTANT, Dataset, Note, NoteType, Relation, Tag
 from uh.references import Reference, format_reference, parse_reference
 
 EXTRA_FILE = "relation_extra.csv"
@@ -409,7 +409,7 @@ def encode(dataset: Dataset) -> dict[str, bytes]:
 
     extra: list[tuple[str, str, str, dict[str, str]]] = []
     for rel in dataset.relations:
-        if rel.in_anki:
+        if rel.important:
             continue
         source, target = _ends(rel, dataset)
         label = source_label(source)
@@ -472,15 +472,17 @@ def _row_of(note: Note, dataset: Dataset) -> dict[str, str]:
     row["notes"] = note.notes
     row["source & license"] = note.source_license
     row["tags"] = ", ".join(sorted(note.tags))
-    anki = [(_ends(r, dataset)[1], r) for r in dataset.outgoing(note.guid) if r.in_anki]
+    anki = [
+        (_ends(r, dataset)[1], r) for r in dataset.outgoing(note.guid) if r.important
+    ]
     for target_kind in ("person", "event"):
         chosen = sorted(
             (pair for pair in anki if pair[0].type == target_kind),
             key=lambda pair: pair[0].name.lower(),
         )
-        if len(chosen) > MAX_IN_ANKI:
+        if len(chosen) > MAX_IMPORTANT:
             raise ValueError(
-                f"{note.guid!r} has more than {MAX_IN_ANKI} in_anki "
+                f"{note.guid!r} has more than {MAX_IMPORTANT} important "
                 f"{target_kind} relations"
             )
         for i, (target, rel) in enumerate(chosen, start=1):

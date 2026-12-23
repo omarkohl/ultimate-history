@@ -43,7 +43,7 @@ export function createEditActions(store: StoreApi<SnapshotState>) {
     source: string,
     target: string,
     description: string,
-    options: { inAnki?: boolean; reverse?: string },
+    options: { important?: boolean; reverse?: string },
   ): Promise<ApplyOutcome> {
     return enqueue(() =>
       send(setRelationChangeset(source, target, description, options)),

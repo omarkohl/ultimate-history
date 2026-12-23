@@ -51,7 +51,7 @@ function relation(source: string, target: string): Relation {
     target_guid: target,
     target_title: target,
     description: "d",
-    in_anki: false,
+    important: false,
     one_way: false,
   };
 }
@@ -320,7 +320,7 @@ describe("apply", () => {
           source: { guid: "b" },
           target: { guid: "a" },
           description: "back",
-          in_anki: true,
+          important: true,
         },
         {
           op: "set_relation",
@@ -342,7 +342,9 @@ describe("apply", () => {
     expect(s?.relations).toHaveLength(2);
     const ab = s?.relations.find((r) => r.source_guid === "a");
     expect(ab?.description).toBe("new");
-    expect(s?.relations.find((r) => r.source_guid === "b")?.in_anki).toBe(true);
+    expect(s?.relations.find((r) => r.source_guid === "b")?.important).toBe(
+      true,
+    );
 
     void store.getState().apply({
       actor: "local",
@@ -372,7 +374,7 @@ describe("apply", () => {
           op: "set_relation",
           source: { guid: "b" },
           target: { guid: "a" },
-          description: "no in_anki given",
+          description: "no important given",
         },
         {
           op: "set_relation",

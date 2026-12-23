@@ -92,7 +92,7 @@ const BINDINGS: Binding[] = [
     combos: ["a"],
     action: "toggle-anki",
     keys: "a",
-    description: 'Toggle "in Anki" on focused relation',
+    description: "Mark the focused relation as important",
   },
   { combos: ["u"], action: "undo", keys: "u", description: "Undo last change" },
   {

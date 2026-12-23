@@ -76,7 +76,7 @@ describe("buildTimeline", () => {
         makeNote("d", { date_start: "" }),
       ],
       [
-        makeRelation("a", "b", { in_anki: true }),
+        makeRelation("a", "b", { important: true }),
         makeRelation("b", "a"),
         makeRelation("c", "a"),
         makeRelation("a", "d"),
@@ -84,11 +84,11 @@ describe("buildTimeline", () => {
       ],
     );
     expect(t.links.get("a")).toEqual([
-      { guid: "b", inAnki: true, oneWay: false },
-      { guid: "c", inAnki: false, oneWay: true },
+      { guid: "b", important: true, oneWay: false },
+      { guid: "c", important: false, oneWay: true },
     ]);
     expect(t.links.get("c")).toEqual([
-      { guid: "a", inAnki: false, oneWay: true },
+      { guid: "a", important: false, oneWay: true },
     ]);
     expect(t.links.get("d")).toBeUndefined();
   });

@@ -15,7 +15,7 @@ interface NodeAttrs {
 }
 interface EdgeAttrs {
   description: string;
-  inAnki: boolean;
+  important: boolean;
 }
 export type NoteGraph = Graph<NodeAttrs, EdgeAttrs>;
 
@@ -27,7 +27,7 @@ export interface Neighbor extends HoodNode {
   /** Descriptions of center -> neighbor and neighbor -> center, null if absent. */
   to: string | null;
   from: string | null;
-  inAnki: boolean;
+  important: boolean;
 }
 
 export interface Neighborhood {
@@ -58,7 +58,7 @@ export function buildGraph(notes: Note[], relations: Relation[]): NoteGraph {
         `${r.source_guid}>${r.target_guid}`,
         r.source_guid,
         r.target_guid,
-        { description: r.description, inAnki: r.in_anki },
+        { description: r.description, important: r.important },
       );
     }
   }
@@ -86,7 +86,7 @@ export function neighborhood(
         ...graph.getNodeAttributes(g),
         to: to?.description ?? null,
         from: from?.description ?? null,
-        inAnki: to?.inAnki === true || from?.inAnki === true,
+        important: to?.important === true || from?.important === true,
       };
     })
     .sort((a, b) =>

@@ -686,15 +686,15 @@ export interface components {
          * RelationIn
          * @example {
          *       "description": "why the target matters to the source",
-         *       "in_anki": true,
+         *       "important": true,
          *       "reverse_description": "optional, creates the other direction"
          *     }
          */
         RelationIn: {
             /** Description */
             description: string;
-            /** In Anki */
-            in_anki?: boolean | null;
+            /** Important */
+            important?: boolean | null;
             /** One Way */
             one_way?: boolean | null;
             /** Reverse Description */
@@ -716,8 +716,8 @@ export interface components {
             target_title: string;
             /** Description */
             description: string;
-            /** In Anki */
-            in_anki: boolean;
+            /** Important */
+            important: boolean;
             /** One Way */
             one_way: boolean;
         };
@@ -819,8 +819,8 @@ export interface components {
             target: components["schemas"]["NoteRef"];
             /** Description */
             description: string;
-            /** In Anki */
-            in_anki?: boolean | null;
+            /** Important */
+            important?: boolean | null;
             /** One Way */
             one_way?: boolean | null;
             /** Reverse Description */

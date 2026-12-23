@@ -1,5 +1,5 @@
 import type { Note, NoteType, Relation } from "./api";
-import { MAX_IN_ANKI, canHaveReverse } from "./relations";
+import { MAX_IMPORTANT, canHaveReverse } from "./relations";
 
 export type GapKind = "no-relations" | "missing-reverse" | "free-slots";
 export type Gaps = Map<string, Set<GapKind>>;
@@ -7,7 +7,7 @@ export type Gaps = Map<string, Set<GapKind>>;
 export const GAP_LABELS: Record<GapKind, string> = {
   "no-relations": "No relations",
   "missing-reverse": "Missing reverse relation",
-  "free-slots": "Free Anki slot",
+  "free-slots": "Free star",
 };
 
 /** What a curator can still add to each note. */
@@ -41,8 +41,8 @@ export function findGaps(notes: Note[], relations: Relation[]): Gaps {
     }
     const freeSlot = (type: NoteType) => {
       const same = out.filter((r) => types.get(r.target_guid) === type);
-      const used = same.filter((r) => r.in_anki).length;
-      return used < MAX_IN_ANKI && used < same.length;
+      const used = same.filter((r) => r.important).length;
+      return used < MAX_IMPORTANT && used < same.length;
     };
     if (freeSlot("person") || freeSlot("event")) {
       found.add("free-slots");

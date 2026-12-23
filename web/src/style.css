@@ -215,18 +215,18 @@ button[aria-pressed="true"]:hover {
   filter: brightness(1.08);
   background: var(--accent);
 }
-[aria-label^="In Anki"][aria-pressed] {
+[aria-label^="Important"][aria-pressed] {
   padding: 0 0.4rem;
   background: transparent;
   border-color: transparent;
   box-shadow: none;
   color: var(--text-muted);
 }
-[aria-label^="In Anki"][aria-pressed="true"] {
+[aria-label^="Important"][aria-pressed="true"] {
   color: var(--warn);
   background: transparent;
 }
-[aria-label^="In Anki"][aria-pressed]:hover {
+[aria-label^="Important"][aria-pressed]:hover {
   background: var(--surface-2);
 }
 button:disabled,
@@ -550,7 +550,7 @@ textarea {
 .relations li:last-child {
   border-bottom: 0;
 }
-.relations li > button:not([aria-label^="In Anki"]):not(.field-value) {
+.relations li > button:not([aria-label^="Important"]):not(.field-value) {
   padding: 0 0.5rem;
   font-size: var(--fs-sm);
 }
@@ -784,7 +784,7 @@ footer p[role="alert"] {
   stroke-width: 1.5;
   transition: opacity var(--speed);
 }
-.graph-edge.in-anki {
+.graph-edge.is-important {
   stroke-width: 2.5;
 }
 .graph-edge.is-selected {
@@ -1129,7 +1129,7 @@ main > .explore {
   stroke: var(--text-muted);
   stroke-width: 1.5;
 }
-.tl-edges .in-anki {
+.tl-edges .is-important {
   stroke: var(--accent);
 }
 .tl-edges .one-way {

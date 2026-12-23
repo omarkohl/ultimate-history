@@ -94,7 +94,7 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
         </div>
       )}
       <h4>{groups.heading}</h4>
-      <ul aria-label="In Anki">{groups.inAnki.map(row)}</ul>
+      <ul aria-label="Important">{groups.important.map(row)}</ul>
       <h4>Other ({groups.other.length})</h4>
       <ul aria-label="Other">{groups.other.map(row)}</ul>
       {groups.hint !== null && <p className="hint">{groups.hint}</p>}
@@ -190,11 +190,12 @@ function RelationRow({
     <li data-relation={relation.target_guid}>
       <button
         type="button"
-        aria-pressed={relation.in_anki}
-        aria-label={`In Anki: ${title}`}
+        aria-pressed={relation.important}
+        aria-label={`Important: ${title}`}
+        title="Important relations are on the Anki card (at most 5 persons and 5 events)"
         onClick={onToggle}
       >
-        {relation.in_anki ? "★" : "☆"}
+        {relation.important ? "★" : "☆"}
       </button>{" "}
       <a href={noteHash(relation.target_id)}>{title}</a>{" "}
       {draft === null ? (

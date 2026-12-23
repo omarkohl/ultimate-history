@@ -11,7 +11,7 @@ from uh.codec import (
     readable_name,
 )
 from uh.dates import is_before, year_of
-from uh.model import MAX_IN_ANKI, Dataset, Note, NoteType
+from uh.model import MAX_IMPORTANT, Dataset, Note, NoteType
 
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png")
 _MEDIA_EXTENSIONS = (*IMAGE_EXTENSIONS, ".gif")
@@ -124,7 +124,7 @@ def _note_errors(note: Note, vocabulary: set[str]) -> list[Error]:
 
 def _relation_errors(dataset: Dataset) -> list[Error]:
     out: list[Error] = []
-    in_anki: dict[tuple[str, str], int] = defaultdict(int)
+    important: dict[tuple[str, str], int] = defaultdict(int)
     for rel in dataset.relations:
         source, target = dataset.note(rel.source), dataset.note(rel.target)
         if source is None or target is None:
@@ -142,13 +142,13 @@ def _relation_errors(dataset: Dataset) -> list[Error]:
         if target.type not in ("person", "event"):
             msg = f"{rel.target!r} is a {target.type}; only person/event can be targets"
             out.append(Error(rel.source, "relations", "bad_target_type", msg))
-        elif rel.in_anki:
-            in_anki[(rel.source, target.type)] += 1
+        elif rel.important:
+            important[(rel.source, target.type)] += 1
         if rel.description != rel.description.strip():
             msg = f"description for {target.name}: whitespace at the ends"
             out.append(Error(rel.source, "relations", "whitespace", msg))
         elif (
-            rel.in_anki
+            rel.important
             and readable_name(target)
             and not readable_description(target, rel.description)
         ):
@@ -157,10 +157,10 @@ def _relation_errors(dataset: Dataset) -> list[Error]:
                 "parentheses before ':' or '–'; rephrase it"
             )
             out.append(Error(rel.source, "relations", "ambiguous_description", msg))
-    for (guid, kind), count in sorted(in_anki.items()):
-        if count > MAX_IN_ANKI:
-            msg = f"{count} in_anki {kind} relations, at most {MAX_IN_ANKI}"
-            out.append(Error(guid, "relations", "too_many_in_anki", msg))
+    for (guid, kind), count in sorted(important.items()):
+        if count > MAX_IMPORTANT:
+            msg = f"{count} important {kind} relations, at most {MAX_IMPORTANT}"
+            out.append(Error(guid, "relations", "too_many_important", msg))
     return out
 
 

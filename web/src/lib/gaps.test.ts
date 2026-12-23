@@ -33,23 +33,23 @@ describe("findGaps", () => {
     expect(kinds(gaps, "b")).toEqual([]);
   });
 
-  it("finds a free Anki slot only when a stored relation can fill it", () => {
+  it("finds a free star only when a stored relation can fill it", () => {
     const targets = Array.from({ length: 6 }, (_, i) =>
       makeNote(`t${String(i)}`),
     );
     const full = targets.map((t, i) =>
-      makeRelation("a", t.guid, { in_anki: i < 5 }),
+      makeRelation("a", t.guid, { important: i < 5 }),
     );
     const notes = [makeNote("a"), ...targets];
     expect(kinds(findGaps(notes, full), "a")).not.toContain("free-slots");
-    const free = full.map((r, i) => ({ ...r, in_anki: i < 4 }));
+    const free = full.map((r, i) => ({ ...r, important: i < 4 }));
     expect(kinds(findGaps(notes, free), "a")).toContain("free-slots");
   });
 
   it("counts the notes of each kind", () => {
     const gaps = findGaps(
       [makeNote("a"), makeNote("b"), makeNote("alone")],
-      [makeRelation("a", "b", { in_anki: true })],
+      [makeRelation("a", "b", { important: true })],
     );
     expect(countGaps(gaps)).toEqual({
       "no-relations": 1,

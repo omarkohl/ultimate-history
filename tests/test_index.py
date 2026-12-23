@@ -38,7 +38,7 @@ def test_relations_tags_and_versions_are_indexed() -> None:
     ds = sample()
     index = Index(ds)
     rows = index.query(
-        "SELECT source_guid, target_guid, description, in_anki "
+        "SELECT source_guid, target_guid, description, important "
         "FROM relation ORDER BY source_guid"
     ).rows
     assert rows == [

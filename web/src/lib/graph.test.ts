@@ -16,13 +16,13 @@ const notes = [
   }),
 ];
 const relations = [
-  makeRelation("A", "B", { in_anki: true, description: "A to B" }),
-  makeRelation("B", "A", { in_anki: false, description: "B to A" }),
-  makeRelation("C", "A", { in_anki: false, description: "C to A" }),
+  makeRelation("A", "B", { important: true, description: "A to B" }),
+  makeRelation("B", "A", { important: false, description: "B to A" }),
+  makeRelation("C", "A", { important: false, description: "C to A" }),
   makeRelation("B", "D"),
-  makeRelation("A", "D", { in_anki: false }),
-  makeRelation("A", "U", { in_anki: false }),
-  makeRelation("Q", "A", { in_anki: false }),
+  makeRelation("A", "D", { important: false }),
+  makeRelation("A", "U", { important: false }),
+  makeRelation("Q", "A", { important: false }),
 ];
 
 describe("neighborhood", () => {
@@ -44,11 +44,11 @@ describe("neighborhood", () => {
     const b = hood?.left.find((n) => n.guid === "B");
     expect(b?.to).toBe("A to B");
     expect(b?.from).toBe("B to A");
-    expect(b?.inAnki).toBe(true);
+    expect(b?.important).toBe(true);
     const c = hood?.right.find((n) => n.guid === "C");
     expect(c?.to).toBeNull();
     expect(c?.from).toBe("C to A");
-    expect(c?.inAnki).toBe(false);
+    expect(c?.important).toBe(false);
   });
 
   it("ignores self-relations and relations to unknown notes", () => {
