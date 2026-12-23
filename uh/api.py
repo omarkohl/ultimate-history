@@ -1,0 +1,687 @@
+import asyncio
+import json
+import uuid
+from collections.abc import AsyncGenerator
+from pathlib import Path
+from typing import Annotated, Any
+
+from fastapi import (
+    APIRouter,
+    Depends,
+    FastAPI,
+    Form,
+    Query,
+    Request,
+    Response,
+    UploadFile,
+)
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict
+from starlette.exceptions import HTTPException as StarletteHTTPException
+
+from uh.changeset import Changeset, Errors, Result
+from uh.dates import year_of
+from uh.index import QueryError
+from uh.middleware import SecurityMiddleware, error_body
+from uh.model import (
+    MAX_IN_ANKI,
+    Dataset,
+    Note,
+    NoteType,
+    Relation,
+    guid_of,
+    note_id,
+)
+from uh.store import MAX_UPLOAD_BYTES, FilesInvalidError, Store, UploadError
+from uh.validation import Error, check_files
+
+MAX_JSON_BYTES = 1_000_000
+UPLOAD_OVERHEAD = 100_000
+CONFLICT_CODES = {"version_conflict", "has_incoming_relations", "media_conflict"}
+
+
+class NoteOut(BaseModel):
+    id: str
+    guid: str
+    type: NoteType
+    name: str
+    known_for: str
+    summary: str
+    date_start: str
+    date_end: str
+    picture: str
+    picture_alt: str
+    question: str
+    answer: str
+    text: str
+    notes: str
+    source_license: str
+    tags: list[str]
+    version: str
+
+
+class RelationOut(BaseModel):
+    source_id: str
+    source_guid: str
+    source_title: str
+    target_id: str
+    target_guid: str
+    target_title: str
+    description: str
+    in_anki: bool
+
+
+class TagOut(BaseModel):
+    name: str
+    description: str
+
+
+class TagUsageOut(TagOut):
+    count: int
+
+
+class SnapshotOut(BaseModel):
+    revision: int
+    notes: list[NoteOut]
+    relations: list[RelationOut]
+    tags: list[TagOut]
+
+
+class NoteDetailOut(NoteOut):
+    outgoing: list[RelationOut]
+    incoming: list[RelationOut]
+
+
+class NoteHit(BaseModel):
+    id: str
+    guid: str
+    type: NoteType
+    title: str
+    date_start: str
+    date_end: str
+    shared_tags: int = 0
+
+
+class MediaOut(BaseModel):
+    kind: str
+    name: str
+    new_name: str
+    upload_id: str
+    keep_as: str
+
+
+class ResultOut(BaseModel):
+    revision: int
+    dry_run: bool
+    created: dict[str, str]
+    relations: list[RelationOut]
+    versions: dict[str, str]
+    media: list[MediaOut]
+    inverse: Changeset
+
+
+class ErrorOut(BaseModel):
+    op: int | None
+    field: str
+    code: str
+    message: str
+
+
+class ErrorsOut(BaseModel):
+    errors: list[ErrorOut]
+
+
+class FreeSlotsOut(BaseModel):
+    id: str
+    guid: str
+    kind: str
+    free: int
+    extra_relations: int
+
+
+class ValidateOut(BaseModel):
+    errors: list[ErrorOut]
+    free_slots: list[FreeSlotsOut]
+
+
+class StatusOut(BaseModel):
+    revision: int
+    files_valid: bool
+    errors: list[ErrorOut]
+    last_sync: str | None
+
+
+class QueryIn(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {"sql": "SELECT guid, name FROM note WHERE type = 'person' LIMIT 5"}
+            ]
+        }
+    )
+
+    sql: str
+
+
+class QueryOut(BaseModel):
+    columns: list[str]
+    rows: list[list[Any]]
+
+
+class UploadOut(BaseModel):
+    upload_id: str
+
+
+class CreateIn(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {
+                    "type": "person",
+                    "ref": "new1",
+                    "fields": {
+                        "name": "Test Person A",
+                        "known_for": "An obviously fake example",
+                    },
+                    "tags": ["UH::Period::19th_Century", "UH::Region::Europe"],
+                }
+            ]
+        }
+    )
+
+    type: NoteType
+    fields: dict[str, str] = {}
+    tags: list[str] = []
+    ref: str | None = None
+
+
+class PatchIn(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {"version": "0123456789abcdef", "fields": {"notes": "A new note"}}
+            ]
+        }
+    )
+
+    version: str | None = None
+    fields: dict[str, str] = {}
+    tags: list[str] | None = None
+
+
+class RelationIn(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {
+                    "description": "why the target matters to the source",
+                    "in_anki": True,
+                    "reverse_description": "optional, creates the other direction",
+                }
+            ]
+        }
+    )
+
+    description: str
+    in_anki: bool | None = None
+    reverse_description: str | None = None
+
+
+FAILED: dict[int | str, dict[str, Any]] = {
+    409: {"model": ErrorsOut},
+    422: {"model": ErrorsOut},
+}
+
+
+class ApiError(Exception):
+    def __init__(self, status: int, code: str, message: str, field: str = "") -> None:
+        super().__init__(message)
+        self.status, self.code, self.message, self.field = status, code, message, field
+
+
+def error_response(
+    status: int, code: str, message: str, field: str = ""
+) -> JSONResponse:
+    return JSONResponse(error_body(code, message, field), status)
+
+
+def title_of(note: Note) -> str:
+    return note.name or note.question or note.text
+
+
+def note_out(ds: Dataset, n: Note) -> NoteOut:
+    return NoteOut(
+        id=note_id(n.guid),
+        guid=n.guid,
+        type=n.type,
+        name=n.name,
+        known_for=n.known_for,
+        summary=n.summary,
+        date_start=n.date_start,
+        date_end=n.date_end,
+        picture=n.picture,
+        picture_alt=n.picture_alt,
+        question=n.question,
+        answer=n.answer,
+        text=n.text,
+        notes=n.notes,
+        source_license=n.source_license,
+        tags=list(n.tags),
+        version=ds.version(n.guid),
+    )
+
+
+def relation_out(ds: Dataset, r: Relation) -> RelationOut:
+    source, target = ds.note(r.source), ds.note(r.target)
+    return RelationOut(
+        source_id=note_id(r.source),
+        source_guid=r.source,
+        source_title=title_of(source) if source else "",
+        target_id=note_id(r.target),
+        target_guid=r.target,
+        target_title=title_of(target) if target else "",
+        description=r.description,
+        in_anki=r.in_anki,
+    )
+
+
+def error_out(e: Error) -> ErrorOut:
+    return ErrorOut(op=None, field=e.field, code=e.code, message=e.message)
+
+
+def hit_of(n: Note, shared: int = 0) -> NoteHit:
+    return NoteHit(
+        id=note_id(n.guid),
+        guid=n.guid,
+        type=n.type,
+        title=title_of(n),
+        date_start=n.date_start,
+        date_end=n.date_end,
+        shared_tags=shared,
+    )
+
+
+def has_tag(note: Note, tag: str) -> bool:
+    return any(t == tag or t.startswith(tag + "::") for t in note.tags)
+
+
+def search(
+    ds: Dataset, q: str, kind: str | None, tag: str | None, limit: int
+) -> list[NoteHit]:
+    words = q.lower().split()
+    found: list[Note] = []
+    for n in ds.notes:
+        text = f"{n.name} {n.question} {n.text}".lower()
+        if (kind and n.type != kind) or (tag and not has_tag(n, tag)):
+            continue
+        if all(w in text for w in words):
+            found.append(n)
+    found.sort(
+        key=lambda n: (
+            not title_of(n).lower().startswith(words[0] if words else ""),
+            title_of(n).lower(),
+        )
+    )
+    return [hit_of(n) for n in found[:limit]]
+
+
+def years_of(n: Note) -> tuple[int, int] | None:
+    try:
+        start, end = year_of(n.date_start), year_of(n.date_end)
+    except ValueError:
+        return None
+    if start is None:
+        return None
+    return start, end if end is not None else start
+
+
+def candidates(ds: Dataset, note: Note, limit: int = 20) -> list[NoteHit]:
+    related = {r.target for r in ds.outgoing(note.guid)}
+    span = years_of(note)
+    out: list[tuple[int, Note]] = []
+    for other in ds.notes:
+        if other.guid == note.guid or other.guid in related:
+            continue
+        if other.type not in ("person", "event"):
+            continue
+        shared = len(set(note.tags) & set(other.tags))
+        if shared == 0:
+            continue
+        theirs = years_of(other)
+        if span and (theirs is None or theirs[0] > span[1] or theirs[1] < span[0]):
+            continue
+        out.append((shared, other))
+    out.sort(key=lambda pair: (-pair[0], title_of(pair[1]).lower()))
+    return [hit_of(n, shared) for shared, n in out[:limit]]
+
+
+def free_slots(ds: Dataset) -> list[FreeSlotsOut]:
+    out: list[FreeSlotsOut] = []
+    for n in ds.notes:
+        for kind in ("person", "event"):
+            of_kind = [
+                r
+                for r in ds.outgoing(n.guid)
+                if (t := ds.note(r.target)) and t.type == kind
+            ]
+            used = sum(1 for r in of_kind if r.in_anki)
+            extra = len(of_kind) - used
+            if used < MAX_IN_ANKI and extra > 0:
+                out.append(
+                    FreeSlotsOut(
+                        id=note_id(n.guid),
+                        guid=n.guid,
+                        kind=kind,
+                        free=MAX_IN_ANKI - used,
+                        extra_relations=extra,
+                    )
+                )
+    return out
+
+
+async def event_stream(store: Store, poll: float = 0.5) -> AsyncGenerator[str]:
+    last: int | None = None
+    while True:
+        await asyncio.to_thread(store.refresh)
+        if store.revision != last:
+            last = store.revision
+            yield f"data: {json.dumps({'revision': last})}\n\n"
+        await asyncio.sleep(poll)
+
+
+def build_api(store: Store, port: int, ui_dir: Path | None = None) -> FastAPI:
+    boot = uuid.uuid4().hex[:8]
+    app = FastAPI(
+        title="Ultimate History", description="Local API for the history deck data."
+    )
+    app.add_middleware(
+        SecurityMiddleware,
+        port=port,
+        max_json=MAX_JSON_BYTES,
+        max_upload=MAX_UPLOAD_BYTES + UPLOAD_OVERHEAD,
+    )
+
+    def refresh() -> None:
+        store.refresh()
+
+    api = APIRouter(prefix="/api", dependencies=[Depends(refresh)])
+
+    def guid_param(id_: str) -> str:
+        try:
+            guid = guid_of(id_)
+        except ValueError:
+            guid = ""
+        if store.dataset.note(guid) is None:
+            raise ApiError(404, "not_found", f"no note with id {id_!r}")
+        return guid
+
+    def run(
+        ops: list[dict[str, Any]], dry_run: bool = False
+    ) -> ResultOut | JSONResponse:
+        return finish(Changeset.model_validate({"ops": ops, "dry_run": dry_run}))
+
+    def finish(changeset: Changeset) -> ResultOut | JSONResponse:
+        result = store.write(changeset)
+        if isinstance(result, Errors):
+            status = (
+                409 if any(e.code in CONFLICT_CODES for e in result.errors) else 422
+            )
+            return JSONResponse(
+                {"errors": [e.__dict__ for e in result.errors]}, status_code=status
+            )
+        return result_out(result)
+
+    def result_out(result: Result) -> ResultOut:
+        ds = result.dataset
+        return ResultOut(
+            revision=store.revision,
+            dry_run=result.dry_run,
+            created=result.created,
+            relations=[relation_out(ds, r) for r in result.relations],
+            versions=result.versions,
+            media=[MediaOut(**m.__dict__) for m in result.media],
+            inverse=result.inverse,
+        )
+
+    @api.get("/snapshot")
+    def snapshot(request: Request) -> Response:
+        revision, ds = store.view()
+        etag = f'"{boot}-{revision}"'
+        header = request.headers.get("if-none-match", "")
+        offered = [v.strip().removeprefix("W/") for v in header.split(",")]
+        if etag in offered or "*" in offered:
+            return Response(status_code=304, headers={"ETag": etag})
+        body = SnapshotOut(
+            revision=revision,
+            notes=[note_out(ds, n) for n in ds.notes],
+            relations=[relation_out(ds, r) for r in ds.relations],
+            tags=[TagOut(name=t.name, description=t.description) for t in ds.tags],
+        )
+        return Response(
+            body.model_dump_json(),
+            media_type="application/json",
+            headers={"ETag": etag},
+        )
+
+    @api.get("/notes")
+    def find_notes(
+        q: str = "",
+        type: str | None = None,
+        tag: str | None = None,
+        limit: Annotated[int, Query(ge=1, le=200)] = 50,
+    ) -> list[NoteHit]:
+        return search(store.dataset, q, type, tag, limit)
+
+    @api.get("/notes/{id}", responses={404: {"model": ErrorsOut}})
+    def get_note(id: str) -> NoteDetailOut:
+        guid = guid_param(id)
+        ds = store.dataset
+        note = ds.note(guid)
+        assert note is not None
+        return NoteDetailOut(
+            **note_out(ds, note).model_dump(),
+            outgoing=[relation_out(ds, r) for r in ds.outgoing(guid)],
+            incoming=[relation_out(ds, r) for r in ds.relations if r.target == guid],
+        )
+
+    @api.get("/notes/{id}/candidates")
+    def get_candidates(id: str) -> list[NoteHit]:
+        note = store.dataset.note(guid_param(id))
+        assert note is not None
+        return candidates(store.dataset, note)
+
+    @api.post("/notes", response_model=ResultOut, responses=FAILED)
+    def create_note(body: CreateIn) -> ResultOut | JSONResponse:
+        return run([{"op": "create_note", **body.model_dump()}])
+
+    @api.patch("/notes/{id}", response_model=ResultOut, responses=FAILED)
+    def patch_note(id: str, body: PatchIn) -> ResultOut | JSONResponse:
+        guid = guid_param(id)
+        return run([{"op": "update_note", "note": {"guid": guid}, **body.model_dump()}])
+
+    @api.delete("/notes/{id}", response_model=ResultOut, responses=FAILED)
+    def delete_note(
+        id: str, version: str | None = None, force: bool = False
+    ) -> ResultOut | JSONResponse:
+        guid = guid_param(id)
+        return run(
+            [
+                {
+                    "op": "delete_note",
+                    "note": {"guid": guid},
+                    "version": version,
+                    "force": force,
+                }
+            ]
+        )
+
+    @api.put(
+        "/notes/{id}/relations/{target_id}", response_model=ResultOut, responses=FAILED
+    )
+    def put_relation(
+        id: str, target_id: str, body: RelationIn
+    ) -> ResultOut | JSONResponse:
+        source, target = guid_param(id), guid_param(target_id)
+        return run(
+            [
+                {
+                    "op": "set_relation",
+                    "source": {"guid": source},
+                    "target": {"guid": target},
+                    **body.model_dump(),
+                }
+            ]
+        )
+
+    @api.delete(
+        "/notes/{id}/relations/{target_id}", response_model=ResultOut, responses=FAILED
+    )
+    def delete_relation(id: str, target_id: str) -> ResultOut | JSONResponse:
+        source, target = guid_param(id), guid_param(target_id)
+        return run(
+            [
+                {
+                    "op": "delete_relation",
+                    "source": {"guid": source},
+                    "target": {"guid": target},
+                }
+            ]
+        )
+
+    @api.post("/changesets", response_model=ResultOut, responses=FAILED)
+    def post_changeset(changeset: Changeset) -> ResultOut | JSONResponse:
+        return finish(changeset)
+
+    def save_upload(file: UploadFile) -> str:
+        data = file.file.read(MAX_UPLOAD_BYTES + 1)
+        try:
+            return store.save_upload(file.filename or "", data)
+        except UploadError as e:
+            status = 413 if e.code == "too_large" else 422
+            raise ApiError(status, e.code, str(e), "file") from e
+
+    @api.post("/uploads")
+    def post_upload(file: UploadFile) -> UploadOut:
+        return UploadOut(upload_id=save_upload(file))
+
+    @api.post("/notes/{id}/picture", response_model=ResultOut, responses=FAILED)
+    def post_picture(
+        id: str, file: UploadFile, alt: Annotated[str, Form()] = ""
+    ) -> ResultOut | JSONResponse:
+        guid = guid_param(id)
+        upload_id = save_upload(file)
+        return run(
+            [
+                {
+                    "op": "set_picture",
+                    "note": {"guid": guid},
+                    "upload_id": upload_id,
+                    "alt": alt,
+                }
+            ]
+        )
+
+    @api.delete("/notes/{id}/picture", response_model=ResultOut, responses=FAILED)
+    def delete_picture(id: str) -> ResultOut | JSONResponse:
+        return run([{"op": "remove_picture", "note": {"guid": guid_param(id)}}])
+
+    @api.get("/validate")
+    def validate_all() -> ValidateOut:
+        errors = check_files(store.read_files(), store.media_files())
+        return ValidateOut(
+            errors=[error_out(e) for e in errors], free_slots=free_slots(store.dataset)
+        )
+
+    @api.get("/tags")
+    def tags() -> list[TagUsageOut]:
+        ds = store.dataset
+        return [
+            TagUsageOut(
+                name=t.name,
+                description=t.description,
+                count=sum(1 for n in ds.notes if t.name in n.tags),
+            )
+            for t in ds.tags
+        ]
+
+    @api.post("/query", responses=FAILED)
+    def query(body: QueryIn) -> QueryOut:
+        try:
+            result = store.index.query(body.sql)
+        except QueryError as e:
+            raise ApiError(422, "query_error", str(e), "sql") from e
+        rows = [
+            [v.hex() if isinstance(v, bytes) else v for v in r] for r in result.rows
+        ]
+        return QueryOut(columns=result.columns, rows=rows)
+
+    @api.get("/status")
+    def status() -> StatusOut:
+        return StatusOut(
+            revision=store.revision,
+            files_valid=not store.file_errors,
+            errors=[error_out(e) for e in store.file_errors],
+            last_sync=None,
+        )
+
+    @api.get("/events")
+    def events() -> StreamingResponse:
+        return StreamingResponse(
+            event_stream(store),
+            media_type="text/event-stream",
+            headers={"Cache-Control": "no-cache"},
+        )
+
+    app.include_router(api)
+
+    @app.get("/media/{file}")
+    def media(file: str) -> FileResponse:
+        path = store.media_dir / file
+        inside = path.resolve().is_relative_to(store.media_dir.resolve())
+        if (
+            Path(file).name != file
+            or file.startswith(".")
+            or not inside
+            or not path.is_file()
+        ):
+            raise ApiError(404, "not_found", f"no media file {file!r}")
+        return FileResponse(path)
+
+    @app.exception_handler(ApiError)
+    async def api_error(_: Request, e: ApiError) -> JSONResponse:
+        return error_response(e.status, e.code, e.message, e.field)
+
+    @app.exception_handler(FilesInvalidError)
+    async def files_invalid(_: Request, e: FilesInvalidError) -> JSONResponse:
+        detail = "; ".join(f"{x.field}: {x.message}" for x in e.errors[:5])
+        return error_response(409, "files_invalid", f"data files are invalid: {detail}")
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(_: Request, e: RequestValidationError) -> JSONResponse:
+        errors = [
+            {
+                "op": None,
+                "field": ".".join(str(p) for p in err["loc"]),
+                "code": "invalid_request",
+                "message": err["msg"],
+            }
+            for err in e.errors()
+        ]
+        return JSONResponse({"errors": errors}, status_code=422)
+
+    @app.exception_handler(Exception)
+    async def unexpected(_: Request, e: Exception) -> JSONResponse:
+        return error_response(500, "internal_error", f"unexpected {type(e).__name__}")
+
+    @app.exception_handler(StarletteHTTPException)
+    async def http_error(_: Request, e: StarletteHTTPException) -> JSONResponse:
+        code = {404: "not_found", 405: "method_not_allowed"}.get(
+            e.status_code, "http_error"
+        )
+        return error_response(e.status_code, code, str(e.detail))
+
+    if ui_dir is not None and ui_dir.is_dir():
+        app.mount("/", StaticFiles(directory=ui_dir, html=True))
+    return app

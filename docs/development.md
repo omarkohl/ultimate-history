@@ -30,6 +30,19 @@ uv run main.py list-relationships --sort asc --limit 10  # Show least connected
 uv run main.py list-relationships --search "Napoleon"   # Filter by search term
 ```
 
+## Local web app and API
+
+```bash
+uv run main.py serve             # 127.0.0.1:8765, API + built UI if web/dist exists
+uv run main.py serve --no-ui     # API only (no Node needed)
+uv run main.py serve --port 8766 # or UH_PORT=8766, one server per checkout
+```
+
+The API schema is at `/openapi.json` (every changeset op has an example); `/docs` shows it.
+Every change is validated and written to the CSV files at once (design section 3). Review
+with `jj diff`. The server only accepts requests with a local `Host`, and write requests with
+no `Origin` or its own. Bodies over 1 MB (uploads over 10 MB) are refused.
+
 ## Checks
 
 ```bash

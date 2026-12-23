@@ -3,6 +3,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from uh.app import serve as serve_app
 from uh.cli import validate_command
 
 COMMANDS = {
@@ -36,6 +37,11 @@ def anki_to_source() -> None:
 def validate() -> None:
     """Validate the data files; `--auto-fix` applies unambiguous fixes."""
     sys.exit(validate_command(sys.argv[2:], Path(__file__).resolve().parent))
+
+
+def serve() -> None:
+    """Start the local web app and API on 127.0.0.1."""
+    serve_app(sys.argv[2:])
 
 
 def check() -> None:
@@ -84,6 +90,8 @@ def main() -> None:
         print("                      Use --auto-fix to automatically apply fixes")
         print("  format, format-check, lint, typecheck, test")
         print("                      Single checks")
+        print("  serve               Start the local web app and API (127.0.0.1)")
+        print("                      Use --port <n> (or UH_PORT), --no-ui")
         print("  check               Run all checks, stop at the first failure")
         print("  fix                 Format and fix lint errors")
         print("  list-relationships  List relationships between notes")
@@ -98,6 +106,7 @@ def main() -> None:
         "source-to-anki": source_to_anki,
         "anki-to-source": anki_to_source,
         "validate": validate,
+        "serve": serve,
         "check": check,
         "fix": fix,
         "list-relationships": list_relationships,

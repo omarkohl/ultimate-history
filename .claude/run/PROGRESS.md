@@ -20,8 +20,16 @@
 - 1.6: media writes are staged (copies and temp files), CSVs are replaced, then old files are removed; a failure cleans the temp files. Renames go through temp names (swaps are safe) and a rename onto an unrelated existing file is refused (`media_conflict`). Upload limit: 10 MB.
 - 1.7: `index` sits below `store` in the layer table (the store builds it), unlike the order in design §4. Every statement except SELECT (reads, functions, recursion) is denied, so all PRAGMAs are refused.
 - 1.7: a query that returns more than 10000 rows is an error ("add LIMIT"), values are capped at 10 MB (`setlimit`), `fts3_tokenizer` and `load_extension` are refused by name.
+- 1.8: one commit. Layer order is domain, index, store, api (`api`, `middleware`), cli, app; `serve` lives in `uh/app.py` because only the root may import both uvicorn and the API.
+- 1.8: status codes: 409 for `version_conflict`, `has_incoming_relations`, `media_conflict` and `files_invalid`; 404 for unknown path ids; 413 for oversized bodies; 422 for other errors. `DELETE /api/notes/{id}` takes `?version=` and `?force=`. `/api/validate` also lists notes with free Anki slots and extra relations. Body caps: 1 MB JSON, 10 MB uploads.
+- 1.8: `GET /api/notes` matches all words of `q` in name, question or text (substring, case-insensitive); `tag` also matches child tags.
+- 1.8: `httpx2` (not `httpx`) is the dev dependency for `TestClient`, as the installed starlette asks for.
+
+- 1.8: `serve` stops open SSE connections after 2 s on shutdown (`timeout_graceful_shutdown`). The snapshot ETag has a per-start id. BLOB values from `/api/query` are returned as hex.
 
 ## For review
+
+- 1.8: fastapi, starlette, uvicorn and httpx2 are very new releases. `uv.lock` pins the exact versions; review them before relying on them.
 
 - 1.6: `typings/brain_brew/` holds a local type stub (`generate_anki_guid() -> str`, as in brain-brew) with `mypy_path = "typings"`, so mypy strict can check `uh/app.py`.
 

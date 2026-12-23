@@ -4,28 +4,10 @@ from typing import Any
 
 import pytest
 
-from tests.factories import PERIOD, REGION, dataset, event, person, qa
+from tests.factories import PERIOD, REGION, make_repo
 from uh.app import create_store
 from uh.changeset import Changeset, Errors, Result
-from uh.codec import encode
-from uh.model import Dataset, Relation
 from uh.store import MAX_UPLOAD_BYTES, FilesInvalidError, Store
-
-
-def make_repo(tmp_path: Path, ds: Dataset | None = None) -> Path:
-    ds = ds or dataset(
-        person("p1", "Test Person A"),
-        person("p2", "Test Person B"),
-        event("e1", "Test Event A"),
-        qa("q1"),
-        relations=(Relation("p1", "p2", "x", True),),
-    )
-    data = tmp_path / "src" / "data"
-    data.mkdir(parents=True)
-    (tmp_path / "src" / "media").mkdir()
-    for name, content in encode(ds).items():
-        (data / name).write_bytes(content)
-    return tmp_path
 
 
 def make_store(repo: Path) -> Store:

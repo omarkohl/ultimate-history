@@ -2,7 +2,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, replace
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from uh.model import MAX_IN_ANKI, Dataset, Note, NoteType, Relation, note_id
 from uh.validation import IMAGE_EXTENSIONS, extension_of, image_name, validate_data
@@ -17,6 +17,10 @@ FIELDS: dict[NoteType, tuple[str, ...]] = {
 
 
 class NoteRef(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={"examples": [{"guid": "ABC123"}, {"ref": "new1"}]}
+    )
+
     guid: str | None = None
     ref: str | None = None
 
@@ -28,6 +32,25 @@ class NoteRef(BaseModel):
 
 
 class CreateNote(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {
+                    "op": "create_note",
+                    "ref": "new1",
+                    "type": "person",
+                    "fields": {
+                        "name": "Test Person A",
+                        "known_for": "An obviously fake example",
+                        "date_start": "1800",
+                        "date_end": "1850",
+                    },
+                    "tags": ["UH::Period::19th_Century", "UH::Region::Europe"],
+                }
+            ]
+        }
+    )
+
     op: Literal["create_note"]
     ref: str | None = None
     guid: str | None = None
@@ -37,6 +60,19 @@ class CreateNote(BaseModel):
 
 
 class UpdateNote(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {
+                    "op": "update_note",
+                    "note": {"guid": "ABC123"},
+                    "version": "0123456789abcdef",
+                    "fields": {"known_for": "A corrected fact"},
+                }
+            ]
+        }
+    )
+
     op: Literal["update_note"]
     note: NoteRef
     version: str | None = None
@@ -45,6 +81,19 @@ class UpdateNote(BaseModel):
 
 
 class DeleteNote(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {
+                    "op": "delete_note",
+                    "note": {"guid": "ABC123"},
+                    "version": "0123456789abcdef",
+                    "force": False,
+                }
+            ]
+        }
+    )
+
     op: Literal["delete_note"]
     note: NoteRef
     version: str | None = None
@@ -52,6 +101,20 @@ class DeleteNote(BaseModel):
 
 
 class SetRelation(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {
+                    "op": "set_relation",
+                    "source": {"ref": "new1"},
+                    "target": {"guid": "ABC123"},
+                    "description": "why the target matters to the source",
+                    "reverse_description": "optional, creates the other direction",
+                }
+            ]
+        }
+    )
+
     op: Literal["set_relation"]
     source: NoteRef
     target: NoteRef
@@ -61,12 +124,37 @@ class SetRelation(BaseModel):
 
 
 class DeleteRelation(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {
+                    "op": "delete_relation",
+                    "source": {"guid": "ABC123"},
+                    "target": {"guid": "DEF456"},
+                }
+            ]
+        }
+    )
+
     op: Literal["delete_relation"]
     source: NoteRef
     target: NoteRef
 
 
 class SetPicture(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [
+                {
+                    "op": "set_picture",
+                    "note": {"guid": "ABC123"},
+                    "upload_id": "0123456789abcdef.png",
+                    "alt": "Describe the picture",
+                }
+            ]
+        }
+    )
+
     op: Literal["set_picture"]
     note: NoteRef
     upload_id: str
@@ -74,6 +162,12 @@ class SetPicture(BaseModel):
 
 
 class RemovePicture(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "examples": [{"op": "remove_picture", "note": {"guid": "ABC123"}}]
+        }
+    )
+
     op: Literal["remove_picture"]
     note: NoteRef
 

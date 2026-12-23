@@ -40,6 +40,7 @@ LAYERS = (
     ),
     Layer("index", ("index",)),
     Layer("store", ("store",)),
+    Layer("api", ("api", "middleware")),
     Layer("adapters", ("cli",)),
     Layer("root", ("app",)),
 )

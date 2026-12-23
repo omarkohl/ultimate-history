@@ -24,6 +24,12 @@ MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 DATA_FILES = (*(f"{kind}.csv" for kind in KINDS), EXTRA_FILE, TAGS_FILE)
 
 
+class UploadError(ValueError):
+    def __init__(self, code: str, message: str) -> None:
+        super().__init__(message)
+        self.code = code
+
+
 class FilesInvalidError(Exception):
     def __init__(self, errors: tuple[Error, ...]) -> None:
         super().__init__(f"{len(errors)} data file errors")
@@ -47,6 +53,17 @@ class Store:
     def media_files(self) -> list[str]:
         return sorted(p.name for p in self.media_dir.iterdir() if p.is_file())
 
+    def view(self) -> tuple[int, Dataset]:
+        with self._lock:
+            return self.revision, self.dataset
+
+    def read_files(self) -> dict[str, bytes]:
+        return {
+            name: (self.data_dir / name).read_bytes()
+            for name in DATA_FILES
+            if (self.data_dir / name).exists()
+        }
+
     def refresh(self) -> bool:
         with self._lock:
             if self._read_signature() == self._signature:
@@ -58,9 +75,11 @@ class Store:
     def save_upload(self, filename: str, data: bytes) -> str:
         ext = extension_of(filename).lower()
         if ext not in IMAGE_EXTENSIONS:
-            raise ValueError("upload must be a png, jpg or jpeg image")
+            raise UploadError("bad_upload", "upload must be a png, jpg or jpeg image")
         if len(data) > MAX_UPLOAD_BYTES:
-            raise ValueError(f"upload too large (limit {MAX_UPLOAD_BYTES} bytes)")
+            raise UploadError(
+                "too_large", f"upload too large (limit {MAX_UPLOAD_BYTES} bytes)"
+            )
         upload_id = uuid.uuid4().hex + ext
         self.uploads_dir.mkdir(parents=True, exist_ok=True)
         temp = self.uploads_dir / f".{upload_id}.tmp"
@@ -127,12 +146,7 @@ class Store:
 
     def _load(self) -> None:
         signature = self._read_signature()
-        files = {
-            name: (self.data_dir / name).read_bytes()
-            for name in DATA_FILES
-            if (self.data_dir / name).exists()
-        }
-        loaded = decode(files)
+        loaded = decode(self.read_files())
         if isinstance(loaded, LoadErrors):
             self.file_errors = tuple(load_errors(loaded))
         else:

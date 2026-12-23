@@ -114,14 +114,14 @@ Done: strict ruff/mypy/pytest, `main.py check`, CI, commit hook, agent rules in
 
 ### 1.8 HTTP API and `serve` — `feat: HTTP API for agents`
 
-- [ ] Dependencies: `fastapi`, `uvicorn`, `python-multipart`.
-- [ ] `uh/api.py`: endpoints of design §6 except sync/import-anki; one error shape; `id`
+- [x] Dependencies: `fastapi`, `uvicorn`, `python-multipart`.
+- [x] `uh/api.py`: endpoints of design §6 except sync/import-anki; one error shape; `id`
       path params; refresh before each request; ETag on snapshot; SSE.
-- [ ] Middleware: Host check, Origin check for non-GET (design §4 Security).
-- [ ] `main.py serve [--port] [--no-ui]`, `UH_PORT`, bind `127.0.0.1`.
-- [ ] Integration tests with `TestClient` on a temp dir, results checked through read
+- [x] Middleware: Host check, Origin check for non-GET (design §4 Security).
+- [x] `main.py serve [--port] [--no-ui]`, `UH_PORT`, bind `127.0.0.1`.
+- [x] Integration tests with `TestClient` on a temp dir, results checked through read
       endpoints. Enumerating test: every non-GET route refuses a foreign `Origin`.
-- [ ] Every op in `/openapi.json` has an example.
+- [x] Every op in `/openapi.json` has an example.
 
 ### 1.9 Sync — `feat: sync and Anki import through the app`
 
