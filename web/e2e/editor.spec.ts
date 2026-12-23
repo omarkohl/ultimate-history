@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { dataFile, openThroughPalette, seedPerson, spareTags } from "./helpers";
+import {
+  dataFile,
+  openApp,
+  openThroughPalette,
+  seedPerson,
+  spareTags,
+} from "./helpers";
 
 test("open a note through the palette, edit a field, see it in the file", async ({
   page,
@@ -20,6 +26,33 @@ test("open a note through the palette, edit a field, see it in the file", async 
   await expect
     .poll(() => dataFile("person.csv"))
     .toContain("Edited in the browser");
+});
+
+test("the page title names what is open", async ({ page, request }) => {
+  await seedPerson(request, "E2E Title Person");
+  await openApp(page);
+  await expect(page).toHaveTitle("Ultimate History");
+  await openThroughPalette(page, "E2E Title Person");
+  await expect(page).toHaveTitle("E2E Title Person – Ultimate History");
+  await page.keyboard.press("v");
+  await expect(page).toHaveTitle("Explore – Ultimate History");
+  await page.getByRole("link", { name: "Ultimate History" }).click();
+  await expect(page).toHaveTitle("Ultimate History");
+  await expect(page.getByText("Select a note.")).toBeVisible();
+});
+
+test("the name stays in view while the note scrolls", async ({
+  page,
+  request,
+}) => {
+  await seedPerson(request, "E2E Sticky Person");
+  await openThroughPalette(page, "E2E Sticky Person");
+  await page
+    .getByRole("button", { name: "Delete note" })
+    .scrollIntoViewIfNeeded();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "E2E Sticky Person" }),
+  ).toBeInViewport({ ratio: 1 });
 });
 
 test("a stale save shows the conflict inside the open editor", async ({

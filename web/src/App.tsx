@@ -29,6 +29,7 @@ import type { PaletteAction, PaletteEntry } from "./lib/search";
 import { allows, sessionStore } from "./lib/session";
 import { statusStore } from "./lib/status";
 import { snapshotStore } from "./lib/store";
+import { titleOf } from "./lib/text";
 import { panelStore } from "./panel-store";
 
 const TYPES: { type: NoteType; label: string }[] = [
@@ -105,6 +106,16 @@ export function App() {
     [byType, type, text, tag],
   );
   const current = routeId === null ? null : (byId.get(routeId) ?? null);
+  const context = exploring
+    ? "Explore"
+    : creating !== null
+      ? `New ${creating}`
+      : current && titleOf(current);
+  useEffect(() => {
+    document.title = context
+      ? `${context} – Ultimate History`
+      : "Ultimate History";
+  }, [context]);
   const [seenId, setSeenId] = useState<string | null>(null);
   if ((current?.id ?? null) !== seenId) {
     setSeenId(current?.id ?? null);
@@ -276,7 +287,11 @@ export function App() {
   return (
     <div className="app">
       <header>
-        <h1>Ultimate History</h1>
+        <h1>
+          <a href={visiting ? EXPLORE_HASH : "#/"} title="Go to the main page">
+            Ultimate History
+          </a>
+        </h1>
         <nav aria-label="Note type">
           {TYPES.map((t, i) => (
             <button

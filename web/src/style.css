@@ -280,6 +280,13 @@ header h1 {
   letter-spacing: -0.01em;
   margin-right: var(--space-2);
 }
+header h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+header h1 a:hover {
+  color: var(--accent);
+}
 header nav {
   display: flex;
   gap: var(--space-1);
@@ -348,7 +355,16 @@ main > * {
 }
 main > [aria-label="Detail"] {
   background: var(--bg);
-  padding-top: var(--space-4);
+  padding-top: var(--space-2);
+  scroll-padding-top: 3.5rem;
+}
+main > [aria-label="Detail"] h2 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 calc(-1 * var(--space-1)) var(--space-1);
+  padding: var(--space-2) var(--space-1);
+  background: var(--bg);
 }
 main > [aria-label="List"] {
   display: grid;

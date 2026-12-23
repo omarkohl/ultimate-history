@@ -38,5 +38,7 @@ test("a visitor browses the site and cannot edit", async ({ page }) => {
   await expect(
     page.getByRole("heading", { level: 2, name: "Otto von Bismarck" }),
   ).toHaveCount(0);
+  await page.getByRole("link", { name: "Ultimate History" }).click();
+  await expect(axis).toBeVisible();
   expect(problems).toEqual([]);
 });
