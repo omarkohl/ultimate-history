@@ -188,7 +188,7 @@ Dates support:
 - `source_license`: Attribution
 
 ### Event
-- `name`: Event name
+- `name`: Event name. **No year in the name** (an Anki card asks for the date). If the name is ambiguous, use the standard distinguishing name (e.g. "Second Defenestration of Prague"), not a year.
 - `summary`: Brief description (used in isolation for quiz questions - must be distinctive and informative without being verbose)
 - `date_start`/`date_end`: see Date Format above
 - `tags`, `notes`, `source_license`: Same as Person
