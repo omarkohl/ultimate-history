@@ -3,7 +3,6 @@ import { makeNote, makeRelation } from "../../test/notes";
 import { px } from "./axis";
 import {
   buildTimeline,
-  cardLayout,
   density,
   fitScale,
   layoutScale,
@@ -125,23 +124,6 @@ describe("packRows", () => {
       expect(layoutScale(k)).toBeLessThanOrEqual(k * 1.0001);
       expect(layoutScale(k) * 1.4143).toBeGreaterThan(k);
     }
-  });
-});
-
-describe("cardLayout", () => {
-  it("gives every item a box and no two boxes overlap", () => {
-    const t = buildTimeline(
-      [
-        makeNote("a", { date_end: "1850" }),
-        makeNote("b", { date_start: "1810", date_end: "1870" }),
-        makeNote("e", { type: "event", date_start: "1805" }),
-      ],
-      [],
-    );
-    const boxes = cardLayout(t.items);
-    expect(boxes).toHaveLength(3);
-    const [a, b, c] = boxes.map((x) => x.y);
-    expect(new Set([a, b, c]).size).toBe(3);
   });
 });
 

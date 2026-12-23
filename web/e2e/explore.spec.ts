@@ -70,19 +70,6 @@ test("arrow keys walk the axis and zoom keeps the note in view", async ({
   await expect(bar(page, "E2E Zoom Person")).toBeInViewport();
 });
 
-for (const library of ["React Flow", "Cytoscape.js"]) {
-  test(`${library} shows the same notes`, async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("link", { name: "Explore" }).click();
-    await page.getByRole("link", { name: library }).click();
-    const view = page.getByRole("group", { name: `Time axis, ${library}` });
-    await expect(view).toBeVisible();
-    await expect(
-      view.locator("canvas, .react-flow__node").first(),
-    ).toBeAttached();
-  });
-}
-
 test("a type key leaves the time axis for the list", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Explore" }).click();

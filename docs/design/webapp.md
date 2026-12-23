@@ -412,24 +412,11 @@ Observations:
 - The data is small: ~200 nodes today, maybe ~2,000 later. DOM rendering is fine for any
   neighborhood or filtered view. Only a full overview needs canvas/WebGL.
 
-**Decision: combine small parts, not one big library.**
-
-- `graphology` is the client graph model: neighborhoods, shortest paths, filters,
-  layouts. Built once from the snapshot. Shared by all views.
-- React Flow renders the rich views (neighborhood, time axis). This is where "beautiful"
-  matters.
-- `d3-scale` for the time axis.
-- Add Sigma.js (it uses graphology directly) only if we build a whole-graph overview.
-- Each view is its own component, so one view can change library without the others.
-
-Rejected: Cytoscape.js as the only library. It is the best single all-rounder, but rich
-cards (portrait + name + dates + text) are harder to make beautiful, and that is the main
-goal of the explore view.
-
-**Check before phase 4:** a prototype of the time-axis view with real data, in React Flow
-and in Cytoscape.js, to confirm the decision. A third prototype is our own timeline (HTML and
-CSS, no library): there a zoom stretches only the time, so text keeps its size. All three stay until
-the decision.
+**Decision: our own timeline (HTML and CSS, no library).** Prototypes in React Flow, Cytoscape.js and
+own code were compared with the real data. In the libraries a zoom scales time and text together, so
+text becomes unreadable. In our timeline a zoom stretches only the time, items are real links
+(keyboard, screen reader, new tab) and the code is 3 kB (Cytoscape.js: 139 kB). `graphology` stays the
+client graph model. To do before about 2,000 notes: render only the visible rows.
 
 **First user: the curator.** A click opens the editor. The view shows data gaps: notes without
 relations, missing reverse relations, free Anki slots, periods with few or no notes.

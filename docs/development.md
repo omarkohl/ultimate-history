@@ -80,12 +80,11 @@ Neighborhood graph (`Graph.tsx`, `lib/graph.ts`): a graphology graph of the snap
 the current note and its 1-hop neighbors (both directions, thick edge = in Anki). Click a neighbor,
 or `g`, arrows to select and `Enter`, to open it (right/down: next neighbor in name order, left/up: previous).
 
-Explore prototypes (`v` or "Explore"): three views of the persons and events on a time axis, for
-comparison, not final. `#/explore` is our own timeline (`ExploreTimeline.tsx`), `#/explore/flow` uses
-React Flow, `#/explore/cytoscape` uses Cytoscape.js. `Explore.tsx` holds what they share: filters,
-data gaps (`lib/gaps.ts`), relations of the active note, info card. `lib/explore.ts` keeps filters and
+Explore (`v` or "Explore", `#/explore`): the persons and events on a time axis. `Explore.tsx` holds the
+filters, the data gaps (`lib/gaps.ts`), the relations of the active note and the info card;
+`ExploreTimeline.tsx` draws the axis. `lib/explore.ts` keeps filters and
 position during a trip to the editor. `lib/axis.ts` maps years to places: a period of more than 150
-years without notes gets a fixed width. `lib/timeline.ts` packs the rows. In our timeline only CSS
+years without notes gets a fixed width. `lib/timeline.ts` packs the rows. Only CSS
 (`--k`) computes the item positions, so a zoom step does not render the items again. Keys there:
 arrows, `Home`, `End`, `+`, `-`, `0` (all years), `Enter` (editor); `Ctrl`+wheel zooms, drag pans.
 

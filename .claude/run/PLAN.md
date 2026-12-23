@@ -48,9 +48,9 @@ Done: neighborhood graph, undo with `u` (see jj log).
 
 ## Phase 4: Explore view
 
-- [ ] 4.1 Prototype time-axis view with real data in React Flow and Cytoscape.js
+- [x] 4.1 Prototype time-axis view with real data in React Flow and Cytoscape.js
       (design §7.1). Show both to the user; record the decision in the design doc.
-- [ ] 4.2 Plan the explore view tasks here after the decision.
+- [x] 4.2 Decided: our own timeline stays (design §7.1).
 
 ---
 

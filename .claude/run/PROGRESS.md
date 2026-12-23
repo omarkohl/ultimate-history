@@ -47,10 +47,22 @@
 - 2.7: a `version_conflict` while a field editor is open is shown inside that editor (`splitErrors` got `conflictField`); found by the E2E test, which first failed because the message appeared above the fields.
 - 2.7: status bar = `/api/status` (file errors, last sync) + the validation errors of the last run (20 shown). It refreshes on every snapshot revision. Header buttons "Sync" and "Import Anki edits", palette actions, `Ctrl+S`.
 - 2.7: speed budget on real data (211 notes), headless Chromium: `j`/`k` median 8 ms (max 25); save of a field median 86-108 ms (max 116), server `Store.write` alone about 5 ms. Before, 144-167 ms: the editor waited for the snapshot refetch. Now a field save answers on the write result (`apply(..., {early: true})`); the prediction plus the new version from the result stay shown until the snapshot arrives. `speed.spec.ts` asserts the medians (50 / 200 ms).
+- 4.1: Decided by the user: our own timeline stays, the React Flow and Cytoscape.js views are removed.
+  The curator is the first user.
+  - Measured in headless Chromium, 1500x900, one run, frame time p95 / max in ms. "x10" repeats the
+    data ten times in the browser (2,240 persons and events).
+
+    | View | Ready | Zoom | Pan | Hover | x10 zoom | x10 pan | x10 hover | Code (gzip) |
+    |---|---|---|---|---|---|---|---|---|
+    | Own timeline | 400 | 17 / 33 | 17 / 17 | 17 / 33 | 117 / 200 | 17 / 17 | 17 / 17 | 3 kB |
+    | React Flow | 430 | 17 / 50 | 17 / 50 | 50 / 83 | 17 / 400 | 300 / 433 | 633 / 633 | 57 kB, shared with the graph |
+    | Cytoscape.js | 486 | 17 / 33 | 17 / 17 | 17 / 33 | 17 / 33 | 67 / 83 | 83 / 100 | 139 kB |
+  - Own timeline: text keeps its size, items are links (keyboard, screen reader, new tab), shows
+    periods with few notes. To do before 2,000 notes: render only the visible rows.
+  - React Flow: richest cards; text shrinks with the zoom.
+  - Cytoscape.js: fast at any size; no accessible nodes, simple boxes.
 
 ## For review
-
-- 4.1: `cytoscape` 3.34.3 (7 Sep 2026); 3.34.4 is under 2 weeks old, so it is not used.
 
 - 2.7: `@playwright/test` 1.64.0 (7 Oct, exactly 2 weeks old).
 
@@ -78,19 +90,3 @@
 - 3.2: add a version (or expected old value) to the `set_relation`, `delete_relation`, `set_picture` and `remove_picture` inverse ops in `uh/changeset.py`, to guard undo against later edits (server change).
 
 ## Blocked
-
-- 4.1: Waiting for the user: which of the three explore prototypes stays. The user wants all three
-  for now, and the curator as the first user.
-  - Run: `uv run main.py serve`, then press `v`. The links at the top left switch the view.
-  - Measured in headless Chromium, 1500x900, one run, frame time p95 / max in ms. "x10" repeats the
-    data ten times in the browser (2,240 persons and events).
-
-    | View | Ready | Zoom | Pan | Hover | x10 zoom | x10 pan | x10 hover | Code (gzip) |
-    |---|---|---|---|---|---|---|---|---|
-    | Own timeline | 400 | 17 / 33 | 17 / 17 | 17 / 33 | 117 / 200 | 17 / 17 | 17 / 17 | 3 kB |
-    | React Flow | 430 | 17 / 50 | 17 / 50 | 50 / 83 | 17 / 400 | 300 / 433 | 633 / 633 | 57 kB, shared with the graph |
-    | Cytoscape.js | 486 | 17 / 33 | 17 / 17 | 17 / 33 | 17 / 33 | 67 / 83 | 83 / 100 | 139 kB |
-  - Own timeline: text keeps its size, items are links (keyboard, screen reader, new tab), shows
-    periods with few notes. To do before 2,000 notes: render only the visible rows.
-  - React Flow: richest cards; text shrinks with the zoom.
-  - Cytoscape.js: fast at any size; no accessible nodes, simple boxes.

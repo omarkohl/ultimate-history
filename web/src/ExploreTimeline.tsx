@@ -17,7 +17,7 @@ import {
   type Axis,
   type Pos,
 } from "./lib/axis";
-import { exploreStore, type ViewProps } from "./lib/explore";
+import { exploreStore } from "./lib/explore";
 import { noteHash } from "./lib/route";
 import {
   clampScale,
@@ -27,6 +27,7 @@ import {
   neighborItem,
   packRows,
   type Link,
+  type Timeline,
   type TimelineItem,
 } from "./lib/timeline";
 
@@ -165,14 +166,23 @@ const guidAt = (target: EventTarget) =>
     ? (target.closest<HTMLElement>("[data-guid]")?.dataset.guid ?? null)
     : null;
 
-export default function ExploreTimeline({
+interface Props {
+  timeline: Timeline;
+  items: TimelineItem[];
+  active: string | null;
+  related: Map<string, Link>;
+  onActive: (guid: string | null) => void;
+  onOpen: (guid: string) => void;
+}
+
+export function ExploreTimeline({
   timeline,
   items,
   active,
   related,
   onActive,
   onOpen,
-}: ViewProps) {
+}: Props) {
   const { axis } = timeline;
   const scroller = useRef<HTMLDivElement>(null);
   const anchor = useRef<{ at: Pos; x: number } | null>(null);

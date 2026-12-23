@@ -1,37 +1,24 @@
-import { lazy, Suspense, useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useStore } from "zustand";
 import { ExploreCard } from "./ExploreCard";
+import { ExploreTimeline } from "./ExploreTimeline";
 import type { Note, Relation } from "./lib/api";
 import { exploreStore } from "./lib/explore";
 import { countGaps, findGaps, GAP_LABELS, type GapKind } from "./lib/gaps";
 import { filterNotes } from "./lib/list";
-import { exploreHash, type ExploreView } from "./lib/route";
 import { tagGroups } from "./lib/tags";
 import { buildTimeline, type Link } from "./lib/timeline";
 
-const VIEWS = {
-  timeline: {
-    label: "Timeline",
-    View: lazy(() => import("./ExploreTimeline")),
-  },
-  flow: { label: "React Flow", View: lazy(() => import("./ExploreFlow")) },
-  cytoscape: {
-    label: "Cytoscape.js",
-    View: lazy(() => import("./ExploreCytoscape")),
-  },
-};
-const VIEW_NAMES = Object.keys(VIEWS) as ExploreView[];
 const GAP_KINDS = Object.keys(GAP_LABELS) as GapKind[];
 const NO_LINKS: Link[] = [];
 
 interface Props {
-  view: ExploreView;
   notes: Note[];
   relations: Relation[];
   onOpen: (id: string) => void;
 }
 
-export function Explore({ view, notes, relations, onOpen }: Props) {
+export function Explore({ notes, relations, onOpen }: Props) {
   const text = useStore(exploreStore, (s) => s.text);
   const tag = useStore(exploreStore, (s) => s.tag);
   const gap = useStore(exploreStore, (s) => s.gap);
@@ -78,22 +65,10 @@ export function Explore({ view, notes, relations, onOpen }: Props) {
     },
     [byGuid, onOpen],
   );
-  const { View } = VIEWS[view];
 
   return (
     <section className="explore" aria-label="Explore">
       <div className="explore-bar">
-        <nav aria-label="View">
-          {VIEW_NAMES.map((name) => (
-            <a
-              key={name}
-              href={exploreHash(name)}
-              aria-current={name === view ? "true" : undefined}
-            >
-              {VIEWS[name].label}
-            </a>
-          ))}
-        </nav>
         <input
           type="search"
           data-filter
@@ -160,16 +135,14 @@ export function Explore({ view, notes, relations, onOpen }: Props) {
             </button>
           </p>
         ) : (
-          <Suspense fallback={<p className="explore-empty">Loading...</p>}>
-            <View
-              timeline={timeline}
-              items={items}
-              active={active}
-              related={related}
-              onActive={setActive}
-              onOpen={open}
-            />
-          </Suspense>
+          <ExploreTimeline
+            timeline={timeline}
+            items={items}
+            active={active}
+            related={related}
+            onActive={setActive}
+            onOpen={open}
+          />
         )}
         {activeItem && (
           <ExploreCard item={activeItem} links={links} gaps={gaps} />

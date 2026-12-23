@@ -9,7 +9,7 @@ import {
 } from "react";
 import { useStore } from "zustand";
 import { Help } from "./Help";
-import { useExploreView, useKeymap, useRouteNoteId } from "./hooks";
+import { useExploring, useKeymap, useRouteNoteId } from "./hooks";
 import { Explore } from "./Explore";
 import { NoteDetail } from "./NoteDetail";
 import { NewNote } from "./NewNote";
@@ -21,7 +21,7 @@ import { actionNoteType, isAction, type Action } from "./lib/keymap";
 import { exploreStore } from "./lib/explore";
 import { buildGraph } from "./lib/graph";
 import { filterNotes, stepId } from "./lib/list";
-import { exploreHash, noteHash } from "./lib/route";
+import { EXPLORE_HASH, noteHash } from "./lib/route";
 import type { PaletteAction, PaletteEntry } from "./lib/search";
 import { statusStore } from "./lib/status";
 import { snapshotStore } from "./lib/store";
@@ -65,8 +65,7 @@ export function App() {
   const byType = useStore(snapshotStore, (s) => s.byType);
   const running = useStore(statusStore, (s) => s.running);
   const routeId = useRouteNoteId();
-  const exploreView = useExploreView();
-  const exploring = exploreView !== null;
+  const exploring = useExploring();
   const [type, setType] = useState<NoteType>("person");
   const [text, setText] = useState("");
   const [tag, setTag] = useState("");
@@ -145,7 +144,7 @@ export function App() {
       if (current) {
         exploreStore.setState({ focus: current.guid });
       }
-      window.location.hash = exploreHash("timeline");
+      window.location.hash = EXPLORE_HASH;
     }
   }, [exploring, byGuid, current]);
 
@@ -261,7 +260,7 @@ export function App() {
           ))}
         </nav>
         <a
-          href={exploreHash("timeline")}
+          href={EXPLORE_HASH}
           aria-current={exploring ? "true" : undefined}
           onClick={(e) => {
             if (!exploring && !(e.ctrlKey || e.metaKey || e.shiftKey)) {
@@ -314,17 +313,16 @@ export function App() {
         </p>
       )}
       {(status === "idle" || status === "loading") && <p>Loading...</p>}
-      {status === "ready" && exploreView !== null && (
+      {status === "ready" && exploring && (
         <main className="explore-main">
           <Explore
-            view={exploreView}
             notes={snapshot?.notes ?? []}
             relations={snapshot?.relations ?? []}
             onOpen={go}
           />
         </main>
       )}
-      {status === "ready" && exploreView === null && (
+      {status === "ready" && !exploring && (
         <main>
           <section aria-label="List">
             <input

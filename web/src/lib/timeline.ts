@@ -6,7 +6,6 @@ const ROW_GAP_PX = 6;
 const BUCKET_YEARS = 25;
 const THIN_COUNT = 2;
 const MAX_SCALE = 40;
-const CARD = { scale: 5, width: 190, height: 58, gap: 12 };
 
 export interface TimelineItem {
   guid: string;
@@ -46,14 +45,6 @@ export interface Bucket {
   thin: boolean;
   start: Pos;
   end: Pos;
-}
-
-export interface CardBox {
-  item: TimelineItem;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
 }
 
 function buildLinks(
@@ -152,32 +143,6 @@ export function packRows(
     rows.set(item.guid, row);
   }
   return { rows, count: ends.length };
-}
-
-/** Fixed boxes for the libraries that zoom time and text together. */
-export function cardLayout(items: TimelineItem[]): CardBox[] {
-  const step = CARD.height + CARD.gap;
-  const pack = (type: TimelineItem["type"]) => {
-    const group = items.filter((i) => i.type === type);
-    return { group, ...packRows(group, CARD.scale, () => CARD.width) };
-  };
-  const events = pack("event");
-  const persons = pack("person");
-  return [
-    { ...events, top: 0 },
-    { ...persons, top: events.count * step + CARD.height },
-  ].flatMap(({ group, rows, top }) =>
-    group.map((item) => {
-      const x = px(item.from, CARD.scale);
-      return {
-        item,
-        x,
-        y: top + (rows.get(item.guid) ?? 0) * step,
-        width: Math.max(CARD.width, px(item.to, CARD.scale) - x),
-        height: CARD.height,
-      };
-    }),
-  );
 }
 
 export function density(items: TimelineItem[], axis: Axis): Bucket[] {
