@@ -1,125 +1,119 @@
 ---
 name: entity-manager
-description: Create and edit historical entities (persons, events, QA cards, cloze cards) in the Neo4j database. Use when the user wants to add a new person, event, QA, or cloze, create relationships between entities, or explore existing entities to find related content.
+description: Create and edit historical entities (persons, events, QA cards, cloze cards) through the local HTTP API of the app. Use when the user wants to add a new person, event, QA, or cloze, create relationships between entities, or explore existing entities to find related content.
 allowed-tools: Bash, Read, Grep, Glob
 ---
 
 # Entity Manager Skill
 
-Manage historical entities (persons, events, QA, cloze) in the Neo4j graph database.
+Manage historical entities (persons, events, QA, cloze) through the HTTP API of the local app (design: `docs/design/webapp.md` section 6). Every change is validated and written to the CSV files in `src/data/` at once.
 
-## Prerequisites
+**Accuracy is fundamental.** Never invent facts, dates or relations. If in doubt, check Wikipedia or ask the user. Leave a field empty rather than guess. Cross-check everything you write.
 
-Environment variables must be set:
-- `NEO4J_URI` - Database connection URI
-- `NEO4J_PASSWORD` - Database password
+**NEVER read the `.env` file.** Do not read or edit the CSV files in `src/data/` directly: read through the API, write through changesets.
 
-**NEVER read the `.env` file** - credentials are loaded from environment.
+## Start the server
 
-**NEVER read the CSV files in `src/data/`** - always use Neo4j queries to look up entity data.
-
-## CLI Tool
-
-All commands use: `uv run tools/neo4j_query.py <command>`
-
-### Query Commands
+Each checkout runs its own server on its own port. A server of another checkout may answer on the default port and you would write to the wrong repository: choose a port that no other checkout uses (set `UH_PORT` per checkout) and check that the server you started is yours (`ps` shows its working directory).
 
 ```bash
-# List all tags with usage counts
-uv run tools/neo4j_query.py tags
-
-# List entities by type
-uv run tools/neo4j_query.py list person
-uv run tools/neo4j_query.py list event
-uv run tools/neo4j_query.py list qa
-uv run tools/neo4j_query.py list cloze
-
-# Search entities (fuzzy, case-insensitive)
-uv run tools/neo4j_query.py search "napoleon"
-
-# Show all properties of an entity (name, dates, known_for/summary, notes, source, tags)
-uv run tools/neo4j_query.py show "Napoleon Bonaparte"
-
-# Get all relationships for an entity
-uv run tools/neo4j_query.py relations "Napoleon Bonaparte"
-
-# Find potentially related entities by time period and tags
-uv run tools/neo4j_query.py find-related "New Entity" --start 1789 --end 1815 --tag "UH::Region::Europe"
+UH_PORT=${UH_PORT:-8765}; API=http://127.0.0.1:$UH_PORT
+curl -s $API/api/status || (nohup uv run main.py serve --no-ui --port $UH_PORT >/dev/null 2>&1 &)
+sleep 3; curl -s $API/api/status   # {"files_valid": true, "errors": [], ...}
 ```
 
-### Create Commands
+If the port is taken by another checkout, pick another port. If `files_valid` is false, fix the listed errors first (writes are refused until then). The schema of every request, with an example for each op, is at `$API/openapi.json`. Send JSON with `-H 'Content-Type: application/json'`.
+
+## Reading
 
 ```bash
-# Create a person
-uv run tools/neo4j_query.py create-person "Otto von Bismarck" \
-  --known-for "German chancellor who unified Germany" \
-  --birth 1815 --death 1898 \
-  --tag "UH::Region::Europe::Central" \
-  --tag "UH::Period::19th_Century" \
-  --tag "UH::Theme::Politics"
-
-# Create an event
-uv run tools/neo4j_query.py create-event "Franco-Prussian War" \
-  --summary "War between France and Prussia leading to German unification" \
-  --start 1870 --end 1871 \
-  --tag "UH::Region::Europe::Western" \
-  --tag "UH::Period::19th_Century" \
-  --tag "UH::Theme::War"
-
-# Create a QA card
-uv run tools/neo4j_query.py create-qa "What triggered the Franco-Prussian War?" \
-  --answer "The Ems Dispatch, a telegram edited by Bismarck to provoke France" \
-  --tag "UH::Region::Europe" \
-  --tag "UH::Period::19th_Century"
-
-# Create a Cloze card (must have valid {{c1::deletion}} syntax)
-uv run tools/neo4j_query.py create-cloze \
-  "The {{c1::Franco-Prussian War}} (1870-1871) led to {{c2::German unification}}." \
-  --tag "UH::Region::Europe" \
-  --tag "UH::Period::19th_Century"
-
-# Create a new Region or Period tag
-uv run tools/neo4j_query.py create-tag "UH::Region::Europe::Central"
-uv run tools/neo4j_query.py create-tag "UH::Period::19th_Century"
-
-# Add relationship between entities
-uv run tools/neo4j_query.py add-rel "Otto von Bismarck" "Franco-Prussian War" \
-  "orchestrated the war to complete German unification"
-
-# Delete a relationship between entities
-uv run tools/neo4j_query.py delete-rel "Otto von Bismarck" "Franco-Prussian War"
-
-# Delete an entity
-uv run tools/neo4j_query.py delete "Some Entity"
+curl -s "$API/api/notes?q=bismarck"      # id, guid, type, title, dates. Filters: type=person|event|qa|cloze, tag=UH::Region::Europe
+curl -s "$API/api/notes/<id>"            # all fields, version, outgoing + incoming relations
+curl -s "$API/api/notes/<id>/candidates" # related candidates by time overlap and shared tags
+curl -s "$API/api/tags"                  # valid tags with usage counts
+curl -s "$API/api/validate"              # all problems + notes with free Anki slots
 ```
 
-### Update Commands
+`<id>` is the `id` of a search result (path parameter). JSON bodies use the `guid`. Ambiguous names are never guessed: pick the right result yourself.
 
-Update existing entities (only specified fields are modified):
+Read-only SQL for anything else. Tables: `note` (`guid`, `type`, `name`, `year_start`, `year_end`, ...), `relation` (`source_guid`, `target_guid`, `description`, `in_anki`), `note_tag` (`guid`, `tag`), `tag`.
 
 ```bash
-# Update a person
-uv run tools/neo4j_query.py update-person "Otto von Bismarck" \
-  --known-for "Unified Germany through diplomacy and war" \
-  --death 1898
-
-# Update an event
-uv run tools/neo4j_query.py update-event "Franco-Prussian War" \
-  --summary "War that unified Germany" \
-  --end 1871
-
-# Update a QA card
-uv run tools/neo4j_query.py update-qa "What triggered the Franco-Prussian War?" \
-  --answer "The Ems Dispatch provoked France into declaring war"
-
-# Update a Cloze card
-uv run tools/neo4j_query.py update-cloze "The {{c1::Franco-Prussian War}}..." \
-  --notes "Updated context"
-
-# Rename an entity
-uv run tools/neo4j_query.py update-person "Old Name" --new-name "New Name"
-uv run tools/neo4j_query.py update-event "Old Event" --new-name "New Event Name"
+curl -s $API/api/query -H 'Content-Type: application/json' -d '{"sql":
+ "SELECT name, year_start FROM note WHERE type = '"'"'person'"'"' AND year_start BETWEEN 1789 AND 1815 ORDER BY year_start"}'
+curl -s $API/api/query -H 'Content-Type: application/json' -d '{"sql":
+ "SELECT n.name, SUM(r.in_anki) AS in_anki, COUNT(*) AS total FROM note n JOIN relation r ON r.source_guid = n.guid GROUP BY n.guid HAVING total > in_anki"}'
 ```
+
+The second query lists notes with relations that are not in Anki (curation).
+
+## Writing: changesets
+
+All writes are changesets: `POST $API/api/changesets` with `{"dry_run": bool, "ops": [...]}`. They are atomic: all ops apply or none, and all errors come back at once. **Always run with `"dry_run": true` first**, read the result, then send the same body with `false`.
+
+Ops: `create_note`, `update_note`, `delete_note`, `set_relation`, `delete_relation`, `set_picture`, `remove_picture`. A note is referenced by `{"guid": "..."}`, or by `{"ref": "new1"}` for a note created earlier in the same changeset.
+
+### Create a person with relations (one changeset)
+
+Write the JSON to a file outside the repo (the scratchpad or `$TMPDIR`): this avoids shell quoting problems.
+
+```bash
+cat > "$TMPDIR/cs.json" <<'JSON'
+{"dry_run": true, "ops": [
+ {"op": "create_note", "ref": "new1", "type": "person",
+  "fields": {"name": "Otto von Bismarck",
+             "known_for": "Prussian statesman who unified Germany through diplomacy and war",
+             "date_start": "1815", "date_end": "1898"},
+  "tags": ["UH::Region::Europe::Central", "UH::Period::19th_Century", "UH::Theme::Politics"]},
+ {"op": "set_relation", "source": {"ref": "new1"}, "target": {"guid": "<guid of Franco-Prussian War>"},
+  "description": "orchestrated the war through the Ems Dispatch to complete German unification",
+  "reverse_description": "war that Bismarck engineered to unite the German states under Prussia"}
+]}
+JSON
+curl -s $API/api/changesets -H 'Content-Type: application/json' -d @"$TMPDIR/cs.json"   # dry run
+sed -i 's/"dry_run": true/"dry_run": false/' "$TMPDIR/cs.json"
+curl -s $API/api/changesets -H 'Content-Type: application/json' -d @"$TMPDIR/cs.json"   # real
+```
+
+The result has `created` (new GUIDs by `ref`), `relations` (with the `in_anki` of each), `versions` and `inverse` (ops that undo the changeset).
+
+Fields: person `name`, `known_for`, `date_start`, `date_end`, `notes`, `source_license`. Event `name`, `summary`, `date_start`, `date_end`, `notes`, `source_license`. QA `question`, `answer`, `notes`, `source_license`. Cloze `text`, `notes`, `source_license`. `tags` is the full list. `update_note` and `delete_note` need the `version` (missing: `version_required`). `update_note` takes the `version` from the note you read, partial `fields`, and `tags` that replaces the whole list.
+
+### Errors
+
+Every error has the shape `{"errors": [{"op": 0, "field": "tags", "code": "...", "message": "..."}]}`; `op` is the index in `ops`. Fix all of them and dry run again.
+
+- `422`: validation error (missing Region/Period tag, duplicate name, bad date, bad cloze, 6th `in_anki` relation, ...). Nothing was written. `ambiguous_name`: an undated name with `:`, `–` or a number in parentheses; add the date. `ambiguous_description`: the target has no date and the description has `(1815):`; rephrase it.
+- `409 version_conflict`: the note changed since you read it (the human may edit in the UI). Read the note again, re-apply your change to the new state, retry. Never copy the new version in blindly.
+- `409 has_incoming_relations`: other notes link to the note you delete. Delete those relations first, or use `"force": true` only if the user wants the notes unlinked.
+- `409 files_invalid`: the data files have errors (see `/api/status`). Writes are refused.
+- `404`: unknown `<id>` in a URL path. An unknown GUID inside a changeset is a 422 `unknown_note`.
+
+### One bad and one good request
+
+Bad:
+
+```json
+{"op": "create_note", "type": "person", "fields": {"name": "Karl Marx", "known_for": "...", "date_start": "1818", "date_end": "1883"}, "tags": []}
+```
+
+Reason: no Region and Period tag (every card needs both).
+
+Good:
+
+```json
+{"op": "create_note", "type": "person", "fields": {"name": "Karl Marx", "known_for": "...", "date_start": "1818", "date_end": "1883"}, "tags": ["UH::Region::Europe::Central", "UH::Period::19th_Century"]}
+```
+
+Reason: tags from the vocabulary and real dates, so the dry run passes.
+
+### Curation with `in_anki`
+
+A relation can be stored without being shown in Anki. A new relation gets `"in_anki": true` if the source has a free slot (max 5 persons + 5 events), else false. Set `in_anki` on `set_relation` to choose; `true` on a full note is an error. Deleting an `in_anki` relation does not promote another one: check `GET /api/validate` for notes with free slots and promote with `set_relation` (same description, `"in_anki": true`).
+
+## Review
+
+The server writes the CSV files. Show the user the result with `jj diff`. Do not commit: the user decides. To undo, send the `inverse` ops of the changeset result.
 
 ## Tagging System
 
@@ -171,7 +165,7 @@ Format: `UH::Theme::<Theme>`
 | Science | Technology, medicine, discoveries |
 | Religion | Faiths, religious movements |
 
-**Theme tags cannot be created directly** - they are auto-created when used. New themes require GitHub discussion.
+**Only tags in the vocabulary are valid** (`GET /api/tags`). Do not invent tags: new tags need a GitHub issue first.
 
 ## Entity Types
 
@@ -183,28 +177,21 @@ Dates support:
 - BCE dates: `500 BCE`, `c. 1,700,000 BCE`
 - Empty for unknown
 
-**IMPORTANT: If start and end years are the same, ONLY specify the start year (birth/start), not the end year (death/end).**
-
-Examples:
-- `--birth 1815` → stored as year 1815, not approximate
-- `--birth "c. 500 BCE"` → stored as year -500, approximate
-- `--start "c. 1760"` → stored as year 1760, approximate
-- `--start 1914 --end 1914` → ❌ Wrong! Use `--start 1914` only
-- `--birth 1889 --death 1889` → ❌ Wrong! Use `--birth 1889` only
+**IMPORTANT: If start and end years are the same, ONLY specify the start year (birth/start), not the end year (death/end).** `1914`/`1914` is wrong; give `date_start` `1914` only.
 
 ### Person
 - `name`: Full name
 - `known_for`: Brief description of significance (used in isolation for quiz questions - must be distinctive and informative without being verbose)
-- `birth`/`death`: Years (see Date Format above)
+- `date_start`/`date_end`: birth/death year
 - `tags`: Required (at least Region + Period)
 - `notes`: Additional context (see Notes Field below) - **avoid duplicating information from `known_for` or relationships**
-- `source`: Attribution
+- `source_license`: Attribution
 
 ### Event
 - `name`: Event name
 - `summary`: Brief description (used in isolation for quiz questions - must be distinctive and informative without being verbose)
-- `start_date`/`end_date`: Years (see Date Format above - remember: if same year, only specify start)
-- `tags`, `notes`, `source`: Same as Person
+- `date_start`/`date_end`: see Date Format above
+- `tags`, `notes`, `source_license`: Same as Person
 - `notes`: **Avoid duplicating information from `summary` or relationships**
 
 ### Notes Field
@@ -251,31 +238,25 @@ Examples of notes with context and pronunciation:
 
 Images, source URLs, and licenses are provided by the user. Do not add these fields unless the user provides the information.
 
-When the user provides an image:
-- Images are stored in `src/media/` with naming convention `uh_<name-in-lowercase-kebab-case>.jpg`
-- The `--picture` field takes an HTML `<img>` tag:
-  ```bash
-  --picture '<img src="uh_otto-von-bismarck.jpg">'
-  ```
+For an image file from the user: `curl -s -F file=@image.jpg $API/api/uploads` returns an `upload_id`; then send a `set_picture` op (`note`, `upload_id`, optional `alt`), or `POST $API/api/notes/<id>/picture` (multipart image + alt). Allowed: jpg, jpeg, png. The server names the file in `src/media/` and renames it with the person.
 
-When the user provides source/license info, use this format for the `--source` field:
-```bash
---source 'Claude Sonnet 4.5<br><br>Image: <a href="https://en.wikipedia.org/wiki/...">Wikipedia</a> (Public domain)'
-```
-
-The source field has two parts separated by `<br><br>`:
+`source_license` has two parts separated by `<br><br>`:
 1. **Data source**: Who created/verified the entity data (e.g., "Claude Sonnet 4.5")
 2. **Image attribution**: Link to source and license provided by user
+
+```
+Claude Sonnet 4.5<br><br>Image: <a href="https://en.wikipedia.org/wiki/...">Wikipedia</a> (Public domain)
+```
 
 ### QA (Question & Answer)
 - `question`: The question to ask
 - `answer`: The expected answer
-- `tags`, `notes`, `source`: Same as above
+- `tags`, `notes`, `source_license`: Same as above
 
 ### Cloze
 - `text`: Text with Anki cloze deletions `{{c1::text}}` or `{{c1::text::hint}}`
 - Must have at least one cloze deletion starting at c1
-- `tags`, `notes`, `source`: Same as above
+- `tags`, `notes`, `source_license`: Same as above
 
 ## Cloze Syntax
 
@@ -292,46 +273,11 @@ Examples:
 
 ## Workflow for Adding New Entities
 
-### 1. Research and Verify
-
-Before creating, search to avoid duplicates:
-```bash
-uv run tools/neo4j_query.py search "bismarck"
-```
-
-### 2. Find Related Entities
-
-Use time period and tags to discover relationships:
-```bash
-uv run tools/neo4j_query.py find-related "Otto von Bismarck" \
-  --start 1815 --end 1898 \
-  --tag "UH::Region::Europe"
-```
-
-### 3. Review Existing Tags
-
-Check available tags to use consistent naming:
-```bash
-uv run tools/neo4j_query.py tags
-```
-
-### 4. Create the Entity
-
-Use appropriate tags following the hierarchy. The script will warn about invalid tags.
-
-### 5. Add Relationships
-
-Link to related persons and events with descriptive relationships:
-```bash
-uv run tools/neo4j_query.py add-rel "Person A" "Person B" "was mentor to"
-uv run tools/neo4j_query.py add-rel "Person A" "Event X" "led the"
-```
-
-### 6. Verify Creation
-
-```bash
-uv run tools/neo4j_query.py relations "Otto von Bismarck"
-```
+1. **Search** for duplicates (`/api/notes?q=`), with several spellings.
+2. **Find related** notes: `/api/notes/<id>/candidates` for an existing note, or the SQL query by year range for a new one.
+3. **Check tags** in `/api/tags`.
+4. **Create** the note and its relations in one changeset, dry run first.
+5. **Verify** with `GET /api/notes/<id>` and `jj diff`.
 
 ## Relationship Guidelines
 
@@ -347,98 +293,31 @@ Relationships should be:
 
 **General rule: Add the reverse relationship unless the relationship is insignificant from one perspective.**
 
-Since each entity is limited to 5 related people and 5 related events, prioritize historically significant relationships. Sometimes a relationship is crucial from one entity's perspective but minor from the other's.
+Anki shows at most 5 related people and 5 related events per note (`in_anki`); more relations are stored without limit. Prioritize significant relationships for the Anki slots. Sometimes a relationship is crucial from one entity's perspective but minor from the other's.
 
 **Example of asymmetric significance:**
-```bash
-# Franz Ferdinand's assassination was THE defining event of his life
-add-rel "Archduke Franz Ferdinand" "Assassination of Archduke Franz Ferdinand" "was killed in this event that triggered World War I"
+- Franz Ferdinand -> his assassination: "was killed in this event that triggered World War I". This is the defining event of his life.
+- World War I -> the assassination: Treaty of Versailles, Battle of Verdun and the Russian Revolution matter more to WWI, so skip the reverse or give it no `in_anki`.
 
-# But World War I had many more significant causes and events than just this assassination
-# From WWI's perspective, you might prioritize:
-# - Treaty of Versailles, Battle of Verdun, Russian Revolution, etc.
-# So you might SKIP the reverse relationship to save space for more significant events
-```
-
-**Another example:**
-```bash
-# For a minor composer who studied with Beethoven:
-add-rel "Johann Minor Composer" "Ludwig van Beethoven" "studied composition with in Vienna (1815-1820)"
-
-# But Beethoven had many more significant students and relationships
-# You might NOT add the reverse to preserve space for:
-# - Beethoven -> Archduke Rudolph (major patron)
-# - Beethoven -> Ninth Symphony (masterwork)
-# - etc.
-```
-
-**Default approach: Add both directions unless you have a specific reason not to** (like the 5-item limit forcing prioritization).
+**Default approach: Add both directions unless you have a specific reason not to** (like the 5 Anki slots forcing prioritization).
 
 **IMPORTANT: Write detailed, contextual relationship descriptions.** Short descriptions like "led" or "participated in" are insufficient. Instead, explain the nature and significance of the relationship.
 
 Examples of good relationship descriptions:
-- ❌ Bad: "was advisor to"
-- ✅ Good: "conservative advisor who guided Alexander III's autocratic governance"
+- Bad: "was advisor to"
+- Good: "conservative advisor who guided Alexander III's autocratic governance"
 
-- ❌ Bad: "fought against"
-- ✅ Good: "rival-turned-ally-turned-opponent whose conflicts with Russia shaped Alexander's reign"
+- Bad: "fought against"
+- Good: "rival-turned-ally-turned-opponent whose conflicts with Russia shaped Alexander's reign"
 
-- ❌ Bad: "participated in"
-- ✅ Good: "promoted Russian industrialization through protective tariffs and initiated the Trans-Siberian Railway in 1891"
+- Bad: "participated in"
+- Good: "promoted Russian industrialization through protective tariffs and initiated the Trans-Siberian Railway in 1891"
 
-- ❌ Bad: "was father of"
-- ✅ Good: "father whose assassination brought Alexander III to power and shaped his reactionary policies"
+- Bad: "was father of"
+- Good: "father whose assassination brought Alexander III to power and shaped his reactionary policies"
 
-Common patterns:
+`reverse_description` on `set_relation` creates the other direction in the same changeset. Common patterns:
 - Person -> Person: "was teacher of", "married", "succeeded", "defeated"
 - Person -> Event: "led", "participated in", "caused", "died during"
 - Event -> Person: "resulted in rise of", "led to death of"
 - Event -> Event: "caused", "preceded", "was part of"
-
-## Complete Example
-
-```bash
-# 1. Search for existing content
-uv run tools/neo4j_query.py search "bismarck"
-
-# 2. Find related entities
-uv run tools/neo4j_query.py find-related "Otto von Bismarck" --start 1815 --end 1898
-
-# 3. Create person with proper tags
-uv run tools/neo4j_query.py create-person "Otto von Bismarck" \
-  --known-for "Prussian statesman who unified Germany through diplomacy and war" \
-  --birth 1815 --death 1898 \
-  --tag "UH::Region::Europe::Central" \
-  --tag "UH::Period::19th_Century" \
-  --tag "UH::Theme::Politics"
-
-# 4. Create related event
-uv run tools/neo4j_query.py create-event "Franco-Prussian War" \
-  --summary "War between France and Prussia resulting in German unification" \
-  --start 1870 --end 1871 \
-  --tag "UH::Region::Europe::Western" \
-  --tag "UH::Region::Europe::Central" \
-  --tag "UH::Period::19th_Century" \
-  --tag "UH::Theme::War"
-
-# 5. Add relationship
-uv run tools/neo4j_query.py add-rel "Otto von Bismarck" "Franco-Prussian War" \
-  "orchestrated through the Ems Dispatch"
-
-# 6. Create QA card
-uv run tools/neo4j_query.py create-qa "How did Bismarck provoke France into the Franco-Prussian War?" \
-  --answer "By editing and publishing the Ems Dispatch to make it appear insulting to France" \
-  --tag "UH::Region::Europe" \
-  --tag "UH::Period::19th_Century" \
-  --tag "UH::Theme::Politics"
-
-# 7. Create Cloze card
-uv run tools/neo4j_query.py create-cloze \
-  "{{c1::Otto von Bismarck}} unified Germany through {{c2::three wars}}: against {{c3::Denmark}} (1864), {{c4::Austria}} (1866), and {{c5::France}} (1870-71)." \
-  --tag "UH::Region::Europe::Central" \
-  --tag "UH::Period::19th_Century" \
-  --tag "UH::Theme::War"
-
-# 8. Verify
-uv run tools/neo4j_query.py relations "Otto von Bismarck"
-```

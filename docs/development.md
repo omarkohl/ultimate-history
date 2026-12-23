@@ -174,40 +174,14 @@ Set these in `.env` (never commit this file):
 
 ## Claude Code Integration
 
-Claude Code can create and edit entities directly in the Neo4j database using the `entity-manager` skill. This provides an AI-assisted workflow for adding and editing historical content. **It is imperative that you validate such content for example by cross-checking with Wikipedia!**
+Claude Code creates and edits entities with the `entity-manager` skill. The skill uses the
+HTTP API of the local app (`uv run main.py serve --no-ui`, started by the agent if needed)
+and `curl`: search, read, one atomic changeset per person with its relations, dry run first.
+**It is imperative that you validate such content, for example by cross-checking with
+Wikipedia!**
 
-### Using the Entity Manager
+Invoke it by asking Claude to add entities ("Add Napoleon Bonaparte", "Link Bismarck to the
+Franco-Prussian War") or with `/entity-manager`.
 
-Invoke the skill by asking Claude to add entities:
-- "Add Napoleon Bonaparte to the database"
-- "Create a QA card about the French Revolution"
-- "Link Bismarck to the Franco-Prussian War"
-
-Or explicitly: `/entity-manager`
-
-### What Claude Can Do
-
-- **Search** existing entities to avoid duplicates
-- **Create** persons, events, QA cards, and cloze cards with proper tags
-- **Add relationships** between entities with descriptive context
-- **Update** existing entities
-- **Find related** entities by time period and tags
-
-### Workflow
-
-1. Claude searches for existing content to avoid duplicates
-2. Claude finds related entities using time periods and tags
-3. Claude creates the entity with appropriate tags (Region, Period, Theme)
-4. Claude adds relationships to related persons/events
-5. Claude verifies the creation
-
-### Exporting Changes
-
-After using Claude to create entities, export to CSV:
-
-```bash
-uv run tools/neo4j_to_csv.py
-uv run main.py sync
-```
-
-Then commit the updated CSV and build files.
+Every change is written to the CSV files at once. Review with `jj diff`, then run
+`uv run main.py sync` and commit.

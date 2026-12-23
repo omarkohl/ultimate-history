@@ -132,12 +132,12 @@ Done: strict ruff/mypy/pytest, `main.py check`, CI, commit hook, agent rules in
 
 ### 1.10 Agent skill — `feat: entity-manager skill uses the HTTP API`
 
-- [ ] Rewrite `.claude/skills/entity-manager/SKILL.md`: start server if needed (port per
+- [x] Rewrite `.claude/skills/entity-manager/SKILL.md`: start server if needed (port per
       checkout), search by name, read a note, one changeset that creates a person with
       relations (`ref`), dry run first, errors and 409, `in_anki` curation, SQL examples,
       review with `jj diff`. Keep the accuracy rules of the current skill. Show one bad and
       one good request, each with a one-line reason.
-- [ ] Manual end-to-end check with a fake note on a scratch `jj` change, then abandon it.
+- [x] Manual end-to-end check with a fake note on a scratch `jj` change, then abandon it.
 
 ### 1.11 Remove Neo4j and legacy tools — `refactor: remove Neo4j`
 

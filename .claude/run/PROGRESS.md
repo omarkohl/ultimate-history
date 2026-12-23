@@ -40,6 +40,8 @@
 
 ## Questions
 
+- 1.10: `/api/status` could return the repo path, so an agent can check that the server belongs to its checkout (the skill now only says to pick a port per checkout).
+
 - 1.6: test that `dry_run` writes nothing (files, media, uploads).
 
 - 1.5: applying an inverse runs validation of touched notes, so undoing a fix of an invalid note is refused. Decide for 3.2 (undo) whether the API needs an unchecked mode.
