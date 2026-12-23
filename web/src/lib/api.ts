@@ -97,12 +97,10 @@ export async function postSync(
 export async function postPicture(
   id: string,
   file: File,
-  alt: string,
   fetchFn: typeof fetch = fetch,
 ): Promise<ChangesetResult> {
   const body = new FormData();
   body.append("file", file);
-  body.append("alt", alt);
   const response = await fetchFn(`/api/notes/${id}/picture`, {
     method: "POST",
     body,

@@ -19,9 +19,10 @@ const LABELS: Record<string, string> = {
   date_start: "Start date",
   date_end: "End date",
   source_license: "Source & license",
+  picture_alt: "Picture description",
 };
 
-const SINGLE_LINE = new Set(["name", "date_start", "date_end"]);
+const SINGLE_LINE = new Set(["name", "date_start", "date_end", "picture_alt"]);
 
 export function editFields(type: NoteType): string[] {
   return [...TYPE_FIELDS[type], ...COMMON_FIELDS];
@@ -45,6 +46,9 @@ export function isSingleLine(field: string): boolean {
 }
 
 export function fieldHint(field: string): string | null {
+  if (field === "picture_alt") {
+    return "What the picture shows, for people who cannot see it (alt text)";
+  }
   return field.startsWith("date_")
     ? "1815, June 1815, 18 June 1815 or 44 BCE; c. before an estimate: c. June 1815"
     : null;

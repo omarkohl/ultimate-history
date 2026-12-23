@@ -374,7 +374,7 @@ v1 features:
   "Also add reverse" toggle with its own description field (prefilled if B→A exists).
   Incoming relations shown with a jump link and a "create reverse" action.
 - Picture: drop a file, choose a file, or paste (`Ctrl+V`) an image on a person.
-  The editor has an alt text field and reminds the user to fill `source & license`.
+  The description of the current picture (alt text) is a field like the others. The editor reminds the user to fill `source & license`.
 - Neighborhood graph: click a node to navigate. The side panels are resizable.
 - Actions: Sync, Import Anki edits. Status bar shows file errors and the last validation
   result.

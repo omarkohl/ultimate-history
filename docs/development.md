@@ -64,8 +64,8 @@ Logic stays in `src/lib` (tested): `keymap.ts` (the key table of design section 
 changeset builders, error grouping). Components are thin.
 
 Editing (`Field.tsx`, `FieldEditor.tsx`): a field shows its HTML as Anki does (`Html.tsx`: known tags only,
-no attributes, web links only). A click on it, `e` or `Enter` opens it; `Ctrl+Enter` or a click outside
-saves and closes, `Esc` cancels. Long fields open as text: line breaks, `*italic*`, `**bold**`,
+no attributes, web links only). A click on it, `e` or `Enter` opens it; `Ctrl+Enter` (`Enter` in a one-line
+field) or a click outside saves and closes, `Esc` cancels. Long fields open as text: line breaks, `*italic*`, `**bold**`,
 Markdown links (`lib/markup.ts`). A switch shows the raw HTML. HTML that would change on the way back opens
 only as raw HTML. Several fields can be open; `saveField` in `edit-actions.ts` keeps own saves from
 causing version conflicts. Values are trimmed. Tags save at once; `n` opens the new-note form.
@@ -78,9 +78,10 @@ offer "Create reverse" or "One-way" (no reverse needed, `one_way`). Every error 
 relations run one after another (`edit-actions.ts`); a toggle reads the state the previous save made.
 
 Pictures (`Picture.tsx`, `lib/picture.ts`): persons only. Drop a file on the picture box, choose one
-(button) or paste with `Ctrl+V` (a pure image paste outside inputs and dialogs). The file and the
-text of "Alt text for the next picture" go to `POST /api/notes/{id}/picture`; one upload runs at a
-time. A reminder shows while a picture has no `source & license`.
+(button) or paste with `Ctrl+V` (a pure image paste outside inputs and dialogs). One upload runs at a
+time. "Picture description" (`picture_alt`, plain text for screen readers) belongs to the current picture:
+`update_note` accepts it only while there is a picture, and a new picture starts without one.
+A reminder shows while a picture has no `source & license`.
 
 Neighborhood graph (`Graph.tsx`, `lib/graph.ts`, own SVG and HTML): the open note in the middle, its
 persons left, events and cards right, both by date. A line without an arrow is a relation in both

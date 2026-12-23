@@ -5,17 +5,9 @@ import type { ApplyOutcome, SnapshotState } from "./store";
 
 export function createPictureActions(
   store: StoreApi<SnapshotState>,
-  upload: (
-    id: string,
-    file: File,
-    alt: string,
-  ) => Promise<ChangesetResult> = postPicture,
+  upload: (id: string, file: File) => Promise<ChangesetResult> = postPicture,
 ) {
-  function setPicture(
-    note: Note,
-    file: File,
-    alt: string,
-  ): Promise<ApplyOutcome> {
+  function setPicture(note: Note, file: File): Promise<ApplyOutcome> {
     const problem = imageProblem(file);
     if (problem !== null) {
       return Promise.resolve({
@@ -26,7 +18,7 @@ export function createPictureActions(
       });
     }
     const named = new File([file], uploadName(file), { type: file.type });
-    return store.getState().submit(() => upload(note.id, named, alt));
+    return store.getState().submit(() => upload(note.id, named));
   }
 
   function removePicture(note: Note): Promise<ApplyOutcome> {

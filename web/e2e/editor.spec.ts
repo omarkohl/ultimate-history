@@ -136,6 +136,34 @@ test("a click outside closes a field and keeps the change", async ({
   await expect(page.getByText(/^Birth was not saved: invalid/)).toBeVisible();
 });
 
+test("a picture has a description that can be edited later", async ({
+  page,
+  request,
+}) => {
+  const { id } = await seedPerson(request, "E2E Picture Person");
+  await openThroughPalette(page, "E2E Picture Person");
+  const edit = page.getByRole("button", { name: /^Edit Picture description/ });
+  await expect(page.getByText(/^No picture/)).toBeVisible();
+  await expect(edit).toHaveCount(0);
+
+  const png = Buffer.from("89504e470d0a1a0a", "hex");
+  const upload = await request.post(`/api/notes/${id}/picture`, {
+    multipart: { file: { name: "a.png", mimeType: "image/png", buffer: png } },
+  });
+  expect(upload.ok(), await upload.text()).toBe(true);
+  await edit.click();
+  await page
+    .getByRole("textbox", { name: "Picture description" })
+    .fill('A "test" <face>');
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("img", { name: 'A "test" <face>' })).toHaveCount(
+    1,
+  );
+  await expect
+    .poll(() => dataFile("person.csv"))
+    .toContain("A &quot;test&quot; &lt;face&gt;");
+});
+
 test("two quick tag adds keep both tags", async ({ page, request }) => {
   await seedPerson(request, "E2E Tag Person");
   await openThroughPalette(page, "E2E Tag Person");

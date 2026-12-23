@@ -97,6 +97,8 @@ export function Field({ note, field, onSave, onLost }: Props) {
       >
         {value === "" ? (
           <span className="hint">(empty)</span>
+        ) : field === "picture_alt" ? (
+          value
         ) : (
           <Html html={value} />
         )}

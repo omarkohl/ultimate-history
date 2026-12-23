@@ -90,12 +90,11 @@ describe("postPicture", () => {
     };
     const png = new File(["x"], "a.png", { type: "image/png" });
 
-    const result = await postPicture("abc", png, "Alt text", fetchFn);
+    const result = await postPicture("abc", png, fetchFn);
 
     expect(result).toEqual({ revision: 4 });
     expect(seen[0]?.url).toBe("/api/notes/abc/picture");
     expect((seen[0]?.body.get("file") as File).name).toBe("a.png");
-    expect(seen[0]?.body.get("alt")).toBe("Alt text");
   });
 
   it("carries the server errors on refusal", async () => {
@@ -106,7 +105,6 @@ describe("postPicture", () => {
     const error = await postPicture(
       "abc",
       new File(["x"], "a.png"),
-      "",
       stubFetch(422, { errors }),
     ).catch((e: unknown) => e);
 

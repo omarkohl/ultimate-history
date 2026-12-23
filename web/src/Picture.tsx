@@ -1,5 +1,12 @@
-import { useEffect, useEffectEvent, useRef, useState } from "react";
-import type { ApiErrorItem, Note } from "./lib/api";
+import {
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  type ComponentProps,
+} from "react";
+import { Field } from "./Field";
+import type { ApiErrorItem } from "./lib/api";
 import {
   ACCEPT,
   acceptPaste,
@@ -12,16 +19,15 @@ import { snapshotStore } from "./lib/store";
 
 const actions = createPictureActions(snapshotStore);
 
-interface Props {
-  note: Note;
-}
+type Props = Pick<ComponentProps<typeof Field>, "note" | "onLost"> & {
+  onSaveField: ComponentProps<typeof Field>["onSave"];
+};
 
-export function Picture({ note }: Props) {
+export function Picture({ note, onSaveField, onLost }: Props) {
   const [errors, setErrors] = useState<ApiErrorItem[]>([]);
   const [busy, setBusy] = useState(false);
   const [over, setOver] = useState(false);
   const [bust, setBust] = useState(0);
-  const [alt, setAlt] = useState("");
   const chooser = useRef<HTMLInputElement>(null);
   const choose = useRef<HTMLButtonElement>(null);
   const uploading = useRef(false);
@@ -33,11 +39,10 @@ export function Picture({ note }: Props) {
     uploading.current = true;
     setBusy(true);
     setErrors([]);
-    const outcome = await actions.setPicture(note, file, alt.trim());
+    const outcome = await actions.setPicture(note, file);
     uploading.current = false;
     setBusy(false);
     if (outcome.ok) {
-      setAlt("");
       setBust((n) => n + 1);
     } else {
       setErrors(outcome.errors);
@@ -138,18 +143,18 @@ export function Picture({ note }: Props) {
           </button>
         )}
       </p>
-      {note.picture && note.picture_alt && <p>Alt text: {note.picture_alt}</p>}
-      <p>
-        <label>
-          Alt text for the next picture{" "}
-          <input
-            value={alt}
-            onChange={(e) => {
-              setAlt(e.target.value);
-            }}
-          />
-        </label>
-      </p>
+      {note.picture && (
+        <dl>
+          <div>
+            <Field
+              note={note}
+              field="picture_alt"
+              onSave={onSaveField}
+              onLost={onLost}
+            />
+          </div>
+        </dl>
+      )}
       {busy && <p role="status">Uploading…</p>}
       {needsSource(note) && (
         <p role="status" className="reminder">

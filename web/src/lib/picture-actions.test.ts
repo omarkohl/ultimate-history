@@ -28,7 +28,7 @@ const person = (over: Partial<Note> = {}): Note => ({
 function setup() {
   let current = person();
   let revision = 0;
-  const posted: { id: string; name: string; type: string; alt: string }[] = [];
+  const posted: { id: string; name: string; type: string }[] = [];
   const store = createSnapshotStore({
     getSnapshot: () =>
       Promise.resolve({
@@ -45,8 +45,8 @@ function setup() {
       return Promise.resolve(result({ revision }));
     },
   });
-  const upload = (id: string, file: File, alt: string) => {
-    posted.push({ id, name: file.name, type: file.type, alt });
+  const upload = (id: string, file: File) => {
+    posted.push({ id, name: file.name, type: file.type });
     if (file.name === "bad.png") {
       return Promise.reject(
         new ApiError(422, [
@@ -67,12 +67,10 @@ describe("setPicture", () => {
     await store.getState().load();
     const png = new File(["x"], "a.png", { type: "image/png" });
 
-    const outcome = await actions.setPicture(person(), png, "A face");
+    const outcome = await actions.setPicture(person(), png);
 
     expect(outcome.ok).toBe(true);
-    expect(posted).toEqual([
-      { id: "id-p1", name: "a.png", type: "image/png", alt: "A face" },
-    ]);
+    expect(posted).toEqual([{ id: "id-p1", name: "a.png", type: "image/png" }]);
     expect(store.getState().byGuid.get("p1")?.picture).toBe("uh_p.png");
   });
 
@@ -82,7 +80,6 @@ describe("setPicture", () => {
     const outcome = await actions.setPicture(
       person(),
       new File(["x"], "a.gif", { type: "image/gif" }),
-      "",
     );
 
     expect(outcome.ok).toBe(false);
@@ -96,7 +93,6 @@ describe("setPicture", () => {
     const outcome = await actions.setPicture(
       person(),
       new File(["x"], "bad.png", { type: "image/png" }),
-      "",
     );
 
     expect(!outcome.ok && outcome.errors.map((e) => e.code)).toEqual([
@@ -110,7 +106,6 @@ describe("setPicture", () => {
     await actions.setPicture(
       person(),
       new File(["x"], "", { type: "image/png" }),
-      "",
     );
 
     expect(posted[0]?.name).toBe("pasted.png");

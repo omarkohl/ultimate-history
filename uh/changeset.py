@@ -274,8 +274,9 @@ class _Run:
             return False
         return True
 
-    def valid_fields(self, kind: NoteType, fields: dict[str, str]) -> bool:
-        allowed = (*FIELDS[kind], *COMMON_FIELDS)
+    def valid_fields(
+        self, kind: NoteType, fields: dict[str, str], allowed: tuple[str, ...]
+    ) -> bool:
         bad = sorted(set(fields) - set(allowed))
         for name in bad:
             self.fail(
@@ -315,7 +316,7 @@ class _Run:
         if op.guid is not None and op.guid in self.notes:
             self.fail("guid", "duplicate_guid", f"guid {op.guid!r} exists")
             return
-        if not self.valid_fields(op.type, op.fields):
+        if not self.valid_fields(op.type, op.fields, _fields_of(op.type)):
             return
         guid = op.guid or self.new_guid()
         self.notes[guid] = Note(
@@ -330,7 +331,7 @@ class _Run:
         if guid is None or not self.check_version(op.note, guid, op.version):
             return
         note = self.notes[guid]
-        if not self.valid_fields(note.type, op.fields):
+        if not self.valid_fields(note.type, op.fields, tuple(_editable(note))):
             return
         if op.tags is not None:
             note = replace(note, tags=tuple(op.tags))
@@ -551,8 +552,14 @@ def final_rel(final: Dataset, source: str, target: str) -> Relation:
     return next(r for r in final.relations if (r.source, r.target) == (source, target))
 
 
+def _fields_of(kind: NoteType) -> tuple[str, ...]:
+    return (*FIELDS[kind], *COMMON_FIELDS)
+
+
 def _editable(note: Note) -> dict[str, str]:
-    return {f: getattr(note, f) for f in (*FIELDS[note.type], *COMMON_FIELDS)}
+    """The description of a picture is editable only while there is a picture."""
+    picture = ("picture_alt",) if note.picture else ()
+    return {f: getattr(note, f) for f in (*_fields_of(note.type), *picture)}
 
 
 def _inverse(
@@ -584,7 +591,7 @@ def _inverse(
                     op="create_note",
                     guid=note.guid,
                     type=note.type,
-                    fields=_editable(note),
+                    fields={f: getattr(note, f) for f in _fields_of(note.type)},
                     tags=list(note.tags),
                 )
             )
@@ -592,9 +599,8 @@ def _inverse(
         current = after.note(note.guid)
         if current is None:
             continue
-        fields = {
-            k: v for k, v in _editable(note).items() if _editable(current)[k] != v
-        }
+        now = _editable(current)
+        fields = {k: v for k, v in _editable(note).items() if k in now and now[k] != v}
         tags = list(note.tags) if note.tags != current.tags else None
         if fields or tags is not None:
             ops.append(

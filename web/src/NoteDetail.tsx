@@ -42,6 +42,9 @@ export function NoteDetail({
   const { byField, general } = splitErrors(errors, ["tags"]);
   const title = titleOf(note);
 
+  const saveField = (field: string, value: string, opened: string) =>
+    edits.saveField(note.guid, field, value, opened);
+
   const saveTags = async (tags: string[]) => {
     const outcome = await edits.saveTags(note.guid, tags);
     if (outcome) {
@@ -71,16 +74,16 @@ export function NoteDetail({
           ))}
         </div>
       )}
-      {note.type === "person" && <Picture note={note} />}
+      {note.type === "person" && (
+        <Picture note={note} onSaveField={saveField} onLost={onLost} />
+      )}
       <dl>
         {editFields(note.type).map((field) => (
           <div key={field}>
             <Field
               note={note}
               field={field}
-              onSave={(name, value, opened) =>
-                edits.saveField(note.guid, name, value, opened)
-              }
+              onSave={saveField}
               onLost={onLost}
             />
           </div>

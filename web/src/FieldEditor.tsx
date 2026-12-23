@@ -62,7 +62,7 @@ export function FieldEditor({
       }
     },
     onKeyDown: (e: React.KeyboardEvent) => {
-      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+      if (e.key === "Enter" && (single || e.ctrlKey || e.metaKey)) {
         e.preventDefault();
         e.stopPropagation();
         onSave();

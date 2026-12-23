@@ -614,6 +614,28 @@ def test_replaced_and_removed_pictures_are_kept_for_the_inverse() -> None:
     ]
 
 
+def test_a_picture_description_needs_a_picture() -> None:
+    def describe(ds: Dataset) -> dict[str, Any]:
+        return {
+            "op": "update_note",
+            "note": g("p1"),
+            "version": ds.version("p1"),
+            "fields": {"picture_alt": "A face"},
+        }
+
+    assert codes(fails(base(), describe(base()))) == {(0, "unknown_field")}
+    ds = ok(
+        base(), {"op": "set_picture", "note": g("p1"), "upload_id": "o.png"}
+    ).dataset
+    result = ok(ds, describe(ds))
+    note = result.dataset.note("p1")
+    assert note is not None
+    assert note.picture_alt == "A face"
+    undone = apply(result.dataset, result.inverse, guids())
+    assert isinstance(undone, Result)
+    assert same(undone.dataset, ds)
+
+
 def test_deleting_and_renaming_a_person_with_a_picture_are_reversible() -> None:
     ds = ok(
         base(), {"op": "set_picture", "note": g("p1"), "upload_id": "o.png", "alt": "x"}
