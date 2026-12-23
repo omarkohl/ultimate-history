@@ -18,6 +18,8 @@
 - 1.6: `Store.write` raises `FilesInvalidError` when data files do not load (API maps it to 409 `files_invalid`); changeset errors, including `version_conflict` and `unknown_upload`, are returned as `Errors`.
 - 1.6: `refresh` watches the six data files only (not media). Writes first call `refresh`. A write moves the upload into `src/media`; `keep_as` files stay in `.cache/uploads/`.
 - 1.6: media writes are staged (copies and temp files), CSVs are replaced, then old files are removed; a failure cleans the temp files. Renames go through temp names (swaps are safe) and a rename onto an unrelated existing file is refused (`media_conflict`). Upload limit: 10 MB.
+- 1.7: `index` sits below `store` in the layer table (the store builds it), unlike the order in design §4. Every statement except SELECT (reads, functions, recursion) is denied, so all PRAGMAs are refused.
+- 1.7: a query that returns more than 10000 rows is an error ("add LIMIT"), values are capped at 10 MB (`setlimit`), `fts3_tokenizer` and `load_extension` are refused by name.
 
 ## For review
 

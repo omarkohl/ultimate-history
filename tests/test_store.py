@@ -393,3 +393,16 @@ def test_upload_ids_with_path_parts_are_unknown(tmp_path: Path) -> None:
     )
     assert isinstance(result, Errors)
     assert [e.code for e in result.errors] == ["unknown_upload"]
+
+
+def test_index_follows_loads_and_writes(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    names = "SELECT name FROM note WHERE guid = 'p1'"
+    assert store.index.query(names).rows == [("Test Person A",)]
+    write_ok(store, update(store, "p1", name="Renamed"))
+    assert store.index.query(names).rows == [("Renamed",)]
+    path = person_csv(repo)
+    path.write_bytes(path.read_bytes().replace(b"Renamed", b"External"))
+    store.refresh()
+    assert store.index.query(names).rows == [("External",)]

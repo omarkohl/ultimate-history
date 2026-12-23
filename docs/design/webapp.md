@@ -111,7 +111,7 @@ Rejected:
   | Layer | Modules | May import |
   |---|---|---|
   | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset` | domain, stdlib without I/O, `pydantic` |
-  | adapters | `store` (files), `index` (SQLite), `sync` (subprocess), `api` (HTTP), `cli` | domain, other adapters below them |
+  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index), `sync` (subprocess), `api` (HTTP), `cli` | domain, other adapters below them |
   | composition root | `app` | everything |
 
   The domain does no I/O and reads no clock, randomness or environment. The codec

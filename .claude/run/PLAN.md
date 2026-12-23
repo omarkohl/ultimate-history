@@ -106,10 +106,10 @@ Done: strict ruff/mypy/pytest, `main.py check`, CI, commit hook, agent rules in
 
 ### 1.7 SQL index — `feat: read-only SQL index`
 
-- [ ] `uh/index.py`: in-memory SQLite (schema of design §5) from a `Dataset`;
+- [x] `uh/index.py`: in-memory SQLite (schema of design §5) from a `Dataset`;
       `query(sql)` with authorizer (read + functions only) and 1 s progress limit.
       Store rebuilds it after every load and write.
-- [ ] Tests: recursive CTE works; `INSERT`, `ATTACH`, write `PRAGMA` refused; endless
+- [x] Tests: recursive CTE works; `INSERT`, `ATTACH`, write `PRAGMA` refused; endless
       query stopped.
 
 ### 1.8 HTTP API and `serve` — `feat: HTTP API for agents`

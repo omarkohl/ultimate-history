@@ -16,6 +16,7 @@ from uh.changeset import (
     apply,
 )
 from uh.codec import EXTRA_FILE, KINDS, TAGS_FILE, LoadErrors, decode, encode
+from uh.index import Index
 from uh.model import Dataset
 from uh.validation import IMAGE_EXTENSIONS, Error, extension_of, load_errors
 
@@ -36,6 +37,7 @@ class Store:
         self.uploads_dir = repo_dir / ".cache" / "uploads"
         self.new_guid = new_guid
         self.dataset = Dataset()
+        self.index = Index(self.dataset)
         self.file_errors: tuple[Error, ...] = ()
         self.revision = 0
         self._lock = threading.RLock()
@@ -135,6 +137,7 @@ class Store:
             self.file_errors = tuple(load_errors(loaded))
         else:
             self.dataset, self.file_errors = loaded, ()
+            self.index = Index(loaded)
         self._signature = signature
 
     def _commit(self, result: Result) -> None:
@@ -156,6 +159,7 @@ class Store:
         for step in finish:
             step()
         self.dataset = result.dataset
+        self.index = Index(result.dataset)
         fresh = self._read_signature()
         self._signature = tuple(
             fresh[i] if name in changed else self._signature[i]
