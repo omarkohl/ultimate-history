@@ -61,19 +61,23 @@ def image_name(note: Note, extension: str) -> str:
     return f"uh_{normalize_name(note.name)}{extension}"
 
 
-def _extension(filename: str) -> str:
+def extension_of(filename: str) -> str:
     dot = filename.rfind(".")
     return filename[dot:] if dot > 0 else ""
 
 
 def validate(dataset: Dataset, media_files: Collection[str]) -> list[Error]:
+    return validate_data(dataset) + _media_errors(dataset, media_files)
+
+
+def validate_data(dataset: Dataset) -> list[Error]:
     errors: list[Error] = []
     vocabulary = {t.name for t in dataset.tags}
     for note in dataset.notes:
         errors += _note_errors(note, vocabulary)
     errors += _relation_errors(dataset)
     errors += _duplicate_errors(dataset)
-    errors += _image_errors(dataset, media_files)
+    errors += _image_name_errors(dataset)
     return errors
 
 
@@ -181,26 +185,37 @@ def _duplicate_errors(dataset: Dataset) -> list[Error]:
 
 
 def _is_valid_image_name(note: Note) -> bool:
-    ext = _extension(note.picture)
+    ext = extension_of(note.picture)
     return ext in IMAGE_EXTENSIONS and note.picture == image_name(note, ext)
 
 
-def _image_errors(dataset: Dataset, media_files: Collection[str]) -> list[Error]:
+def _image_name_errors(dataset: Dataset) -> list[Error]:
     out: list[Error] = []
-    referenced: set[str] = set()
+    users: dict[str, list[str]] = defaultdict(list)
     for note in dataset.notes:
-        if not note.picture:
-            continue
-        referenced.add(note.picture)
-        if note.picture not in media_files:
-            msg = f"{note.picture!r} is not in src/media"
-            out.append(Error(note.guid, "picture", "image_missing", msg))
-        if not _is_valid_image_name(note):
+        if note.picture:
+            users[note.picture].append(note.guid)
+    for name, guids in sorted(users.items()):
+        if len(guids) > 1:
+            msg = f"{name!r} is used by {len(guids)} notes"
+            out += [Error(g, "picture", "duplicate_picture", msg) for g in guids]
+    for note in dataset.notes:
+        if note.picture and not _is_valid_image_name(note):
             expected = image_name(note, "<.jpg|.jpeg|.png>")
             msg = f"{note.picture!r} should be {expected!r}"
             out.append(Error(note.guid, "picture", "image_name", msg))
+    return out
+
+
+def _media_errors(dataset: Dataset, media_files: Collection[str]) -> list[Error]:
+    out: list[Error] = []
+    referenced = {n.picture for n in dataset.notes if n.picture}
+    for note in dataset.notes:
+        if note.picture and note.picture not in media_files:
+            msg = f"{note.picture!r} is not in src/media"
+            out.append(Error(note.guid, "picture", "image_missing", msg))
     for name in sorted(media_files):
-        if _extension(name).lower() in _MEDIA_EXTENSIONS and name not in referenced:
+        if extension_of(name).lower() in _MEDIA_EXTENSIONS and name not in referenced:
             msg = f"{name!r} is in src/media but no note uses it"
             out.append(Error("", name, "image_unreferenced", msg))
     return out
@@ -239,7 +254,7 @@ def autofix(
     renames: list[tuple[str, str]] = []
     notes: list[Note] = []
     for note in dataset.notes:
-        ext = _extension(note.picture).lower()
+        ext = extension_of(note.picture).lower()
         new = image_name(note, ext)
         if (
             note.picture

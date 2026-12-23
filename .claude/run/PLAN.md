@@ -83,11 +83,11 @@ Done: strict ruff/mypy/pytest, `main.py check`, CI, commit hook, agent rules in
 
 ### 1.5 Changesets — `feat: atomic changesets`
 
-- [ ] `uh/changeset.py` (pure): Pydantic models for the ops (design §6), `NoteRef`
+- [x] `uh/changeset.py` (pure): Pydantic models for the ops (design §6), `NoteRef`
       (`guid` | `ref`), `apply(dataset, changeset, new_guid) -> Result | Errors`.
       `new_guid` is passed in.
-- [ ] Result includes media actions (write / delete / rename) for pictures; no I/O.
-- [ ] Tests through `apply` (the domain entry point; the store tests in 1.6 repeat the key
+- [x] Result includes media actions (write / delete / rename) for pictures; no I/O.
+- [x] Tests through `apply` (the domain entry point; the store tests in 1.6 repeat the key
       cases end to end): all-or-nothing, all errors at once with op index, `dry_run`,
       `ref`, version conflict, `in_anki` default/limit, `reverse_description`, delete with
       incoming relations (`force`), rename keeps relations, `inverse` for every op

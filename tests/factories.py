@@ -2,7 +2,7 @@ from uh.model import Dataset, Note, Relation, Tag
 
 REGION = "UH::Region::Europe"
 PERIOD = "UH::Period::19th_Century"
-VOCABULARY = (Tag(REGION), Tag(PERIOD))
+VOCABULARY = (Tag(REGION), Tag(PERIOD), Tag("UH::Region::Asia"))
 
 
 def person(guid: str, name: str, **kw: str) -> Note:

@@ -1,0 +1,514 @@
+from collections.abc import Callable
+from dataclasses import dataclass, replace
+from typing import Annotated, Any, Literal
+
+from pydantic import BaseModel, Field, model_validator
+
+from uh.model import MAX_IN_ANKI, Dataset, Note, NoteType, Relation, note_id
+from uh.validation import IMAGE_EXTENSIONS, extension_of, image_name, validate_data
+
+COMMON_FIELDS = ("notes", "source_license")
+FIELDS: dict[NoteType, tuple[str, ...]] = {
+    "person": ("name", "known_for", "date_start", "date_end"),
+    "event": ("name", "summary", "date_start", "date_end"),
+    "qa": ("question", "answer"),
+    "cloze": ("text",),
+}
+
+
+class NoteRef(BaseModel):
+    guid: str | None = None
+    ref: str | None = None
+
+    @model_validator(mode="after")
+    def exactly_one(self) -> "NoteRef":
+        if (self.guid is None) == (self.ref is None):
+            raise ValueError("a note reference needs exactly one of guid and ref")
+        return self
+
+
+class CreateNote(BaseModel):
+    op: Literal["create_note"]
+    ref: str | None = None
+    guid: str | None = None
+    type: NoteType
+    fields: dict[str, str] = {}
+    tags: list[str] = []
+
+
+class UpdateNote(BaseModel):
+    op: Literal["update_note"]
+    note: NoteRef
+    version: str | None = None
+    fields: dict[str, str] = {}
+    tags: list[str] | None = None
+
+
+class DeleteNote(BaseModel):
+    op: Literal["delete_note"]
+    note: NoteRef
+    version: str | None = None
+    force: bool = False
+
+
+class SetRelation(BaseModel):
+    op: Literal["set_relation"]
+    source: NoteRef
+    target: NoteRef
+    description: str
+    in_anki: bool | None = None
+    reverse_description: str | None = None
+
+
+class DeleteRelation(BaseModel):
+    op: Literal["delete_relation"]
+    source: NoteRef
+    target: NoteRef
+
+
+class SetPicture(BaseModel):
+    op: Literal["set_picture"]
+    note: NoteRef
+    upload_id: str
+    alt: str = ""
+
+
+class RemovePicture(BaseModel):
+    op: Literal["remove_picture"]
+    note: NoteRef
+
+
+Op = Annotated[
+    CreateNote
+    | UpdateNote
+    | DeleteNote
+    | SetRelation
+    | DeleteRelation
+    | SetPicture
+    | RemovePicture,
+    Field(discriminator="op"),
+]
+
+
+class Changeset(BaseModel):
+    actor: str = "local"
+    dry_run: bool = False
+    ops: list[Op]
+
+
+@dataclass(frozen=True)
+class ChangeError:
+    op: int
+    field: str
+    code: str
+    message: str
+
+
+@dataclass(frozen=True)
+class Errors:
+    errors: tuple[ChangeError, ...]
+
+
+@dataclass(frozen=True)
+class MediaAction:
+    kind: Literal["write", "delete", "rename"]
+    name: str
+    new_name: str = ""
+    upload_id: str = ""
+    keep_as: str = ""
+
+
+@dataclass(frozen=True)
+class Result:
+    dataset: Dataset
+    created: dict[str, str]
+    relations: tuple[Relation, ...]
+    versions: dict[str, str]
+    media: tuple[MediaAction, ...]
+    inverse: Changeset
+    dry_run: bool
+
+
+class _Run:
+    def __init__(self, dataset: Dataset, new_guid: Callable[[], str]) -> None:
+        self.orig = dataset
+        self.new_guid = new_guid
+        self.notes = {n.guid: n for n in dataset.notes}
+        self.rels = {(r.source, r.target): r for r in dataset.relations}
+        self.refs: dict[str, str] = {}
+        self.uploads: dict[str, str] = {}
+        self.touched: dict[str, int] = {}
+        self.set_results: list[tuple[str, str]] = []
+        self.errors: list[ChangeError] = []
+        self.idx = 0
+
+    def fail(self, field: str, code: str, message: str) -> None:
+        self.errors.append(ChangeError(self.idx, field, code, message))
+
+    def touch(self, guid: str) -> None:
+        self.touched[guid] = self.idx
+
+    def resolve(self, ref: NoteRef, field: str) -> str | None:
+        if ref.ref is not None:
+            guid = self.refs.get(ref.ref)
+            if guid is None:
+                self.fail(
+                    field, "unknown_ref", f"no note was created with ref {ref.ref!r}"
+                )
+            elif guid not in self.notes:
+                self.fail(field, "unknown_note", f"note {ref.ref!r} was deleted")
+                return None
+            return guid
+        if ref.guid not in self.notes:
+            self.fail(field, "unknown_note", f"no note with guid {ref.guid!r}")
+            return None
+        return ref.guid
+
+    def check_version(self, ref: NoteRef, guid: str, version: str | None) -> bool:
+        if ref.ref is not None or self.orig.note(guid) is None:
+            return True
+        if version is None:
+            self.fail("version", "version_required", "version is required")
+            return False
+        if version != self.orig.version(guid):
+            self.fail(
+                "version", "version_conflict", "the note changed since it was read"
+            )
+            return False
+        return True
+
+    def valid_fields(self, kind: NoteType, fields: dict[str, str]) -> bool:
+        allowed = (*FIELDS[kind], *COMMON_FIELDS)
+        bad = sorted(set(fields) - set(allowed))
+        for name in bad:
+            self.fail(
+                f"fields.{name}", "unknown_field", f"{kind} has no field {name!r}"
+            )
+        return not bad
+
+    def free_slots(self, source: str, kind: str, skip: str) -> int:
+        used = sum(
+            1
+            for (s, t), r in self.rels.items()
+            if s == source and r.in_anki and self.notes[t].type == kind and t != skip
+        )
+        return MAX_IN_ANKI - used
+
+    def run(self, op: Op) -> None:
+        match op:
+            case CreateNote():
+                self.create(op)
+            case UpdateNote():
+                self.update(op)
+            case DeleteNote():
+                self.delete(op)
+            case SetRelation():
+                self.set_relation(op)
+            case DeleteRelation():
+                self.delete_relation(op)
+            case SetPicture():
+                self.set_picture(op)
+            case RemovePicture():
+                self.remove_picture(op)
+
+    def create(self, op: CreateNote) -> None:
+        if op.ref is not None and op.ref in self.refs:
+            self.fail("ref", "duplicate_ref", f"ref {op.ref!r} is used twice")
+            return
+        if op.guid is not None and op.guid in self.notes:
+            self.fail("guid", "duplicate_guid", f"guid {op.guid!r} exists")
+            return
+        if not self.valid_fields(op.type, op.fields):
+            return
+        guid = op.guid or self.new_guid()
+        self.notes[guid] = Note(
+            guid=guid, type=op.type, tags=tuple(op.tags), **op.fields
+        )
+        if op.ref is not None:
+            self.refs[op.ref] = guid
+        self.touch(guid)
+
+    def update(self, op: UpdateNote) -> None:
+        guid = self.resolve(op.note, "note")
+        if guid is None or not self.check_version(op.note, guid, op.version):
+            return
+        note = self.notes[guid]
+        if not self.valid_fields(note.type, op.fields):
+            return
+        if op.tags is not None:
+            note = replace(note, tags=tuple(op.tags))
+        self.notes[guid] = replace(note, **dict[str, Any](op.fields))
+        self.touch(guid)
+
+    def delete(self, op: DeleteNote) -> None:
+        guid = self.resolve(op.note, "note")
+        if guid is None or not self.check_version(op.note, guid, op.version):
+            return
+        incoming = [k for k in self.rels if k[1] == guid and k[0] != guid]
+        if incoming and not op.force:
+            msg = f"{len(incoming)} relations point to this note; use force"
+            self.fail("note", "has_incoming_relations", msg)
+            return
+        for key in [k for k in self.rels if guid in k]:
+            self.touch(key[0])
+            del self.rels[key]
+        del self.notes[guid]
+        self.uploads.pop(guid, None)
+        self.touched.pop(guid, None)
+
+    def set_relation(self, op: SetRelation) -> None:
+        source = self.resolve(op.source, "source")
+        target = self.resolve(op.target, "target")
+        if source is None or target is None:
+            return
+        ok = self.put_relation(
+            source, target, op.description, op.in_anki, ("target", "in_anki")
+        )
+        if ok and op.reverse_description is not None:
+            self.put_relation(
+                target,
+                source,
+                op.reverse_description,
+                None,
+                ("source", "reverse_description"),
+            )
+
+    def put_relation(
+        self,
+        source: str,
+        target: str,
+        description: str,
+        in_anki: bool | None,
+        fields: tuple[str, str],
+    ) -> bool:
+        kind = self.notes[target].type
+        if source == target:
+            self.fail(fields[0], "self_relation", "note relates to itself")
+            return False
+        if kind not in ("person", "event"):
+            self.fail(fields[0], "bad_target_type", f"{target!r} is a {kind}")
+            return False
+        existing = self.rels.get((source, target))
+        free = self.free_slots(source, kind, skip=target) > 0
+        if in_anki is None:
+            in_anki = existing.in_anki if existing else free
+        if in_anki and not free:
+            msg = f"{source!r} already has {MAX_IN_ANKI} in_anki {kind} relations"
+            self.fail(fields[1], "no_free_slot", msg)
+            return False
+        self.rels[(source, target)] = Relation(source, target, description, in_anki)
+        self.set_results.append((source, target))
+        self.touch(source)
+        return True
+
+    def delete_relation(self, op: DeleteRelation) -> None:
+        source = self.resolve(op.source, "source")
+        target = self.resolve(op.target, "target")
+        if source is None or target is None:
+            return
+        if (source, target) not in self.rels:
+            self.fail("target", "unknown_relation", "no such relation")
+            return
+        del self.rels[(source, target)]
+        self.touch(source)
+
+    def set_picture(self, op: SetPicture) -> None:
+        guid = self.resolve(op.note, "note")
+        if guid is None:
+            return
+        ext = extension_of(op.upload_id)
+        if ext not in IMAGE_EXTENSIONS:
+            self.fail(
+                "upload_id", "bad_upload", f"upload must end in {IMAGE_EXTENSIONS}"
+            )
+            return
+        note = self.notes[guid]
+        if note.type != "person":
+            self.fail("note", "bad_picture_target", "only persons have pictures")
+            return
+        self.notes[guid] = replace(
+            note, picture=image_name(note, ext), picture_alt=op.alt
+        )
+        self.uploads[guid] = op.upload_id
+        self.touch(guid)
+
+    def remove_picture(self, op: RemovePicture) -> None:
+        guid = self.resolve(op.note, "note")
+        if guid is None:
+            return
+        if not self.notes[guid].picture:
+            self.fail("note", "no_picture", "note has no picture")
+            return
+        self.notes[guid] = replace(self.notes[guid], picture="", picture_alt="")
+        self.uploads.pop(guid, None)
+        self.touch(guid)
+
+    def finish(self) -> Dataset:
+        for guid, note in self.notes.items():
+            if note.picture:
+                expected = image_name(note, extension_of(note.picture).lower())
+                if expected != note.picture:
+                    self.notes[guid] = replace(note, picture=expected)
+        order = [n.guid for n in self.orig.notes if n.guid in self.notes]
+        order += [g for g in self.notes if g not in set(order)]
+        return Dataset(
+            tuple(self.notes[g] for g in order),
+            tuple(self.rels.values()),
+            self.orig.tags,
+        )
+
+    def media(self, final: Dataset) -> tuple[tuple[MediaAction, ...], dict[str, str]]:
+        deletes: list[MediaAction] = []
+        renames: list[MediaAction] = []
+        writes: list[MediaAction] = []
+        kept: dict[str, str] = {}
+        for old in self.orig.notes:
+            if not old.picture:
+                continue
+            new = final.note(old.guid)
+            lost = new is None or not new.picture or old.guid in self.uploads
+            if lost:
+                kept[old.guid] = (
+                    note_id(self.new_guid()) + extension_of(old.picture).lower()
+                )
+            if (
+                new is None
+                or not new.picture
+                or (old.guid in self.uploads and new.picture != old.picture)
+            ):
+                deletes.append(
+                    MediaAction("delete", old.picture, keep_as=kept[old.guid])
+                )
+            elif new.picture != old.picture:
+                renames.append(MediaAction("rename", old.picture, new.picture))
+        for guid, upload in self.uploads.items():
+            note = final.note(guid)
+            assert note is not None
+            same_file = self.orig.note(guid)
+            overwrite = same_file is not None and same_file.picture == note.picture
+            writes.append(
+                MediaAction(
+                    "write",
+                    note.picture,
+                    upload_id=upload,
+                    keep_as=kept[guid] if overwrite else "",
+                )
+            )
+        return (*deletes, *renames, *writes), kept
+
+
+def apply(
+    dataset: Dataset, changeset: Changeset, new_guid: Callable[[], str]
+) -> Result | Errors:
+    run = _Run(dataset, new_guid)
+    for run.idx, op in enumerate(changeset.ops):
+        run.run(op)
+    final = run.finish()
+    found = validate_data(final)
+    for err in found:
+        if err.guid in run.touched:
+            run.idx = run.touched[err.guid]
+            run.fail(err.field, err.code, err.message)
+    if found and not run.errors:
+        known = set(validate_data(dataset))
+        for err in found:
+            if err not in known:
+                run.fail(err.field, err.code, err.message)
+    if run.errors:
+        return Errors(tuple(run.errors))
+    media, kept = run.media(final)
+    return Result(
+        dataset=final,
+        created=dict(run.refs),
+        relations=tuple(final_rel(final, s, t) for s, t in run.set_results),
+        versions={g: final.version(g) for g in run.touched if final.note(g)},
+        media=media,
+        inverse=_inverse(dataset, final, kept, set(run.uploads)),
+        dry_run=changeset.dry_run,
+    )
+
+
+def final_rel(final: Dataset, source: str, target: str) -> Relation:
+    return next(r for r in final.relations if (r.source, r.target) == (source, target))
+
+
+def _editable(note: Note) -> dict[str, str]:
+    return {f: getattr(note, f) for f in (*FIELDS[note.type], *COMMON_FIELDS)}
+
+
+def _inverse(
+    before: Dataset, after: Dataset, kept: dict[str, str], uploaded: set[str]
+) -> Changeset:
+    old_rels = {(r.source, r.target): r for r in before.relations}
+    new_rels = {(r.source, r.target): r for r in after.relations}
+    ops: list[Any] = []
+    for s, t in new_rels.keys() - old_rels.keys():
+        ops.append(
+            DeleteRelation(
+                op="delete_relation", source=NoteRef(guid=s), target=NoteRef(guid=t)
+            )
+        )
+    for note in after.notes:
+        if before.note(note.guid) is None:
+            ops.append(
+                DeleteNote(
+                    op="delete_note",
+                    note=NoteRef(guid=note.guid),
+                    version=after.version(note.guid),
+                    force=True,
+                )
+            )
+    for note in before.notes:
+        if after.note(note.guid) is None:
+            ops.append(
+                CreateNote(
+                    op="create_note",
+                    guid=note.guid,
+                    type=note.type,
+                    fields=_editable(note),
+                    tags=list(note.tags),
+                )
+            )
+    for note in before.notes:
+        current = after.note(note.guid)
+        if current is None:
+            continue
+        fields = {
+            k: v for k, v in _editable(note).items() if _editable(current)[k] != v
+        }
+        tags = list(note.tags) if note.tags != current.tags else None
+        if fields or tags is not None:
+            ops.append(
+                UpdateNote(
+                    op="update_note",
+                    note=NoteRef(guid=note.guid),
+                    version=after.version(note.guid),
+                    fields=fields,
+                    tags=tags,
+                )
+            )
+    for note in before.notes:
+        if note.guid in kept:
+            ops.append(
+                SetPicture(
+                    op="set_picture",
+                    note=NoteRef(guid=note.guid),
+                    upload_id=kept[note.guid],
+                    alt=note.picture_alt,
+                )
+            )
+        elif note.guid in uploaded and after.note(note.guid) is not None:
+            ops.append(RemovePicture(op="remove_picture", note=NoteRef(guid=note.guid)))
+    restore = [r for k, r in old_rels.items() if new_rels.get(k) != r]
+    restore.sort(key=lambda r: r.in_anki)
+    for r in restore:
+        ops.append(
+            SetRelation(
+                op="set_relation",
+                source=NoteRef(guid=r.source),
+                target=NoteRef(guid=r.target),
+                description=r.description,
+                in_anki=r.in_anki,
+            )
+        )
+    return Changeset(ops=ops)

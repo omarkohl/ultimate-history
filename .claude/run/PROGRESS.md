@@ -11,11 +11,21 @@
 - 1.4: file I/O of `main.py validate` lives in `uh/cli.py` (adapter); option `--repo DIR` exists for tests.
 - 1.4: the "free Anki slots" curation report is not in `validate`; it belongs to `/api/validate` (1.8).
 - 1.4: `main.py validate` is tested per rule in a parametrized test. `too_many_in_anki`, `unknown_note` and `bad_target_type` cannot occur in files (5 columns, typed columns), so only the domain tests cover them.
+- 1.5: `create_note` has an optional `guid` (needed by the inverse of `delete_note`). `upload_id` must end in `.jpg`, `.jpeg` or `.png` (the store names uploads that way in 1.6).
+- 1.5: the inverse is built from the diff before/after, with versions of the state it applies to. Pictures are reversible: a media action that deletes or overwrites a file has `keep_as`; the store (1.6) must save that file as upload `keep_as` first, and the inverse `set_picture` uses it as `upload_id`.
+- 1.5: after a changeset, only errors of touched notes are reported, so old problems elsewhere do not block it. `duplicate_picture` is a new data rule in `validate_data`.
+- 1.5: `validation.validate` split into `validate_data` (no media) and media checks; `pydantic` added as dependency.
 
 ## For review
+
+- 1.5: store contract for 1.6: `MediaAction.keep_as` (see Decisions) is needed for undo of picture changes.
 
 - 1.3: TID251 ban on `csv.writer` is deferred to 1.11, so until then nothing enforces `uh.codec.encode` as the only CSV writer.
 
 ## Questions
+
+- 1.6: test that `dry_run` writes nothing (files, media, uploads).
+
+- 1.5: applying an inverse runs validation of touched notes, so undoing a fix of an invalid note is refused. Decide for 3.2 (undo) whether the API needs an unchecked mode.
 
 ## Blocked
