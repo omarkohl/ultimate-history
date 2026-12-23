@@ -228,6 +228,7 @@ test("u undoes the last change", async ({ page, request }) => {
   await page.keyboard.press("Control+Enter");
   await expect.poll(() => dataFile("person.csv")).toContain("Undo me");
 
+  await expect(page.getByLabel("Known for", { exact: true })).toHaveCount(0);
   await page.keyboard.press("u");
 
   await expect(page.getByText("Undone", { exact: true })).toBeVisible();
