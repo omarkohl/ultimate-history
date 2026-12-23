@@ -569,6 +569,46 @@ export interface components {
              */
             shared_tags: number;
         };
+        /** NoteOut */
+        NoteOut: {
+            /** Id */
+            id: string;
+            /** Guid */
+            guid: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "person" | "event" | "qa" | "cloze";
+            /** Name */
+            name: string;
+            /** Known For */
+            known_for: string;
+            /** Summary */
+            summary: string;
+            /** Date Start */
+            date_start: string;
+            /** Date End */
+            date_end: string;
+            /** Picture */
+            picture: string;
+            /** Picture Alt */
+            picture_alt: string;
+            /** Question */
+            question: string;
+            /** Answer */
+            answer: string;
+            /** Text */
+            text: string;
+            /** Notes */
+            notes: string;
+            /** Source License */
+            source_license: string;
+            /** Tags */
+            tags: string[];
+            /** Version */
+            version: string;
+        };
         /**
          * NoteRef
          * @example {
@@ -750,6 +790,19 @@ export interface components {
             /** Reverse Description */
             reverse_description?: string | null;
         };
+        /** SnapshotOut */
+        SnapshotOut: {
+            /** Boot */
+            boot: string;
+            /** Revision */
+            revision: number;
+            /** Notes */
+            notes: components["schemas"]["NoteOut"][];
+            /** Relations */
+            relations: components["schemas"]["RelationOut"][];
+            /** Tags */
+            tags: components["schemas"]["TagOut"][];
+        };
         /** StatusOut */
         StatusOut: {
             /** Revision */
@@ -764,6 +817,13 @@ export interface components {
         SyncOut: {
             /** Errors */
             errors: components["schemas"]["ErrorOut"][];
+        };
+        /** TagOut */
+        TagOut: {
+            /** Name */
+            name: string;
+            /** Description */
+            description: string;
         };
         /** TagUsageOut */
         TagUsageOut: {
@@ -855,7 +915,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["SnapshotOut"];
                 };
             };
         };

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { ApiError, getStatus } from "./api";
+import {
+  ApiError,
+  getSnapshot,
+  getStatus,
+  postChangeset,
+  subscribeRevisions,
+} from "./api";
 
 function stubFetch(status: number, body: unknown): typeof fetch {
   return () =>
@@ -28,5 +34,88 @@ describe("getStatus", () => {
 
     expect(error).toBeInstanceOf(ApiError);
     expect((error as ApiError).status).toBe(503);
+  });
+});
+
+describe("getSnapshot", () => {
+  it("returns the parsed snapshot", async () => {
+    const snapshot = { revision: 2, notes: [], relations: [], tags: [] };
+
+    expect(await getSnapshot(stubFetch(200, snapshot))).toEqual(snapshot);
+  });
+
+  it("throws an ApiError without errors when the body is not JSON", async () => {
+    const fetchFn: typeof fetch = () =>
+      Promise.resolve(new Response("boom", { status: 500 }));
+
+    const error = await getSnapshot(fetchFn).catch((e: unknown) => e);
+
+    expect(error).toBeInstanceOf(ApiError);
+    expect((error as ApiError).errors).toEqual([]);
+  });
+});
+
+describe("postChangeset", () => {
+  const changeset = { actor: "local", dry_run: false, ops: [] };
+
+  it("returns the result", async () => {
+    const result = { revision: 5 };
+
+    expect(await postChangeset(changeset, stubFetch(200, result))).toEqual(
+      result,
+    );
+  });
+
+  it("carries the server errors on refusal", async () => {
+    const errors = [{ op: 0, field: "name", code: "empty", message: "no" }];
+
+    const error = await postChangeset(
+      changeset,
+      stubFetch(422, { errors }),
+    ).catch((e: unknown) => e);
+
+    expect((error as ApiError).status).toBe(422);
+    expect((error as ApiError).errors).toEqual(errors);
+  });
+});
+
+describe("subscribeRevisions", () => {
+  function setup() {
+    const source = {
+      onmessage: null as ((e: MessageEvent<string>) => void) | null,
+      onopen: null as (() => void) | null,
+      onerror: null as (() => void) | null,
+      closed: false,
+      close() {
+        source.closed = true;
+      },
+    };
+    const seen: (number | boolean)[] = [];
+    const close = subscribeRevisions(
+      (r) => seen.push(r),
+      (up) => seen.push(up),
+      () => source,
+    );
+    return { source, seen, close };
+  }
+
+  it("reports revisions and stops on close", () => {
+    const { source, seen, close } = setup();
+
+    source.onmessage?.({ data: '{"revision": 7}' } as MessageEvent<string>);
+    close();
+
+    expect(seen).toEqual([7]);
+    expect(source.closed).toBe(true);
+  });
+
+  it("reports the connection going down and up, and bad messages", () => {
+    const { source, seen } = setup();
+
+    source.onerror?.();
+    source.onopen?.();
+    source.onmessage?.({ data: "garbage" } as MessageEvent<string>);
+
+    expect(seen).toEqual([false, true, false]);
   });
 });

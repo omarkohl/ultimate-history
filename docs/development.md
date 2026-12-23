@@ -51,6 +51,11 @@ dev server proxies `/api` and `/media` to port 8765.
 change run `uv run main.py gen-api` (CI fails on a diff). Only `src/lib/api.ts` imports
 the generated types.
 
+State lives in `src/lib/store.ts` (zustand, no React): the snapshot with indexes by id, guid
+and type; `apply(changeset)` shows the predicted result at once (`optimistic.ts`), rolls back
+and returns the errors on refusal; the SSE revision triggers a refetch when it is newer.
+Fetch errors set `error` (shown with a retry button in `App.tsx`).
+
 In `web/`: `npm run check` (prettier, eslint `strictTypeChecked` with zero warnings, tsc,
 dependency-cruiser, vitest with 90 % coverage on `src/lib/**`), `npm run fix`. Dependency
 rules are in `web/.dependency-cruiser.cjs`; `web/test/depcruise.test.ts` proves each one

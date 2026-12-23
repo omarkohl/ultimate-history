@@ -62,6 +62,7 @@ def test_snapshot_has_everything_an_etag_and_revalidates(client: TestClient) -> 
     assert body["relations"][0]["description"] == "x"
     assert {t["name"] for t in body["tags"]} >= {REGION, PERIOD}
     etag = first.headers["etag"]
+    assert etag == f'"{body["boot"]}-{body["revision"]}"'
     assert (
         client.get("/api/snapshot", headers={"If-None-Match": etag}).status_code == 304
     )

@@ -56,9 +56,9 @@ sync, agent skill, Neo4j removal (see jj log).
 
 ### 2.2 Data layer — `feat(web): snapshot store with live updates`
 
-- [ ] `lib/api.ts` typed client; `lib/store.ts` (zustand): snapshot, indexes by id/type,
+- [x] `lib/api.ts` typed client; `lib/store.ts` (zustand): snapshot, indexes by id/type,
       optimistic changeset with rollback, SSE refetch when revision is newer.
-- [ ] Vitest: optimistic apply, rollback, revision handling.
+- [x] Vitest: optimistic apply, rollback, revision handling.
 
 ### 2.3 Navigation — `feat(web): list, palette and keyboard navigation`
 

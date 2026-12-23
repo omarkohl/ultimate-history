@@ -1,0 +1,186 @@
+import { createStore, type StoreApi } from "zustand/vanilla";
+import {
+  ApiError,
+  getSnapshot,
+  postChangeset,
+  subscribeRevisions,
+  type ApiErrorItem,
+  type Changeset,
+  type ChangesetResult,
+  type Note,
+  type NoteType,
+  type Snapshot,
+} from "./api";
+import { predict } from "./optimistic";
+
+export interface Client {
+  getSnapshot: () => Promise<Snapshot>;
+  postChangeset: (changeset: Changeset) => Promise<ChangesetResult>;
+  subscribe: (
+    onRevision: (revision: number) => void,
+    onConnection: (up: boolean) => void,
+  ) => () => void;
+}
+
+export const httpClient: Client = {
+  getSnapshot: () => getSnapshot(),
+  postChangeset: (changeset) => postChangeset(changeset),
+  subscribe: (onRevision, onConnection) =>
+    subscribeRevisions(onRevision, onConnection),
+};
+
+export type ApplyOutcome =
+  { ok: true; result: ChangesetResult } | { ok: false; errors: ApiErrorItem[] };
+
+export interface SnapshotState {
+  status: "idle" | "loading" | "ready" | "error";
+  error: string | null;
+  live: boolean;
+  snapshot: Snapshot | null;
+  byId: Map<string, Note>;
+  byGuid: Map<string, Note>;
+  byType: Record<NoteType, Note[]>;
+  load: () => Promise<void>;
+  apply: (changeset: Changeset) => Promise<ApplyOutcome>;
+  startLive: () => () => void;
+}
+
+const LOST = "Lost connection to the server; retrying.";
+
+const NOTE_TYPES: NoteType[] = ["person", "event", "qa", "cloze"];
+
+function indexes(snapshot: Snapshot | null) {
+  const notes = snapshot?.notes ?? [];
+  return {
+    snapshot,
+    byId: new Map(notes.map((n) => [n.id, n])),
+    byGuid: new Map(notes.map((n) => [n.guid, n])),
+    byType: Object.fromEntries(
+      NOTE_TYPES.map((t) => [t, notes.filter((n) => n.type === t)]),
+    ) as Record<NoteType, Note[]>,
+  };
+}
+
+function describe(e: unknown): string {
+  return e instanceof Error ? e.message : String(e);
+}
+
+export function createSnapshotStore(
+  client: Client = httpClient,
+): StoreApi<SnapshotState> {
+  let inFlight: Promise<void> | null = null;
+  const pending = { again: false };
+  let latestSeen = 0;
+  let server: Snapshot | null = null;
+  let queue: { id: number; changeset: Changeset }[] = [];
+  let nextId = 0;
+
+  return createStore<SnapshotState>((set) => {
+    const revision = () => server?.revision ?? -1;
+
+    function show() {
+      const shown =
+        server &&
+        queue.reduce(
+          (snap, q) =>
+            q.changeset.dry_run ? snap : q.changeset.ops.reduce(predict, snap),
+          server,
+        );
+      set(indexes(shown));
+    }
+
+    async function fetchOnce(): Promise<void> {
+      if (server === null) {
+        set({ status: "loading" });
+      }
+      try {
+        const fresh = await client.getSnapshot();
+        latestSeen = Math.max(latestSeen, fresh.revision);
+        if (fresh.boot !== server?.boot || fresh.revision >= revision()) {
+          server = fresh;
+          show();
+          set({ status: "ready", error: null });
+        }
+      } catch (e) {
+        set({
+          error: `Could not load data: ${describe(e)}`,
+          status: server ? "ready" : "error",
+        });
+      }
+    }
+
+    const repeat = () => pending.again && latestSeen > revision();
+
+    async function run(): Promise<void> {
+      do {
+        pending.again = false;
+        await fetchOnce();
+      } while (repeat());
+      inFlight = null;
+    }
+
+    function load(): Promise<void> {
+      inFlight ??= run();
+      return inFlight;
+    }
+
+    function announced(n: number): void {
+      latestSeen = Math.max(latestSeen, n);
+      if (n <= revision()) {
+        return;
+      }
+      pending.again = true;
+      void load();
+    }
+
+    function connection(up: boolean): void {
+      if (up) {
+        set({ live: true });
+        void load();
+      } else {
+        set({ live: false, error: LOST });
+      }
+    }
+
+    return {
+      status: "idle",
+      error: null,
+      live: true,
+      ...indexes(null),
+      load,
+      startLive: () => client.subscribe(announced, connection),
+      apply: async (changeset) => {
+        const entry = { id: nextId++, changeset };
+        queue.push(entry);
+        show();
+        try {
+          const result = await client.postChangeset(changeset);
+          latestSeen = Math.max(latestSeen, result.revision);
+          if (!changeset.dry_run) {
+            pending.again = true;
+            await load();
+          }
+          return { ok: true, result };
+        } catch (e) {
+          const errors =
+            e instanceof ApiError && e.errors.length > 0
+              ? e.errors
+              : [
+                  {
+                    op: null,
+                    field: "",
+                    code: e instanceof ApiError ? "http" : "network",
+                    message: describe(e),
+                  },
+                ];
+          return { ok: false, errors };
+        } finally {
+          queue = queue.filter((q) => q.id !== entry.id);
+          show();
+        }
+      },
+    };
+  });
+}
+
+export const snapshotStore = createSnapshotStore();

@@ -1,10 +1,32 @@
 import type { components } from "./api-types";
 
 export type Status = components["schemas"]["StatusOut"];
+export type Snapshot = components["schemas"]["SnapshotOut"];
+export type Note = components["schemas"]["NoteOut"];
+export type Relation = components["schemas"]["RelationOut"];
+export type NoteType = Note["type"];
+export type Changeset = components["schemas"]["Changeset"];
+export type ChangesetOp = Changeset["ops"][number];
+export type ChangesetResult = components["schemas"]["ResultOut"];
+export type ApiErrorItem = components["schemas"]["ErrorOut"];
 
 export class ApiError extends Error {
-  constructor(readonly status: number) {
+  constructor(
+    readonly status: number,
+    readonly errors: ApiErrorItem[] = [],
+  ) {
     super(`API request failed with HTTP ${String(status)}`);
+  }
+}
+
+async function failure(response: Response): Promise<ApiError> {
+  try {
+    const body = (await response.json()) as Partial<
+      components["schemas"]["ErrorsOut"]
+    >;
+    return new ApiError(response.status, body.errors ?? []);
+  } catch {
+    return new ApiError(response.status);
   }
 }
 
@@ -16,4 +38,61 @@ export async function getStatus(
     throw new ApiError(response.status);
   }
   return (await response.json()) as Status;
+}
+
+export async function getSnapshot(
+  fetchFn: typeof fetch = fetch,
+): Promise<Snapshot> {
+  const response = await fetchFn("/api/snapshot");
+  if (!response.ok) {
+    throw await failure(response);
+  }
+  return (await response.json()) as Snapshot;
+}
+
+export async function postChangeset(
+  changeset: Changeset,
+  fetchFn: typeof fetch = fetch,
+): Promise<ChangesetResult> {
+  const response = await fetchFn("/api/changesets", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(changeset),
+  });
+  if (!response.ok) {
+    throw await failure(response);
+  }
+  return (await response.json()) as ChangesetResult;
+}
+
+interface EventSourceLike {
+  onmessage: ((this: never, event: MessageEvent<string>) => unknown) | null;
+  onopen: ((this: never, event: Event) => unknown) | null;
+  onerror: ((this: never, event: Event) => unknown) | null;
+  close: () => void;
+}
+
+export function subscribeRevisions(
+  onRevision: (revision: number) => void,
+  onConnection: (up: boolean) => void,
+  open: (url: string) => EventSourceLike = (url) => new EventSource(url),
+): () => void {
+  const source = open("/api/events");
+  source.onopen = () => {
+    onConnection(true);
+  };
+  source.onerror = () => {
+    onConnection(false);
+  };
+  source.onmessage = (event) => {
+    try {
+      const { revision } = JSON.parse(event.data) as { revision: number };
+      onRevision(revision);
+    } catch {
+      onConnection(false);
+    }
+  };
+  return () => {
+    source.close();
+  };
 }

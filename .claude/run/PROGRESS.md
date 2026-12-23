@@ -31,6 +31,7 @@
 - 2.1: `main.py check` has a `web` target (`npm ci` + `npm run check`). CI has own jobs `web` and `generated-api` (runs `gen-api`, fails on a diff). Node 22 in CI.
 - 2.1: `web/test/depcruise.test.ts` proves each dependency-cruiser rule on fixtures in `web/test/fixtures/depcruise/`.
 - 2.1: `ensure_ui_built` (in `uh/app.py`) exits with a hint to use `--no-ui` when `npm` is missing.
+- 2.2: `/api/snapshot` now documents `SnapshotOut` in OpenAPI (`responses=`), so the client types come from the schema. Optimistic prediction covers update, delete, set/delete relation by guid; create, pictures and `ref` ops wait for the server snapshot. `zustand` 5.0.15 (August 2026).
 
 ## For review
 

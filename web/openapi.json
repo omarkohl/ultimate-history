@@ -15,7 +15,9 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "$ref": "#/components/schemas/SnapshotOut"
+                }
               }
             }
           }
@@ -1527,6 +1529,108 @@
         ],
         "title": "NoteHit"
       },
+      "NoteOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "guid": {
+            "type": "string",
+            "title": "Guid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "person",
+              "event",
+              "qa",
+              "cloze"
+            ],
+            "title": "Type"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "known_for": {
+            "type": "string",
+            "title": "Known For"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "date_start": {
+            "type": "string",
+            "title": "Date Start"
+          },
+          "date_end": {
+            "type": "string",
+            "title": "Date End"
+          },
+          "picture": {
+            "type": "string",
+            "title": "Picture"
+          },
+          "picture_alt": {
+            "type": "string",
+            "title": "Picture Alt"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes"
+          },
+          "source_license": {
+            "type": "string",
+            "title": "Source License"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "guid",
+          "type",
+          "name",
+          "known_for",
+          "summary",
+          "date_start",
+          "date_end",
+          "picture",
+          "picture_alt",
+          "question",
+          "answer",
+          "text",
+          "notes",
+          "source_license",
+          "tags",
+          "version"
+        ],
+        "title": "NoteOut"
+      },
       "NoteRef": {
         "properties": {
           "guid": {
@@ -1923,6 +2027,48 @@
           }
         ]
       },
+      "SnapshotOut": {
+        "properties": {
+          "boot": {
+            "type": "string",
+            "title": "Boot"
+          },
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/NoteOut"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "relations": {
+            "items": {
+              "$ref": "#/components/schemas/RelationOut"
+            },
+            "type": "array",
+            "title": "Relations"
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/TagOut"
+            },
+            "type": "array",
+            "title": "Tags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "boot",
+          "revision",
+          "notes",
+          "relations",
+          "tags"
+        ],
+        "title": "SnapshotOut"
+      },
       "StatusOut": {
         "properties": {
           "revision": {
@@ -1975,6 +2121,24 @@
           "errors"
         ],
         "title": "SyncOut"
+      },
+      "TagOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "description"
+        ],
+        "title": "TagOut"
       },
       "TagUsageOut": {
         "properties": {

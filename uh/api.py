@@ -85,6 +85,7 @@ class TagUsageOut(TagOut):
 
 
 class SnapshotOut(BaseModel):
+    boot: str
     revision: int
     notes: list[NoteOut]
     relations: list[RelationOut]
@@ -460,7 +461,7 @@ def build_api(store: Store, port: int, ui_dir: Path | None = None) -> FastAPI:
             inverse=result.inverse,
         )
 
-    @api.get("/snapshot")
+    @api.get("/snapshot", responses={200: {"model": SnapshotOut}})
     def snapshot(request: Request) -> Response:
         revision, ds = store.view()
         etag = f'"{boot}-{revision}"'
@@ -469,6 +470,7 @@ def build_api(store: Store, port: int, ui_dir: Path | None = None) -> FastAPI:
         if etag in offered or "*" in offered:
             return Response(status_code=304, headers={"ETag": etag})
         body = SnapshotOut(
+            boot=boot,
             revision=revision,
             notes=[note_out(ds, n) for n in ds.notes],
             relations=[relation_out(ds, r) for r in ds.relations],
