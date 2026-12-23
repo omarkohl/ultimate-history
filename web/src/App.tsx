@@ -54,6 +54,7 @@ export function App() {
   const [tag, setTag] = useState("");
   const [creating, setCreating] = useState<NoteType | null>(null);
   const [overlay, setOverlay] = useState<"palette" | "help" | null>(null);
+  const [notice, setNotice] = useState({ text: "", n: 0 });
   const filterInput = useRef<HTMLInputElement>(null);
   const focusListNext = useRef(false);
 
@@ -76,6 +77,17 @@ export function App() {
       setType(current.type);
     }
   }
+  useEffect(() => {
+    if (notice.text === "") {
+      return;
+    }
+    const timer = setTimeout(() => {
+      setNotice((old) => ({ ...old, text: "" }));
+    }, 5000);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [notice]);
   useEffect(() => {
     if (focusListNext.current && current === null) {
       focusListNext.current = false;
@@ -120,6 +132,19 @@ export function App() {
         setOverlay("help");
       } else if (action === "sync") {
         void statusStore.getState().run("sync");
+      } else if (action === "undo") {
+        void snapshotStore
+          .getState()
+          .undo()
+          .then((outcome) => {
+            const text =
+              outcome === null
+                ? "Nothing to undo"
+                : outcome.ok
+                  ? "Undone"
+                  : `Undo refused: ${outcome.errors.map((e) => e.message).join("; ")}`;
+            setNotice((old) => ({ text, n: old.n + 1 }));
+          });
       } else if (action === "filter") {
         filterInput.current?.focus();
       } else if (action === "new-note") {
@@ -312,6 +337,11 @@ export function App() {
             )}
           </aside>
         </main>
+      )}
+      {notice.text !== "" && (
+        <p key={notice.n} role="status">
+          {notice.text}
+        </p>
       )}
       <StatusBar />
       {overlay === "palette" && (

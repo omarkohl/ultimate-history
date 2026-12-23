@@ -1,14 +1,9 @@
 import { describe, expect, it } from "vitest";
-import {
-  ApiError,
-  type Changeset,
-  type ChangesetResult,
-  type Note,
-  type Snapshot,
-} from "./api";
+import { ApiError, type Changeset, type Note, type Snapshot } from "./api";
 import { draftOf, splitErrors, updateChangeset } from "./editor";
 import { createEditActions } from "./edit-actions";
 import { createSnapshotStore } from "./store";
+import { result } from "../../test/result";
 
 function server() {
   let note: Note = {
@@ -65,7 +60,7 @@ function server() {
         tags: op.tags ?? note.tags,
         version: `v${String(revision)}`,
       };
-      return { revision } as ChangesetResult;
+      return result({ revision });
     },
   };
   return { client, seen, current: () => note };

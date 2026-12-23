@@ -42,9 +42,9 @@ relations, pictures, sync/import/status bar, Playwright E2E (see jj log).
 
 ## Phase 3: UI v1.1
 
-- [x] 3.1 `feat(web): neighborhood graph` — graphology model from snapshot, React Flow
-      1-hop view, click / `g` + arrows to navigate.
-- [ ] 3.2 `feat(web): undo` — stack of `inverse` ops from changeset results, `u` key.
+Done: neighborhood graph, undo with `u` (see jj log).
+
+---
 
 ## Phase 4: Explore view
 

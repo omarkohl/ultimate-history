@@ -98,3 +98,17 @@ test("the delete dialog traps Tab, ignores global keys and the list gets focus",
     .poll(() => dataFile("person.csv"))
     .not.toContain("E2E Delete Person");
 });
+
+test("u undoes the last change", async ({ page, request }) => {
+  await seedPerson(request, "E2E Undo Person");
+  await openThroughPalette(page, "E2E Undo Person");
+  await page.getByRole("button", { name: /^Edit Known for:/ }).click();
+  await page.getByLabel("Known for").fill("Undo me");
+  await page.keyboard.press("Control+Enter");
+  await expect.poll(() => dataFile("person.csv")).toContain("Undo me");
+
+  await page.keyboard.press("u");
+
+  await expect(page.getByText("Undone", { exact: true })).toBeVisible();
+  await expect.poll(() => dataFile("person.csv")).not.toContain("Undo me");
+});

@@ -8,6 +8,7 @@ import {
   type Snapshot,
 } from "./api";
 import { createSnapshotStore, type Client } from "./store";
+import { result } from "../../test/result";
 
 function note(guid: string, over: Partial<Note> = {}): Note {
   return {
@@ -29,6 +30,15 @@ function note(guid: string, over: Partial<Note> = {}): Note {
     tags: [],
     version: "v1",
     ...over,
+  };
+}
+
+function renameOp(name: string): Changeset["ops"][number] {
+  return {
+    op: "update_note",
+    note: { guid: "a" },
+    version: "v2",
+    fields: { name },
   };
 }
 
@@ -74,7 +84,7 @@ function fake(initial: Snapshot): Fake {
     failNext: false,
     push: (revision) => listener?.(revision),
     connection: (up) => link?.(up),
-    respond: () => Promise.resolve({ revision: 0 } as ChangesetResult),
+    respond: () => Promise.resolve(result({ revision: 0 })),
     getSnapshot: () => {
       f.fetches += 1;
       if (f.failNext) {
@@ -169,7 +179,7 @@ describe("apply", () => {
     api.served = snapshot(2, {
       notes: [note("a", { name: "New", version: "v2" })],
     });
-    release({ revision: 2 } as ChangesetResult);
+    release(result({ revision: 2 }));
     const outcome = await pending;
 
     expect(outcome.ok).toBe(true);
@@ -187,10 +197,7 @@ describe("apply", () => {
         deliver = resolve;
       });
     api.respond = () =>
-      Promise.resolve({
-        revision: 2,
-        versions: { a: "v2" },
-      } as unknown as ChangesetResult);
+      Promise.resolve(result({ revision: 2, versions: { a: "v2" } }));
 
     const outcome = await store
       .getState()
@@ -482,7 +489,9 @@ describe("default client", () => {
     let listener: ((e: { data: string }) => void) | null = null;
     vi.stubGlobal("fetch", (url: string) => {
       urls.push(url);
-      const body = url.endsWith("changesets") ? { revision: 2 } : snapshot(2);
+      const body = url.endsWith("changesets")
+        ? { revision: 2, inverse: { ops: [] } }
+        : snapshot(2);
       return Promise.resolve(new Response(JSON.stringify(body)));
     });
     vi.stubGlobal(
@@ -521,7 +530,7 @@ describe("dry run", () => {
     const api = fake(snapshot(1));
     const store = createSnapshotStore(api);
     await store.getState().load();
-    api.respond = () => Promise.resolve({ revision: 1 } as ChangesetResult);
+    api.respond = () => Promise.resolve(result({ revision: 1 }));
 
     const outcome = await store
       .getState()
@@ -530,5 +539,179 @@ describe("dry run", () => {
     expect(outcome.ok).toBe(true);
     expect(store.getState().byGuid.get("a")?.name).toBe("a");
     expect(api.fetches).toBe(1);
+  });
+});
+
+describe("undo", () => {
+  const inverse: Changeset = {
+    actor: "local",
+    dry_run: false,
+    ops: [
+      { op: "update_note", note: { guid: "a" }, version: "v2", fields: {} },
+    ],
+  };
+
+  it("sends the inverse of the last change, newest first, and answers null when empty", async () => {
+    const api = fake(snapshot(1));
+    const store = createSnapshotStore(api);
+    await store.getState().load();
+    const sent: Changeset[] = [];
+    api.respond = (cs) => {
+      sent.push(cs);
+      const name = sent.length === 1 ? "first" : "second";
+      return Promise.resolve(
+        result({
+          revision: 2,
+          inverse: {
+            ...inverse,
+            ops: [renameOp(name)],
+          },
+        }),
+      );
+    };
+    await store.getState().apply(update("a", "One"));
+    await store.getState().apply(update("a", "Two"));
+    sent.length = 0;
+
+    const outcome = await store.getState().undo();
+    await store.getState().undo();
+    const empty = await store.getState().undo();
+
+    expect(outcome?.ok).toBe(true);
+    expect(sent.map((cs) => cs.ops[0])).toMatchObject([
+      { fields: { name: "second" } },
+      { fields: { name: "first" } },
+    ]);
+    expect(empty).toBeNull();
+  });
+
+  it("does not record dry runs, refusals or the undo itself", async () => {
+    const api = fake(snapshot(1));
+    const store = createSnapshotStore(api);
+    await store.getState().load();
+    api.respond = () => Promise.resolve(result({ revision: 2, inverse }));
+
+    await store.getState().apply({ ...update("a", "Dry"), dry_run: true });
+    expect(await store.getState().undo()).toBeNull();
+
+    api.respond = () => Promise.reject(new ApiError(409));
+    await store.getState().apply(update("a", "Refused"));
+    expect(await store.getState().undo()).toBeNull();
+
+    api.respond = () => Promise.resolve(result({ revision: 2, inverse }));
+    await store.getState().apply(update("a", "Real"));
+    await store.getState().undo();
+    expect(await store.getState().undo()).toBeNull();
+  });
+
+  it("returns the errors when the server refuses the inverse", async () => {
+    const api = fake(snapshot(1));
+    const store = createSnapshotStore(api);
+    await store.getState().load();
+    api.respond = () => Promise.resolve(result({ revision: 2, inverse }));
+    await store.getState().apply(update("a", "Real"));
+
+    api.respond = () =>
+      Promise.reject(
+        new ApiError(409, [
+          { op: null, field: "", code: "conflict", message: "changed" },
+        ]),
+      );
+    const outcome = await store.getState().undo();
+
+    expect(outcome?.ok).toBe(false);
+    expect(await store.getState().undo()).toBeNull();
+  });
+
+  it("skips changes with no inverse ops", async () => {
+    const api = fake(snapshot(1));
+    const store = createSnapshotStore(api);
+    await store.getState().load();
+    api.respond = () => Promise.resolve(result({ revision: 2 }));
+
+    await store.getState().apply(update("a", "Same"));
+
+    expect(await store.getState().undo()).toBeNull();
+  });
+});
+
+describe("undo robustness", () => {
+  const inverse: Changeset = {
+    actor: "local",
+    dry_run: false,
+    ops: [
+      { op: "update_note", note: { guid: "a" }, version: "v2", fields: {} },
+    ],
+  };
+
+  it("keeps the entry after a network failure so a second undo resends it", async () => {
+    const api = fake(snapshot(1));
+    const store = createSnapshotStore(api);
+    await store.getState().load();
+    api.respond = () => Promise.resolve(result({ revision: 2, inverse }));
+    await store.getState().apply(update("a", "Real"));
+
+    api.respond = () => Promise.reject(new Error("offline"));
+    const failed = await store.getState().undo();
+    api.respond = () => Promise.resolve(result({ revision: 3 }));
+    const again = await store.getState().undo();
+
+    expect(failed?.ok).toBe(false);
+    expect(again?.ok).toBe(true);
+  });
+
+  it("runs undos called without await in order, after pending changes", async () => {
+    const api = fake(snapshot(1));
+    const store = createSnapshotStore(api);
+    await store.getState().load();
+    let n = 0;
+    api.respond = () =>
+      Promise.resolve(
+        result({
+          revision: 2,
+          inverse: {
+            ...inverse,
+            ops: [renameOp(`n${String(++n)}`)],
+          },
+        }),
+      );
+    await store.getState().apply(update("a", "One"));
+    await store.getState().apply(update("a", "Two"));
+    const sent: Changeset[] = [];
+    const releases: (() => void)[] = [];
+    api.respond = (cs) => {
+      sent.push(cs);
+      const reply = result({
+        revision: 3,
+        inverse: { ...inverse, ops: [renameOp("n3")] },
+      });
+      return new Promise((resolve) => {
+        releases.push(() => {
+          resolve(reply);
+        });
+      });
+    };
+
+    const pending = store.getState().apply(update("a", "Three"));
+    const first = store.getState().undo();
+    const second = store.getState().undo();
+    await flush();
+    expect(sent).toHaveLength(1);
+    releases[0]?.();
+    await flush();
+    await flush();
+    expect(sent).toHaveLength(2);
+    releases[1]?.();
+    await flush();
+    await flush();
+    releases[2]?.();
+    const outcomes = await Promise.all([pending, first, second]);
+
+    expect(outcomes.every((o) => o?.ok)).toBe(true);
+    expect(sent.map((cs) => cs.ops[0])).toMatchObject([
+      { op: "update_note", fields: { name: "Three" } },
+      { fields: { name: "n3" } },
+      { fields: { name: "n2" } },
+    ]);
   });
 });

@@ -80,6 +80,13 @@ Neighborhood graph (`Graph.tsx`, `lib/graph.ts`): a graphology graph of the snap
 the current note and its 1-hop neighbors (both directions, thick edge = in Anki). Click a neighbor,
 or `g`, arrows to select and `Enter`, to open it (right/down: next neighbor in name order, left/up: previous).
 
+Undo (`u`): the store keeps a stack of the `inverse` changesets of successful changes (edits,
+relations, pictures; not dry runs or undo itself). `u` waits for pending saves, then sends the
+newest one; undos run one after another. Only the `update_note` and `delete_note` inverses carry a
+`version`; relation and picture inverses do not, so undo can overwrite a later edit of the same
+relation or picture. A refused inverse (conflict, validation) is dropped and its errors show for
+5 s in a status line below the main view; after a network or HTTP failure it stays on the stack.
+
 Sync (`Ctrl+S`, the header buttons or the palette) and "Import Anki edits" run through
 `lib/status.ts` (`POST /api/sync`, `/api/import-anki`). `StatusBar.tsx` shows the file errors of
 `/api/status`, the last sync and its validation errors (20 at most); it refreshes with every revision.

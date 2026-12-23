@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   ApiError,
   type Changeset,
-  type ChangesetResult,
   type Note,
   type Relation,
   type Snapshot,
 } from "./api";
 import { createEditActions } from "./edit-actions";
 import { createSnapshotStore } from "./store";
+import { result } from "../../test/result";
 
 function person(guid: string): Note {
   return {
@@ -119,7 +119,7 @@ function server(initial: Relation[] = [], limit = 5) {
         }
       }
       revision += 1;
-      return { revision, relations: touched } as unknown as ChangesetResult;
+      return result({ revision, relations: touched });
     },
   };
   return {

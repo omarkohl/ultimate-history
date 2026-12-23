@@ -2,6 +2,8 @@
 
 ## Decisions
 
+- 3.2: no unchecked undo mode. A refused inverse (e.g. undoing the fix of an invalid note) shows its errors and is dropped from the stack; the user fixes by hand. Reversible later.
+- 3.2: relation and picture inverse ops carry no `version`, so undo can overwrite a later agent edit of that relation or picture (only update_note/delete_note are guarded).
 - 1.3: the TID251 `banned-api` rule moved to 1.11 (legacy CSV writers exist until then; no per-file ignore).
 - 1.3: `version` is a method of `Dataset`, not `Note`: the hash needs the outgoing relations.
 - 1.3: `decode` requires all six files (incl. `relation_extra.csv`, added header-only) and returns `LoadErrors` with `{file, row, column, code, message}`.
@@ -70,6 +72,6 @@
 
 - 1.6: test that `dry_run` writes nothing (files, media, uploads).
 
-- 1.5: applying an inverse runs validation of touched notes, so undoing a fix of an invalid note is refused. Decide for 3.2 (undo) whether the API needs an unchecked mode.
+- 3.2: add a version (or expected old value) to the `set_relation`, `delete_relation`, `set_picture` and `remove_picture` inverse ops in `uh/changeset.py`, to guard undo against later edits (server change).
 
 ## Blocked

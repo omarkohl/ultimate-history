@@ -46,6 +46,8 @@ export interface SnapshotState {
     options?: { early?: boolean },
   ) => Promise<ApplyOutcome>;
   submit: (send: () => Promise<ChangesetResult>) => Promise<ApplyOutcome>;
+  /** Applies the inverse of the last change; null when there is none. */
+  undo: () => Promise<ApplyOutcome | null>;
   startLive: () => () => void;
 }
 
@@ -82,6 +84,9 @@ export function createSnapshotStore(
     versions?: Record<string, string>;
   }[] = [];
   let nextId = 0;
+  const undoStack: Changeset[] = [];
+  const active = new Set<Promise<unknown>>();
+  let undoChain: Promise<unknown> = Promise.resolve();
 
   return createStore<SnapshotState>((set) => {
     const revision = () => server?.revision ?? -1;
@@ -162,15 +167,31 @@ export function createSnapshotStore(
       }
     }
 
-    async function submit(
+    function submit(
       send: () => Promise<ChangesetResult>,
       dryRun: boolean,
+      record = true,
+      refetched?: (done: Promise<void>, result: ChangesetResult) => void,
+    ): Promise<ApplyOutcome> {
+      const promise = submitNow(send, dryRun, record, refetched);
+      active.add(promise);
+      void promise.finally(() => active.delete(promise));
+      return promise;
+    }
+
+    async function submitNow(
+      send: () => Promise<ChangesetResult>,
+      dryRun: boolean,
+      record = true,
       refetched?: (done: Promise<void>, result: ChangesetResult) => void,
     ): Promise<ApplyOutcome> {
       try {
         const result = await send();
         latestSeen = Math.max(latestSeen, result.revision);
         if (!dryRun) {
+          if (record && result.inverse.ops.length > 0) {
+            undoStack.push(result.inverse);
+          }
           pending.again = true;
           const done = load();
           if (refetched) {
@@ -216,6 +237,7 @@ export function createSnapshotStore(
           return await submit(
             () => client.postChangeset(changeset),
             changeset.dry_run,
+            true,
             options?.early
               ? (done, result) => {
                   deferred.later = true;
@@ -232,6 +254,29 @@ export function createSnapshotStore(
         }
       },
       submit: (send) => submit(send, false),
+      undo: () => {
+        const next = undoChain.then(async () => {
+          await Promise.allSettled([...active]);
+          const inverse = undoStack.pop();
+          if (!inverse) {
+            return null;
+          }
+          const outcome = await submit(
+            () => client.postChangeset(inverse),
+            false,
+            false,
+          );
+          const transient =
+            !outcome.ok &&
+            outcome.errors.every((e) => ["network", "http"].includes(e.code));
+          if (transient) {
+            undoStack.push(inverse);
+          }
+          return outcome;
+        });
+        undoChain = next;
+        return next;
+      },
     };
   });
 }

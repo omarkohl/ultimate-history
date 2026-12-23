@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ApiError, type Note, type Snapshot } from "./api";
 import { createPictureActions } from "./picture-actions";
 import { createSnapshotStore } from "./store";
+import { result } from "../../test/result";
 
 const person = (over: Partial<Note> = {}): Note => ({
   id: "id-p1",
@@ -41,7 +42,7 @@ function setup() {
     postChangeset: () => {
       revision += 1;
       current = person({ picture: "", picture_alt: "", version: "v2" });
-      return Promise.resolve({ revision } as never);
+      return Promise.resolve(result({ revision }));
     },
   });
   const upload = (id: string, file: File, alt: string) => {
@@ -55,7 +56,7 @@ function setup() {
     }
     revision += 1;
     current = person({ picture: "uh_p.png", version: "v1" });
-    return Promise.resolve({ revision } as never);
+    return Promise.resolve(result({ revision }));
   };
   return { store, posted, actions: createPictureActions(store, upload) };
 }
