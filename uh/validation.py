@@ -221,7 +221,7 @@ def _media_errors(dataset: Dataset, media_files: Collection[str]) -> list[Error]
     return out
 
 
-def _load_errors(errors: LoadErrors) -> list[Error]:
+def load_errors(errors: LoadErrors) -> list[Error]:
     return [
         Error("", e.file, e.code, f"row {e.row}, column {e.column!r}: {e.message}")
         for e in errors.errors
@@ -231,7 +231,7 @@ def _load_errors(errors: LoadErrors) -> list[Error]:
 def check_files(files: dict[str, bytes], media_files: Collection[str]) -> list[Error]:
     dataset = decode(files)
     if isinstance(dataset, LoadErrors):
-        return _load_errors(dataset)
+        return load_errors(dataset)
     errors = validate(dataset, media_files)
     for name, content in encode(dataset).items():
         if files[name].removeprefix(b"\xef\xbb\xbf") != content or files[
@@ -248,7 +248,7 @@ def autofix(
 ) -> FixResult | list[Error]:
     dataset = decode(files, repair=True)
     if isinstance(dataset, LoadErrors):
-        return _load_errors(dataset)
+        return load_errors(dataset)
     taken = set(media_files)
     moved: set[str] = set()
     renames: list[tuple[str, str]] = []

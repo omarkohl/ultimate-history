@@ -15,8 +15,13 @@
 - 1.5: the inverse is built from the diff before/after, with versions of the state it applies to. Pictures are reversible: a media action that deletes or overwrites a file has `keep_as`; the store (1.6) must save that file as upload `keep_as` first, and the inverse `set_picture` uses it as `upload_id`.
 - 1.5: after a changeset, only errors of touched notes are reported, so old problems elsewhere do not block it. `duplicate_picture` is a new data rule in `validate_data`.
 - 1.5: `validation.validate` split into `validate_data` (no media) and media checks; `pydantic` added as dependency.
+- 1.6: `Store.write` raises `FilesInvalidError` when data files do not load (API maps it to 409 `files_invalid`); changeset errors, including `version_conflict` and `unknown_upload`, are returned as `Errors`.
+- 1.6: `refresh` watches the six data files only (not media). Writes first call `refresh`. A write moves the upload into `src/media`; `keep_as` files stay in `.cache/uploads/`.
+- 1.6: media writes are staged (copies and temp files), CSVs are replaced, then old files are removed; a failure cleans the temp files. Renames go through temp names (swaps are safe) and a rename onto an unrelated existing file is refused (`media_conflict`). Upload limit: 10 MB.
 
 ## For review
+
+- 1.6: `typings/brain_brew/` holds a local type stub (`generate_anki_guid() -> str`, as in brain-brew) with `mypy_path = "typings"`, so mypy strict can check `uh/app.py`.
 
 - 1.5: store contract for 1.6: `MediaAction.keep_as` (see Decisions) is needed for undo of picture changes.
 

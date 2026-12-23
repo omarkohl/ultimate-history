@@ -38,7 +38,9 @@ LAYERS = (
     Layer(
         "domain", ("model", "dates", "references", "codec", "validation", "changeset")
     ),
+    Layer("store", ("store",)),
     Layer("adapters", ("cli",)),
+    Layer("root", ("app",)),
 )
 
 

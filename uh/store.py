@@ -1,0 +1,201 @@
+import os
+import shutil
+import threading
+import uuid
+from collections.abc import Callable
+from functools import partial
+from pathlib import Path
+
+from uh.changeset import (
+    ChangeError,
+    Changeset,
+    Errors,
+    MediaAction,
+    Result,
+    SetPicture,
+    apply,
+)
+from uh.codec import EXTRA_FILE, KINDS, TAGS_FILE, LoadErrors, decode, encode
+from uh.model import Dataset
+from uh.validation import IMAGE_EXTENSIONS, Error, extension_of, load_errors
+
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+DATA_FILES = (*(f"{kind}.csv" for kind in KINDS), EXTRA_FILE, TAGS_FILE)
+
+
+class FilesInvalidError(Exception):
+    def __init__(self, errors: tuple[Error, ...]) -> None:
+        super().__init__(f"{len(errors)} data file errors")
+        self.errors = errors
+
+
+class Store:
+    def __init__(self, repo_dir: Path, new_guid: Callable[[], str]) -> None:
+        self.data_dir = repo_dir / "src" / "data"
+        self.media_dir = repo_dir / "src" / "media"
+        self.uploads_dir = repo_dir / ".cache" / "uploads"
+        self.new_guid = new_guid
+        self.dataset = Dataset()
+        self.file_errors: tuple[Error, ...] = ()
+        self.revision = 0
+        self._lock = threading.RLock()
+        self._signature: tuple[tuple[int, int] | None, ...] = ()
+        self._load()
+
+    def media_files(self) -> list[str]:
+        return sorted(p.name for p in self.media_dir.iterdir() if p.is_file())
+
+    def refresh(self) -> bool:
+        with self._lock:
+            if self._read_signature() == self._signature:
+                return False
+            self._load()
+            self.revision += 1
+            return True
+
+    def save_upload(self, filename: str, data: bytes) -> str:
+        ext = extension_of(filename).lower()
+        if ext not in IMAGE_EXTENSIONS:
+            raise ValueError("upload must be a png, jpg or jpeg image")
+        if len(data) > MAX_UPLOAD_BYTES:
+            raise ValueError(f"upload too large (limit {MAX_UPLOAD_BYTES} bytes)")
+        upload_id = uuid.uuid4().hex + ext
+        self.uploads_dir.mkdir(parents=True, exist_ok=True)
+        temp = self.uploads_dir / f".{upload_id}.tmp"
+        temp.write_bytes(data)
+        os.replace(temp, self.uploads_dir / upload_id)
+        return upload_id
+
+    def write(self, changeset: Changeset, actor: str = "local") -> Result | Errors:
+        with self._lock:
+            self.refresh()
+            if self.file_errors:
+                raise FilesInvalidError(self.file_errors)
+            missing = [
+                ChangeError(
+                    i, "upload_id", "unknown_upload", f"no upload {op.upload_id!r}"
+                )
+                for i, op in enumerate(changeset.ops)
+                if isinstance(op, SetPicture) and not self._has_upload(op.upload_id)
+            ]
+            result = apply(self.dataset, changeset, self.new_guid)
+            found = result.errors if isinstance(result, Errors) else ()
+            if isinstance(result, Result):
+                found = self._rename_conflicts(result.media)
+            if missing or found:
+                return Errors(tuple(sorted((*missing, *found), key=lambda e: e.op)))
+            assert isinstance(result, Result)
+            if not result.dry_run:
+                self._commit(result)
+            return result
+
+    def _upload(self, upload_id: str) -> Path | None:
+        if upload_id in ("", ".", "..") or Path(upload_id).name != upload_id:
+            return None
+        return self.uploads_dir / upload_id
+
+    def _has_upload(self, upload_id: str) -> bool:
+        path = self._upload(upload_id)
+        return path is not None and path.is_file()
+
+    def _rename_conflicts(
+        self, actions: tuple[MediaAction, ...]
+    ) -> tuple[ChangeError, ...]:
+        sources = {m.name for m in actions if m.kind == "rename"}
+        return tuple(
+            ChangeError(
+                0, "picture", "media_conflict", f"{m.new_name!r} already exists"
+            )
+            for m in actions
+            if m.kind == "rename"
+            and m.new_name not in sources
+            and (self.media_dir / m.new_name).exists()
+        )
+
+    def _read_signature(self) -> tuple[tuple[int, int] | None, ...]:
+        out: list[tuple[int, int] | None] = []
+        for name in DATA_FILES:
+            try:
+                stat = (self.data_dir / name).stat()
+            except FileNotFoundError:
+                out.append(None)
+            else:
+                out.append((stat.st_mtime_ns, stat.st_size))
+        return tuple(out)
+
+    def _load(self) -> None:
+        signature = self._read_signature()
+        files = {
+            name: (self.data_dir / name).read_bytes()
+            for name in DATA_FILES
+            if (self.data_dir / name).exists()
+        }
+        loaded = decode(files)
+        if isinstance(loaded, LoadErrors):
+            self.file_errors = tuple(load_errors(loaded))
+        else:
+            self.dataset, self.file_errors = loaded, ()
+        self._signature = signature
+
+    def _commit(self, result: Result) -> None:
+        old, new = encode(self.dataset), encode(result.dataset)
+        changed = [name for name, content in new.items() if old[name] != content]
+        temps: list[Path] = []
+        try:
+            for name in changed:
+                temp = self.data_dir / f".{name}.tmp"
+                temps.append(temp)
+                temp.write_bytes(new[name])
+            finish = self._stage_media(result.media, temps)
+            for name in changed:
+                os.replace(self.data_dir / f".{name}.tmp", self.data_dir / name)
+        except BaseException:
+            for temp in temps:
+                temp.unlink(missing_ok=True)
+            raise
+        for step in finish:
+            step()
+        self.dataset = result.dataset
+        fresh = self._read_signature()
+        self._signature = tuple(
+            fresh[i] if name in changed else self._signature[i]
+            for i, name in enumerate(DATA_FILES)
+        )
+        self.revision += 1
+
+    def _stage_media(
+        self, actions: tuple[MediaAction, ...], temps: list[Path]
+    ) -> list[Callable[[], None]]:
+        deletes: list[Callable[[], None]] = []
+        moves: list[Callable[[], None]] = []
+        cleanups: list[Callable[[], None]] = []
+        writes: list[Callable[[], None]] = []
+        targets = {m.new_name for m in actions if m.kind == "rename"}
+        self.uploads_dir.mkdir(parents=True, exist_ok=True)
+        for i, m in enumerate(actions):
+            path = self.media_dir / m.name
+            keep = self._upload(m.keep_as)
+            if keep is not None and path.exists():
+                shutil.copy2(path, keep)
+            if m.kind == "delete":
+                deletes.append(partial(path.unlink, missing_ok=True))
+            elif m.kind == "rename":
+                temp = self.media_dir / f".{i}.rename.tmp"
+                temps.append(temp)
+                shutil.copy2(path, temp)
+                moves.append(partial(os.replace, temp, self.media_dir / m.new_name))
+                if m.name not in targets:
+                    cleanups.append(partial(path.unlink, missing_ok=True))
+            else:
+                upload = self._upload(m.upload_id)
+                assert upload is not None
+                temp = self.media_dir / f".{i}.write.tmp"
+                temps.append(temp)
+                shutil.copy2(upload, temp)
+                writes.append(partial(_finish_write, temp, path, upload))
+        return [*deletes, *moves, *cleanups, *writes]
+
+
+def _finish_write(temp: Path, dest: Path, upload: Path) -> None:
+    os.replace(temp, dest)
+    upload.unlink()

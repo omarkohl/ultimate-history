@@ -1,0 +1,395 @@
+import os
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from tests.factories import PERIOD, REGION, dataset, event, person, qa
+from uh.app import create_store
+from uh.changeset import Changeset, Errors, Result
+from uh.codec import encode
+from uh.model import Dataset, Relation
+from uh.store import MAX_UPLOAD_BYTES, FilesInvalidError, Store
+
+
+def make_repo(tmp_path: Path, ds: Dataset | None = None) -> Path:
+    ds = ds or dataset(
+        person("p1", "Test Person A"),
+        person("p2", "Test Person B"),
+        event("e1", "Test Event A"),
+        qa("q1"),
+        relations=(Relation("p1", "p2", "x", True),),
+    )
+    data = tmp_path / "src" / "data"
+    data.mkdir(parents=True)
+    (tmp_path / "src" / "media").mkdir()
+    for name, content in encode(ds).items():
+        (data / name).write_bytes(content)
+    return tmp_path
+
+
+def make_store(repo: Path) -> Store:
+    counter = iter(range(1, 1000))
+    return Store(repo, lambda: f"g{next(counter)}")
+
+
+def changeset(*ops: dict[str, Any], dry_run: bool = False) -> Changeset:
+    return Changeset.model_validate({"ops": list(ops), "dry_run": dry_run})
+
+
+def update(store: Store, guid: str, **fields: str) -> dict[str, Any]:
+    return {
+        "op": "update_note",
+        "note": {"guid": guid},
+        "version": store.dataset.version(guid),
+        "fields": fields,
+    }
+
+
+def write_ok(store: Store, *ops: dict[str, Any], dry_run: bool = False) -> Result:
+    result = store.write(changeset(*ops, dry_run=dry_run))
+    assert isinstance(result, Result), result
+    return result
+
+
+def snapshot(repo: Path) -> dict[str, bytes]:
+    return {
+        str(p.relative_to(repo)): p.read_bytes()
+        for p in sorted(repo.rglob("*"))
+        if p.is_file()
+    }
+
+
+def person_csv(repo: Path) -> Path:
+    return repo / "src" / "data" / "person.csv"
+
+
+def test_write_appears_in_the_file_and_untouched_files_keep_their_bytes(
+    tmp_path: Path,
+) -> None:
+    repo = make_repo(tmp_path)
+    qa_file = repo / "src" / "data" / "qa.csv"
+    qa_file.write_bytes(qa_file.read_bytes().replace(b'"', b"", 2))
+    before = {p.name: p.read_bytes() for p in (repo / "src" / "data").iterdir()}
+    store = make_store(repo)
+    write_ok(store, update(store, "p1", known_for="Changed fact"))
+    after = {p.name: p.read_bytes() for p in (repo / "src" / "data").iterdir()}
+    assert b"Changed fact" in after["person.csv"]
+    assert {k for k in after if after[k] != before[k]} == {"person.csv"}
+    assert store.revision == 1
+
+
+def test_external_edit_is_reloaded(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    assert store.refresh() is False
+    path = person_csv(repo)
+    path.write_bytes(path.read_bytes().replace(b"known Test Person A", b"external"))
+    assert store.refresh() is True
+    note = store.dataset.note("p1")
+    assert note is not None
+    assert note.known_for == "external"
+    assert store.revision == 1
+
+
+def test_invalid_file_blocks_writes_and_recovers(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    path = person_csv(repo)
+    good = path.read_bytes()
+    path.write_bytes(good.replace(b'"known for"', b'"known four"'))
+    store.refresh()
+    assert {e.code for e in store.file_errors} == {"unknown_column", "missing_column"}
+    assert store.dataset.note("p1") is not None
+    with pytest.raises(FilesInvalidError):
+        store.write(
+            changeset(
+                {
+                    "op": "delete_relation",
+                    "source": {"guid": "p1"},
+                    "target": {"guid": "p2"},
+                }
+            )
+        )
+    path.write_bytes(good)
+    store.refresh()
+    assert store.file_errors == ()
+    write_ok(
+        store,
+        {"op": "delete_relation", "source": {"guid": "p1"}, "target": {"guid": "p2"}},
+    )
+
+
+def test_stale_version_is_refused_and_nothing_is_written(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    before = snapshot(repo)
+    op = {**update(store, "p1", notes="x"), "version": "stale"}
+    result = store.write(changeset(op))
+    assert isinstance(result, Errors)
+    assert [e.code for e in result.errors] == ["version_conflict"]
+    assert snapshot(repo) == before
+
+
+def test_failed_changeset_writes_nothing(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    before = snapshot(repo)
+    result = store.write(
+        changeset(
+            update(store, "p1", notes="x"),
+            {"op": "remove_picture", "note": {"guid": "nope"}},
+        )
+    )
+    assert isinstance(result, Errors)
+    assert snapshot(repo) == before
+
+
+def test_dry_run_writes_nothing(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    upload = store.save_upload("a.png", b"pic")
+    before = snapshot(repo)
+    result = write_ok(
+        store,
+        update(store, "p1", notes="x"),
+        {"op": "set_picture", "note": {"guid": "p1"}, "upload_id": upload},
+        dry_run=True,
+    )
+    assert result.dry_run
+    assert snapshot(repo) == before
+    assert store.revision == 0
+    note = store.dataset.note("p1")
+    assert note is not None
+    assert note.notes == ""
+
+
+def test_missing_upload_is_an_error(tmp_path: Path) -> None:
+    store = make_store(make_repo(tmp_path))
+    result = store.write(
+        changeset(
+            {"op": "set_picture", "note": {"guid": "p1"}, "upload_id": "nope.png"}
+        )
+    )
+    assert isinstance(result, Errors)
+    assert [(e.op, e.code) for e in result.errors] == [(0, "unknown_upload")]
+
+
+def test_save_upload_accepts_only_images(tmp_path: Path) -> None:
+    store = make_store(make_repo(tmp_path))
+    with pytest.raises(ValueError, match="png"):
+        store.save_upload("x.exe", b"")
+
+
+def media(repo: Path) -> dict[str, bytes]:
+    return {p.name: p.read_bytes() for p in (repo / "src" / "media").iterdir()}
+
+
+def uploads(repo: Path) -> dict[str, bytes]:
+    folder = repo / ".cache" / "uploads"
+    return {p.name: p.read_bytes() for p in folder.iterdir()} if folder.exists() else {}
+
+
+def test_picture_write_replace_rename_and_delete(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    first = store.save_upload("a.png", b"one")
+    write_ok(store, {"op": "set_picture", "note": {"guid": "p1"}, "upload_id": first})
+    assert media(repo) == {"uh_test-person-a.png": b"one"}
+    assert uploads(repo) == {}
+
+    second = store.save_upload("b.jpg", b"two")
+    replaced = write_ok(
+        store, {"op": "set_picture", "note": {"guid": "p1"}, "upload_id": second}
+    )
+    assert media(repo) == {"uh_test-person-a.jpg": b"two"}
+    (kept,) = [m.keep_as for m in replaced.media if m.kind == "delete"]
+    assert uploads(repo) == {kept: b"one"}
+
+    write_ok(store, update(store, "p1", name="Renamed Person"))
+    assert media(repo) == {"uh_renamed-person.jpg": b"two"}
+
+    write_ok(
+        store,
+        {
+            "op": "delete_note",
+            "note": {"guid": "p1"},
+            "version": store.dataset.version("p1"),
+            "force": True,
+        },
+    )
+    assert media(repo) == {}
+    assert sorted(uploads(repo).values()) == [b"one", b"two"]
+
+
+def test_inverse_restores_a_deleted_picture_from_the_kept_file(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    upload = store.save_upload("a.png", b"original")
+    write_ok(store, {"op": "set_picture", "note": {"guid": "p1"}, "upload_id": upload})
+    before = snapshot(repo / "src")
+    deleted = write_ok(
+        store,
+        {
+            "op": "delete_note",
+            "note": {"guid": "p1"},
+            "version": store.dataset.version("p1"),
+            "force": True,
+        },
+    )
+    assert media(repo) == {}
+    undone = store.write(deleted.inverse)
+    assert isinstance(undone, Result)
+    assert snapshot(repo / "src") == before
+
+
+def test_overwriting_a_picture_with_the_same_name_keeps_the_old_file(
+    tmp_path: Path,
+) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    write_ok(
+        store,
+        {
+            "op": "set_picture",
+            "note": {"guid": "p1"},
+            "upload_id": store.save_upload("a.png", b"old"),
+        },
+    )
+    result = write_ok(
+        store,
+        {
+            "op": "set_picture",
+            "note": {"guid": "p1"},
+            "upload_id": store.save_upload("b.png", b"new"),
+        },
+    )
+    assert media(repo) == {"uh_test-person-a.png": b"new"}
+    (write,) = result.media
+    assert uploads(repo) == {write.keep_as: b"old"}
+
+
+def test_write_uses_files_changed_outside_since_the_last_refresh(
+    tmp_path: Path,
+) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    path = person_csv(repo)
+    path.write_bytes(path.read_bytes().replace(b"Test Person B", b"Test Person C"))
+    stat = path.stat()
+    os.utime(path, ns=(stat.st_atime_ns, stat.st_mtime_ns + 10**9))
+    write_ok(store, update(store, "p1", notes="x"))
+    assert b"Test Person C" in path.read_bytes()
+
+
+def test_app_builds_a_store_with_anki_guids(tmp_path: Path) -> None:
+    store = create_store(make_repo(tmp_path))
+    result = write_ok(
+        store,
+        {
+            "op": "create_note",
+            "ref": "n",
+            "type": "qa",
+            "fields": {"question": "Q2?", "answer": "A"},
+            "tags": [PERIOD, REGION],
+        },
+    )
+    guid = result.created["n"]
+    assert len(guid) >= 8
+    assert guid not in ("p1", "p2", "e1", "q1")
+
+
+def test_swapping_names_swaps_the_picture_files_without_loss(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    for guid, data in (("p1", b"one"), ("p2", b"two")):
+        upload = store.save_upload("x.png", data)
+        write_ok(
+            store, {"op": "set_picture", "note": {"guid": guid}, "upload_id": upload}
+        )
+    write_ok(
+        store,
+        update(store, "p1", name="Test Person B"),
+        update(store, "p2", name="Test Person A"),
+    )
+    assert media(repo) == {
+        "uh_test-person-b.png": b"one",
+        "uh_test-person-a.png": b"two",
+    }
+
+
+def test_rename_onto_an_existing_unreferenced_file_is_refused(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    upload = store.save_upload("x.png", b"one")
+    write_ok(store, {"op": "set_picture", "note": {"guid": "p1"}, "upload_id": upload})
+    (repo / "src" / "media" / "uh_other.png").write_bytes(b"orphan")
+    result = store.write(changeset(update(store, "p1", name="Other")))
+    assert isinstance(result, Errors)
+    assert [e.code for e in result.errors] == ["media_conflict"]
+    assert media(repo)["uh_other.png"] == b"orphan"
+
+
+def test_failure_while_writing_leaves_no_temp_files_and_keeps_the_upload(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    upload = store.save_upload("x.png", b"one")
+    before = snapshot(repo)
+
+    def failing_replace(src: Any, dst: Any) -> None:
+        if str(dst).endswith(".csv"):
+            raise OSError("disk full")
+        real_replace(src, dst)
+
+    real_replace = os.replace
+    monkeypatch.setattr("uh.store.os.replace", failing_replace)
+    with pytest.raises(OSError, match="disk full"):
+        write_ok(
+            store,
+            update(store, "p1", notes="x"),
+            {"op": "set_picture", "note": {"guid": "p1"}, "upload_id": upload},
+        )
+    assert snapshot(repo) == before
+    assert store.revision == 0
+
+
+def test_external_edit_during_a_write_is_still_noticed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    qa_file = repo / "src" / "data" / "qa.csv"
+    original_commit = Store._commit
+
+    def racing_commit(self: Store, result: Result) -> None:
+        qa_file.write_bytes(qa_file.read_bytes().replace(b"Q?", b"Edited?"))
+        original_commit(self, result)
+
+    monkeypatch.setattr(Store, "_commit", racing_commit)
+    write_ok(store, update(store, "p1", notes="x"))
+    assert store.refresh() is True
+    note = store.dataset.note("q1")
+    assert note is not None
+    assert note.question == "Edited?"
+
+
+def test_uploads_have_a_size_limit(tmp_path: Path) -> None:
+    store = make_store(make_repo(tmp_path))
+    with pytest.raises(ValueError, match="too large"):
+        store.save_upload("x.png", bytes(MAX_UPLOAD_BYTES + 1))
+
+
+def test_upload_ids_with_path_parts_are_unknown(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    (repo / ".cache").mkdir()
+    (repo / ".cache" / "x.png").write_bytes(b"secret")
+    result = store.write(
+        changeset(
+            {"op": "set_picture", "note": {"guid": "p1"}, "upload_id": "../x.png"}
+        )
+    )
+    assert isinstance(result, Errors)
+    assert [e.code for e in result.errors] == ["unknown_upload"]

@@ -95,12 +95,12 @@ Done: strict ruff/mypy/pytest, `main.py check`, CI, commit hook, agent rules in
 
 ### 1.6 Store and composition root — `feat: write-through file store`
 
-- [ ] `uh/store.py`: `Store(repo_dir)`: load on start, `refresh()` by `(mtime_ns, size)`,
+- [x] `uh/store.py`: `Store(repo_dir)`: load on start, `refresh()` by `(mtime_ns, size)`,
       `file_errors`, lock, `write(changeset, actor)` as in design §3; temp files +
       `os.replace`; only touched files written; uploads in `.cache/uploads/`.
-- [ ] `uh/app.py`: builds `Store` with `generate_anki_guid`; later also the API.
-- [ ] `.cache/` in `.gitignore`.
-- [ ] Integration tests on a temp dir: edit appears in the file, external edit reloaded,
+- [x] `uh/app.py`: builds `Store` with `generate_anki_guid`; later also the API.
+- [x] `.cache/` in `.gitignore`.
+- [x] Integration tests on a temp dir: edit appears in the file, external edit reloaded,
       invalid file blocks writes and recovers, picture write/replace/rename, untouched
       files keep their bytes, 409 on stale version.
 
