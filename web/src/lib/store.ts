@@ -42,6 +42,7 @@ export interface SnapshotState {
   byType: Record<NoteType, Note[]>;
   load: () => Promise<void>;
   apply: (changeset: Changeset) => Promise<ApplyOutcome>;
+  submit: (send: () => Promise<ChangesetResult>) => Promise<ApplyOutcome>;
   startLive: () => () => void;
 }
 
@@ -142,6 +143,34 @@ export function createSnapshotStore(
       }
     }
 
+    async function submit(
+      send: () => Promise<ChangesetResult>,
+      dryRun: boolean,
+    ): Promise<ApplyOutcome> {
+      try {
+        const result = await send();
+        latestSeen = Math.max(latestSeen, result.revision);
+        if (!dryRun) {
+          pending.again = true;
+          await load();
+        }
+        return { ok: true, result };
+      } catch (e) {
+        const errors =
+          e instanceof ApiError && e.errors.length > 0
+            ? e.errors
+            : [
+                {
+                  op: null,
+                  field: "",
+                  code: e instanceof ApiError ? "http" : "network",
+                  message: describe(e),
+                },
+              ];
+        return { ok: false, errors };
+      }
+    }
+
     return {
       status: "idle",
       error: null,
@@ -154,31 +183,16 @@ export function createSnapshotStore(
         queue.push(entry);
         show();
         try {
-          const result = await client.postChangeset(changeset);
-          latestSeen = Math.max(latestSeen, result.revision);
-          if (!changeset.dry_run) {
-            pending.again = true;
-            await load();
-          }
-          return { ok: true, result };
-        } catch (e) {
-          const errors =
-            e instanceof ApiError && e.errors.length > 0
-              ? e.errors
-              : [
-                  {
-                    op: null,
-                    field: "",
-                    code: e instanceof ApiError ? "http" : "network",
-                    message: describe(e),
-                  },
-                ];
-          return { ok: false, errors };
+          return await submit(
+            () => client.postChangeset(changeset),
+            changeset.dry_run,
+          );
         } finally {
           queue = queue.filter((q) => q.id !== entry.id);
           show();
         }
       },
+      submit: (send) => submit(send, false),
     };
   });
 }

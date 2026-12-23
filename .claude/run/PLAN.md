@@ -79,7 +79,7 @@ sync, agent skill, Neo4j removal (see jj log).
 
 ### 2.6 Pictures — `feat(web): picture upload and paste`
 
-- [ ] Drop, file picker, `Ctrl+V`; alt field; `source & license` reminder.
+- [x] Drop, file picker, `Ctrl+V`; alt field; `source & license` reminder.
 
 ### 2.7 Actions, status, E2E — `feat(web): sync, Anki import and status bar`
 

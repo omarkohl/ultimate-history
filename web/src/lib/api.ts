@@ -65,6 +65,25 @@ export async function postChangeset(
   return (await response.json()) as ChangesetResult;
 }
 
+export async function postPicture(
+  id: string,
+  file: File,
+  alt: string,
+  fetchFn: typeof fetch = fetch,
+): Promise<ChangesetResult> {
+  const body = new FormData();
+  body.append("file", file);
+  body.append("alt", alt);
+  const response = await fetchFn(`/api/notes/${id}/picture`, {
+    method: "POST",
+    body,
+  });
+  if (!response.ok) {
+    throw await failure(response);
+  }
+  return (await response.json()) as ChangesetResult;
+}
+
 interface EventSourceLike {
   onmessage: ((this: never, event: MessageEvent<string>) => unknown) | null;
   onopen: ((this: never, event: Event) => unknown) | null;

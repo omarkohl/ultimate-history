@@ -4,6 +4,7 @@ import {
   getSnapshot,
   getStatus,
   postChangeset,
+  postPicture,
   subscribeRevisions,
 } from "./api";
 
@@ -75,6 +76,39 @@ describe("postChangeset", () => {
     ).catch((e: unknown) => e);
 
     expect((error as ApiError).status).toBe(422);
+    expect((error as ApiError).errors).toEqual(errors);
+  });
+});
+
+describe("postPicture", () => {
+  it("sends the file as multipart to the note", async () => {
+    const seen: { url: string; body: FormData }[] = [];
+    const fetchFn: typeof fetch = (url, init) => {
+      seen.push({ url: url as string, body: init?.body as FormData });
+      return Promise.resolve(Response.json({ revision: 4 }));
+    };
+    const png = new File(["x"], "a.png", { type: "image/png" });
+
+    const result = await postPicture("abc", png, "Alt text", fetchFn);
+
+    expect(result).toEqual({ revision: 4 });
+    expect(seen[0]?.url).toBe("/api/notes/abc/picture");
+    expect((seen[0]?.body.get("file") as File).name).toBe("a.png");
+    expect(seen[0]?.body.get("alt")).toBe("Alt text");
+  });
+
+  it("carries the server errors on refusal", async () => {
+    const errors = [
+      { op: 0, field: "file", code: "bad_upload", message: "no" },
+    ];
+
+    const error = await postPicture(
+      "abc",
+      new File(["x"], "a.png"),
+      "",
+      stubFetch(422, { errors }),
+    ).catch((e: unknown) => e);
+
     expect((error as ApiError).errors).toEqual(errors);
   });
 });

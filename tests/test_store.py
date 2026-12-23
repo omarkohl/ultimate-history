@@ -388,3 +388,43 @@ def test_index_follows_loads_and_writes(tmp_path: Path) -> None:
     path.write_bytes(path.read_bytes().replace(b"Renamed", b"External"))
     store.refresh()
     assert store.index.query(names).rows == [("External",)]
+
+
+def test_picture_errors_alt_and_versions(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    upload = store.save_upload("a.png", b"img")
+    on_event = store.write(
+        changeset({"op": "set_picture", "note": {"guid": "e1"}, "upload_id": upload})
+    )
+    assert isinstance(on_event, Errors)
+    assert [e.code for e in on_event.errors] == ["bad_picture_target"]
+    assert media(repo) == {}
+    assert uploads(repo) == {upload: b"img"}
+
+    before = store.dataset.version("p1")
+    result = write_ok(
+        store,
+        {
+            "op": "set_picture",
+            "note": {"guid": "p1"},
+            "upload_id": upload,
+            "alt": 'Say "hi" & <go>',
+        },
+    )
+    assert result.versions["p1"] != before
+    assert (
+        b'alt=""Say &quot;hi&quot; &amp; &lt;go&gt;""' in person_csv(repo).read_bytes()
+    )
+    stale = store.write(
+        changeset(
+            {
+                "op": "update_note",
+                "note": {"guid": "p1"},
+                "version": before,
+                "fields": {"known_for": "late"},
+            }
+        )
+    )
+    assert isinstance(stale, Errors)
+    assert [e.code for e in stale.errors] == ["version_conflict"]

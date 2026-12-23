@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ConfirmDelete } from "./ConfirmDelete";
 import { FieldEditor } from "./FieldEditor";
+import { Picture } from "./Picture";
 import { Relations } from "./Relations";
 import { TagEditor } from "./TagEditor";
 import type { ApiErrorItem, Note, Relation, Snapshot } from "./lib/api";
@@ -122,6 +123,7 @@ export function NoteDetail({
           ))}
         </div>
       )}
+      {note.type === "person" && <Picture note={note} />}
       <dl>
         {editFields(note.type).map((field) => (
           <div key={field}>

@@ -37,6 +37,8 @@
 - 2.5: the "In Anki" heading shows slots per target type (`3/5 persons, 1/5 events`), as the limit is per type. The free-slot hint counts only "Other" relations whose target type has a free slot. "Create reverse" sends an empty description; edit it in place afterwards. Relation saves and tag saves share one queue. An open field editor keeps the version from its start, so a relation change meanwhile gives a visible `version_conflict` on save.
 - 2.5: relation errors are kept per operation (row, add form, reverse) and cleared by the next success of the same operation, so parallel saves do not hide each other. A toggle keeps focus on its star.
 - 2.5: verified in headless Chromium against `serve` on a temp copy: palette, `r`, add with reverse, `a` toggle, full-slot error, description edit, remove, create reverse.
+- 2.6: alt text is sent with the upload (`set_picture` `alt`), as in design section 6; a new picture clears the old alt unless the field is filled. Remove picture has no confirm (the file stays in `.cache/uploads`). The store got `submit` for non-changeset requests. Ctrl+V is ignored in inputs, with text on the clipboard and with a dialog open.
+- 2.6: verified in headless Chromium against `serve` on a temp copy: file picker, drop (jpg replaces png), paste, alt save, gif refused, reminder shown and gone after filling the source, remove.
 
 ## For review
 
@@ -51,6 +53,8 @@
 - 1.3: TID251 ban on `csv.writer` is deferred to 1.11, so until then nothing enforces `uh.codec.encode` as the only CSV writer.
 
 ## Questions
+
+- 2.6: editing the alt of an existing picture without re-uploading needs an `update_note` field (API contract change).
 
 - 2.5: server messages for relation errors contain the raw GUID (`'Kr=AP_djuP' already has 5 in_anki person relations`); the API could use the note title.
 

@@ -71,6 +71,11 @@ with autocomplete, description, "Also add reverse"). Incoming relations link to 
 offer "Create reverse". Every error of a relation save is shown in the section. Saves of tags and
 relations run one after another (`edit-actions.ts`); a toggle reads the state the previous save made.
 
+Pictures (`Picture.tsx`, `lib/picture.ts`): persons only. Drop a file on the picture box, choose one
+(button) or paste with `Ctrl+V` (a pure image paste outside inputs and dialogs). The file and the
+text of "Alt text for the next picture" go to `POST /api/notes/{id}/picture`; one upload runs at a
+time. A reminder shows while a picture has no `source & license`.
+
 In `web/`: `npm run check` (prettier, eslint `strictTypeChecked` with zero warnings, tsc,
 dependency-cruiser, vitest with 90 % coverage on `src/lib/**`), `npm run fix`. Dependency
 rules are in `web/.dependency-cruiser.cjs`; `web/test/depcruise.test.ts` proves each one

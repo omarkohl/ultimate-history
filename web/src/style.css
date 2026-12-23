@@ -141,3 +141,19 @@ dd {
 .relations form label input[type="checkbox"] {
   width: auto;
 }
+.picture {
+  border: 1px dashed #999;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+}
+.picture.drop-over {
+  background: #def;
+  border-color: #36c;
+}
+.picture img {
+  max-width: 100%;
+  max-height: 16rem;
+}
+.reminder {
+  font-weight: 600;
+}
