@@ -138,11 +138,15 @@ export function availableTags(
 export function splitErrors(
   errors: ApiErrorItem[],
   shown: string[],
+  conflictField?: string,
 ): { byField: Record<string, string[]>; general: string[] } {
   const byField: Record<string, string[]> = {};
   const general: string[] = [];
   for (const e of errors) {
-    const key = errorField(e);
+    const key =
+      e.code === "version_conflict" && conflictField !== undefined
+        ? conflictField
+        : errorField(e);
     if (shown.includes(key)) {
       (byField[key] ??= []).push(e.message);
     } else {

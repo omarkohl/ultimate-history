@@ -76,24 +76,37 @@ Pictures (`Picture.tsx`, `lib/picture.ts`): persons only. Drop a file on the pic
 text of "Alt text for the next picture" go to `POST /api/notes/{id}/picture`; one upload runs at a
 time. A reminder shows while a picture has no `source & license`.
 
+Sync (`Ctrl+S`, the header buttons or the palette) and "Import Anki edits" run through
+`lib/status.ts` (`POST /api/sync`, `/api/import-anki`). `StatusBar.tsx` shows the file errors of
+`/api/status`, the last sync and its validation errors (20 at most); it refreshes with every revision.
+
 In `web/`: `npm run check` (prettier, eslint `strictTypeChecked` with zero warnings, tsc,
 dependency-cruiser, vitest with 90 % coverage on `src/lib/**`), `npm run fix`. Dependency
 rules are in `web/.dependency-cruiser.cjs`; `web/test/depcruise.test.ts` proves each one
 fails on a sample. ESLint disables need a reason: `// eslint-disable-next-line rule -- why`.
+
+## End-to-end tests
+
+`uv run main.py test-e2e` builds the UI, copies the repo to a temp dir, starts `serve` there and
+runs Playwright (`web/e2e/`, Chromium) against it, so nothing touches `src/data/`. Extra
+arguments go to Playwright (`-g name`). Install the browser once with
+`npx --prefix web playwright install chromium`. Tests seed their notes through the API, navigate
+with clicks and keys (palette, never URLs with ids) and find elements by role, label or text.
+`speed.spec.ts` checks the budget of design section 7 (key action < 50 ms, save < 200 ms, medians).
 
 ## Checks
 
 ```bash
 uv run main.py check         # all checks, stops at the first failure
 uv run main.py fix           # format + lint fix
-uv run main.py format-check  # or: format, lint, typecheck, test, validate, web
+uv run main.py format-check  # or: format, lint, typecheck, test, validate, web, test-e2e
 ```
 
 CI runs each target as its own job. A Claude Code hook
 (`.claude/hooks/check-before-commit.sh`) runs `check` before `git commit`, `jj commit` and
 `jj squash`.
 
-Run one test:
+Run one test (E2E: see above):
 
 ```bash
 uv run pytest tests/test_x.py

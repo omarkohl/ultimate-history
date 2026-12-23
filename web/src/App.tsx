@@ -6,11 +6,13 @@ import { NoteDetail } from "./NoteDetail";
 import { NewNote } from "./NewNote";
 import { NoteList } from "./NoteList";
 import { Palette } from "./Palette";
+import { StatusBar } from "./StatusBar";
 import type { NoteType } from "./lib/api";
 import { actionNoteType, isAction, type Action } from "./lib/keymap";
 import { filterNotes, stepId } from "./lib/list";
 import { noteHash } from "./lib/route";
 import type { PaletteAction, PaletteEntry } from "./lib/search";
+import { statusStore } from "./lib/status";
 import { snapshotStore } from "./lib/store";
 
 const TYPES: { type: NoteType; label: string }[] = [
@@ -22,6 +24,8 @@ const TYPES: { type: NoteType; label: string }[] = [
 
 const PALETTE_ACTIONS: PaletteAction[] = [
   { id: "help", label: "Show keyboard help" },
+  { id: "sync", label: "Sync with Anki (Ctrl+S)" },
+  { id: "import-anki", label: "Import Anki edits" },
   ...TYPES.map((t) => ({ id: `type-${t.type}`, label: `Show ${t.label}` })),
 ];
 
@@ -32,6 +36,7 @@ export function App() {
   const byId = useStore(snapshotStore, (s) => s.byId);
   const byGuid = useStore(snapshotStore, (s) => s.byGuid);
   const byType = useStore(snapshotStore, (s) => s.byType);
+  const running = useStore(statusStore, (s) => s.running);
   const routeId = useRouteNoteId();
   const [type, setType] = useState<NoteType>("person");
   const [text, setText] = useState("");
@@ -98,6 +103,8 @@ export function App() {
         setOverlay("palette");
       } else if (action === "help") {
         setOverlay("help");
+      } else if (action === "sync") {
+        void statusStore.getState().run("sync");
       } else if (action === "filter") {
         filterInput.current?.focus();
       } else if (action === "new-note") {
@@ -134,6 +141,8 @@ export function App() {
         setType(note.type);
         go(note.id);
       }
+    } else if (entry.id === "sync" || entry.id === "import-anki") {
+      void statusStore.getState().run(entry.id);
     } else if (isAction(entry.id)) {
       const picked = actionNoteType(entry.id);
       if (picked !== null) {
@@ -163,6 +172,24 @@ export function App() {
           ))}
         </nav>
         <span>{snapshot ? `Revision ${String(snapshot.revision)}` : ""}</span>
+        <button
+          type="button"
+          aria-disabled={running !== null}
+          onClick={() => {
+            void statusStore.getState().run("sync");
+          }}
+        >
+          Sync
+        </button>
+        <button
+          type="button"
+          aria-disabled={running !== null}
+          onClick={() => {
+            void statusStore.getState().run("import-anki");
+          }}
+        >
+          Import Anki edits
+        </button>
         <button
           type="button"
           onClick={() => {
@@ -260,6 +287,7 @@ export function App() {
           </aside>
         </main>
       )}
+      <StatusBar />
       {overlay === "palette" && (
         <Palette
           notes={snapshot?.notes ?? []}

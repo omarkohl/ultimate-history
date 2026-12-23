@@ -15,8 +15,17 @@ COMMANDS = {
     "test": "uv run pytest",
     "validate": "uv run main.py validate",
     "web": "npm ci --prefix web && npm run --prefix web check",
+    "test-e2e": "uv run python -m tools.e2e",
 }
-CHECK_ORDER = ["format-check", "lint", "typecheck", "test", "validate", "web"]
+CHECK_ORDER = [
+    "format-check",
+    "lint",
+    "typecheck",
+    "test",
+    "validate",
+    "web",
+    "test-e2e",
+]
 
 
 def run(cmd: str) -> None:
@@ -89,7 +98,7 @@ def main() -> None:
         print("  anki-to-source      Import Anki changes back to source")
         print("  validate            Validate references in CSV files")
         print("                      Use --auto-fix to automatically apply fixes")
-        print("  format, format-check, lint, typecheck, test, web")
+        print("  format, format-check, lint, typecheck, test, web, test-e2e")
         print("                      Single checks")
         print("  serve               Start the local web app and API (127.0.0.1)")
         print("                      Use --port <n> (or UH_PORT), --no-ui")

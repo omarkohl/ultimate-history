@@ -17,7 +17,8 @@
     "deps": "depcruise src --config .dependency-cruiser.cjs",
     "test": "vitest run --coverage",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run deps && npm run test",
-    "fix": "prettier --write . && eslint . --fix"
+    "fix": "prettier --write . && eslint . --fix",
+    "e2e": "playwright test"
   },
   "overrides": {
     "openapi-typescript": {
@@ -33,6 +34,7 @@
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.64.0",
     "@types/node": "26.6.5",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",

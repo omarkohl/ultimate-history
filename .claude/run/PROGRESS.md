@@ -40,7 +40,14 @@
 - 2.6: alt text is sent with the upload (`set_picture` `alt`), as in design section 6; a new picture clears the old alt unless the field is filled. Remove picture has no confirm (the file stays in `.cache/uploads`). The store got `submit` for non-changeset requests. Ctrl+V is ignored in inputs, with text on the clipboard and with a dialog open.
 - 2.6: verified in headless Chromium against `serve` on a temp copy: file picker, drop (jpg replaces png), paste, alt save, gif refused, reminder shown and gone after filling the source, remove.
 
+- 2.7: `main.py test-e2e` runs `tools/e2e.py`: builds the UI, copies the repo (without `.git`, `.venv`, `.claude`) to a temp dir, symlinks `node_modules`, starts `serve` there on a free port and runs Playwright with `E2E_URL`/`E2E_REPO`. It is the last target of `check`; CI has its own job (`playwright install --with-deps chromium`). Tests seed notes through the API (names `E2E ...`), then navigate by palette; one worker, shared server.
+- 2.7: a `version_conflict` while a field editor is open is shown inside that editor (`splitErrors` got `conflictField`); found by the E2E test, which first failed because the message appeared above the fields.
+- 2.7: status bar = `/api/status` (file errors, last sync) + the validation errors of the last run (20 shown). It refreshes on every snapshot revision. Header buttons "Sync" and "Import Anki edits", palette actions, `Ctrl+S`.
+- 2.7: speed budget on real data (211 notes), headless Chromium: `j`/`k` median 8 ms (max 25); save of a field median 86-108 ms (max 116), server `Store.write` alone about 5 ms. Before, 144-167 ms: the editor waited for the snapshot refetch. Now a field save answers on the write result (`apply(..., {early: true})`); the prediction plus the new version from the result stay shown until the snapshot arrives. `speed.spec.ts` asserts the medians (50 / 200 ms).
+
 ## For review
+
+- 2.7: `@playwright/test` 1.64.0 (7 Oct, exactly 2 weeks old).
 
 - 2.1: very new npm releases (under 2 weeks, pinned in `web/package-lock.json`): vite 8.3.5 (21 Oct), react and react-dom 19.3.1 (20 Oct), eslint-plugin-react-hooks 7.1.1 (20 Oct), typescript-eslint 8.72.0 (21 Oct), vitest and @vitest/coverage-v8 5.0.5 (15 Oct), dependency-cruiser 18.7.0 (19 Oct), eslint 10.13.0, prettier 3.9.10.
 
@@ -53,6 +60,7 @@
 - 1.3: TID251 ban on `csv.writer` is deferred to 1.11, so until then nothing enforces `uh.codec.encode` as the only CSV writer.
 
 ## Questions
+
 
 - 2.6: editing the alt of an existing picture without re-uploading needs an `update_note` field (API contract change).
 

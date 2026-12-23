@@ -41,7 +41,10 @@ export interface SnapshotState {
   byGuid: Map<string, Note>;
   byType: Record<NoteType, Note[]>;
   load: () => Promise<void>;
-  apply: (changeset: Changeset) => Promise<ApplyOutcome>;
+  apply: (
+    changeset: Changeset,
+    options?: { early?: boolean },
+  ) => Promise<ApplyOutcome>;
   submit: (send: () => Promise<ChangesetResult>) => Promise<ApplyOutcome>;
   startLive: () => () => void;
 }
@@ -73,20 +76,36 @@ export function createSnapshotStore(
   const pending = { again: false };
   let latestSeen = 0;
   let server: Snapshot | null = null;
-  let queue: { id: number; changeset: Changeset }[] = [];
+  let queue: {
+    id: number;
+    changeset: Changeset;
+    versions?: Record<string, string>;
+  }[] = [];
   let nextId = 0;
 
   return createStore<SnapshotState>((set) => {
     const revision = () => server?.revision ?? -1;
 
     function show() {
-      const shown =
+      const predicted =
         server &&
         queue.reduce(
           (snap, q) =>
             q.changeset.dry_run ? snap : q.changeset.ops.reduce(predict, snap),
           server,
         );
+      const versions: Record<string, string> = {};
+      for (const q of queue) {
+        Object.assign(versions, q.versions);
+      }
+      const shown = predicted && {
+        ...predicted,
+        notes: predicted.notes.map((n) =>
+          n.guid in versions
+            ? { ...n, version: versions[n.guid] ?? n.version }
+            : n,
+        ),
+      };
       set(indexes(shown));
     }
 
@@ -146,13 +165,19 @@ export function createSnapshotStore(
     async function submit(
       send: () => Promise<ChangesetResult>,
       dryRun: boolean,
+      refetched?: (done: Promise<void>, result: ChangesetResult) => void,
     ): Promise<ApplyOutcome> {
       try {
         const result = await send();
         latestSeen = Math.max(latestSeen, result.revision);
         if (!dryRun) {
           pending.again = true;
-          await load();
+          const done = load();
+          if (refetched) {
+            refetched(done, result);
+          } else {
+            await done;
+          }
         }
         return { ok: true, result };
       } catch (e) {
@@ -178,18 +203,32 @@ export function createSnapshotStore(
       ...indexes(null),
       load,
       startLive: () => client.subscribe(announced, connection),
-      apply: async (changeset) => {
-        const entry = { id: nextId++, changeset };
+      apply: async (changeset, options) => {
+        const entry: (typeof queue)[number] = { id: nextId++, changeset };
         queue.push(entry);
         show();
+        const forget = () => {
+          queue = queue.filter((q) => q.id !== entry.id);
+          show();
+        };
+        const deferred = { later: false };
         try {
           return await submit(
             () => client.postChangeset(changeset),
             changeset.dry_run,
+            options?.early
+              ? (done, result) => {
+                  deferred.later = true;
+                  entry.versions = result.versions;
+                  show();
+                  void done.then(forget);
+                }
+              : undefined,
           );
         } finally {
-          queue = queue.filter((q) => q.id !== entry.id);
-          show();
+          if (!deferred.later) {
+            forget();
+          }
         }
       },
       submit: (send) => submit(send, false),

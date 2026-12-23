@@ -5,7 +5,16 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", "coverage", "test/fixtures", "src/lib/api-types.ts"] },
+  {
+    ignores: [
+      "dist",
+      "coverage",
+      "test-results",
+      "playwright-report",
+      "test/fixtures",
+      "src/lib/api-types.ts",
+    ],
+  },
   eslint.configs.recommended,
   tseslint.configs.strictTypeChecked,
   reactHooks.configs.flat["recommended-latest"],

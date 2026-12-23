@@ -47,6 +47,7 @@ export function NoteDetail({
 }: Props) {
   const [editing, setEditing] = useState<Editing | null>(null);
   const [errors, setErrors] = useState<ApiErrorItem[]>([]);
+  const [fromFieldSave, setFromFieldSave] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const returnTo = useRef<string | null>(null);
 
@@ -62,10 +63,11 @@ export function NoteDetail({
   if (note === null) {
     return <p>Select a note.</p>;
   }
-  const { byField, general } = splitErrors(errors, [
-    ...(editing ? [editing.field] : []),
-    "tags",
-  ]);
+  const { byField, general } = splitErrors(
+    errors,
+    [...(editing ? [editing.field] : []), "tags"],
+    fromFieldSave ? editing?.field : undefined,
+  );
   const title = note.name || note.question || note.text;
 
   const stopEditing = () => {
@@ -78,7 +80,10 @@ export function NoteDetail({
     if (changeset === null) {
       return true;
     }
-    const outcome = await snapshotStore.getState().apply(changeset);
+    const outcome = await snapshotStore
+      .getState()
+      .apply(changeset, { early: true });
+    setFromFieldSave(true);
     setErrors(outcome.ok ? [] : outcome.errors);
     return outcome.ok;
   };
@@ -97,6 +102,7 @@ export function NoteDetail({
   const saveTags = async (tags: string[]) => {
     const outcome = await edits.saveTags(note.guid, tags);
     if (outcome) {
+      setFromFieldSave(false);
       setErrors(outcome.ok ? [] : outcome.errors);
     }
   };
@@ -105,6 +111,7 @@ export function NoteDetail({
     const outcome = await snapshotStore
       .getState()
       .apply(deleteChangeset(note, incoming > 0));
+    setFromFieldSave(false);
     if (outcome.ok) {
       setConfirming(false);
       onDeleted();

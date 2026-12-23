@@ -5,6 +5,7 @@ import {
   getStatus,
   postChangeset,
   postPicture,
+  postSync,
   subscribeRevisions,
 } from "./api";
 
@@ -108,6 +109,29 @@ describe("postPicture", () => {
       "",
       stubFetch(422, { errors }),
     ).catch((e: unknown) => e);
+
+    expect((error as ApiError).errors).toEqual(errors);
+  });
+});
+
+describe("postSync", () => {
+  it("posts to the action and returns the validation errors", async () => {
+    const seen: { url: string; method: string | undefined }[] = [];
+    const fetchFn: typeof fetch = (url, init) => {
+      seen.push({ url: url as string, method: init?.method });
+      return Promise.resolve(Response.json({ errors: [] }));
+    };
+
+    expect(await postSync("import-anki", fetchFn)).toEqual({ errors: [] });
+    expect(seen).toEqual([{ url: "/api/import-anki", method: "POST" }]);
+  });
+
+  it("carries the server error of a failed run", async () => {
+    const errors = [{ op: null, field: "", code: "sync_failed", message: "x" }];
+
+    const error = await postSync("sync", stubFetch(500, { errors })).catch(
+      (e: unknown) => e,
+    );
 
     expect((error as ApiError).errors).toEqual(errors);
   });

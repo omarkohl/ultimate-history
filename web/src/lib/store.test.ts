@@ -177,6 +177,35 @@ describe("apply", () => {
     expect(store.getState().byGuid.get("a")?.version).toBe("v2");
   });
 
+  it("with early, answers on the write result and keeps the prediction until the snapshot arrives", async () => {
+    const api = fake(snapshot(1));
+    const store = createSnapshotStore(api);
+    await store.getState().load();
+    let deliver: (s: Snapshot) => void = () => undefined;
+    api.getSnapshot = () =>
+      new Promise((resolve) => {
+        deliver = resolve;
+      });
+    api.respond = () =>
+      Promise.resolve({
+        revision: 2,
+        versions: { a: "v2" },
+      } as unknown as ChangesetResult);
+
+    const outcome = await store
+      .getState()
+      .apply(update("a", "New"), { early: true });
+
+    expect(outcome.ok).toBe(true);
+    expect(store.getState().byGuid.get("a")?.name).toBe("New");
+    expect(store.getState().byGuid.get("a")?.version).toBe("v2");
+    deliver(
+      snapshot(2, { notes: [note("a", { name: "New", version: "v2" })] }),
+    );
+    await flush();
+    expect(store.getState().byGuid.get("a")?.version).toBe("v2");
+  });
+
   it("rolls back and returns the errors when the server refuses", async () => {
     const api = fake(snapshot(1));
     const store = createSnapshotStore(api);

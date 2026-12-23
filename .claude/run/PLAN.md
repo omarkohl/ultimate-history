@@ -35,61 +35,8 @@ sync, agent skill, Neo4j removal (see jj log).
 
 ## Phase 2: UI v1
 
-### 2.1 Frontend guardrails — `chore: web app scaffold with strict checks`
-
-- [x] `web/`: Vite + React + TypeScript (npm). `tsconfig` `strict`,
-      `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`.
-- [x] ESLint `typescript-eslint` `strictTypeChecked` + `react-hooks`, all rules errors,
-      `--max-warnings 0`; per-line disables need `-- reason`
-      (`eslint-comments/require-description`). Prettier. Vitest, coverage 90 % on
-      `web/src/lib/**`.
-- [x] dependency-cruiser: no cycles; `src/lib/**` does not import React or components;
-      only `src/lib/api.ts` imports the generated API types; each rule with a reason and
-      shown to fail on a sample.
-- [x] Generated artifacts committed: `main.py gen-api` writes `web/openapi.json` (from
-      `app.openapi()`, no server needed) and `web/src/lib/api-types.ts`
-      (`openapi-typescript`). CI job regenerates and fails on a diff.
-- [x] npm scripts `check` / `fix`; `main.py check` and CI run `npm ci` + `npm run check`
-      (own CI job). Dependabot adds `npm`.
-- [x] `serve` builds the SPA when needed (design §4) and serves `web/dist`; Vite dev
-      server proxies `/api` and `/media`. `web/node_modules`, `web/dist` gitignored.
-
-### 2.2 Data layer — `feat(web): snapshot store with live updates`
-
-- [x] `lib/api.ts` typed client; `lib/store.ts` (zustand): snapshot, indexes by id/type,
-      optimistic changeset with rollback, SSE refetch when revision is newer.
-- [x] Vitest: optimistic apply, rollback, revision handling.
-
-### 2.3 Navigation — `feat(web): list, palette and keyboard navigation`
-
-- [x] Layout (list · detail · graph placeholder), hash routes `#/note/<id>`.
-- [x] `lib/keymap.ts` (table of design §7, `?` help) with Vitest.
-- [x] List per type, filters, `j`/`k`/`1`–`4`; command palette with fuse.js.
-
-### 2.4 Editor — `feat(web): edit note fields`
-
-- [x] Inline field edit, HTML textarea + preview, tags with vocabulary autocomplete,
-      `n` new note, delete with confirm. Inline server errors.
-
-### 2.5 Relations — `feat(web): relations editor with Anki curation`
-
-- [x] Groups "In Anki (n/5)" / "Other", star + `a` toggle, autocomplete target,
-      description, reverse toggle, incoming relations with jump and "create reverse",
-      free-slot hint.
-
-### 2.6 Pictures — `feat(web): picture upload and paste`
-
-- [x] Drop, file picker, `Ctrl+V`; alt field; `source & license` reminder.
-
-### 2.7 Actions, status, E2E — `feat(web): sync, Anki import and status bar`
-
-- [ ] Sync (`Ctrl+S`), Import Anki edits, status bar (file errors, last validation).
-- [ ] Playwright (own CI job, `main.py test-e2e`, part of `check`): server on a temp copy;
-      open a note via the palette, edit a field, see it in the file. Semantic locators
-      only, navigation by clicks/keys, no URLs with ids. Also cover the editor in a browser:
-      a stale save shows the conflict inside the open editor, two quick tag adds keep both,
-      the delete dialog traps Tab and ignores global keys, focus goes to the list after a delete.
-- [ ] Check the speed budget (design §7) on real data.
+Done: web scaffold with strict checks, snapshot store, list/palette/keymap, field editor,
+relations, pictures, sync/import/status bar, Playwright E2E (see jj log).
 
 ---
 

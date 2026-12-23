@@ -65,6 +65,17 @@ export async function postChangeset(
   return (await response.json()) as ChangesetResult;
 }
 
+export async function postSync(
+  kind: "sync" | "import-anki",
+  fetchFn: typeof fetch = fetch,
+): Promise<components["schemas"]["SyncOut"]> {
+  const response = await fetchFn(`/api/${kind}`, { method: "POST" });
+  if (!response.ok) {
+    throw await failure(response);
+  }
+  return (await response.json()) as components["schemas"]["SyncOut"];
+}
+
 export async function postPicture(
   id: string,
   file: File,

@@ -1,0 +1,72 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { expect, type APIRequestContext, type Page } from "@playwright/test";
+
+export const PERIOD = "UH::Period::19th_Century";
+export const REGION = "UH::Region::Europe";
+
+export function dataFile(name: string): string {
+  const repo = process.env.E2E_REPO ?? "";
+  return readFileSync(join(repo, "src", "data", name), "utf8");
+}
+
+export interface Seeded {
+  id: string;
+  version: string;
+}
+
+export async function seedPerson(
+  request: APIRequestContext,
+  name: string,
+  tags: string[] = [PERIOD, REGION],
+): Promise<Seeded> {
+  const created = await request.post("/api/notes", {
+    data: {
+      type: "person",
+      fields: {
+        name,
+        known_for: `${name} is only a test`,
+        date_start: "1800",
+        date_end: "1850",
+      },
+      tags,
+    },
+  });
+  expect(created.ok(), await created.text()).toBe(true);
+  const id = await idOf(request, name);
+  expect(id).not.toBe("");
+  const note = await request.get(`/api/notes/${id}`);
+  const { version } = (await note.json()) as { version: string };
+  return { id, version };
+}
+
+async function idOf(request: APIRequestContext, name: string): Promise<string> {
+  const found = await request.get(`/api/notes?q=${encodeURIComponent(name)}`);
+  const notes = (await found.json()) as { id: string; title: string }[];
+  return notes.find((n) => n.title === name)?.id ?? "";
+}
+
+export async function openThroughPalette(
+  page: Page,
+  name: string,
+): Promise<void> {
+  await page.goto("/");
+  await page.keyboard.press("Control+k");
+  await page
+    .getByRole("combobox", { name: "Search notes and actions" })
+    .fill(name);
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
+}
+
+export async function spareTags(
+  request: APIRequestContext,
+  count: number,
+): Promise<string[]> {
+  const response = await request.get("/api/tags");
+  const tags = (await response.json()) as { name: string }[];
+  return tags
+    .map((t) => t.name)
+    .filter((t) => t !== PERIOD && t !== REGION)
+    .slice(0, count);
+}

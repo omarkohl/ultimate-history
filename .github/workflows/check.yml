@@ -33,6 +33,21 @@ jobs:
       - run: npm ci --prefix web
       - run: npm run --prefix web check
 
+  test-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: uv sync --locked
+      - run: npm ci --prefix web
+      - run: npx --prefix web playwright install --with-deps chromium
+      - run: uv run main.py test-e2e
+
   generated-api:
     runs-on: ubuntu-latest
     steps:

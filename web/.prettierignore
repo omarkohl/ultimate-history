@@ -5,3 +5,5 @@ openapi.json
 package-lock.json
 src/lib/api-types.ts
 test/fixtures
+test-results
+playwright-report
