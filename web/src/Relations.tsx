@@ -14,6 +14,7 @@ import {
 } from "./lib/relations";
 import type { createEditActions } from "./lib/edit-actions";
 import type { ApplyOutcome } from "./lib/store";
+import { plainText } from "./lib/text";
 
 type Actions = ReturnType<typeof createEditActions>;
 
@@ -115,7 +116,7 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
       <ul aria-label="Incoming">
         {groups.incoming.map((r) => (
           <li key={r.source_guid}>
-            <a href={noteHash(r.source_id)}>{r.source_title}</a>
+            <a href={noteHash(r.source_id)}>{plainText(r.source_title)}</a>
             {r.description !== "" && `: ${r.description}`}{" "}
             {canHaveReverse(byGuid.get(r.source_guid)?.type ?? "qa") &&
               groups.inAnki
@@ -130,7 +131,7 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
                     );
                   }}
                 >
-                  Create reverse to {r.source_title}
+                  Create reverse to {plainText(r.source_title)}
                 </button>
               )}
           </li>
@@ -154,7 +155,7 @@ function RelationRow({
   onRemove,
 }: RowProps) {
   const [draft, setDraft] = useState<string | null>(null);
-  const title = relation.target_title;
+  const title = plainText(relation.target_title);
   const save = async () => {
     if (draft === null) {
       return;

@@ -17,6 +17,7 @@ import {
 } from "./lib/editor";
 import { createEditActions } from "./lib/edit-actions";
 import { snapshotStore } from "./lib/store";
+import { titleOf } from "./lib/text";
 
 const edits = createEditActions(snapshotStore);
 
@@ -68,7 +69,7 @@ export function NoteDetail({
     [...(editing ? [editing.field] : []), "tags"],
     fromFieldSave ? editing?.field : undefined,
   );
-  const title = note.name || note.question || note.text;
+  const title = titleOf(note);
 
   const stopEditing = () => {
     returnTo.current = editing?.field ?? null;

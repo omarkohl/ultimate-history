@@ -2,6 +2,7 @@ import Graph from "graphology";
 import type { Note, Relation } from "./api";
 import { shorten } from "./editor";
 import { cycleIndex } from "./focus";
+import { titleOf } from "./text";
 
 type NodeAttrs = Pick<GraphNode, "id" | "label" | "type">;
 type EdgeAttrs = Pick<GraphEdge, "description" | "inAnki">;
@@ -32,20 +33,12 @@ export interface Neighborhood {
 
 const RADIUS = 260;
 
-function plainLabel(n: Note): string {
-  const text = (n.name || n.question || n.text)
-    .replace(/\{\{c\d+::(.*?)(?:::.*?)?\}\}/g, "$1")
-    .replace(/<[^>]*>/g, "")
-    .trim();
-  return shorten(text, 60);
-}
-
 export function buildGraph(notes: Note[], relations: Relation[]): NoteGraph {
   const graph: NoteGraph = new Graph({ type: "directed" });
   for (const n of notes) {
     graph.addNode(n.guid, {
       id: n.id,
-      label: plainLabel(n),
+      label: shorten(titleOf(n), 60),
       type: n.type,
     });
   }

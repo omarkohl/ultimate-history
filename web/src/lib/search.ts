@@ -1,5 +1,6 @@
 import Fuse from "fuse.js";
 import type { Note } from "./api";
+import { titleOf } from "./text";
 
 export interface PaletteAction {
   id: string;
@@ -11,10 +12,6 @@ export interface PaletteEntry {
   id: string;
   label: string;
   detail: string;
-}
-
-function noteLabel(n: Note): string {
-  return n.name || n.question || n.text;
 }
 
 export function paletteEntries(
@@ -31,7 +28,7 @@ export function paletteEntries(
     ...notes.map((n) => ({
       kind: "note" as const,
       id: n.id,
-      label: noteLabel(n),
+      label: titleOf(n),
       detail: n.type,
     })),
   ];

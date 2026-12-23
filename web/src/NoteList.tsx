@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { Note } from "./lib/api";
 import { noteHash } from "./lib/route";
+import { titleOf } from "./lib/text";
 
 interface Props {
   notes: Note[];
@@ -22,7 +23,7 @@ export function NoteList({ notes, currentId }: Props) {
             ref={n.id === currentId ? current : null}
             aria-current={n.id === currentId ? "true" : undefined}
           >
-            {n.name || n.question || n.text}
+            {titleOf(n)}
           </a>
         </li>
       ))}
