@@ -3,8 +3,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+from uh.app import create_store
 from uh.app import serve as serve_app
-from uh.cli import validate_command
+from uh.cli import sync_command, validate_command
 
 COMMANDS = {
     "format": "uv run ruff format",
@@ -73,10 +74,8 @@ def bump_version() -> None:
 
 
 def sync() -> None:
-    """Export to Anki, import back, and validate."""
-    source_to_anki()
-    anki_to_source()
-    validate()
+    """Export to Anki, import back, canonicalize and validate."""
+    sys.exit(sync_command(create_store(Path(__file__).resolve().parent)))
 
 
 def main() -> None:

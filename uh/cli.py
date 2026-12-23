@@ -2,10 +2,9 @@ import argparse
 import os
 from pathlib import Path
 
-from uh.codec import EXTRA_FILE, TAGS_FILE
+from uh.store import DATA_FILES, Store
+from uh.sync import SyncError, sync
 from uh.validation import Error, FixResult, autofix, check_files
-
-DATA_FILES = ("person.csv", "event.csv", "qa.csv", "cloze.csv", EXTRA_FILE, TAGS_FILE)
 
 
 def _print_errors(errors: list[Error]) -> None:
@@ -51,4 +50,18 @@ def validate_command(argv: list[str], default_repo: Path) -> int:
             print("Run with --auto-fix to apply the unambiguous fixes.")
         return 1
     print("No validation errors.")
+    return 0
+
+
+def sync_command(store: Store) -> int:
+    try:
+        result = sync(store)
+    except SyncError as e:
+        print(e)
+        return 1
+    if result.errors:
+        print(f"{len(result.errors)} validation error(s):")
+        _print_errors(list(result.errors))
+        return 1
+    print("Synced. No validation errors.")
     return 0

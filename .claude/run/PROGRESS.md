@@ -26,6 +26,7 @@
 - 1.8: `httpx2` (not `httpx`) is the dev dependency for `TestClient`, as the installed starlette asks for.
 
 - 1.8: `serve` stops open SSE connections after 2 s on shutdown (`timeout_graceful_shutdown`). The snapshot ETag has a per-start id. BLOB values from `/api/query` are returned as hex.
+- 1.9: `sync`/`import_anki` take the `Store` (repo dir from `store.repo_dir`); `Store.locked()` and `Store.canonicalize()` added. Sync sits between `store` and `api` in the layers. Validation errors give 200 `{errors}`; a failing brain-brew run gives 500 `sync_failed`. `main.py sync` prints errors and exits 1. `/api/status` `last_sync` holds the last sync result (time, ok, error count, message; in memory). Brain-brew has a 600 s timeout; timeout and start failure become `SyncError`. `canonicalize` writes only when files load, and a loadable dataset has all six files, so it cannot create stray files.
 
 ## For review
 

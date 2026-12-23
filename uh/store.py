@@ -2,7 +2,8 @@ import os
 import shutil
 import threading
 import uuid
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from functools import partial
 from pathlib import Path
 
@@ -38,6 +39,7 @@ class FilesInvalidError(Exception):
 
 class Store:
     def __init__(self, repo_dir: Path, new_guid: Callable[[], str]) -> None:
+        self.repo_dir = repo_dir
         self.data_dir = repo_dir / "src" / "data"
         self.media_dir = repo_dir / "src" / "media"
         self.uploads_dir = repo_dir / ".cache" / "uploads"
@@ -71,6 +73,23 @@ class Store:
             self._load()
             self.revision += 1
             return True
+
+    @contextmanager
+    def locked(self) -> Iterator[None]:
+        with self._lock:
+            yield
+
+    def canonicalize(self) -> None:
+        with self._lock:
+            files = self.read_files()
+            loaded = decode(files)
+            if not isinstance(loaded, LoadErrors):
+                for name, content in encode(loaded).items():
+                    if files.get(name) != content:
+                        temp = self.data_dir / f".{name}.tmp"
+                        temp.write_bytes(content)
+                        os.replace(temp, self.data_dir / name)
+            self.refresh()
 
     def save_upload(self, filename: str, data: bytes) -> str:
         ext = extension_of(filename).lower()

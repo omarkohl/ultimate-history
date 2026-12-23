@@ -13,7 +13,7 @@ This project uses [brain-brew](https://github.com/ohare93/brain-brew) to bidirec
 ## Common Development Tasks
 
 ```bash
-# Most common workflow: export to Anki, import back, and validate
+# Most common workflow: export to Anki, import back, canonicalize, validate
 uv run main.py sync
 
 # Import/export between source files (CSV) and Anki (CrowdAnki JSON format)
@@ -39,6 +39,8 @@ uv run main.py serve --port 8766 # or UH_PORT=8766, one server per checkout
 ```
 
 The API schema is at `/openapi.json` (every changeset op has an example); `/docs` shows it.
+`POST /api/sync` and `POST /api/import-anki` run brain-brew under the store lock, like
+`main.py sync`; the answer lists the validation errors.
 Every change is validated and written to the CSV files at once (design section 3). Review
 with `jj diff`. The server only accepts requests with a local `Host`, and write requests with
 no `Origin` or its own. Bodies over 1 MB (uploads over 10 MB) are refused.

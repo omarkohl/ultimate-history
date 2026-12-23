@@ -125,10 +125,10 @@ Done: strict ruff/mypy/pytest, `main.py check`, CI, commit hook, agent rules in
 
 ### 1.9 Sync — `feat: sync and Anki import through the app`
 
-- [ ] `uh/sync.py`: `sync()` and `import_anki()` (design §3), brain-brew as subprocess,
+- [x] `uh/sync.py`: `sync()` and `import_anki()` (design §3), brain-brew as subprocess,
       under the store lock.
-- [ ] `POST /api/sync`, `POST /api/import-anki`; `main.py sync` uses `uh.sync`.
-- [ ] Test: real sync on a temp copy; files canonical and valid afterwards. No skip.
+- [x] `POST /api/sync`, `POST /api/import-anki`; `main.py sync` uses `uh.sync`.
+- [x] Test: real sync on a temp copy; files canonical and valid afterwards. No skip.
 
 ### 1.10 Agent skill — `feat: entity-manager skill uses the HTTP API`
 

@@ -1,7 +1,8 @@
 import asyncio
 import json
 import uuid
-from collections.abc import AsyncGenerator
+from collections.abc import AsyncGenerator, Callable
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -35,6 +36,7 @@ from uh.model import (
     note_id,
 )
 from uh.store import MAX_UPLOAD_BYTES, FilesInvalidError, Store, UploadError
+from uh.sync import SyncError, SyncResult, import_anki, sync
 from uh.validation import Error, check_files
 
 MAX_JSON_BYTES = 1_000_000
@@ -141,6 +143,17 @@ class FreeSlotsOut(BaseModel):
     extra_relations: int
 
 
+class LastSyncOut(BaseModel):
+    at: str
+    ok: bool
+    error_count: int
+    message: str
+
+
+class SyncOut(BaseModel):
+    errors: list[ErrorOut]
+
+
 class ValidateOut(BaseModel):
     errors: list[ErrorOut]
     free_slots: list[FreeSlotsOut]
@@ -150,7 +163,7 @@ class StatusOut(BaseModel):
     revision: int
     files_valid: bool
     errors: list[ErrorOut]
-    last_sync: str | None
+    last_sync: LastSyncOut | None
 
 
 class QueryIn(BaseModel):
@@ -403,6 +416,8 @@ def build_api(store: Store, port: int, ui_dir: Path | None = None) -> FastAPI:
         max_upload=MAX_UPLOAD_BYTES + UPLOAD_OVERHEAD,
     )
 
+    last_sync: list[LastSyncOut | None] = [None]
+
     def refresh() -> None:
         store.refresh()
 
@@ -594,6 +609,27 @@ def build_api(store: Store, port: int, ui_dir: Path | None = None) -> FastAPI:
             errors=[error_out(e) for e in errors], free_slots=free_slots(store.dataset)
         )
 
+    @api.post("/sync")
+    def post_sync() -> SyncOut:
+        return sync_out(sync)
+
+    @api.post("/import-anki")
+    def post_import_anki() -> SyncOut:
+        return sync_out(import_anki)
+
+    def sync_out(action: Callable[[Store], SyncResult]) -> SyncOut:
+        now = datetime.now(UTC).isoformat(timespec="seconds")
+        try:
+            result = action(store)
+        except SyncError as e:
+            last_sync[0] = LastSyncOut(at=now, ok=False, error_count=0, message=str(e))
+            raise ApiError(500, "sync_failed", str(e)) from e
+        count = len(result.errors)
+        last_sync[0] = LastSyncOut(
+            at=now, ok=count == 0, error_count=count, message=f"{count} errors"
+        )
+        return SyncOut(errors=[error_out(e) for e in result.errors])
+
     @api.get("/tags")
     def tags() -> list[TagUsageOut]:
         ds = store.dataset
@@ -623,7 +659,7 @@ def build_api(store: Store, port: int, ui_dir: Path | None = None) -> FastAPI:
             revision=store.revision,
             files_valid=not store.file_errors,
             errors=[error_out(e) for e in store.file_errors],
-            last_sync=None,
+            last_sync=last_sync[0],
         )
 
     @api.get("/events")
