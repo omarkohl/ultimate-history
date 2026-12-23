@@ -1,5 +1,6 @@
 import asyncio
 import json
+import threading
 import uuid
 from collections.abc import AsyncGenerator, Callable
 from datetime import UTC, datetime
@@ -420,9 +421,11 @@ def free_slots(ds: Dataset) -> list[FreeSlotsOut]:
     return out
 
 
-async def event_stream(store: Store, poll: float = 0.5) -> AsyncGenerator[str]:
+async def event_stream(
+    store: Store, stopping: threading.Event, poll: float = 0.5
+) -> AsyncGenerator[str]:
     last: int | None = None
-    while True:
+    while not stopping.is_set():
         await asyncio.to_thread(store.refresh)
         if store.revision != last:
             last = store.revision
@@ -452,6 +455,7 @@ def build_api(
         docs_url=None if hosting else "/docs",
         redoc_url=None if hosting else "/redoc",
     )
+    stopping = app.state.stopping = threading.Event()
     local = {f"http://127.0.0.1:{port}", f"http://localhost:{port}"}
     app.add_middleware(
         SecurityMiddleware,
@@ -760,7 +764,7 @@ def build_api(
     @api.get("/events")
     def events() -> StreamingResponse:
         return StreamingResponse(
-            event_stream(store),
+            event_stream(store, stopping),
             media_type="text/event-stream",
             headers={"Cache-Control": "no-cache"},
         )

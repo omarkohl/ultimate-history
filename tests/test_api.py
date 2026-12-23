@@ -1,8 +1,10 @@
 import asyncio
 import os
+import signal
 import socket
 import subprocess
 import sys
+import threading
 import time
 import typing
 import urllib.error
@@ -411,7 +413,7 @@ def test_event_stream_announces_new_revisions(tmp_path: Path) -> None:
     store = create_store(make_repo(tmp_path))
 
     async def scenario() -> list[str]:
-        stream = event_stream(store, poll=0.01)
+        stream = event_stream(store, threading.Event(), poll=0.01)
         seen = [await anext(stream)]
         store.write(
             Changeset.model_validate(
@@ -562,7 +564,7 @@ def test_non_numeric_content_length_is_a_client_error(client: TestClient) -> Non
     assert error_codes(response) == ["bad_request"]
 
 
-def test_serve_shuts_down_with_an_open_event_stream(tmp_path: Path) -> None:
+def test_serve_stops_cleanly_with_an_open_event_stream(tmp_path: Path) -> None:
     repo = make_repo(tmp_path)
     port = free_port()
     process = subprocess.Popen(
@@ -577,6 +579,8 @@ def test_serve_shuts_down_with_an_open_event_stream(tmp_path: Path) -> None:
             str(repo),
         ],
         cwd=ROOT,
+        stderr=subprocess.PIPE,
+        text=True,
     )
     stream = None
     try:
@@ -589,8 +593,11 @@ def test_serve_shuts_down_with_an_open_event_stream(tmp_path: Path) -> None:
                 time.sleep(0.1)
         assert stream is not None
         assert stream.readline().startswith(b"data:")
-        process.terminate()
-        assert process.wait(timeout=15) is not None
+        process.send_signal(signal.SIGINT)
+        _, log = process.communicate(timeout=15)
+        assert "Application shutdown complete" in log
+        assert "ERROR" not in log
+        assert "Traceback" not in log
     finally:
         if stream is not None:
             stream.close()

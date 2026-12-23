@@ -8,8 +8,10 @@ import sys
 import tempfile
 import threading
 from collections.abc import Mapping
+from contextlib import suppress
 from dataclasses import dataclass, field
 from pathlib import Path
+from types import FrameType
 from urllib.parse import urlparse
 
 import uvicorn
@@ -99,14 +101,32 @@ def parse_serve_args(argv: list[str]) -> ServeConfig:
     return ServeConfig(port=args.port, ui=not args.no_ui, repo=args.repo)
 
 
+class Server(uvicorn.Server):
+    """Ends the open event streams first; else a stop waits and then cancels them."""
+
+    def __init__(self, app: FastAPI, host: str, port: int) -> None:
+        super().__init__(
+            uvicorn.Config(
+                app, host=host, port=port, timeout_graceful_shutdown=GRACE_SECONDS
+            )
+        )
+        self.stopping: threading.Event = app.state.stopping
+
+    def handle_exit(self, sig: int, frame: FrameType | None) -> None:
+        self.stopping.set()
+        super().handle_exit(sig, frame)
+
+    def serve_until_stopped(self) -> None:
+        with suppress(KeyboardInterrupt):
+            self.run()
+
+
 def serve(argv: list[str]) -> None:
     config = parse_serve_args(argv)
     if config.ui:
         ensure_ui_built(config.repo / "web")
     app = create_app(config.repo, config.port, config.ui)
-    uvicorn.run(
-        app, host=HOST, port=config.port, timeout_graceful_shutdown=GRACE_SECONDS
-    )
+    Server(app, HOST, config.port).serve_until_stopped()
 
 
 HOSTED_CLONE = "/data/repo"
@@ -180,12 +200,7 @@ def serve_hosted() -> None:
     )
     worker.start()
     try:
-        uvicorn.run(
-            app,
-            host=config.bind,
-            port=config.port,
-            timeout_graceful_shutdown=GRACE_SECONDS,
-        )
+        Server(app, config.bind, config.port).serve_until_stopped()
     finally:
         publisher.stop()
         worker.join(STOP_SECONDS)
