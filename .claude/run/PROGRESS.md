@@ -2,6 +2,7 @@
 
 ## Decisions
 
+- style: web UI styled by CSS only (tokens, light/dark via prefers-color-scheme, blue accent, dense list rows); no markup changes.
 - 3.2: no unchecked undo mode. A refused inverse (e.g. undoing the fix of an invalid note) shows its errors and is dropped from the stack; the user fixes by hand. Reversible later.
 - 3.2: relation and picture inverse ops carry no `version`, so undo can overwrite a later agent edit of that relation or picture (only update_note/delete_note are guarded).
 - 1.3: the TID251 `banned-api` rule moved to 1.11 (legacy CSV writers exist until then; no per-file ignore).
