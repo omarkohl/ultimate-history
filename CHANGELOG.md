@@ -7,7 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-_Nothing yet._
+### Development
+- Neo4j and its scripts removed; a local web app with an HTTP API replaces them
 
 ## [0.4.0] - 2026-01-20
 

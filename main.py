@@ -61,12 +61,6 @@ def fix() -> None:
     run("uv run ruff check --fix")
 
 
-def list_relationships() -> None:
-    """List relationships between notes."""
-    args = " ".join(sys.argv[2:])
-    run(f"uv run python tools/list_relationships.py {args}")
-
-
 def bump_version() -> None:
     """Bump version in description.html."""
     args = " ".join(sys.argv[2:])
@@ -93,8 +87,6 @@ def main() -> None:
         print("                      Use --port <n> (or UH_PORT), --no-ui")
         print("  check               Run all checks, stop at the first failure")
         print("  fix                 Format and fix lint errors")
-        print("  list-relationships  List relationships between notes")
-        print("                      Use --sort asc/desc, --search <term>, --limit <n>")
         print("  bump-version        Bump version in description.html")
         print("                      Use [major|minor|patch] [--dev]")
         sys.exit(1)
@@ -108,7 +100,6 @@ def main() -> None:
         "serve": serve,
         "check": check,
         "fix": fix,
-        "list-relationships": list_relationships,
         "bump-version": bump_version,
     }
 

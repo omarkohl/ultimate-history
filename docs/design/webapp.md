@@ -212,8 +212,8 @@ tag(name PRIMARY KEY, description) -- vocabulary, from src/data/tags.csv
 - **Pictures:** the codec parses `<img alt="…" src="…">` (alt optional, in this order) into
   `picture` and `picture_alt` and generates the same HTML. Alt is stored decoded and
   escaped on write (`&`, `"`, `<`, `>`). Any other cell form is a load error.
-  A picture change writes the file as `src/media/uh_<normalized-name>.<ext>` (rule from
-  `rename_images.py`) in the same write, deletes the replaced file, and renames the file
+  A picture change writes the file as `src/media/uh_<normalized-name>.<ext>` (rule: `image_name` in
+  `uh/validation.py`) in the same write, deletes the replaced file, and renames the file
   when the person is renamed. Allowed uploads: jpg, jpeg, png.
 
 ### 5.1 Unlimited relations, 5 in Anki

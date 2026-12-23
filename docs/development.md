@@ -23,11 +23,6 @@ uv run main.py anki-to-source
 # Verify and fix data
 uv run main.py validate
 uv run main.py validate --auto-fix
-
-# List notes by relationship count to identify highly-connected or isolated notes
-uv run main.py list-relationships
-uv run main.py list-relationships --sort asc --limit 10  # Show least connected
-uv run main.py list-relationships --search "Napoleon"   # Filter by search term
 ```
 
 ## Local web app and API
@@ -107,70 +102,24 @@ Suppressions are per line, with a reason in the same comment (no `# ruff: noqa`,
 
 12. Bump the version to the next `-dev` by repeating steps 1-3.
 
-## Neo4j Graph Database
+## Exploring the data
 
-See [ADR 001](adr/001-neo4j-for-graph-storage.md) for why Neo4j was chosen over alternatives.
-
-The project uses Neo4j AuraDB as a graph database to store and query entities and their relationships. This provides a more powerful way to explore connections between historical figures and events compared to flat CSV files. **This is entirely optional and working with CSV files only is fine!**
-
-You need to create your own Neo4j AuraDB instance. There is a free tier available. See [here](https://console-preview.neo4j.io/).
-
-### Graph Schema
-
-**Node types:**
-- `Person` - historical figures (name, known_for, birth/death years)
-- `Event` - historical events (name, summary, start/end years)
-- `QA` - question/answer cards
-- `Cloze` - cloze deletion cards
-- `Tag` - hierarchical tags (Region, Period, Theme)
-
-**Relationship types:**
-- `RELATED_TO_PERSON` - links entities to persons
-- `RELATED_TO_EVENT` - links entities to events
-- `HAS_TAG` - links entities to tags
-
-### Syncing Between CSV and Neo4j
+Use the read-only SQL endpoint of the running app (design sections 5 and 6), for example to list
+notes by number of relations:
 
 ```bash
-# Import CSV data into Neo4j (overwrites existing data)
-uv run tools/csv_to_neo4j.py
-
-# Export Neo4j data back to CSV
-uv run tools/neo4j_to_csv.py
+curl -s localhost:8765/api/query -H 'Content-Type: application/json' \
+  -d '{"sql": "SELECT source_guid, COUNT(*) n FROM relation GROUP BY source_guid ORDER BY n DESC LIMIT 10"}'
 ```
 
-The CSV files in `src/data/` remain the source of truth for version control. Neo4j is used for:
-- Exploring relationships between entities
-- Finding related content when adding new entities
-- AI-assisted entity creation via Claude Code
+Tables (SQLite, built from the CSV files; see `SCHEMA` in `uh/index.py`):
 
-### Querying the Database
-
-Use `uv run tools/neo4j_query.py` for ad-hoc queries:
-
-```bash
-# List all tags with usage counts
-uv run tools/neo4j_query.py tags
-
-# Search entities
-uv run tools/neo4j_query.py search "napoleon"
-
-# Show entity details
-uv run tools/neo4j_query.py show "Napoleon Bonaparte"
-
-# Get relationships
-uv run tools/neo4j_query.py relations "Napoleon Bonaparte"
-
-# Find related entities by time period
-uv run tools/neo4j_query.py find-related "Napoleon Bonaparte" --start 1789 --end 1815
-```
-
-### Environment Variables
-
-Set these in `.env` (never commit this file):
-- `NEO4J_URI` - Connection URI (e.g., `neo4j+s://xxxx.databases.neo4j.io`)
-- `NEO4J_PASSWORD` - Database password
-- `NEO4J_USERNAME` - Optional, defaults to `neo4j`
+- `note`: guid, type (person, event, qa, cloze), name, known_for, summary, date_start,
+  date_end, year_start, year_end, picture, picture_alt, question, answer, text, notes,
+  source_license, version
+- `relation`: source_guid, target_guid, description, in_anki
+- `note_tag`: guid, tag
+- `tag`: name, description
 
 ## Claude Code Integration
 

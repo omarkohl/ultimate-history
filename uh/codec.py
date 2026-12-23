@@ -371,7 +371,7 @@ class _Sink:
 
 def _write(header: list[str], rows: list[dict[str, str]]) -> bytes:
     sink = _Sink()
-    writer = csv.DictWriter(
+    writer = csv.DictWriter(  # noqa: TID251  # the one canonical CSV writer
         sink,
         fieldnames=header,
         lineterminator="\n",
