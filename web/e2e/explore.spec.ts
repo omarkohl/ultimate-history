@@ -83,7 +83,7 @@ test("filters stay after a trip to the editor", async ({ page, request }) => {
   await openApp(page);
   await page.getByRole("link", { name: "Explore" }).click();
   const filter = page.getByRole("combobox", { name: "Search names and tags" });
-  await expect(filter).toBeVisible();
+  await expect(axis(page)).toBeFocused();
   await page.keyboard.press("/");
   await expect(filter).toBeFocused();
   await page.keyboard.type("e2e filter");
