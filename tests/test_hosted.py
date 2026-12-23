@@ -193,6 +193,14 @@ def test_the_local_app_has_no_login(tmp_path: Path) -> None:
 # Publishing: every edit becomes a commit on a branch of the remote.
 
 
+@pytest.fixture(autouse=True)
+def no_git_identity(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    config = tmp_path / "gitconfig"
+    config.write_text("[user]\n\tuseConfigOnly = true\n")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(config))
+    monkeypatch.setenv("GIT_CONFIG_SYSTEM", str(config))
+
+
 @pytest.fixture
 def remote(tmp_path: Path) -> Path:
     work = make_repo(tmp_path / "work")

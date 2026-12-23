@@ -62,6 +62,8 @@ class Publisher:
         self._env = {
             **os.environ,
             "GIT_TERMINAL_PROMPT": "0",
+            "GIT_AUTHOR_NAME": COMMITTER,
+            "GIT_AUTHOR_EMAIL": "noreply@localhost",
             "GIT_COMMITTER_NAME": COMMITTER,
             "GIT_COMMITTER_EMAIL": "noreply@localhost",
             "GIT_CONFIG_COUNT": str(len(config)),
