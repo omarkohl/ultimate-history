@@ -304,7 +304,10 @@ export interface components {
     schemas: {
         /** Body_post_picture_api_notes__id__picture_post */
         Body_post_picture_api_notes__id__picture_post: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
             /**
              * Alt
@@ -314,7 +317,10 @@ export interface components {
         };
         /** Body_post_upload_api_uploads_post */
         Body_post_upload_api_uploads_post: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
         };
         /** Changeset */
