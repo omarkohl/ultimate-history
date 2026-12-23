@@ -4,6 +4,7 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
 
+from uh.dates import short_date
 from uh.model import MAX_IN_ANKI, Dataset, Note, NoteType, Relation, Tag
 from uh.references import Reference, format_reference, parse_reference
 
@@ -145,11 +146,14 @@ def readable_description(target: Note, description: str) -> bool:
 
 
 def _cell(target: Note, description: str) -> str:
+    start, end = short_date(target.date_start), short_date(target.date_end)
+    # "21 February 1916" to "18 December 1916" is one year, so one label.
+    one_year = start == end and target.date_start != target.date_end
     return format_reference(
         Reference(
             target.name,
-            target.date_start or None,
-            target.date_end or None,
+            start or None,
+            None if one_year else end or None,
             description or None,
         )
     )

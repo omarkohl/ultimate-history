@@ -24,6 +24,18 @@ describe("yearOf", () => {
   ])("reads %s", (raw, year) => {
     expect(yearOf(raw)).toBe(year);
   });
+
+  it("places exact dates inside their year", () => {
+    const june = yearOf("18 June 1815") ?? 0;
+    expect(june).toBeGreaterThan(1815.4);
+    expect(june).toBeLessThan(1815.5);
+    expect(yearOf("January 1815")).toBe(1815);
+    expect(yearOf("31 December 1815")).toBeLessThan(1816);
+    const bce = yearOf("15 March 44 BCE") ?? 0;
+    expect(bce).toBeGreaterThan(-44);
+    expect(bce).toBeLessThan(-43);
+    expect(yearOf("18 june 1815")).toBeNull();
+  });
 });
 
 describe("the axis", () => {
@@ -120,6 +132,11 @@ describe("ticks", () => {
 });
 
 describe("formatYear", () => {
+  it("shows the year of a place inside a year", () => {
+    expect(formatYear(1815.46)).toBe("1815");
+    expect(formatYear(-43.8)).toBe("44 BCE");
+  });
+
   it.each([
     [1815, "1815"],
     [-44, "44 BCE"],

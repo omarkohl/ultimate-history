@@ -153,16 +153,16 @@ export function density(items: TimelineItem[], axis: Axis): Bucket[] {
     }
     const first = Math.floor(s.from / BUCKET_YEARS) * BUCKET_YEARS;
     for (let year = first; year <= s.to; year += BUCKET_YEARS) {
-      const last = year + BUCKET_YEARS - 1;
+      const next = year + BUCKET_YEARS;
       const count = items.filter(
-        (i) => i.start <= last && (i.end ?? i.start) >= year,
+        (i) => i.start < next && (i.end ?? i.start) >= year,
       ).length;
       buckets.push({
         year,
         count,
         thin: count <= THIN_COUNT,
         start: axis.position(Math.max(year, s.from)),
-        end: axis.position(Math.min(year + BUCKET_YEARS, s.to)),
+        end: axis.position(Math.min(next, s.to)),
       });
     }
     return buckets;

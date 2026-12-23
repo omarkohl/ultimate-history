@@ -171,18 +171,21 @@ Format: `UH::Theme::<Theme>`
 
 ### Date Format
 
-Dates support:
-- Plain years: `1815`, `500`
-- Approximate dates: `c. 1760` (prefix with "c. ")
-- BCE dates: `500 BCE`, `c. 1,700,000 BCE`
+Dates support, from exact to estimated:
+- Exact: `18 June 1815`; month only: `June 1815`
+- Year: `1815`, `500`
+- Estimated: `c. 1760` (prefix "c. ", year only)
+- BCE: `500 BCE`, `15 March 44 BCE`, `c. 1,700,000 BCE`
 - Empty for unknown
 
-**IMPORTANT: If start and end years are the same, ONLY specify the start year (birth/start), not the end year (death/end).** `1914`/`1914` is wrong; give `date_start` `1914` only.
+Give the most exact date that a reliable source supports, and never more. If sources disagree or only estimate, use the year or `c. `. Use the calendar date that English-language references give; if they give an Old Style and a New Style date, use New Style and write the other one in `notes`. Relations show only the years, so an exact date does not change other notes.
+
+**IMPORTANT: If start and end years are the same, ONLY specify the start year (birth/start), not the end year (death/end).** `1914`/`1914` is wrong; give `date_start` `1914` only. Two exact dates in one year are correct: `26 August 1914`/`30 August 1914`.
 
 ### Person
 - `name`: Full name
 - `known_for`: Brief description of significance (used in isolation for quiz questions - must be distinctive and informative without being verbose)
-- `date_start`/`date_end`: birth/death year
+- `date_start`/`date_end`: birth/death, see Date Format above
 - `tags`: Required (at least Region + Period)
 - `notes`: Additional context (see Notes Field below) - **avoid duplicating information from `known_for` or relationships**
 - `source_license`: Attribution

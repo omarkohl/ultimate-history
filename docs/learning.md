@@ -41,10 +41,13 @@ For example:
 </div>
 
 ### Date Precision
-Decide your precision level **before** reviewing and be consistent:
-- **Exact dates** (e.g., 1776)
+Dates in the deck are as exact as the sources allow: `18 June 1815`, `June 1815`, `1815`, or `c. 1760` for an estimate. **You choose how precise your answer must be.** Decide it **before** reviewing and be consistent:
+- **Exact dates** (e.g., 4 July 1776), if the card has one
+- **Year** (e.g., 1776), a good default
 - **Decade** (e.g., 1770s)
 - **Half-century** (e.g., late 18th century)
+
+For an estimate (`c.`), a near answer is correct: the real date is not known.
 
 Rate your answers according to your chosen precision level. Be honest with yourself—consistency matters more than perfection.
 

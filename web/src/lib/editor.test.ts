@@ -9,6 +9,7 @@ import {
   editFields,
   emptyDraft,
   errorsByField,
+  fieldHint,
   fieldLabel,
   shorten,
   splitErrors,
@@ -53,6 +54,8 @@ describe("editFields", () => {
 
   it("labels fields for people", () => {
     expect(fieldLabel("known_for")).toBe("Known for");
+    expect(fieldHint("date_end")).toContain("18 June 1815");
+    expect(fieldHint("name")).toBeNull();
   });
 });
 

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Dates can be exact (`18 June 1815`) or have a month (`June 1815`); `c.` marks an estimate
+- Date cards remind you that you choose the precision of your answer
+
 ### Development
 - Neo4j and its scripts removed; a local web app with an HTTP API replaces them
 

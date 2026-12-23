@@ -313,3 +313,25 @@ def test_relation_to_a_note_with_only_an_end_date_round_trips() -> None:
     loaded = decode(encode(ds))
     assert isinstance(loaded, Dataset), loaded
     assert set(loaded.relations) == set(ds.relations)
+
+
+def test_relation_cells_show_only_the_years_of_exact_dates() -> None:
+    notes = (
+        person("p1", "Test Person A", start="5 May 1800", end="June 1850"),
+        event("e1", "Test Event A", start="21 February 1916", end="18 December 1916"),
+        event("e2", "Test Event B", start="18 June 1815"),
+    )
+    relations = (
+        Relation("p1", "e1", "x", True),
+        Relation("p1", "e2", "y", True),
+        Relation("e1", "p1", "z", False),
+    )
+    ds = Dataset(notes, relations)
+    files = encode(ds)
+    assert b'"Test Event A (1916): x"' in files["event.csv"] + files["person.csv"]
+    assert b'"Test Event B (1815): y"' in files["person.csv"]
+    assert "Test Person A (1800–1850)".encode() in files["relation_extra.csv"]
+    assert b'"21 February 1916","18 December 1916"' in files["event.csv"]
+    loaded = decode(files)
+    assert isinstance(loaded, Dataset), loaded
+    assert set(loaded.relations) == set(ds.relations)

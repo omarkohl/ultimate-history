@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { fieldLabel, isSingleLine } from "./lib/editor";
+import { fieldHint, fieldLabel, isSingleLine } from "./lib/editor";
 
 interface Props {
   field: string;
@@ -30,11 +30,16 @@ export function FieldEditor({
   const id = `edit-${field}`;
   const label = fieldLabel(field);
   const single = isSingleLine(field);
+  const hint = fieldHint(field);
+  const described = [
+    ...(hint === null ? [] : [`${id}-hint`]),
+    ...(errors.length > 0 ? [`${id}-errors`] : []),
+  ].join(" ");
   const common = {
     id,
     value,
     "aria-invalid": errors.length > 0,
-    "aria-describedby": errors.length > 0 ? `${id}-errors` : undefined,
+    "aria-describedby": described || undefined,
     onChange: (
       e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     ) => {
@@ -69,6 +74,7 @@ export function FieldEditor({
           />
         </>
       )}
+      {hint !== null && <small id={`${id}-hint`}>{hint}</small>}
       {errors.length > 0 && (
         <div id={`${id}-errors`} role="alert" className="errors">
           {errors.map((m, i) => (

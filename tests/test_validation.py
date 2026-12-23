@@ -242,10 +242,13 @@ def test_end_must_not_be_before_start() -> None:
         person("p2", "B", date_start="44 BCE", date_end="20"),
         person("p3", "C", date_start="20 BCE", date_end="44 BCE"),
         person("p4", "D", date_start="", date_end="1800"),
+        person("p5", "E", date_start="18 June 1815", date_end="1815"),
+        person("p6", "F", date_start="18 June 1815", date_end="1 June 1815"),
     )
     assert {(e.guid, e.code) for e in validate(ds, [])} == {
         ("p1", "end_before_start"),
         ("p3", "end_before_start"),
+        ("p6", "end_before_start"),
     }
 
 

@@ -1,4 +1,20 @@
-const DATE = /(c\. )?([1-9]\d{0,2}(?:,\d{3})+|[1-9]\d*)( BCE)?/;
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+const DATE = new RegExp(
+  `^(?:c\\. |(?:(\\d{1,2}) )?(${MONTHS.join("|")}) )?([1-9]\\d{0,2}(?:,\\d{3})+|[1-9]\\d*)( BCE)?$`,
+);
 const EMPTY_YEARS = 150;
 const EMPTY_PX = 84;
 const EDGE_PX = 24;
@@ -36,13 +52,16 @@ export interface EmptyPeriod {
   end: Pos;
 }
 
+/** The place of a date on the axis; an exact date is inside its year. */
 export function yearOf(raw: string): number | null {
   const m = DATE.exec(raw);
-  if (m?.[0] !== raw) {
+  if (!m) {
     return null;
   }
-  const year = Number((m[2] ?? "").replaceAll(",", ""));
-  return m[3] ? -year : year;
+  const [, day = "1", month = "January", digits = "", bce] = m;
+  const year = Number(digits.replaceAll(",", ""));
+  const part = MONTHS.indexOf(month) / 12 + (Number(day) - 1) / 372;
+  return (bce ? -year : year) + part;
 }
 
 export function px(at: Pos, scale: number): number {
@@ -125,7 +144,8 @@ export function emptyPeriods(axis: Axis): EmptyPeriod[] {
   });
 }
 
-export function formatYear(year: number): string {
+export function formatYear(place: number): string {
+  const year = Math.floor(place);
   if (year >= 0) {
     return String(Math.max(year, 1));
   }

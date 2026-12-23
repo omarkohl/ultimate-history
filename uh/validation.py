@@ -10,7 +10,7 @@ from uh.codec import (
     readable_description,
     readable_name,
 )
-from uh.dates import year_of
+from uh.dates import is_before, year_of
 from uh.model import MAX_IN_ANKI, Dataset, Note, NoteType
 
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png")
@@ -97,15 +97,14 @@ def _note_errors(note: Note, vocabulary: set[str]) -> list[Error]:
     elif name_field == "name" and not readable_name(note):
         msg = "relations cannot hold this name: add a date or remove ':', '–' or '('"
         add("name", "ambiguous_name", msg)
-    years: list[int | None] = []
+    known: list[bool] = []
     for field in ("date_start", "date_end"):
         try:
-            years.append(year_of(getattr(note, field)))
+            known.append(year_of(getattr(note, field)) is not None)
         except ValueError as e:
-            years.append(None)
+            known.append(False)
             add(field, "invalid_date", str(e))
-    start, end = years
-    if start is not None and end is not None and end < start:
+    if all(known) and is_before(note.date_end, note.date_start):
         add("date_end", "end_before_start", "the end is before the start")
     if not any(t.startswith("UH::Region::") for t in note.tags):
         add("tags", "missing_region_tag", "at least one Region tag is required")

@@ -29,7 +29,7 @@ Note that this guide refers exclusively to modifying the content of the cards, f
 
 - Ensure facts are accurate and sourced
 - Keep descriptions concise but informative
-- Use proper date formats and ranges
+- Use these date formats: `1815`, `June 1815`, `18 June 1815`, `c. 1760` (estimated), `44 BCE`. Excel changes exact dates (`28 June 1914` becomes `28-Jun-14`): format the date columns as text before you import the file
 - Link related people and events
 - Do not use copyrighted content
 

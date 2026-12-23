@@ -36,6 +36,12 @@ export function isSingleLine(field: string): boolean {
   return SINGLE_LINE.has(field);
 }
 
+export function fieldHint(field: string): string | null {
+  return field.startsWith("date_")
+    ? "1815, June 1815, 18 June 1815, c. 1760 (estimated) or 44 BCE"
+    : null;
+}
+
 export function fieldValue(note: Note, field: string): string {
   const value = (note as unknown as Record<string, unknown>)[field];
   return typeof value === "string" ? value : "";

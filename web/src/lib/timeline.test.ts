@@ -128,6 +128,17 @@ describe("packRows", () => {
 });
 
 describe("density", () => {
+  it("counts an exact date at the end of a period", () => {
+    const t = buildTimeline(
+      [
+        makeNote("a", { date_end: "1849" }),
+        makeNote("e", { type: "event", date_start: "30 December 1824" }),
+      ],
+      [],
+    );
+    expect(density(t.items, t.axis).map((b) => b.count)).toEqual([2, 1]);
+  });
+
   it("counts the notes of each period and marks thin periods", () => {
     const t = buildTimeline(
       [

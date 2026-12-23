@@ -123,8 +123,10 @@ const Periods = memo(function Periods({ axis }: { axis: Axis }) {
   ));
 });
 
-const axisLabel = (year: number) =>
-  year < 0 ? `${(-year).toLocaleString("en-US")} BCE` : String(year);
+const axisLabel = (place: number) => {
+  const year = Math.floor(place);
+  return year < 0 ? `${(-year).toLocaleString("en-US")} BCE` : String(year);
+};
 
 interface EdgeProps {
   source: TimelineItem;
