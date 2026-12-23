@@ -16,8 +16,10 @@ class FormatValidator:
         self.errors: list[ValidationError] = []
 
     def validate_all_csvs(self):
-        """Validate all CSV files in the data directory."""
-        csv_files = list(self.data_dir.glob("*.csv"))
+        """Validate the note CSV files in the data directory."""
+        csv_files = [
+            self.data_dir / f"{name}.csv" for name in ("cloze", "event", "person", "qa")
+        ]
 
         for csv_file in csv_files:
             self.validate_csv(csv_file)

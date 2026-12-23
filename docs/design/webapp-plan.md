@@ -44,12 +44,12 @@ Done: strict ruff/mypy/pytest, `main.py check`, CI, commit hook, agent rules in
 
 ### 1.1 Tag vocabulary — `feat: tag vocabulary in tags.csv`
 
-- [ ] `src/data/tags.csv` (`name`, `description`): every tag allowed by `CONTRIBUTING.md`,
+- [x] `src/data/tags.csv` (`name`, `description`): every tag allowed by `CONTRIBUTING.md`,
       written out (regions + sub-regions, `Prehistory`, `4th_Millennium_BCE`, every century
       `30th_Century_BCE` … `21st_Century`, themes). Descriptions copied from
       `CONTRIBUTING.md`, empty where it has none. Sorted by name.
-- [ ] Test: every tag used in `src/data/` is in the vocabulary.
-- [ ] `CONTRIBUTING.md`: replace the tag tables with a link to the file; keep the rules.
+- [x] Test: every tag used in `src/data/` is in the vocabulary.
+- [x] `CONTRIBUTING.md`: replace the tag tables with a link to the file; keep the rules.
 
 ### 1.2 Dates and references — `feat: parse dates and relation references`
 

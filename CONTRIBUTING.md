@@ -46,16 +46,7 @@ Tags allow users to filter the deck for specific topics they want to study. All 
 
 ### Region Tags (Hierarchical)
 
-Regions use a 2-level hierarchy. Always use the most specific level that applies.
-
-| Level 1 | Level 2 Options |
-|---------|-----------------|
-| `UH::Region::Europe` | `Western`, `Eastern`, `Northern`, `Southern`, `Central` |
-| `UH::Region::Asia` | `East`, `Southeast`, `South`, `Central`, `West` (Middle East) |
-| `UH::Region::Africa` | `North`, `West`, `East`, `Central`, `Southern` |
-| `UH::Region::Americas` | `North`, `Central`, `South`, `Caribbean` |
-| `UH::Region::Oceania` | `Australia`, `Pacific` |
-| `UH::Region::Global` | *(no sub-regions)* - For truly worldwide events |
+Regions use a 2-level hierarchy (`UH::Region::<Continent>::<Part>`, for example `Europe::Western`). Always use the most specific level that applies. `UH::Region::Global` has no sub-regions. All allowed tags are listed in [`src/data/tags.csv`](src/data/tags.csv).
 
 **Examples:**
 - French Revolution → `UH::Region::Europe::Western`
@@ -67,14 +58,7 @@ Regions use a 2-level hierarchy. Always use the most specific level that applies
 
 Use century tags for all content. For ancient history, use "BCE" suffix.
 
-| Tag | Approximate Coverage |
-|-----|---------------------|
-| `UH::Period::Prehistory` | Before 3000 BCE |
-| `UH::Period::4th_Millennium_BCE` | 4000-3001 BCE |
-| `UH::Period::30th_Century_BCE` ... | Individual centuries BCE |
-| `UH::Period::1st_Century` | 1-100 CE |
-| `UH::Period::2nd_Century` ... | Individual centuries CE |
-| `UH::Period::21st_Century` | 2001-2100 |
+Periods are centuries (`UH::Period::19th_Century`, `UH::Period::5th_Century_BCE`), plus `UH::Period::Prehistory` and `UH::Period::4th_Millennium_BCE`.
 
 **Guidelines:**
 - Use the century when the event **primarily occurred**, not when it started
@@ -88,17 +72,7 @@ Use century tags for all content. For ancient history, use "BCE" suffix.
 
 ### Theme Tags (Curated List)
 
-Themes categorize content by subject matter. Use the current approved list:
-
-| Tag | Use For |
-|-----|---------|
-| `UH::Theme::War` | Battles, conflicts, military history, conquests |
-| `UH::Theme::Politics` | Governance, diplomacy, revolutions, political movements |
-| `UH::Theme::Economy` | Trade, industry, economic systems, commerce |
-| `UH::Theme::Society` | Social movements, daily life, demographics, social structures |
-| `UH::Theme::Culture` | Art, literature, music, architecture, cultural movements |
-| `UH::Theme::Science` | Technology, medicine, scientific discoveries, inventions |
-| `UH::Theme::Religion` | Faiths, religious movements, theology, religious conflicts |
+Themes categorize content by subject matter. Use only the approved themes, listed with their descriptions in [`src/data/tags.csv`](src/data/tags.csv).
 
 **Guidelines:**
 - Most cards should have 1-2 themes; avoid over-tagging
