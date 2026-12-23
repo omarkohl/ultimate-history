@@ -103,16 +103,16 @@ export function neighborhood(
 }
 
 const RADIUS = 30;
-const ARROW_GAP = 4;
 const NODE_HEIGHT = 40;
 const ROW = NODE_HEIGHT + 6;
 const PADDING = 12;
-const FAN = (65 * Math.PI) / 180;
+const CORNER = 8;
 
 interface Placed {
   /** The middle of the node. */
   y: number;
-  edge: { x1: number; y1: number; x2: number; y2: number };
+  /** SVG path from the node to the center. */
+  edge: string;
 }
 
 export interface HoodLayout {
@@ -125,6 +125,28 @@ export interface HoodLayout {
   right: Placed[];
 }
 
+function bracket(
+  from: { x: number; y: number },
+  trunk: number,
+  to: typeof from,
+) {
+  const dy = to.y - from.y;
+  const r = Math.min(CORNER, Math.abs(dy) / 2);
+  if (r < 0.5) {
+    return `M${String(from.x)} ${String(from.y)} H${String(to.x)}`;
+  }
+  const down = Math.sign(dy) * r;
+  const inward = Math.sign(to.x - from.x) * r;
+  return [
+    `M${String(from.x)} ${String(from.y)}`,
+    `H${String(trunk - inward)}`,
+    `Q${String(trunk)} ${String(from.y)} ${String(trunk)} ${String(from.y + down)}`,
+    `V${String(to.y - down)}`,
+    `Q${String(trunk)} ${String(to.y)} ${String(trunk + inward)} ${String(to.y)}`,
+    `H${String(to.x)}`,
+  ].join(" ");
+}
+
 export function hoodLayout(
   left: number,
   right: number,
@@ -134,21 +156,19 @@ export function hoodLayout(
   const height = Math.max(rows, box.height);
   const scroll = Math.min(Math.max(box.scrollTop, 0), height - box.height);
   const center = { x: box.width / 2, y: scroll + box.height / 2 };
-  const reach = RADIUS + ARROW_GAP;
   const gap = Math.min(Math.max(box.width * 0.09, 26), 90);
-  const nodeWidth = Math.max(box.width / 2 - reach - gap, 40);
+  const nodeWidth = Math.max(box.width / 2 - RADIUS - gap, 40);
   const column = (count: number, side: 1 | -1): Placed[] =>
     Array.from({ length: count }, (_, i) => {
       const y = height / 2 + (i - (count - 1) / 2) * ROW;
-      const angle = count === 1 ? 0 : ((2 * i) / (count - 1) - 1) * FAN;
+      const inner = center.x + side * (box.width / 2 - nodeWidth);
+      const rim = center.x + side * RADIUS;
       return {
         y,
-        edge: {
-          x1: center.x + side * reach * Math.cos(angle),
-          y1: center.y + reach * Math.sin(angle),
-          x2: center.x + side * (box.width / 2 - nodeWidth),
-          y2: y,
-        },
+        edge: bracket({ x: inner, y }, (inner + rim) / 2, {
+          x: rim,
+          y: center.y,
+        }),
       };
     });
   return {

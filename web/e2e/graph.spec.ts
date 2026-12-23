@@ -28,12 +28,16 @@ test("the graph shows neighbors; keys and clicks navigate", async ({
   const graph = page.getByRole("group", { name: "Neighborhood graph" });
   const neighbor = graph.getByRole("link", { name: /^E2E Graph Neighbor/ });
   await expect(neighbor).toBeVisible();
+  await expect(
+    neighbor.getByTitle("One-way: E2E Graph Center → E2E Graph Neighbor"),
+  ).toBeVisible();
 
   await page.keyboard.press("g");
   await expect(graph).toBeFocused();
   await page.keyboard.press("ArrowRight");
   await expect(neighbor).toBeFocused();
   await expect(graph.getByText("E2E link")).toBeVisible();
+  await expect(graph.getByText("One-way")).toBeVisible();
   await page.keyboard.press("Enter");
   await expect(
     page.getByRole("heading", { level: 2, name: "E2E Graph Neighbor" }),

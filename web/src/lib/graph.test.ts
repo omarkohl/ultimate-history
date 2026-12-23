@@ -93,23 +93,23 @@ describe("hoodLayout", () => {
     expect((b?.y ?? 0) - (a?.y ?? 0)).toBeGreaterThanOrEqual(l.nodeHeight);
   });
 
-  it("starts each edge on the circle and ends it at the inner side", () => {
-    const l = hoodLayout(4, 2, box);
-    for (const [side, nodes] of [
-      [-1, l.left],
-      [1, l.right],
-    ] as const) {
-      const starts = nodes.map(({ edge }) => {
-        const { x1, y1, x2 } = edge;
-        const r = Math.hypot(x1 - l.center.x, y1 - l.center.y);
-        expect(r).toBeCloseTo(l.radius + 4);
-        expect(Math.sign(x1 - l.center.x)).toBe(side);
-        expect(Math.abs(x2 - l.center.x)).toBeCloseTo(200 - l.nodeWidth);
-        return y1;
-      });
-      expect(starts).toEqual([...starts].sort((a, b) => a - b));
-      expect(new Set(starts).size).toBe(starts.length);
+  it("joins the edges of a column in one line to the center", () => {
+    const l = hoodLayout(4, 1, box);
+    const numbers = (path: string) =>
+      (path.match(/-?[\d.]+/g) ?? []).map(Number);
+    const inner = l.nodeWidth;
+    for (const node of l.left) {
+      const points = numbers(node.edge);
+      expect(points.slice(0, 2)).toEqual([inner, node.y]);
+      expect(points.at(-1)).toBe(l.center.x - l.radius);
     }
+    const trunks = l.left.map(({ edge }) => /Q(\S+)/.exec(edge)?.[1]);
+    expect(new Set(trunks).size).toBe(1);
+    expect(numbers(l.right[0]?.edge ?? "")).toEqual([
+      400 - inner,
+      300,
+      l.center.x + l.radius,
+    ]);
   });
 
   it("keeps the center in view while long columns scroll", () => {
