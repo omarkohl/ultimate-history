@@ -15,6 +15,7 @@ COMMITTER = "Ultimate History editor"
 PATHS = ("src/data", "src/media")
 TIMEOUT_SECONDS = 300
 MAX_NAMES = 3
+MAX_SUBJECT = 72
 
 log = logging.getLogger("uvicorn.error")
 
@@ -36,8 +37,17 @@ def message_of(result: Result) -> str:
         if isinstance(op, CreateNote)
     ]
     verb, names = ("delete", deleted) if deleted else ("edit", edited)
-    more = f" and {len(names) - MAX_NAMES} more" if len(names) > MAX_NAMES else ""
-    return f"data: {verb} {', '.join(names[:MAX_NAMES]) or 'notes'}{more}"
+    if not names:
+        return f"data: {verb} notes"
+    for shown in range(min(MAX_NAMES, len(names)), 0, -1):
+        more = f" and {len(names) - shown} more" if len(names) > shown else ""
+        text = ", ".join(names[:shown])
+        room = MAX_SUBJECT - len(f"data: {verb} {more}")
+        if len(text) <= room:
+            break
+    else:
+        text = f"{text[: room - 1]}…"
+    return f"data: {verb} {text}{more}"
 
 
 class Publisher:

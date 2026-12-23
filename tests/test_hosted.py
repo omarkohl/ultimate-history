@@ -255,6 +255,18 @@ def test_each_edit_is_a_commit_by_its_editor_on_the_branch(remote: Path) -> None
     assert "two" in git(remote, "show", "web-edits:src/data/person.csv")
 
 
+def test_the_commit_subject_of_an_edit_is_short(remote: Path) -> None:
+    client = hosted_client(publisher(remote))
+    body = {
+        "version": client.get(P1).json()["version"],
+        "fields": {"name": "Long " * 30 + "Name"},
+    }
+    assert client.patch(P1, json=body).status_code == 200
+    subject = git(remote.parent / "clone", "log", "-1", "--format=%s")
+    assert subject.startswith("data: edit Long Long")
+    assert len(subject) <= 72
+
+
 def test_changes_of_main_arrive_and_keep_the_edits(remote: Path) -> None:
     p = publisher(remote)
     client = hosted_client(p)
