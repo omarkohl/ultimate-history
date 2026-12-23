@@ -63,8 +63,12 @@ Logic stays in `src/lib` (tested): `keymap.ts` (the key table of design section 
 (`#/note/<id>`), `search.ts` (fuse.js for the `Ctrl+K` palette), `editor.ts` (editable fields per type,
 changeset builders, error grouping). Components are thin.
 
-Editing: a field is a button (`e`/`Enter` opens it, `Ctrl+Enter` saves, `Esc` cancels); text fields
-show a sandboxed HTML preview. Values are trimmed. Tags save at once; `n` opens the new-note form.
+Editing (`Field.tsx`, `FieldEditor.tsx`): a field shows its HTML as Anki does (`Html.tsx`: known tags only,
+no attributes, web links only). A click on it, `e` or `Enter` opens it; `Ctrl+Enter` or a click outside
+saves and closes, `Esc` cancels. Long fields open as text: line breaks, `*italic*`, `**bold**`,
+Markdown links (`lib/markup.ts`). A switch shows the raw HTML. HTML that would change on the way back opens
+only as raw HTML. Several fields can be open; `saveField` in `edit-actions.ts` keeps own saves from
+causing version conflicts. Values are trimmed. Tags save at once; `n` opens the new-note form.
 Server errors show next to their field.
 
 Relations (`Relations.tsx`, `lib/relations.ts`): groups "Important" and "Other", a star (or `a` on a

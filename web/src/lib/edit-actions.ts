@@ -23,7 +23,56 @@ export function createEditActions(store: StoreApi<SnapshotState>) {
     return next;
   }
 
-  const send = (changeset: Changeset) => store.getState().apply(changeset);
+  /** Note versions that own saves replaced, with the version after them. */
+  const replaced = new Map<string, string>();
+
+  async function send(
+    changeset: Changeset,
+    options?: { early: boolean },
+  ): Promise<ApplyOutcome> {
+    const before = store.getState().byGuid;
+    const outcome = await store.getState().apply(changeset, options);
+    if (outcome.ok) {
+      for (const [guid, after] of Object.entries(outcome.result.versions)) {
+        const old = before.get(guid)?.version;
+        if (old !== undefined && old !== after) {
+          replaced.set(old, after);
+        }
+      }
+    }
+    return outcome;
+  }
+
+  /** An editor that was open during an own save is not in conflict with it. */
+  function currentVersion(opened: string, now: string): string {
+    const seen = new Set<string>();
+    let version = opened;
+    while (version !== now && !seen.has(version)) {
+      seen.add(version);
+      version = replaced.get(version) ?? version;
+    }
+    return version === now ? now : opened;
+  }
+
+  /** `opened` is the version of the note when its editor opened. */
+  function saveField(
+    guid: string,
+    field: string,
+    value: string,
+    opened: string,
+  ): Promise<ApplyOutcome | null> {
+    return enqueue(async () => {
+      const note = store.getState().byGuid.get(guid);
+      if (!note) {
+        return failure("unknown_note", "Note not found");
+      }
+      const draft = draftOf(note);
+      draft.fields[field] = value;
+      const base = currentVersion(opened, note.version);
+      const changeset = updateChangeset(note, draft, base);
+      return changeset ? send(changeset, { early: true }) : null;
+    });
+  }
 
   function saveTags(
     guid: string,
@@ -82,5 +131,12 @@ export function createEditActions(store: StoreApi<SnapshotState>) {
     return enqueue(() => send(deleteRelationChangeset(source, target)));
   }
 
-  return { saveTags, setRelation, toggleAnki, markOneWay, removeRelation };
+  return {
+    saveField,
+    saveTags,
+    setRelation,
+    toggleAnki,
+    markOneWay,
+    removeRelation,
+  };
 }

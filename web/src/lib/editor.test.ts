@@ -174,21 +174,6 @@ describe("splitErrors", () => {
   });
 });
 
-describe("splitErrors with an open editor", () => {
-  it("puts a version conflict into the editor being saved", () => {
-    const conflict = {
-      op: 0,
-      field: "version",
-      code: "version_conflict",
-      message: "changed",
-    };
-    expect(splitErrors([conflict], ["name"], "name")).toEqual({
-      byField: { name: ["changed"] },
-      general: [],
-    });
-  });
-});
-
 describe("splitErrors conflicts of other saves", () => {
   it("keeps a conflict general when no editor save is meant", () => {
     const conflict = {
@@ -208,6 +193,15 @@ describe("shorten", () => {
   it("cuts long text with an ellipsis", () => {
     expect(shorten("abcdef", 4)).toBe("abc…");
     expect(shorten("abc", 4)).toBe("abc");
+  });
+});
+
+describe("fieldLabel", () => {
+  it("names the dates of a person birth and death", () => {
+    expect(fieldLabel("date_start", "person")).toBe("Birth");
+    expect(fieldLabel("date_end", "person")).toBe("Death");
+    expect(fieldLabel("date_start", "event")).toBe("Start date");
+    expect(fieldLabel("notes", "person")).toBe("Notes");
   });
 });
 

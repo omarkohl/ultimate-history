@@ -7,6 +7,7 @@ import {
   editFields,
   emptyDraft,
   errorField,
+  fieldLabel,
   splitErrors,
 } from "./lib/editor";
 import { snapshotStore } from "./lib/store";
@@ -58,6 +59,7 @@ export function NewNote({ type, vocabulary, onCreated, onCancel }: Props) {
         <FieldEditor
           key={field}
           field={field}
+          label={fieldLabel(field, type)}
           value={draft.fields[field] ?? ""}
           errors={byField[field] ?? []}
           autoFocus={i === 0}

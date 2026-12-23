@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { makeNote } from "../../test/notes";
-import { plainText, readableText, titleOf } from "./text";
+import { plainText, titleOf, withoutCloze } from "./text";
 
 describe("plainText", () => {
   it.each([
@@ -21,10 +21,10 @@ describe("titleOf", () => {
   });
 });
 
-describe("readableText", () => {
-  it("keeps the line breaks of HTML fields", () => {
-    expect(readableText("one<br>two &amp; <i>three</i>")).toBe(
-      "one\ntwo & three",
+describe("withoutCloze", () => {
+  it("shows the answers and keeps the HTML", () => {
+    expect(withoutCloze("<i>A</i> {{c1::hidden::hint}}<br>b")).toBe(
+      "<i>A</i> hidden<br>b",
     );
   });
 });

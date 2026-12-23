@@ -1,0 +1,117 @@
+import { useEffect, useRef, useState } from "react";
+import { FieldEditor } from "./FieldEditor";
+import { Html } from "./Html";
+import { useClickOutside } from "./hooks";
+import type { Note } from "./lib/api";
+import { fieldLabel, fieldValue, shorten } from "./lib/editor";
+import type { ApplyOutcome } from "./lib/store";
+import { plainText } from "./lib/text";
+
+interface Props {
+  note: Note;
+  field: string;
+  onSave: (
+    field: string,
+    value: string,
+    opened: string,
+  ) => Promise<ApplyOutcome | null>;
+  /** The save was refused after the user left the note. */
+  onLost: (message: string) => void;
+}
+
+export function Field({ note, field, onSave, onLost }: Props) {
+  const [draft, setDraft] = useState<{ value: string; opened: string } | null>(
+    null,
+  );
+  const [errors, setErrors] = useState<string[]>([]);
+  const box = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const refocus = useRef(false);
+  const label = fieldLabel(field, note.type);
+  const value = fieldValue(note, field);
+
+  useEffect(() => {
+    if (draft === null && refocus.current) {
+      refocus.current = false;
+      button.current?.focus();
+    }
+  }, [draft]);
+
+  const open = () => {
+    setErrors([]);
+    setDraft({ value, opened: note.version });
+  };
+  const close = () => {
+    refocus.current = box.current?.contains(document.activeElement) === true;
+    setDraft(null);
+    setErrors([]);
+  };
+  const save = async () => {
+    if (draft === null) {
+      return;
+    }
+    const outcome = await onSave(field, draft.value, draft.opened);
+    if (outcome === null || outcome.ok) {
+      close();
+      return;
+    }
+    const messages = outcome.errors.map((e) => e.message);
+    if (box.current === null) {
+      onLost(`${label} was not saved: ${messages.join("; ")}`);
+    } else {
+      setErrors(messages);
+    }
+  };
+  useClickOutside(box, draft !== null, () => void save());
+
+  if (draft !== null) {
+    return (
+      <div ref={box}>
+        <FieldEditor
+          field={field}
+          label={label}
+          value={draft.value}
+          errors={errors}
+          autoFocus
+          onChange={(next) => {
+            setDraft({ ...draft, value: next });
+          }}
+          onSave={() => void save()}
+          onCancel={close}
+        />
+      </div>
+    );
+  }
+  return (
+    <>
+      <dt>{label}</dt>
+      <dd
+        className="field-value"
+        onClick={(e) => {
+          const selecting = window.getSelection()?.isCollapsed === false;
+          const onLink = (e.target as Element).closest("a, button") !== null;
+          if (!selecting && !onLink) {
+            open();
+          }
+        }}
+      >
+        {value === "" ? (
+          <span className="hint">(empty)</span>
+        ) : (
+          <Html html={value} />
+        )}
+        <button
+          ref={button}
+          type="button"
+          className="edit-button"
+          data-field={field}
+          aria-label={`Edit ${label}: ${shorten(plainText(value), 40)}`}
+          title={`Edit ${label}`}
+          onClick={open}
+        >
+          ✎
+        </button>
+      </dd>
+    </>
+  );
+}

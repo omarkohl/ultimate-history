@@ -330,9 +330,6 @@ header > a:hover {
 header > span:not(:empty) ~ .account {
   margin-left: 0;
 }
-.field-text {
-  white-space: pre-wrap;
-}
 header > a[aria-current="true"] {
   padding: 2px var(--space-2);
   background: var(--accent-soft);
@@ -360,7 +357,7 @@ main > [aria-label="Detail"] {
 }
 main > [aria-label="Detail"] h2 {
   position: sticky;
-  top: 0;
+  top: calc(-1 * var(--space-2));
   z-index: 1;
   margin: 0 calc(-1 * var(--space-1)) var(--space-1);
   padding: var(--space-2) var(--space-1);
@@ -450,19 +447,16 @@ dt {
 }
 dd {
   margin: 0;
-  white-space: pre-wrap;
 }
 .field-value {
-  display: block;
-  width: 100%;
+  position: relative;
   margin: 0 -0.4rem;
-  padding: 0.15rem 0.4rem;
-  width: calc(100% + 0.8rem);
+  padding: 0.15rem 2.2rem 0.15rem 0.4rem;
   text-align: left;
-  font: inherit;
-  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   background: transparent;
   border: 1px solid transparent;
+  border-radius: var(--radius);
   box-shadow: none;
   cursor: text;
 }
@@ -470,15 +464,43 @@ dd {
   background: var(--surface-2);
   border-color: var(--border);
 }
-.field-value:focus-visible {
+.field-value:focus-visible,
+.field-value:has(> .edit-button:focus-visible) {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
-.field-value.inline {
-  display: inline;
-  width: auto;
+.edit-button {
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  padding: 0 0.4rem;
+  color: var(--text-muted);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  opacity: 0;
+}
+.field-value:hover > .edit-button,
+.edit-button:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .edit-button {
+    opacity: 1;
+  }
+}
+.html ul,
+.html ol {
   margin: 0;
+  padding-left: var(--space-5);
+}
+.html p {
+  margin: 0;
+}
+.field-value.inline {
+  margin: 0;
+  padding: 0.1rem 0.3rem;
   color: var(--text-muted);
   font-size: var(--fs-sm);
 }
@@ -495,15 +517,45 @@ dd {
 }
 textarea {
   resize: vertical;
+  field-sizing: content;
   min-height: 4rem;
+  max-height: 24rem;
+}
+textarea.raw {
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
 }
 .preview {
-  width: 100%;
-  height: 6rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: #fff;
-  color-scheme: light;
+  max-height: 10rem;
+  overflow: auto;
+  padding: var(--space-1) var(--space-2);
+  border-left: 3px solid var(--border-strong);
+  overflow-wrap: anywhere;
+}
+.field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.segmented {
+  display: inline-flex;
+}
+.segmented button {
+  padding: 0 0.6rem;
+  font-size: var(--fs-sm);
+  box-shadow: none;
+}
+.segmented button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.segmented button:first-child {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+.segmented button:last-child {
+  margin-left: -1px;
+  border-radius: 0 var(--radius) var(--radius) 0;
 }
 .hint {
   color: var(--text-muted);

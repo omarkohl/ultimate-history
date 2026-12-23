@@ -366,7 +366,9 @@ v1 features:
 
 - Command palette (`Ctrl+K`): fuzzy jump to any note, and all actions.
 - List per type with tag/text filter, sorted like the CSV.
-- Detail editor: inline field edit, raw HTML in a textarea with preview.
+- Detail editor: fields show as rendered HTML. Inline edit as simple text (line breaks, `*italic*`,
+  `**bold**`, Markdown links) or as raw HTML, with a preview. No WYSIWYG editor: browsers rewrite the
+  HTML (`<div>`, `&nbsp;`), so a small edit would change unrelated parts of the CSV cell.
 - Relations editor: autocomplete target, edit description. Two groups: "Important (3/5 persons, 1/5 events)"
   (the limit is per target type) and "Other". A star toggles `important`; drag or `a` key moves between groups.
   "Also add reverse" toggle with its own description field (prefilled if B→A exists).

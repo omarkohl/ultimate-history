@@ -449,6 +449,9 @@ export function App() {
                 notes={snapshot?.notes ?? []}
                 relations={snapshot?.relations ?? []}
                 byGuid={byGuid}
+                onLost={(text) => {
+                  setNotice((old) => ({ text, n: old.n + 1 }));
+                }}
                 onDeleted={() => {
                   window.location.hash = "#/";
                   requestAnimationFrame(() => {

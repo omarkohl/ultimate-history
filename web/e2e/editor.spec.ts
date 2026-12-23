@@ -76,6 +76,66 @@ test("a stale save shows the conflict inside the open editor", async ({
   await expect(page.getByLabel("Known for")).toHaveValue("My browser edit");
 });
 
+test("a field shows its HTML and is edited as text or as raw HTML", async ({
+  page,
+  request,
+}) => {
+  await seedPerson(request, "E2E Markup Person");
+  await openThroughPalette(page, "E2E Markup Person");
+  const source = page.getByRole("textbox", { name: "Source & license" });
+  await page.getByRole("button", { name: /^Edit Source & license/ }).click();
+  await source.fill("First line\n[Test page](https://example.org/a_(b).jpg)");
+  await page.keyboard.press("Control+Enter");
+  await expect(page.getByRole("link", { name: "Test page" })).toHaveAttribute(
+    "href",
+    "https://example.org/a_(b).jpg",
+  );
+  await expect
+    .poll(() => dataFile("person.csv"))
+    .toContain('First line<br><a href=""https://example.org/a_(b).jpg"">');
+
+  await page.keyboard.press("Enter");
+  await page.getByRole("button", { name: "HTML", exact: true }).click();
+  await expect(source).toHaveValue(/^First line<br><a href="https/);
+  await source.fill('x <img src="x" onerror="document.title=1"> <u>y</u>');
+  await page.keyboard.press("Control+Enter");
+  await expect(page.getByText("x y")).toBeVisible();
+  await expect(page.locator("dl img")).toHaveCount(0);
+});
+
+test("a click outside closes a field and keeps the change", async ({
+  page,
+  request,
+}) => {
+  await seedPerson(request, "E2E Outside Person");
+  await openThroughPalette(page, "E2E Outside Person");
+  const heading = page.getByRole("heading", { level: 2 });
+  await page.getByText("E2E Outside Person is only a test").click();
+  const known = page.getByRole("textbox", { name: "Known for" });
+  await expect(known).toBeFocused();
+  await heading.click();
+  await expect(known).toHaveCount(0);
+
+  await page.getByRole("button", { name: /^Edit Known for/ }).click();
+  await known.fill("Saved by a click");
+  await page.getByRole("button", { name: /^Edit Notes/ }).click();
+  await page.getByRole("textbox", { name: "Notes" }).fill("Saved after it");
+  await expect(known).toHaveCount(0);
+  await heading.click();
+  await expect
+    .poll(() => dataFile("person.csv"))
+    .toMatch(/Saved by a click.*Saved after it/);
+
+  await page.getByRole("button", { name: /^Edit Birth/ }).click();
+  await page.getByRole("textbox", { name: "Birth" }).fill("long ago");
+  await page
+    .getByRole("list", { name: "Notes" })
+    .getByRole("link")
+    .first()
+    .click();
+  await expect(page.getByText(/^Birth was not saved: invalid/)).toBeVisible();
+});
+
 test("two quick tag adds keep both tags", async ({ page, request }) => {
   await seedPerson(request, "E2E Tag Person");
   await openThroughPalette(page, "E2E Tag Person");

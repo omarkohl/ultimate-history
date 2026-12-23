@@ -27,8 +27,16 @@ export function editFields(type: NoteType): string[] {
   return [...TYPE_FIELDS[type], ...COMMON_FIELDS];
 }
 
-export function fieldLabel(field: string): string {
-  const label = LABELS[field] ?? field;
+const PERSON_LABELS: Record<string, string> = {
+  date_start: "Birth",
+  date_end: "Death",
+};
+
+export function fieldLabel(field: string, type?: NoteType): string {
+  const label =
+    (type === "person" ? PERSON_LABELS[field] : undefined) ??
+    LABELS[field] ??
+    field;
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
@@ -144,15 +152,11 @@ export function availableTags(
 export function splitErrors(
   errors: ApiErrorItem[],
   shown: string[],
-  conflictField?: string,
 ): { byField: Record<string, string[]>; general: string[] } {
   const byField: Record<string, string[]> = {};
   const general: string[] = [];
   for (const e of errors) {
-    const key =
-      e.code === "version_conflict" && conflictField !== undefined
-        ? conflictField
-        : errorField(e);
+    const key = errorField(e);
     if (shown.includes(key)) {
       (byField[key] ??= []).push(e.message);
     } else {

@@ -1,8 +1,11 @@
-import { useEffect, useRef } from "react";
-import { fieldHint, fieldLabel, isSingleLine } from "./lib/editor";
+import { useEffect, useRef, useState } from "react";
+import { Html } from "./Html";
+import { fieldHint, isSingleLine } from "./lib/editor";
+import { toHtml, toSimple } from "./lib/markup";
 
 interface Props {
   field: string;
+  label: string;
   value: string;
   errors: string[];
   autoFocus?: boolean;
@@ -13,6 +16,7 @@ interface Props {
 
 export function FieldEditor({
   field,
+  label,
   value,
   errors,
   autoFocus = false,
@@ -27,23 +31,35 @@ export function FieldEditor({
     }
   }, [autoFocus]);
 
-  const id = `edit-${field}`;
-  const label = fieldLabel(field);
   const single = isSingleLine(field);
-  const hint = fieldHint(field);
+  /** The text in the simple form; null while the raw HTML is edited. */
+  const [simple, setSimple] = useState(() => (single ? null : toSimple(value)));
+  const raw = simple === null;
+  const canSimplify = !raw || toSimple(value) !== null;
+
+  const id = `edit-${field}`;
+  const hint =
+    fieldHint(field) ??
+    (raw ? null : "*italic*, **bold**, [link text](https://…)");
   const described = [
     ...(hint === null ? [] : [`${id}-hint`]),
     ...(errors.length > 0 ? [`${id}-errors`] : []),
   ].join(" ");
   const common = {
     id,
-    value,
+    value: simple ?? value,
     "aria-invalid": errors.length > 0,
     "aria-describedby": described || undefined,
     onChange: (
       e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     ) => {
-      onChange(e.target.value);
+      const text = e.target.value;
+      if (raw) {
+        onChange(text);
+      } else {
+        setSimple(text);
+        onChange(toHtml(text.trim()));
+      }
     },
     onKeyDown: (e: React.KeyboardEvent) => {
       if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
@@ -60,19 +76,54 @@ export function FieldEditor({
 
   return (
     <div className="field-editor">
-      <label htmlFor={id}>{label}</label>
+      <div className="field-head">
+        <label htmlFor={id}>{label}</label>
+        {!single && (
+          <span role="group" aria-label="Edit as" className="segmented">
+            <button
+              type="button"
+              aria-pressed={!raw}
+              disabled={!canSimplify}
+              title={
+                canSimplify
+                  ? "Edit as plain text with line breaks"
+                  : "This HTML has parts that only the HTML editor keeps"
+              }
+              onClick={() => {
+                setSimple(toSimple(value));
+                control.current?.focus();
+              }}
+            >
+              Text
+            </button>
+            <button
+              type="button"
+              aria-pressed={raw}
+              title="Edit the raw HTML"
+              onClick={() => {
+                setSimple(null);
+                control.current?.focus();
+              }}
+            >
+              HTML
+            </button>
+          </span>
+        )}
+      </div>
       {single ? (
         <input ref={control} {...common} />
       ) : (
-        <>
-          <textarea ref={control} rows={4} {...common} />
-          <iframe
-            className="preview"
-            sandbox=""
-            title={`Preview of ${label}`}
-            srcDoc={value}
-          />
-        </>
+        <textarea
+          ref={control}
+          rows={4}
+          className={raw ? "raw" : undefined}
+          {...common}
+        />
+      )}
+      {!single && /[<&]/.test(value) && (
+        <div className="preview" role="group" aria-label="Preview">
+          <Html html={value} />
+        </div>
       )}
       {hint !== null && <small id={`${id}-hint`}>{hint}</small>}
       {errors.length > 0 && (

@@ -9,19 +9,17 @@ const ENTITIES: Record<string, string> = {
   "&amp;": "&",
 };
 
+export function withoutCloze(html: string): string {
+  return html.replace(/\{\{c\d+::(.*?)(?:::.*?)?\}\}/g, "$1");
+}
+
 /** Field values are HTML for Anki; lists and labels show plain text. */
 export function plainText(html: string): string {
-  return html
-    .replace(/\{\{c\d+::(.*?)(?:::.*?)?\}\}/g, "$1")
+  return withoutCloze(html)
     .replace(/<br\s*\/?>/gi, " ")
     .replace(/<\/?[a-z][^>]*>/gi, "")
     .replace(/&(?:nbsp|lt|gt|quot|#39|amp);/g, (e) => ENTITIES[e] ?? e)
     .trim();
-}
-
-/** Like plainText, but line breaks stay. */
-export function readableText(html: string): string {
-  return plainText(html.replace(/<br\s*\/?>|<\/(?:p|div|li)>/gi, "\n"));
 }
 
 export function titleOf(note: Note): string {

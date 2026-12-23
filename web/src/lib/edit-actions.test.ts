@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { ApiError, type Changeset, type Note, type Snapshot } from "./api";
-import { draftOf, splitErrors, updateChangeset } from "./editor";
 import { createEditActions } from "./edit-actions";
 import { createSnapshotStore } from "./store";
 import { result } from "../../test/result";
@@ -57,10 +56,11 @@ function server() {
       revision += 1;
       note = {
         ...note,
+        ...op.fields,
         tags: op.tags ?? note.tags,
         version: `v${String(revision)}`,
       };
-      return result({ revision });
+      return result({ revision, versions: { a: note.version } });
     },
   };
   return { client, seen, current: () => note };
@@ -104,27 +104,59 @@ describe("saveTags", () => {
   });
 });
 
-describe("version conflict", () => {
-  it("arrives as a general error while a field is edited", async () => {
+describe("saveField", () => {
+  it("saves fields that were opened before an own save changed the version", async () => {
     const s = server();
     const store = createSnapshotStore(s.client);
     await store.getState().load();
-    const stale = store.getState().byGuid.get("a");
-    if (!stale) {
-      throw new Error("missing note");
-    }
+    const actions = createEditActions(store);
+
+    const outcomes = await Promise.all([
+      actions.saveField("a", "name", "Bob", "v0"),
+      actions.saveTags("a", ["r", "p"]),
+      actions.saveField("a", "notes", "late", "v0"),
+    ]);
+
+    expect(outcomes.map((o) => o?.ok)).toEqual([true, true, true]);
+    expect(s.current()).toMatchObject({
+      name: "Bob",
+      notes: "late",
+      tags: ["r", "p"],
+    });
+  });
+
+  it("reports a conflict when somebody else changed the note", async () => {
+    const s = server();
+    const store = createSnapshotStore(s.client);
+    await store.getState().load();
     await createEditActions(store).saveTags("a", ["r", "p"]);
 
-    const draft = draftOf(stale);
-    draft.fields.name = "Bob";
-    const changeset = updateChangeset(stale, draft, "v0");
-    const outcome = changeset ? await store.getState().apply(changeset) : null;
+    const outcome = await createEditActions(store).saveField(
+      "a",
+      "name",
+      "Bob",
+      "v0",
+    );
 
     expect(outcome?.ok).toBe(false);
     if (outcome && !outcome.ok) {
-      expect(splitErrors(outcome.errors, ["name", "tags"]).general).toEqual([
-        "stale",
-      ]);
+      expect(outcome.errors.map((e) => e.message)).toEqual(["stale"]);
     }
+  });
+
+  it("sends nothing when the value is unchanged", async () => {
+    const s = server();
+    const store = createSnapshotStore(s.client);
+    await store.getState().load();
+
+    const outcome = await createEditActions(store).saveField(
+      "a",
+      "name",
+      " Ada ",
+      "v0",
+    );
+
+    expect(outcome).toBeNull();
+    expect(s.seen).toHaveLength(0);
   });
 });

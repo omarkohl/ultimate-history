@@ -1,4 +1,5 @@
 import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useClickOutside } from "./hooks";
 import type { Note, Relation } from "./lib/api";
 import { noteHash } from "./lib/route";
 import {
@@ -174,6 +175,7 @@ function RelationRow({
   onRemove,
 }: RowProps) {
   const [draft, setDraft] = useState<string | null>(null);
+  const input = useRef<HTMLInputElement>(null);
   const title = plainText(relation.target_title);
   const save = async () => {
     if (draft === null) {
@@ -186,6 +188,7 @@ function RelationRow({
       setDraft(null);
     }
   };
+  useClickOutside(input, draft !== null, () => void save());
   return (
     <li data-relation={relation.target_guid}>
       <button
@@ -212,6 +215,7 @@ function RelationRow({
         </button>
       ) : (
         <input
+          ref={input}
           autoFocus
           aria-label={`Description for ${title}`}
           value={draft}

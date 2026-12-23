@@ -1,8 +1,9 @@
+import { Html } from "./Html";
 import type { Note, Relation } from "./lib/api";
 import { editFields, fieldLabel, fieldValue } from "./lib/editor";
 import { relationGroups, reverseOf } from "./lib/relations";
 import { noteHash } from "./lib/route";
-import { plainText, readableText, titleOf } from "./lib/text";
+import { plainText, titleOf, withoutCloze } from "./lib/text";
 
 interface Props {
   note: Note | null;
@@ -46,9 +47,9 @@ export function NoteView({ note, relations, byGuid }: Props) {
           .filter((f) => f !== "name" && fieldValue(note, f) !== "")
           .map((field) => (
             <div key={field}>
-              <dt>{fieldLabel(field)}</dt>
-              <dd className="field-text">
-                {readableText(fieldValue(note, field))}
+              <dt>{fieldLabel(field, note.type)}</dt>
+              <dd>
+                <Html html={withoutCloze(fieldValue(note, field))} />
               </dd>
             </div>
           ))}
