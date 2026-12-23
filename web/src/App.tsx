@@ -30,6 +30,7 @@ export function App() {
   const error = useStore(snapshotStore, (s) => s.error);
   const snapshot = useStore(snapshotStore, (s) => s.snapshot);
   const byId = useStore(snapshotStore, (s) => s.byId);
+  const byGuid = useStore(snapshotStore, (s) => s.byGuid);
   const byType = useStore(snapshotStore, (s) => s.byType);
   const routeId = useRouteNoteId();
   const [type, setType] = useState<NoteType>("person");
@@ -101,10 +102,18 @@ export function App() {
         filterInput.current?.focus();
       } else if (action === "new-note") {
         setCreating(type);
+      } else if (action === "add-relation") {
+        document.querySelector<HTMLElement>("[data-add-relation]")?.focus();
+      } else if (action === "toggle-anki") {
+        document.activeElement
+          ?.closest("[data-relation]")
+          ?.querySelector<HTMLElement>("button[aria-pressed]")
+          ?.click();
       } else if (action === "edit") {
         const active = document.activeElement;
         const target =
-          active instanceof HTMLElement && active.dataset.field
+          active instanceof HTMLElement &&
+          (active.dataset.field ?? active.dataset.edit)
             ? active
             : document.querySelector<HTMLElement>("[data-field]");
         target?.click();
@@ -232,6 +241,9 @@ export function App() {
                     (r) => r.target_guid === current?.guid,
                   ).length ?? 0
                 }
+                notes={snapshot?.notes ?? []}
+                relations={snapshot?.relations ?? []}
+                byGuid={byGuid}
                 onDeleted={() => {
                   window.location.hash = "#/";
                   requestAnimationFrame(() => {

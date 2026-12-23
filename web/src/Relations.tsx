@@ -1,0 +1,363 @@
+import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { Note, Relation } from "./lib/api";
+import { noteHash } from "./lib/route";
+import {
+  addNotice,
+  canHaveReverse,
+  choiceProblem,
+  relationGroups,
+  reverseOf,
+  targetChoices,
+  targetOptions,
+  withOutcome,
+  type ErrorsByKey,
+} from "./lib/relations";
+import type { createEditActions } from "./lib/edit-actions";
+import type { ApplyOutcome } from "./lib/store";
+
+type Actions = ReturnType<typeof createEditActions>;
+
+interface Props {
+  note: Note;
+  notes: Note[];
+  relations: Relation[];
+  byGuid: Map<string, Note>;
+  actions: Actions;
+}
+
+export function Relations({ note, notes, relations, byGuid, actions }: Props) {
+  const [errors, setErrors] = useState<ErrorsByKey>({});
+  const addInput = useRef<HTMLInputElement>(null);
+  const keepFocus = useRef<string | null>(null);
+  const groups = relationGroups(relations, byGuid, note.guid);
+
+  useLayoutEffect(() => {
+    if (
+      keepFocus.current !== null &&
+      document.activeElement === document.body
+    ) {
+      document
+        .querySelector<HTMLElement>(
+          `[data-relation="${CSS.escape(keepFocus.current)}"] button[aria-pressed]`,
+        )
+        ?.focus();
+    }
+  });
+
+  const report = async (key: string, pending: Promise<ApplyOutcome>) => {
+    const outcome = await pending;
+    setErrors((prev) => withOutcome(prev, key, outcome));
+    return outcome;
+  };
+
+  const row = (r: Relation) => (
+    <RelationRow
+      key={r.target_guid}
+      relation={r}
+      onToggle={() => {
+        keepFocus.current = r.target_guid;
+        void report(
+          `row:${r.target_guid}`,
+          actions.toggleAnki(r.source_guid, r.target_guid),
+        );
+      }}
+      onDescription={async (description) =>
+        (
+          await report(
+            `row:${r.target_guid}`,
+            actions.setRelation(r.source_guid, r.target_guid, description, {}),
+          )
+        ).ok
+      }
+      onRemove={() => {
+        keepFocus.current = null;
+        void report(
+          `row:${r.target_guid}`,
+          actions.removeRelation(r.source_guid, r.target_guid),
+        ).then(() => addInput.current?.focus());
+      }}
+    />
+  );
+  const messages = Object.values(errors).flatMap((list) =>
+    list.map((e) => e.message),
+  );
+
+  return (
+    <section aria-label="Relations" className="relations">
+      <h3>Relations</h3>
+      {messages.length > 0 && (
+        <div role="alert" className="errors">
+          {messages.map((m, i) => (
+            <p key={i}>{m}</p>
+          ))}
+        </div>
+      )}
+      <h4>{groups.heading}</h4>
+      <ul aria-label="In Anki">{groups.inAnki.map(row)}</ul>
+      <h4>Other ({groups.other.length})</h4>
+      <ul aria-label="Other">{groups.other.map(row)}</ul>
+      {groups.hint !== null && <p className="hint">{groups.hint}</p>}
+      <AddRelation
+        note={note}
+        notes={notes}
+        relations={relations}
+        inputRef={addInput}
+        onAdd={(target, description, reverse) =>
+          report(
+            "add",
+            actions.setRelation(note.guid, target, description, {
+              ...(reverse === null ? {} : { reverse }),
+            }),
+          )
+        }
+      />
+      <h4>Incoming ({groups.incoming.length})</h4>
+      <ul aria-label="Incoming">
+        {groups.incoming.map((r) => (
+          <li key={r.source_guid}>
+            <a href={noteHash(r.source_id)}>{r.source_title}</a>
+            {r.description !== "" && `: ${r.description}`}{" "}
+            {canHaveReverse(byGuid.get(r.source_guid)?.type ?? "qa") &&
+              groups.inAnki
+                .concat(groups.other)
+                .every((o) => o.target_guid !== r.source_guid) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    void report(
+                      `reverse:${r.source_guid}`,
+                      actions.setRelation(note.guid, r.source_guid, "", {}),
+                    );
+                  }}
+                >
+                  Create reverse to {r.source_title}
+                </button>
+              )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+interface RowProps {
+  relation: Relation;
+  onToggle: () => void;
+  onDescription: (description: string) => Promise<boolean>;
+  onRemove: () => void;
+}
+
+function RelationRow({
+  relation,
+  onToggle,
+  onDescription,
+  onRemove,
+}: RowProps) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const title = relation.target_title;
+  const save = async () => {
+    if (draft === null) {
+      return;
+    }
+    if (
+      draft.trim() === relation.description ||
+      (await onDescription(draft.trim()))
+    ) {
+      setDraft(null);
+    }
+  };
+  return (
+    <li data-relation={relation.target_guid}>
+      <button
+        type="button"
+        aria-pressed={relation.in_anki}
+        aria-label={`In Anki: ${title}`}
+        onClick={onToggle}
+      >
+        {relation.in_anki ? "★" : "☆"}
+      </button>{" "}
+      <a href={noteHash(relation.target_id)}>{title}</a>{" "}
+      {draft === null ? (
+        <button
+          type="button"
+          className="field-value inline"
+          data-edit="description"
+          aria-label={`Edit description for ${title}`}
+          onClick={() => {
+            setDraft(relation.description);
+          }}
+        >
+          {relation.description || "(no description)"}
+        </button>
+      ) : (
+        <input
+          autoFocus
+          aria-label={`Description for ${title}`}
+          value={draft}
+          onChange={(e) => {
+            setDraft(e.target.value);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              void save();
+            } else if (e.key === "Escape") {
+              e.preventDefault();
+              e.stopPropagation();
+              setDraft(null);
+            }
+          }}
+        />
+      )}{" "}
+      <button
+        type="button"
+        aria-label={`Remove relation to ${title}`}
+        onClick={onRemove}
+      >
+        Remove
+      </button>
+    </li>
+  );
+}
+
+interface AddProps {
+  note: Note;
+  notes: Note[];
+  relations: Relation[];
+  inputRef: React.RefObject<HTMLInputElement | null>;
+  onAdd: (
+    target: string,
+    description: string,
+    reverse: string | null,
+  ) => Promise<ApplyOutcome>;
+}
+
+function AddRelation({ note, notes, relations, inputRef, onAdd }: AddProps) {
+  const id = useId();
+  const [target, setTarget] = useState("");
+  const [description, setDescription] = useState("");
+  const [reverse, setReverse] = useState(false);
+  const [reverseText, setReverseText] = useState("");
+  const [problem, setProblem] = useState("");
+  const [notice, setNotice] = useState<string | null>(null);
+  const choices = useMemo(
+    () =>
+      targetChoices(
+        targetOptions(
+          notes,
+          note.guid,
+          relations.filter((r) => r.source_guid === note.guid),
+        ),
+      ),
+    [notes, note.guid, relations],
+  );
+  const chosen = choices.find((c) => c.label === target.trim())?.note;
+
+  const choose = (value: string) => {
+    setTarget(value);
+    setProblem("");
+    const match = choices.find((c) => c.label === value.trim())?.note;
+    const back = match && reverseOf(relations, note.guid, match.guid);
+    setReverseText(back ? back.description : "");
+  };
+
+  const submit = async () => {
+    if (!chosen) {
+      setProblem(
+        choiceProblem(
+          target,
+          notes,
+          note.guid,
+          relations.filter((r) => r.source_guid === note.guid),
+        ),
+      );
+      return;
+    }
+    setNotice(null);
+    const outcome = await onAdd(
+      chosen.guid,
+      description.trim(),
+      reverse && canHaveReverse(note.type) ? reverseText.trim() : null,
+    );
+    if (outcome.ok) {
+      setNotice(addNotice(outcome.result.relations, chosen.guid));
+      setTarget("");
+      setDescription("");
+      setReverse(false);
+      setReverseText("");
+      inputRef.current?.focus();
+    }
+  };
+
+  return (
+    <form
+      aria-label="Add relation"
+      onSubmit={(e) => {
+        e.preventDefault();
+        void submit();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.stopPropagation();
+          e.currentTarget.querySelector("input")?.blur();
+        }
+      }}
+    >
+      <label htmlFor={`${id}-target`}>Add relation to</label>
+      <input
+        id={`${id}-target`}
+        ref={inputRef}
+        data-add-relation
+        list={`${id}-options`}
+        value={target}
+        onChange={(e) => {
+          choose(e.target.value);
+        }}
+      />
+      <datalist id={`${id}-options`}>
+        {choices.map((c) => (
+          <option key={c.note.guid} value={c.label} />
+        ))}
+      </datalist>
+      <label htmlFor={`${id}-description`}>Description</label>
+      <input
+        id={`${id}-description`}
+        value={description}
+        onChange={(e) => {
+          setDescription(e.target.value);
+        }}
+      />
+      {canHaveReverse(note.type) && (
+        <label>
+          <input
+            type="checkbox"
+            checked={reverse}
+            onChange={(e) => {
+              setReverse(e.target.checked);
+            }}
+          />{" "}
+          Also add reverse
+        </label>
+      )}
+      {reverse && canHaveReverse(note.type) && (
+        <>
+          <label htmlFor={`${id}-reverse`}>Reverse description</label>
+          <input
+            id={`${id}-reverse`}
+            value={reverseText}
+            onChange={(e) => {
+              setReverseText(e.target.value);
+            }}
+          />
+        </>
+      )}
+      {problem !== "" && (
+        <div role="alert" className="errors">
+          <p>{problem}</p>
+        </div>
+      )}
+      {notice !== null && <p role="status">{notice}</p>}
+      <button type="submit">Add relation</button>
+    </form>
+  );
+}

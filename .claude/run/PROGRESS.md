@@ -34,6 +34,9 @@
 - 2.2: `/api/snapshot` now documents `SnapshotOut` in OpenAPI (`responses=`), so the client types come from the schema. Optimistic prediction covers update, delete, set/delete relation by guid; create, pictures and `ref` ops wait for the server snapshot. `zustand` 5.0.15 (August 2026).
 - 2.3: the key table lists all keys of design section 7, but only `Ctrl+K`, `/`, `j`, `k`, `1`-`4`, `?` and `Esc` do something now; the rest are wired in 2.4-2.7. The list filter is client-side and searches name, question and text, like `GET /api/notes`. Component tests are left to the Playwright step (2.7). `fuse.js` 7.5.0.
 - 2.4: one field is edited at a time (button -> input/textarea, saved with the version read when editing started, so a concurrent change gives `version_conflict`). Values are trimmed before sending. Tags use a native `datalist` and save at once; `n` shows a create form in the detail pane. Delete uses `force` when incoming relations exist, after a confirm dialog that names their number. The HTML preview is a sandboxed `iframe`. Picture fields wait for 2.6.
+- 2.5: the "In Anki" heading shows slots per target type (`3/5 persons, 1/5 events`), as the limit is per type. The free-slot hint counts only "Other" relations whose target type has a free slot. "Create reverse" sends an empty description; edit it in place afterwards. Relation saves and tag saves share one queue. An open field editor keeps the version from its start, so a relation change meanwhile gives a visible `version_conflict` on save.
+- 2.5: relation errors are kept per operation (row, add form, reverse) and cleared by the next success of the same operation, so parallel saves do not hide each other. A toggle keeps focus on its star.
+- 2.5: verified in headless Chromium against `serve` on a temp copy: palette, `r`, add with reverse, `a` toggle, full-slot error, description edit, remove, create reverse.
 
 ## For review
 
@@ -48,6 +51,8 @@
 - 1.3: TID251 ban on `csv.writer` is deferred to 1.11, so until then nothing enforces `uh.codec.encode` as the only CSV writer.
 
 ## Questions
+
+- 2.5: server messages for relation errors contain the raw GUID (`'Kr=AP_djuP' already has 5 in_anki person relations`); the API could use the note title.
 
 - 1.10: `/api/status` could return the repo path, so an agent can check that the server belongs to its checkout (the skill now only says to pick a port per checkout).
 

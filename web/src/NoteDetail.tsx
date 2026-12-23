@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { ConfirmDelete } from "./ConfirmDelete";
 import { FieldEditor } from "./FieldEditor";
+import { Relations } from "./Relations";
 import { TagEditor } from "./TagEditor";
-import type { ApiErrorItem, Note, Snapshot } from "./lib/api";
+import type { ApiErrorItem, Note, Relation, Snapshot } from "./lib/api";
 import {
   deleteChangeset,
   draftOf,
@@ -22,6 +23,9 @@ interface Props {
   note: Note | null;
   vocabulary: Snapshot["tags"];
   incoming: number;
+  notes: Note[];
+  relations: Relation[];
+  byGuid: Map<string, Note>;
   onDeleted: () => void;
 }
 
@@ -31,7 +35,15 @@ interface Editing {
   version: string;
 }
 
-export function NoteDetail({ note, vocabulary, incoming, onDeleted }: Props) {
+export function NoteDetail({
+  note,
+  vocabulary,
+  incoming,
+  notes,
+  relations,
+  byGuid,
+  onDeleted,
+}: Props) {
   const [editing, setEditing] = useState<Editing | null>(null);
   const [errors, setErrors] = useState<ApiErrorItem[]>([]);
   const [confirming, setConfirming] = useState(false);
@@ -156,6 +168,13 @@ export function NoteDetail({ note, vocabulary, incoming, onDeleted }: Props) {
         vocabulary={vocabulary}
         errors={byField.tags ?? []}
         onChange={(tags) => void saveTags(tags)}
+      />
+      <Relations
+        note={note}
+        notes={notes}
+        relations={relations}
+        byGuid={byGuid}
+        actions={edits}
       />
       <p>
         <button

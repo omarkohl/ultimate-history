@@ -120,3 +120,24 @@ dd {
   list-style: none;
   padding: 0;
 }
+.relations ul {
+  list-style: none;
+  padding: 0;
+}
+.relations li {
+  margin: 0.25rem 0;
+}
+.field-value.inline {
+  display: inline;
+  width: auto;
+}
+.hint {
+  font-style: italic;
+}
+.relations form label {
+  display: block;
+  font-weight: 600;
+}
+.relations form label input[type="checkbox"] {
+  width: auto;
+}

@@ -1,0 +1,239 @@
+import { describe, expect, it } from "vitest";
+import {
+  ApiError,
+  type Changeset,
+  type ChangesetResult,
+  type Note,
+  type Relation,
+  type Snapshot,
+} from "./api";
+import { createEditActions } from "./edit-actions";
+import { createSnapshotStore } from "./store";
+
+function person(guid: string): Note {
+  return {
+    id: `id-${guid}`,
+    guid,
+    type: "person",
+    name: guid.toUpperCase(),
+    known_for: "",
+    summary: "",
+    date_start: "",
+    date_end: "",
+    picture: "",
+    picture_alt: "",
+    question: "",
+    answer: "",
+    text: "",
+    notes: "",
+    source_license: "",
+    tags: [],
+    version: "v0",
+  };
+}
+
+type Failure = ApiError | Error | null;
+
+const event = (guid: string): Note => ({
+  ...person(guid),
+  type: "event",
+  name: guid.toUpperCase(),
+});
+
+function server(initial: Relation[] = [], limit = 5) {
+  let relations = initial;
+  let revision = 0;
+  let failure: Failure = null;
+  const seen: Changeset[] = [];
+  let touched: Relation[] = [];
+  const notes = [...["a", "b", "c"].map(person), event("e")];
+  const typeOf = (guid: string) => notes.find((n) => n.guid === guid)?.type;
+  const put = (
+    s: string,
+    t: string,
+    description: string,
+    inAnki: boolean | null | undefined,
+  ) => {
+    const old = relations.find(
+      (r) => r.source_guid === s && r.target_guid === t,
+    );
+    const used = relations.filter(
+      (r) =>
+        r.source_guid === s &&
+        r.in_anki &&
+        r !== old &&
+        typeOf(r.target_guid) === typeOf(t),
+    ).length;
+    const want = inAnki ?? old?.in_anki ?? used < limit;
+    if (want && used >= limit) {
+      throw new ApiError(422, [
+        { op: 0, field: "in_anki", code: "no_free_slot", message: "full" },
+      ]);
+    }
+    const next = {
+      source_id: `id-${s}`,
+      source_guid: s,
+      source_title: s,
+      target_id: `id-${t}`,
+      target_guid: t,
+      target_title: t,
+      description,
+      in_anki: want,
+    };
+    relations = [...relations.filter((r) => r !== old), next];
+    touched.push(next);
+  };
+  const client = {
+    getSnapshot: () =>
+      Promise.resolve({
+        boot: "b",
+        revision,
+        notes,
+        relations,
+        tags: [],
+      } satisfies Snapshot),
+    subscribe: () => () => undefined,
+    postChangeset: async (cs: Changeset) => {
+      seen.push(cs);
+      touched = [];
+      await new Promise((r) => setTimeout(r, 5));
+      if (failure) {
+        const f = failure;
+        failure = null;
+        throw f;
+      }
+      for (const op of cs.ops) {
+        if (op.op === "delete_relation") {
+          relations = relations.filter(
+            (r) =>
+              r.source_guid !== op.source.guid ||
+              r.target_guid !== op.target.guid,
+          );
+        } else if (op.op === "set_relation") {
+          const s = op.source.guid ?? "";
+          const t = op.target.guid ?? "";
+          put(s, t, op.description, op.in_anki);
+          if (op.reverse_description != null) {
+            put(t, s, op.reverse_description, undefined);
+          }
+        }
+      }
+      revision += 1;
+      return { revision, relations: touched } as unknown as ChangesetResult;
+    },
+  };
+  return {
+    client,
+    seen,
+    relations: () => relations,
+    failWith: (f: Failure) => {
+      failure = f;
+    },
+  };
+}
+
+async function setup(initial: Relation[] = [], limit = 5) {
+  const s = server(initial, limit);
+  const store = createSnapshotStore(s.client);
+  await store.getState().load();
+  return { s, store, actions: createEditActions(store) };
+}
+
+const link = (over: Partial<Relation>): Relation => ({
+  source_id: "id-a",
+  source_guid: "a",
+  source_title: "a",
+  target_id: "id-b",
+  target_guid: "b",
+  target_title: "b",
+  description: "",
+  in_anki: false,
+  ...over,
+});
+
+describe("relation actions", () => {
+  it("adds a relation in Anki when a slot is free", async () => {
+    const { s, actions } = await setup();
+    const outcome = await actions.setRelation("a", "b", "friend", {});
+    expect(outcome.ok).toBe(true);
+    expect(s.relations()).toMatchObject([
+      { description: "friend", in_anki: true },
+    ]);
+  });
+
+  it("toggles twice to the original state when pressed in quick succession", async () => {
+    const { s, actions } = await setup([link({ in_anki: true })]);
+    const first = actions.toggleAnki("a", "b");
+    const second = actions.toggleAnki("a", "b");
+    await Promise.all([first, second]);
+    expect(s.relations()[0]?.in_anki).toBe(true);
+    expect(s.seen).toHaveLength(2);
+  });
+
+  it("shows the server refusal when the Anki slots are full", async () => {
+    const { actions } = await setup([link({ in_anki: false })], 0);
+    const outcome = await actions.toggleAnki("a", "b");
+    expect(outcome.ok).toBe(false);
+    if (!outcome.ok) {
+      expect(outcome.errors.map((e) => e.message)).toEqual(["full"]);
+    }
+  });
+
+  it("returns network failures and conflicts as errors", async () => {
+    const { s, actions } = await setup();
+    s.failWith(new TypeError("Failed to fetch"));
+    const offline = await actions.setRelation("a", "b", "", {});
+    expect(offline.ok).toBe(false);
+    s.failWith(
+      new ApiError(409, [
+        { op: 0, field: "version", code: "version_conflict", message: "stale" },
+      ]),
+    );
+    const conflict = await actions.removeRelation("a", "b");
+    expect(!conflict.ok && conflict.errors[0]?.message).toBe("stale");
+  });
+
+  it("creates the reverse relation with its own description", async () => {
+    const { s, actions } = await setup();
+    await actions.setRelation("a", "b", "fwd", { reverse: "back" });
+    expect(
+      s.relations().map((r) => [r.source_guid, r.target_guid, r.description]),
+    ).toEqual([
+      ["a", "b", "fwd"],
+      ["b", "a", "back"],
+    ]);
+  });
+
+  it("counts Anki slots per target type", async () => {
+    const { s, actions } = await setup([], 1);
+    await actions.setRelation("a", "b", "", {});
+    const event = await actions.setRelation("a", "e", "", {});
+    const person = await actions.setRelation("a", "c", "", {});
+    expect(event.ok && event.result.relations[0]?.in_anki).toBe(true);
+    expect(person.ok && person.result.relations[0]?.in_anki).toBe(false);
+    expect(s.relations().filter((r) => r.in_anki)).toHaveLength(2);
+  });
+
+  it("reports a toggle of a missing relation", async () => {
+    const { actions } = await setup();
+    const outcome = await actions.toggleAnki("a", "c");
+    expect(outcome.ok).toBe(false);
+  });
+
+  it("removes a relation", async () => {
+    const { s, actions } = await setup([link({})]);
+    await actions.removeRelation("a", "b");
+    expect(s.relations()).toEqual([]);
+  });
+
+  it("keeps a failed save from blocking the next one", async () => {
+    const { s, actions } = await setup();
+    s.failWith(new TypeError("down"));
+    const bad = actions.setRelation("a", "b", "x", {});
+    const good = actions.setRelation("a", "c", "y", {});
+    const [one, two] = await Promise.all([bad, good]);
+    expect(one.ok).toBe(false);
+    expect(two.ok).toBe(true);
+    expect(s.relations().map((r) => r.target_guid)).toEqual(["c"]);
+  });
+});

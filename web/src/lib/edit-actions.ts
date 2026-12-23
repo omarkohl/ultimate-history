@@ -1,34 +1,74 @@
 import type { StoreApi } from "zustand/vanilla";
+import type { Changeset } from "./api";
 import type { ApplyOutcome, SnapshotState } from "./store";
 import { draftOf, updateChangeset } from "./editor";
+import {
+  deleteRelationChangeset,
+  setRelationChangeset,
+  toggleAnkiChangeset,
+} from "./relations";
 
-const NOT_FOUND: ApplyOutcome = {
+const failure = (code: string, message: string): ApplyOutcome => ({
   ok: false,
-  errors: [
-    { op: null, field: "", code: "unknown_note", message: "Note not found" },
-  ],
-};
+  errors: [{ op: null, field: "", code, message }],
+});
 
 export function createEditActions(store: StoreApi<SnapshotState>) {
   let chain: Promise<unknown> = Promise.resolve();
 
-  /** Tag saves run one after another, each on the version the last one produced. */
-  function saveTags(
-    guid: string,
-    tags: string[],
-  ): Promise<ApplyOutcome | null> {
-    const run = async (): Promise<ApplyOutcome | null> => {
-      const note = store.getState().byGuid.get(guid);
-      if (!note) {
-        return NOT_FOUND;
-      }
-      const changeset = updateChangeset(note, { ...draftOf(note), tags });
-      return changeset ? store.getState().apply(changeset) : null;
-    };
+  /** Saves run one after another; each reads the state the last one produced. */
+  function enqueue<T>(run: () => Promise<T>): Promise<T> {
     const next = chain.then(run, run);
     chain = next;
     return next;
   }
 
-  return { saveTags };
+  const send = (changeset: Changeset) => store.getState().apply(changeset);
+
+  function saveTags(
+    guid: string,
+    tags: string[],
+  ): Promise<ApplyOutcome | null> {
+    return enqueue(async () => {
+      const note = store.getState().byGuid.get(guid);
+      if (!note) {
+        return failure("unknown_note", "Note not found");
+      }
+      const changeset = updateChangeset(note, { ...draftOf(note), tags });
+      return changeset ? send(changeset) : null;
+    });
+  }
+
+  function setRelation(
+    source: string,
+    target: string,
+    description: string,
+    options: { inAnki?: boolean; reverse?: string },
+  ): Promise<ApplyOutcome> {
+    return enqueue(() =>
+      send(setRelationChangeset(source, target, description, options)),
+    );
+  }
+
+  function toggleAnki(source: string, target: string): Promise<ApplyOutcome> {
+    return enqueue(async () => {
+      const relation = store
+        .getState()
+        .snapshot?.relations.find(
+          (r) => r.source_guid === source && r.target_guid === target,
+        );
+      return relation
+        ? send(toggleAnkiChangeset(relation))
+        : failure("unknown_relation", "Relation not found");
+    });
+  }
+
+  function removeRelation(
+    source: string,
+    target: string,
+  ): Promise<ApplyOutcome> {
+    return enqueue(() => send(deleteRelationChangeset(source, target)));
+  }
+
+  return { saveTags, setRelation, toggleAnki, removeRelation };
 }

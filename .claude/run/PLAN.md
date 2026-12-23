@@ -73,7 +73,7 @@ sync, agent skill, Neo4j removal (see jj log).
 
 ### 2.5 Relations — `feat(web): relations editor with Anki curation`
 
-- [ ] Groups "In Anki (n/5)" / "Other", star + `a` toggle, autocomplete target,
+- [x] Groups "In Anki (n/5)" / "Other", star + `a` toggle, autocomplete target,
       description, reverse toggle, incoming relations with jump and "create reverse",
       free-slot hint.
 

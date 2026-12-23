@@ -351,8 +351,8 @@ v1 features:
 - Command palette (`Ctrl+K`): fuzzy jump to any note, and all actions.
 - List per type with tag/text filter, sorted like the CSV.
 - Detail editor: inline field edit, raw HTML in a textarea with preview.
-- Relations editor: autocomplete target, edit description. Two groups: "In Anki (3/5)"
-  and "Other". A star toggles `in_anki`; drag or `a` key moves between groups.
+- Relations editor: autocomplete target, edit description. Two groups: "In Anki (3/5 persons, 1/5 events)"
+  (the limit is per target type) and "Other". A star toggles `in_anki`; drag or `a` key moves between groups.
   "Also add reverse" toggle with its own description field (prefilled if B→A exists).
   Incoming relations shown with a jump link and a "create reverse" action.
 - Picture: drop a file, choose a file, or paste (`Ctrl+V`) an image on a person.
