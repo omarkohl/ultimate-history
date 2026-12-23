@@ -1,0 +1,83 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #ccc;
+}
+header h1 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+main {
+  display: grid;
+  grid-template-columns: 22rem 1fr 18rem;
+  height: calc(100vh - 3rem);
+}
+main > * {
+  overflow: auto;
+  padding: 0.5rem 1rem;
+  border-right: 1px solid #ddd;
+}
+.note-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+.note-list a {
+  display: block;
+  padding: 0.2rem 0.4rem;
+  color: inherit;
+  text-decoration: none;
+}
+.note-list a[aria-current="true"] {
+  background: #def;
+  font-weight: 600;
+}
+button[aria-pressed="true"] {
+  font-weight: 700;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #0006;
+  display: flex;
+  justify-content: center;
+  padding-top: 10vh;
+}
+.dialog {
+  background: Canvas;
+  color: CanvasText;
+  padding: 1rem;
+  width: min(40rem, 90vw);
+  max-height: 70vh;
+  overflow: auto;
+  align-self: flex-start;
+}
+.dialog input {
+  width: 100%;
+  box-sizing: border-box;
+}
+.dialog ul {
+  list-style: none;
+  padding: 0;
+}
+.dialog li {
+  padding: 0.2rem 0.4rem;
+  cursor: pointer;
+}
+.dialog li[aria-selected="true"] {
+  background: #def;
+  color: #000;
+}
+dt {
+  font-weight: 600;
+}
+dd {
+  margin: 0 0 0.5rem;
+  white-space: pre-wrap;
+}

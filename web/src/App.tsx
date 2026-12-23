@@ -1,12 +1,41 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "zustand";
+import { Help } from "./Help";
+import { useKeymap, useRouteNoteId } from "./hooks";
+import { NoteDetail } from "./NoteDetail";
+import { NoteList } from "./NoteList";
+import { Palette } from "./Palette";
+import type { NoteType } from "./lib/api";
+import { actionNoteType, isAction, type Action } from "./lib/keymap";
+import { filterNotes, stepId } from "./lib/list";
+import { noteHash } from "./lib/route";
+import type { PaletteAction, PaletteEntry } from "./lib/search";
 import { snapshotStore } from "./lib/store";
+
+const TYPES: { type: NoteType; label: string }[] = [
+  { type: "person", label: "Persons" },
+  { type: "event", label: "Events" },
+  { type: "qa", label: "QA" },
+  { type: "cloze", label: "Cloze" },
+];
+
+const PALETTE_ACTIONS: PaletteAction[] = [
+  { id: "help", label: "Show keyboard help" },
+  ...TYPES.map((t) => ({ id: `type-${t.type}`, label: `Show ${t.label}` })),
+];
 
 export function App() {
   const status = useStore(snapshotStore, (s) => s.status);
   const error = useStore(snapshotStore, (s) => s.error);
-  const revision = useStore(snapshotStore, (s) => s.snapshot?.revision);
-  const noteCount = useStore(snapshotStore, (s) => s.snapshot?.notes.length);
+  const snapshot = useStore(snapshotStore, (s) => s.snapshot);
+  const byId = useStore(snapshotStore, (s) => s.byId);
+  const byType = useStore(snapshotStore, (s) => s.byType);
+  const routeId = useRouteNoteId();
+  const [type, setType] = useState<NoteType>("person");
+  const [text, setText] = useState("");
+  const [tag, setTag] = useState("");
+  const [overlay, setOverlay] = useState<"palette" | "help" | null>(null);
+  const filterInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const { load, startLive } = snapshotStore.getState();
@@ -14,9 +43,107 @@ export function App() {
     return startLive();
   }, []);
 
+  const visible = useMemo(
+    () => filterNotes(byType[type], { text, tag }),
+    [byType, type, text, tag],
+  );
+  const current = routeId === null ? null : (byId.get(routeId) ?? null);
+  const [seenId, setSeenId] = useState<string | null>(null);
+  if ((current?.id ?? null) !== seenId) {
+    setSeenId(current?.id ?? null);
+    if (current) {
+      setType(current.type);
+    }
+  }
+  const tags = useMemo(
+    () => [...new Set(byType[type].flatMap((n) => n.tags))].sort(),
+    [byType, type],
+  );
+
+  const go = useCallback((id: string | null) => {
+    if (id !== null) {
+      window.location.hash = noteHash(id);
+    }
+  }, []);
+
+  const run = useCallback(
+    (action: Action): boolean => {
+      if (action === "cancel") {
+        setOverlay(null);
+        if (document.activeElement instanceof HTMLElement) {
+          document.activeElement.blur();
+        }
+        return true;
+      }
+      if (overlay !== null) {
+        return false;
+      }
+      const actionType = actionNoteType(action);
+      if (action === "next" || action === "prev") {
+        go(stepId(visible, routeId, action === "next" ? 1 : -1));
+      } else if (actionType !== null) {
+        setType(actionType);
+      } else if (action === "palette") {
+        setOverlay("palette");
+      } else if (action === "help") {
+        setOverlay("help");
+      } else if (action === "filter") {
+        filterInput.current?.focus();
+      } else {
+        return false;
+      }
+      return true;
+    },
+    [go, overlay, routeId, visible],
+  );
+  useKeymap(run);
+
+  const pick = (entry: PaletteEntry) => {
+    setOverlay(null);
+    if (entry.kind === "note") {
+      const note = byId.get(entry.id);
+      if (note) {
+        setType(note.type);
+        go(note.id);
+      }
+    } else if (isAction(entry.id)) {
+      const picked = actionNoteType(entry.id);
+      if (picked !== null) {
+        setType(picked);
+      } else if (entry.id === "help") {
+        setOverlay("help");
+      }
+    }
+  };
+
   return (
-    <main>
-      <h1>Ultimate History</h1>
+    <div className="app">
+      <header>
+        <h1>Ultimate History</h1>
+        <nav aria-label="Note type">
+          {TYPES.map((t, i) => (
+            <button
+              key={t.type}
+              type="button"
+              aria-pressed={t.type === type}
+              onClick={() => {
+                setType(t.type);
+              }}
+            >
+              {i + 1} {t.label} ({byType[t.type].length})
+            </button>
+          ))}
+        </nav>
+        <span>{snapshot ? `Revision ${String(snapshot.revision)}` : ""}</span>
+        <button
+          type="button"
+          onClick={() => {
+            setOverlay("help");
+          }}
+        >
+          ?
+        </button>
+      </header>
       {error !== null && (
         <p role="alert">
           {error}{" "}
@@ -30,12 +157,60 @@ export function App() {
           </button>
         </p>
       )}
-      {status === "ready" && (
-        <p>
-          Revision {revision}, {noteCount} notes
-        </p>
-      )}
       {(status === "idle" || status === "loading") && <p>Loading...</p>}
-    </main>
+      {status === "ready" && (
+        <main>
+          <section aria-label="List">
+            <input
+              ref={filterInput}
+              aria-label="Filter text"
+              placeholder="Filter (/)"
+              value={text}
+              onChange={(e) => {
+                setText(e.target.value);
+              }}
+            />
+            <input
+              aria-label="Filter tag"
+              placeholder="Tag"
+              list="tags"
+              value={tag}
+              onChange={(e) => {
+                setTag(e.target.value);
+              }}
+            />
+            <datalist id="tags">
+              {tags.map((t) => (
+                <option key={t} value={t} />
+              ))}
+            </datalist>
+            <NoteList notes={visible} currentId={routeId} />
+          </section>
+          <section aria-label="Detail">
+            <NoteDetail note={current} />
+          </section>
+          <aside aria-label="Graph">
+            <p>Graph (coming later)</p>
+          </aside>
+        </main>
+      )}
+      {overlay === "palette" && (
+        <Palette
+          notes={snapshot?.notes ?? []}
+          actions={PALETTE_ACTIONS}
+          onPick={pick}
+          onClose={() => {
+            setOverlay(null);
+          }}
+        />
+      )}
+      {overlay === "help" && (
+        <Help
+          onClose={() => {
+            setOverlay(null);
+          }}
+        />
+      )}
+    </div>
   );
 }

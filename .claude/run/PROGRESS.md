@@ -32,6 +32,7 @@
 - 2.1: `web/test/depcruise.test.ts` proves each dependency-cruiser rule on fixtures in `web/test/fixtures/depcruise/`.
 - 2.1: `ensure_ui_built` (in `uh/app.py`) exits with a hint to use `--no-ui` when `npm` is missing.
 - 2.2: `/api/snapshot` now documents `SnapshotOut` in OpenAPI (`responses=`), so the client types come from the schema. Optimistic prediction covers update, delete, set/delete relation by guid; create, pictures and `ref` ops wait for the server snapshot. `zustand` 5.0.15 (August 2026).
+- 2.3: the key table lists all keys of design section 7, but only `Ctrl+K`, `/`, `j`, `k`, `1`-`4`, `?` and `Esc` do something now; the rest are wired in 2.4-2.7. The list filter is client-side and searches name, question and text, like `GET /api/notes`. Component tests are left to the Playwright step (2.7). `fuse.js` 7.5.0.
 
 ## For review
 

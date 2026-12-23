@@ -62,9 +62,9 @@ sync, agent skill, Neo4j removal (see jj log).
 
 ### 2.3 Navigation — `feat(web): list, palette and keyboard navigation`
 
-- [ ] Layout (list · detail · graph placeholder), hash routes `#/note/<id>`.
-- [ ] `lib/keymap.ts` (table of design §7, `?` help) with Vitest.
-- [ ] List per type, filters, `j`/`k`/`1`–`4`; command palette with fuse.js.
+- [x] Layout (list · detail · graph placeholder), hash routes `#/note/<id>`.
+- [x] `lib/keymap.ts` (table of design §7, `?` help) with Vitest.
+- [x] List per type, filters, `j`/`k`/`1`–`4`; command palette with fuse.js.
 
 ### 2.4 Editor — `feat(web): edit note fields`
 
