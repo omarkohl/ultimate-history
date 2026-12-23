@@ -315,7 +315,7 @@ Agent-oriented properties:
 - **Atomic changesets** with `dry_run`. All validation errors come back at once, each with
   op index, field and reason. An agent can add a person and 6 relations in one call, or
   nothing.
-- **Error responses** use one shape (`{errors: [{op, field, code, message}]}`), so agents
+- **Error responses** use one shape (`{errors: [{op, field, code, message, guid?}]}`, `guid` is the note concerned, `message` names it), so agents
   can fix and retry.
 - **Result** of a changeset: new GUIDs by `ref`, `in_anki` of each relation, new versions,
   and the `inverse` ops (for undo).

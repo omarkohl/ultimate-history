@@ -454,6 +454,8 @@ export interface components {
             code: string;
             /** Message */
             message: string;
+            /** Guid */
+            guid?: string | null;
         };
         /** ErrorsOut */
         ErrorsOut: {

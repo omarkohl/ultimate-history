@@ -160,7 +160,7 @@ def _snippet(note: Note) -> str:
     return plain[:60] + "…" if len(plain) > 60 else plain
 
 
-def _source_label(note: Note) -> str:
+def source_label(note: Note) -> str:
     return _label(note) if note.type in ("person", "event") else _snippet(note)
 
 
@@ -397,7 +397,7 @@ def encode(dataset: Dataset) -> dict[str, bytes]:
         if rel.in_anki:
             continue
         source, target = _ends(rel, dataset)
-        label = _source_label(source)
+        label = source_label(source)
         extra.append(
             (
                 label.lower(),

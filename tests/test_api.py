@@ -576,3 +576,28 @@ def test_serve_shuts_down_with_an_open_event_stream(tmp_path: Path) -> None:
             stream.close()
         if process.poll() is None:
             process.kill()
+
+
+def test_changeset_error_carries_the_guid_of_the_note(client: TestClient) -> None:
+    response = client.post(
+        "/api/changesets",
+        json={
+            "ops": [
+                {
+                    "op": "set_relation",
+                    "source": {"guid": "p1"},
+                    "target": {"guid": "p1"},
+                    "description": "",
+                    "in_anki": True,
+                    "reverse_description": "x",
+                },
+                {
+                    "op": "set_relation",
+                    "source": {"guid": "p1"},
+                    "target": {"guid": "q1"},
+                    "description": "",
+                },
+            ]
+        },
+    )
+    assert [e.get("guid") for e in response.json()["errors"]] == [None, "q1"]

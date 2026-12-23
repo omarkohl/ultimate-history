@@ -81,7 +81,7 @@ Fields: person `name`, `known_for`, `date_start`, `date_end`, `notes`, `source_l
 
 ### Errors
 
-Every error has the shape `{"errors": [{"op": 0, "field": "tags", "code": "...", "message": "..."}]}`; `op` is the index in `ops`. Fix all of them and dry run again.
+Every error has the shape `{"errors": [{"op": 0, "field": "tags", "code": "...", "message": "..."}]}`; `op` is the index in `ops`; `guid` (only when present) is the note the error is about, while `message` names it as `Name (dates)`. Fix all of them and dry run again.
 
 - `422`: validation error (missing Region/Period tag, duplicate name, bad date, bad cloze, 6th `in_anki` relation, ...). Nothing was written. `ambiguous_name`: an undated name with `:`, `–` or a number in parentheses; add the date. `ambiguous_description`: the target has no date and the description has `(1815):`; rephrase it.
 - `409 version_conflict`: the note changed since you read it (the human may edit in the UI). Read the note again, re-apply your change to the new state, retry. Never copy the new version in blindly.

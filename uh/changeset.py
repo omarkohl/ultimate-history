@@ -4,6 +4,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from uh.codec import source_label
 from uh.model import MAX_IN_ANKI, Dataset, Note, NoteType, Relation, note_id
 from uh.validation import IMAGE_EXTENSIONS, extension_of, image_name, validate_data
 
@@ -196,6 +197,7 @@ class ChangeError:
     field: str
     code: str
     message: str
+    guid: str = ""
 
 
 @dataclass(frozen=True)
@@ -236,8 +238,8 @@ class _Run:
         self.errors: list[ChangeError] = []
         self.idx = 0
 
-    def fail(self, field: str, code: str, message: str) -> None:
-        self.errors.append(ChangeError(self.idx, field, code, message))
+    def fail(self, field: str, code: str, message: str, guid: str = "") -> None:
+        self.errors.append(ChangeError(self.idx, field, code, message, guid))
 
     def touch(self, guid: str) -> None:
         self.touched[guid] = self.idx
@@ -380,15 +382,22 @@ class _Run:
             self.fail(fields[0], "self_relation", "note relates to itself")
             return False
         if kind not in ("person", "event"):
-            self.fail(fields[0], "bad_target_type", f"{target!r} is a {kind}")
+            msg = f"{source_label(self.notes[target])} is a {kind}, "
+            self.fail(
+                fields[0],
+                "bad_target_type",
+                msg + "only persons and events can be related",
+                target,
+            )
             return False
         existing = self.rels.get((source, target))
         free = self.free_slots(source, kind, skip=target) > 0
         if in_anki is None:
             in_anki = existing.in_anki if existing else free
         if in_anki and not free:
-            msg = f"{source!r} already has {MAX_IN_ANKI} in_anki {kind} relations"
-            self.fail(fields[1], "no_free_slot", msg)
+            name = source_label(self.notes[source])
+            msg = f"{name} already has {MAX_IN_ANKI} in_anki {kind} relations"
+            self.fail(fields[1], "no_free_slot", msg, source)
             return False
         self.rels[(source, target)] = Relation(source, target, description, in_anki)
         self.set_results.append((source, target))
@@ -507,7 +516,7 @@ def apply(
         known = set(validate_data(dataset))
         for err in found:
             if err not in known:
-                run.fail(err.field, err.code, err.message)
+                run.fail(err.field, err.code, err.message, err.guid)
     if run.errors:
         return Errors(tuple(run.errors))
     media, kept = run.media(final)

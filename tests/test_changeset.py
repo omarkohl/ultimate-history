@@ -608,6 +608,46 @@ def test_deleting_and_renaming_a_person_with_a_picture_are_reversible() -> None:
         assert same(undone.dataset, ds)
 
 
+def test_relation_errors_name_notes_and_keep_the_guid_apart() -> None:
+    targets = [person(f"t{i}", f"T{i}") for i in range(6)]
+    ds = dataset(person("p1", "Test Person A"), qa("q1", "Who?"), *targets)
+    full = ok(
+        ds,
+        *[
+            {
+                "op": "set_relation",
+                "source": g("p1"),
+                "target": g(f"t{i}"),
+                "description": "",
+                "in_anki": True,
+            }
+            for i in range(5)
+        ],
+    ).dataset
+
+    slots = fails(
+        full,
+        {
+            "op": "set_relation",
+            "source": g("p1"),
+            "target": g("t5"),
+            "description": "",
+            "in_anki": True,
+        },
+    ).errors[0]
+    assert slots.message == (
+        "Test Person A (1800–1850) already has 5 in_anki person relations"
+    )
+    assert slots.guid == "p1"
+
+    wrong = fails(
+        full,
+        {"op": "set_relation", "source": g("p1"), "target": g("q1"), "description": ""},
+    ).errors[0]
+    assert wrong.message == "Who? is a qa, only persons and events can be related"
+    assert wrong.guid == "q1"
+
+
 def test_a_change_that_breaks_a_relation_of_another_note_is_refused() -> None:
     ds = dataset(
         person("p1", "Test Person A"),

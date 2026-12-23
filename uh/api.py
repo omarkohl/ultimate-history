@@ -130,6 +130,7 @@ class ErrorOut(BaseModel):
     field: str
     code: str
     message: str
+    guid: str | None = None
 
 
 class ErrorsOut(BaseModel):
@@ -445,7 +446,13 @@ def build_api(store: Store, port: int, ui_dir: Path | None = None) -> FastAPI:
                 409 if any(e.code in CONFLICT_CODES for e in result.errors) else 422
             )
             return JSONResponse(
-                {"errors": [e.__dict__ for e in result.errors]}, status_code=status
+                {
+                    "errors": [
+                        {k: v for k, v in e.__dict__.items() if k != "guid" or v}
+                        for e in result.errors
+                    ]
+                },
+                status_code=status,
             )
         return result_out(result)
 

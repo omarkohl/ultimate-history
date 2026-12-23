@@ -1228,6 +1228,17 @@
           "message": {
             "type": "string",
             "title": "Message"
+          },
+          "guid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guid"
           }
         },
         "type": "object",
