@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Dates can be exact (`18 June 1815`) or have a month (`June 1815`); `c.` marks an estimate
+- Dates can be exact (`18 June 1815`) or have a month (`June 1815`); `c.` marks an estimated year, month or day
 - Date cards remind you that you choose the precision of your answer
 
 ### Development

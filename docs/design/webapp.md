@@ -190,12 +190,14 @@ tag(name PRIMARY KEY, description) -- vocabulary, from src/data/tags.csv
   from the target's *current* name and dates. Renames and date fixes propagate
   automatically. A reference that does not resolve makes the files invalid (§3).
 - Persons and events can be targets. QA and cloze can only be sources.
-- **Dates:** `1815`, `June 1815`, `18 June 1815`, `c. 1760` (estimated, year only), each also with
-  ` BCE` (`c. 1,700,000 BCE`), or empty. Any other format is a validation error. `year_*` = integer, BCE
+- **Dates:** `1815`, `June 1815`, `18 June 1815`, each also with ` BCE`, and
+  with `c. ` if the last part is an estimate (`c. 1760`, `c. June 1815`, `c. 1,700,000 BCE`), or empty. Any other format is a validation error. `year_*` = integer, BCE
   negative. One field holds the best known precision, so Anki needs no new field and learners no
   schema change. How precise an answer must be is the learner's choice; the date cards say so.
   Relation cells use only the years (`Battle of Waterloo (1815)`): shorter, and a more exact date does
-  not change the cells of other notes. "End before start" compares only the precision that both have.
+  not change the cells of other notes. "End before start" compares only the precision that both have,
+  without an estimated day or month. No "A or B" format: one field is one answer, so the less supported
+  date goes into `notes`.
 - **Validation in the domain** (rejects the changeset): max 5 person + 5 event relations
   with `in_anki` (no limit on others),
   no self-relation, target exists and has the right type, ≥1 Region and ≥1 Period tag,

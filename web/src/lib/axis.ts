@@ -13,7 +13,7 @@ const MONTHS = [
   "December",
 ];
 const DATE = new RegExp(
-  `^(?:c\\. |(?:(\\d{1,2}) )?(${MONTHS.join("|")}) )?([1-9]\\d{0,2}(?:,\\d{3})+|[1-9]\\d*)( BCE)?$`,
+  `^(?:c\\. )?(?:(?:(\\d{1,2}) )?(${MONTHS.join("|")}) )?([1-9]\\d{0,2}(?:,\\d{3})+|[1-9]\\d*)( BCE)?$`,
 );
 const EMPTY_YEARS = 150;
 const EMPTY_PX = 84;

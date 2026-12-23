@@ -38,7 +38,7 @@ export function isSingleLine(field: string): boolean {
 
 export function fieldHint(field: string): string | null {
   return field.startsWith("date_")
-    ? "1815, June 1815, 18 June 1815, c. 1760 (estimated) or 44 BCE"
+    ? "1815, June 1815, 18 June 1815 or 44 BCE; c. before an estimate: c. June 1815"
     : null;
 }
 

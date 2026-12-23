@@ -29,6 +29,8 @@ describe("yearOf", () => {
     const june = yearOf("18 June 1815") ?? 0;
     expect(june).toBeGreaterThan(1815.4);
     expect(june).toBeLessThan(1815.5);
+    expect(yearOf("c. 18 June 1815")).toBe(june);
+    expect(yearOf("c. June 1815")).toBe(yearOf("June 1815"));
     expect(yearOf("January 1815")).toBe(1815);
     expect(yearOf("31 December 1815")).toBeLessThan(1816);
     const bce = yearOf("15 March 44 BCE") ?? 0;

@@ -175,11 +175,11 @@ Format: `UH::Theme::<Theme>`
 Dates support, from exact to estimated:
 - Exact: `18 June 1815`; month only: `June 1815`
 - Year: `1815`, `500`
-- Estimated: `c. 1760` (prefix "c. ", year only)
+- Estimated: prefix "c. " on any of these. `c. 1760`; `c. June 1815` (the month is an estimate); `c. 18 June 1815` (the day is an estimate)
 - BCE: `500 BCE`, `15 March 44 BCE`, `c. 1,700,000 BCE`
 - Empty for unknown
 
-Give the most exact date that a reliable source supports, and never more. If sources disagree or only estimate, use the year or `c. `. Use the calendar date that English-language references give; if they give an Old Style and a New Style date, use New Style and write the other one in `notes`. Relations show only the years, so an exact date does not change other notes.
+Give the most exact date that a reliable source supports, and never more. If sources only estimate, use `c. `. **One date or another** (`9 or 10 October 1813`): put the better supported date in the field and the other one in `notes` ("Some sources give 9 October 1813."). If neither is better, use the part on which they agree (`October 1813`), or `c. `. There is no "or" format: a card must have one answer. Use the calendar date that English-language references give; if they give an Old Style and a New Style date, use New Style and write the other one in `notes`. Relations show only the years, so an exact date does not change other notes.
 
 **IMPORTANT: If start and end years are the same, ONLY specify the start year (birth/start), not the end year (death/end).** `1914`/`1914` is wrong; give `date_start` `1914` only. Two exact dates in one year are correct: `26 August 1914`/`30 August 1914`.
 
