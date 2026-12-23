@@ -81,3 +81,42 @@ dd {
   margin: 0 0 0.5rem;
   white-space: pre-wrap;
 }
+.field-value {
+  all: unset;
+  display: block;
+  width: 100%;
+  white-space: pre-wrap;
+  cursor: text;
+}
+.field-value:focus-visible,
+.field-value:hover {
+  outline: 2px solid #48f;
+}
+.field-editor {
+  margin-bottom: 0.75rem;
+}
+.field-editor label {
+  display: block;
+  font-weight: 600;
+}
+.field-editor input,
+.field-editor textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+.preview {
+  width: 100%;
+  height: 6rem;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+.errors {
+  color: #b00020;
+}
+.errors p {
+  margin: 0.2rem 0;
+}
+.tag-editor ul {
+  list-style: none;
+  padding: 0;
+}

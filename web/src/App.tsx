@@ -3,6 +3,7 @@ import { useStore } from "zustand";
 import { Help } from "./Help";
 import { useKeymap, useRouteNoteId } from "./hooks";
 import { NoteDetail } from "./NoteDetail";
+import { NewNote } from "./NewNote";
 import { NoteList } from "./NoteList";
 import { Palette } from "./Palette";
 import type { NoteType } from "./lib/api";
@@ -34,8 +35,10 @@ export function App() {
   const [type, setType] = useState<NoteType>("person");
   const [text, setText] = useState("");
   const [tag, setTag] = useState("");
+  const [creating, setCreating] = useState<NoteType | null>(null);
   const [overlay, setOverlay] = useState<"palette" | "help" | null>(null);
   const filterInput = useRef<HTMLInputElement>(null);
+  const focusListNext = useRef(false);
 
   useEffect(() => {
     const { load, startLive } = snapshotStore.getState();
@@ -51,10 +54,17 @@ export function App() {
   const [seenId, setSeenId] = useState<string | null>(null);
   if ((current?.id ?? null) !== seenId) {
     setSeenId(current?.id ?? null);
+    setCreating(null);
     if (current) {
       setType(current.type);
     }
   }
+  useEffect(() => {
+    if (focusListNext.current && current === null) {
+      focusListNext.current = false;
+      document.querySelector<HTMLElement>(".note-list a")?.focus();
+    }
+  });
   const tags = useMemo(
     () => [...new Set(byType[type].flatMap((n) => n.tags))].sort(),
     [byType, type],
@@ -89,12 +99,21 @@ export function App() {
         setOverlay("help");
       } else if (action === "filter") {
         filterInput.current?.focus();
+      } else if (action === "new-note") {
+        setCreating(type);
+      } else if (action === "edit") {
+        const active = document.activeElement;
+        const target =
+          active instanceof HTMLElement && active.dataset.field
+            ? active
+            : document.querySelector<HTMLElement>("[data-field]");
+        target?.click();
       } else {
         return false;
       }
       return true;
     },
-    [go, overlay, routeId, visible],
+    [go, overlay, routeId, type, visible],
   );
   useKeymap(run);
 
@@ -187,7 +206,42 @@ export function App() {
             <NoteList notes={visible} currentId={routeId} />
           </section>
           <section aria-label="Detail">
-            <NoteDetail note={current} />
+            {creating !== null ? (
+              <NewNote
+                type={creating}
+                vocabulary={snapshot?.tags ?? []}
+                onCreated={(guid) => {
+                  setCreating(null);
+                  const created = snapshotStore.getState().byGuid.get(guid);
+                  if (created) {
+                    setType(created.type);
+                    go(created.id);
+                  }
+                }}
+                onCancel={() => {
+                  setCreating(null);
+                }}
+              />
+            ) : (
+              <NoteDetail
+                key={current?.id}
+                note={current}
+                vocabulary={snapshot?.tags ?? []}
+                incoming={
+                  snapshot?.relations.filter(
+                    (r) => r.target_guid === current?.guid,
+                  ).length ?? 0
+                }
+                onDeleted={() => {
+                  window.location.hash = "#/";
+                  requestAnimationFrame(() => {
+                    document
+                      .querySelector<HTMLElement>(".note-list a")
+                      ?.focus();
+                  });
+                }}
+              />
+            )}
           </section>
           <aside aria-label="Graph">
             <p>Graph (coming later)</p>

@@ -1,38 +1,185 @@
-import type { Note } from "./lib/api";
+import { useEffect, useRef, useState } from "react";
+import { ConfirmDelete } from "./ConfirmDelete";
+import { FieldEditor } from "./FieldEditor";
+import { TagEditor } from "./TagEditor";
+import type { ApiErrorItem, Note, Snapshot } from "./lib/api";
+import {
+  deleteChangeset,
+  draftOf,
+  editFields,
+  fieldLabel,
+  fieldValue,
+  shorten,
+  splitErrors,
+  updateChangeset,
+} from "./lib/editor";
+import { createEditActions } from "./lib/edit-actions";
+import { snapshotStore } from "./lib/store";
 
-const FIELDS = [
-  "known_for",
-  "summary",
-  "date_start",
-  "date_end",
-  "question",
-  "answer",
-  "text",
-  "notes",
-  "source_license",
-] as const;
+const edits = createEditActions(snapshotStore);
 
-export function NoteDetail({ note }: { note: Note | null }) {
+interface Props {
+  note: Note | null;
+  vocabulary: Snapshot["tags"];
+  incoming: number;
+  onDeleted: () => void;
+}
+
+interface Editing {
+  field: string;
+  value: string;
+  version: string;
+}
+
+export function NoteDetail({ note, vocabulary, incoming, onDeleted }: Props) {
+  const [editing, setEditing] = useState<Editing | null>(null);
+  const [errors, setErrors] = useState<ApiErrorItem[]>([]);
+  const [confirming, setConfirming] = useState(false);
+  const returnTo = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (editing === null && returnTo.current !== null) {
+      document
+        .querySelector<HTMLElement>(`[data-field="${returnTo.current}"]`)
+        ?.focus();
+      returnTo.current = null;
+    }
+  }, [editing]);
+
   if (note === null) {
     return <p>Select a note.</p>;
   }
+  const { byField, general } = splitErrors(errors, [
+    ...(editing ? [editing.field] : []),
+    "tags",
+  ]);
+  const title = note.name || note.question || note.text;
+
+  const stopEditing = () => {
+    returnTo.current = editing?.field ?? null;
+    setEditing(null);
+    setErrors([]);
+  };
+
+  const submit = async (changeset: ReturnType<typeof updateChangeset>) => {
+    if (changeset === null) {
+      return true;
+    }
+    const outcome = await snapshotStore.getState().apply(changeset);
+    setErrors(outcome.ok ? [] : outcome.errors);
+    return outcome.ok;
+  };
+
+  const saveField = async () => {
+    if (editing === null) {
+      return;
+    }
+    const draft = draftOf(note);
+    draft.fields[editing.field] = editing.value;
+    if (await submit(updateChangeset(note, draft, editing.version))) {
+      stopEditing();
+    }
+  };
+
+  const saveTags = async (tags: string[]) => {
+    const outcome = await edits.saveTags(note.guid, tags);
+    if (outcome) {
+      setErrors(outcome.ok ? [] : outcome.errors);
+    }
+  };
+
+  const remove = async () => {
+    const outcome = await snapshotStore
+      .getState()
+      .apply(deleteChangeset(note, incoming > 0));
+    if (outcome.ok) {
+      setConfirming(false);
+      onDeleted();
+    } else {
+      setErrors(outcome.errors);
+    }
+  };
+
   return (
     <article>
-      <h2>{note.name || note.question || note.text}</h2>
+      <h2>{title}</h2>
+      {!confirming && general.length > 0 && (
+        <div role="alert" className="errors">
+          {general.map((m, i) => (
+            <p key={i}>{m}</p>
+          ))}
+        </div>
+      )}
       <dl>
-        {FIELDS.filter((f) => note[f] !== "").map((f) => (
-          <div key={f}>
-            <dt>{f}</dt>
-            <dd>{note[f]}</dd>
+        {editFields(note.type).map((field) => (
+          <div key={field}>
+            {editing?.field === field ? (
+              <FieldEditor
+                field={field}
+                value={editing.value}
+                errors={byField[field] ?? []}
+                autoFocus
+                onChange={(value) => {
+                  setEditing({ ...editing, value });
+                }}
+                onSave={() => void saveField()}
+                onCancel={stopEditing}
+              />
+            ) : (
+              <>
+                <dt>{fieldLabel(field)}</dt>
+                <dd>
+                  <button
+                    type="button"
+                    className="field-value"
+                    data-field={field}
+                    aria-label={`Edit ${fieldLabel(field)}: ${shorten(fieldValue(note, field), 40)}`}
+                    onClick={() => {
+                      setErrors([]);
+                      setEditing({
+                        field,
+                        value: fieldValue(note, field),
+                        version: note.version,
+                      });
+                    }}
+                  >
+                    {fieldValue(note, field) || "(empty)"}
+                  </button>
+                </dd>
+              </>
+            )}
           </div>
         ))}
-        {note.tags.length > 0 && (
-          <div>
-            <dt>tags</dt>
-            <dd>{note.tags.join(", ")}</dd>
-          </div>
-        )}
       </dl>
+      <TagEditor
+        tags={note.tags}
+        vocabulary={vocabulary}
+        errors={byField.tags ?? []}
+        onChange={(tags) => void saveTags(tags)}
+      />
+      <p>
+        <button
+          type="button"
+          onClick={() => {
+            setErrors([]);
+            setConfirming(true);
+          }}
+        >
+          Delete note
+        </button>
+      </p>
+      {confirming && (
+        <ConfirmDelete
+          title={title}
+          incoming={incoming}
+          errors={errors.map((e) => e.message)}
+          onConfirm={() => void remove()}
+          onClose={() => {
+            setConfirming(false);
+            setErrors([]);
+          }}
+        />
+      )}
     </article>
   );
 }

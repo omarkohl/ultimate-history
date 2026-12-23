@@ -68,7 +68,7 @@ sync, agent skill, Neo4j removal (see jj log).
 
 ### 2.4 Editor — `feat(web): edit note fields`
 
-- [ ] Inline field edit, HTML textarea + preview, tags with vocabulary autocomplete,
+- [x] Inline field edit, HTML textarea + preview, tags with vocabulary autocomplete,
       `n` new note, delete with confirm. Inline server errors.
 
 ### 2.5 Relations — `feat(web): relations editor with Anki curation`
@@ -86,7 +86,9 @@ sync, agent skill, Neo4j removal (see jj log).
 - [ ] Sync (`Ctrl+S`), Import Anki edits, status bar (file errors, last validation).
 - [ ] Playwright (own CI job, `main.py test-e2e`, part of `check`): server on a temp copy;
       open a note via the palette, edit a field, see it in the file. Semantic locators
-      only, navigation by clicks/keys, no URLs with ids.
+      only, navigation by clicks/keys, no URLs with ids. Also cover the editor in a browser:
+      a stale save shows the conflict inside the open editor, two quick tag adds keep both,
+      the delete dialog traps Tab and ignores global keys, focus goes to the list after a delete.
 - [ ] Check the speed budget (design §7) on real data.
 
 ---

@@ -1,0 +1,201 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import type { Note, NoteType } from "./api";
+import {
+  availableTags,
+  createChangeset,
+  deleteChangeset,
+  draftOf,
+  editFields,
+  emptyDraft,
+  errorsByField,
+  fieldLabel,
+  shorten,
+  splitErrors,
+  updateChangeset,
+} from "./editor";
+
+function note(over: Partial<Note> = {}): Note {
+  return {
+    id: "id-a",
+    guid: "a",
+    type: "person",
+    name: "Ada",
+    known_for: "Maths",
+    summary: "",
+    date_start: "1815",
+    date_end: "1852",
+    picture: "",
+    picture_alt: "",
+    question: "",
+    answer: "",
+    text: "",
+    notes: "",
+    source_license: "",
+    tags: ["UH::Region::Europe"],
+    version: "v1",
+    ...over,
+  };
+}
+
+describe("editFields", () => {
+  it("lists the fields of each type, then the common ones", () => {
+    expect(editFields("person")).toEqual([
+      "name",
+      "known_for",
+      "date_start",
+      "date_end",
+      "notes",
+      "source_license",
+    ]);
+    expect(editFields("cloze")).toEqual(["text", "notes", "source_license"]);
+  });
+
+  it("labels fields for people", () => {
+    expect(fieldLabel("known_for")).toBe("Known for");
+  });
+});
+
+describe("updateChangeset", () => {
+  it("sends only changed fields with the version", () => {
+    const draft = { ...draftOf(note()), fields: { ...draftOf(note()).fields } };
+    draft.fields.known_for = "Poetry";
+    expect(updateChangeset(note(), draft)).toEqual({
+      actor: "local",
+      dry_run: false,
+      ops: [
+        {
+          op: "update_note",
+          note: { guid: "a" },
+          version: "v1",
+          fields: { known_for: "Poetry" },
+        },
+      ],
+    });
+  });
+
+  it("sends the full tag list only when tags changed", () => {
+    const draft = draftOf(note());
+    draft.tags = [...draft.tags, "UH::Period::19th_Century"];
+    const op = updateChangeset(note(), draft)?.ops[0];
+    expect(op).toMatchObject({
+      tags: ["UH::Region::Europe", "UH::Period::19th_Century"],
+      fields: {},
+    });
+  });
+
+  it("trims whitespace and returns null without changes", () => {
+    const draft = draftOf(note());
+    draft.fields.name = "  Ada ";
+    expect(updateChangeset(note(), draft)).toBeNull();
+  });
+
+  it("uses a given base version", () => {
+    const draft = draftOf(note());
+    draft.fields.name = "Bob";
+    const op = updateChangeset(note(), draft, "old")?.ops[0];
+    expect(op).toMatchObject({ version: "old" });
+  });
+});
+
+describe("createChangeset", () => {
+  it("creates a note with trimmed non-empty fields", () => {
+    const draft = emptyDraft("event");
+    draft.fields.name = " Battle ";
+    draft.fields.summary = "";
+    draft.tags = ["UH::Region::Europe"];
+    expect(createChangeset("event", draft, "new1").ops).toEqual([
+      {
+        op: "create_note",
+        ref: "new1",
+        type: "event",
+        fields: { name: "Battle" },
+        tags: ["UH::Region::Europe"],
+      },
+    ]);
+  });
+
+  it("starts with every editable field empty", () => {
+    expect(Object.keys(emptyDraft("qa").fields)).toEqual(editFields("qa"));
+  });
+});
+
+describe("deleteChangeset", () => {
+  it("passes the version and force", () => {
+    expect(deleteChangeset(note(), true).ops).toEqual([
+      { op: "delete_note", note: { guid: "a" }, version: "v1", force: true },
+    ]);
+  });
+});
+
+describe("errorsByField", () => {
+  it("groups messages by field and drops the fields. prefix", () => {
+    const grouped = errorsByField([
+      { op: 0, field: "fields.name", code: "x", message: "m1" },
+      { op: 0, field: "name", code: "x", message: "m2" },
+      { op: 0, field: "tags", code: "x", message: "m3" },
+      { op: null, field: "", code: "network", message: "m4" },
+    ]);
+    expect(grouped).toEqual({
+      name: ["m1", "m2"],
+      tags: ["m3"],
+      "": ["m4"],
+    });
+  });
+});
+
+describe("availableTags", () => {
+  const vocab = [
+    { name: "UH::Region::Europe", description: "" },
+    { name: "UH::Region::Asia", description: "" },
+  ];
+  it("leaves out chosen tags", () => {
+    expect(availableTags(vocab, ["UH::Region::Asia"])).toEqual([
+      "UH::Region::Europe",
+    ]);
+  });
+});
+
+describe("splitErrors", () => {
+  const errs = [
+    { op: 0, field: "fields.name", code: "x", message: "on name" },
+    { op: 0, field: "version", code: "version_conflict", message: "changed" },
+    { op: null, field: "", code: "network", message: "offline" },
+    { op: 0, field: "tags", code: "x", message: "on tags" },
+  ];
+  it("keeps messages of shown fields and returns the rest as general", () => {
+    expect(splitErrors(errs, ["name", "tags"])).toEqual({
+      byField: { name: ["on name"], tags: ["on tags"] },
+      general: ["changed", "offline"],
+    });
+  });
+});
+
+describe("shorten", () => {
+  it("cuts long text with an ellipsis", () => {
+    expect(shorten("abcdef", 4)).toBe("abc…");
+    expect(shorten("abc", 4)).toBe("abc");
+  });
+});
+
+describe("field table", () => {
+  it("matches FIELDS in uh/changeset.py", () => {
+    const source = readFileSync(
+      new URL("../../../uh/changeset.py", import.meta.url),
+      "utf8",
+    );
+    const block = /^FIELDS[^=]*= \{([^}]*)\}/m.exec(source)?.[1] ?? "";
+    const common = /^COMMON_FIELDS = \(([^)]*)\)/m.exec(source)?.[1] ?? "";
+    const names = (s: string) =>
+      [...s.matchAll(/"(\w+)"/g)].map((m) => m[1] ?? "");
+    const expected: Record<string, string[]> = Object.fromEntries(
+      [...block.matchAll(/"(\w+)": \(([^)]*)\)/g)].map(
+        (m) => [m[1] ?? "", [...names(m[2] ?? ""), ...names(common)]] as const,
+      ),
+    );
+    expect(Object.keys(expected)).toHaveLength(4);
+    for (const [type, fields] of Object.entries(expected)) {
+      expect(editFields(type as NoteType)).toEqual(fields);
+    }
+  });
+});

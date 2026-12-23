@@ -58,7 +58,12 @@ Fetch errors set `error` (shown with a retry button in `App.tsx`).
 
 Logic stays in `src/lib` (tested): `keymap.ts` (the key table of design section 7, `?` help;
 `resolveKey` ignores plain keys while typing), `list.ts` (filter, `j`/`k` step), `route.ts`
-(`#/note/<id>`), `search.ts` (fuse.js for the `Ctrl+K` palette). Components are thin.
+(`#/note/<id>`), `search.ts` (fuse.js for the `Ctrl+K` palette), `editor.ts` (editable fields per type,
+changeset builders, error grouping). Components are thin.
+
+Editing: a field is a button (`e`/`Enter` opens it, `Ctrl+Enter` saves, `Esc` cancels); text fields
+show a sandboxed HTML preview. Values are trimmed. Tags save at once; `n` opens the new-note form.
+Server errors show next to their field.
 
 In `web/`: `npm run check` (prettier, eslint `strictTypeChecked` with zero warnings, tsc,
 dependency-cruiser, vitest with 90 % coverage on `src/lib/**`), `npm run fix`. Dependency
