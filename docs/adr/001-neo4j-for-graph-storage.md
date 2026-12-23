@@ -1,6 +1,6 @@
 # ADR 001: Neo4j for Graph Storage
 
-* **Status:** Accepted
+* **Status:** Superseded by [ADR 002](002-local-webapp-csv-write-through.md)
 * **Date:** 2025-01
 * **Decision effort:** ~5 hours of reading and experimenting (not thorough)
 
