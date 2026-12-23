@@ -199,3 +199,67 @@ def test_commit_hook_blocks_commit_when_check_fails(
 @pytest.mark.parametrize("command", ["jj log", "jj new", "git status", "git log"])
 def test_commit_hook_ignores_other_commands(tmp_path: Path, command: str) -> None:
     assert run_commit_hook(tmp_path, command) == 0
+
+
+def target_run_by_commit_hook(
+    tmp_path: Path, command: str, changed_files: list[str] | None
+) -> str:
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    fake_jj = bin_dir / "jj"
+    changed = tmp_path / "changed.txt"
+    if changed_files is not None:
+        changed.write_text("".join(f"{name}\n" for name in changed_files))
+    fake_jj.write_text(f"#!/bin/sh\ncat {changed}\n")
+    fake_jj.chmod(0o755)
+    (tmp_path / "main.py").write_text(
+        "import pathlib, sys\n"
+        f"pathlib.Path({str(tmp_path / 'ran')!r}).write_text(sys.argv[1])\n"
+    )
+    subprocess.run(
+        [ROOT / ".claude" / "hooks" / "check-before-commit.sh"],
+        input=json.dumps({"tool_input": {"command": command}}),
+        env={
+            **os.environ,
+            "CLAUDE_PROJECT_DIR": str(tmp_path),
+            "PATH": f"{bin_dir}:{os.environ['PATH']}",
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return (tmp_path / "ran").read_text()
+
+
+def test_commit_hook_runs_only_validate_for_data_only_commit(tmp_path: Path) -> None:
+    ran = target_run_by_commit_hook(
+        tmp_path, "jj commit -m x", ["src/data/person.csv", "src/media/uh_a.jpg"]
+    )
+
+    assert ran == "validate"
+
+
+@pytest.mark.parametrize(
+    "changed_files",
+    [
+        ["src/data/person.csv", "src/uh/cli.py"],
+        ["src/data2/person.csv"],
+        ["docs/development.md"],
+        [],
+        None,
+    ],
+)
+def test_commit_hook_runs_full_check_unless_commit_is_data_only(
+    tmp_path: Path, changed_files: list[str] | None
+) -> None:
+    ran = target_run_by_commit_hook(tmp_path, "jj commit -m x", changed_files)
+
+    assert ran == "check"
+
+
+def test_commit_hook_runs_full_check_for_squash_even_if_data_only(
+    tmp_path: Path,
+) -> None:
+    ran = target_run_by_commit_hook(tmp_path, "jj squash", ["src/data/person.csv"])
+
+    assert ran == "check"

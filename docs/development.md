@@ -118,7 +118,8 @@ uv run main.py format-check  # or: format, lint, typecheck, test, validate, web,
 
 CI runs each target as its own job. A Claude Code hook
 (`.claude/hooks/check-before-commit.sh`) runs `check` before `git commit`, `jj commit` and
-`jj squash`.
+`jj squash`. For a `jj commit` that changes only `src/data/` and `src/media/` it runs
+only `validate`.
 
 Run one test (E2E: see above):
 
