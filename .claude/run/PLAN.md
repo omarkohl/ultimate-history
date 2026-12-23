@@ -1,37 +1,23 @@
-# Implementation Plan: Local Web App
+# Run plan: local web app
 
-Plan for [Design: Replace Neo4j with a Local Web App](webapp.md) ([ADR 002](../adr/002-local-webapp-csv-write-through.md)).
-The design doc holds the decisions; this file holds the steps. If they disagree, the
-design doc wins. Stop and ask the user before you change a decision.
+Goal: replace Neo4j with a local web app, as in [the design](../../docs/design/webapp.md)
+([ADR 002](../../docs/adr/002-local-webapp-csv-write-through.md)). The design doc holds the
+decisions; this file holds the steps. If they disagree, the design doc wins. A step that needs a
+change of a design decision goes under `## Blocked`.
 
-## How to use this plan
+Read first: `.claude/AUTONOMOUS-RUNS.md`, `docs/development.md`. Per step: only the design sections
+(§n) it names. Read the full design doc only if the step is not clear without it.
 
-1. Read *Rules for agents* (below).
-2. Do the first task that is not done. Do not read other tasks.
-3. Read only the design doc sections that the task names (§n). Read the full design doc
-   only if the task is not clear without it.
-4. When the last task of a phase is done, replace the phase's tasks with one line:
-   `Done: <summary> (see jj log)`. Do this in the commit of that last task.
+## Settled
 
-## Rules for agents
-
-The permanent rules go into `.claude/CLAUDE.md` in task 0.3; follow them. In addition, for
-this plan:
-
-- Do the tasks in order. One task = one `jj` commit. Tick the task's boxes in this file in
-  the same commit.
-- A task that adds a module adds it to the layer table of the architecture test (design
-  §4) in the same commit.
-- Docs that describe changed behavior (`docs/development.md`, the skill, the design doc)
-  change in the same commit.
-- **Historical data:** tests use the real `src/data/` read-only (golden test) or small
-  fixtures with obviously fake content (`Test Person A`). Never add or change real
-  historical content as part of this plan.
+- The permanent rules are in `.claude/CLAUDE.md`.
+- A step that adds a module adds it to the layer table of the architecture test (design §4) in the
+  same commit.
+- Tests use the real `src/data/` read-only (golden test) or small fixtures with obviously fake
+  content (`Test Person A`). Never add or change real historical content in this run.
 - Tests that write files use a temp dir. No test writes to the repo.
-- Keep code small and plain. No speculative features, no interfaces with one
-  implementation. Match the names in the design doc.
-
----
+- Keep code small and plain. No speculative features, no interfaces with one implementation. Match
+  the names in the design doc.
 
 ## Phase 0: Guardrails
 
@@ -238,3 +224,10 @@ Done: strict ruff/mypy/pytest, `main.py check`, CI, commit hook, agent rules in
 - [ ] 4.1 Prototype time-axis view with real data in React Flow and Cytoscape.js
       (design §7.1). Show both to the user; record the decision in the design doc.
 - [ ] 4.2 Plan the explore view tasks here after the decision.
+
+---
+
+## Finish
+
+- [ ] F **Finish**: summary and the "For review" list in PROGRESS.md, then delete `.claude/run/` in
+      its own commit.

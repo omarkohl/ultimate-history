@@ -2,10 +2,30 @@
   "permissions": {
     "allow": [
       "Skill(entity-manager)",
-      "Skill(entity-manager:*)"
+      "Skill(entity-manager:*)",
+      "Bash(uv run main.py *)",
+      "Bash(uv run pytest *)",
+      "Bash(uv run ruff *)",
+      "Bash(uv run mypy *)",
+      "Bash(jj st *)",
+      "Bash(jj status *)",
+      "Bash(jj log *)",
+      "Bash(jj show *)",
+      "Bash(jj diff *)"
     ]
   },
   "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session-start.sh"
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Bash",
@@ -13,6 +33,31 @@
           {
             "type": "command",
             "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-before-commit.sh"
+          },
+          {
+            "type": "command",
+            "command": "uv run --no-project \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/guard-bash.py"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-project \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/format-file.py"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-project \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/stop-continue.py"
           }
         ]
       }

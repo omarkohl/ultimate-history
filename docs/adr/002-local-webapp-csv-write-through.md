@@ -3,8 +3,7 @@
 * **Status:** Accepted
 * **Date:** 2026-10
 * **Supersedes:** [ADR 001](001-neo4j-for-graph-storage.md)
-* **Details:** [Design: Replace Neo4j with a Local Web App](../design/webapp.md),
-  [Implementation plan](../design/webapp-plan.md)
+* **Details:** [Design: Replace Neo4j with a Local Web App](../design/webapp.md)
 
 ## Context
 

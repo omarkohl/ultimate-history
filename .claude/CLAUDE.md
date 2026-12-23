@@ -4,7 +4,8 @@ Anki deck for learning human history, collaboratively edited.
 
 ## Index
 
-- Design: [docs/design/webapp.md](../docs/design/webapp.md), plan: [docs/design/webapp-plan.md](../docs/design/webapp-plan.md)
+- Design: [docs/design/webapp.md](../docs/design/webapp.md)
+- Autonomous multi-step runs: read [AUTONOMOUS-RUNS.md](AUTONOMOUS-RUNS.md) first; plan in `.claude/run/PLAN.md`
 - Decisions: [docs/adr/](../docs/adr/)
 - Checks, running one test, workflow: [docs/development.md](../docs/development.md)
 

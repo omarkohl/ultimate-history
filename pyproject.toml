@@ -33,7 +33,7 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 
 [tool.mypy]
 strict = true
-files = ["uh", "tests", "main.py"]
+files = ["uh", "tests", "main.py", ".claude/hooks"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

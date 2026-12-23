@@ -3,7 +3,6 @@
 * **Status:** Accepted ([ADR 002](../adr/002-local-webapp-csv-write-through.md))
 * **Date:** 2026-10-20
 * **Supersedes:** [ADR 001](../adr/001-neo4j-for-graph-storage.md)
-* **Implementation:** [plan with checklist](webapp-plan.md)
 
 ## 1. Goals
 
@@ -475,7 +474,7 @@ hosting starts.
 4. **Explore view** (§7.1).
 
 Each phase is usable alone. Phase 1 removes the main friction.
-Step-by-step tasks: [webapp-plan.md](webapp-plan.md).
+Step-by-step tasks: `.claude/run/PLAN.md` while the run lasts, then `jj log`.
 
 ## 11. Testing
 
