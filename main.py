@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -8,6 +9,7 @@ from uh.app import serve as serve_app
 from uh.cli import sync_command, validate_command
 
 COMMANDS = {
+    "commit-messages": "uv run python -m tools.commit_messages",
     "format": "uv run ruff format",
     "format-check": "uv run ruff format --check",
     "lint": "uv run ruff check",
@@ -18,6 +20,7 @@ COMMANDS = {
     "test-e2e": "uv run python -m tools.e2e",
 }
 CHECK_ORDER = [
+    "commit-messages",
     "format-check",
     "lint",
     "typecheck",
@@ -103,6 +106,8 @@ def main() -> None:
         print("  anki-to-source      Import Anki changes back to source")
         print("  validate            Validate references in CSV files")
         print("                      Use --auto-fix to automatically apply fixes")
+        print("  commit-messages     Check commit messages")
+        print("                      Use [<git range>], default: not on origin/main")
         print("  format, format-check, lint, typecheck, test, web, test-e2e")
         print("                      Single checks")
         print("  serve               Start the local web app and API (127.0.0.1)")
@@ -132,7 +137,7 @@ def main() -> None:
     }
 
     if command in COMMANDS and command != "validate":
-        run(COMMANDS[command])
+        run(f"{COMMANDS[command]} {shlex.join(sys.argv[2:])}")
         return
 
     if command not in commands:

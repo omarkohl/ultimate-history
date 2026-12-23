@@ -78,6 +78,8 @@ Exceptions: pure styling, refactors already covered by tests.
 
 ## Commits and docs
 
+- Conventional commits: subject at most 72 characters, body lines at most 80. After a commit
+  run `uv run main.py commit-messages`.
 - Self-review the diff (`jj diff`) before you report done.
 - Never push without explicit permission, each time.
 - Docs, ADRs and the skill change in the same commit as the behavior they describe.

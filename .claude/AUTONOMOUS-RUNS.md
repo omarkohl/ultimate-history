@@ -39,7 +39,8 @@ check (see `CLAUDE.md`).
 
 ## Commits
 
-- Use `jj`. Conventional commits, short, focus on **why**.
+- Use `jj`. Conventional commits, short, focus on **why**. Subject at most 72 characters, body
+  lines at most 80; check with `uv run main.py commit-messages`.
 - Review the diff with `jj diff` before you report done.
 - Never push, open PRs or merge. The guard hook enforces this. Ask the user.
 

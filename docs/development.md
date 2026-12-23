@@ -146,7 +146,10 @@ with clicks and keys (palette, never URLs with ids) and find elements by role, l
 uv run main.py check         # all checks, stops at the first failure
 uv run main.py fix           # format + lint fix
 uv run main.py format-check  # or: format, lint, typecheck, test, validate, web, test-e2e
+uv run main.py commit-messages  # or with a git range: HEAD~3..HEAD
 ```
+
+`make` lists the same commands as short targets (`make check`, `make test ARGS="-k name"`).
 
 CI runs each target as its own job. A Claude Code hook
 (`.claude/hooks/check-before-commit.sh`) runs `check` before `git commit`, `jj commit` and
@@ -163,6 +166,12 @@ uv run pytest -k name
 
 Suppressions are per line, with a reason in the same comment (no `# ruff: noqa`, `# mypy:`):
 `# noqa: E501  # reason`, `# type: ignore[code]  # reason`.
+
+Commit messages (`tools/commit_messages.py`, also a CI job): `<type>(<scope>): <text>` with at
+most 72 characters, the scope is optional; then an empty line and a body with at most 80
+characters per line. One long word (a URL) may be longer. Types: build, chore, ci, data, docs,
+feat, fix, perf, refactor, revert, style, test. Merges and Dependabot commits are not checked.
+`check` looks at the commits that are not on `origin/main`; correct one with `jj describe <id>`.
 
 ## Releasing a New Version
 
