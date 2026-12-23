@@ -1509,8 +1509,16 @@ main > .explore {
 .tl-edges .is-important {
   stroke: var(--accent);
 }
-.tl-edges .one-way {
-  stroke-dasharray: 5 4;
+.tl-edges .one-way circle {
+  fill: var(--surface);
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+}
+.tl-edges .one-way path {
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Responsive */

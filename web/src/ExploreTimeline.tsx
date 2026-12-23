@@ -45,6 +45,7 @@ const DENSITY_PX = 26;
 const MAX_LABEL = 230;
 const ZOOM_STEP = 1.4;
 const DRAG_PX = 4;
+const BADGE = 8.5;
 
 const labelWidth = (item: TimelineItem) =>
   Math.min(item.name.length * 7 + 18, MAX_LABEL);
@@ -212,23 +213,41 @@ function Edges({ source, items, related, tops, scale }: EdgeProps) {
     y: (tops.get(i.guid) ?? 0) + ROW / 2 - 2,
   });
   const a = point(source);
+  const edges = [...related.values()].flatMap((link) => {
+    const item = items.get(link.guid);
+    if (!item) {
+      return [];
+    }
+    const b = point(item);
+    const end = link.oneWay === null ? b.x : b.x - BADGE;
+    const away = b.y === a.y ? (b.x < a.x ? 180 : 0) : b.y < a.y ? -90 : 90;
+    return [{ link, x: end, y: b.y, away }];
+  });
   return (
     <svg className="tl-edges" aria-hidden="true">
-      {[...related.values()].flatMap((link) => {
-        const item = items.get(link.guid);
-        if (!item) {
-          return [];
-        }
-        const b = point(item);
-        const mid = (a.y + b.y) / 2;
-        return [
+      {edges.map(({ link, x, y }) => {
+        const mid = (a.y + y) / 2;
+        return (
           <path
             key={link.guid}
-            className={`${link.important ? "is-important" : ""} ${link.oneWay ? "one-way" : ""}`}
-            d={`M${String(a.x)} ${String(a.y)} C${String(a.x)} ${String(mid)} ${String(b.x)} ${String(mid)} ${String(b.x)} ${String(b.y)}`}
-          />,
-        ];
+            className={link.important ? "is-important" : undefined}
+            d={`M${String(a.x)} ${String(a.y)} C${String(a.x)} ${String(mid)} ${String(x)} ${String(mid)} ${String(x)} ${String(y)}`}
+          />
+        );
       })}
+      {edges.map(
+        ({ link, x, y, away }) =>
+          link.oneWay !== null && (
+            <g
+              key={link.guid}
+              className="one-way"
+              transform={`translate(${String(x)} ${String(y)}) rotate(${String(link.oneWay === "out" ? away : away + 180)})`}
+            >
+              <circle r={BADGE} />
+              <path d="M-4 0H4M0.5 -3.5 4 0 0.5 3.5" />
+            </g>
+          ),
+      )}
     </svg>
   );
 }

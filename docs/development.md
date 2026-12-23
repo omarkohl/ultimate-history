@@ -107,7 +107,8 @@ years without notes gets a fixed width. `lib/timeline.ts` packs the rows. Only C
 (`--k`) computes the item positions, so a zoom step does not render the items again. Keys there:
 arrows, `Home`, `End`, `+`, `-`, `0` (all years, or the selected period), `Enter` (editor); `Ctrl`+wheel zooms, drag pans.
 A click on a bar of the time bar or a drag over it selects a period (again: all years); notes that were there for a
-part of it stay.
+part of it stay. The active note has lines to its relations; an arrow in a circle marks a one-way relation, as in the
+neighborhood graph.
 
 Undo (`u`): the store keeps a stack of the `inverse` changesets of successful changes (edits,
 relations, pictures; not dry runs or undo itself). `u` waits for pending saves, then sends the

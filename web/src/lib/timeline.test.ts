@@ -69,7 +69,7 @@ describe("buildTimeline", () => {
     expect(t.items[0]?.text).toBe("x & y");
   });
 
-  it("links related items once and marks a missing direction", () => {
+  it("links related items once and gives a one-way link its direction", () => {
     const t = buildTimeline(
       [
         makeNote("a"),
@@ -86,11 +86,11 @@ describe("buildTimeline", () => {
       ],
     );
     expect(t.links.get("a")).toEqual([
-      { guid: "b", important: true, oneWay: false },
-      { guid: "c", important: false, oneWay: true },
+      { guid: "b", important: true, oneWay: null },
+      { guid: "c", important: false, oneWay: "in" },
     ]);
     expect(t.links.get("c")).toEqual([
-      { guid: "a", important: false, oneWay: true },
+      { guid: "a", important: false, oneWay: "out" },
     ]);
     expect(t.links.get("d")).toBeUndefined();
   });

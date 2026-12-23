@@ -32,7 +32,8 @@ export interface TimelineItem {
 export interface Link {
   guid: string;
   important: boolean;
-  oneWay: boolean;
+  /** The only direction there is; null when both notes have the relation. */
+  oneWay: "out" | "in" | null;
 }
 
 export interface Timeline {
@@ -78,13 +79,13 @@ function buildLinks(
     add(r.source_guid, {
       guid: r.target_guid,
       important: r.important || back?.important === true,
-      oneWay: !back,
+      oneWay: back ? null : "out",
     });
     if (!back) {
       add(r.target_guid, {
         guid: r.source_guid,
         important: r.important,
-        oneWay: true,
+        oneWay: "in",
       });
     }
   }
