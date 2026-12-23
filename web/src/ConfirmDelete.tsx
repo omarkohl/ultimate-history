@@ -1,3 +1,4 @@
+import { Errors } from "./Errors";
 import { useDialogFocus } from "./hooks";
 import { cycleIndex } from "./lib/focus";
 
@@ -49,13 +50,7 @@ export function ConfirmDelete({
           {incoming > 0 &&
             ` ${String(incoming)} relation(s) from other notes to it are deleted too.`}
         </p>
-        {errors.length > 0 && (
-          <div role="alert" className="errors">
-            {errors.map((m, i) => (
-              <p key={i}>{m}</p>
-            ))}
-          </div>
-        )}
+        <Errors messages={errors} />
         <button type="button" onClick={onConfirm}>
           Delete
         </button>{" "}

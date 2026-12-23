@@ -8,6 +8,7 @@ import {
 } from "react";
 import { useStore } from "zustand";
 import { Account } from "./Account";
+import { AnkiActions } from "./AnkiActions";
 import { FilterBox } from "./FilterBox";
 import { chipsOf, FilterStatus } from "./FilterStatus";
 import { Graph } from "./Graph";
@@ -72,7 +73,6 @@ export function App() {
   const byType = useStore(snapshotStore, (s) => s.byType);
   const session = useStore(sessionStore, (s) => s.session);
   const canEdit = session?.can_edit === true;
-  const running = useStore(statusStore, (s) => s.running);
   const routeId = useRouteNoteId();
   const exploring = useExploring();
   const listWidth = useStore(panelStore, (s) => s.list);
@@ -335,28 +335,7 @@ export function App() {
         <span>
           {snapshot && canEdit ? `Revision ${String(snapshot.revision)}` : ""}
         </span>
-        {allowed("sync") && (
-          <>
-            <button
-              type="button"
-              aria-disabled={running !== null}
-              onClick={() => {
-                void statusStore.getState().run("sync");
-              }}
-            >
-              Sync
-            </button>
-            <button
-              type="button"
-              aria-disabled={running !== null}
-              onClick={() => {
-                void statusStore.getState().run("import-anki");
-              }}
-            >
-              Import Anki edits
-            </button>
-          </>
-        )}
+        {allowed("sync") && <AnkiActions />}
         {session?.hosted && <Account session={session} />}
         <button
           type="button"

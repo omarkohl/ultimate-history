@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { Errors } from "./Errors";
 import type { Snapshot } from "./lib/api";
 import { availableTags } from "./lib/editor";
 
@@ -74,13 +75,7 @@ export function TagEditor({ tags, vocabulary, errors, onChange }: Props) {
           <option key={o} value={o} />
         ))}
       </datalist>
-      {messages.length > 0 && (
-        <div id={`${id}-errors`} role="alert" className="errors">
-          {messages.map((m, i) => (
-            <p key={i}>{m}</p>
-          ))}
-        </div>
-      )}
+      <Errors id={`${id}-errors`} messages={messages} />
     </div>
   );
 }

@@ -106,6 +106,8 @@ describe("status store", () => {
     await store.getState().run("import-anki");
     expect(store.getState().failure).toBe("Import failed: brain-brew failed");
     expect(store.getState().outcome).toBeNull();
+    store.getState().dismiss();
+    expect(store.getState().failure).toBeNull();
   });
 
   it("ignores a second run while one is running", async () => {

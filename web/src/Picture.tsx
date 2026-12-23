@@ -5,6 +5,7 @@ import {
   useState,
   type ComponentProps,
 } from "react";
+import { Errors } from "./Errors";
 import { Field } from "./Field";
 import type { ApiErrorItem } from "./lib/api";
 import {
@@ -143,6 +144,8 @@ export function Picture({ note, onSaveField, onLost }: Props) {
           </button>
         )}
       </p>
+      {busy && <p role="status">Uploading…</p>}
+      <Errors messages={errors.map((e) => e.message)} />
       {note.picture && (
         <dl>
           <div>
@@ -155,18 +158,10 @@ export function Picture({ note, onSaveField, onLost }: Props) {
           </div>
         </dl>
       )}
-      {busy && <p role="status">Uploading…</p>}
       {needsSource(note) && (
         <p role="status" className="reminder">
           Fill in Source &amp; license for this picture.
         </p>
-      )}
-      {errors.length > 0 && (
-        <div role="alert" className="errors">
-          {errors.map((e, i) => (
-            <p key={i}>{e.message}</p>
-          ))}
-        </div>
       )}
     </section>
   );

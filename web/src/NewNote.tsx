@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Errors } from "./Errors";
 import { FieldEditor } from "./FieldEditor";
 import { TagEditor } from "./TagEditor";
 import type { ApiErrorItem, NoteType, Snapshot } from "./lib/api";
@@ -24,6 +25,18 @@ const REF = "new1";
 export function NewNote({ type, vocabulary, onCreated, onCancel }: Props) {
   const [draft, setDraft] = useState(() => emptyDraft(type));
   const [errors, setErrors] = useState<ApiErrorItem[]>([]);
+  const form = useRef<HTMLFormElement>(null);
+  const refused = useRef(false);
+  useEffect(() => {
+    if (refused.current) {
+      refused.current = false;
+      const wrong = form.current?.querySelector<HTMLElement>(
+        '[aria-invalid="true"]',
+      );
+      wrong?.focus();
+      wrong?.parentElement?.scrollIntoView({ block: "nearest" });
+    }
+  }, [errors]);
   const { byField, general } = splitErrors(errors, [
     ...editFields(type),
     "tags",
@@ -42,12 +55,14 @@ export function NewNote({ type, vocabulary, onCreated, onCancel }: Props) {
         onCreated(guid);
       }
     } else {
+      refused.current = true;
       setErrors(outcome.errors);
     }
   };
 
   return (
     <form
+      ref={form}
       aria-label={`New ${type}`}
       onSubmit={(e) => {
         e.preventDefault();
@@ -80,15 +95,11 @@ export function NewNote({ type, vocabulary, onCreated, onCancel }: Props) {
           setDraft({ ...draft, tags });
         }}
       />
-      {general.map((m, i) => (
-        <p key={i} role="alert" className="errors">
-          {m}
-        </p>
-      ))}
       <button type="submit">Create</button>{" "}
       <button type="button" onClick={onCancel}>
         Cancel
       </button>
+      <Errors messages={general} />
     </form>
   );
 }

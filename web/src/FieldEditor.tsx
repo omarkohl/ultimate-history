@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Errors } from "./Errors";
 import { Html } from "./Html";
 import { fieldHint, isSingleLine } from "./lib/editor";
 import { toHtml, toSimple } from "./lib/markup";
@@ -120,19 +121,13 @@ export function FieldEditor({
           {...common}
         />
       )}
+      <Errors id={`${id}-errors`} messages={errors} />
       {!single && /[<&]/.test(value) && (
         <div className="preview" role="group" aria-label="Preview">
           <Html html={value} />
         </div>
       )}
       {hint !== null && <small id={`${id}-hint`}>{hint}</small>}
-      {errors.length > 0 && (
-        <div id={`${id}-errors`} role="alert" className="errors">
-          {errors.map((m, i) => (
-            <p key={i}>{m}</p>
-          ))}
-        </div>
-      )}
     </div>
   );
 }

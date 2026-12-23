@@ -201,6 +201,7 @@ export function addNotice(
 
 export type ErrorsByKey = Record<string, ApiErrorItem[]>;
 
+/** A success can make room on the card, so it also ends "card is full" errors. */
 export function withOutcome(
   errors: ErrorsByKey,
   key: string,
@@ -209,5 +210,11 @@ export function withOutcome(
   const rest = Object.fromEntries(
     Object.entries(errors).filter(([k]) => k !== key),
   );
-  return outcome.ok ? rest : { ...rest, [key]: outcome.errors };
+  return outcome.ok
+    ? Object.fromEntries(
+        Object.entries(rest).filter(
+          ([, list]) => !list.some((e) => e.code === "no_free_slot"),
+        ),
+      )
+    : { ...rest, [key]: outcome.errors };
 }

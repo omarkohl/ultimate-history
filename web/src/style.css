@@ -279,7 +279,34 @@ header {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
-  z-index: 2;
+  z-index: 4;
+}
+.anki-actions {
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+}
+.anki-errors {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  width: max-content;
+  max-width: min(32rem, 90vw);
+  max-height: 60vh;
+  overflow: auto;
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.anki-errors p,
+.anki-errors ul {
+  margin: 0 0 var(--space-2);
+}
+.anki-errors ul {
+  padding-left: var(--space-4);
 }
 header h1 {
   font-size: var(--fs-lg);
@@ -897,6 +924,9 @@ textarea.raw {
   color: var(--danger);
   font-size: var(--fs-sm);
 }
+div.errors {
+  scroll-margin: 4rem 0 var(--space-3);
+}
 div.errors,
 .app > p[role="alert"],
 footer p[role="alert"] {
@@ -906,10 +936,12 @@ footer p[role="alert"] {
   padding: var(--space-1) var(--space-3);
   margin: var(--space-2) 0;
 }
-p.errors[role="alert"] {
-  margin: var(--space-1) 0;
+.relations li .errors {
+  grid-column: 1 / -1;
 }
+.relations li .errors p,
 .errors p {
+  color: inherit;
   margin: var(--space-1) 0;
 }
 .app > p[role="alert"] {

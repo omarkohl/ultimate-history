@@ -238,4 +238,17 @@ describe("withOutcome", () => {
     const ok = withOutcome(two, "row-1", { ok: true, result: {} as never });
     expect(Object.keys(ok)).toEqual(["row-2"]);
   });
+
+  it("drops the errors of a full card when another operation succeeds", () => {
+    const full = withOutcome({}, "row-1", {
+      ok: false,
+      errors: [
+        { op: 0, field: "important", code: "no_free_slot", message: "" },
+      ],
+    });
+    expect(withOutcome(full, "row-2", fail)).toHaveProperty("row-1");
+    expect(
+      withOutcome(full, "row-2", { ok: true, result: {} as never }),
+    ).toEqual({});
+  });
 });

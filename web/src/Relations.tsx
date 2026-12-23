@@ -1,4 +1,5 @@
 import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Errors } from "./Errors";
 import { RelationList } from "./RelationList";
 import { useClickOutside } from "./hooks";
 import type { Note, Relation } from "./lib/api";
@@ -49,15 +50,18 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
   });
 
   const report = async (key: string, pending: Promise<ApplyOutcome>) => {
+    setErrors((prev) => ({ ...prev, [key]: [] }));
     const outcome = await pending;
     setErrors((prev) => withOutcome(prev, key, outcome));
     return outcome;
   };
 
+  const messagesOf = (key: string) => (errors[key] ?? []).map((e) => e.message);
   const row = (r: Relation) => (
     <RelationRow
       key={r.target_guid}
       relation={r}
+      errors={messagesOf(`row:${r.target_guid}`)}
       onToggle={() => {
         keepFocus.current = r.target_guid;
         void report(
@@ -82,20 +86,23 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
       }}
     />
   );
-  const messages = Object.values(errors).flatMap((list) =>
-    list.map((e) => e.message),
-  );
+  const placed = new Set([
+    "add",
+    ...groups.outgoing.flatMap((g) =>
+      g.relations.map((r) => `row:${r.target_guid}`),
+    ),
+    ...groups.incoming.flatMap((g) =>
+      g.relations.map((r) => `reverse:${r.source_guid}`),
+    ),
+  ]);
+  const withoutRow = Object.keys(errors)
+    .filter((key) => !placed.has(key))
+    .flatMap(messagesOf);
 
   return (
     <section aria-label="Relations" className="relations">
       <h3>Relations</h3>
-      {messages.length > 0 && (
-        <div role="alert" className="errors">
-          {messages.map((m, i) => (
-            <p key={i}>{m}</p>
-          ))}
-        </div>
-      )}
+      <Errors messages={withoutRow} />
       {groups.outgoing.map((g) => (
         <RelationList
           key={g.type}
@@ -111,6 +118,7 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
         notes={notes}
         relations={relations}
         inputRef={addInput}
+        errors={messagesOf("add")}
         onAdd={(target, description, reverse) =>
           report(
             "add",
@@ -168,6 +176,7 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
                     </button>
                   </span>
                 )}
+              <Errors messages={messagesOf(`reverse:${r.source_guid}`)} />
             </li>
           ))}
         </RelationList>
@@ -178,6 +187,7 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
 
 interface RowProps {
   relation: Relation;
+  errors: string[];
   onToggle: () => void;
   onDescription: (description: string) => Promise<boolean>;
   onRemove: () => void;
@@ -185,6 +195,7 @@ interface RowProps {
 
 function RelationRow({
   relation,
+  errors,
   onToggle,
   onDescription,
   onRemove,
@@ -260,6 +271,7 @@ function RelationRow({
       >
         ✕
       </button>
+      <Errors messages={errors} />
     </li>
   );
 }
@@ -269,6 +281,7 @@ interface AddProps {
   notes: Note[];
   relations: Relation[];
   inputRef: React.RefObject<HTMLInputElement | null>;
+  errors: string[];
   onAdd: (
     target: string,
     description: string,
@@ -276,7 +289,14 @@ interface AddProps {
   ) => Promise<ApplyOutcome>;
 }
 
-function AddRelation({ note, notes, relations, inputRef, onAdd }: AddProps) {
+function AddRelation({
+  note,
+  notes,
+  relations,
+  inputRef,
+  errors,
+  onAdd,
+}: AddProps) {
   const id = useId();
   const [target, setTarget] = useState("");
   const [description, setDescription] = useState("");
@@ -315,6 +335,7 @@ function AddRelation({ note, notes, relations, inputRef, onAdd }: AddProps) {
           relations.filter((r) => r.source_guid === note.guid),
         ),
       );
+      inputRef.current?.focus();
       return;
     }
     setNotice(null);
@@ -354,10 +375,13 @@ function AddRelation({ note, notes, relations, inputRef, onAdd }: AddProps) {
         data-add-relation
         list={`${id}-options`}
         value={target}
+        aria-invalid={problem !== ""}
+        aria-describedby={problem === "" ? undefined : `${id}-problem`}
         onChange={(e) => {
           choose(e.target.value);
         }}
       />
+      <Errors id={`${id}-problem`} messages={problem === "" ? [] : [problem]} />
       <datalist id={`${id}-options`}>
         {choices.map((c) => (
           <option key={c.note.guid} value={c.label} />
@@ -395,13 +419,9 @@ function AddRelation({ note, notes, relations, inputRef, onAdd }: AddProps) {
           />
         </>
       )}
-      {problem !== "" && (
-        <div role="alert" className="errors">
-          <p>{problem}</p>
-        </div>
-      )}
       {notice !== null && <p role="status">{notice}</p>}
       <button type="submit">Add relation</button>
+      <Errors messages={errors} />
     </form>
   );
 }

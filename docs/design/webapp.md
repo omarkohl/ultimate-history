@@ -379,7 +379,8 @@ v1 features:
 - Neighborhood graph: click a node to navigate. The side panels are resizable.
 - Actions: Sync, Import Anki edits. Status bar shows file errors and the last validation
   result.
-- Validation errors shown inline, from the server response.
+- Errors are shown where they are caused (field, relation row, tags, picture, Sync button), never only at the
+  top or bottom of the page, and scroll into view.
 
 Keyboard (all actions reachable without mouse; `?` shows the list):
 

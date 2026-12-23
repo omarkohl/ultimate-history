@@ -69,13 +69,16 @@ field) or a click outside saves and closes, `Esc` cancels. Long fields open as t
 Markdown links (`lib/markup.ts`). A switch shows the raw HTML. HTML that would change on the way back opens
 only as raw HTML. Several fields can be open; `saveField` in `edit-actions.ts` keeps own saves from
 causing version conflicts. Values are trimmed. Tags save at once; `n` opens the new-note form.
-Server errors show next to their field.
+
+Errors (`Errors.tsx`) stand directly below the control that caused them and scroll into view: in the field, the
+relation row, the tags, the picture, the dialog, or below the Sync button. A refused new note moves the focus to the
+first wrong field. Only undo has no place of its own; it uses the notice.
 
 Relations (`Relations.tsx`, `lib/relations.ts`): one group for persons and one for events, each with its
 number; important relations come first. A star (or `a` on a focused row) toggles `important`, the
 description edits in place, `r` focuses the add form (target with autocomplete, description, "Also add
 reverse"). Relations from other notes have the same format and offer "Create reverse" or "One-way" (no
-reverse needed, `one_way`). Every error of a relation save is shown in the section. Saves of tags and
+reverse needed, `one_way`). The error of a relation save is in its row. Saves of tags and
 relations run one after another (`edit-actions.ts`); a toggle reads the state the previous save made.
 
 Pictures (`Picture.tsx`, `lib/picture.ts`): persons only. Drop a file on the picture box, choose one
@@ -114,8 +117,9 @@ relation or picture. A refused inverse (conflict, validation) is dropped and its
 5 s in a status line below the main view; after a network or HTTP failure it stays on the stack.
 
 Sync (`Ctrl+S`, the header buttons or the palette) and "Import Anki edits" run through
-`lib/status.ts` (`POST /api/sync`, `/api/import-anki`). `StatusBar.tsx` shows the file errors of
-`/api/status`, the last sync and its validation errors (20 at most); it refreshes with every revision.
+`lib/status.ts` (`POST /api/sync`, `/api/import-anki`). `AnkiActions.tsx` has the buttons
+and shows the errors of a run below them until closed. `StatusBar.tsx` shows the file errors of `/api/status` (20 at
+most) and the result of the last sync; it refreshes with every revision.
 
 In `web/`: `npm run check` (prettier, eslint `strictTypeChecked` with zero warnings, tsc,
 dependency-cruiser, vitest with 90 % coverage on `src/lib/**`), `npm run fix`. Dependency

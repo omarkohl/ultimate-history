@@ -27,6 +27,8 @@ export interface StatusState {
   readFailure: string | null;
   refresh: () => Promise<void>;
   run: (kind: SyncKind) => Promise<void>;
+  /** Hides the errors of the last run. */
+  dismiss: () => void;
 }
 
 function plural(n: number, word: string): string {
@@ -85,6 +87,9 @@ export function createStatusStore(
     outcome: null,
     failure: null,
     readFailure: null,
+    dismiss: () => {
+      set({ outcome: null, failure: null });
+    },
     refresh: async () => {
       try {
         set({ status: await client.getStatus(), readFailure: null });
