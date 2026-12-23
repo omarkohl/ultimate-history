@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 import subprocess
 import sys
+from pathlib import Path
+
+from uh.cli import validate_command
 
 COMMANDS = {
     "format": "uv run ruff format",
@@ -31,11 +34,8 @@ def anki_to_source() -> None:
 
 
 def validate() -> None:
-    """Validate references in CSV files."""
-    args = " ".join(sys.argv[2:])
-    run(f"uv run python tools/validate_format.py {args}")
-    run(f"uv run python tools/validate_references.py {args}")
-    run(f"uv run python tools/validate_images.py {args}")
+    """Validate the data files; `--auto-fix` applies unambiguous fixes."""
+    sys.exit(validate_command(sys.argv[2:], Path(__file__).resolve().parent))
 
 
 def check() -> None:

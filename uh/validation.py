@@ -1,0 +1,257 @@
+import re
+from collections import defaultdict
+from collections.abc import Collection, Sequence
+from dataclasses import dataclass, replace
+
+from uh.codec import (
+    LoadErrors,
+    decode,
+    encode,
+    readable_description,
+    readable_name,
+)
+from uh.dates import year_of
+from uh.model import MAX_IN_ANKI, Dataset, Note, NoteType
+
+IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png")
+_MEDIA_EXTENSIONS = (*IMAGE_EXTENSIONS, ".gif")
+_CLOZE = re.compile(r"\{\{c[1-9]\d*::.+?\}\}", re.DOTALL)
+_NAME_FIELDS: dict[NoteType, str] = {
+    "person": "name",
+    "event": "name",
+    "qa": "question",
+}
+_TEXT_FIELDS = (
+    "name",
+    "known_for",
+    "summary",
+    "date_start",
+    "date_end",
+    "picture",
+    "picture_alt",
+    "question",
+    "answer",
+    "text",
+    "notes",
+    "source_license",
+)
+
+
+@dataclass(frozen=True)
+class Error:
+    guid: str
+    field: str
+    code: str
+    message: str
+
+
+@dataclass(frozen=True)
+class FixResult:
+    files: dict[str, bytes]
+    renames: tuple[tuple[str, str], ...]
+
+
+def normalize_name(name: str) -> str:
+    name = re.sub(r"[^\w\s-]", "", name)
+    name = name.lower().strip().replace(" ", "-")
+    return re.sub(r"-+", "-", name)
+
+
+def image_name(note: Note, extension: str) -> str:
+    return f"uh_{normalize_name(note.name)}{extension}"
+
+
+def _extension(filename: str) -> str:
+    dot = filename.rfind(".")
+    return filename[dot:] if dot > 0 else ""
+
+
+def validate(dataset: Dataset, media_files: Collection[str]) -> list[Error]:
+    errors: list[Error] = []
+    vocabulary = {t.name for t in dataset.tags}
+    for note in dataset.notes:
+        errors += _note_errors(note, vocabulary)
+    errors += _relation_errors(dataset)
+    errors += _duplicate_errors(dataset)
+    errors += _image_errors(dataset, media_files)
+    return errors
+
+
+def _note_errors(note: Note, vocabulary: set[str]) -> list[Error]:
+    out: list[Error] = []
+
+    def add(field: str, code: str, message: str) -> None:
+        out.append(Error(note.guid, field, code, message))
+
+    for field in _TEXT_FIELDS:
+        value: str = getattr(note, field)
+        if value != value.strip():
+            add(field, "whitespace", "leading or trailing whitespace")
+    name_field = _NAME_FIELDS.get(note.type)
+    if name_field and not getattr(note, name_field):
+        add(name_field, "missing_name", f"{name_field} is required")
+    elif name_field == "name" and not readable_name(note):
+        msg = "relations cannot hold this name: add a date or remove ':', '–' or '('"
+        add("name", "ambiguous_name", msg)
+    years: list[int | None] = []
+    for field in ("date_start", "date_end"):
+        try:
+            years.append(year_of(getattr(note, field)))
+        except ValueError as e:
+            years.append(None)
+            add(field, "invalid_date", str(e))
+    start, end = years
+    if start is not None and end is not None and end < start:
+        add("date_end", "end_before_start", "the end is before the start")
+    if not any(t.startswith("UH::Region::") for t in note.tags):
+        add("tags", "missing_region_tag", "at least one Region tag is required")
+    if not any(t.startswith("UH::Period::") for t in note.tags):
+        add("tags", "missing_period_tag", "at least one Period tag is required")
+    for tag in note.tags:
+        if tag not in vocabulary:
+            add("tags", "unknown_tag", f"tag {tag!r} is not in tags.csv")
+    if len(set(note.tags)) != len(note.tags):
+        add("tags", "duplicate_tag", "a tag is listed twice")
+    if note.type == "cloze":
+        rest = _CLOZE.sub("", note.text)
+        if not _CLOZE.search(note.text) or "{{" in rest or "}}" in rest:
+            add("text", "bad_cloze", "cloze needs {{c1::...}} and balanced braces")
+    return out
+
+
+def _relation_errors(dataset: Dataset) -> list[Error]:
+    out: list[Error] = []
+    in_anki: dict[tuple[str, str], int] = defaultdict(int)
+    for rel in dataset.relations:
+        source, target = dataset.note(rel.source), dataset.note(rel.target)
+        if source is None or target is None:
+            missing = rel.source if source is None else rel.target
+            out.append(
+                Error(rel.source, "relations", "unknown_note", f"no note {missing!r}")
+            )
+            continue
+        if rel.source == rel.target:
+            out.append(
+                Error(
+                    rel.source, "relations", "self_relation", "note relates to itself"
+                )
+            )
+        if target.type not in ("person", "event"):
+            msg = f"{rel.target!r} is a {target.type}; only person/event can be targets"
+            out.append(Error(rel.source, "relations", "bad_target_type", msg))
+        elif rel.in_anki:
+            in_anki[(rel.source, target.type)] += 1
+        if rel.description != rel.description.strip():
+            msg = f"description for {target.name}: whitespace at the ends"
+            out.append(Error(rel.source, "relations", "whitespace", msg))
+        elif (
+            rel.in_anki
+            and readable_name(target)
+            and not readable_description(target, rel.description)
+        ):
+            msg = (
+                f"description for {target.name} contains a date in "
+                "parentheses before ':' or '–'; rephrase it"
+            )
+            out.append(Error(rel.source, "relations", "ambiguous_description", msg))
+    for (guid, kind), count in sorted(in_anki.items()):
+        if count > MAX_IN_ANKI:
+            msg = f"{count} in_anki {kind} relations, at most {MAX_IN_ANKI}"
+            out.append(Error(guid, "relations", "too_many_in_anki", msg))
+    return out
+
+
+def _duplicate_errors(dataset: Dataset) -> list[Error]:
+    out: list[Error] = []
+    checked = {"person": ("name", "known_for"), "event": ("name", "summary")}
+    for kind, fields in checked.items():
+        for field in fields:
+            seen: dict[str, list[str]] = defaultdict(list)
+            for note in dataset.notes:
+                value = getattr(note, field).strip()
+                if note.type == kind and value:
+                    seen[value].append(note.guid)
+            for value, guids in seen.items():
+                if len(guids) > 1:
+                    out += [
+                        Error(g, field, "duplicate_value", f"{value!r} is used twice")
+                        for g in guids
+                    ]
+    return out
+
+
+def _is_valid_image_name(note: Note) -> bool:
+    ext = _extension(note.picture)
+    return ext in IMAGE_EXTENSIONS and note.picture == image_name(note, ext)
+
+
+def _image_errors(dataset: Dataset, media_files: Collection[str]) -> list[Error]:
+    out: list[Error] = []
+    referenced: set[str] = set()
+    for note in dataset.notes:
+        if not note.picture:
+            continue
+        referenced.add(note.picture)
+        if note.picture not in media_files:
+            msg = f"{note.picture!r} is not in src/media"
+            out.append(Error(note.guid, "picture", "image_missing", msg))
+        if not _is_valid_image_name(note):
+            expected = image_name(note, "<.jpg|.jpeg|.png>")
+            msg = f"{note.picture!r} should be {expected!r}"
+            out.append(Error(note.guid, "picture", "image_name", msg))
+    for name in sorted(media_files):
+        if _extension(name).lower() in _MEDIA_EXTENSIONS and name not in referenced:
+            msg = f"{name!r} is in src/media but no note uses it"
+            out.append(Error("", name, "image_unreferenced", msg))
+    return out
+
+
+def _load_errors(errors: LoadErrors) -> list[Error]:
+    return [
+        Error("", e.file, e.code, f"row {e.row}, column {e.column!r}: {e.message}")
+        for e in errors.errors
+    ]
+
+
+def check_files(files: dict[str, bytes], media_files: Collection[str]) -> list[Error]:
+    dataset = decode(files)
+    if isinstance(dataset, LoadErrors):
+        return _load_errors(dataset)
+    errors = validate(dataset, media_files)
+    for name, content in encode(dataset).items():
+        if files[name].removeprefix(b"\xef\xbb\xbf") != content or files[
+            name
+        ].startswith(b"\xef\xbb\xbf"):
+            errors.append(
+                Error("", name, "not_canonical", "file differs from canonical form")
+            )
+    return errors
+
+
+def autofix(
+    files: dict[str, bytes], media_files: Sequence[str]
+) -> FixResult | list[Error]:
+    dataset = decode(files, repair=True)
+    if isinstance(dataset, LoadErrors):
+        return _load_errors(dataset)
+    taken = set(media_files)
+    moved: set[str] = set()
+    renames: list[tuple[str, str]] = []
+    notes: list[Note] = []
+    for note in dataset.notes:
+        ext = _extension(note.picture).lower()
+        new = image_name(note, ext)
+        if (
+            note.picture
+            and ext in IMAGE_EXTENSIONS
+            and note.picture != new
+            and note.picture in taken
+            and note.picture not in moved
+            and new not in taken
+        ):
+            renames.append((note.picture, new))
+            moved.add(note.picture)
+            taken.add(new)
+            note = replace(note, picture=new)
+        notes.append(note)
+    return FixResult(encode(replace(dataset, notes=tuple(notes))), tuple(renames))

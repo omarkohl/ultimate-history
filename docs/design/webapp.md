@@ -195,8 +195,10 @@ tag(name PRIMARY KEY, description) -- vocabulary, from src/data/tags.csv
 - **Validation in the domain** (rejects the changeset): max 5 person + 5 event relations
   with `in_anki` (no limit on others),
   no self-relation, target exists and has the right type, ≥1 Region and ≥1 Period tag,
-  tags in the vocabulary (`tag` table), valid cloze syntax, no duplicate name, `known for`
-  or `summary` (as `validate_format.py`), no leading/trailing whitespace, valid dates.
+  no tag twice, tags in the vocabulary (`tag` table), valid cloze syntax, a name (QA: question), no duplicate name, `known for`
+  or `summary` (as `validate_format.py`), no leading/trailing whitespace, valid dates, no end before
+  the start. A name or description that a relation cell cannot give back on load (for example an
+  undated event `A: B`) is refused, also when the change is in the target note.
 - **Tag vocabulary** moves from `CONTRIBUTING.md` into `src/data/tags.csv` (name,
   description). It lists every allowed tag explicitly, parents included
   (`UH::Region::Europe` is in use). Descriptions come from `CONTRIBUTING.md` only.

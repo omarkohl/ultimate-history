@@ -70,15 +70,15 @@ Done: strict ruff/mypy/pytest, `main.py check`, CI, commit hook, agent rules in
 
 ### 1.4 Validation — `feat: all data rules in one place`
 
-- [ ] `uh/validation.py` (pure): `validate(dataset, media_files) -> list[Error]` with every
+- [x] `uh/validation.py` (pure): `validate(dataset, media_files) -> list[Error]` with every
       rule of design §5 and the image rules of design §4. Error = `{note guid, field,
       code, message}`.
-- [ ] Canonical check: file bytes vs `encode(decode())`, per file.
-- [ ] `--auto-fix`: canonical write, unambiguous reference fixes, image renames
+- [x] Canonical check: file bytes vs `encode(decode())`, per file.
+- [x] `--auto-fix`: canonical write, unambiguous reference fixes, image renames
       (design §4). Never creates notes.
-- [ ] `main.py validate [--auto-fix]` uses `uh` only. Delete `tools/validate_format.py`,
+- [x] `main.py validate [--auto-fix]` uses `uh` only. Delete `tools/validate_format.py`,
       `tools/validate_references.py`, `tools/validate_images.py`.
-- [ ] Integration tests through `main.py validate` on temp dirs (one per rule, pass and
+- [x] Integration tests through `main.py validate` on temp dirs (one per rule, pass and
       fail); real data passes.
 
 ### 1.5 Changesets — `feat: atomic changesets`

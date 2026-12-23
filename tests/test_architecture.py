@@ -34,7 +34,10 @@ class Layer:
 
 
 # Lowest layer first. A module may import its own layer and lower ones (design 4).
-LAYERS = (Layer("domain", ("model", "dates", "references", "codec")),)
+LAYERS = (
+    Layer("domain", ("model", "dates", "references", "codec", "validation")),
+    Layer("adapters", ("cli",)),
+)
 
 
 @dataclass(frozen=True)

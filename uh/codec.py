@@ -164,7 +164,7 @@ def _source_label(note: Note) -> str:
     return _label(note) if note.type in ("person", "event") else _snippet(note)
 
 
-def decode(files: dict[str, bytes]) -> Dataset | LoadErrors:
+def decode(files: dict[str, bytes], repair: bool = False) -> Dataset | LoadErrors:
     errors: list[LoadError] = []
     names = {k: f"{k}.csv" for k in KINDS}
     for name in (*names.values(), EXTRA_FILE, TAGS_FILE):
@@ -218,6 +218,7 @@ def decode(files: dict[str, bytes]) -> Dataset | LoadErrors:
                     file,
                     number,
                     column,
+                    repair,
                 )
                 if isinstance(found, LoadError):
                     errors.append(found)
@@ -240,14 +241,26 @@ def decode(files: dict[str, bytes]) -> Dataset | LoadErrors:
             continue
         if source is None:
             found = _resolve(
-                row["source"], ("person", "event"), notes, EXTRA_FILE, number, "source"
+                row["source"],
+                ("person", "event"),
+                notes,
+                EXTRA_FILE,
+                number,
+                "source",
+                repair,
             )
             if isinstance(found, LoadError):
                 errors.append(found)
                 continue
             source = found[0]
         target_found = _resolve(
-            row["target"], ("person", "event"), notes, EXTRA_FILE, number, "target"
+            row["target"],
+            ("person", "event"),
+            notes,
+            EXTRA_FILE,
+            number,
+            "target",
+            repair,
         )
         if isinstance(target_found, LoadError):
             errors.append(target_found)
@@ -304,26 +317,32 @@ def _resolve(
     file: str,
     number: int,
     column: str,
+    repair: bool,
 ) -> LoadError | tuple[Note, str]:
     ref = (
         _parse_label(text) if column in ("source", "target") else parse_reference(text)
     )
     candidates = [n for n in notes if n.type in kinds]
     matches = [n for n in candidates if n.name == ref.name and ref.name]
+    fuzzy = False
     where = (file, number, column)
     if not matches:
         close = difflib.get_close_matches(
-            ref.name, [n.name for n in candidates], n=1, cutoff=0.8
+            ref.name, [n.name for n in candidates], n=2, cutoff=0.8
         )
-        hint = ""
-        if close:
-            suggestion = next(n for n in candidates if n.name == close[0])
-            hint = f"; did you mean {_label(suggestion)!r}?"
-        return LoadError(
-            *where,
-            "unknown_reference",
-            f"no {'/'.join(kinds)} named {ref.name!r}{hint}",
-        )
+        if repair and len(close) == 1:
+            fuzzy = True
+            matches = [n for n in candidates if n.name == close[0]]
+        if not matches:
+            hint = ""
+            if close:
+                suggestion = next(n for n in candidates if n.name == close[0])
+                hint = f"; did you mean {_label(suggestion)!r}?"
+            return LoadError(
+                *where,
+                "unknown_reference",
+                f"no {'/'.join(kinds)} named {ref.name!r}{hint}",
+            )
     if len(matches) > 1:
         return LoadError(
             *where, "ambiguous_reference", f"several notes named {ref.name!r}"
@@ -334,7 +353,7 @@ def _resolve(
         expected.date_start,
         expected.date_end,
     )
-    if dates_differ:
+    if (fuzzy or not repair) and dates_differ:
         return LoadError(
             *where, "date_mismatch", f"dates differ, expected {_label(target)!r}"
         )
