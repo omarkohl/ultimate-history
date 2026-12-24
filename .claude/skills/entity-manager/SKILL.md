@@ -239,11 +239,11 @@ Examples of notes with context and pronunciation:
 
 **Always consider adding notes** when creating or updating persons and events—they enrich the learning experience.
 
-### Picture and Source Fields (Persons only)
+### Picture and Source Fields (Persons and Events)
 
 Images, source URLs, and licenses are provided by the user. Do not add these fields unless the user provides the information.
 
-For an image file from the user: `curl -s -F file=@image.jpg $API/api/uploads` returns an `upload_id`; then send a `set_picture` op (`note`, `upload_id`, optional `alt`), or `POST $API/api/notes/<id>/picture` (multipart image + alt). Allowed: jpg, jpeg, png. Change only the description of an existing picture with `update_note` and the field `picture_alt`. The server names the file in `src/media/` and renames it with the person.
+For an image file from the user: `curl -s -F file=@image.jpg $API/api/uploads` returns an `upload_id`; then send a `set_picture` op (`note`, `upload_id`, optional `alt`), or `POST $API/api/notes/<id>/picture` (multipart image + alt). Allowed: jpg, jpeg, png. Change only the description of an existing picture with `update_note` and the field `picture_alt`. The server names the file in `src/media/` and renames it with the note.
 
 `source_license` has two parts separated by `<br><br>`:
 1. **Data source**: Who created/verified the entity data (e.g., "Claude Sonnet 4.5")

@@ -83,7 +83,7 @@ reverse needed, `one_way`); the latter is then shown as a chip. "One-way from ot
 without a reverse, with the same choices; an incoming relation with a reverse is not listed. The error of a relation save is in its row. Saves of tags and
 relations run one after another (`edit-actions.ts`); a toggle reads the state the previous save made.
 
-Pictures (`Picture.tsx`, `lib/picture.ts`): persons only. Drop a file on the picture box, choose one
+Pictures (`Picture.tsx`, `lib/picture.ts`): persons and events. Drop a file on the picture box, choose one
 (button) or paste with `Ctrl+V` (a pure image paste outside inputs and dialogs). One upload runs at a
 time. "Picture description" (`picture_alt`, plain text for screen readers) belongs to the current picture:
 `update_note` accepts it only while there is a picture, and a new picture starts without one.

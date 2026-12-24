@@ -69,6 +69,8 @@ fields:
 - name: Source & License
   font: Arial
   font_size: 15
+- name: Picture
+  font: Arial
 templates:
 - name: Summary to Name
   html_file: src/note_models/event/summary_to_name.html

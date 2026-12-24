@@ -204,6 +204,18 @@ def test_picture_write_replace_rename_and_delete(tmp_path: Path) -> None:
     assert sorted(uploads(repo).values()) == [b"one", b"two"]
 
 
+def test_an_event_has_a_picture_too(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    write_ok(store, update(store, "e1", name="Release of <i>A Test</i>"))
+    upload = store.save_upload("a.png", b"one")
+    write_ok(store, {"op": "set_picture", "note": {"guid": "e1"}, "upload_id": upload})
+    assert media(repo) == {"uh_release-of-a-test.png": b"one"}
+    note = make_store(repo).dataset.note("e1")
+    assert note is not None
+    assert note.picture == "uh_release-of-a-test.png"
+
+
 def test_inverse_restores_a_deleted_picture_from_the_kept_file(tmp_path: Path) -> None:
     repo = make_repo(tmp_path)
     store = make_store(repo)
@@ -394,11 +406,11 @@ def test_picture_errors_alt_and_versions(tmp_path: Path) -> None:
     repo = make_repo(tmp_path)
     store = make_store(repo)
     upload = store.save_upload("a.png", b"img")
-    on_event = store.write(
-        changeset({"op": "set_picture", "note": {"guid": "e1"}, "upload_id": upload})
+    on_card = store.write(
+        changeset({"op": "set_picture", "note": {"guid": "q1"}, "upload_id": upload})
     )
-    assert isinstance(on_event, Errors)
-    assert [e.code for e in on_event.errors] == ["bad_picture_target"]
+    assert isinstance(on_card, Errors)
+    assert [e.code for e in on_card.errors] == ["bad_picture_target"]
     assert media(repo) == {}
     assert uploads(repo) == {upload: b"img"}
 

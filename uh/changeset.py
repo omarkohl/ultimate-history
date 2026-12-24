@@ -443,8 +443,9 @@ class _Run:
             )
             return
         note = self.notes[guid]
-        if note.type != "person":
-            self.fail("note", "bad_picture_target", "only persons have pictures")
+        if note.type not in ("person", "event"):
+            msg = "only persons and events have pictures"
+            self.fail("note", "bad_picture_target", msg)
             return
         self.notes[guid] = replace(
             note, picture=image_name(note, ext), picture_alt=op.alt

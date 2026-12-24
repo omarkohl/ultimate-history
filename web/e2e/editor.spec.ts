@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import {
   dataFile,
+  PERIOD,
   REGION,
   openApp,
   openThroughPalette,
@@ -263,5 +264,38 @@ test("a question made on the page of a note is related to it", async ({
   await cards.getByRole("link", { name: "E2E Who is asked?" }).click();
   await expect(
     page.getByRole("heading", { level: 2, name: "E2E Who is asked?" }),
+  ).toBeVisible();
+});
+
+test("a picture dropped on an event is saved and shown", async ({
+  page,
+  request,
+}) => {
+  const created = await request.post("/api/notes", {
+    data: {
+      type: "event",
+      fields: {
+        name: "E2E Picture Event",
+        summary: "only a test",
+        date_start: "1850",
+      },
+      tags: [PERIOD, REGION],
+    },
+  });
+  expect(created.ok(), await created.text()).toBe(true);
+  await openThroughPalette(page, "E2E Picture Event");
+  await page
+    .getByRole("region", { name: "Picture" })
+    .locator("input[type=file]")
+    .setInputFiles({
+      name: "a.png",
+      mimeType: "image/png",
+      buffer: Buffer.from("89504e470d0a1a0a", "hex"),
+    });
+  await expect
+    .poll(() => dataFile("event.csv"))
+    .toContain("uh_e2e-picture-event.png");
+  await expect(
+    page.getByRole("button", { name: /^Edit Picture description/ }),
   ).toBeVisible();
 });

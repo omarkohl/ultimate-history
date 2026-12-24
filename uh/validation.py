@@ -107,7 +107,8 @@ def period_mismatches(dataset: Dataset) -> list[PeriodMismatch]:
 
 
 def image_name(note: Note, extension: str) -> str:
-    return f"uh_{normalize_name(note.name)}{extension}"
+    plain = re.sub(r"</?\w+>", "", note.name)
+    return f"uh_{normalize_name(plain)}{extension}"
 
 
 def extension_of(filename: str) -> str:

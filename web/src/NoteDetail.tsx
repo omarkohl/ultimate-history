@@ -72,7 +72,7 @@ export function NoteDetail({
   return (
     <article>
       <h2>{title}</h2>
-      {note.type === "person" && (
+      {(note.type === "person" || note.type === "event") && (
         <Picture note={note} onSaveField={saveField} onLost={onLost} />
       )}
       <dl>

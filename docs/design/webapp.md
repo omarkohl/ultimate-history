@@ -386,7 +386,8 @@ v1 features:
   A row shows both descriptions, → and ←, and both can be edited there.
   A relation without a reverse shows it in its row: create the reverse, or keep it one-way. Incoming relations are
   listed only when they have no reverse, with the same actions.
-- Picture: drop a file, choose a file, or paste (`Ctrl+V`) an image on a person.
+- Picture: drop a file, choose a file, or paste (`Ctrl+V`) an image on a person or an event.
+  An event picture is only on the backs of the Anki cards: on the front it could give the answer away.
   The description of the current picture (alt text) is a field like the others. The editor reminds the user to fill `source & license`.
 - Neighborhood graph: click a node to navigate. The side panels are resizable and can be closed.
 - Actions: Sync, Import Anki edits. Status bar shows file errors and the last validation

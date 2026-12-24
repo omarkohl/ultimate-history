@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 17th century: Henry IV of France, Edict of Nantes, Louis XIII, Cardinal Mazarin, Ferdinand II, Albrecht von Wallenstein, Battle of Lützen, John III Sobieski, William Shakespeare, James VI and I, Gunpowder Plot, Voyage of the Mayflower, Charles I of England, Thomas Hobbes, Stuart Restoration, Charles II of England, Great Fire of London, James II of England
 - Around 1700: Gottfried Wilhelm Leibniz, Peter the Great, Great Northern War, War of the Spanish Succession, Johann Sebastian Bach, Maria Theresa
 - Japan: Battle of Sekigahara, Tokugawa Ieyasu
+- Events can have a picture, on the backs of their cards. The event note type has a new field `Picture`, so Anki asks for one full sync after the update
 
 ### Changed
 - Each relation is important or not; the important ones are on the cards

@@ -31,6 +31,7 @@ _OWN_COLUMNS: dict[NoteType, dict[str, str]] = {
         "summary": "summary",
         "start date": "date_start",
         "end date": "date_end",
+        "picture": "picture",
     },
     "qa": {"question": "question", "answer": "answer"},
     "cloze": {"text": "text"},
