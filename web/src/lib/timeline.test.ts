@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { makeNote, makeRelation } from "../../test/notes";
-import { px } from "./axis";
+import { inPeriod, px } from "./axis";
 import {
   buildTimeline,
   density,
   fitScale,
-  inPeriod,
   layoutScale,
   neighborItem,
   packRows,
@@ -93,6 +92,32 @@ describe("buildTimeline", () => {
       { guid: "a", important: false, oneWay: "out" },
     ]);
     expect(t.links.get("d")).toBeUndefined();
+  });
+});
+
+describe("cards on the timeline", () => {
+  const t = buildTimeline(
+    [
+      makeNote("e", { type: "event" }),
+      makeNote("other"),
+      makeNote("q", { type: "qa", name: "", question: "Why?", date_start: "" }),
+      makeNote("alone", { type: "cloze", name: "", text: "x", date_start: "" }),
+    ],
+    [makeRelation("q", "e", { important: true }), makeRelation("e", "other")],
+  );
+  const item = (guid: string) => t.items.find((i) => i.guid === guid);
+
+  it("belong to the notes they are about and have no place of their own", () => {
+    expect(t.items.map((i) => i.guid)).toEqual(["e", "other"]);
+    expect(item("e")?.cards.map((c) => c.guid)).toEqual(["q"]);
+    expect(item("other")?.cards).toEqual([]);
+  });
+
+  it("know their notes, but are no relation of these notes", () => {
+    expect(t.links.get("q")).toEqual([
+      { guid: "e", important: true, oneWay: null },
+    ]);
+    expect(t.links.get("e")?.map((l) => l.guid)).toEqual(["other"]);
   });
 });
 

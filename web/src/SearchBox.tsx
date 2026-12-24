@@ -1,0 +1,104 @@
+import { useId, useMemo, useState } from "react";
+import { moved, optionId, Options } from "./Options";
+import type { NoteFilter } from "./lib/filter";
+import { suggest } from "./lib/suggest";
+import type { TagGroup } from "./lib/tags";
+
+const SUGGESTIONS = 8;
+
+interface Props {
+  filter: NoteFilter;
+  tags: TagGroup[];
+  /** Number of notes the filter shows; with none, Enter takes the first suggestion. */
+  shown: number;
+  onChange: (filter: NoteFilter) => void;
+}
+
+export function SearchBox({ filter, tags, shown, onChange }: Props) {
+  const list = useId();
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
+  const options = useMemo(
+    () => suggest(filter.text, filter, tags).slice(0, SUGGESTIONS),
+    [tags, filter],
+  );
+  const expanded = open && options.length > 0;
+  const current = active === -1 && shown === 0 ? 0 : active;
+  const take = (index: number) => {
+    const option = options[index];
+    if (option) {
+      onChange(option.apply(filter));
+      setActive(-1);
+    }
+  };
+
+  return (
+    <div className="search-box">
+      <input
+        type="text"
+        role="combobox"
+        data-filter
+        aria-label="Search and filter"
+        aria-expanded={expanded}
+        aria-controls={list}
+        aria-activedescendant={
+          expanded && current >= 0 ? optionId(list, current) : undefined
+        }
+        placeholder="Name, tag, type or years: 1789-1815 (/)"
+        value={filter.text}
+        onChange={(e) => {
+          setOpen(true);
+          setActive(-1);
+          onChange({ ...filter, text: e.target.value });
+        }}
+        onFocus={() => {
+          setOpen(true);
+        }}
+        onBlur={() => {
+          setOpen(false);
+        }}
+        onKeyDown={(e) => {
+          const next = moved(e.key, active, options.length);
+          if (expanded && next !== null) {
+            e.preventDefault();
+            setActive(next);
+          } else if (expanded && e.key === "Enter" && current >= 0) {
+            e.preventDefault();
+            take(current);
+          } else if (expanded && e.key === "Escape") {
+            e.stopPropagation();
+            setOpen(false);
+          } else if (e.key === "Backspace" && filter.text === "") {
+            onChange({ ...filter, tags: filter.tags.slice(0, -1) });
+          }
+        }}
+      />
+      {filter.text !== "" && (
+        <button
+          type="button"
+          className="clear"
+          aria-label="Clear the search text"
+          onClick={() => {
+            onChange({ ...filter, text: "" });
+          }}
+        >
+          ✕
+        </button>
+      )}
+      {expanded && (
+        <div className="popup">
+          <p className="popup-hint">Filter by this instead (↓ Enter)</p>
+          <Options
+            id={list}
+            label="Matching filters"
+            options={options}
+            chosen={[]}
+            active={current}
+            headings={false}
+            onPick={take}
+          />
+        </div>
+      )}
+    </div>
+  );
+}

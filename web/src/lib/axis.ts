@@ -75,9 +75,7 @@ function endOf(s: Segment): Pos {
 }
 
 /** Periods without notes longer than 150 years get a fixed, small width. */
-export function buildAxis(
-  spans: { start: number; end: number | null }[],
-): Axis {
+export function buildAxis(spans: Span[]): Axis {
   const parts = spans
     .flatMap(({ start, end }) => {
       const last = end ?? start;
@@ -159,6 +157,15 @@ export interface Period {
   to: number;
 }
 
+export interface Span {
+  start: number;
+  end: number | null;
+}
+
+export function inPeriod({ start, end }: Span, { from, to }: Period): boolean {
+  return start < to && (end ?? start) >= from;
+}
+
 /** A click takes one bar of the density; a drag snaps to the marks of the axis. */
 export function periodBetween(a: number, b: number, scale: number): Period {
   const step = a === b ? BUCKET_YEARS : Math.min(tickStep(scale), BUCKET_YEARS);
@@ -170,7 +177,8 @@ export function periodBetween(a: number, b: number, scale: number): Period {
 }
 
 export function formatPeriod({ from, to }: Period): string {
-  return `${formatYear(from)}–${formatYear(to - 1)}`;
+  const [first, last] = [formatYear(from), formatYear(to - 1)];
+  return first === last ? first : `${first}–${last}`;
 }
 
 export function emptyPeriods(axis: Axis): EmptyPeriod[] {

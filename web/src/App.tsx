@@ -9,11 +9,10 @@ import {
 import { useStore } from "zustand";
 import { Account } from "./Account";
 import { AnkiActions } from "./AnkiActions";
-import { FilterBox } from "./FilterBox";
-import { chipsOf, FilterStatus } from "./FilterStatus";
+import { FilterBar } from "./FilterBar";
 import { Graph } from "./Graph";
 import { Help } from "./Help";
-import { useOnTimeline, useKeymap, useRouteNoteId } from "./hooks";
+import { useKeymap, useRoute } from "./hooks";
 import { Timeline } from "./Timeline";
 import { NoteDetail } from "./NoteDetail";
 import { NewNote } from "./NewNote";
@@ -22,33 +21,35 @@ import { NoteList } from "./NoteList";
 import { Palette } from "./Palette";
 import { Splitter } from "./Splitter";
 import { StatusBar } from "./StatusBar";
-import type { NoteType } from "./lib/api";
+import type { NoteType, Relation } from "./lib/api";
 import { actionNoteType, isAction, type Action } from "./lib/keymap";
-import { viewStore, isViewFiltered } from "./lib/view";
+import {
+  filterContext,
+  filterNotes,
+  NOTE_TYPES,
+  toggled,
+  TYPE_LABELS,
+} from "./lib/filter";
 import { buildGraph } from "./lib/graph";
-import { filterNotes, isFiltered, NO_FILTER, stepId } from "./lib/list";
-import { TIMELINE_HASH, noteHash } from "./lib/route";
+import { stepId } from "./lib/list";
+import { viewHash } from "./lib/route";
 import type { PaletteAction, PaletteEntry } from "./lib/search";
 import { allows, sessionStore } from "./lib/session";
 import { statusStore } from "./lib/status";
 import { snapshotStore } from "./lib/store";
-import { tagGroups } from "./lib/tags";
 import { titleOf } from "./lib/text";
+import { setFilter, viewStore } from "./lib/view";
 import { panelStore } from "./panel-store";
-
-const TYPES: { type: NoteType; label: string }[] = [
-  { type: "person", label: "Persons" },
-  { type: "event", label: "Events" },
-  { type: "qa", label: "QA" },
-  { type: "cloze", label: "Cloze" },
-];
 
 const PALETTE_ACTIONS: PaletteAction[] = [
   { id: "help", label: "Show keyboard help" },
   { id: "timeline", label: "Switch between the timeline and the list (v)" },
   { id: "sync", label: "Sync with Anki (Ctrl+S)" },
   { id: "import-anki", label: "Import Anki edits" },
-  ...TYPES.map((t) => ({ id: `type-${t.type}`, label: `Show ${t.label}` })),
+  ...NOTE_TYPES.map((t) => ({
+    id: `type-${t}`,
+    label: `Show only ${TYPE_LABELS[t]}, or all again`,
+  })),
 ];
 
 const TIMELINE_ACTIONS = new Set<Action>([
@@ -64,6 +65,8 @@ const TIMELINE_ACTIONS = new Set<Action>([
   "type-cloze",
 ]);
 
+const NO_RELATIONS: Relation[] = [];
+
 export function App() {
   const status = useStore(snapshotStore, (s) => s.status);
   const error = useStore(snapshotStore, (s) => s.error);
@@ -73,12 +76,10 @@ export function App() {
   const byType = useStore(snapshotStore, (s) => s.byType);
   const session = useStore(sessionStore, (s) => s.session);
   const canEdit = session?.can_edit === true;
-  const routeId = useRouteNoteId();
-  const onTimeline = useOnTimeline();
+  const { onTimeline, noteId: routeId } = useRoute();
   const listWidth = useStore(panelStore, (s) => s.list);
   const graphWidth = useStore(panelStore, (s) => s.graph);
-  const [type, setType] = useState<NoteType>("person");
-  const [filter, setFilter] = useState(NO_FILTER);
+  const filter = useStore(viewStore, (s) => s.filter);
   const [creating, setCreating] = useState<NoteType | null>(null);
   const [overlay, setOverlay] = useState<"palette" | "help" | null>(null);
   const [notice, setNotice] = useState({ text: "", n: 0 });
@@ -95,7 +96,7 @@ export function App() {
   const visiting = session !== null && !canEdit;
   useEffect(() => {
     if (visiting && ["", "#", "#/"].includes(window.location.hash)) {
-      window.location.replace(TIMELINE_HASH);
+      window.location.replace(viewHash(true, null));
     }
   }, [visiting]);
   const allowed = useCallback(
@@ -103,36 +104,32 @@ export function App() {
     [session],
   );
 
-  const visible = useMemo(
-    () => filterNotes(byType[type], filter),
-    [byType, type, filter],
+  const notes = useMemo(
+    () => NOTE_TYPES.flatMap((type) => byType[type]),
+    [byType],
   );
-  const filtered = isFiltered(filter);
-  const timelineFiltered = useStore(viewStore, (s) => isViewFiltered(s.filter));
-  const tabCount = (t: NoteType) => {
-    const all = String(byType[t].length);
-    return filtered
-      ? `${String(filterNotes(byType[t], filter).length)} of ${all}`
-      : all;
-  };
+  const relations = snapshot?.relations ?? NO_RELATIONS;
+  const context = useMemo(
+    () => filterContext(notes, relations),
+    [notes, relations],
+  );
+  const visible = useMemo(
+    () => filterNotes(notes, filter, context),
+    [notes, filter, context],
+  );
   const current = routeId === null ? null : (byId.get(routeId) ?? null);
-  const context = onTimeline
+  const place = onTimeline
     ? "Timeline"
     : creating !== null
       ? `New ${creating}`
       : current && titleOf(current);
   useEffect(() => {
-    document.title = context
-      ? `${context} – Ultimate History`
-      : "Ultimate History";
-  }, [context]);
+    document.title = place ? `${place} – Ultimate History` : "Ultimate History";
+  }, [place]);
   const [seenId, setSeenId] = useState<string | null>(null);
   if ((current?.id ?? null) !== seenId) {
     setSeenId(current?.id ?? null);
     setCreating(null);
-    if (current) {
-      setType(current.type);
-    }
   }
   useEffect(() => {
     if (notice.text === "") {
@@ -151,47 +148,41 @@ export function App() {
       document.querySelector<HTMLElement>(".note-list a")?.focus();
     }
   });
-  const graph = useMemo(
-    () => buildGraph(snapshot?.notes ?? [], snapshot?.relations ?? []),
-    [snapshot],
-  );
-  const tags = useMemo(() => tagGroups(byType[type]), [byType, type]);
-
+  const graph = useMemo(() => buildGraph(notes, relations), [notes, relations]);
   const go = useCallback((id: string | null) => {
     if (id !== null) {
-      window.location.hash = noteHash(id);
+      window.location.hash = viewHash(false, id);
     }
   }, []);
 
-  const showType = useCallback(
-    (next: NoteType) => {
-      setType(next);
-      if (onTimeline) {
-        window.location.hash = "#/";
-      }
-    },
-    [onTimeline],
-  );
-
   const toggleTimeline = useCallback(() => {
-    if (onTimeline) {
-      const last = viewStore.getState().focus;
-      const note = last === null ? undefined : byGuid.get(last);
-      window.location.hash = note ? noteHash(note.id) : "#/";
-    } else {
-      if (current) {
-        viewStore.setState({ focus: current.guid });
-      }
-      window.location.hash = TIMELINE_HASH;
-    }
-  }, [onTimeline, byGuid, current]);
+    window.location.hash = viewHash(!onTimeline, routeId);
+  }, [onTimeline, routeId]);
+
+  const toggleType = (type: NoteType) => {
+    const { filter: f } = viewStore.getState();
+    setFilter({ ...f, types: toggled(f.types, type) });
+  };
+
+  const newNote = useCallback(() => {
+    const [only, ...more] = viewStore.getState().filter.types;
+    setCreating(
+      only !== undefined && more.length === 0
+        ? only
+        : (current?.type ?? "person"),
+    );
+  }, [current]);
 
   const run = useCallback(
     (action: Action): boolean => {
       if (action === "cancel") {
         setOverlay(null);
-        if (document.activeElement instanceof HTMLElement) {
-          document.activeElement.blur();
+        const active = document.activeElement;
+        if (overlay === null && onTimeline && !active?.matches("input")) {
+          window.location.replace(viewHash(true, null));
+        }
+        if (active instanceof HTMLElement) {
+          active.blur();
         }
         return true;
       }
@@ -205,7 +196,7 @@ export function App() {
       if (action === "next" || action === "prev") {
         go(stepId(visible, routeId, action === "next" ? 1 : -1));
       } else if (actionType !== null) {
-        showType(actionType);
+        toggleType(actionType);
       } else if (action === "palette") {
         setOverlay("palette");
       } else if (action === "help") {
@@ -230,7 +221,7 @@ export function App() {
       } else if (action === "timeline") {
         toggleTimeline();
       } else if (action === "new-note") {
-        setCreating(type);
+        newNote();
       } else if (action === "add-relation") {
         document.querySelector<HTMLElement>("[data-add-relation]")?.focus();
       } else if (action === "graph") {
@@ -259,9 +250,8 @@ export function App() {
       go,
       overlay,
       routeId,
-      showType,
+      newNote,
       toggleTimeline,
-      type,
       visible,
     ],
   );
@@ -272,17 +262,13 @@ export function App() {
   const pick = (entry: PaletteEntry) => {
     setOverlay(null);
     if (entry.kind === "note") {
-      const note = byId.get(entry.id);
-      if (note) {
-        setType(note.type);
-        go(note.id);
-      }
+      window.location.hash = viewHash(onTimeline, entry.id);
     } else if (entry.id === "sync" || entry.id === "import-anki") {
       void statusStore.getState().run(entry.id);
     } else if (isAction(entry.id)) {
       const picked = actionNoteType(entry.id);
       if (picked !== null) {
-        showType(picked);
+        toggleType(picked);
       } else if (entry.id === "help") {
         setOverlay("help");
       } else if (entry.id === "timeline") {
@@ -295,41 +281,21 @@ export function App() {
     <div className="app">
       <header>
         <h1>
-          <a href={visiting ? TIMELINE_HASH : "#/"} title="Go to the main page">
+          <a href={viewHash(visiting, null)} title="Go to the main page">
             Ultimate History
           </a>
         </h1>
-        <nav aria-label="Note type">
-          {TYPES.map((t, i) => (
-            <button
-              key={t.type}
-              type="button"
-              aria-pressed={!onTimeline && t.type === type}
-              onClick={() => {
-                showType(t.type);
-              }}
+        <nav aria-label="View" title="Switch the view (v)">
+          {[false, true].map((timeline) => (
+            <a
+              key={String(timeline)}
+              href={viewHash(timeline, routeId)}
+              aria-current={timeline === onTimeline ? "page" : undefined}
             >
-              {i + 1} {t.label} ({tabCount(t.type)})
-            </button>
+              {timeline ? "Timeline" : "List"}
+            </a>
           ))}
         </nav>
-        <a
-          href={TIMELINE_HASH}
-          aria-current={onTimeline ? "true" : undefined}
-          onClick={(e) => {
-            if (!onTimeline && !(e.ctrlKey || e.metaKey || e.shiftKey)) {
-              e.preventDefault();
-              toggleTimeline();
-            }
-          }}
-        >
-          Timeline
-          {timelineFiltered && (
-            <small className="filter-mark" title="A filter hides notes there">
-              filtered
-            </small>
-          )}
-        </a>
         <span>
           {snapshot && canEdit ? `Revision ${String(snapshot.revision)}` : ""}
         </span>
@@ -358,13 +324,25 @@ export function App() {
         </p>
       )}
       {!ready && status !== "error" && <p>Loading...</p>}
+      {ready && (
+        <FilterBar
+          notes={notes}
+          context={context}
+          filter={filter}
+          shown={visible.length}
+          curating={canEdit}
+          onChange={setFilter}
+        />
+      )}
       {ready && onTimeline && (
         <main className="timeline-main">
           <Timeline
-            notes={snapshot?.notes ?? []}
-            relations={snapshot?.relations ?? []}
+            notes={notes}
+            relations={relations}
+            context={context}
+            filter={filter}
+            selected={current}
             curating={canEdit}
-            onOpen={go}
           />
         </main>
       )}
@@ -379,21 +357,11 @@ export function App() {
         >
           <section aria-label="List">
             <div className="list-head">
-              <FilterBox
-                filter={filter}
-                groups={tags}
-                shown={visible.length}
-                onChange={setFilter}
-              />
-              {filtered && (
-                <FilterStatus
-                  shown={visible.length}
-                  total={byType[type].length}
-                  chips={chipsOf(filter, setFilter)}
-                  onClear={() => {
-                    setFilter(NO_FILTER);
-                  }}
-                />
+              <span>{visible.length} notes</span>
+              {allowed("new-note") && (
+                <button type="button" title="New note (n)" onClick={newNote}>
+                  + New
+                </button>
               )}
             </div>
             <NoteList notes={visible} currentId={routeId} />
@@ -401,20 +369,17 @@ export function App() {
           <Splitter panel="list" label="Resize the list" side="left" />
           <section aria-label="Detail">
             {!canEdit ? (
-              <NoteView
-                note={current}
-                relations={snapshot?.relations ?? []}
-                byGuid={byGuid}
-              />
+              <NoteView note={current} relations={relations} byGuid={byGuid} />
             ) : creating !== null ? (
               <NewNote
+                key={creating}
                 type={creating}
+                onType={setCreating}
                 vocabulary={snapshot?.tags ?? []}
                 onCreated={(guid) => {
                   setCreating(null);
                   const created = snapshotStore.getState().byGuid.get(guid);
                   if (created) {
-                    setType(created.type);
                     go(created.id);
                   }
                 }}
@@ -428,12 +393,11 @@ export function App() {
                 note={current}
                 vocabulary={snapshot?.tags ?? []}
                 incoming={
-                  snapshot?.relations.filter(
-                    (r) => r.target_guid === current?.guid,
-                  ).length ?? 0
+                  relations.filter((r) => r.target_guid === current?.guid)
+                    .length
                 }
-                notes={snapshot?.notes ?? []}
-                relations={snapshot?.relations ?? []}
+                notes={notes}
+                relations={relations}
                 byGuid={byGuid}
                 onLost={(text) => {
                   setNotice((old) => ({ text, n: old.n + 1 }));
@@ -465,7 +429,7 @@ export function App() {
       {canEdit && <StatusBar />}
       {overlay === "palette" && (
         <Palette
-          notes={snapshot?.notes ?? []}
+          notes={notes}
           actions={PALETTE_ACTIONS.filter((a) => allowed(a.id))}
           onPick={pick}
           onClose={() => {

@@ -186,5 +186,6 @@ describe("periodBetween", () => {
   it("is named by its first and last year", () => {
     expect(formatPeriod({ from: 1800, to: 1825 })).toBe("1800–1824");
     expect(formatPeriod({ from: -25, to: 25 })).toBe("25 BCE–24");
+    expect(formatPeriod({ from: 1848, to: 1849 })).toBe("1848");
   });
 });

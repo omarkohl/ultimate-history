@@ -1,15 +1,27 @@
 import { GAP_LABELS, type Gaps } from "./lib/gaps";
-import { noteHash } from "./lib/route";
-import type { Link, TimelineItem } from "./lib/timeline";
+import { noteHash, viewHash } from "./lib/route";
+import type { Card, Link } from "./lib/timeline";
+
+/** What the card shows of a note; a question has no dates and no place. */
+export interface CardNote {
+  guid: string;
+  id: string;
+  name: string;
+  dates: string;
+  text: string;
+  picture: string;
+  cards: Card[];
+}
 
 interface Props {
-  item: TimelineItem;
+  item: CardNote;
   links: Link[];
   /** Related notes that the filters hide. */
   hidden: number;
+  /** Why the note itself is not on the timeline. */
+  absent: string | null;
   gaps: Gaps | null;
   pinned: boolean;
-  onOpen: () => void;
   onClose: () => void;
 }
 
@@ -17,9 +29,9 @@ export function TimelineCard({
   item,
   links,
   hidden,
+  absent,
   gaps,
   pinned,
-  onOpen,
   onClose,
 }: Props) {
   const oneWay = links.filter((l) => l.oneWay).length;
@@ -34,7 +46,17 @@ export function TimelineCard({
       <div>
         <strong>{item.name}</strong> <small>{item.dates}</small>
         <p>{item.text}</p>
+        {item.cards.length > 0 && (
+          <ul aria-label="Questions about this note">
+            {item.cards.map((c) => (
+              <li key={c.guid}>
+                <a href={viewHash(true, c.id)}>{c.title}</a>
+              </li>
+            ))}
+          </ul>
+        )}
         <p className="timeline-facts">
+          {absent !== null && <span className="gap-badge">{absent}</span>}
           <span>
             {links.length} related{oneWay > 0 && `, ${String(oneWay)} one-way`}
             {hidden > 0 && `, ${String(hidden)} hidden by the filters`}
@@ -61,13 +83,7 @@ export function TimelineCard({
           <a
             className="button"
             href={noteHash(item.id)}
-            title="Open this note (Enter or double-click)"
-            onClick={(e) => {
-              if (!(e.ctrlKey || e.metaKey || e.shiftKey)) {
-                e.preventDefault();
-                onOpen();
-              }
-            }}
+            title="Open this note in the list (Enter or double-click)"
           >
             {gaps === null ? "Open" : "Edit"}
           </a>

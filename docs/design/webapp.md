@@ -360,13 +360,18 @@ Principle: **load everything once, do everything client-side.** The full snapsho
 server revision is newer, so agent changes appear live while the human watches.
 
 Layout: list (left) · detail/editor (center) · 1-hop neighborhood graph (right).
-URLs: `#/note/<id>`, so browser back/forward work.
+URLs: `#/note/<id>` and `#/timeline/<id>`, so browser back/forward work and both views have the same
+selected note.
 
 v1 features:
 
 - Command palette (`Ctrl+K`): fuzzy jump to any note, and all actions.
-- List per type, sorted like the CSV. One search field for names and tags, a menu to select several tags.
-  An active filter is always visible, with the number of hidden notes.
+- One filter for the list and the timeline, in a bar above both: text, note types, years, tags, data gaps.
+  The type is a criterion like the others, not a separate list. One search field finds every criterion, so
+  nobody must know the menus. An active filter is always visible, with the number of hidden notes.
+- QA and cloze have no dates, so no bar on the timeline: each one is a mark at the notes it is about, and
+  the time filter uses the dates of these notes. A relation is not required (a hard rule would refuse
+  notes from Anki and Excel); "To do" lists cards without one.
 - Detail editor: fields show as rendered HTML. Inline edit as simple text (line breaks, `*italic*`,
   `**bold**`, Markdown links) or as raw HTML, with a preview. No WYSIWYG editor: browsers rewrite the
   HTML (`<div>`, `&nbsp;`), so a small edit would change unrelated parts of the CSV cell.
@@ -390,15 +395,15 @@ Keyboard (all actions reachable without mouse; `?` shows the list):
 |---|---|
 | `Ctrl+K` / `/` | jump / filter |
 | `j` `k` | next / previous in list |
-| `1`–`4` | switch type (person, event, QA, cloze) |
+| `1`–`4` | show only a type, or all again (person, event, QA, cloze) |
 | `e` / `Enter` | edit focused field |
 | `Ctrl+Enter` / `Esc` | save / cancel |
 | `r` | add relation |
 | `g` | focus graph, arrows to move, `Enter` to open |
-| `n` | new note of current type |
+| `n` | new note |
 | `a` | mark the focused relation as important |
 | `u` | undo last change (inverse changeset) |
-| `v` | switch between the time axis and the editor |
+| `v` | switch between the timeline and the list |
 | `Ctrl+S` | sync |
 
 Speed budget: any keystroke action < 50 ms; edit round-trip < 200 ms on localhost.

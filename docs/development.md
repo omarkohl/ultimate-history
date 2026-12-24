@@ -96,15 +96,20 @@ Point at a neighbor to read both descriptions, click to open it. Keys: `g`, arro
 Drag the borders of the list and the graph to resize them (keys on the focused border: left, right,
 `Home`, `End`; `Enter` or a double-click resets). `lib/panels.ts` keeps the widths in the browser.
 
-Filters (`FilterBox.tsx`, `FilterStatus.tsx`, `lib/tags.ts`): the list and the time axis have the same box. The
-search field filters by name and suggests tags; the "Tags" menu selects several. Both write the same filter.
-Tags of one category are alternatives, each category must match. While a filter hides notes, a bar says
-how many, with one chip for each filter; the type buttons and the Timeline link show it too.
+Filter (`FilterBar.tsx`, `lib/filter.ts`): one bar and one filter (`lib/view.ts`) for the list and the
+timeline. Criteria: text, types, years, tags, data gap ("To do", editors only). Values of one kind are
+alternatives, each kind must match. The search field also suggests types, years (`1789-1815`,
+`lib/years.ts`) and tags (`lib/suggest.ts`). While a filter hides notes, a line says how many, with one chip
+for each value. QA and cloze have no dates: they take the time of their related notes.
 
-Timeline (`v` or "Timeline", `#/timeline`): the persons and events on a time axis. `Timeline.tsx` holds the
-filters, the data gaps (`lib/gaps.ts`), the relations of the active note and the info card;
-`TimeAxis.tsx` draws the axis. `lib/view.ts` keeps filters and
-position during a trip to the editor. `lib/axis.ts` maps years to places: a period of more than 150
+Selection: the URL holds the selected note in both views (`#/note/<id>`, `#/timeline/<id>`,
+`lib/route.ts`), so a change of the view keeps it, also when there is none. The palette keeps the view.
+
+Timeline (`v` or "Timeline"): the persons and events on a time axis. QA and cloze have no bar: `?2` on a
+bar counts those about this note that match the filter, and the card lists them. `Timeline.tsx`
+applies the filter and shows the relations of the active note and its card;
+`TimeAxis.tsx` draws the axis. `lib/view.ts` keeps the
+position while the list is open. `lib/axis.ts` maps years to places: a period of more than 150
 years without notes gets a fixed width. `lib/timeline.ts` packs the rows. Only CSS
 (`--k`) computes the item positions, so a zoom step does not render the items again. Keys there:
 arrows, `Home`, `End`, `+`, `-`, `0` (all years, or the selected period), `Enter` (editor); `Ctrl`+wheel zooms, drag pans.

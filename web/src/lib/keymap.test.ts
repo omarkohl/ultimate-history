@@ -109,7 +109,7 @@ describe("helpRows", () => {
     });
     expect(rows).toContainEqual({
       keys: "1-4",
-      description: "Switch type (person, event, QA, cloze)",
+      description: "Show only a type, or all again (person, event, QA, cloze)",
     });
     expect(rows.every((r) => r.keys !== "" && r.description !== "")).toBe(true);
   });

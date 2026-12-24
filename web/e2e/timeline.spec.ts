@@ -34,7 +34,7 @@ test("a click keeps a note selected, Edit opens it", async ({
   await page.getByRole("link", { name: "Timeline" }).click();
   await expect(axis(page)).toBeFocused();
   await page
-    .getByRole("combobox", { name: "Search names and tags" })
+    .getByRole("combobox", { name: "Search and filter" })
     .fill("e2e pin");
   await expect(axis(page).getByRole("link")).toHaveCount(2);
   const one = bar(page, "E2E Pin One");
@@ -82,7 +82,7 @@ test("filters stay after a trip to the editor", async ({ page, request }) => {
   expect(put.ok(), await put.text()).toBe(true);
   await openApp(page);
   await page.getByRole("link", { name: "Timeline" }).click();
-  const filter = page.getByRole("combobox", { name: "Search names and tags" });
+  const filter = page.getByRole("combobox", { name: "Search and filter" });
   await expect(axis(page)).toBeFocused();
   await page.keyboard.press("/");
   await expect(filter).toBeFocused();
@@ -95,16 +95,46 @@ test("filters stay after a trip to the editor", async ({ page, request }) => {
   await expect(
     page.getByRole("heading", { level: 2, name: "E2E Filter Two" }),
   ).toBeVisible();
-  await expect(page.getByRole("link", { name: /^Timeline/ })).toContainText(
-    "filtered",
-  );
+  await expect(page.getByText(/^Filter on: 2 of \d+ shown/)).toBeVisible();
   await page.goBack();
   await expect(axis(page).getByRole("link")).toHaveCount(2);
   await expect(bar(page, "E2E Filter Two")).toBeFocused();
 
+  await page.getByRole("button", { name: /^To do/ }).click();
   await page.getByRole("button", { name: /^Missing reverse/ }).click();
   await page.getByRole("button", { name: "Clear filters" }).click();
   await expect(bar(page, "E2E Filter One")).toBeAttached();
+});
+
+test("the selected note stays selected in both directions", async ({
+  page,
+  request,
+}) => {
+  await seedPerson(request, "E2E Same One");
+  await seedPerson(request, "E2E Same Two");
+  await openThroughPalette(page, "E2E Same One");
+  await page.keyboard.press("v");
+  const card = page.getByRole("complementary", { name: "Selected note" });
+  await expect(card).toContainText("E2E Same One");
+  await page
+    .getByRole("combobox", { name: "Search and filter" })
+    .fill("e2e same");
+  await bar(page, "E2E Same Two").click();
+  await expect(card).toContainText("E2E Same Two");
+  await page.getByRole("link", { name: "List" }).click();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "E2E Same Two" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("list", { name: "Notes" }).locator("[aria-current=true]"),
+  ).toHaveText("E2E Same Two");
+
+  await page.getByRole("link", { name: "Timeline" }).click();
+  await expect(card).toContainText("E2E Same Two");
+  await page.keyboard.press("Escape");
+  await expect(card).toHaveCount(0);
+  await page.getByRole("link", { name: "List" }).click();
+  await expect(page.getByText("Select a note.")).toBeVisible();
 });
 
 test("arrow keys walk the axis and zoom keeps the note in view", async ({
@@ -128,16 +158,21 @@ test("arrow keys walk the axis and zoom keeps the note in view", async ({
   await expect(bar(page, "E2E Zoom Person")).toBeInViewport();
 });
 
-test("a type key leaves the time axis for the list", async ({ page }) => {
+test("a type key filters the time axis and the list", async ({ page }) => {
   await openApp(page);
   await page.getByRole("link", { name: "Timeline" }).click();
   await expect(axis(page)).toBeFocused();
   await page.keyboard.press("2");
+  const events = page.getByRole("button", { name: /^2 Events/ });
+  await expect(events).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    axis(page).getByRole("heading", { name: /^Persons/ }),
+  ).toHaveCount(0);
+  await page.keyboard.press("v");
   await expect(page.getByRole("list", { name: "Notes" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /^2 Events/ })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expect(events).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("2");
+  await expect(page.getByText(/^Filter on/)).toHaveCount(0);
 });
 
 test("a click or a drag on the time bar shows only that period", async ({

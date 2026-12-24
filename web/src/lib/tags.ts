@@ -61,7 +61,3 @@ export function findTags(groups: TagGroup[], query: string): TagOption[] {
     }),
   );
 }
-
-export function toggleTag(tags: string[], tag: string): string[] {
-  return tags.includes(tag) ? tags.filter((t) => t !== tag) : [...tags, tag];
-}

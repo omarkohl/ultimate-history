@@ -1,46 +1,45 @@
 import { useCallback, useMemo, useState } from "react";
-import { useStore } from "zustand";
-import { TimelineCard } from "./TimelineCard";
 import { TimeAxis } from "./TimeAxis";
-import { FilterBox } from "./FilterBox";
-import { chipsOf, FilterStatus } from "./FilterStatus";
+import { TimelineCard } from "./TimelineCard";
 import type { Note, Relation } from "./lib/api";
-import { formatPeriod } from "./lib/axis";
+import { inPeriod } from "./lib/axis";
 import {
-  viewStore,
-  isViewFiltered,
-  NO_VIEW_FILTER,
-  type ViewFilter,
-} from "./lib/view";
-import {
-  countGaps,
-  findGaps,
-  GAP_HINTS,
-  GAP_LABELS,
-  type GapKind,
-} from "./lib/gaps";
-import { filterNotes } from "./lib/list";
-import { tagGroups } from "./lib/tags";
-import { buildTimeline, inPeriod, type Link } from "./lib/timeline";
+  filterNotes,
+  isCard,
+  type FilterContext,
+  type NoteFilter,
+} from "./lib/filter";
+import { noteHash, viewHash } from "./lib/route";
+import { plainText, titleOf } from "./lib/text";
+import { buildTimeline, type Link } from "./lib/timeline";
+import { setFilter } from "./lib/view";
 
-const setFilter = (filter: ViewFilter) => {
-  viewStore.setState({ filter });
-};
-const GAP_KINDS = Object.keys(GAP_LABELS) as GapKind[];
 const NO_LINKS: Link[] = [];
 
 interface Props {
   notes: Note[];
   relations: Relation[];
+  context: FilterContext;
+  filter: NoteFilter;
+  selected: Note | null;
   curating: boolean;
-  onOpen: (id: string) => void;
 }
 
-export function Timeline({ notes, relations, curating, onOpen }: Props) {
-  const filter = useStore(viewStore, (s) => s.filter);
-  const { period, gap } = filter;
+export function Timeline({
+  notes,
+  relations,
+  context,
+  filter,
+  selected,
+  curating,
+}: Props) {
+  const { period } = filter;
   const [hovered, setHovered] = useState<string | null>(null);
-  const [pinned, setPinned] = useState(() => viewStore.getState().focus);
+  const [seen, setSeen] = useState(selected);
+  if (seen !== selected) {
+    setSeen(selected);
+    setHovered(null);
+  }
 
   const timeline = useMemo(
     () => buildTimeline(notes, relations),
@@ -50,21 +49,26 @@ export function Timeline({ notes, relations, curating, onOpen }: Props) {
     () => new Map(timeline.items.map((i) => [i.guid, i])),
     [timeline],
   );
-  const gaps = useMemo(() => findGaps(notes, relations), [notes, relations]);
-  const counts = useMemo(
-    () => countGaps(new Map([...gaps].filter(([guid]) => byGuid.has(guid)))),
-    [gaps, byGuid],
+  const matching = useMemo(
+    () =>
+      new Set(
+        filterNotes(notes, { ...filter, period: null }, context).map(
+          (n) => n.guid,
+        ),
+      ),
+    [notes, filter, context],
   );
-  const tags = useMemo(
-    () => tagGroups(notes.filter((n) => byGuid.has(n.guid))),
-    [notes, byGuid],
+  // A question has no place of its own: its notes stand for it.
+  const anyPeriod = useMemo(
+    () =>
+      timeline.items
+        .map((i) => ({
+          ...i,
+          cards: i.cards.filter((c) => matching.has(c.guid)),
+        }))
+        .filter((i) => matching.has(i.guid) || i.cards.length > 0),
+    [timeline, matching],
   );
-  const anyPeriod = useMemo(() => {
-    const shown = new Set(filterNotes(notes, filter).map((n) => n.guid));
-    return timeline.items.filter(
-      (i) => shown.has(i.guid) && (gap === null || gaps.get(i.guid)?.has(gap)),
-    );
-  }, [notes, timeline, gaps, filter, gap]);
   const items = useMemo(
     () =>
       period === null
@@ -72,115 +76,50 @@ export function Timeline({ notes, relations, curating, onOpen }: Props) {
         : anyPeriod.filter((i) => inPeriod(i, period)),
     [anyPeriod, period],
   );
-  const shownGaps = GAP_KINDS.filter((k) => counts[k] > 0 || gap === k);
-  const chips = [
-    ...chipsOf(filter, setFilter),
-    ...(period === null
-      ? []
-      : [
-          {
-            label: formatPeriod(period),
-            onRemove: () => {
-              setFilter({ ...filter, period: null });
-            },
-          },
-        ]),
-    ...(gap === null
-      ? []
-      : [
-          {
-            label: GAP_LABELS[gap],
-            onRemove: () => {
-              setFilter({ ...filter, gap: null });
-            },
-          },
-        ]),
-  ];
+  const shown = useMemo(() => new Set(items.map((i) => i.guid)), [items]);
+  const undated = timeline.undated.filter((n) => matching.has(n.guid));
 
-  const shownGuids = useMemo(() => new Set(items.map((i) => i.guid)), [items]);
-  const isPinned = pinned !== null && byGuid.has(pinned);
-  const active = isPinned ? pinned : hovered;
-  const activeItem = active === null ? undefined : byGuid.get(active);
+  const active = selected?.guid ?? hovered;
+  const placed = active === null ? undefined : byGuid.get(active);
+  const activeItem =
+    placed ??
+    (selected && {
+      guid: selected.guid,
+      id: selected.id,
+      name: titleOf(selected),
+      dates: "",
+      text: plainText(
+        selected.answer || selected.known_for || selected.summary,
+      ),
+      picture: selected.picture,
+      cards: [],
+    });
   const links = timeline.links.get(activeItem?.guid ?? "") ?? NO_LINKS;
   const related = useMemo(
     () => new Map(links.map((l) => [l.guid, l])),
     [links],
   );
 
+  const select = useCallback(
+    (guid: string | null) => {
+      const id = guid === null ? null : (byGuid.get(guid)?.id ?? null);
+      window.location.replace(viewHash(true, id));
+    },
+    [byGuid],
+  );
   const open = useCallback(
     (guid: string) => {
       const item = byGuid.get(guid);
       if (item) {
-        viewStore.setState({ focus: guid });
-        onOpen(item.id);
+        window.location.hash = noteHash(item.id);
       }
     },
-    [byGuid, onOpen],
+    [byGuid],
   );
-
-  const pin = (guid: string | null) => {
-    setPinned(guid);
-    setHovered(null);
-    if (guid !== null) {
-      viewStore.setState({ focus: guid });
-    }
-  };
 
   return (
     <section className="timeline" aria-label="Timeline">
-      <div className="timeline-bar">
-        <FilterBox
-          filter={filter}
-          groups={tags}
-          shown={items.length}
-          onChange={setFilter}
-        />
-        {curating && shownGaps.length > 0 && (
-          <div role="group" aria-label="Data gaps" className="timeline-gaps">
-            <span>To do:</span>
-            {shownGaps.map((kind) => (
-              <button
-                key={kind}
-                type="button"
-                aria-pressed={gap === kind}
-                title={GAP_HINTS[kind]}
-                onClick={() => {
-                  setFilter({ ...filter, gap: gap === kind ? null : kind });
-                }}
-              >
-                {GAP_LABELS[kind]} <span className="count">{counts[kind]}</span>
-              </button>
-            ))}
-          </div>
-        )}
-        <span className="timeline-total">
-          {timeline.items.length} notes
-          {timeline.undated.length > 0 && (
-            <span title={timeline.undated.map((n) => n.name).join("\n")}>
-              , {timeline.undated.length} more without a date
-            </span>
-          )}
-        </span>
-      </div>
-      {isViewFiltered(filter) && (
-        <FilterStatus
-          shown={items.length}
-          total={timeline.items.length}
-          chips={chips}
-          onClear={() => {
-            setFilter(NO_VIEW_FILTER);
-          }}
-        />
-      )}
-      <div
-        className="timeline-view"
-        onKeyDown={(e) => {
-          if (e.key === "Escape" && isPinned) {
-            e.stopPropagation();
-            pin(null);
-          }
-        }}
-      >
+      <div className="timeline-view">
         {items.length === 0 && (
           <p className="timeline-empty">No note matches the filters.</p>
         )}
@@ -188,28 +127,43 @@ export function Timeline({ notes, relations, curating, onOpen }: Props) {
           timeline={timeline}
           items={items}
           anyPeriod={anyPeriod}
+          selected={selected?.guid ?? null}
           active={active}
           related={related}
           onActive={setHovered}
-          onPin={pin}
+          onSelect={select}
           onOpen={open}
           period={period}
           onPeriod={(next) => {
             setFilter({ ...filter, period: next });
           }}
         />
+        {undated.length > 0 && period === null && (
+          <span
+            className="timeline-undated"
+            title={undated.map((n) => titleOf(n)).join("\n")}
+          >
+            {undated.length} not shown: no start date
+          </span>
+        )}
         {activeItem && (
           <TimelineCard
             item={activeItem}
             links={links}
-            hidden={links.filter((l) => !shownGuids.has(l.guid)).length}
-            gaps={curating ? gaps : null}
-            pinned={isPinned}
-            onOpen={() => {
-              open(activeItem.guid);
-            }}
+            hidden={links.filter((l) => !shown.has(l.guid)).length}
+            absent={
+              placed
+                ? shown.has(placed.guid)
+                  ? null
+                  : "Hidden by the filters"
+                : selected && isCard(selected.type)
+                  ? "Shown at its related notes"
+                  : "Not on the timeline: no start date"
+            }
+            gaps={curating ? context.gaps : null}
+            pinned={selected !== null}
             onClose={() => {
-              pin(null);
+              select(null);
             }}
           />
         )}

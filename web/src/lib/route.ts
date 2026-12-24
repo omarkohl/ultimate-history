@@ -1,24 +1,25 @@
-const PREFIX = "#/note/";
+/** "explore" is the old name of the timeline; old links use it. */
+const HASH = /^#\/(note|timeline|explore)(?:\/(.+))?$/;
 
-export function parseHash(hash: string): { noteId: string | null } {
-  if (!hash.startsWith(PREFIX)) {
-    return { noteId: null };
-  }
+export interface Route {
+  onTimeline: boolean;
+  /** The selected note: the same in both views. */
+  noteId: string | null;
+}
+
+export function parseHash(hash: string): Route {
+  const [, view, id] = HASH.exec(hash) ?? [];
+  const onTimeline = view === "timeline" || view === "explore";
   try {
-    const id = decodeURIComponent(hash.slice(PREFIX.length));
-    return { noteId: id === "" ? null : id };
+    return { onTimeline, noteId: id ? decodeURIComponent(id) : null };
   } catch {
-    return { noteId: null };
+    return { onTimeline, noteId: null };
   }
 }
 
-export function noteHash(id: string): string {
-  return PREFIX + encodeURIComponent(id);
+export function viewHash(onTimeline: boolean, id: string | null): string {
+  const view = onTimeline ? "#/timeline" : id === null ? "#/" : "#/note";
+  return id === null ? view : `${view}/${encodeURIComponent(id)}`;
 }
 
-export const TIMELINE_HASH = "#/timeline";
-/** The name of the timeline before it was renamed; old links use it. */
-const OLD_TIMELINE_HASH = "#/explore";
-
-export const isTimelineHash = (hash: string) =>
-  hash === TIMELINE_HASH || hash === OLD_TIMELINE_HASH;
+export const noteHash = (id: string) => viewHash(false, id);

@@ -10,13 +10,17 @@ test("a visitor browses the site and cannot edit", async ({ page }) => {
   await page.goto(process.env.E2E_HOSTED_URL ?? "");
   const axis = page.getByRole("region", { name: "Timeline" });
   await expect(axis).toBeVisible();
-  await expect(page.getByRole("group", { name: "Data gaps" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^To do/ })).toHaveCount(0);
 
   await page.keyboard.press("Control+k");
   await page
     .getByRole("combobox", { name: "Search notes and actions" })
     .fill("Otto von Bismarck");
   await page.keyboard.press("Enter");
+  await page
+    .getByRole("complementary", { name: "Selected note" })
+    .getByRole("link", { name: "Open" })
+    .click();
   await expect(
     page.getByRole("heading", { level: 2, name: "Otto von Bismarck" }),
   ).toBeVisible();

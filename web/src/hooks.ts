@@ -6,7 +6,7 @@ import {
   type RefObject,
 } from "react";
 import { resolveKey, type Action } from "./lib/keymap";
-import { isTimelineHash, parseHash } from "./lib/route";
+import { parseHash, type Route } from "./lib/route";
 
 function subscribeHash(cb: () => void): () => void {
   window.addEventListener("hashchange", cb);
@@ -15,14 +15,10 @@ function subscribeHash(cb: () => void): () => void {
   };
 }
 
-export function useRouteNoteId(): string | null {
-  const hash = useSyncExternalStore(subscribeHash, () => window.location.hash);
-  return parseHash(hash).noteId;
-}
-
-export function useOnTimeline(): boolean {
-  const hash = useSyncExternalStore(subscribeHash, () => window.location.hash);
-  return isTimelineHash(hash);
+export function useRoute(): Route {
+  return parseHash(
+    useSyncExternalStore(subscribeHash, () => window.location.hash),
+  );
 }
 
 function isInteractive(target: EventTarget | null): boolean {

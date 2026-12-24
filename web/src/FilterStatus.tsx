@@ -1,64 +1,77 @@
-import { toggleTag, tagLabel } from "./lib/tags";
-import type { NoteFilter } from "./lib/list";
+import { formatPeriod } from "./lib/axis";
+import { NO_FILTER, toggled, TYPE_LABELS, type NoteFilter } from "./lib/filter";
+import { GAP_LABELS } from "./lib/gaps";
+import { tagLabel } from "./lib/tags";
 
-export interface Chip {
+interface Chip {
   label: string;
-  onRemove: () => void;
+  without: NoteFilter;
 }
 
-export function chipsOf<F extends NoteFilter>(
-  filter: F,
-  onChange: (filter: F) => void,
-): Chip[] {
+function chipsOf(filter: NoteFilter): Chip[] {
+  const text = filter.text.trim();
   return [
-    ...(filter.text.trim() === ""
+    ...(text === ""
+      ? []
+      : [{ label: `“${text}”`, without: { ...filter, text: "" } }]),
+    ...filter.types.map((type) => ({
+      label: TYPE_LABELS[type],
+      without: { ...filter, types: toggled(filter.types, type) },
+    })),
+    ...(filter.period === null
       ? []
       : [
           {
-            label: `“${filter.text.trim()}”`,
-            onRemove: () => {
-              onChange({ ...filter, text: "" });
-            },
+            label: formatPeriod(filter.period),
+            without: { ...filter, period: null },
           },
         ]),
     ...filter.tags.map((tag) => ({
       label: tagLabel(tag),
-      onRemove: () => {
-        onChange({ ...filter, tags: toggleTag(filter.tags, tag) });
-      },
+      without: { ...filter, tags: toggled(filter.tags, tag) },
     })),
+    ...(filter.gap === null
+      ? []
+      : [{ label: GAP_LABELS[filter.gap], without: { ...filter, gap: null } }]),
   ];
 }
 
 interface Props {
+  filter: NoteFilter;
   shown: number;
   total: number;
-  chips: Chip[];
-  onClear: () => void;
+  onChange: (filter: NoteFilter) => void;
 }
 
 /** Always visible while a filter hides notes. */
-export function FilterStatus({ shown, total, chips, onClear }: Props) {
+export function FilterStatus({ filter, shown, total, onChange }: Props) {
   return (
     <div className="filter-status">
       <strong role="status">
         Filter on: {shown} of {total} shown, {total - shown} hidden
       </strong>
       <ul aria-label="Active filters">
-        {chips.map((c) => (
+        {chipsOf(filter).map((c) => (
           <li key={c.label}>
             {c.label}
             <button
               type="button"
               aria-label={`Remove filter ${c.label}`}
-              onClick={c.onRemove}
+              onClick={() => {
+                onChange(c.without);
+              }}
             >
               ✕
             </button>
           </li>
         ))}
       </ul>
-      <button type="button" onClick={onClear}>
+      <button
+        type="button"
+        onClick={() => {
+          onChange(NO_FILTER);
+        }}
+      >
         Clear filters
       </button>
     </div>

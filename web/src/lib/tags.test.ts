@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { makeNote } from "../../test/notes";
-import { findTags, tagGroups, toggleTag } from "./tags";
+import { findTags, tagGroups } from "./tags";
 
 describe("tagGroups", () => {
   it("groups the used tags and their parents by category", () => {
@@ -71,12 +71,5 @@ describe("findTags", () => {
 
   it("counts the notes, with those of child tags", () => {
     expect(findTags(groups, "americas").map((t) => t.count)).toEqual([2, 1, 1]);
-  });
-});
-
-describe("toggleTag", () => {
-  it("adds a tag or takes it away", () => {
-    expect(toggleTag(["a"], "b")).toEqual(["a", "b"]);
-    expect(toggleTag(["a", "b"], "a")).toEqual(["b"]);
   });
 });

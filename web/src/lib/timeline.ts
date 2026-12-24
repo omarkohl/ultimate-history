@@ -1,21 +1,31 @@
 import type { Note, Relation } from "./api";
-import { plainText } from "./text";
+import { plainText, titleOf } from "./text";
 import {
   axisSize,
   BUCKET_YEARS,
   buildAxis,
+  inPeriod,
   px,
   yearOf,
   type Axis,
   type Period,
   type Pos,
+  type Span,
 } from "./axis";
+import { isCard } from "./filter";
 
 const ROW_GAP_PX = 6;
 const THIN_COUNT = 2;
 const MAX_SCALE = 40;
 
-export interface TimelineItem {
+/** A question or cloze about a note. */
+export interface Card {
+  guid: string;
+  id: string;
+  title: string;
+}
+
+export interface TimelineItem extends Span {
   guid: string;
   id: string;
   type: "person" | "event";
@@ -23,8 +33,7 @@ export interface TimelineItem {
   dates: string;
   text: string;
   picture: string;
-  start: number;
-  end: number | null;
+  cards: Card[];
   from: Pos;
   to: Pos;
 }
@@ -40,6 +49,7 @@ export interface Timeline {
   axis: Axis;
   items: TimelineItem[];
   undated: Note[];
+  /** Also from notes without a place, to the notes that have one. */
   links: Map<string, Link[]>;
 }
 
@@ -63,10 +73,7 @@ function buildLinks(
   const kept = new Map(
     relations
       .filter(
-        (r) =>
-          r.source_guid !== r.target_guid &&
-          placed.has(r.source_guid) &&
-          placed.has(r.target_guid),
+        (r) => r.source_guid !== r.target_guid && placed.has(r.target_guid),
       )
       .map((r) => [JSON.stringify([r.source_guid, r.target_guid]), r]),
   );
@@ -75,6 +82,14 @@ function buildLinks(
     links.set(from, [...(links.get(from) ?? []), link]);
   };
   for (const r of kept.values()) {
+    if (!placed.has(r.source_guid)) {
+      add(r.source_guid, {
+        guid: r.target_guid,
+        important: r.important,
+        oneWay: null,
+      });
+      continue;
+    }
     const back = kept.get(JSON.stringify([r.target_guid, r.source_guid]));
     add(r.source_guid, {
       guid: r.target_guid,
@@ -90,6 +105,25 @@ function buildLinks(
     }
   }
   return links;
+}
+
+function cardsByNote(
+  notes: Note[],
+  relations: Relation[],
+): Map<string, Card[]> {
+  const cards = new Map(
+    notes
+      .filter((n) => isCard(n.type))
+      .map((n) => [n.guid, { guid: n.guid, id: n.id, title: titleOf(n) }]),
+  );
+  const found = new Map<string, Card[]>();
+  for (const r of relations) {
+    const card = cards.get(r.source_guid);
+    if (card) {
+      found.set(r.target_guid, [...(found.get(r.target_guid) ?? []), card]);
+    }
+  }
+  return found;
 }
 
 export function buildTimeline(notes: Note[], relations: Relation[]): Timeline {
@@ -108,6 +142,7 @@ export function buildTimeline(notes: Note[], relations: Relation[]): Timeline {
   }
   dated.sort((a, b) => a.start - b.start || a.n.name.localeCompare(b.n.name));
   const axis = buildAxis(dated);
+  const cards = cardsByNote(notes, relations);
   const items = dated.map(({ n, start, end }) => ({
     guid: n.guid,
     id: n.id,
@@ -116,6 +151,7 @@ export function buildTimeline(notes: Note[], relations: Relation[]): Timeline {
     dates: end === null ? n.date_start : `${n.date_start}–${n.date_end}`,
     text: plainText(n.type === "event" ? n.summary : n.known_for),
     picture: n.picture,
+    cards: cards.get(n.guid) ?? [],
     start,
     end,
     from: axis.position(start),
@@ -152,10 +188,6 @@ export function packRows(
     rows.set(item.guid, row);
   }
   return { rows, count: ends.length };
-}
-
-export function inPeriod(item: TimelineItem, { from, to }: Period): boolean {
-  return item.start < to && (item.end ?? item.start) >= from;
 }
 
 export function density(items: TimelineItem[], axis: Axis): Bucket[] {

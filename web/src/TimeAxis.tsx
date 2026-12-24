@@ -2,6 +2,7 @@ import {
   memo,
   useCallback,
   useEffect,
+  useEffectEvent,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -46,9 +47,12 @@ const MAX_LABEL = 230;
 const ZOOM_STEP = 1.4;
 const DRAG_PX = 4;
 const BADGE = 8.5;
+/** The mark for questions, after the label. */
+const CARDS_PX = 26;
 
 const labelWidth = (item: TimelineItem) =>
-  Math.min(item.name.length * 7 + 18, MAX_LABEL);
+  Math.min(item.name.length * 7 + 18, MAX_LABEL) +
+  (item.cards.length > 0 ? CARDS_PX : 0);
 
 /** CSS computes the pixels from `--k`, so a zoom does not render the items. */
 function placed(from: Pos, to: Pos, top?: number): CSSProperties {
@@ -77,11 +81,19 @@ const Bar = memo(function Bar({ item, top, mark, tabbable }: BarProps) {
       data-guid={item.guid}
       tabIndex={tabbable ? 0 : -1}
       draggable={false}
-      aria-label={`${item.name}, ${item.dates}, ${item.type}`}
+      aria-label={`${item.name}, ${item.dates}, ${item.type}${item.cards.length > 0 ? `, ${String(item.cards.length)} questions` : ""}`}
     >
       <span className="tl-label" style={{ maxWidth: MAX_LABEL }}>
         {item.name}
       </span>
+      {item.cards.length > 0 && (
+        <span
+          className="tl-cards"
+          title={item.cards.map((c) => c.title).join("\n")}
+        >
+          ?{item.cards.length}
+        </span>
+      )}
     </a>
   );
 });
@@ -252,6 +264,19 @@ function Edges({ source, items, related, tops, scale }: EdgeProps) {
   );
 }
 
+const barOf = (el: HTMLElement, guid: string) =>
+  el.querySelector<HTMLElement>(`[data-guid="${CSS.escape(guid)}"]`);
+
+function isInside(bar: HTMLElement, view: HTMLElement): boolean {
+  const [a, b] = [bar.getBoundingClientRect(), view.getBoundingClientRect()];
+  return (
+    a.right > b.left &&
+    a.left < b.right &&
+    a.top >= b.top + HEADER &&
+    a.bottom <= b.bottom
+  );
+}
+
 const guidAt = (target: EventTarget) =>
   target instanceof Element
     ? (target.closest<HTMLElement>("[data-guid]")?.dataset.guid ?? null)
@@ -262,11 +287,12 @@ interface Props {
   items: TimelineItem[];
   /** The notes that match without the period, for the density bars. */
   anyPeriod: TimelineItem[];
+  selected: string | null;
+  /** The selected note, else the one below the pointer. */
   active: string | null;
   related: Map<string, Link>;
   onActive: (guid: string | null) => void;
-  /** Keeps a note active while the pointer moves on. */
-  onPin: (guid: string | null) => void;
+  onSelect: (guid: string | null) => void;
   onOpen: (guid: string) => void;
   period: Period | null;
   onPeriod: (period: Period | null) => void;
@@ -276,10 +302,11 @@ export function TimeAxis({
   timeline,
   items,
   anyPeriod,
+  selected,
   active,
   related,
   onActive,
-  onPin,
+  onSelect,
   onOpen,
   period,
   onPeriod,
@@ -293,7 +320,7 @@ export function TimeAxis({
     () => viewStore.getState().timeline?.scale ?? START_SCALE,
   );
   const rendered = useRef(scale);
-  const [focused, setFocused] = useState(() => viewStore.getState().focus);
+  const [focused, setFocused] = useState(selected);
 
   const packedFor = layoutScale(scale);
   const layout = useMemo(() => {
@@ -441,20 +468,32 @@ export function TimeAxis({
       return;
     }
     opened.current = true;
-    const { timeline: saved, focus } = viewStore.getState();
+    const { timeline: saved } = viewStore.getState();
     const middle = items[Math.floor(items.length / 2)];
     el.scrollLeft =
       saved?.left ?? (middle ? px(middle.from, scale) - el.clientWidth / 2 : 0);
     el.scrollTop = saved?.top ?? 0;
-    const target =
-      focus === null
-        ? null
-        : el.querySelector<HTMLElement>(`[data-guid="${CSS.escape(focus)}"]`);
-    target?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    const target = selected === null ? null : barOf(el, selected);
     if (!document.activeElement?.matches("input, select")) {
       (target ?? el).focus({ preventScroll: true });
     }
-  }, [items, scale]);
+  }, [items, scale, selected]);
+
+  const reveal = useEffectEvent((guid: string) => {
+    const place = byGuid.has(guid)
+      ? guid
+      : [...related.keys()].find((g) => byGuid.has(g));
+    const el = scroller.current;
+    const target = el && place !== undefined ? barOf(el, place) : null;
+    if (el && target && !isInside(target, el)) {
+      target.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  });
+  useLayoutEffect(() => {
+    if (selected !== null) {
+      reveal(selected);
+    }
+  }, [selected]);
 
   useEffect(() => {
     const el = scroller.current;
@@ -486,12 +525,10 @@ export function TimeAxis({
       if (guid === null) {
         return;
       }
-      onPin(null);
-      const el = scroller.current?.querySelector<HTMLElement>(
-        `[data-guid="${CSS.escape(guid)}"]`,
-      );
+      const el = scroller.current && barOf(scroller.current, guid);
       el?.focus({ preventScroll: true });
       el?.scrollIntoView({ block: "nearest", inline: "nearest" });
+      onSelect(guid);
     }
     e.preventDefault();
   };
@@ -563,9 +600,9 @@ export function TimeAxis({
           if (guid !== null) {
             e.preventDefault();
             const byKeyboard = e.detail === 0;
-            (byKeyboard ? onOpen : onPin)(guid);
+            (byKeyboard ? onOpen : onSelect)(guid);
           } else if (!(e.target as Element).closest(".tl-axis")) {
-            onPin(null);
+            onSelect(null);
           }
         }}
         onDoubleClick={(e) => {

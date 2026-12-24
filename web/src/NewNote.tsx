@@ -11,10 +11,12 @@ import {
   fieldLabel,
   splitErrors,
 } from "./lib/editor";
+import { NOTE_TYPES, TYPE_LABELS } from "./lib/filter";
 import { snapshotStore } from "./lib/store";
 
 interface Props {
   type: NoteType;
+  onType: (type: NoteType) => void;
   vocabulary: Snapshot["tags"];
   onCreated: (guid: string) => void;
   onCancel: () => void;
@@ -22,7 +24,13 @@ interface Props {
 
 const REF = "new1";
 
-export function NewNote({ type, vocabulary, onCreated, onCancel }: Props) {
+export function NewNote({
+  type,
+  onType,
+  vocabulary,
+  onCreated,
+  onCancel,
+}: Props) {
   const [draft, setDraft] = useState(() => emptyDraft(type));
   const [errors, setErrors] = useState<ApiErrorItem[]>([]);
   const form = useRef<HTMLFormElement>(null);
@@ -70,6 +78,20 @@ export function NewNote({ type, vocabulary, onCreated, onCancel }: Props) {
       }}
     >
       <h2>New {type}</h2>
+      <div role="group" aria-label="Type of the new note" className="segmented">
+        {NOTE_TYPES.map((t) => (
+          <button
+            key={t}
+            type="button"
+            aria-pressed={t === type}
+            onClick={() => {
+              onType(t);
+            }}
+          >
+            {TYPE_LABELS[t]}
+          </button>
+        ))}
+      </div>
       {editFields(type).map((field, i) => (
         <FieldEditor
           key={field}

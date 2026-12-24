@@ -12,6 +12,7 @@ export function dataFile(name: string): string {
 
 export interface Seeded {
   id: string;
+  guid: string;
   version: string;
 }
 
@@ -36,8 +37,32 @@ export async function seedPerson(
   const id = await idOf(request, name);
   expect(id).not.toBe("");
   const note = await request.get(`/api/notes/${id}`);
-  const { version } = (await note.json()) as { version: string };
-  return { id, version };
+  const { guid, version } = (await note.json()) as Seeded;
+  return { id, guid, version };
+}
+
+export async function seedQuestion(
+  request: APIRequestContext,
+  question: string,
+  about: string,
+): Promise<void> {
+  const ops = [
+    {
+      op: "create_note",
+      ref: "q",
+      type: "qa",
+      fields: { question, answer: "only a test" },
+      tags: [PERIOD, REGION],
+    },
+    {
+      op: "set_relation",
+      source: { ref: "q" },
+      target: { guid: about },
+      description: "",
+    },
+  ];
+  const created = await request.post("/api/changesets", { data: { ops } });
+  expect(created.ok(), await created.text()).toBe(true);
 }
 
 async function idOf(request: APIRequestContext, name: string): Promise<string> {
