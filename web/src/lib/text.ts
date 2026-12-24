@@ -22,8 +22,9 @@ export function withoutCloze(html: string): string {
 /** Field values are HTML for Anki; lists and labels show plain text. */
 export function plainText(html: string): string {
   return withoutCloze(html)
-    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/\s*<(?:br|\/?(?:[uo]l|li|p|div))\b[^>]*>\s*/gi, " ")
     .replace(/<\/?[a-z][^>]*>/gi, "")
+    .replace(/ {2,}/g, " ")
     .replace(/&(?:nbsp|lt|gt|quot|amp|#x([\da-f]+)|#(\d+));/gi, decodeEntity)
     .trim();
 }

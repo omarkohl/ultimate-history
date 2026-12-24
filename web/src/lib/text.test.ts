@@ -7,6 +7,7 @@ describe("plainText", () => {
     ["Voyage of the <i>Test Ship</i>", "Voyage of the Test Ship"],
     ["A {{c1::hidden::hint}} word", "A hidden word"],
     ["Tom &amp; Test<br>line", "Tom & Test line"],
+    ["Wars:<br><ul><li>one</li><li>two</li></ul>", "Wars: one two"],
     ["the &#x27;father&#x27; &#8211; &#39;so&#39;", "the 'father' – 'so'"],
     ["&#x110000; stays", "&#x110000; stays"],
     ["1 < 2 and 3 > 2", "1 < 2 and 3 > 2"],
