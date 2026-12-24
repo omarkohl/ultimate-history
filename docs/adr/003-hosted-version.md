@@ -1,6 +1,6 @@
 # ADR 003: Hosted Version with Git as Source of Truth
 
-* **Status:** Accepted
+* **Status:** Accepted, will change with [ADR 005](005-json-files-drafts-and-feedback.md)
 * **Date:** 2026-12
 * **Builds on:** [ADR 002](002-local-webapp-csv-write-through.md)
 * **Operation:** [Hosting the Site](../hosting.md)
