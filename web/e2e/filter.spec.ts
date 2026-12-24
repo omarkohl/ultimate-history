@@ -3,7 +3,7 @@ import { openApp, seedPerson, seedQuestion } from "./helpers";
 
 const ASIA = "UH::Region::Asia";
 const EUROPE = "UH::Region::Europe";
-const OLD = "UH::Period::17th_Century";
+const WAR = "UH::Theme::War";
 const NEW = "UH::Period::19th_Century";
 
 test("tags are combined in the menu and the list says what it hides", async ({
@@ -12,7 +12,7 @@ test("tags are combined in the menu and the list says what it hides", async ({
 }) => {
   await seedPerson(request, "E2E Tags One", [NEW, ASIA]);
   await seedPerson(request, "E2E Tags Two", [NEW, EUROPE]);
-  await seedPerson(request, "E2E Tags Three", [OLD, NEW, EUROPE]);
+  await seedPerson(request, "E2E Tags Three", [NEW, EUROPE, WAR]);
   await openApp(page);
   const list = page.getByRole("list", { name: "Notes" });
   const search = page.getByRole("combobox", { name: "Search and filter" });
@@ -24,7 +24,7 @@ test("tags are combined in the menu and the list says what it hides", async ({
   await tags.fill("asia");
   await page.keyboard.press("Enter");
   await expect(list.getByRole("link")).toHaveText(["E2E Tags One"]);
-  await tags.fill("17th");
+  await tags.fill("war");
   await page.keyboard.press("Enter");
   await expect(list.getByRole("link")).toHaveCount(0);
   await tags.fill("");
@@ -39,9 +39,7 @@ test("tags are combined in the menu and the list says what it hides", async ({
   await expect(
     page.getByRole("button", { name: /^1 Persons \(1 of/ }),
   ).toBeVisible();
-  await page
-    .getByRole("button", { name: "Remove filter 17th Century" })
-    .click();
+  await page.getByRole("button", { name: "Remove filter War" }).click();
   await expect(list.getByRole("link")).toHaveCount(3);
   await page.getByRole("button", { name: "Clear filters" }).click();
   await expect(page.getByText(/^Filter on/)).toHaveCount(0);
@@ -49,10 +47,10 @@ test("tags are combined in the menu and the list says what it hides", async ({
 });
 
 test("the search box finds tags too", async ({ page, request }) => {
-  await seedPerson(request, "E2E Search Person", [OLD, ASIA]);
+  await seedPerson(request, "E2E Search Person", [NEW, ASIA, WAR]);
   await openApp(page);
   await page.keyboard.press("/");
-  await page.keyboard.type("17th cent");
+  await page.keyboard.type("theme war");
   await expect(
     page.getByRole("listbox", { name: "Matching filters" }),
   ).toBeVisible();
@@ -61,7 +59,7 @@ test("the search box finds tags too", async ({ page, request }) => {
   const search = page.getByRole("combobox", { name: "Search and filter" });
   await expect(search).toHaveValue("");
   await expect(page.getByRole("list", { name: "Active filters" })).toHaveText(
-    /17th Century/,
+    /War/,
   );
   await expect(
     page.getByRole("link", { name: "E2E Search Person" }),

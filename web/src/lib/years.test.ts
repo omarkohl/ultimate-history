@@ -26,6 +26,9 @@ describe("parsePeriod", () => {
     ["1815 to 1789", { from: 1789, to: 1816 }],
     ["500-400 BCE", { from: -500, to: -399 }],
     ["100 BCE - 100", { from: -100, to: 101 }],
+    ["17th century", { from: 1601, to: 1701 }],
+    ["1st cent", { from: 1, to: 101 }],
+    ["5th century BCE", { from: -500, to: -400 }],
     ["1789-", null],
     ["Louis 14", null],
   ])("reads %j", (text, period) => {

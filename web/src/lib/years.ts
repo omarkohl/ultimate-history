@@ -19,8 +19,22 @@ export function yearsToPeriod(a: number, b: number): Period {
   return { from: Math.min(a, b), to: Math.max(a, b) + 1 };
 }
 
-/** "1848", "1789-1815" or "500-400 BCE". */
+function parseCentury(text: string): Period | null {
+  const [, number, bce] =
+    /^(\d+)(?:st|nd|rd|th) cent(?:ury)?( bce?)?$/i.exec(text.trim()) ?? [];
+  const last = Number(number ?? 0) * 100;
+  if (last === 0) {
+    return null;
+  }
+  return bce ? yearsToPeriod(-last, 99 - last) : yearsToPeriod(last - 99, last);
+}
+
+/** "1848", "1789-1815", "500-400 BCE" or "17th century". */
 export function parsePeriod(text: string): Period | null {
+  const century = parseCentury(text);
+  if (century) {
+    return century;
+  }
   const parts = text.trim().split(/\s*[-–]\s*|\s+to\s+/i);
   const [first = "", second] = parts;
   if (second === undefined || parts.length > 2) {

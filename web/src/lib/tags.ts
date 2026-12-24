@@ -17,16 +17,8 @@ export const categoryOf = (tag: string) => tag.split("::")[1] ?? "";
 export const tagLabel = (tag: string) =>
   tag.split("::").slice(2).join(" › ").replaceAll("_", " ");
 
-/** Centuries sort by time, all other tags by name. */
-function timeOf(tag: string): number {
-  const m = /::(\d+)[a-z]{2}_Century(_BCE)?$/.exec(tag);
-  return m ? Number(m[1]) * (m[2] ? -1 : 1) : -Infinity;
-}
-
-function compareTags(a: string, b: string): number {
-  const [x, y] = [timeOf(a), timeOf(b)];
-  return categoryOf(a) !== categoryOf(b) || x === y ? (a < b ? -1 : 1) : x - y;
-}
+/** The time filter does the work of these tags. */
+const HIDDEN_CATEGORY = "Period";
 
 export function tagGroups(notes: Note[]): TagGroup[] {
   const counts = new Map<string, number>();
@@ -43,8 +35,11 @@ export function tagGroups(notes: Note[]): TagGroup[] {
     }
   }
   const groups = new Map<string, TagGroup>();
-  for (const tag of [...counts.keys()].sort(compareTags)) {
+  for (const tag of [...counts.keys()].sort()) {
     const category = categoryOf(tag);
+    if (category === HIDDEN_CATEGORY) {
+      continue;
+    }
     const group = groups.get(category) ?? { category, tags: [] };
     group.tags.push({ tag, label: tagLabel(tag), count: counts.get(tag) ?? 0 });
     groups.set(category, group);
