@@ -193,6 +193,8 @@ feat, fix, perf, refactor, revert, style, test. Merges and Dependabot commits ar
 
 ## Releasing a New Version
 
+Read [deck-updates.md](deck-updates.md) first: it says which changes break the update for users.
+
 1. Bump the version:
    ```bash
    uv run main.py bump-version

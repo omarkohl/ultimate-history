@@ -7,6 +7,7 @@ Anki deck for learning human history, collaboratively edited.
 - Design: [docs/design/webapp.md](../docs/design/webapp.md)
 - Autonomous multi-step runs: read [AUTONOMOUS-RUNS.md](AUTONOMOUS-RUNS.md) first; plan in `.claude/run/PLAN.md`
 - Decisions: [docs/adr/](../docs/adr/)
+- Before a change of fields or card templates: [docs/deck-updates.md](../docs/deck-updates.md)
 - Checks, running one test, workflow: [docs/development.md](../docs/development.md)
 
 These rules override consistency with surrounding (legacy) code.

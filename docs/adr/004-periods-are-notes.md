@@ -38,6 +38,7 @@ Curators need to edit them, and learners need them as a frame for persons and ev
 
 - Anki gets a new note type. A change of a name or date is a normal edit.
 - Notes near the line can change their type and keep their GUID: Pax Romana, Victorian Era, Age of
-  Enlightenment and Classical period (music) were events first. Anki then asks once how to map the cards.
+  Enlightenment and Classical period (music) were events first. Users then need special update steps
+  ([deck-updates.md](../deck-updates.md)).
 - First, a period was no relation target, so that notes do not repeat what the dates say. But then the
   relations to those four would have been lost, and no card could ask about neighbors.
