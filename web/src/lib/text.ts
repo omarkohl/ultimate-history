@@ -5,9 +5,15 @@ const ENTITIES: Record<string, string> = {
   "&lt;": "<",
   "&gt;": ">",
   "&quot;": '"',
-  "&#39;": "'",
   "&amp;": "&",
 };
+
+function decodeEntity(entity: string, hex?: string, decimal?: string): string {
+  const code = hex ? parseInt(hex, 16) : Number(decimal ?? NaN);
+  return code <= 0x10ffff
+    ? String.fromCodePoint(code)
+    : (ENTITIES[entity] ?? entity);
+}
 
 export function withoutCloze(html: string): string {
   return html.replace(/\{\{c\d+::(.*?)(?:::.*?)?\}\}/g, "$1");
@@ -18,7 +24,7 @@ export function plainText(html: string): string {
   return withoutCloze(html)
     .replace(/<br\s*\/?>/gi, " ")
     .replace(/<\/?[a-z][^>]*>/gi, "")
-    .replace(/&(?:nbsp|lt|gt|quot|#39|amp);/g, (e) => ENTITIES[e] ?? e)
+    .replace(/&(?:nbsp|lt|gt|quot|amp|#x([\da-f]+)|#(\d+));/gi, decodeEntity)
     .trim();
 }
 

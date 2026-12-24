@@ -7,6 +7,8 @@ describe("plainText", () => {
     ["Voyage of the <i>Test Ship</i>", "Voyage of the Test Ship"],
     ["A {{c1::hidden::hint}} word", "A hidden word"],
     ["Tom &amp; Test<br>line", "Tom & Test line"],
+    ["the &#x27;father&#x27; &#8211; &#39;so&#39;", "the 'father' – 'so'"],
+    ["&#x110000; stays", "&#x110000; stays"],
     ["1 < 2 and 3 > 2", "1 < 2 and 3 > 2"],
   ])("turns %s into %s", (html, text) => {
     expect(plainText(html)).toBe(text);
