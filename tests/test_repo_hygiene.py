@@ -214,7 +214,7 @@ def target_run_by_commit_hook(
     fake_jj.chmod(0o755)
     (tmp_path / "main.py").write_text(
         "import pathlib, sys\n"
-        f"pathlib.Path({str(tmp_path / 'ran')!r}).write_text(sys.argv[1])\n"
+        f"pathlib.Path({str(tmp_path / 'ran')!r}).write_text(' '.join(sys.argv[1:]))\n"
     )
     subprocess.run(
         [ROOT / ".claude" / "hooks" / "check-before-commit.sh"],
@@ -239,17 +239,31 @@ def test_commit_hook_runs_only_validate_for_data_only_commit(tmp_path: Path) -> 
     assert ran == "validate"
 
 
+def test_commit_hook_runs_only_the_link_test_for_docs_only_commit(
+    tmp_path: Path,
+) -> None:
+    ran = target_run_by_commit_hook(
+        tmp_path,
+        "jj commit -m x",
+        ["docs/development.md", "docs/imgs/a.png", "README.md", ".claude/CLAUDE.md"],
+    )
+
+    assert ran == "test --no-cov -k markdown_links"
+
+
 @pytest.mark.parametrize(
     "changed_files",
     [
         ["src/data/person.csv", "src/uh/cli.py"],
         ["src/data2/person.csv"],
-        ["docs/development.md"],
+        ["docs/development.md", "src/uh/cli.py"],
+        ["docs/development.md", "src/data/person.csv"],
+        ["src/docs/a.html"],
         [],
         None,
     ],
 )
-def test_commit_hook_runs_full_check_unless_commit_is_data_only(
+def test_commit_hook_runs_full_check_unless_commit_is_data_or_docs_only(
     tmp_path: Path, changed_files: list[str] | None
 ) -> None:
     ran = target_run_by_commit_hook(tmp_path, "jj commit -m x", changed_files)

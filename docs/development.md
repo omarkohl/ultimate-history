@@ -171,8 +171,8 @@ uv run main.py commit-messages  # or with a git range: HEAD~3..HEAD
 
 CI runs each target as its own job. A Claude Code hook
 (`.claude/hooks/check-before-commit.sh`) runs `check` before `git commit`, `jj commit` and
-`jj squash`. For a `jj commit` that changes only `src/data/` and `src/media/` it runs
-only `validate`.
+`jj squash`. For a `jj commit` that changes only `src/data/` and `src/media/` it runs only
+`validate`; for one that changes only `docs/` and `*.md` files, only the test of the links.
 
 Run one test (E2E: see above):
 

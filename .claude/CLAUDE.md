@@ -50,8 +50,9 @@ Use `uv run main.py <command>`:
 ## Checks
 
 - `uv run main.py check` must pass before every commit.
-- Exception: a commit that changes only data (`src/data/`, `src/media/`) needs only
-  `uv run main.py validate`. Skip code tests, lint and e2e.
+- Exceptions, without code tests, lint and e2e:
+  - only data (`src/data/`, `src/media/`): `uv run main.py validate`
+  - only docs (`docs/`, `*.md`): `uv run main.py test --no-cov -k markdown_links`
 - Never weaken a check to pass it: no new suppression, skip, xfail, lowered threshold,
   removed rule or deleted test without the user's approval. Suppressions are per line,
   with a reason in the same comment.
