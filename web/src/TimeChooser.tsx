@@ -1,14 +1,46 @@
-import { useState } from "react";
+import { useId, useMemo, useState } from "react";
+import { moved, optionId, Options } from "./Options";
 import { formatYear, type Period } from "./lib/axis";
+import { periodLabel, type NamedPeriod } from "./lib/periods";
 import { parseYear, yearsToPeriod } from "./lib/years";
 
 interface Props {
   period: Period | null;
+  periods: NamedPeriod[];
+  /** Notes that match the other filters in this period. */
+  count: (period: Period) => number;
   onChange: (period: Period | null) => void;
   onDone: () => void;
 }
 
-export function TimeChooser({ period, onChange, onDone }: Props) {
+export function TimeChooser({
+  period,
+  periods,
+  count,
+  onChange,
+  onDone,
+}: Props) {
+  const list = useId();
+  const [active, setActive] = useState(-1);
+  const options = useMemo(() => {
+    const regions = [...new Set(periods.map((p) => p.region))];
+    return regions
+      .flatMap((r) => periods.filter((p) => p.region === r))
+      .map((p) => ({
+        id: p.name,
+        group: p.region,
+        label: periodLabel(p),
+        count: count(p),
+        period: p,
+      }));
+  }, [periods, count]);
+  const pick = (index: number) => {
+    const chosen = options[index]?.period;
+    if (chosen) {
+      onChange(chosen.name === period?.name ? null : chosen);
+      onDone();
+    }
+  };
   const [from, setFrom] = useState(period ? formatYear(period.from) : "");
   const [to, setTo] = useState(period ? formatYear(period.to - 1) : "");
   const first = parseYear(from);
@@ -29,10 +61,25 @@ export function TimeChooser({ period, onChange, onDone }: Props) {
         From
         <input
           autoFocus
+          aria-controls={list}
+          aria-activedescendant={
+            active >= 0 ? optionId(list, active) : undefined
+          }
+          onKeyDown={(e) => {
+            const next = moved(e.key, active, options.length);
+            if (next !== null) {
+              e.preventDefault();
+              setActive(next);
+            } else if (e.key === "Enter" && active >= 0) {
+              e.preventDefault();
+              pick(active);
+            }
+          }}
           placeholder="500 BCE"
           value={from}
           aria-invalid={from.trim() !== "" && first === null}
           onChange={(e) => {
+            setActive(-1);
             setFrom(e.target.value);
           }}
         />
@@ -55,6 +102,15 @@ export function TimeChooser({ period, onChange, onDone }: Props) {
         1815, 44 BCE or 7 million BCE. On the timeline you can also drag over
         the bar with the years.
       </p>
+      <Options
+        id={list}
+        label="Periods of history"
+        options={options}
+        chosen={period?.name === undefined ? [] : [period.name]}
+        active={active}
+        headings
+        onPick={pick}
+      />
     </form>
   );
 }

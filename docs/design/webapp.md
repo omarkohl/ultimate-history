@@ -213,6 +213,10 @@ tag(name PRIMARY KEY, description) -- vocabulary, from src/data/tags.csv
   (`UH::Region::Europe` is in use). Descriptions come from `CONTRIBUTING.md` only.
   Validation, UI autocomplete and `/api/tags` use it. `CONTRIBUTING.md` links to the file.
   New tags still need a GitHub issue first.
+- **Named periods** are in `src/data/period.csv` (name, start, end, region, description, source), read-only
+  in the app. Reference data and not a note type: a period has no fixed dates outside one region and one
+  convention, so it is a poor flashcard, but a good filter. The region and the source make the convention
+  explicit. An empty end means "until now".
 - Personal fields are not modelled. The codec writes them empty; the canonical check
   reports non-empty ones.
 - Round-trip rule: load then write must give byte-identical files for the current
@@ -366,7 +370,8 @@ selected note.
 v1 features:
 
 - Command palette (`Ctrl+K`): fuzzy jump to any note, and all actions.
-- One filter for the list and the timeline, in a bar above both: text, note types, years, tags, data gaps.
+- One filter for the list and the timeline, in a bar above both: text, note types, years or a named
+  period, tags, data gaps.
   The type is a criterion like the others, not a separate list. One search field finds every criterion, so
   nobody must know the menus. An active filter is always visible, with the number of hidden notes.
 - QA and cloze have no dates, so no bar on the timeline: each one is a mark at the notes it is about, and

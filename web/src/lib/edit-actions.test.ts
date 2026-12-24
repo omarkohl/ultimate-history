@@ -32,6 +32,7 @@ function server() {
     notes: [note],
     relations: [],
     tags: [],
+    periods: [],
   });
   const client = {
     getSnapshot: () => Promise.resolve(snap()),

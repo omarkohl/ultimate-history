@@ -34,6 +34,7 @@ import {
 import { buildGraph } from "./lib/graph";
 import { stepId } from "./lib/list";
 import { viewHash } from "./lib/route";
+import { namedPeriods } from "./lib/periods";
 import type { PaletteAction, PaletteEntry } from "./lib/search";
 import { allows, sessionStore } from "./lib/session";
 import { statusStore } from "./lib/status";
@@ -68,6 +69,7 @@ const TIMELINE_ACTIONS = new Set<Action>([
 
 const CLOSED_WIDTH = "2.4rem";
 const NO_RELATIONS: Relation[] = [];
+const THIS_YEAR = new Date().getFullYear();
 
 export function App() {
   const status = useStore(snapshotStore, (s) => s.status);
@@ -115,6 +117,10 @@ export function App() {
   const context = useMemo(
     () => filterContext(notes, relations),
     [notes, relations],
+  );
+  const periods = useMemo(
+    () => namedPeriods(snapshot?.periods ?? [], THIS_YEAR),
+    [snapshot?.periods],
   );
   const visible = useMemo(
     () => filterNotes(notes, filter, context),
@@ -341,6 +347,7 @@ export function App() {
         <FilterBar
           notes={notes}
           context={context}
+          periods={periods}
           filter={filter}
           shown={visible.length}
           curating={canEdit}

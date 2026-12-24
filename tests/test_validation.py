@@ -4,7 +4,7 @@ import pytest
 
 from tests.factories import PERIOD, REGION, cloze, dataset, event, person, qa
 from uh.codec import decode, encode
-from uh.model import Dataset, Note, Relation
+from uh.model import Dataset, Note, Period, Relation
 from uh.validation import Error, autofix, check_files, periods_of, validate
 
 
@@ -332,3 +332,30 @@ def test_periods_of_an_event_are_all_its_centuries(
 
 def tags_of(periods: str | None) -> set[str] | None:
     return None if periods is None else {f"UH::Period::{p}" for p in periods.split()}
+
+
+ERA = Period("Test Era", "c. 3,000 BCE", "500", REGION, "", "https://example.org")
+
+
+@pytest.mark.parametrize(
+    ("change", "code"),
+    [
+        ({}, None),
+        ({"end": ""}, None),
+        ({"name": ""}, "missing_name"),
+        ({"start": ""}, "missing_date"),
+        ({"end": "soon"}, "invalid_date"),
+        ({"end": "4000 BCE"}, "end_before_start"),
+        ({"region": "UH::Region::Atlantis"}, "unknown_tag"),
+        ({"region": PERIOD}, "unknown_tag"),
+        ({"source": ""}, "missing_source"),
+    ],
+)
+def test_rules_of_named_periods(change: dict[str, str], code: str | None) -> None:
+    ds = replace(dataset(), periods=(replace(ERA, **change),))
+    assert codes(validate(ds, [])) == ({code} if code else set())
+
+
+def test_a_period_is_listed_once() -> None:
+    ds = replace(dataset(), periods=(ERA, replace(ERA, start="100")))
+    assert codes(validate(ds, [])) == {"duplicate_value"}

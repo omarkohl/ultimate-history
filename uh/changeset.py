@@ -471,10 +471,10 @@ class _Run:
                     self.notes[guid] = replace(note, picture=expected)
         order = [n.guid for n in self.orig.notes if n.guid in self.notes]
         order += [g for g in self.notes if g not in set(order)]
-        return Dataset(
-            tuple(self.notes[g] for g in order),
-            tuple(self.rels.values()),
-            self.orig.tags,
+        return replace(
+            self.orig,
+            notes=tuple(self.notes[g] for g in order),
+            relations=tuple(self.rels.values()),
         )
 
     def media(self, final: Dataset) -> tuple[tuple[MediaAction, ...], dict[str, str]]:

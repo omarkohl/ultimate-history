@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Specific region tags and theme tags for 143 notes
 
 ### Development
+- Named periods from the Hadean to the Cold War (`src/data/period.csv`), as time filters in the web app
 - Neo4j and its scripts removed; a local web app with an HTTP API replaces them
 - The web app can be hosted: visitors browse, listed GitHub users edit (docs/hosting.md)
 

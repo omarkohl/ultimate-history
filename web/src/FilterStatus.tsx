@@ -1,6 +1,6 @@
-import { formatPeriod } from "./lib/axis";
 import { NO_FILTER, toggled, TYPE_LABELS, type NoteFilter } from "./lib/filter";
 import { GAP_LABELS } from "./lib/gaps";
+import { periodLabel } from "./lib/periods";
 import { tagLabel } from "./lib/tags";
 
 interface Chip {
@@ -22,7 +22,7 @@ function chipsOf(filter: NoteFilter): Chip[] {
       ? []
       : [
           {
-            label: formatPeriod(filter.period),
+            label: periodLabel(filter.period),
             without: { ...filter, period: null },
           },
         ]),

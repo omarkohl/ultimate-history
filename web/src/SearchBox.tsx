@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from "react";
 import { moved, optionId, Options } from "./Options";
 import type { NoteFilter } from "./lib/filter";
+import type { NamedPeriod } from "./lib/periods";
 import { suggest } from "./lib/suggest";
 import type { TagGroup } from "./lib/tags";
 
@@ -9,18 +10,19 @@ const SUGGESTIONS = 8;
 interface Props {
   filter: NoteFilter;
   tags: TagGroup[];
+  periods: NamedPeriod[];
   /** Number of notes the filter shows; with none, Enter takes the first suggestion. */
   shown: number;
   onChange: (filter: NoteFilter) => void;
 }
 
-export function SearchBox({ filter, tags, shown, onChange }: Props) {
+export function SearchBox({ filter, tags, periods, shown, onChange }: Props) {
   const list = useId();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const options = useMemo(
-    () => suggest(filter.text, filter, tags).slice(0, SUGGESTIONS),
-    [tags, filter],
+    () => suggest(filter.text, filter, tags, periods).slice(0, SUGGESTIONS),
+    [tags, periods, filter],
   );
   const expanded = open && options.length > 0;
   const current = active === -1 && shown === 0 ? 0 : active;
@@ -44,7 +46,7 @@ export function SearchBox({ filter, tags, shown, onChange }: Props) {
         aria-activedescendant={
           expanded && current >= 0 ? optionId(list, current) : undefined
         }
-        placeholder="Name, tag, type or years: 1789-1815 (/)"
+        placeholder="Name, tag, period or years: 1789-1815 (/)"
         value={filter.text}
         onChange={(e) => {
           setOpen(true);

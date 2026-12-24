@@ -155,6 +155,7 @@ export interface Period {
   from: number;
   /** The first year after the period. */
   to: number;
+  name?: string;
 }
 
 export interface Span {
@@ -197,7 +198,9 @@ export function formatYear(place: number): string {
   }
   const n = -year;
   return n >= 1_000_000
-    ? `${String(n / 1_000_000)}M BCE`
+    ? n >= 1e9
+      ? `${String(n / 1e9)}B BCE`
+      : `${String(n / 1e6)}M BCE`
     : `${n >= 10_000 ? n.toLocaleString("en-US") : String(n)} BCE`;
 }
 

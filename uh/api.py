@@ -3,6 +3,7 @@ import json
 import threading
 import uuid
 from collections.abc import AsyncGenerator, Callable
+from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated, Any
@@ -90,12 +91,22 @@ class TagUsageOut(TagOut):
     count: int
 
 
+class PeriodOut(BaseModel):
+    name: str
+    start: str
+    end: str
+    region: str
+    description: str
+    source: str
+
+
 class SnapshotOut(BaseModel):
     boot: str
     revision: int
     notes: list[NoteOut]
     relations: list[RelationOut]
     tags: list[TagOut]
+    periods: list[PeriodOut]
 
 
 class NoteDetailOut(NoteOut):
@@ -539,6 +550,7 @@ def build_api(
                 notes=[note_out(ds, n) for n in ds.notes],
                 relations=[relation_out(ds, r) for r in ds.relations],
                 tags=[TagOut(name=t.name, description=t.description) for t in ds.tags],
+                periods=[PeriodOut(**asdict(p)) for p in ds.periods],
             ).model_dump_json()
             snapshots.clear()
             snapshots[etag] = body

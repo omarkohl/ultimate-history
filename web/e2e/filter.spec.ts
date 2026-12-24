@@ -130,3 +130,15 @@ test("typed years become a time filter", async ({ page }) => {
     /500 BCE–400 BCE/,
   );
 });
+
+test("a named period is a time filter", async ({ page }) => {
+  await openApp(page);
+  await page.getByRole("button", { name: /^Time/ }).click();
+  await page.getByRole("option", { name: /Edo period/ }).click();
+  await expect(page.getByRole("list", { name: "Active filters" })).toHaveText(
+    /Edo period \(1603–1868\)/,
+  );
+  await expect(
+    page.getByRole("link", { name: "Tokugawa Ieyasu" }),
+  ).toBeVisible();
+});

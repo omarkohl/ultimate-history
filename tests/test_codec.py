@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from uh.codec import LoadErrors, decode, encode
-from uh.model import Dataset, Note, Relation, Tag, guid_of, note_id
+from uh.model import Dataset, Note, Period, Relation, Tag, guid_of, note_id
 
 DATA = Path(__file__).resolve().parent.parent / "src" / "data"
 FILES = (
@@ -15,6 +15,7 @@ FILES = (
     "relation_extra.csv",
     "relation_one_way.csv",
     "tags.csv",
+    "period.csv",
 )
 
 TAGS = ("UH::Period::19th_Century", "UH::Region::Europe")
@@ -364,3 +365,15 @@ def test_outdated_one_way_marks_are_dropped() -> None:
     answered = encode(Dataset(ds.notes, both))
     answered["relation_one_way.csv"] = files["relation_one_way.csv"]
     assert not any(r.one_way for r in decoded(answered).relations)
+
+
+def test_periods_have_their_own_file_sorted_by_name() -> None:
+    late = Period("Test Era B", "500", "", "UH::Region::Europe", "later", "url b")
+    early = Period("test era a", "c. 3,000 BCE", "500", "UH::Region::Asia", "", "url")
+    files = encode(Dataset(periods=(late, early)))
+    assert files["period.csv"].decode().splitlines() == [
+        '"name","start","end","region","description","source"',
+        '"test era a","c. 3,000 BCE","500","UH::Region::Asia","","url"',
+        '"Test Era B","500","","UH::Region::Europe","later","url b"',
+    ]
+    assert decoded(files).periods == (early, late)

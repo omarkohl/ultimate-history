@@ -1,5 +1,5 @@
-import { formatPeriod } from "./axis";
 import { NOTE_TYPES, TYPE_LABELS, type NoteFilter } from "./filter";
+import { findPeriods, periodLabel, type NamedPeriod } from "./periods";
 import { categoryOf, findTags, type TagGroup } from "./tags";
 import { parsePeriod } from "./years";
 
@@ -17,6 +17,7 @@ export function suggest(
   text: string,
   filter: NoteFilter,
   tags: TagGroup[],
+  periods: NamedPeriod[],
 ): Suggestion[] {
   const query = text.trim().toLowerCase();
   if (query === "") {
@@ -48,11 +49,20 @@ export function suggest(
           {
             id: "years",
             group: "Time",
-            label: formatPeriod(period),
+            label: periodLabel(period),
             count: null,
             apply: (f: NoteFilter) => ({ ...f, text: "", period }),
           },
         ]),
+    ...findPeriods(periods, query)
+      .filter((p) => p.name !== filter.period?.name)
+      .map((p) => ({
+        id: `period ${p.name}`,
+        group: "Time",
+        label: periodLabel(p),
+        count: null,
+        apply: (f: NoteFilter) => ({ ...f, text: "", period: p }),
+      })),
     ...findTags(tags, query)
       .filter((t) => !filter.tags.includes(t.tag))
       .map((t) => ({

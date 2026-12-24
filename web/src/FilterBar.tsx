@@ -17,6 +17,7 @@ import {
   type NoteFilter,
 } from "./lib/filter";
 import { countGaps, GAP_HINTS, GAP_LABELS, type GapKind } from "./lib/gaps";
+import type { NamedPeriod } from "./lib/periods";
 import { tagGroups } from "./lib/tags";
 
 const GAP_KINDS = Object.keys(GAP_LABELS) as GapKind[];
@@ -24,6 +25,7 @@ const GAP_KINDS = Object.keys(GAP_LABELS) as GapKind[];
 interface Props {
   notes: Note[];
   context: FilterContext;
+  periods: NamedPeriod[];
   filter: NoteFilter;
   shown: number;
   curating: boolean;
@@ -34,6 +36,7 @@ interface Props {
 export function FilterBar({
   notes,
   context,
+  periods,
   filter,
   shown,
   curating,
@@ -64,6 +67,7 @@ export function FilterBar({
         <SearchBox
           filter={filter}
           tags={tags}
+          periods={periods}
           shown={shown}
           onChange={onChange}
         />
@@ -86,10 +90,18 @@ export function FilterBar({
             </button>
           ))}
         </div>
-        <Menu label="Time" title="Choose years" chosen={period ? 1 : 0}>
+        <Menu
+          label="Time"
+          title="Choose years or a period"
+          chosen={period ? 1 : 0}
+        >
           {(close) => (
             <TimeChooser
               period={period}
+              periods={periods}
+              count={(p) =>
+                filterNotes(notes, { ...filter, period: p }, context).length
+              }
               onChange={(next) => {
                 onChange({ ...filter, period: next });
               }}

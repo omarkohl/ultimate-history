@@ -4,6 +4,7 @@ from collections.abc import Collection, Sequence
 from dataclasses import dataclass, replace
 
 from uh.codec import (
+    PERIODS_FILE,
     LoadErrors,
     decode,
     encode,
@@ -126,6 +127,7 @@ def validate_data(dataset: Dataset) -> list[Error]:
     errors += _relation_errors(dataset)
     errors += _duplicate_errors(dataset)
     errors += _image_name_errors(dataset)
+    errors += _period_errors(dataset)
     return errors
 
 
@@ -228,6 +230,36 @@ def _duplicate_errors(dataset: Dataset) -> list[Error]:
                         Error(g, field, "duplicate_value", f"{value!r} is used twice")
                         for g in guids
                     ]
+    return out
+
+
+def _period_errors(dataset: Dataset) -> list[Error]:
+    out: list[Error] = []
+    regions = {t.name for t in dataset.tags if t.name.startswith("UH::Region::")}
+    names: set[str] = set()
+    for period in dataset.periods:
+
+        def add(code: str, message: str, name: str = period.name) -> None:
+            out.append(Error("", PERIODS_FILE, code, f"{name!r}: {message}"))
+
+        if not period.name:
+            add("missing_name", "a period needs a name")
+        if period.name in names:
+            add("duplicate_value", "the name is used twice")
+        names.add(period.name)
+        try:
+            start, end = year_of(period.start), year_of(period.end)
+        except ValueError as e:
+            add("invalid_date", str(e))
+        else:
+            if start is None:
+                add("missing_date", "a period needs a start")
+            elif end is not None and is_before(period.end, period.start):
+                add("end_before_start", "the end is before the start")
+        if period.region not in regions:
+            add("unknown_tag", f"region {period.region!r} is not in tags.csv")
+        if not period.source:
+            add("missing_source", "a period needs a source for its dates")
     return out
 
 

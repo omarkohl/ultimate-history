@@ -671,6 +671,21 @@ export interface components {
             /** Tags */
             tags?: string[] | null;
         };
+        /** PeriodOut */
+        PeriodOut: {
+            /** Name */
+            name: string;
+            /** Start */
+            start: string;
+            /** End */
+            end: string;
+            /** Region */
+            region: string;
+            /** Description */
+            description: string;
+            /** Source */
+            source: string;
+        };
         /** PeriodTagsOut */
         PeriodTagsOut: {
             /** Id */
@@ -855,6 +870,8 @@ export interface components {
             relations: components["schemas"]["RelationOut"][];
             /** Tags */
             tags: components["schemas"]["TagOut"][];
+            /** Periods */
+            periods: components["schemas"]["PeriodOut"][];
         };
         /** StatusOut */
         StatusOut: {

@@ -100,8 +100,11 @@ Drag the borders of the list and the graph to resize them (keys on the focused b
 Filter (`FilterBar.tsx`, `lib/filter.ts`): one bar and one filter (`lib/view.ts`) for the list and the
 timeline. Criteria: text, types, years, tags, data gap ("To do", editors only). Values of one kind are
 alternatives, each kind must match. The search field also suggests types, years (`1789-1815`,
-`lib/years.ts`) and tags (`lib/suggest.ts`). While a filter hides notes, a line says how many, with one chip
+`lib/years.ts`), named periods and tags (`lib/suggest.ts`). While a filter hides notes, a line says how many, with one chip
 for each value. QA and cloze have no dates: they take the time of their related notes.
+
+Named periods ("Bronze Age", "Edo period", `lib/periods.ts`) are choices in the Time menu. Edit them by hand in
+`src/data/period.csv`; each needs a region tag and a source for its dates. They are not Anki notes.
 
 Selection: the URL holds the selected note in both views (`#/note/<id>`, `#/timeline/<id>`,
 `lib/route.ts`), so a change of the view keeps it, also when there is none. The palette keeps the view.

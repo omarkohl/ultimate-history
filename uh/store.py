@@ -20,6 +20,7 @@ from uh.codec import (
     EXTRA_FILE,
     KINDS,
     ONE_WAY_FILE,
+    PERIODS_FILE,
     TAGS_FILE,
     LoadErrors,
     decode,
@@ -30,7 +31,13 @@ from uh.model import Dataset
 from uh.validation import IMAGE_EXTENSIONS, Error, extension_of, load_errors
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
-DATA_FILES = (*(f"{kind}.csv" for kind in KINDS), EXTRA_FILE, ONE_WAY_FILE, TAGS_FILE)
+DATA_FILES = (
+    *(f"{kind}.csv" for kind in KINDS),
+    EXTRA_FILE,
+    ONE_WAY_FILE,
+    TAGS_FILE,
+    PERIODS_FILE,
+)
 
 
 class UploadError(ValueError):
