@@ -67,7 +67,8 @@ Editing (`Field.tsx`, `FieldEditor.tsx`): a field shows its HTML as Anki does (`
 no attributes, web links only). A click on it, `e` or `Enter` opens it; `Ctrl+Enter` (`Enter` in a one-line
 field) or a click outside saves and closes, `Esc` cancels. Long fields open as text: line breaks, `*italic*`, `**bold**`,
 Markdown links (`lib/markup.ts`). A switch shows the raw HTML. HTML that would change on the way back opens
-only as raw HTML. Several fields can be open; `saveField` in `edit-actions.ts` keeps own saves from
+only as raw HTML. The text of a cloze note has buttons to hide a part (`lib/cloze.ts`, shortcuts as in Anki); its
+format is checked before saving and again by the server. Several fields can be open; `saveField` in `edit-actions.ts` keeps own saves from
 causing version conflicts. Values are trimmed. Tags save at once; `n` opens the new-note form.
 
 Errors (`Errors.tsx`) stand directly below the control that caused them and scroll into view: in the field, the
@@ -108,7 +109,7 @@ Named periods ("Bronze Age", "Edo period", `lib/periods.ts`) are choices in the 
 
 They are also bars on the timeline, if they are not too short to see and not many screens long; a click
 filters. "Log scale" (`buildLogAxis`) shows all time since the formation of the Earth: each power of ten of
-years ago has the same width. There, notes that are too near to each other become a dot with a number
+years ago has the same width. Notes that are too near to each other become a dot with a number
 (`clusterItems`); hover shows the names, a click zooms in. Each scale keeps its own place.
 
 Selection: the URL holds the selected note in both views (`#/note/<id>`, `#/timeline/<id>`,
@@ -118,10 +119,11 @@ Timeline (`v` or "Timeline"): the persons and events on a time axis. QA and cloz
 bar counts those about this note that match the filter, and the card lists them. `Timeline.tsx`
 applies the filter and shows the relations of the active note and its card;
 `TimeAxis.tsx` draws the axis. `lib/view.ts` keeps the
-position while the list is open. `lib/axis.ts` maps years to places: a period of more than 150
-years without notes gets a fixed width. `lib/timeline.ts` packs the rows. Only CSS
+position while the list is open. `lib/axis.ts` maps years to places. The linear axis is true to length. A browser
+cannot scroll billions of pixels, so a near view reaches back less far (`MAX_PX`); `Overview.tsx`, the strip with
+all time, and "Jump to it" change the zoom to get to older years. `lib/timeline.ts` packs the rows. Only CSS
 (`--k`) computes the item positions, so a zoom step does not render the items again. Keys there:
-arrows, `Home`, `End`, `+`, `-`, `0` (all years, or the selected period), `l` (log scale), `Enter` (editor); `Ctrl`+wheel zooms, drag pans.
+arrows, `Home`, `End`, `+`, `-`, `0` (the selected period, else the notes after 4000 BCE; on the log scale all time), `l` (log scale), `Enter` (editor); `Ctrl`+wheel zooms, drag pans.
 A click on a bar of the time bar or a drag over it selects a period (again: all years); notes that were there for a
 part of it stay. A click keeps a note selected while you scroll (`Esc`,
 `✕` or a click on an empty place ends it); its card has the "Edit" button, and "Jump to it" scrolls the axis back to the note. A double-click or `Enter` opens it at

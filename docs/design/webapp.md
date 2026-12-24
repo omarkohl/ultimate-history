@@ -377,7 +377,7 @@ v1 features:
 - QA and cloze have no dates, so no bar on the timeline: each one is a mark at the notes it is about, and
   the time filter uses the dates of these notes. A relation is not required (a hard rule would refuse
   notes from Anki and Excel); "To do" lists cards without one.
-- Detail editor: fields show as rendered HTML. Inline edit as simple text (line breaks, `*italic*`,
+- Detail editor: fields show as rendered HTML. Inline edit as simple text (line breaks, lists, `*italic*`,
   `**bold**`, Markdown links) or as raw HTML, with a preview. No WYSIWYG editor: browsers rewrite the
   HTML (`<div>`, `&nbsp;`), so a small edit would change unrelated parts of the CSV cell.
 - Relations editor: autocomplete target, edit description. A group for persons and one for events, each with
@@ -452,9 +452,10 @@ text becomes unreadable. In our timeline a zoom stretches only the time, items a
 (keyboard, screen reader, new tab) and the code is 3 kB (Cytoscape.js: 139 kB). `graphology` stays the
 client graph model. To do before about 2,000 notes: render only the visible rows.
 
-**Two scales, not one endless zoom.** On a linear axis that reaches the formation of the Earth, all notes are
-in one pixel. So the linear axis shows only the time that has notes, and a logarithmic one shows all time. Linear
-is the default: only there you can compare lengths.
+**Two scales.** The linear axis is true to length: it does not shrink empty time, because that made 500 million
+years look like a century. It is the default: only there you can compare lengths. The logarithmic axis shows all
+time at once. True length needs much scrolling, so a strip above the linear axis shows all time in log scale: it
+marks the years on the screen, and a click goes there. The older the year, the more time a jump shows.
 
 **First user: the curator.** A click keeps a note selected, its card opens the editor. The view shows data gaps: notes without
 relations, missing reverse relations, room on the card, periods with few or no notes.

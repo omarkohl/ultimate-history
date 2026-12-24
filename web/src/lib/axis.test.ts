@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
-  anchorAt,
   axisSize,
-  buildAxis,
+  buildLinearAxis,
   buildLogAxis,
-  emptyPeriods,
   formatPeriod,
   formatYear,
   marksAround,
@@ -15,8 +13,11 @@ import {
   yearOf,
 } from "./axis";
 
-const at = (axis: ReturnType<typeof buildAxis>, year: number, scale: number) =>
-  px(axis.position(year), scale);
+const at = (
+  axis: ReturnType<typeof buildLogAxis>,
+  year: number,
+  scale: number,
+) => px(axis.position(year), scale);
 
 describe("yearOf", () => {
   it.each([
@@ -45,78 +46,31 @@ describe("yearOf", () => {
   });
 });
 
-describe("the axis", () => {
-  it("is linear inside a period with notes", () => {
-    const axis = buildAxis([{ start: 1800, end: 1900 }]);
+describe("the linear axis", () => {
+  const FIRST = -4_567_000_000;
+
+  it("gives every year the same width, also in empty time", () => {
+    const axis = buildLinearAxis(-10_000, 2027, 4);
     expect(at(axis, 1850, 4) - at(axis, 1800, 4)).toBe(200);
-    expect(at(axis, 1900, 4) - at(axis, 1850, 4)).toBe(200);
+    expect(at(axis, -5000, 4) - at(axis, -5050, 4)).toBe(200);
   });
 
-  it("gives an empty period a fixed width at every scale", () => {
-    const axis = buildAxis([
-      { start: 100, end: 160 },
-      { start: 1800, end: 1900 },
-    ]);
-    const width = (scale: number) =>
-      at(axis, 1800, scale) - at(axis, 160, scale);
-    expect(width(1)).toBe(width(20));
-    expect(width(1)).toBeLessThan(200);
+  it("reaches back to the formation of the Earth when it is zoomed out", () => {
+    const axis = buildLinearAxis(FIRST, 2027, 1e-6);
+    expect(axis.from).toBe(FIRST);
+    expect(axisSize(axis, 1e-6)).toBeCloseTo(4567 + 48, 0);
   });
 
-  it("keeps the order of years, also inside an empty period", () => {
-    const axis = buildAxis([
-      { start: -1_700_000, end: null },
-      { start: 100, end: 160 },
-      { start: 1800, end: 1900 },
-    ]);
-    const xs = [-2_000_000, -1_700_000, -5000, 100, 160, 900, 1800, 1900, 2000];
-    const positions = xs.map((y) => at(axis, y, 3));
-    expect(positions).toEqual([...positions].sort((a, b) => a - b));
-    expect(at(axis, 900, 3)).toBeGreaterThan(at(axis, 160, 3));
-    expect(at(axis, 900, 3)).toBeLessThan(at(axis, 1800, 3));
-  });
-
-  it("does not stretch the axis for a span of many thousand years", () => {
-    const axis = buildAxis([
-      { start: -1_700_000, end: -10_000 },
-      { start: 1800, end: 1900 },
-    ]);
-    expect(axisSize(axis, 4)).toBeLessThan(1000);
-  });
-
-  it("names the empty periods", () => {
-    const axis = buildAxis([
-      { start: 100, end: 160 },
-      { start: 1800, end: 1900 },
-    ]);
-    expect(emptyPeriods(axis).map((p) => [p.from, p.to])).toEqual([
-      [160, 1800],
-    ]);
-  });
-
-  it("works without notes", () => {
-    const axis = buildAxis([]);
-    expect(axisSize(axis, 4)).toBeGreaterThanOrEqual(0);
-    expect(ticks(axis, 4)).toEqual([]);
-    expect(at(axis, 1800, 4)).toBeGreaterThanOrEqual(0);
-  });
-});
-
-describe("anchorAt", () => {
-  it("finds the same place again after a zoom", () => {
-    const axis = buildAxis([
-      { start: 100, end: 160 },
-      { start: 1800, end: 1900 },
-    ]);
-    const year = axis.position(1850);
-    expect(px(anchorAt(axis, px(year, 4), 4), 9)).toBeCloseTo(px(year, 9));
-    const empty = axis.position(900);
-    expect(px(anchorAt(axis, px(empty, 4), 4), 9)).toBeCloseTo(px(empty, 9));
+  it("is never too wide for a browser, so a near view ends earlier", () => {
+    const axis = buildLinearAxis(FIRST, 2027, 5);
+    expect(axisSize(axis, 5)).toBeLessThan(3_000_000);
+    expect(axis.from).toBeLessThan(-300_000);
+    expect(at(axis, FIRST, 5)).toBe(at(axis, axis.from, 5));
   });
 });
 
 describe("ticks", () => {
-  const axis = buildAxis([{ start: 1789, end: 1914 }]);
+  const axis = buildLinearAxis(1789, 1914, 1);
 
   it("uses round years and more of them at a larger scale", () => {
     const wide = ticks(axis, 2).map((t) => t.year);
@@ -126,15 +80,19 @@ describe("ticks", () => {
     expect(wide.every((y) => y >= 1789 && y <= 1914)).toBe(true);
   });
 
-  it("keeps the labels apart", () => {
-    const xs = ticks(axis, 3).map((t) => px(t.at, 3));
+  it.each([1e-6, 3e-5, 0.004, 0.3, 3])("keeps the labels apart at %d", (k) => {
+    const all = ticks(buildLinearAxis(-4_567_000_000, 2027, k), k, [0, 3000]);
+    const xs = all.map((t) => px(t.at, k));
     const steps = xs.slice(1).map((x, i) => x - (xs[i] ?? 0));
-    expect(Math.min(...steps)).toBeGreaterThanOrEqual(60);
+    expect(xs.length).toBeGreaterThan(5);
+    expect(Math.min(...steps)).toBeGreaterThanOrEqual(k < 0.09 ? 90 : 60);
   });
 
-  it("labels a single early date", () => {
-    const early = buildAxis([{ start: -1_750_000, end: null }]);
-    expect(ticks(early, 4).map((t) => t.label)).toEqual(["1.75M BCE"]);
+  it("only makes the marks that can be seen", () => {
+    const long = buildLinearAxis(-4_567_000_000, 2027, 5);
+    const seen = ticks(long, 5, [1_000_000, 1_002_000]);
+    expect(seen.length).toBeLessThan(60);
+    expect(seen.every((t) => px(t.at, 5) >= 1_000_000)).toBe(true);
   });
 });
 
@@ -156,14 +114,11 @@ describe("formatYear", () => {
 });
 
 describe("yearAt", () => {
-  const axis = buildAxis([
-    { start: -500, end: -400 },
-    { start: 1500, end: 1900 },
-  ]);
+  const axis = buildLinearAxis(-500, 1900, 3);
 
-  it("is the inverse of the place of a year, also between the segments", () => {
-    for (const year of [-500, -450, -400, 0, 1000, 1500, 1789, 1900]) {
-      expect(yearAt(axis, px(axis.position(year), 3), 3)).toBeCloseTo(year, 6);
+  it("is the inverse of the place of a year", () => {
+    for (const year of [-500, -450, 0, 1789, 1900]) {
+      expect(yearAt(axis, at(axis, year, 3), 3)).toBeCloseTo(year, 6);
     }
   });
 
@@ -183,6 +138,13 @@ describe("periodBetween", () => {
     expect(periodBetween(1812, 1861, 5)).toEqual({ from: 1800, to: 1875 });
     expect(periodBetween(1861, 1812, 5)).toEqual({ from: 1800, to: 1875 });
     expect(periodBetween(1812.4, 1816.2, 30)).toEqual({ from: 1812, to: 1818 });
+  });
+
+  it("takes longer steps where a century is only a few pixels", () => {
+    expect(periodBetween(-66.5e6, -66.5e6, 1e-6)).toEqual({
+      from: -70e6,
+      to: -60e6,
+    });
   });
 
   it("is named by its first and last year", () => {
@@ -210,7 +172,6 @@ describe("the logarithmic axis", () => {
       const x = at(axis, year, 300);
       const error = Math.abs(yearAt(axis, x, 300) - year);
       expect(error / (2037 - year)).toBeLessThan(1e-6);
-      expect(px(anchorAt(axis, x, 300), 300)).toBeCloseTo(x);
     },
   );
 
@@ -232,7 +193,7 @@ describe("the logarithmic axis", () => {
   });
 
   it("keeps the rule of the linear axis there", () => {
-    const linear = buildAxis([{ start: 1800, end: 1900 }]);
+    const linear = buildLinearAxis(1800, 1900, 5);
     expect(marksAround(linear, 5, 1812, 1812)).toEqual(
       periodBetween(1812, 1812, 5),
     );

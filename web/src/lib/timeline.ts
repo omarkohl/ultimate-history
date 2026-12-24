@@ -2,8 +2,7 @@ import type { Note, Relation } from "./api";
 import { plainText, titleOf } from "./text";
 import {
   axisSize,
-  BUCKET_YEARS,
-  buildAxis,
+  bucketStep,
   inPeriod,
   marksOf,
   px,
@@ -11,7 +10,6 @@ import {
   yearWidth,
   type Axis,
   type Period,
-  type Pos,
   type Span,
 } from "./axis";
 import { isCard } from "./filter";
@@ -19,15 +17,17 @@ import type { NamedPeriod } from "./periods";
 
 const ROW_GAP_PX = 6;
 const THIN_COUNT = 2;
+/** Before this year, Period tags say only "Prehistory". */
+const HISTORY_START = -4000;
 const MAX_SCALE = 40;
 const MAX_LOG_SCALE = 8000;
-/** Notes nearer than this become one dot, where a year is narrower than a pixel. */
+/** Notes nearer than this become one dot, where a year is too narrow for bars. */
 const DOT_PX = 26;
 const MIN_PERIOD_PX = 24;
 const MAX_PERIOD_PX = 20_000;
 
-const maxScale = (axis: Axis) =>
-  axis.now === null ? MAX_SCALE : MAX_LOG_SCALE;
+const maxScale = (axis: Axis) => (axis.log ? MAX_LOG_SCALE : MAX_SCALE);
+const minYearWidth = (axis: Axis) => (axis.log ? 1 : 0.2);
 
 /** A question or cloze about a note. */
 export interface Card {
@@ -45,8 +45,6 @@ export interface TimelineItem extends Span {
   text: string;
   picture: string;
   cards: Card[];
-  from: Pos;
-  to: Pos;
 }
 
 export interface Link {
@@ -57,7 +55,6 @@ export interface Link {
 }
 
 export interface Timeline {
-  axis: Axis;
   items: TimelineItem[];
   undated: Note[];
   /** Also from notes without a place, to the notes that have one. */
@@ -72,7 +69,7 @@ export interface Rows {
 /** Notes too near to each other to show one by one. */
 export interface Dot {
   items: TimelineItem[];
-  at: Pos;
+  at: number;
 }
 
 export interface Bucket {
@@ -81,8 +78,8 @@ export interface Bucket {
   to: number;
   count: number;
   thin: boolean;
-  start: Pos;
-  end: Pos;
+  start: number;
+  end: number;
 }
 
 function buildLinks(
@@ -145,6 +142,13 @@ function cardsByNote(
   return found;
 }
 
+function datesOf(n: Note): string {
+  if (n.date_start === "") {
+    return `${n.type === "person" ? "died" : "until"} ${n.date_end}`;
+  }
+  return n.date_end === "" ? n.date_start : `${n.date_start}–${n.date_end}`;
+}
+
 export function buildTimeline(notes: Note[], relations: Relation[]): Timeline {
   const undated: Note[] = [];
   const dated: { n: Note; start: number; end: number | null }[] = [];
@@ -153,48 +157,37 @@ export function buildTimeline(notes: Note[], relations: Relation[]): Timeline {
       continue;
     }
     const start = yearOf(n.date_start);
-    if (start === null) {
-      undated.push(n);
+    const end = yearOf(n.date_end);
+    if (start !== null) {
+      dated.push({ n, start, end });
+    } else if (end !== null) {
+      dated.push({ n, start: end, end: null });
     } else {
-      dated.push({ n, start, end: yearOf(n.date_end) });
+      undated.push(n);
     }
   }
   dated.sort((a, b) => a.start - b.start || a.n.name.localeCompare(b.n.name));
-  const axis = buildAxis(dated);
   const cards = cardsByNote(notes, relations);
   const items = dated.map(({ n, start, end }) => ({
     guid: n.guid,
     id: n.id,
     type: n.type === "event" ? ("event" as const) : ("person" as const),
     name: plainText(n.name),
-    dates: end === null ? n.date_start : `${n.date_start}–${n.date_end}`,
+    dates: datesOf(n),
     text: plainText(n.type === "event" ? n.summary : n.known_for),
     picture: n.picture,
     cards: cards.get(n.guid) ?? [],
     start,
     end,
-    from: axis.position(start),
-    to: axis.position(end ?? start),
   }));
   return {
-    axis,
     items,
     undated,
     links: buildLinks(relations, new Set(items.map((i) => i.guid))),
   };
 }
 
-/** The same notes at their places on another axis. */
-export function onAxis(timeline: Timeline, axis: Axis): Timeline {
-  const items = timeline.items.map((i) => ({
-    ...i,
-    from: axis.position(i.start),
-    to: axis.position(i.end ?? i.start),
-  }));
-  return { ...timeline, axis, items };
-}
-
-/** Only a logarithmic axis can crowd notes so much that they need dots. */
+/** Where time is compressed, crowded notes become dots. */
 export function clusterItems(
   items: TimelineItem[],
   axis: Axis,
@@ -206,15 +199,17 @@ export function clusterItems(
   for (const item of items) {
     const group = groups.at(-1);
     if (
-      axis.now === null ||
       item.guid === kept ||
-      yearWidth(axis, item.start, scale) >= 1
+      yearWidth(axis, item.start, scale) >= minYearWidth(axis)
     ) {
       bars.push(item);
-    } else if (group && px(item.from, scale) - px(group.at, scale) < DOT_PX) {
+    } else if (
+      group &&
+      (axis.position(item.start) - group.at) * scale < DOT_PX
+    ) {
       group.items.push(item);
     } else {
-      groups.push({ items: [item], at: item.from });
+      groups.push({ items: [item], at: axis.position(item.start) });
     }
   }
   const alone = groups.flatMap((g) => (g.items.length === 1 ? g.items : []));
@@ -231,9 +226,8 @@ export function visiblePeriods(
   scale: number,
 ): NamedPeriod[] {
   return periods.filter((p) => {
-    const width =
-      px(axis.position(p.to), scale) - px(axis.position(p.from), scale);
-    const whole = axis.now === null ? (p.to - p.from) * scale : width;
+    const width = (axis.position(p.to) - axis.position(p.from)) * scale;
+    const whole = axis.log ? width : (p.to - p.from) * scale;
     return width >= MIN_PERIOD_PX && whole <= MAX_PERIOD_PX;
   });
 }
@@ -243,21 +237,22 @@ export function layoutScale(scale: number): number {
   return 2 ** (Math.floor(2 * Math.log2(scale)) / 2);
 }
 
-export function packRows<T extends { guid: string; from: Pos; to: Pos }>(
+export function packRows<T extends Span & { guid: string }>(
   items: T[],
+  axis: Axis,
   scale: number,
   minWidth: (item: T) => number,
 ): Rows {
   const ends: number[] = [];
   const rows = new Map<string, number>();
   for (const item of items) {
-    const start = px(item.from, scale);
+    const start = px(axis.position(item.start), scale);
+    const end = px(axis.position(item.end ?? item.start), scale);
     let row = ends.findIndex((e) => e <= start);
     if (row === -1) {
       row = ends.length;
     }
-    ends[row] =
-      Math.max(px(item.to, scale), start + minWidth(item)) + ROW_GAP_PX;
+    ends[row] = Math.max(end, start + minWidth(item)) + ROW_GAP_PX;
     rows.set(item.guid, row);
   }
   return { rows, count: ends.length };
@@ -266,65 +261,61 @@ export function packRows<T extends { guid: string; from: Pos; to: Pos }>(
 export function density(
   items: TimelineItem[],
   axis: Axis,
-  scale = 1,
+  scale: number,
 ): Bucket[] {
-  if (axis.now !== null) {
+  const bucket = (year: number, to: number, count: number, thin: boolean) => ({
+    year,
+    to,
+    count,
+    thin,
+    start: axis.position(year),
+    end: axis.position(to),
+  });
+  if (axis.log) {
     const marks = marksOf(axis, scale);
     return marks.slice(0, -1).map((year, i) => {
       const to = marks[i + 1] ?? year;
-      return {
-        year,
-        to,
-        count: items.filter((n) => inPeriod(n, { from: year, to })).length,
-        thin: false,
-        start: axis.position(year),
-        end: axis.position(to),
-      };
+      const inside = items.filter((n) => inPeriod(n, { from: year, to }));
+      return bucket(year, to, inside.length, false);
     });
   }
-  return axis.segments.flatMap((s) => {
-    const buckets: Bucket[] = [];
-    if (s.to - s.from < BUCKET_YEARS) {
-      return buckets;
+  const step = bucketStep(scale);
+  const counts = new Map<number, number>();
+  for (const { start, end } of items) {
+    const last = Math.floor((end ?? start) / step);
+    const first = Math.floor(Math.max(start, axis.from) / step);
+    for (let n = first; n <= last; n++) {
+      counts.set(n, (counts.get(n) ?? 0) + 1);
     }
-    const first = Math.floor(s.from / BUCKET_YEARS) * BUCKET_YEARS;
-    for (let year = first; year <= s.to; year += BUCKET_YEARS) {
-      const next = year + BUCKET_YEARS;
-      const count = items.filter((i) =>
-        inPeriod(i, { from: year, to: next }),
-      ).length;
-      buckets.push({
-        year,
-        to: next,
-        count,
-        thin: count <= THIN_COUNT,
-        start: axis.position(Math.max(year, s.from)),
-        end: axis.position(Math.min(next, s.to)),
-      });
-    }
-    return buckets;
-  });
+  }
+  return [...counts]
+    .sort(([a], [b]) => a - b)
+    .map(([n, count]) =>
+      bucket(n * step, (n + 1) * step, count, count <= THIN_COUNT),
+    );
+}
+
+/** The years of the notes without prehistory, whose empty time takes all room. */
+export function notesRange(items: TimelineItem[]): Period | null {
+  const recorded = items.filter((i) => i.start >= HISTORY_START);
+  const shown = recorded.length > 0 ? recorded : items;
+  const first = shown[0];
+  return first
+    ? {
+        from: Math.floor(first.start),
+        to: Math.floor(Math.max(...shown.map((i) => i.end ?? i.start))) + 1,
+      }
+    : null;
 }
 
 export function fitScale(axis: Axis, width: number): number {
-  const fixed = axisSize(axis, 0);
-  const years = axisSize(axis, 1) - fixed;
-  return years === 0
-    ? maxScale(axis)
-    : Math.min(Math.max((width - fixed) / years, 0.2), maxScale(axis));
+  return (width - axisSize(axis, 0)) / axis.length;
 }
 
-/** The scale at which the period fills most of the width. */
-export function periodScale(axis: Axis, period: Period, width: number): number {
-  const from = axis.position(period.from);
-  const to = axis.position(period.to);
-  const years = to.u - from.u;
-  return years <= 0
-    ? maxScale(axis)
-    : Math.min(
-        Math.max((width * 0.9 - (to.c - from.c)) / years, 0.2),
-        maxScale(axis),
-      );
+/** The scale at which these years fill most of the width. */
+export function rangeScale(axis: Axis, range: Period, width: number): number {
+  const length = axis.position(range.to) - axis.position(range.from);
+  return Math.min((width * 0.9) / length, maxScale(axis));
 }
 
 export function clampScale(axis: Axis, scale: number, min: number): number {

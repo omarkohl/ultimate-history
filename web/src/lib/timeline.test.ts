@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { makeNote, makeRelation } from "../../test/notes";
-import { axisSize, buildAxis, buildLogAxis, inPeriod, px } from "./axis";
-import { namedPeriods } from "./periods";
+import { axisSize, buildLinearAxis, buildLogAxis, inPeriod, px } from "./axis";
 import {
   buildTimeline,
   clusterItems,
@@ -10,17 +9,22 @@ import {
   layoutScale,
   neighborItem,
   packRows,
-  onAxis,
-  periodScale,
+  notesRange,
+  rangeScale,
   visiblePeriods,
   type TimelineItem,
 } from "./timeline";
 
 const label = () => 100;
 
+const NOW = 2027;
+const FIRST = -4_567_000_000;
+const near = buildLinearAxis(1, NOW, 5);
+
 function extent(item: TimelineItem, scale: number): [number, number] {
-  const start = px(item.from, scale);
-  return [start, Math.max(px(item.to, scale), start + label())];
+  const start = px(near.position(item.start), scale);
+  const end = px(near.position(item.end ?? item.start), scale);
+  return [start, Math.max(end, start + label())];
 }
 
 function overlaps(items: TimelineItem[], rows: Map<string, number>, k: number) {
@@ -48,6 +52,19 @@ describe("buildTimeline", () => {
     );
     expect(t.items.map((i) => i.guid)).toEqual(["early", "late"]);
     expect(t.undated.map((n) => n.guid)).toEqual(["undated"]);
+  });
+
+  it("puts a note with only an end date at its end", () => {
+    const t = buildTimeline(
+      [makeNote("p", { date_start: "", date_end: "71 BCE" })],
+      [],
+    );
+    expect(t.undated).toEqual([]);
+    expect(t.items[0]).toMatchObject({
+      start: -71,
+      end: null,
+      dates: "died 71 BCE",
+    });
   });
 
   it("shows known for of a person and the summary of an event", () => {
@@ -138,16 +155,15 @@ describe("packRows", () => {
 
   it("never lets two items of a row overlap, up to the next layout scale", () => {
     const scale = 2;
-    const { rows } = packRows(items, scale, label);
+    const { rows } = packRows(items, near, scale, label);
     for (const k of [scale, scale * 1.2, scale * 1.41]) {
       expect(overlaps(items, rows, k)).toBe(false);
     }
   });
 
   it("needs fewer rows when there is more room", () => {
-    const far = packRows(items, 1, label).count;
-    const near = packRows(items, 20, label).count;
-    expect(near).toBeLessThan(far);
+    const count = (scale: number) => packRows(items, near, scale, label).count;
+    expect(count(20)).toBeLessThan(count(1));
   });
 
   it("uses a layout scale that is not above the real scale", () => {
@@ -167,7 +183,7 @@ describe("density", () => {
       ],
       [],
     );
-    expect(density(t.items, t.axis).map((b) => b.count)).toEqual([2, 1]);
+    expect(density(t.items, near, 1).map((b) => b.count)).toEqual([2, 1]);
   });
 
   it("counts the notes of each period and marks thin periods", () => {
@@ -179,7 +195,7 @@ describe("density", () => {
       ],
       [],
     );
-    const buckets = density(t.items, t.axis);
+    const buckets = density(t.items, near, 1);
     expect(buckets.map((b) => [b.year, b.count, b.thin])).toEqual([
       [1800, 3, false],
       [1825, 1, true],
@@ -187,19 +203,29 @@ describe("density", () => {
   });
 });
 
-describe("fitScale", () => {
-  it("shows the whole axis in the given width", () => {
-    const t = buildTimeline(
-      [
-        makeNote("a", { date_end: "1900" }),
-        makeNote("b", { date_start: "50" }),
-      ],
-      [],
-    );
-    const last = t.items.at(-1);
-    const scale = fitScale(t.axis, 1000);
-    expect(last && px(last.to, scale)).toBeLessThanOrEqual(1000);
-    expect(last && px(last.to, scale)).toBeGreaterThan(700);
+describe("fitting", () => {
+  const { items } = buildTimeline(
+    [
+      makeNote("lucy", { date_start: "3,200,000 BCE" }),
+      makeNote("a", { date_start: "500 BCE", date_end: "400 BCE" }),
+      makeNote("b", { date_start: "1900", date_end: "1950" }),
+    ],
+    [],
+  );
+
+  it("shows all time in the given width", () => {
+    const axis = buildLinearAxis(FIRST, NOW, 0);
+    const scale = fitScale(axis, 1000);
+    expect(axisSize(axis, scale)).toBeCloseTo(1000);
+  });
+
+  it("takes the recorded history of the notes, not the empty time before", () => {
+    expect(notesRange(items)).toEqual({ from: -500, to: 1951 });
+  });
+
+  it("takes prehistory when there is nothing else", () => {
+    expect(notesRange(items.slice(0, 1))).toMatchObject({ from: -3_200_000 });
+    expect(notesRange([])).toBeNull();
   });
 });
 
@@ -222,8 +248,8 @@ describe("a selected period", () => {
   });
 
   it("fits into the width", () => {
-    const scale = periodScale(t.axis, { from: 1800, to: 1850 }, 1000);
-    const at = (year: number) => px(t.axis.position(year), scale);
+    const scale = rangeScale(near, { from: 1800, to: 1850 }, 1000);
+    const at = (year: number) => px(near.position(year), scale);
     expect(at(1850) - at(1800)).toBeCloseTo(900);
   });
 });
@@ -260,18 +286,15 @@ describe("neighborItem", () => {
 });
 
 describe("the timeline on a logarithmic axis", () => {
-  const axis = buildLogAxis(-4_567_000_000, 2027);
-  const t = onAxis(
-    buildTimeline(
-      [
-        makeNote("lucy", { date_start: "c. 3,200,000 BCE", date_end: "" }),
-        makeNote("a", { date_start: "1701", date_end: "1750" }),
-        makeNote("b", { date_start: "1702", date_end: "1760" }),
-        makeNote("c", { date_start: "1703", date_end: "1770" }),
-      ],
-      [],
-    ),
-    axis,
+  const axis = buildLogAxis(FIRST, NOW);
+  const t = buildTimeline(
+    [
+      makeNote("lucy", { date_start: "c. 3,200,000 BCE", date_end: "" }),
+      makeNote("a", { date_start: "1701", date_end: "1750" }),
+      makeNote("b", { date_start: "1702", date_end: "1760" }),
+      makeNote("c", { date_start: "1703", date_end: "1770" }),
+    ],
+    [],
   );
   const names = (scale: number, kept: string | null = null) => {
     const { dots, bars } = clusterItems(t.items, axis, scale, kept);
@@ -293,14 +316,15 @@ describe("the timeline on a logarithmic axis", () => {
     });
   });
 
-  it("makes no dots on the linear axis", () => {
+  it("makes dots on the linear axis only from far away", () => {
     const linear = buildTimeline(
       ["1701", "1702", "1703"].map((y) => makeNote(y, { date_start: y })),
       [],
     );
-    expect(
-      clusterItems(linear.items, linear.axis, 0.2, null).dots,
-    ).toHaveLength(0);
+    const dots = (scale: number) =>
+      clusterItems(linear.items, near, scale, null).dots;
+    expect(dots(0.2)).toHaveLength(0);
+    expect(dots(0.01)).toHaveLength(1);
   });
 
   it("fits all time and counts the notes between the marks", () => {
@@ -314,33 +338,32 @@ describe("the timeline on a logarithmic axis", () => {
 });
 
 describe("visiblePeriods", () => {
-  const raw = (name: string, start: string, end: string) => ({
+  const span = (name: string, from: number, to: number) => ({
     name,
-    start,
-    end,
-    region: "UH::Region::Global",
+    from,
+    to,
+    region: "",
     description: "",
-    source: "",
   });
-  const periods = namedPeriods(
-    [
-      raw("Hadean", "c. 4,567,000,000 BCE", "c. 4,031,000,000 BCE"),
-      raw("Holocene", "c. 9700 BCE", ""),
-      raw("Edo period", "1603", "1868"),
-    ],
-    2026,
-  );
-  const names = (axis: ReturnType<typeof buildAxis>, scale: number) =>
+  const periods = [
+    span("Hadean", FIRST, -4_031_000_000),
+    span("Mesozoic", -251_902_000, -66_000_000),
+    span("Holocene", -9700, NOW),
+    span("Edo period", 1603, 1869),
+  ];
+  const names = (axis: ReturnType<typeof buildLogAxis>, scale: number) =>
     visiblePeriods(periods, axis, scale).map((p) => p.name);
+  const linear = (scale: number) =>
+    names(buildLinearAxis(FIRST, NOW, scale), scale);
+
+  it("shows the oldest periods on the linear axis, zoomed out", () => {
+    expect(linear(1e-6)).toEqual(["Hadean", "Mesozoic"]);
+  });
 
   it("leaves out what is far longer than the screen or too short to see", () => {
-    const linear = buildAxis(
-      [-500, 400, 1200].map((start) => ({ start, end: start + 800 })),
-    );
-    expect(names(linear, 5)).toEqual(["Edo period"]);
-    expect(names(linear, 0.5)).toEqual(["Holocene", "Edo period"]);
-    const log = buildLogAxis(-4_567_000_000, 2027);
-    expect(names(log, 100)).toEqual(["Holocene", "Edo period"]);
-    expect(names(log, 500)).toEqual(["Hadean", "Holocene", "Edo period"]);
+    expect(linear(5)).toEqual(["Edo period"]);
+    expect(linear(0.5)).toEqual(["Holocene", "Edo period"]);
+    const log = buildLogAxis(FIRST, NOW);
+    expect(names(log, 100)).toEqual(["Mesozoic", "Holocene", "Edo period"]);
   });
 });

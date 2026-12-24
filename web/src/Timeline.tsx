@@ -1,9 +1,9 @@
 import { useCallback, useMemo, useRef, useState } from "react";
-import { TimeAxis } from "./TimeAxis";
+import { TimeAxis, type TimeAxisHandle } from "./TimeAxis";
 import { TimelineCard } from "./TimelineCard";
 import type { Note, Relation } from "./lib/api";
 import { useStore } from "zustand";
-import { buildLogAxis, inPeriod } from "./lib/axis";
+import { inPeriod } from "./lib/axis";
 import {
   filterNotes,
   isCard,
@@ -13,7 +13,7 @@ import {
 import { noteHash, viewHash } from "./lib/route";
 import { plainText, titleOf } from "./lib/text";
 import type { NamedPeriod } from "./lib/periods";
-import { buildTimeline, onAxis, type Link } from "./lib/timeline";
+import { buildTimeline, type Link } from "./lib/timeline";
 import { setFilter, setScaling, viewStore } from "./lib/view";
 
 const NO_LINKS: Link[] = [];
@@ -39,7 +39,7 @@ export function Timeline({
   curating,
 }: Props) {
   const { period } = filter;
-  const view = useRef<HTMLElement>(null);
+  const axis = useRef<TimeAxisHandle>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [seen, setSeen] = useState(selected);
   if (seen !== selected) {
@@ -48,18 +48,15 @@ export function Timeline({
   }
 
   const scaling = useStore(viewStore, (s) => s.scaling);
-  const linear = useMemo(
+  const timeline = useMemo(
     () => buildTimeline(notes, relations),
     [notes, relations],
   );
-  const timeline = useMemo(() => {
-    const first = Math.min(
-      ...[linear.items[0]?.start, periods[0]?.from, 1].map((y) => y ?? 1),
-    );
-    return scaling === "linear"
-      ? linear
-      : onAxis(linear, buildLogAxis(first, NEXT_YEAR));
-  }, [linear, periods, scaling]);
+  const oldest = Math.min(
+    timeline.items[0]?.start ?? 1,
+    periods[0]?.from ?? 1,
+    1,
+  );
   const byGuid = useMemo(
     () => new Map(timeline.items.map((i) => [i.guid, i])),
     [timeline],
@@ -136,26 +133,18 @@ export function Timeline({
     (guid, i) =>
       shown.has(guid) && (i === 0 || isCard(selected?.type ?? "person")),
   );
-  const jump = (guid: string) => {
-    const bar = view.current?.querySelector<HTMLElement>(
-      `[data-guid="${CSS.escape(guid)}"]`,
-    );
-    if (!bar) {
-      select(guid);
-      return;
-    }
-    bar.scrollIntoView({ block: "center", inline: "center" });
-    bar.focus({ preventScroll: true });
-  };
 
   return (
-    <section ref={view} className="timeline" aria-label="Timeline">
+    <section className="timeline" aria-label="Timeline">
       <div className="timeline-view">
         {items.length === 0 && (
           <p className="timeline-empty">No note matches the filters.</p>
         )}
         <TimeAxis
           key={scaling}
+          ref={axis}
+          oldest={oldest}
+          now={NEXT_YEAR}
           timeline={timeline}
           periods={periods}
           scaling={scaling}
@@ -178,7 +167,7 @@ export function Timeline({
             className="timeline-undated"
             title={undated.map((n) => titleOf(n)).join("\n")}
           >
-            {undated.length} not shown: no start date
+            {undated.length} not shown: no date
           </span>
         )}
         {activeItem && (
@@ -193,7 +182,7 @@ export function Timeline({
                   : "Hidden by the filters"
                 : selected && isCard(selected.type)
                   ? "Shown at its related notes"
-                  : "Not on the timeline: no start date"
+                  : "Not on the timeline: no date"
             }
             gaps={curating ? context.gaps : null}
             pinned={selected !== null}
@@ -201,7 +190,7 @@ export function Timeline({
               jumpTo === undefined
                 ? null
                 : () => {
-                    jump(jumpTo);
+                    axis.current?.show(jumpTo);
                   }
             }
             onClose={() => {

@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 17th century: Henry IV of France, Edict of Nantes, Louis XIII, Cardinal Mazarin, Ferdinand II, Albrecht von Wallenstein, Battle of Lützen, John III Sobieski, William Shakespeare, James VI and I, Gunpowder Plot, Voyage of the Mayflower, Charles I of England, Thomas Hobbes, Stuart Restoration, Charles II of England, Great Fire of London, James II of England
 - Around 1700: Gottfried Wilhelm Leibniz, Peter the Great, Great Northern War, War of the Spanish Succession, Johann Sebastian Bach, Maria Theresa
 - Japan: Battle of Sekigahara, Tokugawa Ieyasu
+- 11 questions and 9 cloze cards that connect existing notes: causes, sequences and differences, from the first hominins to World War II
 - Events can have a picture, on the backs of their cards. The event note type has a new field `Picture`, so Anki asks for one full sync after the update
 
 ### Changed
@@ -33,6 +34,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Development
 - Named periods from the Hadean to the Cold War (`src/data/period.csv`), as time filters and bars on the timeline of the web app
 - Log scale on the timeline: all time since the formation of the Earth
+- The normal scale of the timeline is true to length; a strip with all time leads to any year
+- Cloze notes: buttons to hide a part, a check of the format before saving, and lists in the text editor
 - Neo4j and its scripts removed; a local web app with an HTTP API replaces them
 - The web app can be hosted: visitors browse, listed GitHub users edit (docs/hosting.md)
 

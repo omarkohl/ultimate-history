@@ -3,16 +3,19 @@ import {
   useCallback,
   useEffect,
   useEffectEvent,
+  useImperativeHandle,
   useLayoutEffect,
   useMemo,
   useRef,
   useState,
   type CSSProperties,
+  type Ref,
 } from "react";
+import { Overview, share } from "./Overview";
 import {
-  anchorAt,
   axisSize,
-  emptyPeriods,
+  buildLinearAxis,
+  buildLogAxis,
   formatPeriod,
   marksAround,
   px,
@@ -20,7 +23,6 @@ import {
   yearAt,
   type Axis,
   type Period,
-  type Pos,
 } from "./lib/axis";
 import { periodLabel, type NamedPeriod } from "./lib/periods";
 import { setPlace, viewStore, type Scaling } from "./lib/view";
@@ -33,7 +35,8 @@ import {
   layoutScale,
   neighborItem,
   packRows,
-  periodScale,
+  notesRange,
+  rangeScale,
   visiblePeriods,
   type Dot,
   type Link,
@@ -51,6 +54,12 @@ const ZOOM_STEP = 1.4;
 const DOT_ZOOM = 6;
 const DOT_NAMES = 12;
 const DRAG_PX = 4;
+/** Marks outside the screen are made only this far. */
+const PAGE_PX = 2000;
+/** The least time that a jump shows. */
+const MIN_JUMP_YEARS = 150;
+/** Nearer to the end of the axis than this, notes stand too close to read. */
+const MIN_AGE_PX = 100;
 const BADGE = 8.5;
 /** The mark for questions, after the label. */
 const CARDS_PX = 26;
@@ -60,28 +69,35 @@ const labelWidth = (item: TimelineItem) =>
   nameWidth(item.name) + (item.cards.length > 0 ? CARDS_PX : 0);
 
 /** CSS computes the pixels from `--k`, so a zoom does not render the items. */
-function placed(from: Pos, to: Pos, top?: number): CSSProperties {
+function placed(from: number, to: number, top?: number): CSSProperties {
   return {
-    "--u": from.u,
-    "--c": from.c,
-    "--du": to.u - from.u,
-    "--dc": to.c - from.c,
+    "--u": from,
+    "--du": to - from,
     ...(top === undefined ? {} : { top }),
   } as CSSProperties;
 }
 
 interface BarProps {
   item: TimelineItem;
+  from: number;
+  to: number;
   top: number;
   mark: "active" | "related" | null;
   tabbable: boolean;
 }
 
-const Bar = memo(function Bar({ item, top, mark, tabbable }: BarProps) {
+const Bar = memo(function Bar({
+  item,
+  from,
+  to,
+  top,
+  mark,
+  tabbable,
+}: BarProps) {
   return (
     <a
       className={`tl-item tl-${item.type}${mark === null ? "" : ` is-${mark}`}`}
-      style={placed(item.from, item.to, top)}
+      style={placed(from, to, top)}
       href={noteHash(item.id)}
       data-guid={item.guid}
       tabIndex={tabbable ? 0 : -1}
@@ -174,6 +190,10 @@ const PeriodBar = memo(function PeriodBar({
 interface AxisProps {
   axis: Axis;
   scale: number;
+  /** The scale of the density bars, which change less often. */
+  packed: number;
+  /** The pixels that need marks. */
+  seen: [number, number];
   items: TimelineItem[];
   filtered: boolean;
   period: Period | null;
@@ -183,6 +203,8 @@ interface AxisProps {
 function AxisHeader({
   axis,
   scale,
+  packed,
+  seen,
   items,
   filtered,
   period,
@@ -199,8 +221,10 @@ function AxisHeader({
       e.clientX - e.currentTarget.getBoundingClientRect().left,
       scale,
     );
-  const shown = drag ? marksAround(axis, scale, drag.at, drag.to) : period;
-  const bucketScale = axis.now === null ? 1 : scale;
+  const bucketScale = axis.log ? scale : packed;
+  const shown = drag
+    ? marksAround(axis, bucketScale, drag.at, drag.to)
+    : period;
   const buckets = useMemo(
     () => density(items, axis, bucketScale),
     [items, axis, bucketScale],
@@ -242,7 +266,7 @@ function AxisHeader({
         setDrag(null);
       }}
     >
-      {ticks(axis, scale).map((t) => (
+      {ticks(axis, scale, seen).map((t) => (
         <span key={t.year} className="tl-tick" style={placed(t.at, t.at)}>
           {t.label}
         </span>
@@ -270,35 +294,18 @@ function AxisHeader({
   );
 }
 
-const Periods = memo(function Periods({ axis }: { axis: Axis }) {
-  return emptyPeriods(axis).map((p) => (
-    <span
-      key={p.from}
-      className="tl-empty"
-      style={placed(p.start, p.end)}
-      title={`No notes between ${axisLabel(p.from)} and ${axisLabel(p.to)}`}
-    >
-      <span>no notes</span>
-    </span>
-  ));
-});
-
-const axisLabel = (place: number) => {
-  const year = Math.floor(place);
-  return year < 0 ? `${(-year).toLocaleString("en-US")} BCE` : String(year);
-};
-
 interface EdgeProps {
   source: TimelineItem;
+  axis: Axis;
   items: Map<string, TimelineItem>;
   related: Map<string, Link>;
   tops: Map<string, number>;
   scale: number;
 }
 
-function Edges({ source, items, related, tops, scale }: EdgeProps) {
+function Edges({ source, axis, items, related, tops, scale }: EdgeProps) {
   const point = (i: TimelineItem) => ({
-    x: px(i.from, scale) + 6,
+    x: px(axis.position(i.start), scale) + 6,
     y: (tops.get(i.guid) ?? 0) + ROW / 2 - 2,
   });
   const a = point(source);
@@ -359,8 +366,16 @@ const guidAt = (target: EventTarget) =>
     ? (target.closest<HTMLElement>("[data-guid]")?.dataset.guid ?? null)
     : null;
 
+export interface TimeAxisHandle {
+  /** Goes to a note, also in time that is not on the axis now. */
+  show: (guid: string) => void;
+}
+
 interface Props {
+  ref: Ref<TimeAxisHandle>;
   timeline: Timeline;
+  oldest: number;
+  now: number;
   periods: NamedPeriod[];
   scaling: Scaling;
   onScaling: (scaling: Scaling) => void;
@@ -379,7 +394,10 @@ interface Props {
 }
 
 export function TimeAxis({
+  ref,
   timeline,
+  oldest,
+  now,
   periods,
   scaling,
   onScaling,
@@ -394,23 +412,39 @@ export function TimeAxis({
   period,
   onPeriod,
 }: Props) {
-  const { axis } = timeline;
   const scroller = useRef<HTMLDivElement>(null);
-  const anchor = useRef<{ at: Pos; x: number } | null>(null);
+  const anchor = useRef<{ year: number; x: number } | null>(null);
   const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   const dragged = useRef(false);
+  /** All time, to compute scales; the axis itself reaches less far when near. */
+  const whole = useMemo(
+    () =>
+      scaling === "log"
+        ? buildLogAxis(oldest, now)
+        : buildLinearAxis(oldest, now, 0),
+    [scaling, oldest, now],
+  );
+  const [saved] = useState(() => viewStore.getState().places[scaling]);
   const [scale, setScale] = useState(
     () =>
-      viewStore.getState().places[scaling]?.scale ??
+      saved?.scale ??
       (scaling === "linear"
         ? START_SCALE
-        : fitScale(axis, window.innerWidth - MAX_LABEL)),
+        : fitScale(whole, window.innerWidth - MAX_LABEL)),
   );
   const rendered = useRef(scale);
   const [focused, setFocused] = useState(selected);
 
   const packedFor = layoutScale(scale);
-  const kept = axis.now === null ? null : selected;
+  const axis = useMemo(
+    () => (whole.log ? whole : buildLinearAxis(oldest, now, packedFor)),
+    [whole, oldest, now, packedFor],
+  );
+  const reached = useMemo(
+    () => items.filter((i) => (i.end ?? i.start) >= axis.from),
+    [items, axis],
+  );
+  const [page, setPage] = useState(0);
   const layout = useMemo(() => {
     const tops = new Map<string, number>();
     const rows = new Map<string, number>();
@@ -423,11 +457,11 @@ export function TimeAxis({
     const eras = visiblePeriods(periods, axis, packedFor).map((period) => ({
       guid: period.name,
       period,
-      from: axis.position(period.from),
-      to: axis.position(period.to),
+      start: period.from,
+      end: period.to,
     }));
     if (eras.length > 0) {
-      const packed = packRows(eras, packedFor, (e) => nameWidth(e.guid));
+      const packed = packRows(eras, axis, packedFor, (e) => nameWidth(e.guid));
       headings.push({ label: "Periods", top });
       for (const e of eras) {
         const r = packed.rows.get(e.guid) ?? 0;
@@ -436,12 +470,12 @@ export function TimeAxis({
       top += HEADING + packed.count * ROW;
     }
     for (const type of ["event", "person"] as const) {
-      const group = items.filter((i) => i.type === type);
+      const group = reached.filter((i) => i.type === type);
       if (group.length === 0) {
         continue;
       }
-      const crowd = clusterItems(group, axis, packedFor, kept);
-      const packed = packRows(crowd.bars, packedFor, labelWidth);
+      const crowd = clusterItems(group, axis, packedFor, selected);
+      const packed = packRows(crowd.bars, axis, packedFor, labelWidth);
       bars.push(...crowd.bars);
       headings.push({
         label: `${type === "event" ? "Events" : "Persons"} (${String(group.length)})`,
@@ -474,47 +508,83 @@ export function TimeAxis({
       periods: shownPeriods,
       height: top + ROW,
     };
-  }, [items, packedFor, axis, periods, kept]);
+  }, [reached, packedFor, axis, periods, selected]);
   const byGuid = useMemo(() => new Map(items.map((i) => [i.guid, i])), [items]);
   const activeItem = active === null ? undefined : byGuid.get(active);
   const tabStop = layout.bars.some((i) => i.guid === focused)
     ? focused
     : layout.bars[0]?.guid;
 
-  const fitAll = () => {
+  const frame = useRef<HTMLSpanElement>(null);
+  const syncView = useCallback(() => {
     const el = scroller.current;
-    if (el && period) {
-      const next = periodScale(axis, period, el.clientWidth);
-      const at = axis.position(period.from);
-      anchor.current = { at, x: el.clientWidth * 0.05 };
-      if (next === scale) {
-        el.scrollLeft = px(at, scale) - anchor.current.x;
+    if (!el) {
+      return;
+    }
+    const k = rendered.current;
+    setPlace(scaling, { scale: k, left: el.scrollLeft, top: el.scrollTop });
+    setPage(Math.floor(el.scrollLeft / PAGE_PX));
+    if (frame.current) {
+      const [left, right] = [el.scrollLeft, el.scrollLeft + el.clientWidth].map(
+        (x) => share(oldest, now, yearAt(axis, x, k)),
+      );
+      frame.current.style.left = `${String(left)}%`;
+      frame.current.style.right = `${String(100 - (right ?? 100))}%`;
+    }
+  }, [axis, now, oldest, scaling]);
+
+  /** A jump on the strip leaves the notes that were in view. */
+  const jumped = useRef(false);
+
+  /** Shows a year at a distance from the left, at a scale. */
+  const moveTo = useCallback(
+    (next: number, year: number, x: number) => {
+      const el = scroller.current;
+      if (!el) {
+        return;
       }
-      setScale(next);
-    } else if (el) {
-      anchor.current = { at: { u: 0, c: 0 }, x: 0 };
-      setScale(fitScale(axis, el.clientWidth));
+      const wanted = clampScale(whole, next, fitScale(whole, el.clientWidth));
+      if (wanted === rendered.current) {
+        el.scrollLeft = px(axis.position(year), wanted) - x;
+        jumped.current = false;
+      } else {
+        anchor.current = { year, x };
+        setScale(wanted);
+      }
+    },
+    [axis, whole],
+  );
+
+  /** The older a year is, the more time a jump to it shows. */
+  const goTo = (year: number) => {
+    const width = scroller.current?.clientWidth ?? 0;
+    const years = Math.max(now - year, MIN_JUMP_YEARS);
+    moveTo(width / years, year, width / 2);
+  };
+
+  const fitAll = () => {
+    const width = scroller.current?.clientWidth ?? 0;
+    const range = period ?? (whole.log ? null : notesRange(items));
+    if (range) {
+      moveTo(rangeScale(whole, range, width), range.from, width * 0.05);
+    } else {
+      moveTo(0, oldest, 0);
     }
   };
 
   const zoom = useCallback(
     (factor: number, clientX?: number) => {
       const el = scroller.current;
-      if (!el) {
-        return;
+      if (el) {
+        const x =
+          clientX === undefined
+            ? el.clientWidth / 2
+            : clientX - el.getBoundingClientRect().left;
+        const k = rendered.current;
+        moveTo(k * factor, yearAt(axis, el.scrollLeft + x, k), x);
       }
-      const x =
-        clientX === undefined
-          ? el.clientWidth / 2
-          : clientX - el.getBoundingClientRect().left;
-      const fit = fitScale(axis, el.clientWidth);
-      anchor.current = {
-        at: anchorAt(axis, el.scrollLeft + x, rendered.current),
-        x,
-      };
-      setScale((s) => clampScale(axis, s * factor, fit));
     },
-    [axis],
+    [axis, moveTo],
   );
 
   const zoomDot = useCallback(
@@ -528,10 +598,12 @@ export function TimeAxis({
     const el = scroller.current;
     rendered.current = scale;
     if (el && anchor.current) {
-      el.scrollLeft = px(anchor.current.at, scale) - anchor.current.x;
+      const { year, x } = anchor.current;
+      el.scrollLeft = px(axis.position(year), scale) - x;
       anchor.current = null;
     }
-  }, [scale]);
+    syncView();
+  }, [scale, axis, syncView]);
 
   const tops = useRef(layout.tops);
   useLayoutEffect(() => {
@@ -539,6 +611,11 @@ export function TimeAxis({
     const before = tops.current;
     tops.current = layout.tops;
     if (!el || before === layout.tops) {
+      return;
+    }
+    if (jumped.current) {
+      jumped.current = false;
+      el.scrollTop = 0;
       return;
     }
     const middle = el.scrollTop + el.clientHeight / 2;
@@ -549,8 +626,9 @@ export function TimeAxis({
       const k = rendered.current;
       return (
         item !== undefined &&
-        px(item.to, k) + labelWidth(item) > el.scrollLeft &&
-        px(item.from, k) < el.scrollLeft + el.clientWidth
+        px(axis.position(item.end ?? item.start), k) + labelWidth(item) >
+          el.scrollLeft &&
+        px(axis.position(item.start), k) < el.scrollLeft + el.clientWidth
       );
     };
     const kept =
@@ -568,42 +646,62 @@ export function TimeAxis({
     if (from !== undefined && to !== undefined) {
       el.scrollTop += to - from;
     }
-  }, [layout, active, byGuid]);
+  }, [layout, active, byGuid, axis]);
 
-  const shownItems = useRef(items);
-  useLayoutEffect(() => {
+  const bringBack = useEffectEvent(() => {
     const el = scroller.current;
     const first = items[0];
-    if (!el || !first || shownItems.current === items) {
+    if (!el || !first) {
       return;
     }
-    shownItems.current = items;
     const k = rendered.current;
     const inView = (i: TimelineItem) => {
-      const top = (layout.tops.get(i.guid) ?? 0) - el.scrollTop;
+      const top = (layout.tops.get(i.guid) ?? -Infinity) - el.scrollTop;
       return (
-        px(i.to, k) + labelWidth(i) > el.scrollLeft &&
-        px(i.from, k) < el.scrollLeft + el.clientWidth &&
+        px(axis.position(i.end ?? i.start), k) + labelWidth(i) >
+          el.scrollLeft &&
+        px(axis.position(i.start), k) < el.scrollLeft + el.clientWidth &&
         top > HEADER - ROW &&
         top < el.clientHeight
       );
     };
-    if (!items.some(inView)) {
-      el.scrollLeft = px(first.from, k) - el.clientWidth / 4;
-      el.scrollTop = (layout.tops.get(first.guid) ?? 0) - el.clientHeight / 3;
+    if (items.some(inView)) {
+      return;
     }
-  }, [items, layout]);
-
-  const remember = () => {
+    if (first.start < axis.from) {
+      goTo(first.start);
+    } else {
+      el.scrollLeft = px(axis.position(first.start), k) - el.clientWidth / 4;
+    }
+    el.scrollTop = (layout.tops.get(first.guid) ?? 0) - el.clientHeight / 3;
+  });
+  const isPeriodVisible = useEffectEvent((p: Period) => {
     const el = scroller.current;
-    if (el) {
-      setPlace(scaling, {
-        scale: rendered.current,
-        left: el.scrollLeft,
-        top: el.scrollTop,
-      });
+    const k = rendered.current;
+    const [left, right] = [p.from, p.to].map((y) => px(axis.position(y), k));
+    return (
+      el !== null &&
+      left !== undefined &&
+      right !== undefined &&
+      right - left >= MIN_AGE_PX / 10 &&
+      right > el.scrollLeft &&
+      left < el.scrollLeft + el.clientWidth
+    );
+  });
+  const fitPeriod = useEffectEvent(fitAll);
+  const shownPeriod = useRef(period);
+  const shownItems = useRef(items);
+  useLayoutEffect(() => {
+    const newPeriod = shownPeriod.current !== period;
+    const newItems = shownItems.current !== items;
+    shownPeriod.current = period;
+    shownItems.current = items;
+    if (newPeriod && period && !isPeriodVisible(period)) {
+      fitPeriod();
+    } else if (newItems) {
+      bringBack();
     }
-  };
+  }, [items, period]);
 
   const opened = useRef(false);
   useLayoutEffect(() => {
@@ -612,24 +710,63 @@ export function TimeAxis({
       return;
     }
     opened.current = true;
-    const saved = viewStore.getState().places[scaling];
     const middle = items[Math.floor(items.length / 2)];
     el.scrollLeft =
-      saved?.left ?? (middle ? px(middle.from, scale) - el.clientWidth / 2 : 0);
+      saved?.left ??
+      (middle
+        ? px(axis.position(middle.start), scale) - el.clientWidth / 2
+        : 0);
     el.scrollTop = saved?.top ?? 0;
     const target = selected === null ? null : barOf(el, selected);
     if (!document.activeElement?.matches("input, select")) {
       (target ?? el).focus({ preventScroll: true });
     }
-  }, [items, scale, scaling, selected]);
+    syncView();
+  }, [axis, items, saved, scale, selected, syncView]);
 
   const refocus = useRef(false);
+  /** The note to show after the axis has moved to its time. */
+  const wanted = useRef<string | null>(null);
+  const isTooFar = (item: TimelineItem) =>
+    !whole.log &&
+    (item.start < axis.from ||
+      Math.max(now - item.start, MIN_JUMP_YEARS) * rendered.current <
+        MIN_AGE_PX);
+  const center = (guid: string) => {
+    const bar = scroller.current && barOf(scroller.current, guid);
+    bar?.scrollIntoView({ block: "center", inline: "center" });
+    bar?.focus({ preventScroll: true });
+    return bar !== null;
+  };
+  useImperativeHandle(ref, () => ({
+    show: (guid) => {
+      const item = byGuid.get(guid);
+      if (item && isTooFar(item)) {
+        wanted.current = guid;
+        goTo(item.start);
+      } else if (!center(guid)) {
+        onSelect(guid);
+      }
+    },
+  }));
+  useLayoutEffect(() => {
+    if (wanted.current !== null) {
+      center(wanted.current);
+      wanted.current = null;
+    }
+  }, [layout]);
   const reveal = useEffectEvent((guid: string) => {
     const place = byGuid.has(guid)
       ? guid
       : [...related.keys()].find((g) => byGuid.has(g));
     const el = scroller.current;
-    const target = el && place !== undefined ? barOf(el, place) : null;
+    const item = byGuid.get(place ?? "");
+    if (item && isTooFar(item)) {
+      wanted.current = item.guid;
+      goTo(item.start);
+      return;
+    }
+    const target = el && item ? barOf(el, item.guid) : null;
     if (el && target && !isInside(target, el)) {
       target.scrollIntoView({ block: "nearest", inline: "nearest" });
     }
@@ -688,13 +825,25 @@ export function TimeAxis({
 
   return (
     <>
+      {!whole.log && (
+        <Overview
+          oldest={oldest}
+          now={now}
+          items={timeline.items}
+          frame={frame}
+          onGo={(year) => {
+            jumped.current = true;
+            goTo(year);
+          }}
+        />
+      )}
       <div
         ref={scroller}
         className={`tl${activeItem ? " has-active" : ""}`}
         role="group"
         aria-label="Time axis"
         tabIndex={-1}
-        onScroll={remember}
+        onScroll={syncView}
         onKeyDown={onKeyDown}
         onFocus={(e) => {
           const guid = guidAt(e.target);
@@ -778,6 +927,8 @@ export function TimeAxis({
           <AxisHeader
             axis={axis}
             scale={scale}
+            packed={packedFor}
+            seen={[(page - 1) * PAGE_PX, (page + 4) * PAGE_PX]}
             items={anyPeriod}
             filtered={anyPeriod.length < timeline.items.length}
             period={period}
@@ -792,7 +943,6 @@ export function TimeAxis({
               )}
             />
           )}
-          <Periods axis={axis} />
           {layout.headings.map((h) => (
             <h3 key={h.label} className="tl-heading" style={{ top: h.top }}>
               <span>{h.label}</span>
@@ -801,6 +951,7 @@ export function TimeAxis({
           {activeItem && (
             <Edges
               source={activeItem}
+              axis={axis}
               items={byGuid}
               related={related}
               tops={layout.tops}
@@ -830,6 +981,8 @@ export function TimeAxis({
             <Bar
               key={i.guid}
               item={i}
+              from={axis.position(i.start)}
+              to={axis.position(i.end ?? i.start)}
               top={layout.tops.get(i.guid) ?? 0}
               mark={
                 i.guid === active
@@ -869,7 +1022,9 @@ export function TimeAxis({
           title={
             period
               ? `Fit ${formatPeriod(period)} to the window (0)`
-              : "Show all years (0)"
+              : whole.log
+                ? "Show all time (0)"
+                : "Show the recorded history of these notes (0)"
           }
           onClick={fitAll}
         >

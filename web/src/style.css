@@ -797,6 +797,13 @@ textarea.raw {
   justify-content: space-between;
   align-items: center;
 }
+.cloze-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
 .segmented {
   display: inline-flex;
 }
@@ -1388,6 +1395,8 @@ main > .timeline {
 }
 .timeline-view {
   position: relative;
+  display: flex;
+  flex-direction: column;
   flex: 1;
   min-height: 0;
 }
@@ -1509,9 +1518,10 @@ main > .timeline {
   clip-path: inset(50%);
 }
 
-/* Timeline: --k is the scale (px per year), items carry years and fixed px */
+/* Timeline: --k is the scale (px per year), items carry years */
 .tl {
-  height: 100%;
+  flex: 1;
+  min-height: 0;
   overflow: auto;
   background: var(--bg);
   overscroll-behavior: contain;
@@ -1519,6 +1529,52 @@ main > .timeline {
 }
 .tl:focus-visible {
   outline: none;
+}
+.tl-overview {
+  position: relative;
+  flex: none;
+  height: 26px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border-strong);
+  cursor: pointer;
+}
+.tl-overview > i {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 7px;
+  background: var(--accent);
+  opacity: 0.4;
+}
+.tl-overview > button {
+  position: absolute;
+  top: 1px;
+  height: 20px;
+  padding: 0 3px;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--border-strong);
+  border-radius: 0;
+  box-shadow: none;
+}
+.tl-overview > button:hover {
+  color: var(--accent);
+}
+.tl-frame {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 4px;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  pointer-events: none;
 }
 .tl-content {
   position: relative;
@@ -1528,11 +1584,10 @@ main > .timeline {
 .tl-item,
 .tl-named,
 .tl-tick,
-.tl-bucket,
-.tl-empty {
+.tl-bucket {
   position: absolute;
-  left: calc((var(--u) * var(--k) + var(--c)) * 1px);
-  width: calc((var(--du) * var(--k) + var(--dc)) * 1px);
+  left: calc((var(--u) * var(--k) + 24) * 1px);
+  width: calc(var(--du) * var(--k) * 1px);
 }
 .tl-axis {
   position: sticky;
@@ -1549,8 +1604,8 @@ main > .timeline {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc((var(--u) * var(--k) + var(--c)) * 1px);
-  width: calc((var(--du) * var(--k) + var(--dc)) * 1px);
+  left: calc((var(--u) * var(--k) + 24) * 1px);
+  width: calc(var(--du) * var(--k) * 1px);
   pointer-events: none;
   border-inline: 2px solid var(--accent);
   background: color-mix(in srgb, var(--accent) 16%, transparent);
@@ -1588,24 +1643,6 @@ main > .timeline {
 .tl-bucket.is-thin {
   background: var(--warn);
   opacity: 1;
-}
-.tl-empty {
-  top: 0;
-  bottom: 0;
-  background: repeating-linear-gradient(
-    -45deg,
-    transparent 0 5px,
-    var(--border) 5px 6px
-  );
-}
-.tl-empty span {
-  position: sticky;
-  top: 74px;
-  display: block;
-  text-align: center;
-  font-size: 0.6875rem;
-  color: var(--text-muted);
-  background: var(--bg);
 }
 .tl-heading {
   position: absolute;
@@ -1654,7 +1691,7 @@ main > .timeline {
 }
 .tl-dot {
   position: absolute;
-  left: calc((var(--u) * var(--k) + var(--c)) * 1px - 11px);
+  left: calc((var(--u) * var(--k) + 24) * 1px - 11px);
   min-width: 22px;
   height: 22px;
   padding: 0 4px;

@@ -176,6 +176,41 @@ test("the card scrolls the time axis back to the selected note", async ({
   await expect(own).toBeFocused();
 });
 
+test("the strip with all time leads to the oldest periods and back", async ({
+  page,
+}) => {
+  await openApp(page);
+  await page.getByRole("link", { name: "Timeline" }).click();
+  await expect(axis(page)).toBeFocused();
+  const era = axis(page).getByRole("button", { name: /^Mesozoic/ });
+  await expect(era).toHaveCount(0);
+  const all = page.getByRole("group", { name: "All time" });
+  await all.getByRole("button", { name: "100M BCE" }).click();
+  await expect(era).toBeInViewport();
+  await all.getByRole("button", { name: "1800" }).click();
+  await expect(
+    axis(page).getByRole("button", { name: /^Edo period/ }),
+  ).toBeInViewport();
+
+  await page.getByRole("button", { name: /^Time/ }).click();
+  await page.getByRole("option", { name: /^Mesozoic/ }).click();
+  await expect(era).toBeInViewport();
+});
+
+test("a jump to a very old note changes the zoom", async ({ page }) => {
+  await openThroughPalette(page, "Toumaï");
+  await page.keyboard.press("v");
+  await expect(bar(page, "Toumaï")).toBeInViewport();
+  await page
+    .getByRole("group", { name: "All time" })
+    .getByRole("button", { name: "1800" })
+    .click();
+  await expect(bar(page, "Toumaï")).toHaveCount(0);
+  await page.getByRole("button", { name: "Jump to it" }).click();
+  await expect(bar(page, "Toumaï")).toBeInViewport();
+  await expect(bar(page, "Toumaï")).toBeFocused();
+});
+
 test("the log scale shows all time, with dots for crowded notes", async ({
   page,
 }) => {
