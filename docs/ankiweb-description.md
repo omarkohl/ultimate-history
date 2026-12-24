@@ -8,6 +8,18 @@ Learn about human history.
 
 The underlying idea of this project is to view history as a **graph of events and people** who are connected. The Anki cards not only query you about individual events and people but also about the **relationships** between them.
 
+## Update from 0.4.0 to 0.5.0, One Time Only
+
+New users can ignore this. 0.5.0 has new fields, so a normal import does not update your old notes. Do this instead:
+
+1. Sync all your devices. Then use Anki 23.10 or later on a computer.
+2. File > Import: select the new file.
+3. Turn on "Merge note types" and set "Update notes" to "Always". Import.
+4. Sync, and select "Upload to AnkiWeb".
+5. Tools > Empty Cards: delete the empty cards.
+
+You keep your learning progress. The import overwrites your own changes, also in the personal fields; [CrowdAnki](https://github.com/omarkohl/ultimate-history/blob/main/docs/installation.md) can keep them. If you already did a normal import, do these steps now; they repair the deck.
+
 ## What's New in 0.4.0
 
 This release adds **early 20th century content**, focusing on World War I and the Russian Revolution:

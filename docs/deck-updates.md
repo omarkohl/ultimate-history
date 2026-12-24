@@ -20,8 +20,8 @@ only if the note type has the same fields and card templates as before: same nam
 
 ## Rules
 
-- **After 0.5.0, the fields and the list of card templates are frozen.** Collect such changes for a
-  major release, and write upgrade steps for it.
+- **Avoid changes of the fields and of the list of card templates.** They are possible, but then every
+  user must follow special steps, as for 0.5.0. Collect such changes in one release.
 - **Never change a GUID.** Wrong GUIDs in one release of Ultimate Geography still caused a problem
   [4.5 years later](https://github.com/anki-geo/ultimate-geography/issues/718).
 - **Export every release from the same profile** (`anki_release_dir`). It has the IDs of the published
@@ -37,21 +37,8 @@ only if the note type has the same fields and card templates as before: same nam
 `ID`, has the ID of the note in the app. No card shows it yet: a later release can add a link such as
 `https://app.ultimatehistory.org/#/note/{{ID}}`, which is only a template change.
 
-Text for the release notes and AnkiWeb:
-
-> **Update from 0.4.0, one time only**
->
-> 1. Sync all your devices. Then use Anki 23.10 or later on a computer.
-> 2. File > Import: select the new file.
-> 3. Turn on "Merge note types" and set "Update notes" to "Always". Import.
-> 4. Sync, and select "Upload to AnkiWeb".
-> 5. Tools > Empty Cards: delete the empty cards.
->
-> You keep your learning progress. The import overwrites your own changes, also in the personal
-> fields. To keep the personal fields, update with CrowdAnki and mark them there as personal. Click OK
-> in the five "Change Note Type" windows and change nothing in them.
->
-> Did you already do a normal import? Do these steps now; they repair the deck.
+Users follow the steps in [installation.md](installation.md#update-from-040-to-050-one-time-only).
+[ankiweb-description.md](ankiweb-description.md) has a copy; remove it when few people still have 0.4.0.
 
 "Always" is necessary: the merge gives the old notes a new date, so "If newer" then skips them.
 
@@ -71,12 +58,10 @@ schedule on all cards, and a test build with the 0.5.0 fields. No way lost learn
 - Seven cards "Name to Related Event" become empty: the only event of the person is now a period.
 - People who change from the `.apkg` to CrowdAnki get a second deck, `Ultimate History_2`, with all
   their cards. The first deck is then empty.
+- The steps also work for 0.2.1 and 0.3.0. After an update from 0.1.0 or 0.2.0 the contents and the
+  progress are right too, but `check-apkg` fails: those files had other note type IDs, so the note types
+  are now called "Event+".
 - Not tested: the file from AnkiWeb, and an import on a phone.
-
-### To do before the release
-
-- **The upgrade steps** in the release notes, [ankiweb-description.md](ankiweb-description.md) and
-  [installation.md](installation.md).
 
 ## Test a release file
 

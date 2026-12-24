@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+**A normal import does not update the notes of 0.4.0, because the note types have new fields.** Follow the
+[steps for this update](https://github.com/omarkohl/ultimate-history/blob/main/docs/installation.md#update-from-040-to-050-one-time-only),
+one time only. You keep your learning progress.
+
 ### Added
 - Dates can be exact (`18 June 1815`) or have a month (`June 1815`); `c.` marks an estimated year, month or day
 - Exact dates for 200 persons and events
@@ -23,7 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Around 1700: Gottfried Wilhelm Leibniz, Peter the Great, Great Northern War, War of the Spanish Succession, Johann Sebastian Bach, Maria Theresa
 - Japan: Battle of Sekigahara, Tokugawa Ieyasu
 - 11 questions and 9 cloze cards that connect existing notes: causes, sequences and differences, from the first hominins to World War II
-- Events can have a picture, on the backs of their cards. The event note type has a new field `Picture`. The new fields need a special update from 0.4.0 (docs/deck-updates.md)
+- Events can have a picture, on the backs of their cards. The event note type has a new field `Picture`.
 - 28 periods of history and prehistory, from the Hadean to the Cold War (Pax Romana, Victorian Era, Age of Enlightenment and Classical period (music) were events before), with cards for their dates and meaning, one important person, one important event, and one period before, after or around them (new note type)
 - Pictures for 144 events and 27 periods, with a description, the source and the license
 - Persons, events and questions can relate to periods; the backs of the person and event cards show them (new fields `Related Period 1` to `5`)

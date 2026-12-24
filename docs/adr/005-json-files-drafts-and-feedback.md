@@ -66,7 +66,8 @@ Two edits at the same time to the same note, to neighbors in the file or to link
 
 ## Consequences
 
-- The fields of the note types change one more time, with 0.5.0 ([deck-updates.md](../deck-updates.md)).
+- The fields of the note types change with 0.5.0. We avoid later changes, because each one needs special
+  steps from all users ([deck-updates.md](../deck-updates.md)).
 - `build/` is older than the data between two releases.
 - Contributors who edit files edit JSON. A table in Excel is no longer possible.
 - The database needs a backup. Without it, only feedback and drafts are lost, never a published note.
