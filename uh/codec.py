@@ -23,7 +23,8 @@ EXTRA_COLUMNS = ["source guid", "source", "target", "description"]
 ONE_WAY_COLUMNS = ["source guid", "source", "target guid", "target"]
 TAG_COLUMNS = ["name", "description"]
 KINDS: tuple[NoteType, ...] = ("person", "event", "qa", "cloze", "period")
-PERSONAL_KINDS = ("person", "event")
+PERSONAL_KINDS = ("person", "event", "period")
+PERSONAL_TARGETS = ("person", "event")
 
 _OWN_COLUMNS: dict[NoteType, dict[str, str]] = {
     "person": {
@@ -71,7 +72,7 @@ def header_of(kind: NoteType) -> list[str]:
     cols = ["guid", *_OWN_COLUMNS[kind]]
     for target in TARGET_KINDS:
         cols += [f"related {target} {i}" for i in range(1, 6)]
-        if kind in PERSONAL_KINDS and target in PERSONAL_KINDS:
+        if kind in PERSONAL_KINDS and target in PERSONAL_TARGETS:
             cols += [f"personal related {target} {i}" for i in range(1, 4)]
     return [*cols, "notes", "personal notes", "source & license", "tags"]
 

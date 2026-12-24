@@ -90,6 +90,15 @@ def test_sync_writes_the_same_deck_as_brain_brew(repo: Path) -> None:
     assert media_of(repo / DECK / "media") == media_of(expected / "media")
 
 
+def test_a_period_has_the_same_fields_as_an_event(tmp_path: Path) -> None:
+    repo = small_repo(tmp_path)
+
+    sync(create_store(repo))
+
+    fields = {m["name"]: m["flds"] for m in exported(repo)["note_models"]}
+    assert fields["Ultimate History | Period"] == fields["Ultimate History | Event"]
+
+
 def test_sync_writes_each_note_with_the_fields_of_its_note_type(tmp_path: Path) -> None:
     repo = small_repo(
         tmp_path,

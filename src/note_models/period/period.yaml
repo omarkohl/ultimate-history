@@ -27,6 +27,15 @@ fields:
 - name: Related Person 5
   font: Arial
   font_size: 15
+- name: Personal Related Person 1
+  font: Arial
+  font_size: 15
+- name: Personal Related Person 2
+  font: Arial
+  font_size: 15
+- name: Personal Related Person 3
+  font: Arial
+  font_size: 15
 - name: Related Event 1
   font: Arimo
   font_size: 15
@@ -40,6 +49,15 @@ fields:
   font: Arimo
   font_size: 15
 - name: Related Event 5
+  font: Arimo
+  font_size: 15
+- name: Personal Related Event 1
+  font: Arimo
+  font_size: 15
+- name: Personal Related Event 2
+  font: Arimo
+  font_size: 15
+- name: Personal Related Event 3
   font: Arimo
   font_size: 15
 - name: Notes

@@ -26,6 +26,9 @@ only if the note type has the same fields and card templates as before: same nam
   [4.5 years later](https://github.com/anki-geo/ultimate-geography/issues/718).
 - **Export every release from the same profile** (`anki_release_dir`). It has the IDs of the published
   note types; with other IDs Anki sees other note types.
+- **Event and Period keep the same fields, in the same order.** A note can change between them. With
+  different fields, "Merge note types" adds the fields of one type to the other, and the next normal
+  import ignores all notes of that type.
 - **Name deleted notes in the release notes.** Users must delete them by hand.
 
 ## Upgrade from 0.4.0 to 0.5.0
@@ -72,12 +75,8 @@ schedule on all cards, and a test build with the 0.5.0 fields. No way lost learn
 
 ### To do before the release
 
-1. **Period gets the same fields as Event, in the same order.** Pax Romana, Victorian Era, Age of
-   Enlightenment and Classical period (music) change from Event to Period and keep their GUIDs. With
-   different fields, the merge adds the event fields to Period, and the next normal import ignores all
-   28 periods.
-2. **A command that tests the exported `.apkg`** (see below).
-3. **The upgrade steps** in the release notes, [ankiweb-description.md](ankiweb-description.md) and
+1. **A command that tests the exported `.apkg`** (see below).
+2. **The upgrade steps** in the release notes, [ankiweb-description.md](ankiweb-description.md) and
    [installation.md](installation.md).
 
 ## Test a release file

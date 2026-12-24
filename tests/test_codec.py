@@ -376,7 +376,8 @@ def test_a_period_is_a_note_with_relations() -> None:
     files = encode(ds)
     header, row = files["period.csv"].decode().splitlines()
     assert header.startswith('"guid","name","summary","start date","end date",')
-    assert "personal related" not in header
+    event_header = files["event.csv"].decode().splitlines()[0]
+    assert sorted(header.split(",")) == sorted(event_header.split(","))
     assert row.startswith('"t1","Test Era","sum Test Era","1700","",')
     assert "Test Event A (1810): x" in row
     assert b'"Test Era (1700\xe2\x80\x93today): y"' in files["event.csv"]
