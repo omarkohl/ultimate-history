@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { TimeAxis } from "./TimeAxis";
 import { TimelineCard } from "./TimelineCard";
 import type { Note, Relation } from "./lib/api";
@@ -34,6 +34,7 @@ export function Timeline({
   curating,
 }: Props) {
   const { period } = filter;
+  const view = useRef<HTMLElement>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [seen, setSeen] = useState(selected);
   if (seen !== selected) {
@@ -117,8 +118,20 @@ export function Timeline({
     [byGuid],
   );
 
+  const jumpTo = [activeItem?.guid ?? "", ...links.map((l) => l.guid)].find(
+    (guid, i) =>
+      shown.has(guid) && (i === 0 || isCard(selected?.type ?? "person")),
+  );
+  const jump = (guid: string) => {
+    const bar = view.current?.querySelector<HTMLElement>(
+      `[data-guid="${CSS.escape(guid)}"]`,
+    );
+    bar?.scrollIntoView({ block: "center", inline: "center" });
+    bar?.focus({ preventScroll: true });
+  };
+
   return (
-    <section className="timeline" aria-label="Timeline">
+    <section ref={view} className="timeline" aria-label="Timeline">
       <div className="timeline-view">
         {items.length === 0 && (
           <p className="timeline-empty">No note matches the filters.</p>
@@ -162,6 +175,13 @@ export function Timeline({
             }
             gaps={curating ? context.gaps : null}
             pinned={selected !== null}
+            onJump={
+              jumpTo === undefined
+                ? null
+                : () => {
+                    jump(jumpTo);
+                  }
+            }
             onClose={() => {
               select(null);
             }}

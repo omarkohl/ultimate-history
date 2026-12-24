@@ -22,6 +22,8 @@ interface Props {
   absent: string | null;
   gaps: Gaps | null;
   pinned: boolean;
+  /** Scrolls the time axis to the note; null when it has no bar now. */
+  onJump: (() => void) | null;
   onClose: () => void;
 }
 
@@ -32,6 +34,7 @@ export function TimelineCard({
   absent,
   gaps,
   pinned,
+  onJump,
   onClose,
 }: Props) {
   const oneWay = links.filter((l) => l.oneWay).length;
@@ -80,6 +83,15 @@ export function TimelineCard({
           >
             ✕
           </button>
+          {onJump && (
+            <button
+              type="button"
+              title="Scroll the timeline to this note"
+              onClick={onJump}
+            >
+              Jump to it
+            </button>
+          )}
           <a
             className="button"
             href={noteHash(item.id)}

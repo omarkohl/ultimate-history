@@ -158,6 +158,24 @@ test("arrow keys walk the axis and zoom keeps the note in view", async ({
   await expect(bar(page, "E2E Zoom Person")).toBeInViewport();
 });
 
+test("the card scrolls the time axis back to the selected note", async ({
+  page,
+  request,
+}) => {
+  await seedPerson(request, "E2E Jump Person");
+  await openThroughPalette(page, "E2E Jump Person");
+  await page.keyboard.press("v");
+  const own = bar(page, "E2E Jump Person");
+  await expect(own).toBeInViewport();
+  await axis(page).evaluate((el) => {
+    el.scrollLeft = 0;
+  });
+  await expect(own).not.toBeInViewport();
+  await page.getByRole("button", { name: "Jump to it" }).click();
+  await expect(own).toBeInViewport();
+  await expect(own).toBeFocused();
+});
+
 test("a type key filters the time axis and the list", async ({ page }) => {
   await openApp(page);
   await page.getByRole("link", { name: "Timeline" }).click();

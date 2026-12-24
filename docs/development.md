@@ -119,7 +119,7 @@ years without notes gets a fixed width. `lib/timeline.ts` packs the rows. Only C
 arrows, `Home`, `End`, `+`, `-`, `0` (all years, or the selected period), `Enter` (editor); `Ctrl`+wheel zooms, drag pans.
 A click on a bar of the time bar or a drag over it selects a period (again: all years); notes that were there for a
 part of it stay. A click keeps a note selected while you scroll (`Esc`,
-`✕` or a click on an empty place ends it); its card has the "Edit" button. A double-click or `Enter` opens it at
+`✕` or a click on an empty place ends it); its card has the "Edit" button, and "Jump to it" scrolls the axis back to the note. A double-click or `Enter` opens it at
 once. Without a click, the note below the pointer is active. The active note has lines to its relations; an arrow in a circle marks a one-way relation, as in the
 neighborhood graph.
 
