@@ -9,6 +9,7 @@ import {
   emptyDraft,
   errorField,
   fieldLabel,
+  fieldProblem,
   splitErrors,
 } from "./lib/editor";
 import { isCard, NOTE_TYPES, TYPE_LABELS } from "./lib/filter";
@@ -58,6 +59,17 @@ export function NewNote({
   };
 
   const create = async () => {
+    const wrong = editFields(type).flatMap((field) => {
+      const message = fieldProblem(field, draft.fields[field] ?? "");
+      return message === null
+        ? []
+        : [{ op: 0, field, code: "bad_field", message, guid: "" }];
+    });
+    if (wrong.length > 0) {
+      refused.current = true;
+      setErrors(wrong);
+      return;
+    }
     const outcome = await snapshotStore
       .getState()
       .apply(createChangeset(type, draft, REF, about?.guid));

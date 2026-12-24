@@ -15,6 +15,15 @@ describe("toSimple and toHtml", () => {
     ["a <em>word</em> stays", "a <em>word</em> stays"],
     ["a<br/>b <i>c<br>d</i>", "a<br/>b <i>c\nd</i>"],
     ["{{c1::Rome}}<br>x", "{{c1::Rome}}\nx"],
+    [
+      "Cities:<ul><li>{{c1::Rome}}</li><li><i>Bonn</i></li></ul>",
+      "Cities:\n- {{c1::Rome}}\n- *Bonn*",
+    ],
+    [
+      "First:<br><ol><li>one</li><li>two</li></ol><br>Then",
+      "First:\n\n1. one\n2. two\n\nThen",
+    ],
+    ["<ul><li>one</li></ul>Then", "- one\nThen"],
   ])("shows %j as %j and gives the same HTML back", (html, simple) => {
     expect(toSimple(html)).toBe(simple);
     expect(toHtml(simple)).toBe(html);
@@ -26,6 +35,11 @@ describe("toSimple and toHtml", () => {
       expect(toSimple(html)).toBeNull();
     },
   );
+
+  it("keeps the HTML of lists that have no simple form", () => {
+    const nested = "<ul><li>a<br>b</li></ul>";
+    expect(toHtml(toSimple(nested) ?? nested)).toBe(nested);
+  });
 
   it("leaves single stars and other brackets alone", () => {
     expect(toHtml("5 * 3 * 2 = 30 [sic] (c. 1820)")).toBe(

@@ -3,7 +3,7 @@ import { FieldEditor } from "./FieldEditor";
 import { Html } from "./Html";
 import { useClickOutside } from "./hooks";
 import type { Note } from "./lib/api";
-import { fieldLabel, fieldValue, shorten } from "./lib/editor";
+import { fieldLabel, fieldProblem, fieldValue, shorten } from "./lib/editor";
 import type { ApplyOutcome } from "./lib/store";
 import { plainText } from "./lib/text";
 
@@ -48,6 +48,11 @@ export function Field({ note, field, onSave, onLost }: Props) {
   };
   const save = async () => {
     if (draft === null) {
+      return;
+    }
+    const problem = fieldProblem(field, draft.value);
+    if (problem !== null) {
+      setErrors([problem]);
       return;
     }
     const outcome = await onSave(field, draft.value, draft.opened);

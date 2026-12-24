@@ -267,6 +267,34 @@ test("a question made on the page of a note is related to it", async ({
   ).toBeVisible();
 });
 
+test("parts of a cloze are hidden with buttons and checked before saving", async ({
+  page,
+}) => {
+  await openApp(page);
+  await page.getByRole("button", { name: "+ New" }).click();
+  await page.getByRole("button", { name: "Cloze", exact: true }).click();
+  const text = page.getByRole("textbox", { name: "Text" });
+  await text.fill("E2E capitals:\n- Rome\n- Bonn");
+  await page.getByRole("button", { name: "Create", exact: true }).click();
+  await expect(page.getByText(/^Hide at least one part/)).toBeVisible();
+  await expect(text).toBeFocused();
+
+  const select = (part: string) =>
+    text.evaluate((el: HTMLTextAreaElement, p) => {
+      const at = el.value.indexOf(p);
+      el.setSelectionRange(at, at + p.length);
+    }, part);
+  await select("Rome");
+  await page.getByRole("button", { name: "New cloze" }).click();
+  await expect(text).toBeFocused();
+  await select("Bonn");
+  await page.keyboard.press("Control+Shift+C");
+  await expect(text).toHaveValue(
+    "E2E capitals:\n- {{c1::Rome}}\n- {{c2::Bonn}}",
+  );
+  await text.press("Escape");
+});
+
 test("a picture dropped on an event is saved and shown", async ({
   page,
   request,

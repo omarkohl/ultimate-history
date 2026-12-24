@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Errors } from "./Errors";
 import { Html } from "./Html";
-import { fieldHint, isSingleLine } from "./lib/editor";
+import { hide } from "./lib/cloze";
+import { fieldHint, isCloze, isSingleLine } from "./lib/editor";
 import { toHtml, toSimple } from "./lib/markup";
 
 interface Props {
@@ -38,10 +39,43 @@ export function FieldEditor({
   const raw = simple === null;
   const canSimplify = !raw || toSimple(value) !== null;
 
+  const cloze = isCloze(field);
+  const selection = useRef<[number, number] | null>(null);
+  useEffect(() => {
+    if (selection.current) {
+      control.current?.focus();
+      control.current?.setSelectionRange(...selection.current);
+      selection.current = null;
+    }
+  });
+  const change = (text: string) => {
+    if (raw) {
+      onChange(text);
+    } else {
+      setSimple(text);
+      onChange(toHtml(text.trim()));
+    }
+  };
+  const hidePart = (next: boolean) => {
+    const area = control.current;
+    if (area) {
+      const { text, start, end } = hide(
+        area.value,
+        area.selectionStart,
+        area.selectionEnd,
+        next,
+      );
+      selection.current = [start, end];
+      change(text);
+    }
+  };
+
   const id = `edit-${field}`;
   const hint =
     fieldHint(field) ??
-    (raw ? null : "*italic*, **bold**, [link text](https://…)");
+    (raw
+      ? null
+      : "*italic*, **bold**, [link text](https://…), lines with - or 1. for a list");
   const described = [
     ...(hint === null ? [] : [`${id}-hint`]),
     ...(errors.length > 0 ? [`${id}-errors`] : []),
@@ -54,13 +88,7 @@ export function FieldEditor({
     onChange: (
       e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     ) => {
-      const text = e.target.value;
-      if (raw) {
-        onChange(text);
-      } else {
-        setSimple(text);
-        onChange(toHtml(text.trim()));
-      }
+      change(e.target.value);
     },
     onKeyDown: (e: React.KeyboardEvent) => {
       if (e.key === "Enter" && (single || e.ctrlKey || e.metaKey)) {
@@ -71,6 +99,10 @@ export function FieldEditor({
         e.preventDefault();
         e.stopPropagation();
         onCancel();
+      } else if (cloze && e.code === "KeyC" && e.ctrlKey && e.shiftKey) {
+        e.preventDefault();
+        e.stopPropagation();
+        hidePart(!e.altKey);
       }
     },
   };
@@ -111,6 +143,31 @@ export function FieldEditor({
           </span>
         )}
       </div>
+      {cloze && (
+        <p className="cloze-tools">
+          <button
+            type="button"
+            title="Hide the selected part on a new card (Ctrl+Shift+C)"
+            onClick={() => {
+              hidePart(true);
+            }}
+          >
+            New cloze
+          </button>
+          <button
+            type="button"
+            title="Hide the selected part on the same card as the last one (Ctrl+Shift+Alt+C)"
+            onClick={() => {
+              hidePart(false);
+            }}
+          >
+            Same cloze
+          </button>
+          <small>
+            Select a part, then click. With a hint: {"{{c1::Rome::a city}}"}
+          </small>
+        </p>
+      )}
       {single ? (
         <input ref={control} {...common} />
       ) : (

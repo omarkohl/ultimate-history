@@ -1,3 +1,4 @@
+import { clozeProblem } from "./cloze";
 import type { ApiErrorItem, Changeset, Note, NoteType, Snapshot } from "./api";
 
 export interface Draft {
@@ -45,6 +46,9 @@ export function isSingleLine(field: string): boolean {
   return SINGLE_LINE.has(field);
 }
 
+/** Only the text of a cloze note has parts to hide. */
+export const isCloze = (field: string) => field === "text";
+
 export function fieldHint(field: string): string | null {
   if (field === "picture_alt") {
     return "What the picture shows, for people who cannot see it (alt text)";
@@ -52,6 +56,11 @@ export function fieldHint(field: string): string | null {
   return field.startsWith("date_")
     ? "1815, June 1815, 18 June 1815 or 44 BCE; c. before an estimate: c. June 1815"
     : null;
+}
+
+/** What the server would refuse in a field, known before it is saved. */
+export function fieldProblem(field: string, value: string): string | null {
+  return isCloze(field) ? clozeProblem(value) : null;
 }
 
 export function fieldValue(note: Note, field: string): string {

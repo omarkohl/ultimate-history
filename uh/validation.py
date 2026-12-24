@@ -17,7 +17,9 @@ from uh.model import MAX_IMPORTANT, Dataset, Note, NoteType
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png")
 ADULT_AGE = 20
 _MEDIA_EXTENSIONS = (*IMAGE_EXTENSIONS, ".gif")
-_CLOZE = re.compile(r"\{\{c[1-9]\d*::.+?\}\}", re.DOTALL)
+_CLOZE = re.compile(
+    r"\{\{c[1-9]\d*::(?!\s*(?:::|\}\}))(?:(?!\{\{|\}\}).)+\}\}", re.DOTALL
+)
 _NAME_FIELDS: dict[NoteType, str] = {
     "person": "name",
     "event": "name",

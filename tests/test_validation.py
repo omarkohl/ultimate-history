@@ -72,10 +72,14 @@ def test_cloze_syntax() -> None:
         cloze("c1", "no deletion"),
         cloze("c2", "{{c1::open"),
         cloze("c3", "{{c2::a::hint}}"),
+        cloze("c4", "{{c1::}} {{c2::b}}"),
+        cloze("c5", "{{c1::a}} {{c2:: ::hint}}"),
     )
     assert {(e.guid, e.code) for e in validate(ds, [])} == {
         ("c1", "bad_cloze"),
         ("c2", "bad_cloze"),
+        ("c4", "bad_cloze"),
+        ("c5", "bad_cloze"),
     }
 
 
