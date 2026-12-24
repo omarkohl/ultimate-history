@@ -5,6 +5,8 @@ export type Scaling = "linear" | "log";
 
 interface Place {
   scale: number;
+  /** The year around which the axis lies. */
+  around: number;
   left: number;
   top: number;
 }

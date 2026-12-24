@@ -23,6 +23,8 @@ const MAX_PX = 2_000_000;
 const MIN_TICK_PX = 60;
 /** Long labels: "300,000 BCE". */
 const MIN_LONG_TICK_PX = 90;
+/** Exact years in deep time: "4.00000002B BCE". */
+const MIN_EXACT_TICK_PX = 130;
 /** Years ago from which the logarithmic axis starts to compress time. */
 const NEAR_YEARS = 10;
 const STEPS = [1, 2, 5, 10, 25, 50, 100, 200, 500];
@@ -59,20 +61,38 @@ export function px(at: number, scale: number): number {
   return EDGE_PX + at * scale;
 }
 
-/** Every year has the same width: `scale` pixels. */
+/** Every year has the same width; a near view covers only the time around a year. */
 export function buildLinearAxis(
   oldest: number,
   now: number,
   scale: number,
+  around = now,
 ): Axis {
-  const from = Math.max(oldest, Math.floor(now - MAX_PX / scale));
+  const years = MAX_PX / scale;
+  const from = Math.floor(
+    Math.max(oldest, Math.min(around - years / 2, now - years)),
+  );
+  const to = Math.min(now, Math.ceil(from + years));
   return {
     log: false,
     from,
-    to: now,
-    length: now - from,
-    position: (year) => Math.min(Math.max(year, from), now) - from,
+    to,
+    length: to - from,
+    position: (year) => Math.min(Math.max(year, from), to) - from,
   };
+}
+
+/** Whether the axis goes on for a screen on both sides of the year. */
+export function hasRoom(
+  axis: Axis,
+  [oldest, now]: [number, number],
+  year: number,
+  years: number,
+): boolean {
+  return (
+    (axis.from <= oldest || year - axis.from >= years) &&
+    (axis.to >= now || axis.to - year >= years)
+  );
 }
 
 /** Each power of ten of years ago gets the same width, so all time is visible. */
@@ -185,10 +205,10 @@ export function formatYear(place: number): string {
     : `${n >= 10_000 ? n.toLocaleString("en-US") : String(n)} BCE`;
 }
 
-const tickLabel = (year: number) =>
-  formatYear(year <= -1_000_000 ? Number(year.toPrecision(3)) : year);
-
-function tickStep(scale: number): number {
+function tickStep(scale: number, first = 0): number {
+  if (first <= -1_000_000) {
+    return roundStep(MIN_EXACT_TICK_PX / scale);
+  }
   const step = roundStep(MIN_TICK_PX / scale);
   return step < 1000 ? step : roundStep(MIN_LONG_TICK_PX / scale);
 }
@@ -211,7 +231,7 @@ function logTicks(axis: Axis, scale: number): Tick[] {
     );
     if (free && year >= first && year < now) {
       taken.set(cell, x);
-      kept.push({ year, label: tickLabel(year), at });
+      kept.push({ year, label: formatYear(year), at });
     }
   };
   powersOfTen([1]).forEach(offer);
@@ -236,7 +256,7 @@ export function ticks(
   if (axis.log) {
     return logTicks(axis, scale);
   }
-  const step = tickStep(scale);
+  const step = tickStep(scale, yearAt(axis, left, scale));
   const last = Math.min(axis.to, yearAt(axis, right, scale));
   const marks: Tick[] = [];
   for (
@@ -244,7 +264,7 @@ export function ticks(
     year <= last;
     year += step
   ) {
-    marks.push({ year, label: tickLabel(year), at: axis.position(year) });
+    marks.push({ year, label: formatYear(year), at: axis.position(year) });
   }
   return marks;
 }

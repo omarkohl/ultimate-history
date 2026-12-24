@@ -1,5 +1,5 @@
 import type { CSSProperties, Ref } from "react";
-import { buildLogAxis, formatYear } from "./lib/axis";
+import { buildLogAxis, formatYear, type Period } from "./lib/axis";
 import type { TimelineItem } from "./lib/timeline";
 
 const PLACES = [
@@ -7,57 +7,79 @@ const PLACES = [
   2000,
 ];
 
-export const share = (oldest: number, now: number, year: number) => {
+const share = (oldest: number, now: number, year: number) => {
   const axis = buildLogAxis(oldest, now);
-  return (100 * axis.position(year)) / axis.length;
+  return `${String((100 * axis.position(year)) / axis.length)}%`;
 };
+
+/** Marks the years on the screen; without React, because each scroll does it. */
+export function showView(
+  el: HTMLElement,
+  [oldest, now]: [number, number],
+  { from, to }: Period,
+) {
+  el.style.setProperty("--from", share(oldest, now, from));
+  el.style.setProperty("--to", share(oldest, now, to));
+}
 
 interface Props {
   oldest: number;
   now: number;
   items: TimelineItem[];
-  /** The mark for the years on the screen; the time axis moves it. */
-  frame: Ref<HTMLSpanElement>;
+  view: Ref<HTMLDivElement>;
   onGo: (year: number) => void;
 }
 
 /** All time in one strip, because the true scale would need days of scrolling. */
-export function Overview({ oldest, now, items, frame, onGo }: Props) {
+export function Overview({ oldest, now, items, view, onGo }: Props) {
   const axis = buildLogAxis(oldest, now);
   const at = (year: number): CSSProperties => ({
-    left: `${String(share(oldest, now, year))}%`,
+    left: share(oldest, now, year),
   });
+  const goToPointer = (e: React.PointerEvent) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    const along = ((e.clientX - box.left) / box.width) * axis.length;
+    const ago = 10 ** (axis.length - along) * 10 - 10;
+    onGo(Math.min(now, Math.max(oldest, now - ago)));
+  };
   return (
-    <div
-      className="tl-overview"
-      role="group"
-      aria-label="All time"
-      title="All time since the formation of the Earth, in log scale. Click to go there."
-      onClick={(e) => {
-        const box = e.currentTarget.getBoundingClientRect();
-        const along = ((e.clientX - box.left) / box.width) * axis.length;
-        const ago = 10 ** (axis.length - along) * 10 - 10;
-        onGo(Math.max(oldest, now - ago));
-      }}
-    >
-      {items.map((i) => (
-        <i key={i.guid} style={at(i.start)} />
-      ))}
-      <span ref={frame} className="tl-frame" />
-      {PLACES.map((year) => (
-        <button
-          key={year}
-          type="button"
-          style={at(year)}
-          title={`Go to ${formatYear(year)}`}
-          onClick={(e) => {
-            e.stopPropagation();
-            onGo(year);
-          }}
-        >
-          {formatYear(year)}
-        </button>
-      ))}
+    <div ref={view} className="tl-overview">
+      <div
+        className="tl-strip"
+        role="group"
+        aria-label="All time"
+        title="All time since the formation of the Earth, in log scale. Click or drag to move the timeline below; its zoom stays the same."
+        onPointerDown={(e) => {
+          if (e.button === 0 && !(e.target as Element).closest("button")) {
+            e.currentTarget.setPointerCapture(e.pointerId);
+            goToPointer(e);
+          }
+        }}
+        onPointerMove={(e) => {
+          if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+            goToPointer(e);
+          }
+        }}
+      >
+        {items.map((i) => (
+          <i key={i.guid} style={at(i.start)} />
+        ))}
+        <span className="tl-frame" />
+        {PLACES.map((year) => (
+          <button
+            key={year}
+            type="button"
+            style={at(year)}
+            title={`Go to ${formatYear(year)}`}
+            onClick={() => {
+              onGo(year);
+            }}
+          >
+            {formatYear(year)}
+          </button>
+        ))}
+      </div>
+      <div className="tl-lens" />
     </div>
   );
 }

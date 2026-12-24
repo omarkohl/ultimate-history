@@ -134,10 +134,12 @@ export function Timeline({
     [byGuid],
   );
 
-  const jumpTo = [activeItem?.guid ?? "", ...links.map((l) => l.guid)].find(
-    (guid, i) =>
-      shown.has(guid) && (i === 0 || isCard(selected?.type ?? "person")),
-  );
+  const jumpTo = eras.some((p) => p.guid === era?.guid)
+    ? era?.guid
+    : [activeItem?.guid ?? "", ...links.map((l) => l.guid)].find(
+        (guid, i) =>
+          shown.has(guid) && (i === 0 || isCard(selected?.type ?? "person")),
+      );
 
   return (
     <section className="timeline" aria-label="Timeline">

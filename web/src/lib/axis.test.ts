@@ -5,6 +5,7 @@ import {
   buildLogAxis,
   formatPeriod,
   formatYear,
+  hasRoom,
   marksAround,
   periodBetween,
   px,
@@ -66,6 +67,37 @@ describe("the linear axis", () => {
     expect(axisSize(axis, 5)).toBeLessThan(3_000_000);
     expect(axis.from).toBeLessThan(-300_000);
     expect(at(axis, FIRST, 5)).toBe(at(axis, axis.from, 5));
+  });
+
+  it("lies around any year at the same scale", () => {
+    const axis = buildLinearAxis(FIRST, 2027, 5, -100_000_000);
+    expect(axis.from).toBeLessThan(-100_000_000);
+    expect(axis.to).toBeGreaterThan(-100_000_000);
+    expect(axisSize(axis, 5)).toBeLessThan(3_000_000);
+    expect(at(axis, -100_000_000, 5) - at(axis, -100_000_010, 5)).toBe(50);
+    const start = buildLinearAxis(FIRST, 2027, 5, FIRST);
+    expect(start.from).toBe(FIRST);
+    expect(buildLinearAxis(FIRST, 2027, 5, 1900).to).toBe(2027);
+  });
+
+  it("has room for a screen, except at the ends of time", () => {
+    const axis = buildLinearAxis(FIRST, 2027, 5, -100_000_000);
+    const all: [number, number] = [FIRST, 2027];
+    expect(hasRoom(axis, all, -100_000_000, 300)).toBe(true);
+    expect(hasRoom(axis, all, axis.from + 100, 300)).toBe(false);
+    expect(hasRoom(axis, all, axis.to - 100, 300)).toBe(false);
+    const recent = buildLinearAxis(FIRST, 2027, 5);
+    expect(hasRoom(recent, all, 2027, 300)).toBe(true);
+  });
+
+  it("gives each mark in deep time its own label", () => {
+    const axis = buildLinearAxis(FIRST, 2027, 5, -1e9);
+    const middle = at(axis, -1e9, 5);
+    const labels = ticks(axis, 5, [middle - 500, middle + 500]).map(
+      (t) => t.label,
+    );
+    expect(labels).toContain("1B BCE");
+    expect(new Set(labels).size).toBe(labels.length);
   });
 });
 

@@ -18,7 +18,7 @@ import type { NamedPeriod } from "./periods";
 const ROW_GAP_PX = 6;
 const THIN_COUNT = 2;
 /** Before this year, Period tags say only "Prehistory". */
-const HISTORY_START = -4000;
+export const HISTORY_START = -4000;
 const MAX_SCALE = 40;
 const MAX_LOG_SCALE = 8000;
 /** Notes nearer than this become one dot, where a year is too narrow for bars. */
@@ -219,16 +219,17 @@ export function clusterItems(
   };
 }
 
-/** Periods with a useful width: not a hairline, not many screens long. */
+/** Periods wider than a hairline; before history, long ones tell where we are. */
 export function visiblePeriods(
   periods: NamedPeriod[],
   axis: Axis,
   scale: number,
+  deep = false,
 ): NamedPeriod[] {
   return periods.filter((p) => {
     const width = (axis.position(p.to) - axis.position(p.from)) * scale;
     const whole = axis.log ? width : (p.to - p.from) * scale;
-    return width >= MIN_PERIOD_PX && whole <= MAX_PERIOD_PX;
+    return width >= MIN_PERIOD_PX && (deep || whole <= MAX_PERIOD_PX);
   });
 }
 
@@ -281,8 +282,8 @@ export function density(
   }
   const step = bucketStep(scale);
   const counts = new Map<number, number>();
-  for (const { start, end } of items) {
-    const last = Math.floor((end ?? start) / step);
+  for (const { start, end } of items.filter((i) => i.start < axis.to)) {
+    const last = Math.floor(Math.min(end ?? start, axis.to) / step);
     const first = Math.floor(Math.max(start, axis.from) / step);
     for (let n = first; n <= last; n++) {
       counts.set(n, (counts.get(n) ?? 0) + 1);

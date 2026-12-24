@@ -120,8 +120,10 @@ bar counts those about this note that match the filter, and the card lists them.
 applies the filter and shows the relations of the active note and its card;
 `TimeAxis.tsx` draws the axis. `lib/view.ts` keeps the
 position while the list is open. `lib/axis.ts` maps years to places. The linear axis is true to length. A browser
-cannot scroll billions of pixels, so a near view reaches back less far (`MAX_PX`); `Overview.tsx`, the strip with
-all time, and "Jump to it" change the zoom to get to older years. `lib/timeline.ts` packs the rows. Only CSS
+cannot scroll billions of pixels, so a near view covers only the time around one year (`MAX_PX`, `around`); near its
+end, or after a jump, the axis is built again around the new year. `Overview.tsx`, the strip with all time, only
+moves the view: a click or a drag there never changes the zoom. Blue is for persons, orange for events, violet for
+periods, gray for the years on the screen. `lib/timeline.ts` packs the rows. Only CSS
 (`--k`) computes the item positions, so a zoom step does not render the items again. Keys there:
 arrows, `Home`, `End`, `+`, `-`, `0` (the selected period, else the notes after 4000 BCE; on the log scale all time), `l` (log scale), `Enter` (editor); `Ctrl`+wheel zooms, drag pans.
 A click on a bar of the time bar or a drag over it selects a period (again: all years); notes that were there for a

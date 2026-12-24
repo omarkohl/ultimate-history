@@ -21,6 +21,9 @@
   --event: #fbe0bd;
   --person-strong: #5b8def;
   --event-strong: #e0963a;
+  --period: #ece3f8;
+  --period-strong: #7c4dbd;
+  --view: rgb(93 102 117 / 0.18);
   --star: #b26a00;
   --backdrop: rgb(15 20 30 / 0.5);
   --shadow: 0 8px 28px rgb(15 20 30 / 0.2);
@@ -63,6 +66,9 @@
     --event: #5c4119;
     --person-strong: #6d97e8;
     --event-strong: #c98a3c;
+    --period: #3a2d52;
+    --period-strong: #b392e6;
+    --view: rgb(154 163 178 / 0.22);
     --star: #ffc857;
     --backdrop: rgb(0 0 0 / 0.6);
     --shadow: 0 8px 28px rgb(0 0 0 / 0.5);
@@ -1531,30 +1537,36 @@ main > .timeline {
   outline: none;
 }
 .tl-overview {
-  position: relative;
+  --from: 0%;
+  --to: 100%;
   flex: none;
-  height: 26px;
-  overflow: hidden;
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--border-strong);
-  cursor: pointer;
+  background: var(--surface);
 }
-.tl-overview > i {
+.tl-strip {
+  position: relative;
+  height: 20px;
+  overflow: hidden;
+  background: var(--bg);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+.tl-strip > i {
   position: absolute;
   bottom: 0;
   width: 1px;
-  height: 7px;
-  background: var(--accent);
-  opacity: 0.4;
+  height: 4px;
+  background: var(--text-muted);
+  opacity: 0.35;
 }
-.tl-overview > button {
+.tl-strip > button {
   position: absolute;
   top: 1px;
-  height: 20px;
+  height: 16px;
   padding: 0 3px;
-  font-size: var(--fs-sm);
+  font-size: 0.6875rem;
   font-weight: 400;
-  line-height: 16px;
+  line-height: 14px;
   white-space: nowrap;
   color: var(--text-muted);
   background: transparent;
@@ -1563,18 +1575,28 @@ main > .timeline {
   border-radius: 0;
   box-shadow: none;
 }
-.tl-overview > button:hover {
-  color: var(--accent);
+.tl-strip > button:hover {
+  color: var(--text);
+  text-decoration: underline;
 }
 .tl-frame {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  min-width: 4px;
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
-  border: 1px solid var(--accent);
-  border-radius: 3px;
+  inset-block: 0;
+  left: min(var(--from), 100% - 4px);
+  width: max(var(--to) - var(--from), 4px);
+  background: var(--view);
+  border-inline: 1px solid var(--text-muted);
   pointer-events: none;
+}
+.tl-lens {
+  height: 14px;
+  background: var(--view);
+  clip-path: polygon(
+    min(var(--from), 100% - 4px) 0,
+    max(var(--to), var(--from) + 4px) 0,
+    100% 100%,
+    0 100%
+  );
 }
 .tl-content {
   position: relative;
@@ -1607,11 +1629,11 @@ main > .timeline {
   left: calc((var(--u) * var(--k) + 24) * 1px);
   width: calc(var(--du) * var(--k) * 1px);
   pointer-events: none;
-  border-inline: 2px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-inline: 2px solid var(--period-strong);
+  background: color-mix(in srgb, var(--period-strong) 16%, transparent);
 }
 .tl-band {
-  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  background: color-mix(in srgb, var(--period-strong) 6%, transparent);
   border-inline-width: 1px;
 }
 .tl-period span {
@@ -1623,7 +1645,7 @@ main > .timeline {
   font-weight: 600;
   white-space: nowrap;
   color: var(--accent-text);
-  background: var(--accent);
+  background: var(--period-strong);
 }
 .tl-tick {
   top: 0;
@@ -1636,7 +1658,7 @@ main > .timeline {
 }
 .tl-bucket {
   bottom: 0;
-  background: var(--accent);
+  background: var(--text-muted);
   opacity: 0.45;
   border-right: 1px solid var(--surface);
 }
@@ -1679,15 +1701,19 @@ main > .timeline {
   font-weight: 400;
   line-height: 18px;
   white-space: nowrap;
-  color: var(--text-muted);
-  background: var(--surface-2);
-  border: 1px solid var(--border-strong);
+  color: var(--text);
+  background: var(--period);
+  border: 1px solid color-mix(in srgb, var(--period-strong) 45%, transparent);
   border-radius: 4px;
   box-shadow: none;
 }
 .tl-named[aria-pressed="true"] {
   color: var(--accent-text);
-  background: var(--accent);
+  background: var(--period-strong);
+}
+.tl-named[aria-pressed="true"] .tl-label {
+  background: var(--period-strong);
+  border-radius: 4px;
 }
 .tl-dot {
   position: absolute;

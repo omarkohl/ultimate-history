@@ -176,22 +176,38 @@ test("the card scrolls the time axis back to the selected note", async ({
   await expect(own).toBeFocused();
 });
 
-test("the strip with all time leads to the oldest periods and back", async ({
+test("the strip with all time moves the view and keeps the zoom", async ({
   page,
 }) => {
   await openApp(page);
   await page.getByRole("link", { name: "Timeline" }).click();
   await expect(axis(page)).toBeFocused();
   const era = axis(page).getByRole("button", { name: /^Mesozoic/ });
-  await expect(era).toHaveCount(0);
-  const all = page.getByRole("group", { name: "All time" });
-  await all.getByRole("button", { name: "100M BCE" }).click();
-  await expect(era).toBeInViewport();
-  await all.getByRole("button", { name: "1800" }).click();
-  await expect(
-    axis(page).getByRole("button", { name: /^Edo period/ }),
-  ).toBeInViewport();
+  const edo = axis(page).getByRole("button", { name: /^Edo period/ });
+  const width = async () => (await edo.boundingBox())?.width ?? 0;
+  const strip = page.getByRole("group", { name: "All time" });
+  await strip.getByRole("button", { name: "1800" }).click();
+  await expect(edo).toBeInViewport();
+  const before = await width();
+  expect(before).toBeGreaterThan(0);
 
+  await strip.getByRole("button", { name: "100M BCE" }).click();
+  await expect(era).toBeInViewport();
+  await expect(
+    axis(page).getByText("100M BCE", { exact: true }),
+  ).toBeInViewport();
+  const box = await strip.boundingBox();
+  const [x, y] = [box?.x ?? 0, (box?.y ?? 0) + 18];
+  await page.mouse.move(x + (box?.width ?? 0) * 0.5, y);
+  await page.mouse.down();
+  await expect(era).not.toBeInViewport();
+  await page.mouse.move(x + (box?.width ?? 0) * 0.2, y, { steps: 3 });
+  await page.mouse.up();
+  await expect(era).toBeInViewport();
+
+  await strip.getByRole("button", { name: "1800" }).click();
+  await expect(edo).toBeInViewport();
+  expect(await width()).toBeCloseTo(before, 0);
   await page.getByRole("button", { name: /^Time/ }).click();
   await page.getByRole("option", { name: /^Mesozoic/ }).click();
   await expect(era).toBeInViewport();
@@ -224,6 +240,13 @@ test("a period can be selected on the timeline and edited", async ({
   const card = page.getByRole("complementary", { name: "Selected note" });
   await expect(card).toContainText("An age of tests");
   await expect(era).toBeInViewport();
+  await page
+    .getByRole("group", { name: "All time" })
+    .getByRole("button", { name: "4B BCE" })
+    .click();
+  await expect(era).not.toBeInViewport();
+  await card.getByRole("button", { name: "Jump to it" }).click();
+  await expect(era).toBeInViewport();
   await card.getByRole("link", { name: "Edit", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "E2E Era", level: 2 }),
@@ -236,7 +259,7 @@ test("a period can be selected on the timeline and edited", async ({
   ).toBeVisible();
 });
 
-test("a jump to a very old note changes the zoom", async ({ page }) => {
+test("a jump reaches a very old note", async ({ page }) => {
   await openThroughPalette(page, "Toumaï");
   await page.keyboard.press("v");
   await expect(bar(page, "Toumaï")).toBeInViewport();
@@ -283,6 +306,10 @@ test("the log scale shows all time, with dots for crowded notes", async ({
     /Proterozoic/,
   );
   await page.getByRole("button", { name: "Clear filters" }).click();
+  await page
+    .getByRole("complementary", { name: "Selected note" })
+    .getByRole("button", { name: "Close" })
+    .click();
   await log.click();
   await expect(eon).toHaveCount(0);
 });

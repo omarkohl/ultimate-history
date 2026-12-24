@@ -454,7 +454,8 @@ client graph model. To do before about 2,000 notes: render only the visible rows
 **Two scales.** The linear axis is true to length: it does not shrink empty time, because that made 500 million
 years look like a century. It is the default: only there you can compare lengths. The logarithmic axis shows all
 time at once. True length needs much scrolling, so a strip above the linear axis shows all time in log scale: it
-marks the years on the screen, and a click goes there. The older the year, the more time a jump shows.
+marks the years on the screen, and a click goes there. The strip says only *where*; the zoom says *how much*. A
+jump that also changed the zoom was tried first, and its result was a surprise each time.
 
 **First user: the curator.** A click keeps a note selected, its card opens the editor. The view shows data gaps: notes without
 relations, missing reverse relations, room on the card, periods with few or no notes.
