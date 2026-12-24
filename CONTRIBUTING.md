@@ -31,7 +31,7 @@ Note that this guide refers exclusively to modifying the content of the cards, f
 - Ensure facts are accurate and sourced
 - Keep descriptions concise but informative
 - Use these date formats: `1815`, `June 1815`, `18 June 1815`, `44 BCE`. Put `c. ` before an estimate: `c. 1760`, `c. June 1815`, `c. 18 June 1815`. If sources give two dates, use the better supported one and put the other one in the notes. Excel changes exact dates (`28 June 1914` becomes `28-Jun-14`): format the date columns as text before you import the file
-- Link related people and events
+- Link related people, events and periods
 - Do not use copyrighted content
 
 ## Tagging System

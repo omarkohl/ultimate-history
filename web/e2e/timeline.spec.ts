@@ -251,6 +251,9 @@ test("a period can be selected on the timeline and edited", async ({
   await expect(
     page.getByRole("heading", { name: "E2E Era", level: 2 }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Choose picture" }),
+  ).toBeVisible();
   await page.keyboard.press("5");
   await expect(
     page.getByRole("list", { name: "Notes" }).getByRole("link", {

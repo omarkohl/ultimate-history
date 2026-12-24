@@ -4,7 +4,7 @@ from typing import Any
 
 import pytest
 
-from tests.factories import PERIOD, REGION, make_repo
+from tests.factories import PERIOD, REGION, dataset, make_repo, period
 from uh.app import create_store
 from uh.changeset import Changeset, Errors, Result
 from uh.store import MAX_UPLOAD_BYTES, FilesInvalidError, Store
@@ -400,6 +400,17 @@ def test_index_follows_loads_and_writes(tmp_path: Path) -> None:
     path.write_bytes(path.read_bytes().replace(b"Renamed", b"External"))
     store.refresh()
     assert store.index.query(names).rows == [("External",)]
+
+
+def test_a_period_can_have_a_picture(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path, dataset(period("t1", "Test Era")))
+    store = make_store(repo)
+    upload = store.save_upload("a.png", b"img")
+    write_ok(store, {"op": "set_picture", "note": {"guid": "t1"}, "upload_id": upload})
+    assert media(repo) == {"uh_test-era.png": b"img"}
+    assert store.dataset.note("t1") == period(
+        "t1", "Test Era", picture="uh_test-era.png"
+    )
 
 
 def test_picture_errors_alt_and_versions(tmp_path: Path) -> None:

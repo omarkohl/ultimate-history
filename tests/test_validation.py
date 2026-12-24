@@ -373,10 +373,17 @@ def test_a_period_is_listed_once() -> None:
     assert codes(validate(ds, [])) == {"duplicate_value"}
 
 
-def test_a_period_is_not_a_relation_target() -> None:
+def test_a_period_is_a_relation_target_with_its_own_places() -> None:
+    eras = [
+        period(f"t{i}", f"Test Era {i}", date_start=str(1700 + i)) for i in range(6)
+    ]
     ds = dataset(
         event("e1", "Test Event A"),
-        period("t1", "Test Era"),
-        relations=(Relation("e1", "t1", "x", False),),
+        *eras,
+        relations=tuple(Relation("e1", f"t{i}", "x", i < 5) for i in range(6)),
     )
-    assert codes(validate(ds, [])) == {"bad_target_type"}
+    assert codes(validate(ds, [])) == set()
+    full = replace(
+        ds, relations=tuple(replace(r, important=True) for r in ds.relations)
+    )
+    assert codes(validate(full, [])) == {"too_many_important"}

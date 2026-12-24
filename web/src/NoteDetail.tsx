@@ -6,6 +6,7 @@ import { Relations } from "./Relations";
 import { TagEditor } from "./TagEditor";
 import type { Note, NoteType, Relation, Snapshot } from "./lib/api";
 import { deleteChangeset, editFields } from "./lib/editor";
+import { isCard } from "./lib/filter";
 import { createEditActions } from "./lib/edit-actions";
 import { snapshotStore, type ApplyOutcome } from "./lib/store";
 import { titleOf } from "./lib/text";
@@ -72,7 +73,7 @@ export function NoteDetail({
   return (
     <article>
       <h2>{title}</h2>
-      {(note.type === "person" || note.type === "event") && (
+      {!isCard(note.type) && (
         <Picture note={note} onSaveField={saveField} onLost={onLost} />
       )}
       <dl>

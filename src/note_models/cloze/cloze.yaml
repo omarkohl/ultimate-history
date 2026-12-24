@@ -47,6 +47,21 @@ fields:
 - name: Source & License
   font: Arial
   font_size: 15
+- name: Related Period 1
+  font: Arial
+  font_size: 15
+- name: Related Period 2
+  font: Arial
+  font_size: 15
+- name: Related Period 3
+  font: Arial
+  font_size: 15
+- name: Related Period 4
+  font: Arial
+  font_size: 15
+- name: Related Period 5
+  font: Arial
+  font_size: 15
 templates:
 - name: Cloze
   html_file: src/note_models/cloze/cloze.html

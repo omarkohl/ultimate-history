@@ -110,7 +110,7 @@ Reason: tags from the vocabulary and real dates, so the dry run passes.
 
 ### Curation with `important`
 
-Important relations (max 5 persons + 5 events per note) are shown on the Anki card; all others are only stored. A new relation gets `"important": true` if the source has a free slot, else false. Set `important` on `set_relation` to choose; `true` on a full note is an error. Deleting an `important` relation does not promote another one: check `GET /api/validate` for notes with free slots and promote with `set_relation` (same description, `"important": true`).
+Important relations (max 5 persons + 5 events + 5 periods per note) are shown on the Anki card; all others are only stored. A new relation gets `"important": true` if the source has a free slot, else false. Set `important` on `set_relation` to choose; `true` on a full note is an error. Deleting an `important` relation does not promote another one: check `GET /api/validate` for notes with free slots and promote with `set_relation` (same description, `"important": true`).
 
 ## Review
 
@@ -206,7 +206,8 @@ Give the most exact date that a reliable source supports, and never more. If sou
 - `date_start` required; an empty `date_end` means "until today"
 - `source_license`: required, for the dates and the summary
 - `notes`: conventions and other dates that historians use
-- Relations: only from the period to persons and events, never to a period
+- Relations: the most important persons and events, and the periods before, after or around it. Each kind gives a card that asks for **one** of them, so the description says why it matters ("came after it: ...")
+- From a person or event to a period: only if the description says more than the dates ("emperor whose death ended it"). From one period to another: both directions
 
 ### Notes Field
 
@@ -303,7 +304,7 @@ Relationships should be:
 
 ### When to Add Reverse Relationships
 
-**General rule: every relation has both directions (A → B and B → A), each with its own description.** Storage has no limit. Only the important ones have a limit, because they go on the Anki card: at most 5 related people and 5 related events per note (`important`). So do not leave a reverse out because it is less important; store it with `"important": false`.
+**General rule: every relation has both directions (A → B and B → A), each with its own description.** Storage has no limit. Only the important ones have a limit, because they go on the Anki card: at most 5 related people, 5 related events and 5 related periods per note (`important`). So do not leave a reverse out because it is less important; store it with `"important": false`.
 
 **Example of asymmetric significance:**
 - Franz Ferdinand -> his assassination: "was killed in this event that triggered World War I". The defining event of his life: `important`.

@@ -31,6 +31,7 @@ from uh.index import QueryError
 from uh.middleware import SecurityMiddleware, error_body
 from uh.model import (
     MAX_IMPORTANT,
+    TARGET_KINDS,
     Dataset,
     Note,
     NoteType,
@@ -400,7 +401,7 @@ def candidates(ds: Dataset, note: Note, limit: int = 20) -> list[NoteHit]:
 def free_slots(ds: Dataset) -> list[FreeSlotsOut]:
     out: list[FreeSlotsOut] = []
     for n in ds.notes:
-        for kind in ("person", "event"):
+        for kind in TARGET_KINDS:
             of_kind = [
                 r
                 for r in ds.outgoing(n.guid)

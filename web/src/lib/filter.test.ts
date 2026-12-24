@@ -99,7 +99,7 @@ describe("filterNotes", () => {
   });
 
   it("finds notes with one kind of data gap", () => {
-    expect(found({ gap: "no-relations" })).toEqual(["a", "d", "e"]);
+    expect(found({ gap: "no-relations" })).toEqual(["a", "d", "e", "p"]);
   });
 
   it("combines all criteria", () => {

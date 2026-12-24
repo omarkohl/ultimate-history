@@ -462,7 +462,7 @@ function RelationRow({
         type="button"
         aria-pressed={relation.important}
         aria-label={`Important: ${title}`}
-        title="Important relations are on the Anki card (at most 5 persons and 5 events)"
+        title="Important relations are on the Anki card (at most 5 persons, 5 events and 5 periods)"
         onClick={onToggle}
       >
         {relation.important ? "★" : "☆"}

@@ -75,7 +75,7 @@ Errors (`Errors.tsx`) stand directly below the control that caused them and scro
 relation row, the tags, the picture, the dialog, or below the Sync button. A refused new note moves the focus to the
 first wrong field. Only undo has no place of its own; it uses the notice.
 
-Relations (`Relations.tsx`, `lib/relations.ts`): one group for persons and one for events, each with its
+Relations (`Relations.tsx`, `lib/relations.ts`): one group each for persons, events and periods, each with its
 number; important relations come first. A row has the description of each direction, with the round arrow of the
 graph (`Way.tsx`): → from the open note, ← back to it. A star (or `a` on a focused row) toggles `important`, the
 descriptions edit in place, `r` focuses the add form (target with autocomplete, description, "Also add
@@ -84,7 +84,7 @@ reverse needed, `one_way`); the latter is then shown as a chip. "One-way from ot
 without a reverse, with the same choices; an incoming relation with a reverse is not listed. The error of a relation save is in its row. Saves of tags and
 relations run one after another (`edit-actions.ts`); a toggle reads the state the previous save made.
 
-Pictures (`Picture.tsx`, `lib/picture.ts`): persons and events. Drop a file on the picture box, choose one
+Pictures (`Picture.tsx`, `lib/picture.ts`): persons, events and periods. Drop a file on the picture box, choose one
 (button) or paste with `Ctrl+V` (a pure image paste outside inputs and dialogs). One upload runs at a
 time. "Picture description" (`picture_alt`, plain text for screen readers) belongs to the current picture:
 `update_note` accepts it only while there is a picture, and a new picture starts without one.
@@ -108,7 +108,7 @@ Named periods ("Bronze Age", "Edo period", `lib/periods.ts`) are choices in the 
 notes (type `period`, [ADR 004](adr/004-periods-are-notes.md)) that need a region tag and a source for the dates.
 
 They are also bars on the timeline, if they are not too short to see and not many screens long; a click
-filters and selects the period, so its card has the "Edit" button. "Log scale" (`buildLogAxis`) shows all time since the formation of the Earth: each power of ten of
+filters and selects the period, so its card has the "Edit" button. The periods related to the active note have a thick border. "Log scale" (`buildLogAxis`) shows all time since the formation of the Earth: each power of ten of
 years ago has the same width. Notes that are too near to each other become a dot with a number
 (`clusterItems`); hover shows the names, a click zooms in. Each scale keeps its own place.
 

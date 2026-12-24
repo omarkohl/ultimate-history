@@ -30,8 +30,8 @@ For example when the card asks what a person is **known for**, it does **NOT** m
     <img src="imgs/person-name-to-knownfor-02-answer.png" width="300" alt="Person - Name to Known For - Answer">
 </div>
 
-### Related Events and People
-When a card asks about related events or people, you only need to name **one** correct example, not all of them. The goal is to build connections between concepts, not memorize exhaustive lists.
+### Related Events, People and Periods
+When a card asks about related events, people or periods, you only need to name **one** correct example, not all of them. The goal is to build connections between concepts, not memorize exhaustive lists.
 
 For example:
 

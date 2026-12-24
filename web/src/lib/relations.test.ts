@@ -223,12 +223,12 @@ describe("addNotice", () => {
 });
 
 describe("canHaveReverse", () => {
-  it("is true for persons and events only", () => {
+  it("is false for questions only", () => {
     expect(canHaveReverse("person")).toBe(true);
     expect(canHaveReverse("event")).toBe(true);
     expect(canHaveReverse("qa")).toBe(false);
     expect(canHaveReverse("cloze")).toBe(false);
-    expect(canHaveReverse("period")).toBe(false);
+    expect(canHaveReverse("period")).toBe(true);
   });
 });
 

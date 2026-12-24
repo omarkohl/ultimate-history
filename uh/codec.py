@@ -5,7 +5,15 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 
 from uh.dates import short_date
-from uh.model import MAX_IMPORTANT, Dataset, Note, NoteType, Relation, Tag
+from uh.model import (
+    MAX_IMPORTANT,
+    TARGET_KINDS,
+    Dataset,
+    Note,
+    NoteType,
+    Relation,
+    Tag,
+)
 from uh.references import Reference, format_reference, parse_reference
 
 EXTRA_FILE = "relation_extra.csv"
@@ -15,6 +23,7 @@ EXTRA_COLUMNS = ["source guid", "source", "target", "description"]
 ONE_WAY_COLUMNS = ["source guid", "source", "target guid", "target"]
 TAG_COLUMNS = ["name", "description"]
 KINDS: tuple[NoteType, ...] = ("person", "event", "qa", "cloze", "period")
+PERSONAL_KINDS = ("person", "event")
 
 _OWN_COLUMNS: dict[NoteType, dict[str, str]] = {
     "person": {
@@ -38,6 +47,7 @@ _OWN_COLUMNS: dict[NoteType, dict[str, str]] = {
         "summary": "summary",
         "start date": "date_start",
         "end date": "date_end",
+        "picture": "picture",
     },
 }
 _IMG = re.compile(r'<img(?: alt="([^"]*)")? src="([^"]*)">')
@@ -59,9 +69,9 @@ class LoadErrors:
 
 def header_of(kind: NoteType) -> list[str]:
     cols = ["guid", *_OWN_COLUMNS[kind]]
-    for target in ("person", "event"):
+    for target in TARGET_KINDS:
         cols += [f"related {target} {i}" for i in range(1, 6)]
-        if kind in ("person", "event"):
+        if kind in PERSONAL_KINDS and target in PERSONAL_KINDS:
             cols += [f"personal related {target} {i}" for i in range(1, 4)]
     return [*cols, "notes", "personal notes", "source & license", "tags"]
 
@@ -156,6 +166,8 @@ def readable_description(target: Note, description: str) -> bool:
 
 def _cell(target: Note, description: str) -> str:
     start, end = short_date(target.date_start), short_date(target.date_end)
+    if target.type == "period" and not end:
+        end = "today"
     # "21 February 1916" to "18 December 1916" is one year, so one label.
     one_year = start == end and target.date_start != target.date_end
     return format_reference(
@@ -219,7 +231,7 @@ def decode(files: dict[str, bytes], repair: bool = False) -> Dataset | LoadError
         relations.append(rel)
 
     for file, number, row, note in raw:
-        for target_kind in ("person", "event"):
+        for target_kind in TARGET_KINDS:
             for i in range(1, 6):
                 column = f"related {target_kind} {i}"
                 if not row[column]:
@@ -255,7 +267,7 @@ def decode(files: dict[str, bytes], repair: bool = False) -> Dataset | LoadError
         if source is None:
             found = _resolve(
                 row["source"],
-                ("person", "event"),
+                TARGET_KINDS,
                 notes,
                 EXTRA_FILE,
                 number,
@@ -268,7 +280,7 @@ def decode(files: dict[str, bytes], repair: bool = False) -> Dataset | LoadError
             source = found[0]
         target_found = _resolve(
             row["target"],
-            ("person", "event"),
+            TARGET_KINDS,
             notes,
             EXTRA_FILE,
             number,
@@ -463,7 +475,7 @@ def _ends(rel: Relation, dataset: Dataset) -> tuple[Note, Note]:
         raise ValueError(
             f"relation {rel.source!r} -> {rel.target!r} refers to an unknown note"
         )
-    if target.type not in ("person", "event"):
+    if target.type not in TARGET_KINDS:
         raise ValueError(f"relation target {rel.target!r} is a {target.type}")
     return source, target
 
@@ -482,7 +494,7 @@ def _row_of(note: Note, dataset: Dataset) -> dict[str, str]:
     anki = [
         (_ends(r, dataset)[1], r) for r in dataset.outgoing(note.guid) if r.important
     ]
-    for target_kind in ("person", "event"):
+    for target_kind in TARGET_KINDS:
         chosen = sorted(
             (pair for pair in anki if pair[0].type == target_kind),
             key=lambda pair: pair[0].name.lower(),

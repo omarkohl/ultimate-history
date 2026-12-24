@@ -51,6 +51,23 @@ fields:
 - name: Source & License
   font: Arial
   font_size: 15
+- name: Picture
+  font: Arial
+- name: Related Period 1
+  font: Arial
+  font_size: 15
+- name: Related Period 2
+  font: Arial
+  font_size: 15
+- name: Related Period 3
+  font: Arial
+  font_size: 15
+- name: Related Period 4
+  font: Arial
+  font_size: 15
+- name: Related Period 5
+  font: Arial
+  font_size: 15
 templates:
 - name: Summary to Name
   html_file: src/note_models/period/summary_to_name.html
@@ -61,6 +78,15 @@ templates:
 - name: Name to Summary
   html_file: src/note_models/period/name_to_summary.html
   browser_html_file: src/note_models/period/name_to_summary_browser.html
+- name: Name to Related Person
+  html_file: src/note_models/period/name_to_related_person.html
+  browser_html_file: src/note_models/period/name_to_related_person_browser.html
+- name: Name to Related Event
+  html_file: src/note_models/period/name_to_related_event.html
+  browser_html_file: src/note_models/period/name_to_related_event_browser.html
+- name: Name to Related Period
+  html_file: src/note_models/period/name_to_related_period.html
+  browser_html_file: src/note_models/period/name_to_related_period_browser.html
 required_fields_per_template:
 - - 0
   - any
@@ -69,5 +95,14 @@ required_fields_per_template:
   - any
   - - 0
 - - 2
+  - any
+  - - 0
+- - 3
+  - any
+  - - 0
+- - 4
+  - any
+  - - 0
+- - 5
   - any
   - - 0

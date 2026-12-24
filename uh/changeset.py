@@ -5,7 +5,15 @@ from typing import Annotated, Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from uh.codec import source_label
-from uh.model import MAX_IMPORTANT, Dataset, Note, NoteType, Relation, note_id
+from uh.model import (
+    MAX_IMPORTANT,
+    TARGET_KINDS,
+    Dataset,
+    Note,
+    NoteType,
+    Relation,
+    note_id,
+)
 from uh.validation import IMAGE_EXTENSIONS, extension_of, image_name, validate_data
 
 COMMON_FIELDS = ("notes", "source_license")
@@ -393,12 +401,12 @@ class _Run:
         if source == target:
             self.fail(fields[0], "self_relation", "note relates to itself")
             return False
-        if kind not in ("person", "event"):
+        if kind not in TARGET_KINDS:
             msg = f"{source_label(self.notes[target])} is a {kind}, "
             self.fail(
                 fields[0],
                 "bad_target_type",
-                msg + "only persons and events can be related",
+                msg + "only persons, events and periods can be related",
                 target,
             )
             return False
@@ -444,8 +452,8 @@ class _Run:
             )
             return
         note = self.notes[guid]
-        if note.type not in ("person", "event"):
-            msg = "only persons and events have pictures"
+        if note.type not in TARGET_KINDS:
+            msg = "only persons, events and periods have pictures"
             self.fail("note", "bad_picture_target", msg)
             return
         self.notes[guid] = replace(

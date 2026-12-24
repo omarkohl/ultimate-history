@@ -696,7 +696,9 @@ def test_relation_errors_name_notes_and_keep_the_guid_apart() -> None:
         full,
         {"op": "set_relation", "source": g("p1"), "target": g("q1"), "description": ""},
     ).errors[0]
-    assert wrong.message == "Who? is a qa, only persons and events can be related"
+    assert (
+        wrong.message == "Who? is a qa, only persons, events and periods can be related"
+    )
     assert wrong.guid == "q1"
 
 

@@ -25,7 +25,7 @@ describe("findGaps", () => {
     expect(kinds(gaps, "a")).not.toContain("missing-reverse");
   });
 
-  it("does not ask for relations of a period, or for one back to it", () => {
+  it("asks for a relation back between periods, but not from a note in it", () => {
     const gaps = findGaps(
       [makeNote("a"), makeNote("b"), makeNote("p", { type: "period" })],
       [
@@ -35,9 +35,9 @@ describe("findGaps", () => {
       ],
     );
     expect(kinds(gaps, "a")).toEqual([]);
-    expect(
-      kinds(findGaps([makeNote("p", { type: "period" })], []), "p"),
-    ).toEqual([]);
+    const eras = ["p", "next"].map((g) => makeNote(g, { type: "period" }));
+    const neighbors = findGaps(eras, [makeRelation("p", "next")]);
+    expect(kinds(neighbors, "next")).toEqual(["missing-reverse"]);
   });
 
   it("accepts a relation that is one-way on purpose", () => {

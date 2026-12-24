@@ -157,6 +157,7 @@ interface PeriodBarProps {
   axis: Axis;
   top: number;
   on: boolean;
+  related: boolean;
   onPick: (period: NamedPeriod) => void;
 }
 
@@ -165,12 +166,13 @@ const PeriodBar = memo(function PeriodBar({
   axis,
   top,
   on,
+  related,
   onPick,
 }: PeriodBarProps) {
   return (
     <button
       type="button"
-      className="tl-named"
+      className={related ? "tl-named is-related" : "tl-named"}
       aria-pressed={on}
       style={placed(axis.position(period.from), axis.position(period.to), top)}
       title={[
@@ -1040,6 +1042,7 @@ export function TimeAxis({
               axis={axis}
               top={top}
               on={p.name === period?.name}
+              related={related.has(p.guid)}
               onPick={pickPeriod}
             />
           ))}

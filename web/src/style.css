@@ -673,6 +673,9 @@ main > aside > p {
 .note-list a.is-event {
   border-left-color: var(--event);
 }
+.note-list a.is-period {
+  border-left-color: var(--period);
+}
 .note-list a:hover {
   background: var(--surface-2);
 }
@@ -894,6 +897,9 @@ textarea.raw {
 .relation-group.is-event {
   border-left-color: var(--event-strong);
 }
+.relation-group.is-period {
+  border-left-color: var(--period-strong);
+}
 .relation-group h4 {
   display: flex;
   align-items: center;
@@ -908,6 +914,9 @@ textarea.raw {
 }
 .is-event > h4 {
   background: var(--event);
+}
+.is-period > h4 {
+  background: var(--period);
 }
 .relation-group h4 .count {
   padding: 0 0.45rem;
@@ -1326,6 +1335,9 @@ footer p[role="alert"] {
 .graph-event {
   background: var(--event);
 }
+.graph-period {
+  background: var(--period);
+}
 .graph-qa,
 .graph-cloze {
   background: var(--surface-2);
@@ -1706,6 +1718,9 @@ main > .timeline {
   border: 1px solid color-mix(in srgb, var(--period-strong) 45%, transparent);
   border-radius: 4px;
   box-shadow: none;
+}
+.tl-named.is-related {
+  border: 2px solid var(--period-strong);
 }
 .tl-named[aria-pressed="true"] {
   color: var(--accent-text);

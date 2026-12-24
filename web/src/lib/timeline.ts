@@ -59,6 +59,8 @@ export interface Timeline {
   undated: Note[];
   /** Also from notes without a place, to the notes that have one. */
   links: Map<string, Link[]>;
+  /** The questions about each note, also about periods. */
+  cards: Map<string, Card[]>;
 }
 
 export interface Rows {
@@ -183,7 +185,15 @@ export function buildTimeline(notes: Note[], relations: Relation[]): Timeline {
   return {
     items,
     undated,
-    links: buildLinks(relations, new Set(items.map((i) => i.guid))),
+    links: buildLinks(
+      relations,
+      new Set(
+        [...items, ...notes.filter((n) => n.type === "period")].map(
+          (i) => i.guid,
+        ),
+      ),
+    ),
+    cards,
   };
 }
 

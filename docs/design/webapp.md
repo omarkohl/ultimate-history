@@ -36,7 +36,7 @@ Facts that drive this design:
   A rename breaks links today; `validate_references.py` repairs them afterwards.
   All 863 cells regenerate byte-identically from the target's current name and dates.
   8 cells have no description (QA → event).
-- **Fixed slots in Anki.** Max 5 related persons and 5 related events per note (Anki note
+- **Fixed slots in Anki.** Max 5 related persons, 5 related events and 5 related periods per note (Anki note
   fields). This is an Anki limit, not a data limit (§5.1).
 - **Relations are directed.** A→B and B→A are separate, each with its own description.
 - **brain-brew writes CSV with minimal quoting** (not `QUOTE_ALL`). Any CSV written by
@@ -237,16 +237,16 @@ the Anki note is the result.
 
 Storage in git:
 
-- **Decision:** the existing `related person 1–5` / `related event 1–5` columns hold
+- **Decision:** the `related person 1–5` / `related event 1–5` / `related period 1–5` columns hold
   the `important` relations, as today. A new file `src/data/relation_extra.csv` holds all
   other relations. brain-brew does not read it (the recipe lists files explicitly).
 - Columns of `relation_extra.csv`: `source guid`, `source`, `target`, `description`.
   - `source guid` identifies the source. It is needed because QA and cloze notes have no
     name.
-  - `source` is a label for humans: `Name (dates)` for persons and events, the first 60
+  - `source` is a label for humans: `Name (dates)` for persons, events and periods, the first 60
     characters of the question/text (HTML removed, `…` if cut) for QA and cloze. The codec
     generates it. On load, if `source guid` is empty (new row from Excel), the codec
-    resolves `source` by name (persons and events only).
+    resolves `source` by name (not QA and cloze).
   - `target` uses the `Name (dates)` format, like the note columns. Type is from the target.
   - Rows sorted by `source` (case-insensitive), then `target`.
   - A relation in both a column and the extra file, or a row whose source does not exist

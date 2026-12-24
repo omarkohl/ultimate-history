@@ -9,6 +9,7 @@ from typing import Literal
 
 NoteType = Literal["person", "event", "qa", "cloze", "period"]
 MAX_IMPORTANT = 5
+TARGET_KINDS: tuple[NoteType, ...] = ("person", "event", "period")
 
 
 @dataclass(frozen=True)

@@ -371,7 +371,7 @@ def test_outdated_one_way_marks_are_dropped() -> None:
 def test_a_period_is_a_note_with_relations() -> None:
     ds = Dataset(
         notes=(period("t1", "Test Era", date_end=""), event("e1", "Test Event A")),
-        relations=(Relation("t1", "e1", "x", True),),
+        relations=(Relation("t1", "e1", "x", True), Relation("e1", "t1", "y", True)),
     )
     files = encode(ds)
     header, row = files["period.csv"].decode().splitlines()
@@ -379,5 +379,6 @@ def test_a_period_is_a_note_with_relations() -> None:
     assert "personal related" not in header
     assert row.startswith('"t1","Test Era","sum Test Era","1700","",')
     assert "Test Event A (1810): x" in row
+    assert b'"Test Era (1700\xe2\x80\x93today): y"' in files["event.csv"]
     assert set(decoded(files).notes) == set(ds.notes)
-    assert decoded(files).relations == ds.relations
+    assert set(decoded(files).relations) == set(ds.relations)

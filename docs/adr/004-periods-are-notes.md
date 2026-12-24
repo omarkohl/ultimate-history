@@ -12,7 +12,8 @@ Curators need to edit them, and learners need them as a frame for persons and ev
 ## Decision
 
 - **A period is a fifth note type** (`src/data/period.csv`), edited like the others. Cards: name to
-  dates, name to summary, summary to name.
+  dates, name to summary, summary to name, name to one important person, to one important event and to
+  one period before, after or around it. A card without relations does not exist. A picture is optional.
 - **The line to events:** an event *happened*. It has actors, causes and results. A period is a *name*
   that historians give to a span of time: things happen *in* it, and its limits are a convention.
   Test: "What caused it, and who took part?" has a good answer for an event (Thirty Years' War), not for
@@ -21,8 +22,11 @@ Curators need to edit them, and learners need them as a frame for persons and ev
   says where they hold.
 - **An empty end means "until today"**, not "unknown" or "one date" as for an event.
 - **No Period tags.** The dates say the time; the Holocene would need more than 50 tags.
-- **A period can relate to persons and events, but is not a target.** Else each note could relate to
-  its periods, which the dates say already.
+- **A period is a relation target like a person or an event.** Persons and events have own places for
+  related periods (`related period 1–5`), shown on the backs of their cards; there is no extra card.
+- **Relate a note to its period only if the text says more than the dates do** ("emperor whose death
+  ended it", not "lived in it"). So the app does not ask for a relation back from a note to a period.
+  Between two periods it does: "came before it" and "came after it" are both good answers.
 
 ## Alternatives Considered
 
@@ -33,5 +37,7 @@ Curators need to edit them, and learners need them as a frame for persons and ev
 ## Consequences
 
 - Anki gets a new note type. A change of a name or date is a normal edit.
-- Some long events are near the line (Pax Romana, Victorian Era). They stay events while other notes
-  relate to them.
+- Notes near the line can change their type and keep their GUID: Pax Romana, Victorian Era, Age of
+  Enlightenment and Classical period (music) were events first. Anki then asks once how to map the cards.
+- First, a period was no relation target, so that notes do not repeat what the dates say. But then the
+  relations to those four would have been lost, and no card could ask about neighbors.

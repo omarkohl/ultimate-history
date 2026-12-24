@@ -88,10 +88,13 @@ export function Timeline({
         : anyPeriod.filter((i) => inPeriod(i, period)),
     [anyPeriod, period],
   );
-  const shown = useMemo(() => new Set(items.map((i) => i.guid)), [items]);
   const eras = useMemo(
     () => periods.filter((p) => matching.has(p.guid)),
     [periods, matching],
+  );
+  const shown = useMemo(
+    () => new Set([...items, ...eras].map((i) => i.guid)),
+    [items, eras],
   );
   const undated = timeline.undated.filter((n) => matching.has(n.guid));
 
@@ -109,7 +112,9 @@ export function Timeline({
         selected.answer || selected.known_for || selected.summary,
       ),
       picture: selected.picture,
-      cards: [],
+      cards: (timeline.cards.get(selected.guid) ?? []).filter((c) =>
+        matching.has(c.guid),
+      ),
     });
   const links = timeline.links.get(activeItem?.guid ?? "") ?? NO_LINKS;
   const related = useMemo(
@@ -134,12 +139,10 @@ export function Timeline({
     [byGuid],
   );
 
-  const jumpTo = eras.some((p) => p.guid === era?.guid)
-    ? era?.guid
-    : [activeItem?.guid ?? "", ...links.map((l) => l.guid)].find(
-        (guid, i) =>
-          shown.has(guid) && (i === 0 || isCard(selected?.type ?? "person")),
-      );
+  const jumpTo = [activeItem?.guid ?? "", ...links.map((l) => l.guid)].find(
+    (guid, i) =>
+      shown.has(guid) && (i === 0 || isCard(selected?.type ?? "person")),
+  );
 
   return (
     <section className="timeline" aria-label="Timeline">

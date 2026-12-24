@@ -11,7 +11,7 @@ from uh.codec import (
     readable_name,
 )
 from uh.dates import is_before, year_of
-from uh.model import MAX_IMPORTANT, Dataset, Note, NoteType
+from uh.model import MAX_IMPORTANT, TARGET_KINDS, Dataset, Note, NoteType
 
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png")
 ADULT_AGE = 20
@@ -198,8 +198,8 @@ def _relation_errors(dataset: Dataset) -> list[Error]:
                     rel.source, "relations", "self_relation", "note relates to itself"
                 )
             )
-        if target.type not in ("person", "event"):
-            msg = f"{rel.target!r} is a {target.type}; only person/event can be targets"
+        if target.type not in TARGET_KINDS:
+            msg = f"{rel.target!r} is a {target.type}, which cannot be a target"
             out.append(Error(rel.source, "relations", "bad_target_type", msg))
         elif rel.important:
             important[(rel.source, target.type)] += 1

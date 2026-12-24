@@ -2,7 +2,7 @@ import type { ApiErrorItem, Changeset, Note, NoteType, Relation } from "./api";
 import type { ApplyOutcome } from "./store";
 
 export const MAX_IMPORTANT = 5;
-const TARGET_TYPES: NoteType[] = ["person", "event"];
+const TARGET_TYPES: NoteType[] = ["person", "event", "period"];
 
 type GroupType = "person" | "event" | "period" | "card";
 
@@ -13,7 +13,7 @@ export const GROUP_TITLES: Record<GroupType, string> = {
   card: "Questions about this note",
 };
 
-/** Relations from notes that a person or event cannot relate back to. */
+/** Relations that need none back: a card has no place for it, a period has the dates. */
 export const isAbout = (g: RelationGroup) =>
   g.type === "period" || g.type === "card";
 
@@ -177,6 +177,11 @@ export function deleteRelationChangeset(
   ]);
 }
 
+/** A period names its persons and events; their dates already tell the period. */
+export function needsReverse(source: NoteType, target: NoteType): boolean {
+  return canHaveReverse(source) && (source !== "period" || target === "period");
+}
+
 export function canHaveReverse(type: NoteType): boolean {
   return TARGET_TYPES.includes(type);
 }
@@ -197,7 +202,7 @@ export function choiceProblem(
   if (match && outgoing.some((r) => r.target_guid === match.guid)) {
     return `"${label}" is already related`;
   }
-  return "Choose a person or event from the list";
+  return "Choose a person, an event or a period from the list";
 }
 
 export function addNotice(
