@@ -9,7 +9,7 @@ type GroupType = "person" | "event" | "card";
 export const GROUP_TITLES: Record<GroupType, string> = {
   person: "Persons",
   event: "Events",
-  card: "Cards",
+  card: "Questions about this note",
 };
 
 export interface RelationGroup {

@@ -20,7 +20,13 @@ export function RelationList({ group, note, incoming, children }: Props) {
           </small>
         )}
       </h4>
-      <ul aria-label={incoming ? `${title} that relate to this note` : title}>
+      <ul
+        aria-label={
+          incoming && group.type !== "card"
+            ? `${title} that relate to this note`
+            : title
+        }
+      >
         {children}
       </ul>
     </div>

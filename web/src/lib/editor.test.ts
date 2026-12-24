@@ -118,6 +118,17 @@ describe("createChangeset", () => {
     ]);
   });
 
+  it("relates a new card to the note that it is about", () => {
+    const draft = emptyDraft("qa", ["UH::Region::Europe"]);
+    expect(draft.tags).toEqual(["UH::Region::Europe"]);
+    expect(createChangeset("qa", draft, "new1", "a").ops[1]).toEqual({
+      op: "set_relation",
+      source: { ref: "new1" },
+      target: { guid: "a" },
+      description: "",
+    });
+  });
+
   it("starts with every editable field empty", () => {
     expect(Object.keys(emptyDraft("qa").fields)).toEqual(editFields("qa"));
   });

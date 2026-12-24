@@ -9,7 +9,7 @@ import {
 import { Errors } from "./Errors";
 import { RelationList } from "./RelationList";
 import { useClickOutside } from "./hooks";
-import type { Note, Relation } from "./lib/api";
+import type { Note, NoteType, Relation } from "./lib/api";
 import { noteHash } from "./lib/route";
 import {
   addNotice,
@@ -22,6 +22,7 @@ import {
   targetOptions,
   withOutcome,
   type ErrorsByKey,
+  type RelationGroup,
 } from "./lib/relations";
 import type { createEditActions } from "./lib/edit-actions";
 import type { ApplyOutcome } from "./lib/store";
@@ -36,9 +37,17 @@ interface Props {
   relations: Relation[];
   byGuid: Map<string, Note>;
   actions: Actions;
+  onNewCard: (type: NoteType) => void;
 }
 
-export function Relations({ note, notes, relations, byGuid, actions }: Props) {
+export function Relations({
+  note,
+  notes,
+  relations,
+  byGuid,
+  actions,
+  onNewCard,
+}: Props) {
   const [errors, setErrors] = useState<ErrorsByKey>({});
   const addInput = useRef<HTMLInputElement>(null);
   const keepFocus = useRef<string | null>(null);
@@ -169,6 +178,24 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
     .filter((key) => !placed.has(key))
     .flatMap(messagesOf);
 
+  const cards = groups.incoming.filter((g) => g.type === "card");
+  const others = groups.incoming.filter((g) => g.type !== "card");
+  const incoming = (g: RelationGroup) => (
+    <RelationList key={g.type} group={g} incoming>
+      {g.relations.map((r) => (
+        <li key={r.source_guid}>
+          <span className="lead" />
+          <div>
+            <a href={noteHash(r.source_id)}>{plainText(r.source_title)}</a>
+            {describe(r, `reverse:${r.source_guid}`)}
+          </div>
+          {missingReverse(r, `reverse:${r.source_guid}`)}
+          <Errors messages={messagesOf(`reverse:${r.source_guid}`)} />
+        </li>
+      ))}
+    </RelationList>
+  );
+
   return (
     <section aria-label="Relations" className="relations">
       <h3>Relations</h3>
@@ -198,22 +225,30 @@ export function Relations({ note, notes, relations, byGuid, actions }: Props) {
           )
         }
       />
-      {groups.incoming.length > 0 && <h3>One-way from other notes</h3>}
-      {groups.incoming.map((g) => (
-        <RelationList key={g.type} group={g} incoming>
-          {g.relations.map((r) => (
-            <li key={r.source_guid}>
-              <span className="lead" />
-              <div>
-                <a href={noteHash(r.source_id)}>{plainText(r.source_title)}</a>
-                {describe(r, `reverse:${r.source_guid}`)}
-              </div>
-              {missingReverse(r, `reverse:${r.source_guid}`)}
-              <Errors messages={messagesOf(`reverse:${r.source_guid}`)} />
-            </li>
-          ))}
-        </RelationList>
-      ))}
+      {cards.map(incoming)}
+      {canHaveReverse(note.type) && (
+        <p className="new-card">
+          New question about this note:
+          <button
+            type="button"
+            onClick={() => {
+              onNewCard("qa");
+            }}
+          >
+            + QA
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              onNewCard("cloze");
+            }}
+          >
+            + Cloze
+          </button>
+        </p>
+      )}
+      {others.length > 0 && <h3>One-way from other notes</h3>}
+      {others.map(incoming)}
     </section>
   );
 }

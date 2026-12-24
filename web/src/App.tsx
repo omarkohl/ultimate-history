@@ -22,7 +22,7 @@ import { PanelToggle } from "./PanelToggle";
 import { Palette } from "./Palette";
 import { Splitter } from "./Splitter";
 import { StatusBar } from "./StatusBar";
-import type { NoteType, Relation } from "./lib/api";
+import type { Note, NoteType, Relation } from "./lib/api";
 import { actionNoteType, isAction, type Action } from "./lib/keymap";
 import {
   filterContext,
@@ -85,7 +85,10 @@ export function App() {
   const graphWidth = useStore(panelStore, (s) => s.graph);
   const closed = useStore(panelStore, (s) => s.closed);
   const filter = useStore(viewStore, (s) => s.filter);
-  const [creating, setCreating] = useState<NoteType | null>(null);
+  const [creating, setCreating] = useState<{
+    type: NoteType;
+    about: Note | null;
+  } | null>(null);
   const [overlay, setOverlay] = useState<"palette" | "help" | null>(null);
   const [notice, setNotice] = useState({ text: "", n: 0 });
   const focusListNext = useRef(false);
@@ -130,7 +133,7 @@ export function App() {
   const place = onTimeline
     ? "Timeline"
     : creating !== null
-      ? `New ${creating}`
+      ? `New ${creating.type}`
       : current && titleOf(current);
   useEffect(() => {
     document.title = place ? `${place} – Ultimate History` : "Ultimate History";
@@ -175,11 +178,13 @@ export function App() {
 
   const newNote = useCallback(() => {
     const [only, ...more] = viewStore.getState().filter.types;
-    setCreating(
-      only !== undefined && more.length === 0
-        ? only
-        : (current?.type ?? "person"),
-    );
+    setCreating({
+      type:
+        only !== undefined && more.length === 0
+          ? only
+          : (current?.type ?? "person"),
+      about: null,
+    });
   }, [current]);
 
   const run = useCallback(
@@ -414,14 +419,17 @@ export function App() {
               <NoteView note={current} relations={relations} byGuid={byGuid} />
             ) : creating !== null ? (
               <NewNote
-                key={creating}
-                type={creating}
-                onType={setCreating}
+                key={creating.type}
+                type={creating.type}
+                about={creating.about}
+                onType={(type) => {
+                  setCreating({ ...creating, type });
+                }}
                 vocabulary={snapshot?.tags ?? []}
                 onCreated={(guid) => {
                   setCreating(null);
                   const created = snapshotStore.getState().byGuid.get(guid);
-                  if (created) {
+                  if (created && creating.about === null) {
                     go(created.id);
                   }
                 }}
@@ -441,6 +449,9 @@ export function App() {
                 notes={notes}
                 relations={relations}
                 byGuid={byGuid}
+                onNewCard={(type) => {
+                  setCreating({ type, about: current });
+                }}
                 onLost={(text) => {
                   setNotice((old) => ({ text, n: old.n + 1 }));
                 }}

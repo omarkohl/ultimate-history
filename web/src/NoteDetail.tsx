@@ -4,7 +4,7 @@ import { Field } from "./Field";
 import { Picture } from "./Picture";
 import { Relations } from "./Relations";
 import { TagEditor } from "./TagEditor";
-import type { Note, Relation, Snapshot } from "./lib/api";
+import type { Note, NoteType, Relation, Snapshot } from "./lib/api";
 import { deleteChangeset, editFields } from "./lib/editor";
 import { createEditActions } from "./lib/edit-actions";
 import { snapshotStore, type ApplyOutcome } from "./lib/store";
@@ -22,6 +22,7 @@ interface Props {
   notes: Note[];
   relations: Relation[];
   byGuid: Map<string, Note>;
+  onNewCard: (type: NoteType) => void;
   onDeleted: () => void;
   onLost: (message: string) => void;
 }
@@ -33,6 +34,7 @@ export function NoteDetail({
   notes,
   relations,
   byGuid,
+  onNewCard,
   onDeleted,
   onLost,
 }: Props) {
@@ -97,6 +99,7 @@ export function NoteDetail({
         relations={relations}
         byGuid={byGuid}
         actions={edits}
+        onNewCard={onNewCard}
       />
       <p>
         <button

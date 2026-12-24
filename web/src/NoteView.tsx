@@ -1,7 +1,7 @@
 import { Html } from "./Html";
 import type { Note, Relation } from "./lib/api";
 import { editFields, fieldLabel, fieldValue } from "./lib/editor";
-import { relationGroups, reverseOf } from "./lib/relations";
+import { relationGroups, reverseOf, type RelationGroup } from "./lib/relations";
 import { RelationList } from "./RelationList";
 import { Way } from "./Way";
 import { noteHash } from "./lib/route";
@@ -34,6 +34,22 @@ export function NoteView({ note, relations, byGuid }: Props) {
       </Way>
     );
   };
+  const cards = groups.incoming.filter((g) => g.type === "card");
+  const others = groups.incoming.filter((g) => g.type !== "card");
+  const incoming = (g: RelationGroup) => (
+    <RelationList key={g.type} group={g} incoming>
+      {g.relations.map((r) => (
+        <li key={r.source_guid}>
+          <span className="lead" />
+          <div>
+            <a href={noteHash(r.source_id)}>{plainText(r.source_title)}</a>
+            {way(r)}
+          </div>
+        </li>
+      ))}
+    </RelationList>
+  );
+
   return (
     <article>
       <h2>{titleOf(note)}</h2>
@@ -89,22 +105,9 @@ export function NoteView({ note, relations, byGuid }: Props) {
             ))}
           </RelationList>
         ))}
-        {groups.incoming.length > 0 && <h3>One-way from other notes</h3>}
-        {groups.incoming.map((g) => (
-          <RelationList key={g.type} group={g} incoming>
-            {g.relations.map((r) => (
-              <li key={r.source_guid}>
-                <span className="lead" />
-                <div>
-                  <a href={noteHash(r.source_id)}>
-                    {plainText(r.source_title)}
-                  </a>
-                  {way(r)}
-                </div>
-              </li>
-            ))}
-          </RelationList>
-        ))}
+        {cards.map(incoming)}
+        {others.length > 0 && <h3>One-way from other notes</h3>}
+        {others.map(incoming)}
       </section>
     </article>
   );

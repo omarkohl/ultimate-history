@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import {
   dataFile,
+  REGION,
   openApp,
   openThroughPalette,
   seedPerson,
@@ -234,4 +235,33 @@ test("u undoes the last change", async ({ page, request }) => {
 
   await expect(page.getByText("Undone", { exact: true })).toBeVisible();
   await expect.poll(() => dataFile("person.csv")).not.toContain("Undo me");
+});
+
+test("a question made on the page of a note is related to it", async ({
+  page,
+  request,
+}) => {
+  await seedPerson(request, "E2E Asked Person");
+  await openThroughPalette(page, "E2E Asked Person");
+  await page.getByRole("button", { name: "+ Cloze" }).click();
+  await expect(page.getByRole("form", { name: "New cloze" })).toBeVisible();
+  await page.getByRole("button", { name: "QA", exact: true }).click();
+  const form = page.getByRole("form", { name: "New qa" });
+  await expect(form).toContainText("About E2E Asked Person");
+  await expect(
+    form.getByRole("button", { name: "Persons", exact: true }),
+  ).toHaveCount(0);
+  await expect(form.getByRole("group", { name: "Tags" })).toContainText(REGION);
+  await form.getByLabel("Question").fill("E2E Who is asked?");
+  await form.getByLabel("Answer").fill("only a test");
+  await form.getByRole("button", { name: "Create" }).click();
+
+  await expect(
+    page.getByRole("heading", { level: 2, name: "E2E Asked Person" }),
+  ).toBeVisible();
+  const cards = page.getByRole("list", { name: "Questions about this note" });
+  await cards.getByRole("link", { name: "E2E Who is asked?" }).click();
+  await expect(
+    page.getByRole("heading", { level: 2, name: "E2E Who is asked?" }),
+  ).toBeVisible();
 });

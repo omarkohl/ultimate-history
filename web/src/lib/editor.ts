@@ -68,10 +68,10 @@ export function draftOf(note: Note): Draft {
   };
 }
 
-export function emptyDraft(type: NoteType): Draft {
+export function emptyDraft(type: NoteType, tags: string[] = []): Draft {
   return {
     fields: Object.fromEntries(editFields(type).map((f) => [f, ""])),
-    tags: [],
+    tags,
   };
 }
 
@@ -108,6 +108,7 @@ export function createChangeset(
   type: NoteType,
   draft: Draft,
   ref: string,
+  about?: string,
 ): Changeset {
   const fields = Object.fromEntries(
     Object.entries(draft.fields)
@@ -116,6 +117,16 @@ export function createChangeset(
   );
   return changeset([
     { op: "create_note", ref, type, fields, tags: draft.tags },
+    ...(about === undefined
+      ? []
+      : [
+          {
+            op: "set_relation" as const,
+            source: { ref },
+            target: { guid: about },
+            description: "",
+          },
+        ]),
   ]);
 }
 

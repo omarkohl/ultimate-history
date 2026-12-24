@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Errors } from "./Errors";
 import { FieldEditor } from "./FieldEditor";
 import { TagEditor } from "./TagEditor";
-import type { ApiErrorItem, NoteType, Snapshot } from "./lib/api";
+import type { ApiErrorItem, Note, NoteType, Snapshot } from "./lib/api";
 import {
   createChangeset,
   editFields,
@@ -11,11 +11,14 @@ import {
   fieldLabel,
   splitErrors,
 } from "./lib/editor";
-import { NOTE_TYPES, TYPE_LABELS } from "./lib/filter";
+import { isCard, NOTE_TYPES, TYPE_LABELS } from "./lib/filter";
 import { snapshotStore } from "./lib/store";
+import { plainText, titleOf } from "./lib/text";
 
 interface Props {
   type: NoteType;
+  /** The note that a new question is about. */
+  about: Note | null;
   onType: (type: NoteType) => void;
   vocabulary: Snapshot["tags"];
   onCreated: (guid: string) => void;
@@ -26,12 +29,13 @@ const REF = "new1";
 
 export function NewNote({
   type,
+  about,
   onType,
   vocabulary,
   onCreated,
   onCancel,
 }: Props) {
-  const [draft, setDraft] = useState(() => emptyDraft(type));
+  const [draft, setDraft] = useState(() => emptyDraft(type, about?.tags));
   const [errors, setErrors] = useState<ApiErrorItem[]>([]);
   const form = useRef<HTMLFormElement>(null);
   const refused = useRef(false);
@@ -56,7 +60,7 @@ export function NewNote({
   const create = async () => {
     const outcome = await snapshotStore
       .getState()
-      .apply(createChangeset(type, draft, REF));
+      .apply(createChangeset(type, draft, REF, about?.guid));
     if (outcome.ok) {
       const guid = outcome.result.created[REF];
       if (guid) {
@@ -78,8 +82,9 @@ export function NewNote({
       }}
     >
       <h2>New {type}</h2>
+      {about && <p>About {plainText(titleOf(about))}</p>}
       <div role="group" aria-label="Type of the new note" className="segmented">
-        {NOTE_TYPES.map((t) => (
+        {NOTE_TYPES.filter((t) => about === null || isCard(t)).map((t) => (
           <button
             key={t}
             type="button"
@@ -117,10 +122,12 @@ export function NewNote({
           setDraft({ ...draft, tags });
         }}
       />
-      <button type="submit">Create</button>{" "}
-      <button type="button" onClick={onCancel}>
-        Cancel
-      </button>
+      <p className="form-actions">
+        <button type="submit">Create</button>
+        <button type="button" onClick={onCancel}>
+          Cancel
+        </button>
+      </p>
       <Errors messages={general} />
     </form>
   );
