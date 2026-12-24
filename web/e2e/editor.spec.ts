@@ -35,7 +35,7 @@ test("the page title names what is open", async ({ page, request }) => {
   await openThroughPalette(page, "E2E Title Person");
   await expect(page).toHaveTitle("E2E Title Person – Ultimate History");
   await page.keyboard.press("v");
-  await expect(page).toHaveTitle("Explore – Ultimate History");
+  await expect(page).toHaveTitle("Timeline – Ultimate History");
   await page.getByRole("link", { name: "Ultimate History" }).click();
   await expect(page).toHaveTitle("Ultimate History");
   await expect(page.getByText("Select a note.")).toBeVisible();

@@ -403,7 +403,7 @@ Keyboard (all actions reachable without mouse; `?` shows the list):
 
 Speed budget: any keystroke action < 50 ms; edit round-trip < 200 ms on localhost.
 
-### 7.1 Explore view (later, not v1)
+### 7.1 Timeline
 
 Goal: a beautiful, user-friendly way to navigate the history graph, for learners too (and
 for the hosted read-only visitors later). The editor stays the tool for data entry.
@@ -487,7 +487,7 @@ Decision and alternatives: [ADR 003](../adr/003-hosted-version.md). Operation:
 2. **UI v1.** Snapshot, list, editor, relations (important / other, reverse), picture
    upload/paste, actions, palette, keys, SSE, status bar.
 3. **UI v1.1.** Neighborhood graph, undo.
-4. **Explore view** (§7.1).
+4. **Timeline** (§7.1).
 
 Each phase is usable alone. Phase 1 removes the main friction.
 Step-by-step tasks: `.claude/run/PLAN.md` while the run lasts, then `jj log`.

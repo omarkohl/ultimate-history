@@ -17,7 +17,7 @@ export type Action =
   | "new-note"
   | "toggle-anki"
   | "undo"
-  | "explore"
+  | "timeline"
   | "sync"
   | "help";
 
@@ -97,9 +97,9 @@ const BINDINGS: Binding[] = [
   { combos: ["u"], action: "undo", keys: "u", description: "Undo last change" },
   {
     combos: ["v"],
-    action: "explore",
+    action: "timeline",
     keys: "v",
-    description: "Switch between the time axis and the editor",
+    description: "Switch between the timeline and the list",
   },
   { combos: ["Ctrl+s"], action: "sync", keys: "Ctrl+S", description: "Sync" },
   { combos: ["?"], action: "help", keys: "?", description: "Show this help" },

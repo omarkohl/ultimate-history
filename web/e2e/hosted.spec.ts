@@ -8,7 +8,7 @@ test("a visitor browses the site and cannot edit", async ({ page }) => {
     }
   });
   await page.goto(process.env.E2E_HOSTED_URL ?? "");
-  const axis = page.getByRole("region", { name: "Explore" });
+  const axis = page.getByRole("region", { name: "Timeline" });
   await expect(axis).toBeVisible();
   await expect(page.getByRole("group", { name: "Data gaps" })).toHaveCount(0);
 

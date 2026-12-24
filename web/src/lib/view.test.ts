@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { isExploreFiltered, NO_EXPLORE_FILTER } from "./explore";
+import { isViewFiltered, NO_VIEW_FILTER } from "./view";
 
-describe("isExploreFiltered", () => {
+describe("isViewFiltered", () => {
   it.each([
     [{}, false],
     [{ text: "  " }, false],
@@ -10,8 +10,6 @@ describe("isExploreFiltered", () => {
     [{ period: { from: 1800, to: 1825 } }, true],
     [{ gap: "no-relations" as const }, true],
   ])("%j hides notes: %j", (change, filtered) => {
-    expect(isExploreFiltered({ ...NO_EXPLORE_FILTER, ...change })).toBe(
-      filtered,
-    );
+    expect(isViewFiltered({ ...NO_VIEW_FILTER, ...change })).toBe(filtered);
   });
 });

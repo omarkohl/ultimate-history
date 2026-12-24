@@ -13,8 +13,8 @@ import { FilterBox } from "./FilterBox";
 import { chipsOf, FilterStatus } from "./FilterStatus";
 import { Graph } from "./Graph";
 import { Help } from "./Help";
-import { useExploring, useKeymap, useRouteNoteId } from "./hooks";
-import { Explore } from "./Explore";
+import { useOnTimeline, useKeymap, useRouteNoteId } from "./hooks";
+import { Timeline } from "./Timeline";
 import { NoteDetail } from "./NoteDetail";
 import { NewNote } from "./NewNote";
 import { NoteView } from "./NoteView";
@@ -24,10 +24,10 @@ import { Splitter } from "./Splitter";
 import { StatusBar } from "./StatusBar";
 import type { NoteType } from "./lib/api";
 import { actionNoteType, isAction, type Action } from "./lib/keymap";
-import { exploreStore, isExploreFiltered } from "./lib/explore";
+import { viewStore, isViewFiltered } from "./lib/view";
 import { buildGraph } from "./lib/graph";
 import { filterNotes, isFiltered, NO_FILTER, stepId } from "./lib/list";
-import { EXPLORE_HASH, noteHash } from "./lib/route";
+import { TIMELINE_HASH, noteHash } from "./lib/route";
 import type { PaletteAction, PaletteEntry } from "./lib/search";
 import { allows, sessionStore } from "./lib/session";
 import { statusStore } from "./lib/status";
@@ -45,19 +45,19 @@ const TYPES: { type: NoteType; label: string }[] = [
 
 const PALETTE_ACTIONS: PaletteAction[] = [
   { id: "help", label: "Show keyboard help" },
-  { id: "explore", label: "Switch between time axis and editor (v)" },
+  { id: "timeline", label: "Switch between the timeline and the list (v)" },
   { id: "sync", label: "Sync with Anki (Ctrl+S)" },
   { id: "import-anki", label: "Import Anki edits" },
   ...TYPES.map((t) => ({ id: `type-${t.type}`, label: `Show ${t.label}` })),
 ];
 
-const EXPLORE_ACTIONS = new Set<Action>([
+const TIMELINE_ACTIONS = new Set<Action>([
   "palette",
   "help",
   "sync",
   "undo",
   "filter",
-  "explore",
+  "timeline",
   "type-person",
   "type-event",
   "type-qa",
@@ -74,7 +74,7 @@ export function App() {
   const session = useStore(sessionStore, (s) => s.session);
   const canEdit = session?.can_edit === true;
   const routeId = useRouteNoteId();
-  const exploring = useExploring();
+  const onTimeline = useOnTimeline();
   const listWidth = useStore(panelStore, (s) => s.list);
   const graphWidth = useStore(panelStore, (s) => s.graph);
   const [type, setType] = useState<NoteType>("person");
@@ -95,7 +95,7 @@ export function App() {
   const visiting = session !== null && !canEdit;
   useEffect(() => {
     if (visiting && ["", "#", "#/"].includes(window.location.hash)) {
-      window.location.replace(EXPLORE_HASH);
+      window.location.replace(TIMELINE_HASH);
     }
   }, [visiting]);
   const allowed = useCallback(
@@ -108,9 +108,7 @@ export function App() {
     [byType, type, filter],
   );
   const filtered = isFiltered(filter);
-  const exploreFiltered = useStore(exploreStore, (s) =>
-    isExploreFiltered(s.filter),
-  );
+  const timelineFiltered = useStore(viewStore, (s) => isViewFiltered(s.filter));
   const tabCount = (t: NoteType) => {
     const all = String(byType[t].length);
     return filtered
@@ -118,8 +116,8 @@ export function App() {
       : all;
   };
   const current = routeId === null ? null : (byId.get(routeId) ?? null);
-  const context = exploring
-    ? "Explore"
+  const context = onTimeline
+    ? "Timeline"
     : creating !== null
       ? `New ${creating}`
       : current && titleOf(current);
@@ -168,25 +166,25 @@ export function App() {
   const showType = useCallback(
     (next: NoteType) => {
       setType(next);
-      if (exploring) {
+      if (onTimeline) {
         window.location.hash = "#/";
       }
     },
-    [exploring],
+    [onTimeline],
   );
 
-  const toggleExplore = useCallback(() => {
-    if (exploring) {
-      const last = exploreStore.getState().focus;
+  const toggleTimeline = useCallback(() => {
+    if (onTimeline) {
+      const last = viewStore.getState().focus;
       const note = last === null ? undefined : byGuid.get(last);
       window.location.hash = note ? noteHash(note.id) : "#/";
     } else {
       if (current) {
-        exploreStore.setState({ focus: current.guid });
+        viewStore.setState({ focus: current.guid });
       }
-      window.location.hash = EXPLORE_HASH;
+      window.location.hash = TIMELINE_HASH;
     }
-  }, [exploring, byGuid, current]);
+  }, [onTimeline, byGuid, current]);
 
   const run = useCallback(
     (action: Action): boolean => {
@@ -200,7 +198,7 @@ export function App() {
       if (overlay !== null || !allowed(action)) {
         return false;
       }
-      if (exploring && !EXPLORE_ACTIONS.has(action)) {
+      if (onTimeline && !TIMELINE_ACTIONS.has(action)) {
         return false;
       }
       const actionType = actionNoteType(action);
@@ -229,8 +227,8 @@ export function App() {
           });
       } else if (action === "filter") {
         document.querySelector<HTMLElement>("[data-filter]")?.focus();
-      } else if (action === "explore") {
-        toggleExplore();
+      } else if (action === "timeline") {
+        toggleTimeline();
       } else if (action === "new-note") {
         setCreating(type);
       } else if (action === "add-relation") {
@@ -257,12 +255,12 @@ export function App() {
     },
     [
       allowed,
-      exploring,
+      onTimeline,
       go,
       overlay,
       routeId,
       showType,
-      toggleExplore,
+      toggleTimeline,
       type,
       visible,
     ],
@@ -287,8 +285,8 @@ export function App() {
         showType(picked);
       } else if (entry.id === "help") {
         setOverlay("help");
-      } else if (entry.id === "explore") {
-        toggleExplore();
+      } else if (entry.id === "timeline") {
+        toggleTimeline();
       }
     }
   };
@@ -297,7 +295,7 @@ export function App() {
     <div className="app">
       <header>
         <h1>
-          <a href={visiting ? EXPLORE_HASH : "#/"} title="Go to the main page">
+          <a href={visiting ? TIMELINE_HASH : "#/"} title="Go to the main page">
             Ultimate History
           </a>
         </h1>
@@ -306,7 +304,7 @@ export function App() {
             <button
               key={t.type}
               type="button"
-              aria-pressed={!exploring && t.type === type}
+              aria-pressed={!onTimeline && t.type === type}
               onClick={() => {
                 showType(t.type);
               }}
@@ -316,17 +314,17 @@ export function App() {
           ))}
         </nav>
         <a
-          href={EXPLORE_HASH}
-          aria-current={exploring ? "true" : undefined}
+          href={TIMELINE_HASH}
+          aria-current={onTimeline ? "true" : undefined}
           onClick={(e) => {
-            if (!exploring && !(e.ctrlKey || e.metaKey || e.shiftKey)) {
+            if (!onTimeline && !(e.ctrlKey || e.metaKey || e.shiftKey)) {
               e.preventDefault();
-              toggleExplore();
+              toggleTimeline();
             }
           }}
         >
-          Explore
-          {exploreFiltered && (
+          Timeline
+          {timelineFiltered && (
             <small className="filter-mark" title="A filter hides notes there">
               filtered
             </small>
@@ -360,9 +358,9 @@ export function App() {
         </p>
       )}
       {!ready && status !== "error" && <p>Loading...</p>}
-      {ready && exploring && (
-        <main className="explore-main">
-          <Explore
+      {ready && onTimeline && (
+        <main className="timeline-main">
+          <Timeline
             notes={snapshot?.notes ?? []}
             relations={snapshot?.relations ?? []}
             curating={canEdit}
@@ -370,7 +368,7 @@ export function App() {
           />
         </main>
       )}
-      {ready && !exploring && (
+      {ready && !onTimeline && (
         <main
           style={
             {

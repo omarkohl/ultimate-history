@@ -22,7 +22,7 @@ import {
   type Period,
   type Pos,
 } from "./lib/axis";
-import { exploreStore } from "./lib/explore";
+import { viewStore } from "./lib/view";
 import { noteHash } from "./lib/route";
 import {
   clampScale,
@@ -272,7 +272,7 @@ interface Props {
   onPeriod: (period: Period | null) => void;
 }
 
-export function ExploreTimeline({
+export function TimeAxis({
   timeline,
   items,
   anyPeriod,
@@ -290,10 +290,10 @@ export function ExploreTimeline({
   const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   const dragged = useRef(false);
   const [scale, setScale] = useState(
-    () => exploreStore.getState().timeline?.scale ?? START_SCALE,
+    () => viewStore.getState().timeline?.scale ?? START_SCALE,
   );
   const rendered = useRef(scale);
-  const [focused, setFocused] = useState(() => exploreStore.getState().focus);
+  const [focused, setFocused] = useState(() => viewStore.getState().focus);
 
   const packedFor = layoutScale(scale);
   const layout = useMemo(() => {
@@ -424,7 +424,7 @@ export function ExploreTimeline({
   const remember = () => {
     const el = scroller.current;
     if (el) {
-      exploreStore.setState({
+      viewStore.setState({
         timeline: {
           scale: rendered.current,
           left: el.scrollLeft,
@@ -441,7 +441,7 @@ export function ExploreTimeline({
       return;
     }
     opened.current = true;
-    const { timeline: saved, focus } = exploreStore.getState();
+    const { timeline: saved, focus } = viewStore.getState();
     const middle = items[Math.floor(items.length / 2)];
     el.scrollLeft =
       saved?.left ?? (middle ? px(middle.from, scale) - el.clientWidth / 2 : 0);
@@ -634,7 +634,7 @@ export function ExploreTimeline({
           ))}
         </div>
       </div>
-      <div className="explore-zoom" role="group" aria-label="Zoom">
+      <div className="timeline-zoom" role="group" aria-label="Zoom">
         <button
           type="button"
           aria-label="Zoom out"

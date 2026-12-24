@@ -31,7 +31,7 @@ test("a click keeps a note selected, Edit opens it", async ({
   await seedPerson(request, "E2E Pin One");
   await seedPerson(request, "E2E Pin Two");
   await openApp(page);
-  await page.getByRole("link", { name: "Explore" }).click();
+  await page.getByRole("link", { name: "Timeline" }).click();
   await expect(axis(page)).toBeFocused();
   await page
     .getByRole("combobox", { name: "Search names and tags" })
@@ -81,7 +81,7 @@ test("filters stay after a trip to the editor", async ({ page, request }) => {
   });
   expect(put.ok(), await put.text()).toBe(true);
   await openApp(page);
-  await page.getByRole("link", { name: "Explore" }).click();
+  await page.getByRole("link", { name: "Timeline" }).click();
   const filter = page.getByRole("combobox", { name: "Search names and tags" });
   await expect(axis(page)).toBeFocused();
   await page.keyboard.press("/");
@@ -95,7 +95,7 @@ test("filters stay after a trip to the editor", async ({ page, request }) => {
   await expect(
     page.getByRole("heading", { level: 2, name: "E2E Filter Two" }),
   ).toBeVisible();
-  await expect(page.getByRole("link", { name: /^Explore/ })).toContainText(
+  await expect(page.getByRole("link", { name: /^Timeline/ })).toContainText(
     "filtered",
   );
   await page.goBack();
@@ -130,7 +130,7 @@ test("arrow keys walk the axis and zoom keeps the note in view", async ({
 
 test("a type key leaves the time axis for the list", async ({ page }) => {
   await openApp(page);
-  await page.getByRole("link", { name: "Explore" }).click();
+  await page.getByRole("link", { name: "Timeline" }).click();
   await expect(axis(page)).toBeFocused();
   await page.keyboard.press("2");
   await expect(page.getByRole("list", { name: "Notes" })).toBeVisible();

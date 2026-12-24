@@ -1,17 +1,17 @@
 import { useCallback, useMemo, useState } from "react";
 import { useStore } from "zustand";
-import { ExploreCard } from "./ExploreCard";
-import { ExploreTimeline } from "./ExploreTimeline";
+import { TimelineCard } from "./TimelineCard";
+import { TimeAxis } from "./TimeAxis";
 import { FilterBox } from "./FilterBox";
 import { chipsOf, FilterStatus } from "./FilterStatus";
 import type { Note, Relation } from "./lib/api";
 import { formatPeriod } from "./lib/axis";
 import {
-  exploreStore,
-  isExploreFiltered,
-  NO_EXPLORE_FILTER,
-  type ExploreFilter,
-} from "./lib/explore";
+  viewStore,
+  isViewFiltered,
+  NO_VIEW_FILTER,
+  type ViewFilter,
+} from "./lib/view";
 import {
   countGaps,
   findGaps,
@@ -23,8 +23,8 @@ import { filterNotes } from "./lib/list";
 import { tagGroups } from "./lib/tags";
 import { buildTimeline, inPeriod, type Link } from "./lib/timeline";
 
-const setFilter = (filter: ExploreFilter) => {
-  exploreStore.setState({ filter });
+const setFilter = (filter: ViewFilter) => {
+  viewStore.setState({ filter });
 };
 const GAP_KINDS = Object.keys(GAP_LABELS) as GapKind[];
 const NO_LINKS: Link[] = [];
@@ -36,11 +36,11 @@ interface Props {
   onOpen: (id: string) => void;
 }
 
-export function Explore({ notes, relations, curating, onOpen }: Props) {
-  const filter = useStore(exploreStore, (s) => s.filter);
+export function Timeline({ notes, relations, curating, onOpen }: Props) {
+  const filter = useStore(viewStore, (s) => s.filter);
   const { period, gap } = filter;
   const [hovered, setHovered] = useState<string | null>(null);
-  const [pinned, setPinned] = useState(() => exploreStore.getState().focus);
+  const [pinned, setPinned] = useState(() => viewStore.getState().focus);
 
   const timeline = useMemo(
     () => buildTimeline(notes, relations),
@@ -111,7 +111,7 @@ export function Explore({ notes, relations, curating, onOpen }: Props) {
     (guid: string) => {
       const item = byGuid.get(guid);
       if (item) {
-        exploreStore.setState({ focus: guid });
+        viewStore.setState({ focus: guid });
         onOpen(item.id);
       }
     },
@@ -122,13 +122,13 @@ export function Explore({ notes, relations, curating, onOpen }: Props) {
     setPinned(guid);
     setHovered(null);
     if (guid !== null) {
-      exploreStore.setState({ focus: guid });
+      viewStore.setState({ focus: guid });
     }
   };
 
   return (
-    <section className="explore" aria-label="Explore">
-      <div className="explore-bar">
+    <section className="timeline" aria-label="Timeline">
+      <div className="timeline-bar">
         <FilterBox
           filter={filter}
           groups={tags}
@@ -136,7 +136,7 @@ export function Explore({ notes, relations, curating, onOpen }: Props) {
           onChange={setFilter}
         />
         {curating && shownGaps.length > 0 && (
-          <div role="group" aria-label="Data gaps" className="explore-gaps">
+          <div role="group" aria-label="Data gaps" className="timeline-gaps">
             <span>To do:</span>
             {shownGaps.map((kind) => (
               <button
@@ -153,7 +153,7 @@ export function Explore({ notes, relations, curating, onOpen }: Props) {
             ))}
           </div>
         )}
-        <span className="explore-total">
+        <span className="timeline-total">
           {timeline.items.length} notes
           {timeline.undated.length > 0 && (
             <span title={timeline.undated.map((n) => n.name).join("\n")}>
@@ -162,18 +162,18 @@ export function Explore({ notes, relations, curating, onOpen }: Props) {
           )}
         </span>
       </div>
-      {isExploreFiltered(filter) && (
+      {isViewFiltered(filter) && (
         <FilterStatus
           shown={items.length}
           total={timeline.items.length}
           chips={chips}
           onClear={() => {
-            setFilter(NO_EXPLORE_FILTER);
+            setFilter(NO_VIEW_FILTER);
           }}
         />
       )}
       <div
-        className="explore-view"
+        className="timeline-view"
         onKeyDown={(e) => {
           if (e.key === "Escape" && isPinned) {
             e.stopPropagation();
@@ -182,9 +182,9 @@ export function Explore({ notes, relations, curating, onOpen }: Props) {
         }}
       >
         {items.length === 0 && (
-          <p className="explore-empty">No note matches the filters.</p>
+          <p className="timeline-empty">No note matches the filters.</p>
         )}
-        <ExploreTimeline
+        <TimeAxis
           timeline={timeline}
           items={items}
           anyPeriod={anyPeriod}
@@ -199,7 +199,7 @@ export function Explore({ notes, relations, curating, onOpen }: Props) {
           }}
         />
         {activeItem && (
-          <ExploreCard
+          <TimelineCard
             item={activeItem}
             links={links}
             hidden={links.filter((l) => !shownGuids.has(l.guid)).length}

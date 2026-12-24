@@ -13,7 +13,7 @@ interface Props {
   onClose: () => void;
 }
 
-export function ExploreCard({
+export function TimelineCard({
   item,
   links,
   hidden,
@@ -25,7 +25,7 @@ export function ExploreCard({
   const oneWay = links.filter((l) => l.oneWay).length;
   return (
     <aside
-      className={pinned ? "explore-card is-pinned" : "explore-card"}
+      className={pinned ? "timeline-card is-pinned" : "timeline-card"}
       aria-label="Selected note"
     >
       {item.picture !== "" && (
@@ -34,7 +34,7 @@ export function ExploreCard({
       <div>
         <strong>{item.name}</strong> <small>{item.dates}</small>
         <p>{item.text}</p>
-        <p className="explore-facts">
+        <p className="timeline-facts">
           <span>
             {links.length} related{oneWay > 0 && `, ${String(oneWay)} one-way`}
             {hidden > 0 && `, ${String(hidden)} hidden by the filters`}
@@ -48,7 +48,7 @@ export function ExploreCard({
         {!pinned && <p className="hint">Click the note to keep it selected.</p>}
       </div>
       {pinned && (
-        <div className="explore-card-actions">
+        <div className="timeline-card-actions">
           <button
             type="button"
             className="quiet"

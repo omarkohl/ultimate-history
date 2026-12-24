@@ -23,7 +23,7 @@ describe("allows", () => {
   });
 
   it("lets visitors look around only", () => {
-    for (const action of ["palette", "next", "explore", "graph", "help"]) {
+    for (const action of ["palette", "next", "timeline", "graph", "help"]) {
       expect(allows(VISITOR, action), action).toBe(true);
     }
     for (const action of ["edit", "new-note", "undo", "toggle-anki", "sync"]) {

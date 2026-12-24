@@ -99,11 +99,11 @@ Drag the borders of the list and the graph to resize them (keys on the focused b
 Filters (`FilterBox.tsx`, `FilterStatus.tsx`, `lib/tags.ts`): the list and the time axis have the same box. The
 search field filters by name and suggests tags; the "Tags" menu selects several. Both write the same filter.
 Tags of one category are alternatives, each category must match. While a filter hides notes, a bar says
-how many, with one chip for each filter; the type buttons and the Explore link show it too.
+how many, with one chip for each filter; the type buttons and the Timeline link show it too.
 
-Explore (`v` or "Explore", `#/explore`): the persons and events on a time axis. `Explore.tsx` holds the
+Timeline (`v` or "Timeline", `#/timeline`): the persons and events on a time axis. `Timeline.tsx` holds the
 filters, the data gaps (`lib/gaps.ts`), the relations of the active note and the info card;
-`ExploreTimeline.tsx` draws the axis. `lib/explore.ts` keeps filters and
+`TimeAxis.tsx` draws the axis. `lib/view.ts` keeps filters and
 position during a trip to the editor. `lib/axis.ts` maps years to places: a period of more than 150
 years without notes gets a fixed width. `lib/timeline.ts` packs the rows. Only CSS
 (`--k`) computes the item positions, so a zoom step does not render the items again. Keys there:
