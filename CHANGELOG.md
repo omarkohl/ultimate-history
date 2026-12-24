@@ -24,7 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Japan: Battle of Sekigahara, Tokugawa Ieyasu
 - 11 questions and 9 cloze cards that connect existing notes: causes, sequences and differences, from the first hominins to World War II
 - Events can have a picture, on the backs of their cards. The event note type has a new field `Picture`, so Anki asks for one full sync after the update
-- 23 periods of history and prehistory, from the Hadean to the Cold War, with cards for their dates and meaning, one important person, one important event, and one period before, after or around them (new note type)
+- 27 periods of history and prehistory, from the Hadean to the Cold War (Pax Romana, Victorian Era, Age of Enlightenment and Classical period (music) were events before), with cards for their dates and meaning, one important person, one important event, and one period before, after or around them (new note type)
 - Persons, events and questions can relate to periods; the backs of the person and event cards show them (new fields `Related Period 1` to `5`)
 
 ### Changed
