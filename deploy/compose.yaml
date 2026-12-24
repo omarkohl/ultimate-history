@@ -2,7 +2,7 @@ name: ultimate-history
 
 services:
   app:
-    build: ..
+    image: ${UH_IMAGE:-ghcr.io/omarkohl/ultimate-history:latest}
     env_file: hosted.env
     volumes:
       - data:/data

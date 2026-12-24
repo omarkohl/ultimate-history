@@ -27,6 +27,10 @@ See [docs/installation.md](docs/installation.md) for instructions on how to inst
 
 See [docs/learning.md](docs/learning.md) for recommendations on how to study effectively with this deck.
 
+## Web App
+
+A web app shows the deck as a graph and a timeline. See [docs/hosting.md](docs/hosting.md) to run it with Docker.
+
 ## Contributing
 
 Want to add historical figures, events, or improve existing cards? See [CONTRIBUTING.md](CONTRIBUTING.md) for details on how to contribute.

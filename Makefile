@@ -62,5 +62,8 @@ anki-to-source: ## Import Anki changes back to source
 check-apkg: ## Test a release file (ARGS="<new .apkg> <old .apkg>...")
 	$(RUN) check-apkg $(ARGS)
 
+test-image: ## Build the Docker image and test it
+	$(RUN) test-image
+
 bump-version: ## Bump the version (ARGS="[major|minor|patch] [--dev]")
 	$(RUN) bump-version $(ARGS)

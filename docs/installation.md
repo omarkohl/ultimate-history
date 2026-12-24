@@ -15,8 +15,8 @@ This is the simplest method for most users.
 ### Option 2: Download from GitHub Releases
 
 1. Install [Anki](https://apps.ankiweb.net/)
-2. Go to the [Releases page](https://github.com/omarkohl/ultimate-history/releases)
-3. Download the latest `.apkg` file
+2. Go to the [latest release of the deck](https://github.com/omarkohl/ultimate-history/releases/latest)
+3. Download the `.apkg` file
 4. Double-click the downloaded file, or go to File > Import in Anki
 
 ### Option 3: Import from Git Repository

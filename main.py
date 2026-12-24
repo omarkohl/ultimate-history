@@ -19,6 +19,7 @@ COMMANDS = {
     "web": "npm ci --prefix web && npm run --prefix web check",
     "test-e2e": "uv run python -m tools.e2e",
     "check-apkg": "uv run python -m tools.check_apkg",
+    "test-image": "uv run python -m tools.check_image",
 }
 CHECK_ORDER = [
     "commit-messages",
@@ -115,6 +116,7 @@ def main() -> None:
         print("  check               Run all checks, stop at the first failure")
         print("  fix                 Format and fix lint errors")
         print("  check-apkg          Test a release file: <new .apkg> <old .apkg>...")
+        print("  test-image          Build the Docker image and test it")
         print("  bump-version        Bump version in description.html")
         print("                      Use [major|minor|patch] [--dev]")
         sys.exit(1)

@@ -192,7 +192,7 @@ characters per line. One long word (a URL) may be longer. Types: build, chore, c
 feat, fix, perf, refactor, revert, style, test. Merges and Dependabot commits are not checked.
 `check` looks at the commits that are not on `origin/main`; correct one with `jj describe <id>`.
 
-## Releasing a New Version
+## Releasing the Deck
 
 Read [deck-updates.md](deck-updates.md) first: it says which changes break the update for users.
 
@@ -237,6 +237,32 @@ Read [deck-updates.md](deck-updates.md) first: it says which changes break the u
 12. Go to https://ankiweb.net/decks and share the deck. Copy the description from [ankiweb-description.md](ankiweb-description.md) (update it first with the latest version and changes).
 
 13. Bump the version to the next `-dev` by repeating steps 1-3.
+
+## Releasing the App
+
+The app has its own version and the tag `app/v<version>`. Deck releases have the tag `v<version>` and publish no
+image. The version of the app is only in the tag. Tag a commit on `main` that is on GitHub:
+
+```bash
+jj tag set app/v1.2.3 -r main
+git push origin app/v1.2.3
+```
+
+If all CI jobs pass, `.github/workflows/check.yml` publishes the [Docker image](hosting.md#images) (job
+`publish-image`) and makes a GitHub release (job `release-app`). "Latest" on GitHub stays the deck release. The
+server gets the new image with the update command in [hosting.md](hosting.md#operation). After a
+change of the data format on `main`, release the app soon: an old app keeps its old data.
+
+GitHub makes a new package private. After the first run, one time only: open the package `ultimate-history` on
+GitHub, "Package settings", "Change visibility", "Public".
+
+Test the image on your computer, with the limits of `deploy/compose.yaml`:
+
+```bash
+uv run main.py test-image   # builds ultimate-history:test; needs Docker; not a part of check
+```
+
+To run your own image with Compose, set `UH_IMAGE=ultimate-history:test`.
 
 ## Exploring the data
 

@@ -1,4 +1,5 @@
-FROM node:25-slim AS web
+# The result is the same for all platforms, so it needs no emulation.
+FROM --platform=$BUILDPLATFORM node:25-slim AS web
 WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci
@@ -19,7 +20,7 @@ RUN apt-get update \
   && install --directory --owner=app --group=app /data
 WORKDIR /app
 COPY --from=python /app/.venv /app/.venv
-COPY main.py ./
+COPY main.py LICENSE-CODE ./
 COPY uh/ ./uh/
 COPY --from=web /web/dist ./web/dist
 ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1
