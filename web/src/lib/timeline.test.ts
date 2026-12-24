@@ -1,14 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { makeNote, makeRelation } from "../../test/notes";
-import { inPeriod, px } from "./axis";
+import { axisSize, buildAxis, buildLogAxis, inPeriod, px } from "./axis";
+import { namedPeriods } from "./periods";
 import {
   buildTimeline,
+  clusterItems,
   density,
   fitScale,
   layoutScale,
   neighborItem,
   packRows,
+  onAxis,
   periodScale,
+  visiblePeriods,
   type TimelineItem,
 } from "./timeline";
 
@@ -252,5 +256,91 @@ describe("neighborItem", () => {
     ["a", "End", "c"],
   ])("from %s with %s", (from, key, to) => {
     expect(neighborItem(items, rows, from, key)).toBe(to);
+  });
+});
+
+describe("the timeline on a logarithmic axis", () => {
+  const axis = buildLogAxis(-4_567_000_000, 2027);
+  const t = onAxis(
+    buildTimeline(
+      [
+        makeNote("lucy", { date_start: "c. 3,200,000 BCE", date_end: "" }),
+        makeNote("a", { date_start: "1701", date_end: "1750" }),
+        makeNote("b", { date_start: "1702", date_end: "1760" }),
+        makeNote("c", { date_start: "1703", date_end: "1770" }),
+      ],
+      [],
+    ),
+    axis,
+  );
+  const names = (scale: number, kept: string | null = null) => {
+    const { dots, bars } = clusterItems(t.items, axis, scale, kept);
+    return {
+      dots: dots.map((d) => d.items.map((i) => i.guid)),
+      bars: bars.map((i) => i.guid),
+    };
+  };
+
+  it("makes one dot of notes that are too near to each other", () => {
+    expect(names(130)).toEqual({ dots: [["a", "b", "c"]], bars: ["lucy"] });
+    expect(names(8000)).toEqual({ dots: [], bars: ["lucy", "a", "b", "c"] });
+  });
+
+  it("keeps the selected note out of the dot", () => {
+    expect(names(130, "b")).toEqual({
+      dots: [["a", "c"]],
+      bars: ["lucy", "b"],
+    });
+  });
+
+  it("makes no dots on the linear axis", () => {
+    const linear = buildTimeline(
+      ["1701", "1702", "1703"].map((y) => makeNote(y, { date_start: y })),
+      [],
+    );
+    expect(
+      clusterItems(linear.items, linear.axis, 0.2, null).dots,
+    ).toHaveLength(0);
+  });
+
+  it("fits all time and counts the notes between the marks", () => {
+    const scale = fitScale(axis, 1200);
+    expect(axisSize(axis, scale)).toBeCloseTo(1200);
+    const buckets = density(t.items, axis, scale);
+    expect(buckets[0]?.year).toBe(-4_567_000_000);
+    expect(buckets.some((b) => b.count === 3)).toBe(true);
+    expect(buckets.some((b) => b.thin)).toBe(false);
+  });
+});
+
+describe("visiblePeriods", () => {
+  const raw = (name: string, start: string, end: string) => ({
+    name,
+    start,
+    end,
+    region: "UH::Region::Global",
+    description: "",
+    source: "",
+  });
+  const periods = namedPeriods(
+    [
+      raw("Hadean", "c. 4,567,000,000 BCE", "c. 4,031,000,000 BCE"),
+      raw("Holocene", "c. 9700 BCE", ""),
+      raw("Edo period", "1603", "1868"),
+    ],
+    2026,
+  );
+  const names = (axis: ReturnType<typeof buildAxis>, scale: number) =>
+    visiblePeriods(periods, axis, scale).map((p) => p.name);
+
+  it("leaves out what is far longer than the screen or too short to see", () => {
+    const linear = buildAxis(
+      [-500, 400, 1200].map((start) => ({ start, end: start + 800 })),
+    );
+    expect(names(linear, 5)).toEqual(["Edo period"]);
+    expect(names(linear, 0.5)).toEqual(["Holocene", "Edo period"]);
+    const log = buildLogAxis(-4_567_000_000, 2027);
+    expect(names(log, 100)).toEqual(["Holocene", "Edo period"]);
+    expect(names(log, 500)).toEqual(["Hadean", "Holocene", "Edo period"]);
   });
 });

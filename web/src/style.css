@@ -1525,6 +1525,7 @@ main > .timeline {
   min-height: 100%;
 }
 .tl-item,
+.tl-named,
 .tl-tick,
 .tl-bucket,
 .tl-empty {
@@ -1631,6 +1632,66 @@ main > .timeline {
   border-radius: 4px;
   user-select: none;
   transition: opacity 120ms 60ms;
+}
+.tl-named {
+  height: 20px;
+  padding: 0;
+  text-align: left;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  line-height: 18px;
+  white-space: nowrap;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  box-shadow: none;
+}
+.tl-named[aria-pressed="true"] {
+  color: var(--accent-text);
+  background: var(--accent);
+}
+.tl-dot {
+  position: absolute;
+  left: calc((var(--u) * var(--k) + var(--c)) * 1px - 11px);
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  font-size: 0.6875rem;
+  line-height: 20px;
+  border-radius: 999px;
+  box-shadow: none;
+}
+.tl-dot.is-person {
+  background: var(--person);
+}
+.tl-dot.is-event {
+  background: var(--event);
+}
+.tl-names {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  padding: var(--space-1) var(--space-2);
+  text-align: left;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.tl-dot:hover,
+.tl-dot:focus-visible {
+  z-index: 3;
+}
+.tl-dot:hover .tl-names,
+.tl-dot:focus-visible .tl-names {
+  display: grid;
 }
 .tl-person {
   background: var(--person);

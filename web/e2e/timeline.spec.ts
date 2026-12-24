@@ -176,6 +176,43 @@ test("the card scrolls the time axis back to the selected note", async ({
   await expect(own).toBeFocused();
 });
 
+test("the log scale shows all time, with dots for crowded notes", async ({
+  page,
+}) => {
+  await openApp(page);
+  await page.getByRole("link", { name: "Timeline" }).click();
+  await expect(axis(page)).toBeFocused();
+  const log = page.getByRole("button", { name: "Log scale" });
+  const eon = axis(page).getByRole("button", { name: /^Proterozoic/ });
+  await expect(eon).toHaveCount(0);
+  await log.click();
+  await expect(log).toHaveAttribute("aria-pressed", "true");
+  await expect(eon).toBeInViewport();
+
+  const dots = axis(page).getByRole("button", { name: /^\d+ persons/ });
+  const before = await dots.count();
+  expect(before).toBeGreaterThan(0);
+  await dots.first().hover();
+  await expect(dots.first().getByText("Lucy", { exact: true })).toBeVisible();
+  const width = () => axis(page).evaluate((el) => el.scrollWidth);
+  const fitted = await width();
+  await dots.first().click();
+  await expect.poll(width).toBeGreaterThan(fitted * 3);
+  await expect(axis(page).getByText("Lucy", { exact: true })).toBeInViewport();
+
+  await page.keyboard.press("v");
+  await expect(page.getByRole("list", { name: "Notes" })).toBeVisible();
+  await page.keyboard.press("v");
+  await expect(log).toHaveAttribute("aria-pressed", "true");
+  await eon.dispatchEvent("click");
+  await expect(page.getByRole("list", { name: "Active filters" })).toHaveText(
+    /Proterozoic/,
+  );
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await log.click();
+  await expect(eon).toHaveCount(0);
+});
+
 test("a type key filters the time axis and the list", async ({ page }) => {
   await openApp(page);
   await page.getByRole("link", { name: "Timeline" }).click();

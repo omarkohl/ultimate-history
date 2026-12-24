@@ -3,9 +3,11 @@ import {
   anchorAt,
   axisSize,
   buildAxis,
+  buildLogAxis,
   emptyPeriods,
   formatPeriod,
   formatYear,
+  marksAround,
   periodBetween,
   px,
   ticks,
@@ -187,5 +189,59 @@ describe("periodBetween", () => {
     expect(formatPeriod({ from: 1800, to: 1825 })).toBe("1800–1824");
     expect(formatPeriod({ from: -25, to: 25 })).toBe("25 BCE–24");
     expect(formatPeriod({ from: 1848, to: 1849 })).toBe("1848");
+  });
+});
+
+describe("the logarithmic axis", () => {
+  const FIRST = -4_567_000_000;
+  const axis = buildLogAxis(FIRST, 2027);
+
+  it("gives the same room to each power of ten of years ago", () => {
+    const width = (from: number, to: number) =>
+      at(axis, 2027 - from, 100) - at(axis, 2027 - to, 100);
+    expect(width(1e4, 1e5)).toBeCloseTo(100, 0);
+    expect(width(1e8, 1e9)).toBeCloseTo(100, 0);
+    expect(axisSize(axis, 100)).toBeCloseTo(at(axis, 2027, 100) + 24);
+  });
+
+  it.each([FIRST, -66e6, -3000, 1, 1789, 2026])(
+    "finds the year %d again at its place",
+    (year) => {
+      const x = at(axis, year, 300);
+      const error = Math.abs(yearAt(axis, x, 300) - year);
+      expect(error / (2037 - year)).toBeLessThan(1e-6);
+      expect(px(anchorAt(axis, x, 300), 300)).toBeCloseTo(x);
+    },
+  );
+
+  it.each([100, 1000, 8000])("has round marks with room at scale %d", (k) => {
+    const marks = ticks(axis, k);
+    const places = marks.map((t) => px(t.at, k));
+    const gaps = places.slice(1).map((x, i) => x - (places[i] ?? 0));
+    expect(Math.min(...gaps)).toBeGreaterThanOrEqual(60);
+    expect(marks.map((t) => t.label)).toContain("1B BCE");
+  });
+
+  it("snaps a period to the marks", () => {
+    const marks = ticks(axis, 1000).map((t) => t.year);
+    const { from, to } = marksAround(axis, 1000, 1801, 1850);
+    expect(from).toBeLessThanOrEqual(1801);
+    expect(to).toBeGreaterThan(1850);
+    expect(marks).toEqual(expect.arrayContaining([from, to]));
+    expect(marksAround(axis, 100, FIRST, FIRST).from).toBe(FIRST);
+  });
+
+  it("keeps the rule of the linear axis there", () => {
+    const linear = buildAxis([{ start: 1800, end: 1900 }]);
+    expect(marksAround(linear, 5, 1812, 1812)).toEqual(
+      periodBetween(1812, 1812, 5),
+    );
+  });
+});
+
+describe("formatYear for deep time", () => {
+  it("uses millions and billions", () => {
+    expect(formatYear(-4_567_000_000)).toBe("4.567B BCE");
+    expect(formatYear(-538_800_000)).toBe("538.8M BCE");
   });
 });

@@ -22,6 +22,10 @@ const EMPTY_PX = 84;
 const EDGE_PX = 24;
 const LONG_SPAN = 1000;
 const MIN_TICK_PX = 60;
+/** Long labels: "300,000 BCE". */
+const MIN_LOG_TICK_PX = 90;
+/** Years ago from which the logarithmic axis starts to compress time. */
+const NEAR_YEARS = 10;
 const STEPS = [1, 2, 5, 10, 25, 50, 100, 200, 500];
 
 /** A place on the axis: `u` years that zoom, plus `c` pixels that do not. */
@@ -34,11 +38,15 @@ interface Segment {
   from: number;
   to: number;
   at: Pos;
+  /** The width that zooms: years, or powers of ten on a logarithmic axis. */
+  length: number;
 }
 
 export interface Axis {
   segments: Segment[];
   position: (year: number) => Pos;
+  /** The last year of a logarithmic axis; null for a linear one. */
+  now: number | null;
 }
 
 export interface Tick {
@@ -71,7 +79,7 @@ export function px(at: Pos, scale: number): number {
 }
 
 function endOf(s: Segment): Pos {
-  return { u: s.at.u + s.to - s.from, c: s.at.c };
+  return { u: s.at.u + s.length, c: s.at.c };
 }
 
 /** Periods without notes longer than 150 years get a fixed, small width. */
@@ -93,13 +101,14 @@ export function buildAxis(spans: Span[]): Axis {
     if (last && from - last.to <= EMPTY_YEARS) {
       last.to = Math.max(last.to, to);
     } else {
-      segments.push({ from, to, at: { u: 0, c: 0 } });
+      segments.push({ from, to, at: { u: 0, c: 0 }, length: 0 });
     }
   }
   let u = 0;
   segments.forEach((s, i) => {
     s.at = { u, c: EDGE_PX + i * EMPTY_PX };
-    u += s.to - s.from;
+    s.length = s.to - s.from;
+    u += s.length;
   });
 
   const position = (year: number): Pos => {
@@ -115,7 +124,30 @@ export function buildAxis(spans: Span[]): Axis {
     const part = (year - s.to) / (next.from - s.to);
     return { u: next.at.u, c: s.at.c + part * EMPTY_PX };
   };
-  return { segments, position };
+  return { segments, position, now: null };
+}
+
+/** Each power of ten of years ago gets the same width, so all time is visible. */
+export function buildLogAxis(first: number, now: number): Axis {
+  const powers = (year: number) => Math.log10(now - year + NEAR_YEARS);
+  const whole = powers(first);
+  const position = (year: number): Pos => ({
+    u: whole - powers(Math.min(Math.max(year, first), now)),
+    c: EDGE_PX,
+  });
+  const length = whole - powers(now);
+  return {
+    segments: [{ from: first, to: now, at: position(first), length }],
+    position,
+    now,
+  };
+}
+
+/** How wide one year is at this place. */
+export function yearWidth(axis: Axis, year: number, scale: number): number {
+  return axis.now === null
+    ? scale
+    : scale / (Math.LN10 * (axis.now - year + NEAR_YEARS));
 }
 
 export function axisSize(axis: Axis, scale: number): number {
@@ -142,7 +174,12 @@ export function yearAt(axis: Axis, x: number, scale: number): number {
   if (!s || i === -1) {
     return s?.from ?? 0;
   }
-  const year = s.from + (x - px(s.at, scale)) / scale;
+  const along = (x - px(s.at, scale)) / scale;
+  if (axis.now !== null) {
+    const ago = 10 ** (s.length - Math.min(along, s.length)) * NEAR_YEARS;
+    return axis.now + NEAR_YEARS - ago;
+  }
+  const year = s.from + along;
   const next = axis.segments[i + 1];
   if (year <= s.to || !next) {
     return Math.min(year, s.to);
@@ -177,6 +214,31 @@ export function periodBetween(a: number, b: number, scale: number): Period {
   };
 }
 
+/** As `periodBetween`; a logarithmic axis has marks but no equal steps. */
+export function marksAround(
+  axis: Axis,
+  scale: number,
+  a: number,
+  b: number,
+): Period {
+  const [first, last] = [Math.min(a, b), Math.max(a, b)];
+  if (axis.now === null) {
+    return periodBetween(a, b, scale);
+  }
+  const marks = marksOf(axis, scale);
+  return {
+    from: marks.findLast((y) => y <= first) ?? first,
+    to: marks.find((y) => y > last) ?? axis.now,
+  };
+}
+
+/** The marks of the axis with both ends. */
+export function marksOf(axis: Axis, scale: number): number[] {
+  const { from = 0, to = 0 } = axis.segments[0] ?? {};
+  const inner = ticks(axis, scale).map((t) => t.year);
+  return [...new Set([from, ...inner, to])];
+}
+
 export function formatPeriod({ from, to }: Period): string {
   const [first, last] = [formatYear(from), formatYear(to - 1)];
   return first === last ? first : `${first}–${last}`;
@@ -208,7 +270,44 @@ function tickStep(scale: number): number {
   return STEPS.find((s) => s * scale >= MIN_TICK_PX) ?? 1000;
 }
 
+const POWERS = [9, 8, 7, 6, 5, 4];
+const powersOfTen = (factors: number[]) =>
+  factors.flatMap((f) => POWERS.map((e) => -f * 10 ** e));
+
+/** Round years, the roundest first, each one only where it has room. */
+function logTicks(axis: Axis, scale: number, now: number): Tick[] {
+  const first = axis.segments[0]?.from ?? now;
+  const taken = new Map<number, number>();
+  const kept: Tick[] = [];
+  const offer = (year: number) => {
+    const at = axis.position(year);
+    const x = px(at, scale);
+    const cell = Math.floor(x / MIN_LOG_TICK_PX);
+    const free = [cell - 1, cell, cell + 1].every(
+      (c) => Math.abs((taken.get(c) ?? Infinity) - x) >= MIN_LOG_TICK_PX,
+    );
+    if (free && year >= first && year < now) {
+      taken.set(cell, x);
+      kept.push({ year, label: formatYear(year), at });
+    }
+  };
+  powersOfTen([1]).forEach(offer);
+  const steps = [1000, 500, 100, 50, 10, 5, 1].filter(
+    (s) => s * yearWidth(axis, now, scale) >= MIN_LOG_TICK_PX,
+  );
+  for (const step of steps) {
+    for (let y = -9000; y < now; y += step) {
+      offer(y);
+    }
+  }
+  powersOfTen([5, 2, 3, 4, 6, 7, 8, 9]).forEach(offer);
+  return kept.sort((a, b) => a.year - b.year);
+}
+
 export function ticks(axis: Axis, scale: number): Tick[] {
+  if (axis.now !== null) {
+    return logTicks(axis, scale, axis.now);
+  }
   const step = tickStep(scale);
   return axis.segments.flatMap((s) => {
     const years: number[] = [];

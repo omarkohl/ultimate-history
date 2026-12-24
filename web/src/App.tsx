@@ -365,6 +365,7 @@ export function App() {
             notes={notes}
             relations={relations}
             context={context}
+            periods={periods}
             filter={filter}
             selected={current}
             curating={canEdit}

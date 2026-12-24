@@ -5,18 +5,29 @@ import {
   BUCKET_YEARS,
   buildAxis,
   inPeriod,
+  marksOf,
   px,
   yearOf,
+  yearWidth,
   type Axis,
   type Period,
   type Pos,
   type Span,
 } from "./axis";
 import { isCard } from "./filter";
+import type { NamedPeriod } from "./periods";
 
 const ROW_GAP_PX = 6;
 const THIN_COUNT = 2;
 const MAX_SCALE = 40;
+const MAX_LOG_SCALE = 8000;
+/** Notes nearer than this become one dot, where a year is narrower than a pixel. */
+const DOT_PX = 26;
+const MIN_PERIOD_PX = 24;
+const MAX_PERIOD_PX = 20_000;
+
+const maxScale = (axis: Axis) =>
+  axis.now === null ? MAX_SCALE : MAX_LOG_SCALE;
 
 /** A question or cloze about a note. */
 export interface Card {
@@ -58,8 +69,16 @@ export interface Rows {
   count: number;
 }
 
+/** Notes too near to each other to show one by one. */
+export interface Dot {
+  items: TimelineItem[];
+  at: Pos;
+}
+
 export interface Bucket {
   year: number;
+  /** The first year after the bucket. */
+  to: number;
   count: number;
   thin: boolean;
   start: Pos;
@@ -165,15 +184,69 @@ export function buildTimeline(notes: Note[], relations: Relation[]): Timeline {
   };
 }
 
+/** The same notes at their places on another axis. */
+export function onAxis(timeline: Timeline, axis: Axis): Timeline {
+  const items = timeline.items.map((i) => ({
+    ...i,
+    from: axis.position(i.start),
+    to: axis.position(i.end ?? i.start),
+  }));
+  return { ...timeline, axis, items };
+}
+
+/** Only a logarithmic axis can crowd notes so much that they need dots. */
+export function clusterItems(
+  items: TimelineItem[],
+  axis: Axis,
+  scale: number,
+  kept: string | null,
+): { dots: Dot[]; bars: TimelineItem[] } {
+  const groups: Dot[] = [];
+  const bars: TimelineItem[] = [];
+  for (const item of items) {
+    const group = groups.at(-1);
+    if (
+      axis.now === null ||
+      item.guid === kept ||
+      yearWidth(axis, item.start, scale) >= 1
+    ) {
+      bars.push(item);
+    } else if (group && px(item.from, scale) - px(group.at, scale) < DOT_PX) {
+      group.items.push(item);
+    } else {
+      groups.push({ items: [item], at: item.from });
+    }
+  }
+  const alone = groups.flatMap((g) => (g.items.length === 1 ? g.items : []));
+  return {
+    dots: groups.filter((g) => g.items.length > 1),
+    bars: [...alone, ...bars].sort((a, b) => a.start - b.start),
+  };
+}
+
+/** Periods with a useful width: not a hairline, not many screens long. */
+export function visiblePeriods(
+  periods: NamedPeriod[],
+  axis: Axis,
+  scale: number,
+): NamedPeriod[] {
+  return periods.filter((p) => {
+    const width =
+      px(axis.position(p.to), scale) - px(axis.position(p.from), scale);
+    const whole = axis.now === null ? (p.to - p.from) * scale : width;
+    return width >= MIN_PERIOD_PX && whole <= MAX_PERIOD_PX;
+  });
+}
+
 /** The scale at or below `scale` that rows are packed for, so they rarely move. */
 export function layoutScale(scale: number): number {
   return 2 ** (Math.floor(2 * Math.log2(scale)) / 2);
 }
 
-export function packRows(
-  items: TimelineItem[],
+export function packRows<T extends { guid: string; from: Pos; to: Pos }>(
+  items: T[],
   scale: number,
-  minWidth: (item: TimelineItem) => number,
+  minWidth: (item: T) => number,
 ): Rows {
   const ends: number[] = [];
   const rows = new Map<string, number>();
@@ -190,7 +263,25 @@ export function packRows(
   return { rows, count: ends.length };
 }
 
-export function density(items: TimelineItem[], axis: Axis): Bucket[] {
+export function density(
+  items: TimelineItem[],
+  axis: Axis,
+  scale = 1,
+): Bucket[] {
+  if (axis.now !== null) {
+    const marks = marksOf(axis, scale);
+    return marks.slice(0, -1).map((year, i) => {
+      const to = marks[i + 1] ?? year;
+      return {
+        year,
+        to,
+        count: items.filter((n) => inPeriod(n, { from: year, to })).length,
+        thin: false,
+        start: axis.position(year),
+        end: axis.position(to),
+      };
+    });
+  }
   return axis.segments.flatMap((s) => {
     const buckets: Bucket[] = [];
     if (s.to - s.from < BUCKET_YEARS) {
@@ -204,6 +295,7 @@ export function density(items: TimelineItem[], axis: Axis): Bucket[] {
       ).length;
       buckets.push({
         year,
+        to: next,
         count,
         thin: count <= THIN_COUNT,
         start: axis.position(Math.max(year, s.from)),
@@ -218,8 +310,8 @@ export function fitScale(axis: Axis, width: number): number {
   const fixed = axisSize(axis, 0);
   const years = axisSize(axis, 1) - fixed;
   return years === 0
-    ? MAX_SCALE
-    : Math.min(Math.max((width - fixed) / years, 0.2), MAX_SCALE);
+    ? maxScale(axis)
+    : Math.min(Math.max((width - fixed) / years, 0.2), maxScale(axis));
 }
 
 /** The scale at which the period fills most of the width. */
@@ -228,15 +320,15 @@ export function periodScale(axis: Axis, period: Period, width: number): number {
   const to = axis.position(period.to);
   const years = to.u - from.u;
   return years <= 0
-    ? MAX_SCALE
+    ? maxScale(axis)
     : Math.min(
         Math.max((width * 0.9 - (to.c - from.c)) / years, 0.2),
-        MAX_SCALE,
+        maxScale(axis),
       );
 }
 
-export function clampScale(scale: number, min: number): number {
-  return Math.min(Math.max(scale, min), MAX_SCALE);
+export function clampScale(axis: Axis, scale: number, min: number): number {
+  return Math.min(Math.max(scale, min), maxScale(axis));
 }
 
 export function neighborItem(

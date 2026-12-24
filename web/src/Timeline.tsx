@@ -2,7 +2,8 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { TimeAxis } from "./TimeAxis";
 import { TimelineCard } from "./TimelineCard";
 import type { Note, Relation } from "./lib/api";
-import { inPeriod } from "./lib/axis";
+import { useStore } from "zustand";
+import { buildLogAxis, inPeriod } from "./lib/axis";
 import {
   filterNotes,
   isCard,
@@ -11,15 +12,18 @@ import {
 } from "./lib/filter";
 import { noteHash, viewHash } from "./lib/route";
 import { plainText, titleOf } from "./lib/text";
-import { buildTimeline, type Link } from "./lib/timeline";
-import { setFilter } from "./lib/view";
+import type { NamedPeriod } from "./lib/periods";
+import { buildTimeline, onAxis, type Link } from "./lib/timeline";
+import { setFilter, setScaling, viewStore } from "./lib/view";
 
 const NO_LINKS: Link[] = [];
+const NEXT_YEAR = new Date().getFullYear() + 1;
 
 interface Props {
   notes: Note[];
   relations: Relation[];
   context: FilterContext;
+  periods: NamedPeriod[];
   filter: NoteFilter;
   selected: Note | null;
   curating: boolean;
@@ -29,6 +33,7 @@ export function Timeline({
   notes,
   relations,
   context,
+  periods,
   filter,
   selected,
   curating,
@@ -42,10 +47,19 @@ export function Timeline({
     setHovered(null);
   }
 
-  const timeline = useMemo(
+  const scaling = useStore(viewStore, (s) => s.scaling);
+  const linear = useMemo(
     () => buildTimeline(notes, relations),
     [notes, relations],
   );
+  const timeline = useMemo(() => {
+    const first = Math.min(
+      ...[linear.items[0]?.start, periods[0]?.from, 1].map((y) => y ?? 1),
+    );
+    return scaling === "linear"
+      ? linear
+      : onAxis(linear, buildLogAxis(first, NEXT_YEAR));
+  }, [linear, periods, scaling]);
   const byGuid = useMemo(
     () => new Map(timeline.items.map((i) => [i.guid, i])),
     [timeline],
@@ -126,8 +140,12 @@ export function Timeline({
     const bar = view.current?.querySelector<HTMLElement>(
       `[data-guid="${CSS.escape(guid)}"]`,
     );
-    bar?.scrollIntoView({ block: "center", inline: "center" });
-    bar?.focus({ preventScroll: true });
+    if (!bar) {
+      select(guid);
+      return;
+    }
+    bar.scrollIntoView({ block: "center", inline: "center" });
+    bar.focus({ preventScroll: true });
   };
 
   return (
@@ -137,7 +155,11 @@ export function Timeline({
           <p className="timeline-empty">No note matches the filters.</p>
         )}
         <TimeAxis
+          key={scaling}
           timeline={timeline}
+          periods={periods}
+          scaling={scaling}
+          onScaling={setScaling}
           items={items}
           anyPeriod={anyPeriod}
           selected={selected?.guid ?? null}

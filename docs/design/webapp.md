@@ -451,6 +451,10 @@ text becomes unreadable. In our timeline a zoom stretches only the time, items a
 (keyboard, screen reader, new tab) and the code is 3 kB (Cytoscape.js: 139 kB). `graphology` stays the
 client graph model. To do before about 2,000 notes: render only the visible rows.
 
+**Two scales, not one endless zoom.** On a linear axis that reaches the formation of the Earth, all notes are
+in one pixel. So the linear axis shows only the time that has notes, and a logarithmic one shows all time. Linear
+is the default: only there you can compare lengths.
+
 **First user: the curator.** A click keeps a note selected, its card opens the editor. The view shows data gaps: notes without
 relations, missing reverse relations, room on the card, periods with few or no notes.
 

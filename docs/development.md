@@ -106,6 +106,11 @@ for each value. QA and cloze have no dates: they take the time of their related 
 Named periods ("Bronze Age", "Edo period", `lib/periods.ts`) are choices in the Time menu. Edit them by hand in
 `src/data/period.csv`; each needs a region tag and a source for its dates. They are not Anki notes.
 
+They are also bars on the timeline, if they are not too short to see and not many screens long; a click
+filters. "Log scale" (`buildLogAxis`) shows all time since the formation of the Earth: each power of ten of
+years ago has the same width. There, notes that are too near to each other become a dot with a number
+(`clusterItems`); hover shows the names, a click zooms in. Each scale keeps its own place.
+
 Selection: the URL holds the selected note in both views (`#/note/<id>`, `#/timeline/<id>`,
 `lib/route.ts`), so a change of the view keeps it, also when there is none. The palette keeps the view.
 
@@ -116,7 +121,7 @@ applies the filter and shows the relations of the active note and its card;
 position while the list is open. `lib/axis.ts` maps years to places: a period of more than 150
 years without notes gets a fixed width. `lib/timeline.ts` packs the rows. Only CSS
 (`--k`) computes the item positions, so a zoom step does not render the items again. Keys there:
-arrows, `Home`, `End`, `+`, `-`, `0` (all years, or the selected period), `Enter` (editor); `Ctrl`+wheel zooms, drag pans.
+arrows, `Home`, `End`, `+`, `-`, `0` (all years, or the selected period), `l` (log scale), `Enter` (editor); `Ctrl`+wheel zooms, drag pans.
 A click on a bar of the time bar or a drag over it selects a period (again: all years); notes that were there for a
 part of it stay. A click keeps a note selected while you scroll (`Esc`,
 `✕` or a click on an empty place ends it); its card has the "Edit" button, and "Jump to it" scrolls the axis back to the note. A double-click or `Enter` opens it at

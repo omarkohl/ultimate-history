@@ -12,10 +12,9 @@ import {
 import {
   anchorAt,
   axisSize,
-  BUCKET_YEARS,
   emptyPeriods,
   formatPeriod,
-  periodBetween,
+  marksAround,
   px,
   ticks,
   yearAt,
@@ -23,16 +22,20 @@ import {
   type Period,
   type Pos,
 } from "./lib/axis";
-import { viewStore } from "./lib/view";
+import { periodLabel, type NamedPeriod } from "./lib/periods";
+import { setPlace, viewStore, type Scaling } from "./lib/view";
 import { noteHash } from "./lib/route";
 import {
   clampScale,
+  clusterItems,
   density,
   fitScale,
   layoutScale,
   neighborItem,
   packRows,
   periodScale,
+  visiblePeriods,
+  type Dot,
   type Link,
   type Timeline,
   type TimelineItem,
@@ -45,14 +48,16 @@ const HEADING = 30;
 const DENSITY_PX = 26;
 const MAX_LABEL = 230;
 const ZOOM_STEP = 1.4;
+const DOT_ZOOM = 6;
+const DOT_NAMES = 12;
 const DRAG_PX = 4;
 const BADGE = 8.5;
 /** The mark for questions, after the label. */
 const CARDS_PX = 26;
 
+const nameWidth = (name: string) => Math.min(name.length * 7 + 18, MAX_LABEL);
 const labelWidth = (item: TimelineItem) =>
-  Math.min(item.name.length * 7 + 18, MAX_LABEL) +
-  (item.cards.length > 0 ? CARDS_PX : 0);
+  nameWidth(item.name) + (item.cards.length > 0 ? CARDS_PX : 0);
 
 /** CSS computes the pixels from `--k`, so a zoom does not render the items. */
 function placed(from: Pos, to: Pos, top?: number): CSSProperties {
@@ -98,6 +103,74 @@ const Bar = memo(function Bar({ item, top, mark, tabbable }: BarProps) {
   );
 });
 
+interface DotProps {
+  dot: Dot;
+  type: TimelineItem["type"];
+  top: number;
+  onZoom: (clientX: number) => void;
+}
+
+const DotMark = memo(function DotMark({ dot, type, top, onZoom }: DotProps) {
+  const rest = dot.items.length - DOT_NAMES;
+  return (
+    <button
+      type="button"
+      className={`tl-dot is-${type}`}
+      style={placed(dot.at, dot.at, top)}
+      aria-label={`${String(dot.items.length)} ${type}s, zoom in`}
+      onClick={(e) => {
+        const box = e.currentTarget.getBoundingClientRect();
+        onZoom(box.left + box.width / 2);
+      }}
+    >
+      {dot.items.length}
+      <span className="tl-names">
+        {dot.items.slice(0, DOT_NAMES).map((i) => (
+          <span key={i.guid}>{i.name}</span>
+        ))}
+        {rest > 0 && <em>and {rest} more: click to zoom in</em>}
+      </span>
+    </button>
+  );
+});
+
+interface PeriodBarProps {
+  period: NamedPeriod;
+  axis: Axis;
+  top: number;
+  on: boolean;
+  onPeriod: (period: Period | null) => void;
+}
+
+const PeriodBar = memo(function PeriodBar({
+  period,
+  axis,
+  top,
+  on,
+  onPeriod,
+}: PeriodBarProps) {
+  return (
+    <button
+      type="button"
+      className="tl-named"
+      aria-pressed={on}
+      style={placed(axis.position(period.from), axis.position(period.to), top)}
+      title={[
+        `${periodLabel(period)}, ${period.region}`,
+        period.description,
+        "Click to show only this period",
+      ]
+        .filter(Boolean)
+        .join("\n")}
+      onClick={() => {
+        onPeriod(on ? null : period);
+      }}
+    >
+      <span className="tl-label">{period.name}</span>
+    </button>
+  );
+});
+
 interface AxisProps {
   axis: Axis;
   scale: number;
@@ -126,8 +199,12 @@ function AxisHeader({
       e.clientX - e.currentTarget.getBoundingClientRect().left,
       scale,
     );
-  const shown = drag ? periodBetween(drag.at, drag.to, scale) : period;
-  const buckets = useMemo(() => density(items, axis), [items, axis]);
+  const shown = drag ? marksAround(axis, scale, drag.at, drag.to) : period;
+  const bucketScale = axis.now === null ? 1 : scale;
+  const buckets = useMemo(
+    () => density(items, axis, bucketScale),
+    [items, axis, bucketScale],
+  );
   const most = Math.max(1, ...buckets.map((b) => b.count));
   return (
     <div
@@ -178,7 +255,7 @@ function AxisHeader({
             ...placed(b.start, b.end),
             height: 2 + (DENSITY_PX * b.count) / most,
           }}
-          title={`${formatPeriod({ from: b.year, to: b.year + BUCKET_YEARS })}: ${String(b.count)} notes. Click to show only these years, drag to select more.`}
+          title={`${formatPeriod({ from: b.year, to: b.to })}: ${String(b.count)} notes. Click to show only these years, drag to select more.`}
         />
       ))}
       {shown && (
@@ -284,6 +361,9 @@ const guidAt = (target: EventTarget) =>
 
 interface Props {
   timeline: Timeline;
+  periods: NamedPeriod[];
+  scaling: Scaling;
+  onScaling: (scaling: Scaling) => void;
   items: TimelineItem[];
   /** The notes that match without the period, for the density bars. */
   anyPeriod: TimelineItem[];
@@ -300,6 +380,9 @@ interface Props {
 
 export function TimeAxis({
   timeline,
+  periods,
+  scaling,
+  onScaling,
   items,
   anyPeriod,
   selected,
@@ -317,28 +400,64 @@ export function TimeAxis({
   const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   const dragged = useRef(false);
   const [scale, setScale] = useState(
-    () => viewStore.getState().timeline?.scale ?? START_SCALE,
+    () =>
+      viewStore.getState().places[scaling]?.scale ??
+      (scaling === "linear"
+        ? START_SCALE
+        : fitScale(axis, window.innerWidth - MAX_LABEL)),
   );
   const rendered = useRef(scale);
   const [focused, setFocused] = useState(selected);
 
   const packedFor = layoutScale(scale);
+  const kept = axis.now === null ? null : selected;
   const layout = useMemo(() => {
     const tops = new Map<string, number>();
     const rows = new Map<string, number>();
     const headings: { label: string; top: number }[] = [];
+    const shownPeriods: { period: NamedPeriod; top: number }[] = [];
+    const dots: { dot: Dot; type: TimelineItem["type"]; top: number }[] = [];
+    const bars: TimelineItem[] = [];
     let row = 0;
     let top = HEADER;
+    const eras = visiblePeriods(periods, axis, packedFor).map((period) => ({
+      guid: period.name,
+      period,
+      from: axis.position(period.from),
+      to: axis.position(period.to),
+    }));
+    if (eras.length > 0) {
+      const packed = packRows(eras, packedFor, (e) => nameWidth(e.guid));
+      headings.push({ label: "Periods", top });
+      for (const e of eras) {
+        const r = packed.rows.get(e.guid) ?? 0;
+        shownPeriods.push({ period: e.period, top: top + HEADING + r * ROW });
+      }
+      top += HEADING + packed.count * ROW;
+    }
     for (const type of ["event", "person"] as const) {
       const group = items.filter((i) => i.type === type);
       if (group.length === 0) {
         continue;
       }
-      const packed = packRows(group, packedFor, labelWidth);
+      const crowd = clusterItems(group, axis, packedFor, kept);
+      const packed = packRows(crowd.bars, packedFor, labelWidth);
+      bars.push(...crowd.bars);
       headings.push({
         label: `${type === "event" ? "Events" : "Persons"} (${String(group.length)})`,
         top,
       });
+      for (const dot of crowd.dots) {
+        dots.push({ dot, type, top: top + HEADING });
+        for (const { guid } of dot.items) {
+          rows.set(guid, row);
+          tops.set(guid, top + HEADING);
+        }
+      }
+      if (crowd.dots.length > 0) {
+        row += 1;
+        top += ROW;
+      }
       for (const [guid, r] of packed.rows) {
         rows.set(guid, row + r);
         tops.set(guid, top + HEADING + r * ROW);
@@ -346,12 +465,21 @@ export function TimeAxis({
       row += packed.count;
       top += HEADING + packed.count * ROW;
     }
-    return { tops, rows, headings, height: top + ROW };
-  }, [items, packedFor]);
+    return {
+      tops,
+      rows,
+      headings,
+      dots,
+      bars,
+      periods: shownPeriods,
+      height: top + ROW,
+    };
+  }, [items, packedFor, axis, periods, kept]);
   const byGuid = useMemo(() => new Map(items.map((i) => [i.guid, i])), [items]);
   const activeItem = active === null ? undefined : byGuid.get(active);
-  const tabStop =
-    focused !== null && byGuid.has(focused) ? focused : items[0]?.guid;
+  const tabStop = layout.bars.some((i) => i.guid === focused)
+    ? focused
+    : layout.bars[0]?.guid;
 
   const fitAll = () => {
     const el = scroller.current;
@@ -384,9 +512,16 @@ export function TimeAxis({
         at: anchorAt(axis, el.scrollLeft + x, rendered.current),
         x,
       };
-      setScale((s) => clampScale(s * factor, fit));
+      setScale((s) => clampScale(axis, s * factor, fit));
     },
     [axis],
+  );
+
+  const zoomDot = useCallback(
+    (clientX: number) => {
+      zoom(DOT_ZOOM, clientX);
+    },
+    [zoom],
   );
 
   useLayoutEffect(() => {
@@ -409,20 +544,31 @@ export function TimeAxis({
     const middle = el.scrollTop + el.clientHeight / 2;
     const distance = (guid: string) =>
       Math.abs((before.get(guid) ?? Infinity) - middle);
+    const inTime = (guid: string) => {
+      const item = byGuid.get(guid);
+      const k = rendered.current;
+      return (
+        item !== undefined &&
+        px(item.to, k) + labelWidth(item) > el.scrollLeft &&
+        px(item.from, k) < el.scrollLeft + el.clientWidth
+      );
+    };
     const kept =
       active !== null && distance(active) < el.clientHeight / 2
         ? active
-        : [...layout.tops.keys()].reduce<string | null>(
-            (best, guid) =>
-              best === null || distance(guid) < distance(best) ? guid : best,
-            null,
-          );
+        : [...layout.tops.keys()]
+            .filter(inTime)
+            .reduce<string | null>(
+              (best, guid) =>
+                best === null || distance(guid) < distance(best) ? guid : best,
+              null,
+            );
     const from = before.get(kept ?? "");
     const to = layout.tops.get(kept ?? "");
     if (from !== undefined && to !== undefined) {
       el.scrollTop += to - from;
     }
-  }, [layout, active]);
+  }, [layout, active, byGuid]);
 
   const shownItems = useRef(items);
   useLayoutEffect(() => {
@@ -451,12 +597,10 @@ export function TimeAxis({
   const remember = () => {
     const el = scroller.current;
     if (el) {
-      viewStore.setState({
-        timeline: {
-          scale: rendered.current,
-          left: el.scrollLeft,
-          top: el.scrollTop,
-        },
+      setPlace(scaling, {
+        scale: rendered.current,
+        left: el.scrollLeft,
+        top: el.scrollTop,
       });
     }
   };
@@ -468,7 +612,7 @@ export function TimeAxis({
       return;
     }
     opened.current = true;
-    const { timeline: saved } = viewStore.getState();
+    const saved = viewStore.getState().places[scaling];
     const middle = items[Math.floor(items.length / 2)];
     el.scrollLeft =
       saved?.left ?? (middle ? px(middle.from, scale) - el.clientWidth / 2 : 0);
@@ -477,8 +621,9 @@ export function TimeAxis({
     if (!document.activeElement?.matches("input, select")) {
       (target ?? el).focus({ preventScroll: true });
     }
-  }, [items, scale, selected]);
+  }, [items, scale, scaling, selected]);
 
+  const refocus = useRef(false);
   const reveal = useEffectEvent((guid: string) => {
     const place = byGuid.has(guid)
       ? guid
@@ -487,6 +632,10 @@ export function TimeAxis({
     const target = el && place !== undefined ? barOf(el, place) : null;
     if (el && target && !isInside(target, el)) {
       target.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+    if (refocus.current) {
+      target?.focus({ preventScroll: true });
+      refocus.current = false;
     }
   });
   useLayoutEffect(() => {
@@ -511,7 +660,8 @@ export function TimeAxis({
   }, [zoom]);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) {
+    const button = (e.target as Element).closest("button") !== null;
+    if (e.ctrlKey || e.metaKey || e.altKey || (button && e.key === "Enter")) {
       return;
     }
     if (e.key === "+" || e.key === "=") {
@@ -520,6 +670,8 @@ export function TimeAxis({
       zoom(1 / ZOOM_STEP);
     } else if (e.key === "0") {
       fitAll();
+    } else if (e.key === "l") {
+      onScaling(scaling === "log" ? "linear" : "log");
     } else {
       const guid = neighborItem(items, layout.rows, focused, e.key);
       if (guid === null) {
@@ -528,6 +680,7 @@ export function TimeAxis({
       const el = scroller.current && barOf(scroller.current, guid);
       el?.focus({ preventScroll: true });
       el?.scrollIntoView({ block: "nearest", inline: "nearest" });
+      refocus.current = el === null;
       onSelect(guid);
     }
     e.preventDefault();
@@ -601,7 +754,7 @@ export function TimeAxis({
             e.preventDefault();
             const byKeyboard = e.detail === 0;
             (byKeyboard ? onOpen : onSelect)(guid);
-          } else if (!(e.target as Element).closest(".tl-axis")) {
+          } else if (!(e.target as Element).closest(".tl-axis, button")) {
             onSelect(null);
           }
         }}
@@ -654,7 +807,26 @@ export function TimeAxis({
               scale={scale}
             />
           )}
-          {items.map((i) => (
+          {layout.periods.map(({ period: p, top }) => (
+            <PeriodBar
+              key={p.name}
+              period={p}
+              axis={axis}
+              top={top}
+              on={p.name === period?.name}
+              onPeriod={onPeriod}
+            />
+          ))}
+          {layout.dots.map(({ dot, type, top }) => (
+            <DotMark
+              key={dot.items[0]?.guid}
+              dot={dot}
+              type={type}
+              top={top}
+              onZoom={zoomDot}
+            />
+          ))}
+          {layout.bars.map((i) => (
             <Bar
               key={i.guid}
               item={i}
@@ -672,6 +844,16 @@ export function TimeAxis({
         </div>
       </div>
       <div className="timeline-zoom" role="group" aria-label="Zoom">
+        <button
+          type="button"
+          aria-pressed={scaling === "log"}
+          title="All time since the formation of the Earth: each power of ten of years ago gets the same width. Lengths cannot be compared by eye. (l)"
+          onClick={() => {
+            onScaling(scaling === "log" ? "linear" : "log");
+          }}
+        >
+          Log scale
+        </button>
         <button
           type="button"
           aria-label="Zoom out"
