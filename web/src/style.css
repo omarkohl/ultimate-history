@@ -467,8 +467,9 @@ main > .is-closed .list-head {
   border-radius: 999px;
 }
 .search-box {
-  flex: 0 1 24rem;
+  flex: 1 1 13rem;
   min-width: 12rem;
+  max-width: 24rem;
 }
 .search-box > input {
   padding-right: 1.8rem;

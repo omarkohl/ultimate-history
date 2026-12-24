@@ -56,6 +56,7 @@ test("the search box finds tags too", async ({ page, request }) => {
   await expect(
     page.getByRole("listbox", { name: "Matching filters" }),
   ).toBeVisible();
+  await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   const search = page.getByRole("combobox", { name: "Search and filter" });
   await expect(search).toHaveValue("");
