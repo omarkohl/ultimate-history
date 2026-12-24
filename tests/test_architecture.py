@@ -36,10 +36,19 @@ class Layer:
 # Lowest layer first. A module may import its own layer and lower ones (design 4).
 LAYERS = (
     Layer(
-        "domain", ("model", "dates", "references", "codec", "validation", "changeset")
+        "domain",
+        (
+            "model",
+            "dates",
+            "references",
+            "codec",
+            "validation",
+            "changeset",
+            "cards",
+        ),
     ),
     Layer("index", ("index",)),
-    Layer("store", ("store",)),
+    Layer("store", ("store", "note_models")),
     Layer("sync", ("sync", "publish")),
     Layer("api", ("api", "auth", "middleware")),
     Layer("adapters", ("cli", "health")),

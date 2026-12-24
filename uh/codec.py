@@ -422,7 +422,7 @@ def encode(dataset: Dataset) -> dict[str, bytes]:
     out: dict[str, bytes] = {}
     for kind in KINDS:
         header = header_of(kind)
-        rows = [_row_of(n, dataset) for n in dataset.notes if n.type == kind]
+        rows = [row_of(n, dataset) for n in dataset.notes if n.type == kind]
         rows.sort(key=lambda r: (r[header[1]].lower(), r["guid"]))
         out[f"{kind}.csv"] = _write(header, rows)
 
@@ -480,7 +480,7 @@ def _ends(rel: Relation, dataset: Dataset) -> tuple[Note, Note]:
     return source, target
 
 
-def _row_of(note: Note, dataset: Dataset) -> dict[str, str]:
+def row_of(note: Note, dataset: Dataset) -> dict[str, str]:
     row = dict.fromkeys(header_of(note.type), "")
     row["guid"] = note.guid
     for col, attr in _OWN_COLUMNS[note.type].items():

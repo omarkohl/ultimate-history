@@ -37,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Periods are also time filters and bars on the timeline of the web app
 - Log scale on the timeline: all time since the formation of the Earth
 - The normal scale of the timeline is true to length; a strip with all time leads to any year without a change of the zoom
+- Preview of the Anki cards of a note in the web app
 - Cloze notes: buttons to hide a part, a check of the format before saving, and lists in the text editor
 - Neo4j and its scripts removed; a local web app with an HTTP API replaces them
 - The web app can be hosted: visitors browse, listed GitHub users edit (docs/hosting.md)

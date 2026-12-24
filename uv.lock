@@ -800,6 +800,7 @@ dependencies = [
     { name = "itsdangerous" },
     { name = "pydantic" },
     { name = "python-multipart" },
+    { name = "ruamel-yaml" },
     { name = "uvicorn" },
 ]
 
@@ -819,6 +820,7 @@ requires-dist = [
     { name = "itsdangerous", specifier = ">=2.2.0" },
     { name = "pydantic", specifier = ">=2.14.1" },
     { name = "python-multipart", specifier = ">=0.0.32" },
+    { name = "ruamel-yaml", specifier = ">=0.18.16" },
     { name = "uvicorn", specifier = ">=0.54.0" },
 ]
 

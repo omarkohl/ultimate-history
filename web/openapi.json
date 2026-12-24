@@ -337,6 +337,65 @@
         }
       }
     },
+    "/api/notes/{id}/cards": {
+      "get": {
+        "summary": "Get Cards",
+        "operationId": "get_cards_api_notes__id__cards_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardsOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/notes/{id}/candidates": {
       "get": {
         "summary": "Get Candidates",
@@ -946,6 +1005,50 @@
           "file"
         ],
         "title": "Body_post_upload_api_uploads_post"
+      },
+      "CardOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "question",
+          "answer"
+        ],
+        "title": "CardOut"
+      },
+      "CardsOut": {
+        "properties": {
+          "css": {
+            "type": "string",
+            "title": "Css"
+          },
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/CardOut"
+            },
+            "type": "array",
+            "title": "Cards"
+          }
+        },
+        "type": "object",
+        "required": [
+          "css",
+          "cards"
+        ],
+        "title": "CardsOut"
       },
       "Changeset": {
         "properties": {

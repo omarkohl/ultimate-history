@@ -1,11 +1,14 @@
 import asyncio
 import json
+import re
 import threading
 import uuid
 from collections.abc import AsyncGenerator, Callable
 from datetime import UTC, datetime
+from html import unescape
 from pathlib import Path
 from typing import Annotated, Any
+from urllib.parse import quote
 
 from fastapi import (
     APIRouter,
@@ -25,6 +28,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
 from uh.auth import AccessMiddleware, Hosting, auth_router, user_of
+from uh.cards import TemplateError, cards_of
 from uh.changeset import Changeset, Errors, Result
 from uh.dates import year_of
 from uh.index import QueryError
@@ -39,6 +43,7 @@ from uh.model import (
     guid_of,
     note_id,
 )
+from uh.note_models import read_note_model
 from uh.publish import Publisher
 from uh.store import MAX_UPLOAD_BYTES, FilesInvalidError, Store, UploadError
 from uh.sync import SyncError, SyncResult, import_anki, sync
@@ -47,6 +52,7 @@ from uh.validation import Error, check_files, period_mismatches
 MAX_JSON_BYTES = 1_000_000
 UPLOAD_OVERHEAD = 100_000
 SESSION_SECONDS = 30 * 24 * 3600
+LOCAL_IMAGE = re.compile(r'(<img\b[^>]*?\bsrc=")(?![a-z]+:|/)([^"]*)', re.IGNORECASE)
 CONFLICT_CODES = {"version_conflict", "has_incoming_relations", "media_conflict"}
 
 
@@ -112,6 +118,17 @@ class NoteHit(BaseModel):
     date_start: str
     date_end: str
     shared_tags: int = 0
+
+
+class CardOut(BaseModel):
+    name: str
+    question: str
+    answer: str
+
+
+class CardsOut(BaseModel):
+    css: str
+    cards: list[CardOut]
 
 
 class MediaOut(BaseModel):
@@ -289,6 +306,13 @@ def error_response(
 
 def title_of(note: Note) -> str:
     return note.name or note.question or note.text
+
+
+def with_media_urls(html: str) -> str:
+    return LOCAL_IMAGE.sub(
+        lambda m: f"{m[1]}/media/{quote(unescape(m[2]))}",
+        html,
+    )
 
 
 def note_out(ds: Dataset, n: Note) -> NoteOut:
@@ -568,6 +592,33 @@ def build_api(
             **note_out(ds, note).model_dump(),
             outgoing=[relation_out(ds, r) for r in ds.outgoing(guid)],
             incoming=[relation_out(ds, r) for r in ds.relations if r.target == guid],
+        )
+
+    @api.get(
+        "/notes/{id}/cards",
+        responses={404: {"model": ErrorsOut}, 409: {"model": ErrorsOut}},
+    )
+    def get_cards(id: str) -> CardsOut:
+        guid = guid_param(id)
+        ds = store.dataset
+        note = ds.note(guid)
+        assert note is not None
+        try:
+            model = read_note_model(store.repo_dir, note.type)
+            cards = cards_of(note, ds, model)
+        except (TemplateError, OSError) as e:
+            message = f"the Anki templates cannot be used: {e}"
+            raise ApiError(409, "bad_template", message) from e
+        return CardsOut(
+            css=model.css,
+            cards=[
+                CardOut(
+                    name=c.name,
+                    question=with_media_urls(c.question),
+                    answer=with_media_urls(c.answer),
+                )
+                for c in cards
+            ],
         )
 
     @api.get("/notes/{id}/candidates")

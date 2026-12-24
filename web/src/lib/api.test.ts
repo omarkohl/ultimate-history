@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  getCards,
   ApiError,
   getSnapshot,
   getStatus,
@@ -78,6 +79,29 @@ describe("postChangeset", () => {
 
     expect((error as ApiError).status).toBe(422);
     expect((error as ApiError).errors).toEqual(errors);
+  });
+});
+
+describe("getCards", () => {
+  it("asks for the cards of the note", async () => {
+    const body = { css: "", cards: [] };
+    const seen: string[] = [];
+    const fetchFn = (url: RequestInfo | URL) => {
+      seen.push(url as string);
+      return Promise.resolve(Response.json(body));
+    };
+    expect(await getCards("abc", fetchFn)).toEqual(body);
+    expect(seen).toEqual(["/api/notes/abc/cards"]);
+  });
+
+  it("carries the server error of a bad template", async () => {
+    const errors = [{ code: "bad_template", message: "no field", field: "" }];
+    const fetchFn = () =>
+      Promise.resolve(Response.json({ errors }, { status: 409 }));
+    await expect(getCards("abc", fetchFn)).rejects.toMatchObject({
+      status: 409,
+      errors,
+    });
   });
 });
 

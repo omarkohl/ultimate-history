@@ -1244,6 +1244,28 @@ footer p[role="alert"] {
   width: min(28rem, 100%);
 }
 
+.note-actions,
+.card-preview-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.card-preview > p {
+  margin: 0 0 var(--space-2);
+}
+.card-preview iframe {
+  display: block;
+  width: 100%;
+  height: 50vh;
+  margin-bottom: var(--space-3);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.card-preview-steps button:last-child {
+  margin-left: auto;
+}
+
 /* Graph and Timeline */
 .graph {
   height: 100%;

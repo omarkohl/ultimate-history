@@ -327,3 +327,33 @@ test("a picture dropped on an event is saved and shown", async ({
     page.getByRole("button", { name: /^Edit Picture description/ }),
   ).toBeVisible();
 });
+
+test("the Anki cards of a note can be clicked through", async ({
+  page,
+  request,
+}) => {
+  await seedPerson(request, "E2E Card Person");
+  await openThroughPalette(page, "E2E Card Person");
+  await page.getByRole("button", { name: "Preview Anki cards" }).click();
+  const dialog = page.getByRole("dialog", {
+    name: "Anki cards of E2E Card Person",
+  });
+  const card = dialog.frameLocator("iframe").locator("body");
+  await expect(dialog).toContainText("Card 1 of 3: Known For to Name");
+  await expect(card).toContainText("Known for:");
+  await expect(card).not.toContainText("Life:");
+  await expect(dialog.getByRole("button", { name: "Back" })).toBeDisabled();
+
+  await dialog.getByRole("button", { name: "Show answer" }).click();
+  await expect(card).toContainText("Life: 1800 - 1850");
+  await dialog.getByRole("button", { name: "Next card" }).click();
+  await expect(dialog).toContainText("Card 2 of 3: Name to Dates (question)");
+  await page.keyboard.press("ArrowLeft");
+  await expect(dialog).toContainText("Card 1 of 3: Known For to Name (answer)");
+  for (let i = 0; i < 5; i += 1) {
+    await page.keyboard.press("ArrowRight");
+  }
+  await expect(dialog).toContainText("Card 3 of 3: Name to Known For (answer)");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+});

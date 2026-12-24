@@ -10,6 +10,7 @@ dependencies = [
     "itsdangerous>=2.2.0",
     "pydantic>=2.14.1",
     "python-multipart>=0.0.32",
+    "ruamel-yaml>=0.18.16",
     "uvicorn>=0.54.0",
 ]
 

@@ -110,8 +110,8 @@ Rejected:
 
   | Layer | Modules | May import |
   |---|---|---|
-  | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset` | domain, stdlib without I/O, `pydantic` |
-  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index), `sync` (subprocess) and `publish` (git), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
+  | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset`, `cards` | domain, stdlib without I/O, `pydantic` |
+  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `sync` (subprocess) and `publish` (git), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
   | composition root | `app` | everything |
 
   The domain does no I/O and reads no clock, randomness or environment. The codec
@@ -293,6 +293,7 @@ GET    /api/snapshot                     all notes, relations, tags, revision (+
 GET    /api/notes?q=&type=&tag=          fuzzy search: id, guid, type, name, dates
 GET    /api/notes/{id}                   all fields, outgoing + incoming relations
 GET    /api/notes/{id}/candidates        related candidates by time overlap + tags
+GET    /api/notes/{id}/cards             its Anki cards as HTML, from src/note_models, + CSS
 POST   /api/notes                        create (wraps a changeset)
 PATCH  /api/notes/{id}                   update fields, needs "version"
 DELETE /api/notes/{id}                   409 if incoming relations exist, ?force=true
@@ -379,6 +380,8 @@ v1 features:
 - Detail editor: fields show as rendered HTML. Inline edit as simple text (line breaks, lists, `*italic*`,
   `**bold**`, Markdown links) or as raw HTML, with a preview. No WYSIWYG editor: browsers rewrite the
   HTML (`<div>`, `&nbsp;`), so a small edit would change unrelated parts of the CSV cell.
+- Preview Anki cards (button at the end of the note): question and answer sides one after the other. The
+  server fills the templates of `src/note_models` for each request, by the rules of Anki.
 - Relations editor: autocomplete target, edit description. A group for persons and one for events, each with
   "★ 3 of 5" (the limit is per target type), important ones first. A star or the `a` key toggles `important`.
   "Also add reverse" toggle with its own description field (prefilled if B→A exists).

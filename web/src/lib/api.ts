@@ -9,6 +9,7 @@ export type NoteType = Note["type"];
 export type Changeset = components["schemas"]["Changeset"];
 export type ChangesetOp = Changeset["ops"][number];
 export type ChangesetResult = components["schemas"]["ResultOut"];
+export type AnkiCards = components["schemas"]["CardsOut"];
 export type ApiErrorItem = components["schemas"]["ErrorOut"];
 
 export class ApiError extends Error {
@@ -66,6 +67,17 @@ export async function getSnapshot(
     throw await failure(response);
   }
   return (await response.json()) as Snapshot;
+}
+
+export async function getCards(
+  id: string,
+  fetchFn: typeof fetch = fetch,
+): Promise<AnkiCards> {
+  const response = await fetchFn(`/api/notes/${id}/cards`);
+  if (!response.ok) {
+    throw await failure(response);
+  }
+  return (await response.json()) as AnkiCards;
 }
 
 export async function postChangeset(
