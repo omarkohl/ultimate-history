@@ -30,8 +30,11 @@ only if the note type has the same fields and card templates as before: same nam
 
 ## Upgrade from 0.4.0 to 0.5.0
 
-0.5.0 adds fields to all four old note types, so a normal import is not enough. Text for the release
-notes and AnkiWeb:
+0.5.0 adds fields to all four old note types, so a normal import is not enough. The last new field,
+`ID`, has the ID of the note in the app. No card shows it yet: a later release can add a link such as
+`https://app.ultimatehistory.org/#/note/{{ID}}`, which is only a template change.
+
+Text for the release notes and AnkiWeb:
 
 > **Update from 0.4.0, one time only**
 >
@@ -69,14 +72,12 @@ schedule on all cards, and a test build with the 0.5.0 fields. No way lost learn
 
 ### To do before the release
 
-1. **`ID`, a new last field in all note types,** with the ID that the links of the app use. A later
-   release can then add a link from the card to the app, which is only a template change.
-2. **Period gets the same fields as Event, in the same order.** Pax Romana, Victorian Era, Age of
+1. **Period gets the same fields as Event, in the same order.** Pax Romana, Victorian Era, Age of
    Enlightenment and Classical period (music) change from Event to Period and keep their GUIDs. With
    different fields, the merge adds the event fields to Period, and the next normal import ignores all
    28 periods.
-3. **A command that tests the exported `.apkg`** (see below).
-4. **The upgrade steps** in the release notes, [ankiweb-description.md](ankiweb-description.md) and
+2. **A command that tests the exported `.apkg`** (see below).
+3. **The upgrade steps** in the release notes, [ankiweb-description.md](ankiweb-description.md) and
    [installation.md](installation.md).
 
 ## Test a release file

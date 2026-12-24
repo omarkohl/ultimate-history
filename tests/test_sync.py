@@ -10,11 +10,21 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
-from tests.factories import PERIOD, REGION, dataset, event, make_repo, person, qa
+from tests.factories import (
+    PERIOD,
+    REGION,
+    cloze,
+    dataset,
+    event,
+    make_repo,
+    period,
+    person,
+    qa,
+)
 from uh.app import create_app, create_store
 from uh.cli import sync_command
 from uh.codec import decode, encode
-from uh.model import Dataset, Relation
+from uh.model import Dataset, Relation, note_id
 from uh.sync import SyncError, import_anki, sync
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -70,9 +80,13 @@ def test_sync_writes_the_same_deck_as_brain_brew(repo: Path) -> None:
 
     assert sync(create_store(repo)).errors == ()
 
+    theirs = json.loads((expected / "deck.json").read_text())
+    for note in theirs["notes"]:
+        assert note["fields"][-1] == ""
+        note["fields"][-1] = note_id(note["guid"])
     lines = (repo / DECK / "deck.json").read_text().splitlines()
-    theirs = (expected / "deck.json").read_text().splitlines()
-    assert [p for p in zip(lines, theirs, strict=True) if p[0] != p[1]] == []
+    their_lines = json.dumps(theirs, indent=4, ensure_ascii=False).splitlines()
+    assert [p for p in zip(lines, their_lines, strict=True) if p[0] != p[1]] == []
     assert media_of(repo / DECK / "media") == media_of(expected / "media")
 
 
@@ -104,11 +118,30 @@ def test_sync_writes_each_note_with_the_fields_of_its_note_type(tmp_path: Path) 
     assert fields["Picture"] == '<img alt="A face" src="a b.jpg">'
     assert fields["Related Person 1"] == "Test Person B (1800–1850): friend"
     assert fields["Related Event 1"] == ""
-    assert anki_note(deck, "q1") == (
-        "Ultimate History | QA",
-        dict.fromkeys(anki_note(deck, "q1")[1], "") | {"Question": "Q?", "Answer": "A"},
-    )
+    kind, fields = anki_note(deck, "q1")
+    assert kind == "Ultimate History | QA"
+    filled = {name: value for name, value in fields.items() if value}
+    assert filled == {"Question": "Q?", "Answer": "A", "ID": note_id("q1")}
     assert {tuple(n["tags"]) for n in deck["notes"]} == {(PERIOD, REGION)}
+
+
+def test_the_id_in_the_last_field_opens_the_note_in_the_app(tmp_path: Path) -> None:
+    ds = dataset(
+        person("a#b/c?", "Test Person A"),
+        event("e1", "Test Event A"),
+        qa("q1"),
+        cloze("c1"),
+        period("t1", "Test Period A"),
+    )
+    repo = small_repo(tmp_path, ds)
+    client = TestClient(create_app(repo, PORT, ui=False), base_url=ORIGIN)
+    client.post("/api/sync")
+    deck = exported(repo)
+    assert len(deck["notes"]) == len(deck["note_models"]) == 5
+    for note in deck["notes"]:
+        name, value = list(anki_note(deck, note["guid"])[1].items())[-1]
+        assert name == "ID"
+        assert client.get(f"/api/notes/{value}").json()["guid"] == note["guid"]
 
 
 def test_sync_makes_the_media_of_the_deck_equal_to_the_source(tmp_path: Path) -> None:

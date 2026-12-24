@@ -62,6 +62,9 @@ fields:
 - name: Related Period 5
   font: Arial
   font_size: 15
+- name: ID
+  font: Arial
+  font_size: 15
 templates:
 - name: Cloze
   html_file: src/note_models/cloze/cloze.html

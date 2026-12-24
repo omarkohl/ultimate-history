@@ -114,6 +114,14 @@ def test_a_changed_template_shows_without_a_restart(tmp_path: Path) -> None:
     assert (card["question"], card["answer"]) == ("New Q?", "A")
 
 
+def test_a_template_can_link_to_the_note_in_the_app(tmp_path: Path) -> None:
+    client = client_for(tmp_path, dataset(qa("q1")))
+    template = tmp_path / "src/note_models/qa/question_to_answer.html"
+    template.write_text("{{Question}}\n\n--\n\n#/note/{{ID}}")
+    (card,) = cards_of(client, "q1")
+    assert card["answer"] == f"#/note/{note_id('q1')}"
+
+
 def test_a_template_that_is_not_understood_is_an_error(tmp_path: Path) -> None:
     client = client_for(tmp_path, dataset(qa("q1")))
     template = tmp_path / "src/note_models/qa/question_to_answer.html"

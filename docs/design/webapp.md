@@ -352,7 +352,8 @@ Agent-oriented properties:
 - **Identity is the Anki GUID.** GUIDs contain `/`, `#`, `?`, `{`, `|` and more. The ASGI
   server decodes `%2F` before routing, so a percent-encoded GUID in a path is ambiguous.
   Path params are therefore the note `id` = GUID in base64url without padding. Every
-  note response has `guid` and `id`. JSON bodies use the plain GUID.
+  note response has `guid` and `id`. JSON bodies use the plain GUID. In Anki the field `ID` has the
+  `id`, because a card template cannot read the GUID.
 - **Reverse relations:** `reverse_description` on `set_relation` also creates or replaces
   B→A in the same changeset. Both limits of important relations are checked.
 

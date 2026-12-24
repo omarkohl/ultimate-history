@@ -8,7 +8,8 @@ from typing import Any
 
 from ruamel.yaml import YAML
 
-from uh.codec import KINDS, row_of
+from uh.cards import anki_fields
+from uh.codec import KINDS
 from uh.model import NoteType
 from uh.note_models import read_config, read_css, read_template
 from uh.store import Store
@@ -97,7 +98,7 @@ def _notes(
 ) -> list[dict[str, Any]]:
     ds = store.dataset
     columns = [f["name"].lower() for f in note_type["flds"]]
-    rows = [row_of(n, ds) for n in ds.notes if n.type == kind]
+    rows = [anki_fields(n, ds) for n in ds.notes if n.type == kind]
     rows.sort(key=lambda r: (r[columns[0]].lower(), r["guid"]))
     return [
         {

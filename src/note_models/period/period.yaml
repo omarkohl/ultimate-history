@@ -68,6 +68,9 @@ fields:
 - name: Related Period 5
   font: Arial
   font_size: 15
+- name: ID
+  font: Arial
+  font_size: 15
 templates:
 - name: Summary to Name
   html_file: src/note_models/period/summary_to_name.html

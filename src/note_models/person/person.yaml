@@ -86,6 +86,9 @@ fields:
 - name: Related Period 5
   font: Arial
   font_size: 15
+- name: ID
+  font: Arial
+  font_size: 15
 templates:
 - name: Picture to Name
   html_file: src/note_models/person/picture_to_name.html
