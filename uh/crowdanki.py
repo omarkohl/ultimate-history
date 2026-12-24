@@ -19,7 +19,7 @@ DECK_FOLDER = Path("build", "Ultimate_History")
 
 def write_deck(store: Store) -> None:
     folder = store.repo_dir / DECK_FOLDER
-    text = json.dumps(_deck(store), indent=4, ensure_ascii=False)
+    text = json.dumps(deck_of(store), indent=4, ensure_ascii=False)
     shutil.rmtree(folder / "media", ignore_errors=True)
     shutil.copytree(store.media_dir, folder / "media")
     temp = folder / ".deck.json.tmp"
@@ -27,7 +27,7 @@ def write_deck(store: Store) -> None:
     os.replace(temp, folder / "deck.json")
 
 
-def _deck(store: Store) -> dict[str, Any]:
+def deck_of(store: Store) -> dict[str, Any]:
     headers = store.repo_dir / "src" / "headers"
     header = YAML(typ="safe").load(headers / "header1.yaml")
     header["desc"] = (headers / "description.html").read_text(encoding="utf-8")

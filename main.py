@@ -18,6 +18,7 @@ COMMANDS = {
     "validate": "uv run main.py validate",
     "web": "npm ci --prefix web && npm run --prefix web check",
     "test-e2e": "uv run python -m tools.e2e",
+    "check-apkg": "uv run python -m tools.check_apkg",
 }
 CHECK_ORDER = [
     "commit-messages",
@@ -113,6 +114,7 @@ def main() -> None:
         )
         print("  check               Run all checks, stop at the first failure")
         print("  fix                 Format and fix lint errors")
+        print("  check-apkg          Test a release file: <new .apkg> <old .apkg>...")
         print("  bump-version        Bump version in description.html")
         print("                      Use [major|minor|patch] [--dev]")
         sys.exit(1)

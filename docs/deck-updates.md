@@ -75,19 +75,24 @@ schedule on all cards, and a test build with the 0.5.0 fields. No way lost learn
 
 ### To do before the release
 
-1. **A command that tests the exported `.apkg`** (see below).
-2. **The upgrade steps** in the release notes, [ankiweb-description.md](ankiweb-description.md) and
-   [installation.md](installation.md).
+- **The upgrade steps** in the release notes, [ankiweb-description.md](ankiweb-description.md) and
+  [installation.md](installation.md).
 
 ## Test a release file
 
-1. Import the last published file into a new collection, and give all cards a schedule. Do this for the
-   file from GitHub and for the file from AnkiWeb.
-2. Import the new file with the options from the release notes.
-3. Compare: each note is equal to the source, no schedule changed, and only the expected cards are empty.
-4. Change all notes, export again and do a normal import: all notes must update.
+```bash
+gh release download v0.4.0 --dir /tmp/uh
+uv run main.py check-apkg <new .apkg> /tmp/uh/Ultimate.History.apkg <file from AnkiWeb>
+```
 
-The notes need real dates. If their dates are in the future, "Merge note types" alone seems to work.
+The command compares the new file with the source, so run it on the released commit. It uses temporary
+collections, never your own Anki. For a new user and for a user of each old file it checks that:
+
+- each note is equal to the source, no picture is missing, and no card loses its learning progress,
+- the upgrade steps update all notes, and a normal import of the next release does so too.
+
+It also says if a normal import is enough. If not, the release notes need the upgrade steps. It lists the
+empty cards and the deleted notes. It does not test an update with CrowdAnki or on a phone.
 
 ## Rejected: keep the fields of 0.4.0
 

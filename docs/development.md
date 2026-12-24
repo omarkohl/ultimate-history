@@ -223,15 +223,20 @@ Read [deck-updates.md](deck-updates.md) first: it says which changes break the u
 
 8. Sync with AnkiWeb
 
-9. Export the deck as `.apkg` file
+9. Export the deck as `.apkg` file, with media and without scheduling information
 
-10. Publish a new release on GitHub and upload the `.apkg` file. Rename it to
+10. Test the file with the last published files ([deck-updates.md](deck-updates.md)):
+    ```bash
+    uv run main.py check-apkg <new .apkg> <old .apkg>...
+    ```
+
+11. Publish a new release on GitHub and upload the `.apkg` file. Rename it to
     `Ultimate_History.apkg`. Copy the relevant changelog parts from
     [CHANGELOG.md](../CHANGELOG.md).
 
-11. Go to https://ankiweb.net/decks and share the deck. Copy the description from [ankiweb-description.md](ankiweb-description.md) (update it first with the latest version and changes).
+12. Go to https://ankiweb.net/decks and share the deck. Copy the description from [ankiweb-description.md](ankiweb-description.md) (update it first with the latest version and changes).
 
-12. Bump the version to the next `-dev` by repeating steps 1-3.
+13. Bump the version to the next `-dev` by repeating steps 1-3.
 
 ## Exploring the data
 

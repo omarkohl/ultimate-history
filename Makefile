@@ -59,5 +59,8 @@ source-to-anki: ## The same as sync
 anki-to-source: ## Import Anki changes back to source
 	$(RUN) anki-to-source
 
+check-apkg: ## Test a release file (ARGS="<new .apkg> <old .apkg>...")
+	$(RUN) check-apkg $(ARGS)
+
 bump-version: ## Bump the version (ARGS="[major|minor|patch] [--dev]")
 	$(RUN) bump-version $(ARGS)
