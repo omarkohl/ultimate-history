@@ -1,3 +1,4 @@
+# Reference for test_sync.py until brain-brew goes (ADR 005).
 - generate_guids_in_csvs:
     source:
     - src/data/person.csv

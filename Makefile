@@ -50,10 +50,10 @@ serve: ## Start the local web app and API (ARGS="--port 8766")
 serve-hosted: ## Start the public server, set up by UH_* variables
 	$(RUN) serve-hosted
 
-sync: ## Export to Anki, import back, canonicalize and validate
+sync: ## Write the Anki deck to build/ and validate
 	$(RUN) sync
 
-source-to-anki: ## Export source files to Anki
+source-to-anki: ## The same as sync
 	$(RUN) source-to-anki
 
 anki-to-source: ## Import Anki changes back to source

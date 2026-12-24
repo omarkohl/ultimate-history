@@ -3,6 +3,9 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+from ruamel.yaml.error import YAMLError
+
+from uh.crowdanki import write_deck
 from uh.store import Store
 from uh.validation import Error, check_files
 
@@ -21,18 +24,23 @@ class SyncResult:
 
 def sync(store: Store) -> SyncResult:
     with store.locked():
-        _brainbrew(store.repo_dir, "source_to_anki")
-        return _import(store)
+        store.canonicalize()
+        if not store.file_errors:
+            try:
+                write_deck(store)
+            except (OSError, KeyError, ValueError, YAMLError) as e:
+                raise SyncError(f"export failed: {e!r}") from e
+        return _check(store)
 
 
 def import_anki(store: Store) -> SyncResult:
     with store.locked():
-        return _import(store)
+        _brainbrew(store.repo_dir, "anki_to_source")
+        store.canonicalize()
+        return _check(store)
 
 
-def _import(store: Store) -> SyncResult:
-    _brainbrew(store.repo_dir, "anki_to_source")
-    store.canonicalize()
+def _check(store: Store) -> SyncResult:
     if store.file_errors:
         return SyncResult(store.file_errors)
     return SyncResult(tuple(check_files(store.read_files(), store.media_files())))

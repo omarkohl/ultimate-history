@@ -1,7 +1,7 @@
 import csv
 import difflib
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 
 from uh.dates import short_date
@@ -466,6 +466,21 @@ def encode(dataset: Dataset) -> dict[str, bytes]:
     out[TAGS_FILE] = _write(
         TAG_COLUMNS, [{"name": t.name, "description": t.description} for t in tags]
     )
+    return out
+
+
+def fill_guids(
+    files: dict[str, bytes], new_guid: Callable[[], str]
+) -> dict[str, bytes]:
+    """People who add a row by hand leave its GUID empty."""
+    out = dict(files)
+    for kind in KINDS:
+        name, header = f"{kind}.csv", header_of(kind)
+        rows = [r for _, r in _read_rows(name, files.get(name, b""), header, [])]
+        if not all(r["guid"] for r in rows):
+            out[name] = _write(
+                header, [{**r, "guid": r["guid"] or new_guid()} for r in rows]
+            )
     return out
 
 

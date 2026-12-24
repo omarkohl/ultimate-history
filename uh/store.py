@@ -24,6 +24,7 @@ from uh.codec import (
     LoadErrors,
     decode,
     encode,
+    fill_guids,
 )
 from uh.index import Index
 from uh.model import Dataset
@@ -96,7 +97,7 @@ class Store:
     def canonicalize(self) -> None:
         with self._lock:
             files = self.read_files()
-            loaded = decode(files)
+            loaded = decode(fill_guids(files, self.new_guid))
             if not isinstance(loaded, LoadErrors):
                 for name, content in encode(loaded).items():
                     if files.get(name) != content:

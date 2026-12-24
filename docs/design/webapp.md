@@ -19,7 +19,7 @@
 
 - Hosting, accounts, permissions (added later, §9).
 - Anki card preview. Image editing (crop, resize).
-- Replacing brain-brew or the CrowdAnki build.
+- Replacing brain-brew or the CrowdAnki build. (Later decided: [ADR 005](../adr/005-json-files-drafts-and-feedback.md).)
 
 ## 2. Context
 
@@ -56,7 +56,7 @@ Workflow:
 jj git fetch && jj rebase -o main
 uv run main.py serve          # edits via web UI and coding agents, each one written to CSV
 jj diff                       # review (agent edits too)
-                              # "Sync" in the UI (or `main.py sync`): brain-brew + validate
+                              # "Sync" in the UI (or `main.py sync`): write build/ + validate
 jj commit … && jj git push
 ```
 
@@ -73,9 +73,9 @@ jj commit … && jj git push
   `validate --auto-fix`).
 - **Canonical output:** a write rewrites each touched file in canonical form. If a file was
   not canonical before (Excel, brain-brew quoting), the diff also shows that normalization.
-- **Sync** (UI action, `POST /api/sync`, `main.py sync`): `source-to-anki`, `anki-to-source`,
-  canonicalize all files (load + write), then validate. Shows the validation result.
-  **Import Anki edits** = `anki-to-source` + canonicalize. The server reloads by itself.
+- **Sync** (UI action, `POST /api/sync`, `main.py sync`): canonicalize all files (load + write; a
+  new row gets a GUID), write `build/Ultimate_History/` for CrowdAnki, then validate. Shows the
+  validation result. **Import Anki edits** = `anki-to-source` + canonicalize. The server reloads by itself.
 - The CLI (`main.py`) never writes data files while the server runs, except `sync`,
   `anki-to-source` and `validate --auto-fix`. The server sees their changes and reloads.
   A write that races one of them can be lost; this is accepted (single user, rare).
@@ -111,13 +111,13 @@ Rejected:
   | Layer | Modules | May import |
   |---|---|---|
   | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset`, `cards` | domain, stdlib without I/O, `pydantic` |
-  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `sync` (subprocess) and `publish` (git), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
+  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `crowdanki` (writes the deck), `sync` (subprocess) and `publish` (git), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
   | composition root | `app` | everything |
 
   The domain does no I/O and reads no clock, randomness or environment. The codec
   converts `bytes ↔ Dataset`; the store reads and writes the files. The GUID generator
   is passed in by `app`. No interfaces ("ports") for adapters with one implementation.
-- **brain-brew runs as a subprocess** (`brainbrew run recipes/…`), only during Sync.
+- **brain-brew runs as a subprocess** (`brainbrew run recipes/…`), only for "Import Anki edits".
   brain-brew's `main()` uses argparse, a singleton `FileManager` and sets global logging to
   DEBUG. Calling it as a library in a long-running server risks stale singleton state and
   noisy logs. Exception: `brain_brew.utils.generate_anki_guid` is a pure function (stdlib
@@ -307,7 +307,7 @@ GET    /api/validate                     full validation report
 GET    /api/tags                         vocabulary + usage counts
 POST   /api/query                        {sql}, read-only, local mode only
 GET    /api/status                       revision, files valid / errors, last sync result
-POST   /api/sync                         brain-brew + canonicalize + validate → report
+POST   /api/sync                         canonicalize + write build/ + validate → report
 POST   /api/import-anki                  anki-to-source + canonicalize
 GET    /api/events                       SSE: {"revision": n} after any write or reload
 GET    /media/{file}                     from src/media/
@@ -524,7 +524,8 @@ Test behavior through public entry points; tests must not break on an internal r
   files block writes, pictures, `important` limit and split, Host/Origin checks, read-only SQL.
 - **Unit (rare):** parsers only — dates, references, codec details.
 - **Golden:** load + write of the real `src/data/` is byte-identical.
-- **Sync:** runs real brain-brew on a temp copy; files canonical and valid afterwards.
+- **Sync:** on a temp copy; files canonical and valid afterwards, the deck equal to the one that
+  brain-brew writes (until brain-brew goes, ADR 005).
 - **Invariant tests that enumerate:** every non-GET route refuses a foreign `Origin`;
   every changeset op has an `inverse` test.
 - **Architecture test:** the layer table of §4, as import rules with a reason in each

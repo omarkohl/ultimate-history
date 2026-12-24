@@ -38,11 +38,6 @@ def run(cmd: str) -> None:
         sys.exit(result.returncode)
 
 
-def source_to_anki() -> None:
-    """Export source files to Anki."""
-    run("uv run brainbrew run recipes/source_to_anki.yaml")
-
-
 def anki_to_source() -> None:
     """Import Anki changes back to source."""
     run("uv run brainbrew run recipes/anki_to_source.yaml")
@@ -93,7 +88,7 @@ def bump_version() -> None:
 
 
 def sync() -> None:
-    """Export to Anki, import back, canonicalize and validate."""
+    """Write the Anki deck to build/ and validate the data."""
     sys.exit(sync_command(create_store(Path(__file__).resolve().parent)))
 
 
@@ -101,8 +96,8 @@ def main() -> None:
     if len(sys.argv) < 2:
         print("Usage: python main.py <command>")
         print("\nAvailable commands:")
-        print("  sync                Export to Anki, import back, and validate")
-        print("  source-to-anki      Export source files to Anki")
+        print("  sync                Write the Anki deck to build/ and validate")
+        print("  source-to-anki      The same as sync")
         print("  anki-to-source      Import Anki changes back to source")
         print("  validate            Validate references in CSV files")
         print("                      Use --auto-fix to automatically apply fixes")
@@ -125,7 +120,7 @@ def main() -> None:
     command = sys.argv[1]
     commands = {
         "sync": sync,
-        "source-to-anki": source_to_anki,
+        "source-to-anki": sync,
         "anki-to-source": anki_to_source,
         "validate": validate,
         "serve": serve,

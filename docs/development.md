@@ -4,7 +4,9 @@ This guide covers the technical details for developing and maintaining the Ultim
 
 ## Architecture
 
-This project uses [brain-brew](https://github.com/ohare93/brain-brew) to bidirectionally convert between CrowdAnki JSON format and CSV files.
+The app writes the deck in the CrowdAnki format (`uh/crowdanki.py`). [brain-brew](https://github.com/ohare93/brain-brew)
+still imports edits made in Anki; it goes with the next steps of
+[ADR 005](adr/005-json-files-drafts-and-feedback.md).
 
 - `build/` - CrowdAnki files (generated, do not edit manually)
 - `src/data/` - CSV source files (edit these)
@@ -13,11 +15,10 @@ This project uses [brain-brew](https://github.com/ohare93/brain-brew) to bidirec
 ## Common Development Tasks
 
 ```bash
-# Most common workflow: export to Anki, import back, canonicalize, validate
+# Most common workflow: canonicalize the CSV files, write the deck to build/, validate
 uv run main.py sync
 
-# Import/export between source files (CSV) and Anki (CrowdAnki JSON format)
-uv run main.py source-to-anki
+# Import edits made in Anki from build/ (CrowdAnki JSON format) into the CSV files
 uv run main.py anki-to-source
 
 # Verify and fix data
@@ -34,8 +35,8 @@ uv run main.py serve --port 8766 # or UH_PORT=8766, one server per checkout
 ```
 
 The API schema is at `/openapi.json` (every changeset op has an example); `/docs` shows it.
-`POST /api/sync` and `POST /api/import-anki` run brain-brew under the store lock, like
-`main.py sync`; the answer lists the validation errors.
+`POST /api/sync` writes the deck like `main.py sync`, and `POST /api/import-anki` runs brain-brew;
+the answer lists the validation errors.
 Every change is validated and written to the CSV files at once (design section 3). Review
 with `jj diff`. The server only accepts requests with a local `Host`, and write requests with
 no `Origin` or its own. Bodies over 1 MB (uploads over 10 MB) are refused.
