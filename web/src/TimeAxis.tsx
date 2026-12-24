@@ -155,7 +155,7 @@ interface PeriodBarProps {
   axis: Axis;
   top: number;
   on: boolean;
-  onPeriod: (period: Period | null) => void;
+  onPick: (period: NamedPeriod) => void;
 }
 
 const PeriodBar = memo(function PeriodBar({
@@ -163,7 +163,7 @@ const PeriodBar = memo(function PeriodBar({
   axis,
   top,
   on,
-  onPeriod,
+  onPick,
 }: PeriodBarProps) {
   return (
     <button
@@ -173,13 +173,13 @@ const PeriodBar = memo(function PeriodBar({
       style={placed(axis.position(period.from), axis.position(period.to), top)}
       title={[
         `${periodLabel(period)}, ${period.region}`,
-        period.description,
+        period.summary,
         "Click to show only this period",
       ]
         .filter(Boolean)
         .join("\n")}
       onClick={() => {
-        onPeriod(on ? null : period);
+        onPick(period);
       }}
     >
       <span className="tl-label">{period.name}</span>
@@ -391,6 +391,8 @@ interface Props {
   onOpen: (guid: string) => void;
   period: Period | null;
   onPeriod: (period: Period | null) => void;
+  /** A click on the bar of a named period. */
+  onPick: (period: NamedPeriod) => void;
 }
 
 export function TimeAxis({
@@ -411,6 +413,7 @@ export function TimeAxis({
   onOpen,
   period,
   onPeriod,
+  onPick,
 }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
   const anchor = useRef<{ year: number; x: number } | null>(null);
@@ -455,7 +458,7 @@ export function TimeAxis({
     let row = 0;
     let top = HEADER;
     const eras = visiblePeriods(periods, axis, packedFor).map((period) => ({
-      guid: period.name,
+      guid: period.guid,
       period,
       start: period.from,
       end: period.to,
@@ -560,6 +563,11 @@ export function TimeAxis({
     const width = scroller.current?.clientWidth ?? 0;
     const years = Math.max(now - year, MIN_JUMP_YEARS);
     moveTo(width / years, year, width / 2);
+  };
+
+  const pickPeriod = (picked: NamedPeriod) => {
+    jumped.current = true;
+    onPick(picked);
   };
 
   const fitAll = () => {
@@ -960,12 +968,12 @@ export function TimeAxis({
           )}
           {layout.periods.map(({ period: p, top }) => (
             <PeriodBar
-              key={p.name}
+              key={p.guid}
               period={p}
               axis={axis}
               top={top}
               on={p.name === period?.name}
-              onPeriod={onPeriod}
+              onPick={pickPeriod}
             />
           ))}
           {layout.dots.map(({ dot, type, top }) => (

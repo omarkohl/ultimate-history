@@ -28,9 +28,12 @@
       note_model: Ultimate History | QA
     - file: src/data/cloze.csv
       note_model: Ultimate History | Cloze
+    - file: src/data/period.csv
+      note_model: Ultimate History | Period
     note_model_mappings:
     - note_models:
       - Ultimate History | Person
       - Ultimate History | Event
       - Ultimate History | QA
       - Ultimate History | Cloze
+      - Ultimate History | Period

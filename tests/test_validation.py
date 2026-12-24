@@ -2,10 +2,17 @@ from dataclasses import replace
 
 import pytest
 
-from tests.factories import PERIOD, REGION, cloze, dataset, event, person, qa
+from tests.factories import PERIOD, REGION, cloze, dataset, event, period, person, qa
 from uh.codec import decode, encode
-from uh.model import Dataset, Note, Period, Relation
-from uh.validation import Error, autofix, check_files, periods_of, validate
+from uh.model import Dataset, Note, Relation
+from uh.validation import (
+    Error,
+    autofix,
+    check_files,
+    period_mismatches,
+    periods_of,
+    validate,
+)
 
 
 def codes(errors: list[Error]) -> set[str]:
@@ -338,28 +345,38 @@ def tags_of(periods: str | None) -> set[str] | None:
     return None if periods is None else {f"UH::Period::{p}" for p in periods.split()}
 
 
-ERA = Period("Test Era", "c. 3,000 BCE", "500", REGION, "", "https://example.org")
-
-
 @pytest.mark.parametrize(
     ("change", "code"),
     [
         ({}, None),
-        ({"end": ""}, None),
-        ({"name": ""}, "missing_name"),
-        ({"start": ""}, "missing_date"),
-        ({"end": "soon"}, "invalid_date"),
-        ({"end": "4000 BCE"}, "end_before_start"),
-        ({"region": "UH::Region::Atlantis"}, "unknown_tag"),
-        ({"region": PERIOD}, "unknown_tag"),
-        ({"source": ""}, "missing_source"),
+        ({"date_end": ""}, None),
+        ({"name": "", "summary": "x"}, "missing_name"),
+        ({"date_start": ""}, "missing_date"),
+        ({"date_end": "soon"}, "invalid_date"),
+        ({"date_end": "1600"}, "end_before_start"),
+        ({"source_license": ""}, "missing_source"),
     ],
 )
-def test_rules_of_named_periods(change: dict[str, str], code: str | None) -> None:
-    ds = replace(dataset(), periods=(replace(ERA, **change),))
+def test_rules_of_periods(change: dict[str, str], code: str | None) -> None:
+    ds = dataset(period("t1", **{"name": "Test Era", **change}))
     assert codes(validate(ds, [])) == ({code} if code else set())
 
 
+def test_a_period_needs_a_region_and_no_period_tag() -> None:
+    ds = dataset(replace(period("t1", "Test Era"), tags=()))
+    assert codes(validate(ds, [])) == {"missing_region_tag"}
+    assert period_mismatches(dataset(period("t1", "Test Era"))) == []
+
+
 def test_a_period_is_listed_once() -> None:
-    ds = replace(dataset(), periods=(ERA, replace(ERA, start="100")))
+    ds = dataset(period("t1", "Test Era"), period("t2", "Test Era", summary="other"))
     assert codes(validate(ds, [])) == {"duplicate_value"}
+
+
+def test_a_period_is_not_a_relation_target() -> None:
+    ds = dataset(
+        event("e1", "Test Event A"),
+        period("t1", "Test Era"),
+        relations=(Relation("e1", "t1", "x", False),),
+    )
+    assert codes(validate(ds, [])) == {"bad_target_type"}

@@ -13,7 +13,7 @@ def test_every_used_tag_is_in_the_vocabulary() -> None:
     vocabulary = {row["name"] for row in read_rows("tags.csv")}
     used = {
         tag
-        for name in ("person.csv", "event.csv", "qa.csv", "cloze.csv")
+        for name in ("person.csv", "event.csv", "qa.csv", "cloze.csv", "period.csv")
         for row in read_rows(name)
         for tag in row["tags"].split(", ")
         if tag

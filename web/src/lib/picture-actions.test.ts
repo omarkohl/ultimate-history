@@ -37,7 +37,6 @@ function setup() {
         notes: [current],
         relations: [],
         tags: [],
-        periods: [],
       } satisfies Snapshot),
     subscribe: () => () => undefined,
     postChangeset: () => {

@@ -16,7 +16,7 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
-from tests.factories import ERA, PERIOD, REGION, dataset, event, make_repo, person
+from tests.factories import PERIOD, REGION, dataset, event, make_repo, person
 from uh.api import event_stream
 from uh.app import ServeConfig, create_app, create_store, parse_serve_args
 from uh.changeset import Changeset, Op
@@ -73,26 +73,30 @@ def test_snapshot_has_everything_an_etag_and_revalidates(client: TestClient) -> 
     assert client.get("/api/snapshot").headers["etag"] != etag
 
 
-def test_snapshot_has_the_named_periods(tmp_path: Path) -> None:
-    repo = make_repo(tmp_path, replace(dataset(), periods=(ERA,)))
-    assert client_for(repo).get("/api/snapshot").json()["periods"] == [
-        {
-            "name": "Test Era",
-            "start": "1700",
-            "end": "1900",
-            "region": REGION,
-            "description": "a test",
-            "source": "https://example.org",
-        }
-    ]
-
-
-def test_an_edit_keeps_the_named_periods(tmp_path: Path) -> None:
-    repo = make_repo(tmp_path, replace(dataset(), periods=(ERA,)))
+def test_a_period_is_created_and_edited_like_other_notes(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
     client = client_for(repo)
-    assert client.post("/api/notes", json=create_body()).status_code == 200
-    assert len(client.get("/api/snapshot").json()["periods"]) == 1
-    assert "Test Era" in (repo / "src/data/period.csv").read_text(encoding="utf-8")
+    body = {
+        "type": "period",
+        "fields": {
+            "name": "Test Era",
+            "summary": "a test",
+            "date_start": "1700",
+            "source_license": "https://example.org",
+        },
+        "tags": [REGION],
+    }
+    created = client.post("/api/notes", json=body)
+    assert created.status_code == 200, created.text
+    [era] = [
+        n for n in client.get("/api/snapshot").json()["notes"] if n["type"] == "period"
+    ]
+    assert (era["name"], era["date_end"]) == ("Test Era", "")
+    assert '"Test Era","a test","1700"' in (repo / "src/data/period.csv").read_text(
+        encoding="utf-8"
+    )
+    hits = client.get("/api/notes", params={"type": "period"}).json()
+    assert [h["title"] for h in hits] == ["Test Era"]
 
 
 def test_search_filters_and_note_detail_with_incoming_relations(

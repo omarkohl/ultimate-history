@@ -1015,7 +1015,8 @@
               "person",
               "event",
               "qa",
-              "cloze"
+              "cloze",
+              "period"
             ],
             "title": "Type"
           },
@@ -1102,7 +1103,8 @@
               "person",
               "event",
               "qa",
-              "cloze"
+              "cloze",
+              "period"
             ],
             "title": "Type"
           },
@@ -1409,7 +1411,8 @@
               "person",
               "event",
               "qa",
-              "cloze"
+              "cloze",
+              "period"
             ],
             "title": "Type"
           },
@@ -1527,7 +1530,8 @@
               "person",
               "event",
               "qa",
-              "cloze"
+              "cloze",
+              "period"
             ],
             "title": "Type"
           },
@@ -1576,7 +1580,8 @@
               "person",
               "event",
               "qa",
-              "cloze"
+              "cloze",
+              "period"
             ],
             "title": "Type"
           },
@@ -1744,44 +1749,6 @@
             "version": "0123456789abcdef"
           }
         ]
-      },
-      "PeriodOut": {
-        "properties": {
-          "name": {
-            "type": "string",
-            "title": "Name"
-          },
-          "start": {
-            "type": "string",
-            "title": "Start"
-          },
-          "end": {
-            "type": "string",
-            "title": "End"
-          },
-          "region": {
-            "type": "string",
-            "title": "Region"
-          },
-          "description": {
-            "type": "string",
-            "title": "Description"
-          },
-          "source": {
-            "type": "string",
-            "title": "Source"
-          }
-        },
-        "type": "object",
-        "required": [
-          "name",
-          "start",
-          "end",
-          "region",
-          "description",
-          "source"
-        ],
-        "title": "PeriodOut"
       },
       "PeriodTagsOut": {
         "properties": {
@@ -2222,13 +2189,6 @@
             },
             "type": "array",
             "title": "Tags"
-          },
-          "periods": {
-            "items": {
-              "$ref": "#/components/schemas/PeriodOut"
-            },
-            "type": "array",
-            "title": "Periods"
           }
         },
         "type": "object",
@@ -2237,8 +2197,7 @@
           "revision",
           "notes",
           "relations",
-          "tags",
-          "periods"
+          "tags"
         ],
         "title": "SnapshotOut"
       },

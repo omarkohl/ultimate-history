@@ -342,8 +342,10 @@ describe("visiblePeriods", () => {
     name,
     from,
     to,
+    guid: name,
+    id: name,
     region: "",
-    description: "",
+    summary: "",
   });
   const periods = [
     span("Hadean", FIRST, -4_031_000_000),

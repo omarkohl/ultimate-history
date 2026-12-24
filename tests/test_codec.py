@@ -3,8 +3,9 @@ from pathlib import Path
 
 import pytest
 
+from tests.factories import period
 from uh.codec import LoadErrors, decode, encode
-from uh.model import Dataset, Note, Period, Relation, Tag, guid_of, note_id
+from uh.model import Dataset, Note, Relation, Tag, guid_of, note_id
 
 DATA = Path(__file__).resolve().parent.parent / "src" / "data"
 FILES = (
@@ -367,13 +368,16 @@ def test_outdated_one_way_marks_are_dropped() -> None:
     assert not any(r.one_way for r in decoded(answered).relations)
 
 
-def test_periods_have_their_own_file_sorted_by_name() -> None:
-    late = Period("Test Era B", "500", "", "UH::Region::Europe", "later", "url b")
-    early = Period("test era a", "c. 3,000 BCE", "500", "UH::Region::Asia", "", "url")
-    files = encode(Dataset(periods=(late, early)))
-    assert files["period.csv"].decode().splitlines() == [
-        '"name","start","end","region","description","source"',
-        '"test era a","c. 3,000 BCE","500","UH::Region::Asia","","url"',
-        '"Test Era B","500","","UH::Region::Europe","later","url b"',
-    ]
-    assert decoded(files).periods == (early, late)
+def test_a_period_is_a_note_with_relations() -> None:
+    ds = Dataset(
+        notes=(period("t1", "Test Era", date_end=""), event("e1", "Test Event A")),
+        relations=(Relation("t1", "e1", "x", True),),
+    )
+    files = encode(ds)
+    header, row = files["period.csv"].decode().splitlines()
+    assert header.startswith('"guid","name","summary","start date","end date",')
+    assert "personal related" not in header
+    assert row.startswith('"t1","Test Era","sum Test Era","1700","",')
+    assert "Test Event A (1810): x" in row
+    assert set(decoded(files).notes) == set(ds.notes)
+    assert decoded(files).relations == ds.relations

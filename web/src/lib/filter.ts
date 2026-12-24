@@ -20,13 +20,20 @@ export const NO_FILTER: NoteFilter = {
   gap: null,
 };
 
-export const NOTE_TYPES: NoteType[] = ["person", "event", "qa", "cloze"];
+export const NOTE_TYPES: NoteType[] = [
+  "person",
+  "event",
+  "qa",
+  "cloze",
+  "period",
+];
 
 export const TYPE_LABELS: Record<NoteType, string> = {
   person: "Persons",
   event: "Events",
   qa: "QA",
   cloze: "Cloze",
+  period: "Periods",
 };
 
 export const isFiltered = (f: NoteFilter) =>
@@ -58,7 +65,8 @@ export function filterContext(
     const end = yearOf(n.date_end);
     const first = start ?? end;
     if (first !== null) {
-      spans.set(n.guid, [{ start: first, end }]);
+      const last = n.type === "period" ? (end ?? Infinity) : end;
+      spans.set(n.guid, [{ start: first, end: last }]);
     }
   }
   const cards = new Set(notes.filter((n) => isCard(n.type)).map((n) => n.guid));
@@ -109,7 +117,7 @@ export function countTypes(
   filter: NoteFilter,
   context: FilterContext,
 ): Record<NoteType, number> {
-  const counts = { person: 0, event: 0, qa: 0, cloze: 0 };
+  const counts = { person: 0, event: 0, qa: 0, cloze: 0, period: 0 };
   for (const n of filterNotes(notes, { ...filter, types: [] }, context)) {
     counts[n.type] += 1;
   }

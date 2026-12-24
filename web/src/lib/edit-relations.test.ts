@@ -92,7 +92,6 @@ function server(initial: Relation[] = [], limit = 5) {
         notes,
         relations,
         tags: [],
-        periods: [],
       } satisfies Snapshot),
     subscribe: () => () => undefined,
     postChangeset: async (cs: Changeset) => {

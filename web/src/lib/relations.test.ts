@@ -110,11 +110,14 @@ describe("relationGroups", () => {
       ...notes,
       note("q", { type: "qa" }),
       note("c", { type: "cloze" }),
+      note("t", { type: "period" }),
     ];
     expect(
-      view([rel("c", "s"), rel("e1", "s"), rel("q", "s")], all).incoming,
+      view([rel("t", "s"), rel("c", "s"), rel("e1", "s"), rel("q", "s")], all)
+        .incoming,
     ).toEqual([
       ["event", ["e1"]],
+      ["period", ["t"]],
       ["card", ["c", "q"]],
     ]);
   });
@@ -225,6 +228,7 @@ describe("canHaveReverse", () => {
     expect(canHaveReverse("event")).toBe(true);
     expect(canHaveReverse("qa")).toBe(false);
     expect(canHaveReverse("cloze")).toBe(false);
+    expect(canHaveReverse("period")).toBe(false);
   });
 });
 

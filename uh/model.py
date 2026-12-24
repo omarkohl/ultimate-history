@@ -7,7 +7,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Literal
 
-NoteType = Literal["person", "event", "qa", "cloze"]
+NoteType = Literal["person", "event", "qa", "cloze", "period"]
 MAX_IMPORTANT = 5
 
 
@@ -46,23 +46,10 @@ class Tag:
 
 
 @dataclass(frozen=True)
-class Period:
-    """A named part of history; not a note, so not on an Anki card."""
-
-    name: str
-    start: str
-    end: str
-    region: str
-    description: str
-    source: str
-
-
-@dataclass(frozen=True)
 class Dataset:
     notes: tuple[Note, ...] = ()
     relations: tuple[Relation, ...] = ()
     tags: tuple[Tag, ...] = ()
-    periods: tuple[Period, ...] = ()
     _by_guid: dict[str, Note] = field(init=False, repr=False, compare=False, hash=False)
     _outgoing: dict[str, list[Relation]] = field(
         init=False, repr=False, compare=False, hash=False

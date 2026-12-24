@@ -4,6 +4,7 @@
     - src/data/event.csv
     - src/data/qa.csv
     - src/data/cloze.csv
+    - src/data/period.csv
     columns:
     - guid
 - build_parts:
@@ -19,6 +20,9 @@
   - note_models_from_yaml_part:
       part_id: Ultimate History | Cloze
       file: src/note_models/cloze/cloze.yaml
+  - note_models_from_yaml_part:
+      part_id: Ultimate History | Period
+      file: src/note_models/period/period.yaml
   - headers_from_yaml_part:
       - part_id: deck_headers
         file: src/headers/header1.yaml
@@ -36,12 +40,15 @@
         note_model: Ultimate History | QA
       - file: src/data/cloze.csv
         note_model: Ultimate History | Cloze
+      - file: src/data/period.csv
+        note_model: Ultimate History | Period
       note_model_mappings:
       - note_models:
         - Ultimate History | Person
         - Ultimate History | Event
         - Ultimate History | QA
         - Ultimate History | Cloze
+        - Ultimate History | Period
   - media_group_from_folder:
       part_id: deck_media
       source: src/media/
@@ -56,6 +63,7 @@
       - part_id: Ultimate History | Event
       - part_id: Ultimate History | QA
       - part_id: Ultimate History | Cloze
+      - part_id: Ultimate History | Period
     headers: deck_headers
     media:
       parts:

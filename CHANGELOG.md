@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Japan: Battle of Sekigahara, Tokugawa Ieyasu
 - 11 questions and 9 cloze cards that connect existing notes: causes, sequences and differences, from the first hominins to World War II
 - Events can have a picture, on the backs of their cards. The event note type has a new field `Picture`, so Anki asks for one full sync after the update
+- 23 periods of history and prehistory, from the Hadean to the Cold War, with cards for their dates and meaning (new note type)
 
 ### Changed
 - Each relation is important or not; the important ones are on the cards
@@ -32,7 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Specific region tags and theme tags for 143 notes
 
 ### Development
-- Named periods from the Hadean to the Cold War (`src/data/period.csv`), as time filters and bars on the timeline of the web app
+- Periods are also time filters and bars on the timeline of the web app
 - Log scale on the timeline: all time since the formation of the Earth
 - The normal scale of the timeline is true to length; a strip with all time leads to any year
 - Cloze notes: buttons to hide a part, a check of the format before saving, and lists in the text editor

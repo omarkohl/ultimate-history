@@ -32,7 +32,7 @@ export function findGaps(notes: Note[], relations: Relation[]): Gaps {
     const into = incoming.get(n.guid) ?? [];
     const targets = new Set(out.map((r) => r.target_guid));
     const found = new Set<GapKind>();
-    if (out.length + into.length === 0) {
+    if (n.type !== "period" && out.length + into.length === 0) {
       found.add("no-relations");
     }
     if (

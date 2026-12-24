@@ -1,0 +1,59 @@
+{{#Summary}}
+<div class="value value--top">?</div>
+
+<hr>
+
+<div class="type">Period of history | Name</div>
+<div class="value"><b>Summary:</b> {{Summary}}</div>
+{{/Summary}}
+
+--
+
+<div class="value value--top">{{Name}}</div>
+
+<hr>
+
+<div class="type">Period of history | Name</div>
+{{#Summary}}
+<div class="value"><b>Summary:</b> {{Summary}}</div>
+{{/Summary}}
+{{#Start Date}}
+<div class="value"><b>When:</b> {{Start Date}} - {{#End Date}}{{End Date}}{{/End Date}}{{^End Date}}today{{/End Date}}</div>
+{{/Start Date}}
+{{#Related Person 1}}
+<div class="value">
+  <b>Related people:</b>
+  <ul>
+    {{#Related Person 1}}<li>{{Related Person 1}}</li>{{/Related Person 1}}
+    {{#Related Person 2}}<li>{{Related Person 2}}</li>{{/Related Person 2}}
+    {{#Related Person 3}}<li>{{Related Person 3}}</li>{{/Related Person 3}}
+    {{#Related Person 4}}<li>{{Related Person 4}}</li>{{/Related Person 4}}
+    {{#Related Person 5}}<li>{{Related Person 5}}</li>{{/Related Person 5}}
+  </ul>
+</div>
+{{/Related Person 1}}
+{{#Related Event 1}}
+<div class="value">
+  <b>Related events:</b>
+  <ul>
+    {{#Related Event 1}}<li>{{Related Event 1}}</li>{{/Related Event 1}}
+    {{#Related Event 2}}<li>{{Related Event 2}}</li>{{/Related Event 2}}
+    {{#Related Event 3}}<li>{{Related Event 3}}</li>{{/Related Event 3}}
+    {{#Related Event 4}}<li>{{Related Event 4}}</li>{{/Related Event 4}}
+    {{#Related Event 5}}<li>{{Related Event 5}}</li>{{/Related Event 5}}
+  </ul>
+</div>
+{{/Related Event 1}}
+{{#Personal Notes}}
+<div class="info"><b>Personal Notes:</b> {{Personal Notes}}</div>
+{{/Personal Notes}}
+{{#Notes}}
+<div class="info"><b>Notes:</b> {{Notes}}</div>
+{{/Notes}}
+{{#Source & License}}
+<div class="info info--small">
+<b>Source & License:</b><br>
+{{Source & License}}
+</div>
+{{/Source & License}}
+<div class="info info--small"><b>Tags:</b> {{Tags}}</div>

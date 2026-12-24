@@ -20,7 +20,6 @@ from uh.codec import (
     EXTRA_FILE,
     KINDS,
     ONE_WAY_FILE,
-    PERIODS_FILE,
     TAGS_FILE,
     LoadErrors,
     decode,
@@ -36,7 +35,6 @@ DATA_FILES = (
     EXTRA_FILE,
     ONE_WAY_FILE,
     TAGS_FILE,
-    PERIODS_FILE,
 )
 
 

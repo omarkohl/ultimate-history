@@ -2,21 +2,19 @@ import csv
 import difflib
 import re
 from collections.abc import Sequence
-from dataclasses import asdict, dataclass, replace
+from dataclasses import dataclass, replace
 
 from uh.dates import short_date
-from uh.model import MAX_IMPORTANT, Dataset, Note, NoteType, Period, Relation, Tag
+from uh.model import MAX_IMPORTANT, Dataset, Note, NoteType, Relation, Tag
 from uh.references import Reference, format_reference, parse_reference
 
 EXTRA_FILE = "relation_extra.csv"
 ONE_WAY_FILE = "relation_one_way.csv"
 TAGS_FILE = "tags.csv"
-PERIODS_FILE = "period.csv"
 EXTRA_COLUMNS = ["source guid", "source", "target", "description"]
 ONE_WAY_COLUMNS = ["source guid", "source", "target guid", "target"]
 TAG_COLUMNS = ["name", "description"]
-PERIOD_COLUMNS = ["name", "start", "end", "region", "description", "source"]
-KINDS: tuple[NoteType, ...] = ("person", "event", "qa", "cloze")
+KINDS: tuple[NoteType, ...] = ("person", "event", "qa", "cloze", "period")
 
 _OWN_COLUMNS: dict[NoteType, dict[str, str]] = {
     "person": {
@@ -35,6 +33,12 @@ _OWN_COLUMNS: dict[NoteType, dict[str, str]] = {
     },
     "qa": {"question": "question", "answer": "answer"},
     "cloze": {"text": "text"},
+    "period": {
+        "name": "name",
+        "summary": "summary",
+        "start date": "date_start",
+        "end date": "date_end",
+    },
 }
 _IMG = re.compile(r'<img(?: alt="([^"]*)")? src="([^"]*)">')
 
@@ -170,13 +174,13 @@ def _snippet(note: Note) -> str:
 
 
 def source_label(note: Note) -> str:
-    return _label(note) if note.type in ("person", "event") else _snippet(note)
+    return _label(note) if note.name else _snippet(note)
 
 
 def decode(files: dict[str, bytes], repair: bool = False) -> Dataset | LoadErrors:
     errors: list[LoadError] = []
     names = {k: f"{k}.csv" for k in KINDS}
-    for name in (*names.values(), EXTRA_FILE, ONE_WAY_FILE, TAGS_FILE, PERIODS_FILE):
+    for name in (*names.values(), EXTRA_FILE, ONE_WAY_FILE, TAGS_FILE):
         if name not in files:
             errors.append(LoadError(name, 0, "", "missing_file", f"{name} is missing"))
     if errors:
@@ -294,15 +298,9 @@ def decode(files: dict[str, bytes], repair: bool = False) -> Dataset | LoadError
         Tag(r["name"], r["description"])
         for _, r in _read_rows(TAGS_FILE, files[TAGS_FILE], TAG_COLUMNS, errors)
     )
-    periods = tuple(
-        Period(**r)
-        for _, r in _read_rows(
-            PERIODS_FILE, files[PERIODS_FILE], PERIOD_COLUMNS, errors
-        )
-    )
     if errors:
         return LoadErrors(tuple(errors))
-    return Dataset(tuple(notes), tuple(relations), tags, periods)
+    return Dataset(tuple(notes), tuple(relations), tags)
 
 
 def _note_of(
@@ -456,8 +454,6 @@ def encode(dataset: Dataset) -> dict[str, bytes]:
     out[TAGS_FILE] = _write(
         TAG_COLUMNS, [{"name": t.name, "description": t.description} for t in tags]
     )
-    periods = sorted(dataset.periods, key=lambda p: (p.name.lower(), p.start))
-    out[PERIODS_FILE] = _write(PERIOD_COLUMNS, [asdict(p) for p in periods])
     return out
 
 

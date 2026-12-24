@@ -53,7 +53,7 @@ export interface SnapshotState {
 
 const LOST = "Lost connection to the server; retrying.";
 
-const NOTE_TYPES: NoteType[] = ["person", "event", "qa", "cloze"];
+const NOTE_TYPES: NoteType[] = ["person", "event", "qa", "cloze", "period"];
 
 function indexes(snapshot: Snapshot | null) {
   const notes = snapshot?.notes ?? [];

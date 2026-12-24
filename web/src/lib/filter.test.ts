@@ -38,6 +38,12 @@ const notes = [
     tags: ["UH::Region::Europe::UK"],
   }),
   makeNote("e", { type: "cloze", name: "", text: "x", date_start: "" }),
+  makeNote("p", {
+    type: "period",
+    name: "Era that goes on",
+    date_start: "1950",
+    date_end: "",
+  }),
 ];
 const context = filterContext(notes, [makeRelation("c", "b")]);
 
@@ -47,7 +53,7 @@ const found = (filter: Partial<NoteFilter>) =>
 
 describe("filterNotes", () => {
   it("keeps the order of the snapshot and takes any of the types", () => {
-    expect(found({})).toEqual(["a", "b", "c", "d", "e"]);
+    expect(found({})).toEqual(["a", "b", "c", "d", "e", "p"]);
     expect(found({ types: ["person"] })).toEqual(["a", "d"]);
     expect(found({ types: ["qa", "event"] })).toEqual(["b", "c"]);
   });
@@ -88,6 +94,10 @@ describe("filterNotes", () => {
     expect(found({ period: { from: 1822, to: 1900 } })).toEqual(["d"]);
   });
 
+  it("takes a period without an end as one that goes on", () => {
+    expect(found({ period: { from: 2000, to: 2001 } })).toEqual(["p"]);
+  });
+
   it("finds notes with one kind of data gap", () => {
     expect(found({ gap: "no-relations" })).toEqual(["a", "d", "e"]);
   });
@@ -112,6 +122,7 @@ describe("countTypes", () => {
       event: 1,
       qa: 1,
       cloze: 0,
+      period: 0,
     });
   });
 });

@@ -104,11 +104,11 @@ alternatives, each kind must match. The search field also suggests types, years 
 `lib/years.ts`), named periods and tags (`lib/suggest.ts`). While a filter hides notes, a line says how many, with one chip
 for each value. QA and cloze have no dates: they take the time of their related notes.
 
-Named periods ("Bronze Age", "Edo period", `lib/periods.ts`) are choices in the Time menu. Edit them by hand in
-`src/data/period.csv`; each needs a region tag and a source for its dates. They are not Anki notes.
+Named periods ("Bronze Age", "Edo period", `lib/periods.ts`) are choices in the Time menu. They are
+notes (type `period`, [ADR 004](adr/004-periods-are-notes.md)) that need a region tag and a source for the dates.
 
 They are also bars on the timeline, if they are not too short to see and not many screens long; a click
-filters. "Log scale" (`buildLogAxis`) shows all time since the formation of the Earth: each power of ten of
+filters and selects the period, so its card has the "Edit" button. "Log scale" (`buildLogAxis`) shows all time since the formation of the Earth: each power of ten of
 years ago has the same width. Notes that are too near to each other become a dot with a number
 (`clusterItems`); hover shows the names, a click zooms in. Each scale keeps its own place.
 

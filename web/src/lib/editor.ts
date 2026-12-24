@@ -11,6 +11,7 @@ const TYPE_FIELDS: Record<NoteType, string[]> = {
   event: ["name", "summary", "date_start", "date_end"],
   qa: ["question", "answer"],
   cloze: ["text"],
+  period: ["name", "summary", "date_start", "date_end"],
 };
 
 const COMMON_FIELDS = ["notes", "source_license"];

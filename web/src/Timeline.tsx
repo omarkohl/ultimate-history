@@ -3,7 +3,7 @@ import { TimeAxis, type TimeAxisHandle } from "./TimeAxis";
 import { TimelineCard } from "./TimelineCard";
 import type { Note, Relation } from "./lib/api";
 import { useStore } from "zustand";
-import { inPeriod } from "./lib/axis";
+import { formatPeriod, inPeriod } from "./lib/axis";
 import {
   filterNotes,
   isCard,
@@ -89,9 +89,14 @@ export function Timeline({
     [anyPeriod, period],
   );
   const shown = useMemo(() => new Set(items.map((i) => i.guid)), [items]);
+  const eras = useMemo(
+    () => periods.filter((p) => matching.has(p.guid)),
+    [periods, matching],
+  );
   const undated = timeline.undated.filter((n) => matching.has(n.guid));
 
   const active = selected?.guid ?? hovered;
+  const era = periods.find((p) => p.guid === selected?.guid);
   const placed = active === null ? undefined : byGuid.get(active);
   const activeItem =
     placed ??
@@ -99,7 +104,7 @@ export function Timeline({
       guid: selected.guid,
       id: selected.id,
       name: titleOf(selected),
-      dates: "",
+      dates: era ? formatPeriod(era) : "",
       text: plainText(
         selected.answer || selected.known_for || selected.summary,
       ),
@@ -137,7 +142,7 @@ export function Timeline({
   return (
     <section className="timeline" aria-label="Timeline">
       <div className="timeline-view">
-        {items.length === 0 && (
+        {items.length === 0 && eras.length === 0 && (
           <p className="timeline-empty">No note matches the filters.</p>
         )}
         <TimeAxis
@@ -146,7 +151,7 @@ export function Timeline({
           oldest={oldest}
           now={NEXT_YEAR}
           timeline={timeline}
-          periods={periods}
+          periods={eras}
           scaling={scaling}
           onScaling={setScaling}
           items={items}
@@ -160,6 +165,11 @@ export function Timeline({
           period={period}
           onPeriod={(next) => {
             setFilter({ ...filter, period: next });
+          }}
+          onPick={(p) => {
+            const on = p.name === period?.name;
+            setFilter({ ...filter, period: on ? null : p });
+            window.location.replace(viewHash(true, on ? null : p.id));
           }}
         />
         {undated.length > 0 && period === null && (
@@ -180,9 +190,11 @@ export function Timeline({
                 ? shown.has(placed.guid)
                   ? null
                   : "Hidden by the filters"
-                : selected && isCard(selected.type)
-                  ? "Shown at its related notes"
-                  : "Not on the timeline: no date"
+                : era
+                  ? null
+                  : selected && isCard(selected.type)
+                    ? "Shown at its related notes"
+                    : "Not on the timeline: no date"
             }
             gaps={curating ? context.gaps : null}
             pinned={selected !== null}

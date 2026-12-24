@@ -98,7 +98,7 @@ Bad:
 {"op": "create_note", "type": "person", "fields": {"name": "Karl Marx", "known_for": "...", "date_start": "1818", "date_end": "1883"}, "tags": []}
 ```
 
-Reason: no Region and Period tag (every card needs both).
+Reason: no Region and Period tag (every card needs both, except a period).
 
 Good:
 
@@ -118,7 +118,7 @@ The server writes the CSV files. Show the user the result with `jj diff`. Do not
 
 ## Tagging System
 
-**Every card needs at least one Region and one Period tag.** Theme tags are optional.
+**Every card needs at least one Region and one Period tag.** Exception: a period needs only a Region tag. Theme tags are optional.
 
 ### Region Tags (Hierarchical, 2 levels)
 
@@ -198,6 +198,15 @@ Give the most exact date that a reliable source supports, and never more. If sou
 - `date_start`/`date_end`: see Date Format above
 - `tags`, `notes`, `source_license`: Same as Person
 - `notes`: **Avoid duplicating information from `summary` or relationships**
+
+### Period (named span of time, `type`: `period`)
+- An event happened (actors, causes, results). A period is a name that historians give to a span of time ("Edo period"). In doubt, make an event
+- `name`: with the region if the dates hold only there ("Bronze Age (Near East)")
+- `summary`: what makes the period different, without its dates or name (used in isolation for quiz questions)
+- `date_start` required; an empty `date_end` means "until today"
+- `source_license`: required, for the dates and the summary
+- `notes`: conventions and other dates that historians use
+- Relations: only from the period to persons and events, never to a period
 
 ### Notes Field
 

@@ -9,7 +9,7 @@ from uh.model import Dataset
 SCHEMA = """
 CREATE TABLE note (
     guid TEXT PRIMARY KEY,
-    type TEXT CHECK (type IN ('person', 'event', 'qa', 'cloze')),
+    type TEXT CHECK (type IN ('person', 'event', 'qa', 'cloze', 'period')),
     name TEXT, known_for TEXT, summary TEXT,
     date_start TEXT, date_end TEXT,
     year_start INT, year_end INT,

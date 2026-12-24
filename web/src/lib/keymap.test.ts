@@ -28,6 +28,7 @@ describe("resolveKey", () => {
     ["2", "type-event"],
     ["3", "type-qa"],
     ["4", "type-cloze"],
+    ["5", "type-period"],
     ["/", "filter"],
     ["?", "help"],
     ["e", "edit"],
@@ -110,8 +111,9 @@ describe("helpRows", () => {
       description: "Jump to a note or run an action",
     });
     expect(rows).toContainEqual({
-      keys: "1-4",
-      description: "Show only a type, or all again (person, event, QA, cloze)",
+      keys: "1-5",
+      description:
+        "Show only a type, or all again (person, event, QA, cloze, period)",
     });
     expect(rows.every((r) => r.keys !== "" && r.description !== "")).toBe(true);
   });

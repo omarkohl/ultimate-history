@@ -4,7 +4,6 @@ from collections.abc import Collection, Sequence
 from dataclasses import dataclass, replace
 
 from uh.codec import (
-    PERIODS_FILE,
     LoadErrors,
     decode,
     encode,
@@ -24,6 +23,7 @@ _NAME_FIELDS: dict[NoteType, str] = {
     "person": "name",
     "event": "name",
     "qa": "question",
+    "period": "name",
 }
 _TEXT_FIELDS = (
     "name",
@@ -75,6 +75,8 @@ def _period(year: int) -> str:
 
 def periods_of(note: Note) -> set[str] | None:
     """The period tags that follow from the dates; None if the dates do not tell."""
+    if note.type == "period":
+        return None
     try:
         start, end = year_of(note.date_start), year_of(note.date_end)
     except ValueError:
@@ -130,7 +132,6 @@ def validate_data(dataset: Dataset) -> list[Error]:
     errors += _relation_errors(dataset)
     errors += _duplicate_errors(dataset)
     errors += _image_name_errors(dataset)
-    errors += _period_errors(dataset)
     return errors
 
 
@@ -161,7 +162,12 @@ def _note_errors(note: Note, vocabulary: set[str]) -> list[Error]:
         add("date_end", "end_before_start", "the end is before the start")
     if not any(t.startswith("UH::Region::") for t in note.tags):
         add("tags", "missing_region_tag", "at least one Region tag is required")
-    if not any(t.startswith("UH::Period::") for t in note.tags):
+    if note.type == "period":
+        if not note.date_start:
+            add("date_start", "missing_date", "a period needs a start")
+        if not note.source_license:
+            add("source_license", "missing_source", "a period needs a source")
+    elif not any(t.startswith("UH::Period::") for t in note.tags):
         add("tags", "missing_period_tag", "at least one Period tag is required")
     for tag in note.tags:
         if tag not in vocabulary:
@@ -219,7 +225,11 @@ def _relation_errors(dataset: Dataset) -> list[Error]:
 
 def _duplicate_errors(dataset: Dataset) -> list[Error]:
     out: list[Error] = []
-    checked = {"person": ("name", "known_for"), "event": ("name", "summary")}
+    checked = {
+        "person": ("name", "known_for"),
+        "event": ("name", "summary"),
+        "period": ("name", "summary"),
+    }
     for kind, fields in checked.items():
         for field in fields:
             seen: dict[str, list[str]] = defaultdict(list)
@@ -233,36 +243,6 @@ def _duplicate_errors(dataset: Dataset) -> list[Error]:
                         Error(g, field, "duplicate_value", f"{value!r} is used twice")
                         for g in guids
                     ]
-    return out
-
-
-def _period_errors(dataset: Dataset) -> list[Error]:
-    out: list[Error] = []
-    regions = {t.name for t in dataset.tags if t.name.startswith("UH::Region::")}
-    names: set[str] = set()
-    for period in dataset.periods:
-
-        def add(code: str, message: str, name: str = period.name) -> None:
-            out.append(Error("", PERIODS_FILE, code, f"{name!r}: {message}"))
-
-        if not period.name:
-            add("missing_name", "a period needs a name")
-        if period.name in names:
-            add("duplicate_value", "the name is used twice")
-        names.add(period.name)
-        try:
-            start, end = year_of(period.start), year_of(period.end)
-        except ValueError as e:
-            add("invalid_date", str(e))
-        else:
-            if start is None:
-                add("missing_date", "a period needs a start")
-            elif end is not None and is_before(period.end, period.start):
-                add("end_before_start", "the end is before the start")
-        if period.region not in regions:
-            add("unknown_tag", f"region {period.region!r} is not in tags.csv")
-        if not period.source:
-            add("missing_source", "a period needs a source for its dates")
     return out
 
 

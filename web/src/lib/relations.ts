@@ -4,13 +4,18 @@ import type { ApplyOutcome } from "./store";
 export const MAX_IMPORTANT = 5;
 const TARGET_TYPES: NoteType[] = ["person", "event"];
 
-type GroupType = "person" | "event" | "card";
+type GroupType = "person" | "event" | "period" | "card";
 
 export const GROUP_TITLES: Record<GroupType, string> = {
   person: "Persons",
   event: "Events",
+  period: "Periods",
   card: "Questions about this note",
 };
+
+/** Relations from notes that a person or event cannot relate back to. */
+export const isAbout = (g: RelationGroup) =>
+  g.type === "period" || g.type === "card";
 
 export interface RelationGroup {
   type: GroupType;
@@ -36,9 +41,11 @@ export function relationGroups(
   ): RelationGroup[] => {
     const typeOf = (r: Relation): GroupType => {
       const type = byGuid.get(other(r))?.type;
-      return type === "person" || type === "event" ? type : "card";
+      return type === "person" || type === "event" || type === "period"
+        ? type
+        : "card";
     };
-    return (["person", "event", "card"] as const).flatMap((type) => {
+    return (["person", "event", "period", "card"] as const).flatMap((type) => {
       const same = list.filter((r) => typeOf(r) === type);
       const important = same.filter((r) => r.important);
       const rest = same.filter((r) => !r.important);

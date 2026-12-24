@@ -1,7 +1,12 @@
 import { Html } from "./Html";
 import type { Note, Relation } from "./lib/api";
 import { editFields, fieldLabel, fieldValue } from "./lib/editor";
-import { relationGroups, reverseOf, type RelationGroup } from "./lib/relations";
+import {
+  isAbout,
+  relationGroups,
+  reverseOf,
+  type RelationGroup,
+} from "./lib/relations";
 import { RelationList } from "./RelationList";
 import { Way } from "./Way";
 import { noteHash } from "./lib/route";
@@ -34,8 +39,8 @@ export function NoteView({ note, relations, byGuid }: Props) {
       </Way>
     );
   };
-  const cards = groups.incoming.filter((g) => g.type === "card");
-  const others = groups.incoming.filter((g) => g.type !== "card");
+  const cards = groups.incoming.filter(isAbout);
+  const others = groups.incoming.filter((g) => !isAbout(g));
   const incoming = (g: RelationGroup) => (
     <RelationList key={g.type} group={g} incoming>
       {g.relations.map((r) => (

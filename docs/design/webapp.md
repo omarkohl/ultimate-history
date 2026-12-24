@@ -213,10 +213,9 @@ tag(name PRIMARY KEY, description) -- vocabulary, from src/data/tags.csv
   (`UH::Region::Europe` is in use). Descriptions come from `CONTRIBUTING.md` only.
   Validation, UI autocomplete and `/api/tags` use it. `CONTRIBUTING.md` links to the file.
   New tags still need a GitHub issue first.
-- **Named periods** are in `src/data/period.csv` (name, start, end, region, description, source), read-only
-  in the app. Reference data and not a note type: a period has no fixed dates outside one region and one
-  convention, so it is a poor flashcard, but a good filter. The region and the source make the convention
-  explicit. An empty end means "until now".
+- **Named periods** are notes of their own type, `src/data/period.csv`
+  ([ADR 004](../adr/004-periods-are-notes.md)). They need a region tag, a start and a source, but no Period
+  tag. An empty end means "until today".
 - Personal fields are not modelled. The codec writes them empty; the canonical check
   reports non-empty ones.
 - Round-trip rule: load then write must give byte-identical files for the current

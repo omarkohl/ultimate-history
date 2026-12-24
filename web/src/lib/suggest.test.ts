@@ -10,14 +10,13 @@ const groups = tagGroups([
 ]);
 const periods = namedPeriods(
   [
-    {
+    makeNote("era", {
+      type: "period",
       name: "Test Era",
-      start: "1700",
-      end: "1900",
-      region: "UH::Region::Asia",
-      description: "",
-      source: "",
-    },
+      date_start: "1700",
+      date_end: "1900",
+      tags: ["UH::Region::Asia"],
+    }),
   ],
   2020,
 );

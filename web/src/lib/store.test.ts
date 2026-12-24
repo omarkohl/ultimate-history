@@ -63,7 +63,6 @@ function snapshot(revision: number, over: Partial<Snapshot> = {}): Snapshot {
     notes: [note("a"), note("b", { type: "event" })],
     relations: [relation("a", "b")],
     tags: [],
-    periods: [],
     ...over,
   };
 }

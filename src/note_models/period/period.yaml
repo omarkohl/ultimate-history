@@ -1,0 +1,73 @@
+name: Ultimate History | Period
+id: 879581cf-784c-4859-9e66-58764021d51c
+css_file: src/note_models/period/style.css
+latex_pre: "\\documentclass[12pt]{article}\n\\special{papersize=3in,5in}\n\\usepackage[utf8]{inputenc}\n\
+  \\usepackage{amssymb,amsmath}\n\\pagestyle{empty}\n\\setlength{\\parindent}{0in}\n\
+  \\begin{document}\n"
+fields:
+- name: Name
+- name: Summary
+  font: Arial
+- name: Start Date
+  font: Arial
+- name: End Date
+  font: Arial
+- name: Related Person 1
+  font: Arial
+  font_size: 15
+- name: Related Person 2
+  font: Arial
+  font_size: 15
+- name: Related Person 3
+  font: Arial
+  font_size: 15
+- name: Related Person 4
+  font: Arial
+  font_size: 15
+- name: Related Person 5
+  font: Arial
+  font_size: 15
+- name: Related Event 1
+  font: Arimo
+  font_size: 15
+- name: Related Event 2
+  font: Arimo
+  font_size: 15
+- name: Related Event 3
+  font: Arimo
+  font_size: 15
+- name: Related Event 4
+  font: Arimo
+  font_size: 15
+- name: Related Event 5
+  font: Arimo
+  font_size: 15
+- name: Notes
+  font: Arial
+  font_size: 15
+- name: Personal Notes
+  font: Arial
+  font_size: 15
+- name: Source & License
+  font: Arial
+  font_size: 15
+templates:
+- name: Summary to Name
+  html_file: src/note_models/period/summary_to_name.html
+  browser_html_file: src/note_models/period/summary_to_name_browser.html
+- name: Name to Dates
+  html_file: src/note_models/period/name_to_dates.html
+  browser_html_file: src/note_models/period/name_to_dates_browser.html
+- name: Name to Summary
+  html_file: src/note_models/period/name_to_summary.html
+  browser_html_file: src/note_models/period/name_to_summary_browser.html
+required_fields_per_template:
+- - 0
+  - any
+  - - 1
+- - 1
+  - any
+  - - 0
+- - 2
+  - any
+  - - 0

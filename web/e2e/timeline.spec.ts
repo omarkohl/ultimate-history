@@ -197,6 +197,45 @@ test("the strip with all time leads to the oldest periods and back", async ({
   await expect(era).toBeInViewport();
 });
 
+test("a period can be selected on the timeline and edited", async ({
+  page,
+  request,
+}) => {
+  const created = await request.post("/api/notes", {
+    data: {
+      type: "period",
+      fields: {
+        name: "E2E Era",
+        summary: "An age of tests",
+        date_start: "1801",
+        date_end: "1899",
+        source_license: "https://example.org",
+      },
+      tags: ["UH::Region::Europe"],
+    },
+  });
+  expect(created.ok(), await created.text()).toBe(true);
+  await openApp(page);
+  await page.getByRole("link", { name: "Timeline" }).click();
+  await expect(axis(page)).toBeFocused();
+  const era = axis(page).getByRole("button", { name: "E2E Era" });
+  await era.click();
+  await expect(era).toHaveAttribute("aria-pressed", "true");
+  const card = page.getByRole("complementary", { name: "Selected note" });
+  await expect(card).toContainText("An age of tests");
+  await expect(era).toBeInViewport();
+  await card.getByRole("link", { name: "Edit", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "E2E Era", level: 2 }),
+  ).toBeVisible();
+  await page.keyboard.press("5");
+  await expect(
+    page.getByRole("list", { name: "Notes" }).getByRole("link", {
+      name: "E2E Era",
+    }),
+  ).toBeVisible();
+});
+
 test("a jump to a very old note changes the zoom", async ({ page }) => {
   await openThroughPalette(page, "Toumaï");
   await page.keyboard.press("v");

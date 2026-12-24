@@ -1,22 +1,25 @@
 import { describe, expect, it } from "vitest";
+import { makeNote } from "../../test/notes";
 import { namedPeriods, periodLabel } from "./periods";
 
-const raw = (name: string, start: string, end: string) => ({
-  name,
-  start,
-  end,
-  region: "UH::Region::Asia::West",
-  description: "a test",
-  source: "https://example.org",
-});
+const era = (name: string, date_start: string, date_end: string) =>
+  makeNote(name, {
+    type: "period",
+    name,
+    date_start,
+    date_end,
+    summary: "a <b>test</b>",
+    tags: ["UH::Theme::War", "UH::Region::Asia::West"],
+  });
 
 describe("namedPeriods", () => {
   const periods = namedPeriods(
     [
-      raw("Later", "c. 500", "1000"),
-      raw("Now", "1950", ""),
-      raw("Short", "3000 BCE", "2000 BCE"),
-      raw("Long", "3000 BCE", "500"),
+      era("Later", "c. 500", "1000"),
+      era("Now", "1950", ""),
+      era("Short", "3000 BCE", "2000 BCE"),
+      era("Long", "3000 BCE", "500"),
+      makeNote("a person", { date_start: "1900" }),
     ],
     2020,
   );
@@ -30,8 +33,9 @@ describe("namedPeriods", () => {
     ]);
   });
 
-  it("has a short name of the region", () => {
+  it("has a short name of the region and a plain summary", () => {
     expect(periods[0]?.region).toBe("Asia › West");
+    expect(periods[0]?.summary).toBe("a test");
   });
 });
 

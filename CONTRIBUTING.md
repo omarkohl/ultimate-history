@@ -14,6 +14,7 @@ Note that this guide refers exclusively to modifying the content of the cards, f
    - `event.csv` - Historical events
    - `qa.csv` - Question & answer cards
    - `cloze.csv` - Cloze deletion cards
+   - `period.csv` - Periods of history
 3. **Ignore the GUID column** - it will be auto-generated later by the project maintainers
 4. **Submit a pull request** ([GitHub guide](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request))
 

@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from uh.codec import encode
-from uh.model import Dataset, Note, Period, Relation, Tag
+from uh.model import Dataset, Note, Relation, Tag
 
 REGION = "UH::Region::Europe"
 PERIOD = "UH::Period::19th_Century"
@@ -32,11 +32,18 @@ def cloze(guid: str, text: str = "A {{c1::b}}") -> Note:
     return Note(guid=guid, type="cloze", text=text, tags=(PERIOD, REGION))
 
 
+def period(guid: str, name: str, **kw: str) -> Note:
+    fields = {
+        "summary": f"sum {name}",
+        "date_start": "1700",
+        "date_end": "1900",
+        "source_license": "https://example.org",
+    }
+    return Note(guid=guid, type="period", name=name, tags=(REGION,), **{**fields, **kw})
+
+
 def dataset(*notes: Note, relations: tuple[Relation, ...] = ()) -> Dataset:
     return Dataset(notes, relations, VOCABULARY)
-
-
-ERA = Period("Test Era", "1700", "1900", REGION, "a test", "https://example.org")
 
 
 def make_repo(tmp_path: Path, ds: Dataset | None = None) -> Path:

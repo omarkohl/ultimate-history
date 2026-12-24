@@ -231,7 +231,7 @@ describe("field table", () => {
         (m) => [m[1] ?? "", [...names(m[2] ?? ""), ...names(common)]] as const,
       ),
     );
-    expect(Object.keys(expected)).toHaveLength(4);
+    expect(Object.keys(expected)).toHaveLength(5);
     for (const [type, fields] of Object.entries(expected)) {
       expect(editFields(type as NoteType)).toEqual(fields);
     }

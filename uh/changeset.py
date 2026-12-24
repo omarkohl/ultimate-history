@@ -14,6 +14,7 @@ FIELDS: dict[NoteType, tuple[str, ...]] = {
     "event": ("name", "summary", "date_start", "date_end"),
     "qa": ("question", "answer"),
     "cloze": ("text",),
+    "period": ("name", "summary", "date_start", "date_end"),
 }
 
 

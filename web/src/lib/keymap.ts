@@ -9,6 +9,7 @@ export type Action =
   | "type-event"
   | "type-qa"
   | "type-cloze"
+  | "type-period"
   | "edit"
   | "save"
   | "cancel"
@@ -58,12 +59,14 @@ const BINDINGS: Binding[] = [
   {
     combos: ["1"],
     action: "type-person",
-    keys: "1-4",
-    description: "Show only a type, or all again (person, event, QA, cloze)",
+    keys: "1-5",
+    description:
+      "Show only a type, or all again (person, event, QA, cloze, period)",
   },
   { combos: ["2"], action: "type-event", keys: "", description: "" },
   { combos: ["3"], action: "type-qa", keys: "", description: "" },
   { combos: ["4"], action: "type-cloze", keys: "", description: "" },
+  { combos: ["5"], action: "type-period", keys: "", description: "" },
   {
     combos: ["e", "Enter"],
     action: "edit",
@@ -161,6 +164,7 @@ const TYPE_ACTIONS: Partial<Record<Action, NoteType>> = {
   "type-event": "event",
   "type-qa": "qa",
   "type-cloze": "cloze",
+  "type-period": "period",
 };
 
 export function actionNoteType(action: Action): NoteType | null {

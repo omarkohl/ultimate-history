@@ -16,6 +16,7 @@ import {
   MAX_IMPORTANT,
   canHaveReverse,
   choiceProblem,
+  isAbout,
   relationGroups,
   reverseOf,
   targetChoices,
@@ -178,8 +179,8 @@ export function Relations({
     .filter((key) => !placed.has(key))
     .flatMap(messagesOf);
 
-  const cards = groups.incoming.filter((g) => g.type === "card");
-  const others = groups.incoming.filter((g) => g.type !== "card");
+  const cards = groups.incoming.filter(isAbout);
+  const others = groups.incoming.filter((g) => !isAbout(g));
   const incoming = (g: RelationGroup) => (
     <RelationList key={g.type} group={g} incoming>
       {g.relations.map((r) => (

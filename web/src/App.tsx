@@ -65,6 +65,7 @@ const TIMELINE_ACTIONS = new Set<Action>([
   "type-event",
   "type-qa",
   "type-cloze",
+  "type-period",
 ]);
 
 const CLOSED_WIDTH = "2.4rem";
@@ -121,10 +122,7 @@ export function App() {
     () => filterContext(notes, relations),
     [notes, relations],
   );
-  const periods = useMemo(
-    () => namedPeriods(snapshot?.periods ?? [], THIS_YEAR),
-    [snapshot?.periods],
-  );
+  const periods = useMemo(() => namedPeriods(notes, THIS_YEAR), [notes]);
   const visible = useMemo(
     () => filterNotes(notes, filter, context),
     [notes, filter, context],

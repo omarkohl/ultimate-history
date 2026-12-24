@@ -1,33 +1,35 @@
-import type { Snapshot } from "./api";
+import type { Note } from "./api";
 import { formatPeriod, yearOf, type Period } from "./axis";
 import { tagLabel } from "./tags";
-
-type RawPeriod = Snapshot["periods"][number];
+import { plainText } from "./text";
 
 export interface NamedPeriod extends Period {
+  guid: string;
+  id: string;
   name: string;
   region: string;
-  description: string;
+  summary: string;
 }
 
 /** The periods by time; one without an end lasts until this year. */
-export function namedPeriods(
-  periods: RawPeriod[],
-  thisYear: number,
-): NamedPeriod[] {
-  return periods
-    .flatMap(({ name, start, end, region, description }) => {
-      const from = yearOf(start);
-      const last = yearOf(end) ?? thisYear;
+export function namedPeriods(notes: Note[], thisYear: number): NamedPeriod[] {
+  return notes
+    .filter((n) => n.type === "period")
+    .flatMap((n) => {
+      const from = yearOf(n.date_start);
+      const last = yearOf(n.date_end) ?? thisYear;
+      const region = n.tags.find((t) => t.startsWith("UH::Region::"));
       return from === null
         ? []
         : [
             {
-              name,
+              guid: n.guid,
+              id: n.id,
+              name: plainText(n.name),
               from: Math.floor(from),
               to: Math.floor(last) + 1,
-              region: tagLabel(region),
-              description,
+              region: region === undefined ? "" : tagLabel(region),
+              summary: plainText(n.summary),
             },
           ];
     })
