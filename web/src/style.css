@@ -1722,7 +1722,8 @@ main > .timeline {
 .tl-named.is-related {
   border: 2px solid var(--period-strong);
 }
-.tl-named[aria-pressed="true"] {
+.tl-named[aria-pressed="true"],
+.tl-named[aria-pressed="true"]:hover:not(:disabled) {
   color: var(--accent-text);
   background: var(--period-strong);
 }
