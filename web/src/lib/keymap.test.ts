@@ -38,6 +38,8 @@ describe("resolveKey", () => {
     ["a", "toggle-anki"],
     ["u", "undo"],
     ["v", "timeline"],
+    ["l", "toggle-list"],
+    ["h", "toggle-graph"],
     ["Escape", "cancel"],
   ])("plain %s is %s", (k, action) => {
     expect(resolveKey(key(k))).toBe(action);

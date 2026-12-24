@@ -36,10 +36,25 @@ describe("panels", () => {
     expect(store.getState().list).toBe(PANELS.list.initial);
   });
 
+  it("keeps a panel closed across reloads, with its width", () => {
+    const storage = memory();
+    const store = createPanelStore(storage);
+    expect(store.getState().closed).toEqual([]);
+    store.getState().resize("list", 500);
+    store.getState().toggle("list");
+    expect(createPanelStore(storage).getState().closed).toEqual(["list"]);
+    store.getState().toggle("graph");
+    store.getState().toggle("list");
+    const later = createPanelStore(storage).getState();
+    expect(later.closed).toEqual(["graph"]);
+    expect(later.list).toBe(500);
+  });
+
   it("ignores broken or blocked storage", () => {
-    for (const bad of ["{", "null", '{"graph":"x"}']) {
+    for (const bad of ["{", "null", '{"graph":"x","closed":"list"}']) {
       const store = createPanelStore(memory({ "uh-panels": bad }));
       expect(store.getState().graph).toBe(PANELS.graph.initial);
+      expect(store.getState().closed).toEqual([]);
     }
     const blocked = createPanelStore({
       getItem: () => {

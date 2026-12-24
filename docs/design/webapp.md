@@ -383,7 +383,7 @@ v1 features:
   listed only when they have no reverse, with the same actions.
 - Picture: drop a file, choose a file, or paste (`Ctrl+V`) an image on a person.
   The description of the current picture (alt text) is a field like the others. The editor reminds the user to fill `source & license`.
-- Neighborhood graph: click a node to navigate. The side panels are resizable.
+- Neighborhood graph: click a node to navigate. The side panels are resizable and can be closed.
 - Actions: Sync, Import Anki edits. Status bar shows file errors and the last validation
   result.
 - Errors are shown where they are caused (field, relation row, tags, picture, Sync button), never only at the
@@ -404,6 +404,7 @@ Keyboard (all actions reachable without mouse; `?` shows the list):
 | `a` | mark the focused relation as important |
 | `u` | undo last change (inverse changeset) |
 | `v` | switch between the timeline and the list |
+| `l` / `h` | hide or show the list / the graph |
 | `Ctrl+S` | sync |
 
 Speed budget: any keystroke action < 50 ms; edit round-trip < 200 ms on localhost.

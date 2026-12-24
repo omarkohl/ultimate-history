@@ -12,9 +12,14 @@ export const PANELS: Record<
 
 const KEY = "uh-panels";
 
-interface PanelState extends Record<Panel, number> {
+interface Saved extends Record<Panel, number> {
+  closed: Panel[];
+}
+
+interface PanelState extends Saved {
   resize: (panel: Panel, width: number) => void;
   reset: (panel: Panel) => void;
+  toggle: (panel: Panel) => void;
 }
 
 function clamp(panel: Panel, width: number): number {
@@ -22,8 +27,8 @@ function clamp(panel: Panel, width: number): number {
   return Math.round(Math.min(Math.max(width, min), max));
 }
 
-function read(storage: Pick<Storage, "getItem">): Record<Panel, number> {
-  let saved: Partial<Record<Panel, unknown>> = {};
+function read(storage: Pick<Storage, "getItem">): Saved {
+  let saved: Partial<Record<keyof Saved, unknown>> = {};
   try {
     const parsed: unknown = JSON.parse(storage.getItem(KEY) ?? "{}");
     saved = typeof parsed === "object" && parsed !== null ? parsed : {};
@@ -36,27 +41,43 @@ function read(storage: Pick<Storage, "getItem">): Record<Panel, number> {
       ? clamp(panel, value)
       : PANELS[panel].initial;
   };
-  return { list: width("list"), graph: width("graph") };
+  const closed: unknown[] = Array.isArray(saved.closed) ? saved.closed : [];
+  return {
+    list: width("list"),
+    graph: width("graph"),
+    closed: (["list", "graph"] as const).filter((p) => closed.includes(p)),
+  };
 }
 
 export function createPanelStore(
   storage: Pick<Storage, "getItem" | "setItem">,
 ): StoreApi<PanelState> {
   return createStore<PanelState>((set, get) => {
-    const resize = (panel: Panel, width: number) => {
-      set({ [panel]: clamp(panel, width) });
-      const { list, graph } = get();
+    const save = (change: Partial<Saved>) => {
+      set(change);
+      const { list, graph, closed } = get();
       try {
-        storage.setItem(KEY, JSON.stringify({ list, graph }));
+        storage.setItem(KEY, JSON.stringify({ list, graph, closed }));
       } catch {
-        // A blocked storage only loses the width at the next visit.
+        // A blocked storage only loses the layout at the next visit.
       }
+    };
+    const resize = (panel: Panel, width: number) => {
+      save({ [panel]: clamp(panel, width) });
     };
     return {
       ...read(storage),
       resize,
       reset: (panel) => {
         resize(panel, PANELS[panel].initial);
+      },
+      toggle: (panel) => {
+        const { closed } = get();
+        save({
+          closed: closed.includes(panel)
+            ? closed.filter((p) => p !== panel)
+            : [...closed, panel],
+        });
       },
     };
   });

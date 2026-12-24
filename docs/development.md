@@ -94,7 +94,8 @@ persons left, events and cards right, both by date. A star means important (on t
 An arrow in a circle on a neighbor is a one-way relation and shows its direction; the lines only connect.
 Point at a neighbor to read both descriptions, click to open it. Keys: `g`, arrows, `Enter`. The middle stays in view while long columns scroll.
 Drag the borders of the list and the graph to resize them (keys on the focused border: left, right,
-`Home`, `End`; `Enter` or a double-click resets). `lib/panels.ts` keeps the widths in the browser.
+`Home`, `End`; `Enter` or a double-click resets). `l` and `h`, or « and » in the corner, close and open them
+(`PanelToggle.tsx`). `lib/panels.ts` keeps the widths and what is closed in the browser.
 
 Filter (`FilterBar.tsx`, `lib/filter.ts`): one bar and one filter (`lib/view.ts`) for the list and the
 timeline. Criteria: text, types, years, tags, data gap ("To do", editors only). Values of one kind are

@@ -363,8 +363,8 @@ main {
   min-height: 0;
   display: grid;
   grid-template-columns:
-    min(var(--list), 30vw) 0 minmax(0, 1fr)
-    0 min(var(--graph), 55vw);
+    var(--list) 0 minmax(0, 1fr)
+    0 var(--graph);
 }
 main > * {
   min-height: 0;
@@ -409,6 +409,39 @@ main > [aria-label="List"] {
 .list-head button {
   padding: 0.1rem 0.6rem;
   white-space: nowrap;
+}
+
+.list-head .panel-toggle,
+.panel-toggle {
+  padding: 0 0.5rem;
+  color: var(--text-muted);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+main > aside > .panel-toggle:not(.is-closed) {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 2;
+}
+main > .is-closed,
+main > .is-closed .list-head {
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-bottom: 0;
+}
+.panel-toggle.is-closed {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: 100%;
+  padding: var(--space-3) 0;
+  font-weight: 600;
+  writing-mode: vertical-rl;
+  border-radius: 0;
 }
 
 /* Filters */
@@ -1679,6 +1712,16 @@ main > .timeline {
   main > aside {
     height: 26rem;
     border-bottom: 0;
+  }
+  main > .is-closed {
+    height: 2.4rem;
+  }
+  .panel-toggle.is-closed {
+    padding: 0 var(--space-3);
+    writing-mode: horizontal-tb;
+  }
+  main > .is-closed .panel-toggle > span:first-child {
+    transform: rotate(90deg);
   }
   main.timeline-main {
     height: 80dvh;

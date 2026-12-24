@@ -18,6 +18,8 @@ export type Action =
   | "toggle-anki"
   | "undo"
   | "timeline"
+  | "toggle-list"
+  | "toggle-graph"
   | "sync"
   | "help";
 
@@ -100,6 +102,18 @@ const BINDINGS: Binding[] = [
     action: "timeline",
     keys: "v",
     description: "Switch between the timeline and the list",
+  },
+  {
+    combos: ["l"],
+    action: "toggle-list",
+    keys: "l",
+    description: "Hide or show the list",
+  },
+  {
+    combos: ["h"],
+    action: "toggle-graph",
+    keys: "h",
+    description: "Hide or show the graph",
   },
   { combos: ["Ctrl+s"], action: "sync", keys: "Ctrl+S", description: "Sync" },
   { combos: ["?"], action: "help", keys: "?", description: "Show this help" },

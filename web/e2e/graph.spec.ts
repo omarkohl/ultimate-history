@@ -194,3 +194,32 @@ test("a relation without a reverse offers the same from both notes", async ({
     }),
   ).toHaveText("taught them");
 });
+
+test("the side panels close and open again, also on a narrow screen", async ({
+  page,
+  request,
+}) => {
+  await seedPerson(request, "E2E Panel Person");
+  await openThroughPalette(page, "E2E Panel Person");
+  const list = page.getByRole("list", { name: "Notes" });
+  const graph = page.getByRole("group", { name: "Neighborhood graph" });
+  const detail = page.getByRole("region", { name: "Detail" });
+  const width = async () => (await detail.boundingBox())?.width ?? 0;
+  const before = await width();
+
+  await page.getByRole("button", { name: "Hide the list" }).click();
+  await expect(list).toHaveCount(0);
+  await page.keyboard.press("h");
+  await expect(graph).toHaveCount(0);
+  await expect.poll(width).toBeGreaterThan(before + 400);
+  await page.reload();
+  await expect(detail).toContainText("E2E Panel Person");
+  await expect(list).toHaveCount(0);
+
+  await page.setViewportSize({ width: 600, height: 900 });
+  await expect(detail).toBeInViewport();
+  await page.getByRole("button", { name: "Show the list" }).click();
+  await expect(list).toBeVisible();
+  await page.keyboard.press("g");
+  await expect(graph).toBeFocused();
+});

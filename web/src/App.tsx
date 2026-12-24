@@ -18,6 +18,7 @@ import { NoteDetail } from "./NoteDetail";
 import { NewNote } from "./NewNote";
 import { NoteView } from "./NoteView";
 import { NoteList } from "./NoteList";
+import { PanelToggle } from "./PanelToggle";
 import { Palette } from "./Palette";
 import { Splitter } from "./Splitter";
 import { StatusBar } from "./StatusBar";
@@ -65,6 +66,7 @@ const TIMELINE_ACTIONS = new Set<Action>([
   "type-cloze",
 ]);
 
+const CLOSED_WIDTH = "2.4rem";
 const NO_RELATIONS: Relation[] = [];
 
 export function App() {
@@ -79,6 +81,7 @@ export function App() {
   const { onTimeline, noteId: routeId } = useRoute();
   const listWidth = useStore(panelStore, (s) => s.list);
   const graphWidth = useStore(panelStore, (s) => s.graph);
+  const closed = useStore(panelStore, (s) => s.closed);
   const filter = useStore(viewStore, (s) => s.filter);
   const [creating, setCreating] = useState<NoteType | null>(null);
   const [overlay, setOverlay] = useState<"palette" | "help" | null>(null);
@@ -225,7 +228,16 @@ export function App() {
       } else if (action === "add-relation") {
         document.querySelector<HTMLElement>("[data-add-relation]")?.focus();
       } else if (action === "graph") {
-        document.querySelector<HTMLElement>("[data-graph]")?.focus();
+        if (closed.includes("graph")) {
+          panelStore.getState().toggle("graph");
+        }
+        requestAnimationFrame(() => {
+          document.querySelector<HTMLElement>("[data-graph]")?.focus();
+        });
+      } else if (action === "toggle-list") {
+        panelStore.getState().toggle("list");
+      } else if (action === "toggle-graph") {
+        panelStore.getState().toggle("graph");
       } else if (action === "toggle-anki") {
         document.activeElement
           ?.closest("[data-relation]")
@@ -246,6 +258,7 @@ export function App() {
     },
     [
       allowed,
+      closed,
       onTimeline,
       go,
       overlay,
@@ -350,23 +363,45 @@ export function App() {
         <main
           style={
             {
-              "--list": `${String(listWidth)}px`,
-              "--graph": `${String(graphWidth)}px`,
+              "--list": closed.includes("list")
+                ? CLOSED_WIDTH
+                : `min(${String(listWidth)}px, 30vw)`,
+              "--graph": closed.includes("graph")
+                ? CLOSED_WIDTH
+                : `min(${String(graphWidth)}px, 55vw)`,
             } as CSSProperties
           }
         >
-          <section aria-label="List">
+          <section
+            aria-label="List"
+            className={closed.includes("list") ? "is-closed" : undefined}
+          >
             <div className="list-head">
-              <span>{visible.length} notes</span>
-              {allowed("new-note") && (
-                <button type="button" title="New note (n)" onClick={newNote}>
-                  + New
-                </button>
+              <PanelToggle panel="list" label="List" />
+              {!closed.includes("list") && (
+                <>
+                  <span>{visible.length} notes</span>
+                  {allowed("new-note") && (
+                    <button
+                      type="button"
+                      title="New note (n)"
+                      onClick={newNote}
+                    >
+                      + New
+                    </button>
+                  )}
+                </>
               )}
             </div>
-            <NoteList notes={visible} currentId={routeId} />
+            {!closed.includes("list") && (
+              <NoteList notes={visible} currentId={routeId} />
+            )}
           </section>
-          <Splitter panel="list" label="Resize the list" side="left" />
+          {closed.includes("list") ? (
+            <div />
+          ) : (
+            <Splitter panel="list" label="Resize the list" side="left" />
+          )}
           <section aria-label="Detail">
             {!canEdit ? (
               <NoteView note={current} relations={relations} byGuid={byGuid} />
@@ -413,11 +448,21 @@ export function App() {
               />
             )}
           </section>
-          <Splitter panel="graph" label="Resize the graph" side="right" />
-          <aside aria-label="Graph">
-            {current !== null && creating === null && (
-              <Graph key={current.guid} guid={current.guid} graph={graph} />
-            )}
+          {closed.includes("graph") ? (
+            <div />
+          ) : (
+            <Splitter panel="graph" label="Resize the graph" side="right" />
+          )}
+          <aside
+            aria-label="Graph"
+            className={closed.includes("graph") ? "is-closed" : undefined}
+          >
+            <PanelToggle panel="graph" label="Relations" />
+            {!closed.includes("graph") &&
+              current !== null &&
+              creating === null && (
+                <Graph key={current.guid} guid={current.guid} graph={graph} />
+              )}
           </aside>
         </main>
       )}
