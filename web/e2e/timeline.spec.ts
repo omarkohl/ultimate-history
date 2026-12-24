@@ -345,26 +345,28 @@ test("a click or a drag on the time bar shows only that period", async ({
   await expect(own).toBeFocused();
   const header = page.getByRole("group", { name: "Select a period" });
   const box = await own.boundingBox();
-  const top = (await header.boundingBox())?.y ?? 0;
+  // Measured each time: the filter rows above can move the bar.
+  const row = async () => ((await header.boundingBox())?.y ?? 0) + 40;
   const x = (years: number) => (box?.x ?? 0) + ((box?.width ?? 0) * years) / 50;
 
-  await page.mouse.click(x(10), top + 40);
+  await page.mouse.click(x(10), await row());
   const chips = page.getByRole("list", { name: "Active filters" });
   await expect(chips).toHaveText(/1800–1824/);
   await expect(own).toBeAttached();
 
-  await page.mouse.move(x(60), top + 40);
+  const y = await row();
+  await page.mouse.move(x(60), y);
   await page.mouse.down();
-  await page.mouse.move(x(90), top + 40, { steps: 4 });
+  await page.mouse.move(x(90), y, { steps: 4 });
   await page.mouse.up();
   await expect(chips).toHaveText(/1850–1899/);
   await expect(own).toBeAttached();
-  await page.mouse.click(x(60), top + 40);
-  await page.mouse.click(x(80), top + 40);
+  await page.mouse.click(x(60), await row());
+  await page.mouse.click(x(80), await row());
   await expect(chips).toHaveText(/1875–1899/);
   await expect(own).toHaveCount(0);
 
-  await page.mouse.click(x(80), top + 40);
+  await page.mouse.click(x(80), await row());
   await expect(chips).toHaveCount(0);
   await expect(own).toBeAttached();
 });
