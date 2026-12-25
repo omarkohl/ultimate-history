@@ -27,6 +27,11 @@ interface Props {
   pinned: boolean;
   /** Scrolls the time axis to the note; null when it has no bar now. */
   onJump: (() => void) | null;
+  /** The neighbors in time; null when the note itself has no bar. */
+  steps: Record<"previous" | "next", string | null> | null;
+  onStep: (guid: string) => void;
+  /** The filter for the time of a named period. */
+  only: { on: boolean; toggle: () => void } | null;
   onClose: () => void;
 }
 
@@ -38,6 +43,9 @@ export function TimelineCard({
   gaps,
   pinned,
   onJump,
+  steps,
+  onStep,
+  only,
   onClose,
 }: Props) {
   const phone = useMedia(PHONE);
@@ -53,6 +61,27 @@ export function TimelineCard({
       ✕
     </button>
   );
+  const stepButtons =
+    steps &&
+    (["previous", "next"] as const).map((way) => (
+      <button
+        key={way}
+        type="button"
+        className="step"
+        aria-label={
+          way === "next" ? "Next note in time" : "Previous note in time"
+        }
+        title={
+          way === "next" ? "Next note in time (→)" : "Previous note in time (←)"
+        }
+        disabled={steps[way] === null}
+        onClick={() => {
+          onStep(steps[way] ?? "");
+        }}
+      >
+        {way === "next" ? "›" : "‹"}
+      </button>
+    ));
   if (phone && pinned && smallCard) {
     return (
       <aside
@@ -70,6 +99,7 @@ export function TimelineCard({
           <span aria-hidden="true">▴</span>
           <strong>{item.name}</strong> <small>{item.dates}</small>
         </button>
+        {stepButtons}
         {close}
       </aside>
     );
@@ -80,11 +110,31 @@ export function TimelineCard({
       className={pinned ? "timeline-card is-pinned" : "timeline-card"}
       aria-label="Selected note"
     >
+      <div className={item.dates === "" ? "card-head is-long" : "card-head"}>
+        <strong title={item.name}>{item.name}</strong>
+        {pinned && (
+          <div className="card-corner">
+            {phone && (
+              <button
+                type="button"
+                className="quiet"
+                aria-label="Show less"
+                onClick={() => {
+                  setSmallCard(true);
+                }}
+              >
+                ▾
+              </button>
+            )}
+            {close}
+          </div>
+        )}
+      </div>
       {item.picture !== "" && (
         <img src={`/media/${encodeURIComponent(item.picture)}`} alt="" />
       )}
       <div>
-        <strong>{item.name}</strong> <small>{item.dates}</small>
+        {item.dates !== "" && <small>{item.dates}</small>}
         <p>{item.text}</p>
         {item.cards.length > 0 && (
           <ul aria-label="Questions about this note">
@@ -111,17 +161,15 @@ export function TimelineCard({
       </div>
       {pinned && (
         <div className="timeline-card-actions">
-          {close}
-          {phone && (
+          {stepButtons && <div className="steps">{stepButtons}</div>}
+          {only && (
             <button
               type="button"
-              className="quiet"
-              aria-label="Show less"
-              onClick={() => {
-                setSmallCard(true);
-              }}
+              aria-pressed={only.on}
+              title="Filter the notes by the years of this period"
+              onClick={only.toggle}
             >
-              ▾
+              Only this period
             </button>
           )}
           {onJump && (

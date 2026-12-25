@@ -253,6 +253,15 @@ test("a period can be selected on the timeline and edited", async ({
   const card = page.getByRole("complementary", { name: "Selected note" });
   await expect(card).toContainText("An age of tests");
   await expect(era).toBeInViewport();
+  const filters = page.getByRole("list", { name: "Active filters" });
+  await expect(filters).toHaveCount(0);
+  const only = card.getByRole("button", { name: "Only this period" });
+  await only.click();
+  await expect(filters).toHaveText(/E2E Era/);
+  await expect(era).toBeInViewport();
+  await only.click();
+  await expect(filters).toHaveCount(0);
+  await expect(card).toContainText("An age of tests");
   await clickYear(page, "4B BCE");
   await expect(era).not.toBeInViewport();
   await card.getByRole("button", { name: "Jump to it" }).click();
@@ -270,6 +279,25 @@ test("a period can be selected on the timeline and edited", async ({
       name: "E2E Era",
     }),
   ).toBeVisible();
+});
+
+test("the card steps to the next and the previous note in time", async ({
+  page,
+}) => {
+  await openThroughPalette(page, "Toumaï");
+  await page.keyboard.press("v");
+  const card = page.getByRole("complementary", { name: "Selected note" });
+  const next = card.getByRole("button", { name: "Next note in time" });
+  const previous = card.getByRole("button", { name: "Previous note in time" });
+  await expect(previous).toBeDisabled();
+  await next.click();
+  await expect(card).toContainText("Lucy");
+  await expect(bar(page, "Lucy")).toBeInViewport({ ratio: 1 });
+  await expect(next).toBeFocused();
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await previous.click();
+  await expect(card).toContainText("Toumaï");
+  await expect(bar(page, "Toumaï")).toBeInViewport({ ratio: 1 });
 });
 
 test("a click on the strip near a note goes to the note", async ({ page }) => {
@@ -319,14 +347,9 @@ test("the log scale shows all time, with dots for crowded notes", async ({
   await page.keyboard.press("v");
   await expect(log).toHaveAttribute("aria-pressed", "true");
   await eon.dispatchEvent("click");
-  await expect(page.getByRole("list", { name: "Active filters" })).toHaveText(
-    /Proterozoic/,
-  );
-  await page.getByRole("button", { name: "Clear filters" }).click();
-  await page
-    .getByRole("complementary", { name: "Selected note" })
-    .getByRole("button", { name: "Close" })
-    .click();
+  const card = page.getByRole("complementary", { name: "Selected note" });
+  await expect(card).toContainText("Proterozoic");
+  await card.getByRole("button", { name: "Close" }).click();
   await log.click();
   await expect(eon).toHaveCount(0);
 });

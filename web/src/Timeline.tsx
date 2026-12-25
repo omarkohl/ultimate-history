@@ -124,10 +124,13 @@ export function Timeline({
 
   const select = useCallback(
     (guid: string | null) => {
-      const id = guid === null ? null : (byGuid.get(guid)?.id ?? null);
-      window.location.replace(viewHash(true, id));
+      const note =
+        guid === null
+          ? undefined
+          : (byGuid.get(guid) ?? periods.find((p) => p.guid === guid));
+      window.location.replace(viewHash(true, note?.id ?? null));
     },
-    [byGuid],
+    [byGuid, periods],
   );
   const open = useCallback(
     (guid: string) => {
@@ -143,6 +146,9 @@ export function Timeline({
     (guid, i) =>
       shown.has(guid) && (i === 0 || isCard(selected?.type ?? "person")),
   );
+
+  const at = items.findIndex((i) => i.guid === selected?.guid);
+  const onlyEra = era !== undefined && era.name === period?.name;
 
   return (
     <section className="timeline" aria-label="Timeline">
@@ -168,11 +174,6 @@ export function Timeline({
           onSelect={select}
           onOpen={open}
           period={period}
-          onPick={(p) => {
-            const on = p.name === period?.name;
-            setFilter({ ...filter, period: on ? null : p });
-            window.location.replace(viewHash(true, on ? null : p.id));
-          }}
         />
         {undated.length > 0 && period === null && (
           <span
@@ -206,6 +207,25 @@ export function Timeline({
                 : () => {
                     axis.current?.show(jumpTo);
                   }
+            }
+            steps={
+              at === -1
+                ? null
+                : {
+                    previous: items[at - 1]?.guid ?? null,
+                    next: items[at + 1]?.guid ?? null,
+                  }
+            }
+            onStep={(guid) => axis.current?.step(guid)}
+            only={
+              era
+                ? {
+                    on: onlyEra,
+                    toggle: () => {
+                      setFilter({ ...filter, period: onlyEra ? null : era });
+                    },
+                  }
+                : null
             }
             onClose={() => {
               select(null);

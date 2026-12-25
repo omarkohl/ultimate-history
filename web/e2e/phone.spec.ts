@@ -199,6 +199,20 @@ test("the card on the timeline shrinks to one line and comes back", async ({
   await expect(zoom).toBeVisible();
 });
 
+test("a long name on the card leaves room for its buttons", async ({
+  page,
+  request,
+}) => {
+  const name = "Maximilian Bartholomew Longname of the Farthest Mountains";
+  await seedPerson(request, name);
+  await openNote(page, name);
+  await page.getByRole("link", { name: "Timeline" }).tap();
+  const card = page.getByRole("complementary", { name: "Selected note" });
+  await expectOnScreen(card.getByRole("button", { name: "Close" }));
+  const height = (await card.getByTitle(name).boundingBox())?.height ?? 0;
+  expect(height).toBeLessThan(30);
+});
+
 test("two fingers zoom the timeline", async ({ page, request }) => {
   await seedPerson(request, "Pinch Person");
   await openNote(page, "Pinch Person");
@@ -240,4 +254,24 @@ test("a new note uses the whole phone, with its buttons in reach", async ({
   await expectOnScreen(form.getByRole("button", { name: "Create" }));
   await form.getByRole("button", { name: "Cancel" }).tap();
   await expect(list(page)).toBeVisible();
+});
+
+test("the filter for a period stays at the period, on and off", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/");
+  await expect(list(page)).toBeVisible();
+  await page.getByRole("link", { name: "Timeline" }).tap();
+  const axis = page.getByRole("group", { name: "Time axis" });
+  const era = axis.getByRole("button", { name: "Edo period" });
+  await era.dispatchEvent("click");
+  const only = page.getByRole("button", { name: "Only this period" });
+  const filters = page.getByRole("list", { name: "Active filters" });
+  await only.tap();
+  await expect(filters).toHaveText(/Edo period/);
+  await expect(era).toBeInViewport();
+  await only.tap();
+  await expect(filters).toHaveCount(0);
+  await expect(era).toBeInViewport();
 });

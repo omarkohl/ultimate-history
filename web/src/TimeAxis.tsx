@@ -160,7 +160,7 @@ interface PeriodBarProps {
   top: number;
   on: boolean;
   related: boolean;
-  onPick: (period: NamedPeriod) => void;
+  onSelect: (guid: string) => void;
 }
 
 const PeriodBar = memo(function PeriodBar({
@@ -169,7 +169,7 @@ const PeriodBar = memo(function PeriodBar({
   top,
   on,
   related,
-  onPick,
+  onSelect,
 }: PeriodBarProps) {
   return (
     <button
@@ -177,15 +177,11 @@ const PeriodBar = memo(function PeriodBar({
       className={related ? "tl-named is-related" : "tl-named"}
       aria-pressed={on}
       style={placed(axis.position(period.from), axis.position(period.to), top)}
-      title={[
-        `${periodLabel(period)}, ${period.region}`,
-        period.summary,
-        "Click to show only this period",
-      ]
+      title={[`${periodLabel(period)}, ${period.region}`, period.summary]
         .filter(Boolean)
         .join("\n")}
       onClick={() => {
-        onPick(period);
+        onSelect(period.guid);
       }}
     >
       <span className="tl-label">{period.name}</span>
@@ -337,6 +333,8 @@ const guidAt = (target: EventTarget) =>
 export interface TimeAxisHandle {
   /** Goes to a note, also in time that is not on the axis now. */
   show: (guid: string) => void;
+  /** Selects a note and centers it, but leaves the focus where it is. */
+  step: (guid: string) => void;
 }
 
 interface Props {
@@ -358,8 +356,6 @@ interface Props {
   onSelect: (guid: string | null) => void;
   onOpen: (guid: string) => void;
   period: Period | null;
-  /** A click on the bar of a named period. */
-  onPick: (period: NamedPeriod) => void;
 }
 
 export function TimeAxis({
@@ -379,7 +375,6 @@ export function TimeAxis({
   onSelect,
   onOpen,
   period,
-  onPick,
 }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
   const anchor = useRef<{ year: number; x: number } | null>(null);
@@ -454,7 +449,7 @@ export function TimeAxis({
       const packed = packRows(crowd.bars, axis, packedFor, labelWidth);
       bars.push(...crowd.bars);
       headings.push({
-        label: `${type === "event" ? "Events" : "Persons"} (${String(group.length)})`,
+        label: type === "event" ? "Events" : "Persons",
         top,
       });
       for (const dot of crowd.dots) {
@@ -580,11 +575,6 @@ export function TimeAxis({
       const width = el.clientWidth;
       moveTo(rangeScale(whole, p, width), p.from, width * 0.05);
     }
-  };
-
-  const pickPeriod = (picked: NamedPeriod) => {
-    jumped.current = true;
-    onPick(picked);
   };
 
   const fitAll = () => {
@@ -735,7 +725,7 @@ export function TimeAxis({
     shownItems.current = items;
     if (newPeriod && period && !isPeriodVisible(period)) {
       fitPeriod();
-    } else if (newItems) {
+    } else if (newItems && !newPeriod) {
       bringBack();
     }
   }, [items, period]);
@@ -764,10 +754,20 @@ export function TimeAxis({
   const refocus = useRef(false);
   /** The note to show after the axis has moved to its time. */
   const wanted = useRef<string | null>(null);
+  const stepped = useRef(false);
   const center = (guid: string) => {
-    const bar = scroller.current && barOf(scroller.current, guid);
-    bar?.scrollIntoView({ block: "center", inline: "center" });
-    bar?.focus({ preventScroll: true });
+    const el = scroller.current;
+    const bar = el && barOf(el, guid);
+    if (bar) {
+      // Not scrollIntoView: it also scrolls the page, to the footer.
+      const [a, b] = [bar.getBoundingClientRect(), el.getBoundingClientRect()];
+      el.scrollLeft += a.left + a.width / 2 - b.left - b.width / 2;
+      el.scrollTop += a.top + a.height / 2 - b.top - b.height / 2;
+    }
+    if (!stepped.current) {
+      bar?.focus({ preventScroll: true });
+    }
+    stepped.current = false;
     return bar !== null;
   };
   useImperativeHandle(ref, () => ({
@@ -782,6 +782,10 @@ export function TimeAxis({
       } else if (!center(guid)) {
         onSelect(guid);
       }
+    },
+    step: (guid) => {
+      stepped.current = true;
+      onSelect(guid);
     },
   }));
   useLayoutEffect(() => {
@@ -806,6 +810,10 @@ export function TimeAxis({
     if (item && isTooFar(item)) {
       wanted.current = item.guid;
       goToNote(item);
+      return;
+    }
+    if (item && stepped.current) {
+      center(item.guid);
       return;
     }
     const target = el && item ? barOf(el, item.guid) : null;
@@ -1067,9 +1075,9 @@ export function TimeAxis({
               period={p}
               axis={axis}
               top={top}
-              on={p.name === period?.name}
+              on={p.guid === selected}
               related={related.has(p.guid)}
-              onPick={pickPeriod}
+              onSelect={onSelect}
             />
           ))}
           {layout.dots.map(({ dot, type, top }) => (

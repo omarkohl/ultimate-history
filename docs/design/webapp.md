@@ -463,6 +463,10 @@ marks the years on the screen, and a click goes there, or to a note near the cli
 is much empty time. The strip says only *where*; the zoom says *how much*. A
 jump that also changed the zoom was tried first, and its result was a surprise each time.
 
+**A click selects, it never filters.** This is the same for notes and periods. The card of a period has the
+button "Only this period" for the filter. "‹" and "›" on the card go to the previous and the next note in time,
+over any empty time between them. They step through the notes that match the filter, so they need no options.
+
 **First user: the curator.** A click keeps a note selected, its card opens the editor. The view shows data gaps: notes without
 relations, missing reverse relations, room on the card, periods with few or no notes.
 

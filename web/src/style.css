@@ -1655,7 +1655,8 @@ main > .timeline {
   bottom: var(--space-4);
   z-index: 4;
   display: flex;
-  gap: var(--space-3);
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
   width: min(30rem, calc(100% - 12rem));
   padding: var(--space-3);
   background: var(--surface);
@@ -1678,7 +1679,7 @@ main > .timeline {
   margin: var(--space-1) 0 0;
   font-size: var(--fs-sm);
 }
-.timeline-card > div:not(.timeline-card-actions) {
+.timeline-card > div:not(.timeline-card-actions, .card-head) {
   flex: 1;
   min-width: 0;
 }
@@ -1695,11 +1696,35 @@ main > .timeline {
   flex-shrink: 0;
   gap: var(--space-2);
   align-items: flex-end;
+  justify-content: flex-end;
 }
-.timeline-card-actions > :first-child {
-  margin-bottom: auto;
+.card-corner,
+.timeline-card .steps {
+  display: flex;
+  gap: var(--space-1);
 }
-.timeline-card-actions .quiet {
+.timeline-card > .card-head {
+  display: flex;
+  flex: 0 0 100%;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+}
+.card-head > strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A question: its end matters */
+.card-head.is-long > strong {
+  white-space: normal;
+}
+.timeline-card .step {
+  min-width: 2rem;
+}
+.card-corner .quiet {
   padding: 0 0.45rem;
   color: var(--text-muted);
   background: transparent;
@@ -2417,18 +2442,25 @@ main > .timeline {
     align-items: stretch;
   }
   .timeline-card-actions > * {
-    flex: 1;
+    flex: 1 0 auto;
+    padding-inline: var(--space-2);
+    white-space: nowrap;
     text-align: center;
   }
   .timeline-card-actions .button {
     display: grid;
     place-items: center;
   }
-  .timeline-card-actions .quiet {
-    flex: none;
-    order: 1;
+  .card-corner .quiet {
     min-width: 2.5rem;
     border-color: var(--border-strong);
+  }
+  .timeline-card-actions > .steps {
+    flex: none;
+    padding: 0;
+  }
+  .timeline-card .step {
+    min-width: 2.5rem;
   }
   .timeline-card.is-small {
     flex-wrap: nowrap;
@@ -2459,14 +2491,14 @@ main > .timeline {
   .card-line > small {
     flex-shrink: 20;
   }
-  .timeline-card-actions > [aria-label="Close"] {
-    order: 2;
-  }
   .timeline-view:has(.is-small) .timeline-zoom {
     display: none;
   }
 }
 @media (max-width: 359px) {
+  .card-line > small {
+    display: none;
+  }
   header nav > * {
     padding: 0 0.35rem;
   }
