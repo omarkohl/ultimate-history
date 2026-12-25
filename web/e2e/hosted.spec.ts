@@ -80,6 +80,10 @@ test("a visitor from a random link can read what the site is", async ({
     dialog.getByRole("link", { name: "Get the deck" }),
   ).toHaveAttribute("href", "https://ankiweb.net/shared/info/1816180599");
 
+  await expect(
+    dialog.getByRole("link", { name: "ultimatehistory.org" }),
+  ).toHaveAttribute("href", "https://ultimatehistory.org/");
+
   await dialog.getByRole("heading", { level: 2 }).click();
   await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: "Close" }).click();

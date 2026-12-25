@@ -48,7 +48,8 @@ export function AboutDialog({ onClose }: { onClose: () => void }) {
         <p>
           History is easier to remember when you know how things connect. This
           site shows persons, events and periods, and says in one sentence how
-          each one relates to the others.
+          each one relates to the others. Start page of the project:{" "}
+          <a href="https://ultimatehistory.org/">ultimatehistory.org</a>.
         </p>
         <h3>Look around</h3>
         <p>
