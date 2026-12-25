@@ -93,7 +93,8 @@ export function AboutDialog({
               <button type="button" className="link" onClick={onFeedback}>
                 Tell us
               </button>
-              , without an account.{" "}
+              , without an account, or sign in with GitHub and suggest a
+              correction.{" "}
             </>
           )}
           The project is open source: you can also{" "}

@@ -16,6 +16,7 @@ export interface SessionState {
 const LOCAL: Session = {
   hosted: false,
   can_edit: true,
+  can_publish: true,
   can_login: false,
   user: null,
   privacy: null,

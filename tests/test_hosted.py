@@ -88,6 +88,7 @@ def test_visitors_can_read_everything_they_need(site: TestClient) -> None:
     assert site.get("/api/session").json() == {
         "hosted": True,
         "can_edit": False,
+        "can_publish": False,
         "can_login": True,
         "user": None,
         "privacy": None,
@@ -104,7 +105,7 @@ def test_no_write_route_accepts_a_visitor_or_a_guest(site: TestClient) -> None:
         and path not in LOCAL_ONLY
         and (method.upper(), path) not in OPEN_WRITES
     ]
-    assert len(writes) == 13
+    assert len(writes) == 17
     for method, path in writes:
         assert codes(site.request(method, path, json={})) == ["login_required"], path
     login(site, "guest")
@@ -197,6 +198,7 @@ def test_the_local_app_has_no_login(tmp_path: Path) -> None:
     assert local.get("/api/session").json() == {
         "hosted": False,
         "can_edit": True,
+        "can_publish": True,
         "can_login": False,
         "user": None,
         "privacy": None,

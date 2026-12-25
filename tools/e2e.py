@@ -80,9 +80,9 @@ def stop(server: subprocess.Popen[bytes]) -> None:
         server.kill()
 
 
-def editor_cookie() -> str:
-    """The cookie of a signed-in editor: a test cannot sign in with GitHub."""
-    session = json.dumps({"user": {"login": EDITOR, "id": 1}}).encode()
+def cookie_of(login: str, number: int) -> str:
+    """The cookie of a signed-in user: a test cannot sign in with GitHub."""
+    session = json.dumps({"user": {"login": login, "id": number}}).encode()
     return TimestampSigner(SESSION_SECRET).sign(b64encode(session)).decode()
 
 
@@ -132,7 +132,8 @@ def run_suite(args: list[str], stdout: IO[bytes] | None = None) -> int:
                 **os.environ,
                 "E2E_URL": url,
                 "E2E_HOSTED_URL": hosted_url,
-                "E2E_EDITOR_COOKIE": editor_cookie(),
+                "E2E_EDITOR_COOKIE": cookie_of(EDITOR, 1),
+                "E2E_GUEST_COOKIE": cookie_of("e2e-guest", 2),
                 "E2E_REPO": str(repo),
             }
             code = subprocess.run(

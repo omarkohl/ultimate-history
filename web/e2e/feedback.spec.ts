@@ -32,7 +32,9 @@ test("a visitor reports a mistake and an editor reads and closes it", async ({
   const editor = await signedIn.newPage();
   await editor.goto(URL);
   await editor.getByRole("button", { name: "Feedback 1" }).click();
-  const inbox = editor.getByRole("dialog", { name: "Feedback of visitors" });
+  const inbox = editor.getByRole("dialog", {
+    name: "Feedback and suggestions",
+  });
   await expect(inbox.getByText("The year is <b>wrong</b>")).toBeVisible();
   await inbox.getByRole("link", { name: "Otto von Bismarck" }).click();
   await expect(

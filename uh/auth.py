@@ -1,4 +1,5 @@
 import json
+import re
 import secrets
 import urllib.error
 import urllib.parse
@@ -21,7 +22,13 @@ USER_URL = "https://api.github.com/user"
 TIMEOUT_SECONDS = 10
 
 LOCAL_ONLY = {"/api/sync", "/api/query"}
-EDITOR_READS = ("/api/validate", "/api/events", "/api/feedback", "/api/draft")
+EDITOR_READS = {"/api/validate", "/api/feedback", "/api/reviews"}
+# For everybody who can sign in. All other writes are for editors.
+SUGGEST = re.compile(
+    r"/api/(events|draft(/(discard|keep|send|take-back|dismiss))?"
+    r"|notes(/.*)?|changesets|uploads(/.*)?)"
+)
+SUGGEST_READS = re.compile(r"/api/(events|draft|uploads/.*)")
 OPEN_WRITES = {("POST", "/api/feedback"), ("POST", "/auth/logout")}
 CSP = "; ".join(
     (
@@ -37,7 +44,7 @@ CSP = "; ".join(
 
 
 def needs_sign_in(path: str) -> bool:
-    return path in EDITOR_READS or path.startswith("/api/uploads/")
+    return path in EDITOR_READS or SUGGEST_READS.fullmatch(path) is not None
 
 
 class LoginError(Exception):
@@ -77,6 +84,10 @@ class Hosting:
         return user is not None and (
             "*" in self.editors or user.login.lower() in self.editors
         )
+
+    def may_suggest(self, user: GithubUser | None) -> bool:
+        """A draft has personal data, so the site needs a privacy notice."""
+        return self.may_edit(user) or (user is not None and self.operator != "")
 
 
 def user_of(scope: Scope) -> GithubUser | None:
@@ -204,7 +215,8 @@ class AccessMiddleware:
         user = user_of(scope)
         if user is None:
             return JSONResponse(error_body("login_required", "sign in to edit"), 401)
-        if not self.hosting.may_edit(user):
+        suggests = SUGGEST.fullmatch(path) and self.hosting.may_suggest(user)
+        if not (suggests or self.hosting.may_edit(user)):
             message = f"{user.login} is not in the list of editors"
             return JSONResponse(error_body("not_an_editor", message), 403)
         return None

@@ -145,6 +145,10 @@ export async function deleteFeedback(
 }
 
 export type Draft = components["schemas"]["DraftOut"];
+export type DraftAction =
+  "discard" | "keep" | "publish" | "send" | "take-back" | "dismiss";
+export type Review = components["schemas"]["ReviewOut"];
+export type Decision = components["schemas"]["DecisionIn"];
 export type DraftChange = components["schemas"]["ChangeOut"];
 
 export async function getDraft(fetchFn: typeof fetch = fetch): Promise<Draft> {
@@ -156,14 +160,39 @@ export async function getDraft(fetchFn: typeof fetch = fetch): Promise<Draft> {
 }
 
 export async function postDraft(
-  action: "discard" | "keep" | "publish",
-  body: { keys: string[] } | { message: string },
+  action: DraftAction,
+  body: { keys: string[] } | { message: string } | null,
   fetchFn: typeof fetch = fetch,
 ): Promise<void> {
   const response = await fetchFn(`/api/draft/${action}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
+    body: JSON.stringify(body ?? {}),
+  });
+  if (!response.ok) {
+    throw await failure(response);
+  }
+}
+
+export async function getReviews(
+  fetchFn: typeof fetch = fetch,
+): Promise<Review[]> {
+  const response = await fetchFn("/api/reviews");
+  if (!response.ok) {
+    throw await failure(response);
+  }
+  return (await response.json()) as Review[];
+}
+
+export async function postReview(
+  person: number,
+  decision: Decision,
+  fetchFn: typeof fetch = fetch,
+): Promise<void> {
+  const response = await fetchFn(`/api/reviews/${String(person)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(decision),
   });
   if (!response.ok) {
     throw await failure(response);

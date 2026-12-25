@@ -72,9 +72,11 @@ describe("labels and groups", () => {
   });
 });
 
+const EMPTY: Draft = { changes: [], sent_at: null, outcome: null };
+
 describe("draft store", () => {
   function setup(fail?: string) {
-    let draft: Draft = { changes: [change()] };
+    let draft: Draft = { ...EMPTY, changes: [change()] };
     let reloads = 0;
     const sent: unknown[] = [];
     const store = createDraftStore({
@@ -88,7 +90,7 @@ describe("draft store", () => {
             ]),
           );
         }
-        draft = { changes: [] };
+        draft = EMPTY;
         return Promise.resolve();
       },
       reload: () => {
@@ -127,7 +129,7 @@ describe("draft store", () => {
     const store = createDraftStore({
       getDraft: () =>
         up
-          ? Promise.resolve({ changes: [change()] })
+          ? Promise.resolve({ ...EMPTY, changes: [change()] })
           : Promise.reject(new TypeError("Failed to fetch")),
       postDraft: () => Promise.resolve(),
       reload: () => Promise.resolve(),

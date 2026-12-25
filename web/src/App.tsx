@@ -95,6 +95,7 @@ export function App() {
   const byType = useStore(snapshotStore, (s) => s.byType);
   const session = useStore(sessionStore, (s) => s.session);
   const canEdit = session?.can_edit === true;
+  const canPublish = session?.can_publish === true;
   const { onTimeline, noteId: routeId } = useRoute();
   const listWidth = useStore(panelStore, (s) => s.list);
   const graphWidth = useStore(panelStore, (s) => s.graph);
@@ -402,7 +403,7 @@ export function App() {
             setOverlay("help");
           }}
           onAbout={openAbout}
-          onInbox={canEdit ? open("inbox") : null}
+          onInbox={canPublish ? open("inbox") : null}
           onDraft={
             canEdit && session.hosted
               ? () => {
@@ -414,7 +415,7 @@ export function App() {
             run("undo");
           }}
         />
-        {canEdit && <StatusProblems />}
+        {canPublish && <StatusProblems />}
         {phone && allowed("sync") && <AnkiErrors />}
         {error !== null && (
           <p role="alert">
@@ -610,7 +611,9 @@ export function App() {
             onClose={closeOverlay}
           />
         )}
-        {overlay === "draft" && <DraftDialog onClose={closeOverlay} />}
+        {overlay === "draft" && (
+          <DraftDialog canPublish={canPublish} onClose={closeOverlay} />
+        )}
         {overlay === "inbox" && <InboxDialog onClose={closeOverlay} />}
         {overlay === "help" && (
           <Help
@@ -621,7 +624,7 @@ export function App() {
           />
         )}
       </div>
-      {canEdit && <StatusBar />}
+      {canPublish && <StatusBar />}
       {visiting && (
         <AboutFooter
           onOpen={openAbout}

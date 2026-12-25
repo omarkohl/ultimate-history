@@ -5,6 +5,7 @@ import { allows, createSessionStore } from "./session";
 const LOCAL: Session = {
   hosted: false,
   can_edit: true,
+  can_publish: true,
   can_login: false,
   user: null,
   privacy: null,
@@ -12,11 +13,17 @@ const LOCAL: Session = {
 const VISITOR: Session = {
   hosted: true,
   can_edit: false,
+  can_publish: false,
   can_login: true,
   user: null,
   privacy: null,
 };
-const EDITOR: Session = { ...VISITOR, can_edit: true, user: "ed" };
+const EDITOR: Session = {
+  ...VISITOR,
+  can_edit: true,
+  can_publish: true,
+  user: "ed",
+};
 
 describe("allows", () => {
   it("allows everything in the local app", () => {

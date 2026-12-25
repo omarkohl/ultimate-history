@@ -32,7 +32,7 @@ from uh.cards import TemplateError, cards_of
 from uh.changeset import Changeset, Errors, Result
 from uh.dates import year_of
 from uh.draft import PICTURE, Key
-from uh.drafts import Drafts, Pending, Person
+from uh.drafts import DraftError, Drafts, Pending, Person
 from uh.feedback import MAX_TEXT, Feedback, TooManyError
 from uh.index import QueryError
 from uh.middleware import SecurityMiddleware, error_body
@@ -62,6 +62,9 @@ CONFLICT_CODES = {
     "has_incoming_relations",
     "media_conflict",
     "draft_conflict",
+    "draft_sent",
+    "empty_draft",
+    "needs_note",
 }
 
 
@@ -219,6 +222,7 @@ class PrivacyOut(BaseModel):
 class SessionOut(BaseModel):
     hosted: bool
     can_edit: bool
+    can_publish: bool
     can_login: bool
     user: str | None
     privacy: PrivacyOut | None = None
@@ -253,8 +257,37 @@ class ChangeOut(BaseModel):
     can_keep: bool
 
 
+class OutcomeOut(BaseModel):
+    accepted: int
+    rejected: list[str]
+    comment: str
+
+
 class DraftOut(BaseModel):
     changes: list[ChangeOut]
+    sent_at: str | None
+    outcome: OutcomeOut | None
+
+
+class ReviewOut(BaseModel):
+    person: int
+    login: str
+    message: str
+    sent_at: str
+    version: str
+    changes: list[ChangeOut]
+
+
+class DecisionIn(BaseModel):
+    version: str
+    accept: list[str]
+    comment: Annotated[
+        str, StringConstraints(strip_whitespace=True, max_length=MAX_TEXT)
+    ] = ""
+
+
+class DecisionOut(BaseModel):
+    accepted: int
 
 
 class KeysIn(BaseModel):
@@ -362,11 +395,15 @@ type Written = ResultOut | JSONResponse
 PRIVATE = {"Cache-Control": "private, no-cache"}
 
 
-def keys_of(body: KeysIn) -> list[Key]:
+def keys_of(keys: list[str]) -> list[Key]:
     try:
-        return [Key.parse(k) for k in body.keys]
+        return [Key.parse(k) for k in keys]
     except ValueError as e:
         raise ApiError(422, "bad_key", str(e), "keys") from e
+
+
+def iso(seconds: float) -> str:
+    return datetime.fromtimestamp(seconds, UTC).isoformat(timespec="seconds")
 
 
 def commit_message(text: str) -> str:
@@ -542,7 +579,11 @@ def shown(value: Any) -> str:
     )
 
 
-def change_out(mine: Dataset, published: Dataset, p: Pending) -> ChangeOut:
+def change_out(
+    mine: Dataset, published: Dataset, p: Pending, *, own: bool = True
+) -> ChangeOut:
+    """`own` is False for an editor, who cannot open the new notes of a draft."""
+
     def title(guid: str) -> str:
         note = mine.note(guid) or published.note(guid)
         return title_of(note) if note else "a deleted note"
@@ -553,7 +594,9 @@ def change_out(mine: Dataset, published: Dataset, p: Pending) -> ChangeOut:
     now = "The note is deleted" if p.blocked else shown(p.current) or "(empty)"
     return ChangeOut(
         key=str(key),
-        note_id=note_id(key.guid) if mine.note(key.guid) else None,
+        note_id=note_id(key.guid)
+        if (mine if own else published).note(key.guid)
+        else None,
         note_title=title(key.guid),
         note_type=note.type if note else None,
         field=key.field.rstrip("."),
@@ -581,15 +624,15 @@ async def event_stream(
 def person_of(request: Request) -> Person | None:
     hosting: Hosting | None = request.app.state.hosting
     user = user_of(request.scope)
-    if hosting is None or user is None or not hosting.may_edit(user):
+    if hosting is None or user is None or not hosting.may_suggest(user):
         return None
-    return Person(user.id, user.author)
+    return Person(user.id, user.login, user.author, hosting.may_edit(user))
 
 
-Editor = Annotated[Person | None, Depends(person_of)]
+Someone = Annotated[Person | None, Depends(person_of)]
 
 
-def view_for(request: Request, person: Editor) -> tuple[int, Dataset]:
+def view_for(request: Request, person: Someone) -> tuple[int, Dataset]:
     store: Store = request.app.state.store
     drafts: Drafts | None = request.app.state.drafts
     return drafts.view(person) if drafts and person else store.view()
@@ -598,7 +641,7 @@ def view_for(request: Request, person: Editor) -> tuple[int, Dataset]:
 View = Annotated[tuple[int, Dataset], Depends(view_for)]
 
 
-def own_drafts(request: Request, person: Editor) -> tuple[Drafts, Person]:
+def own_drafts(request: Request, person: Someone) -> tuple[Drafts, Person]:
     drafts: Drafts | None = request.app.state.drafts
     if drafts is None or person is None:
         raise ApiError(404, "not_found", "there are no drafts in the local app")
@@ -703,7 +746,7 @@ def build_api(
         )
 
     @api.get("/snapshot", responses={200: {"model": SnapshotOut}})
-    def snapshot(request: Request, person: Editor, view: View) -> Response:
+    def snapshot(request: Request, person: Someone, view: View) -> Response:
         revision, ds = view
         whose = f"-{person.id}" if person else ""
         etag = f'"{boot}-{revision}{whose}"'
@@ -785,11 +828,11 @@ def build_api(
         return candidates(ds, note)
 
     @api.post("/notes", response_model=ResultOut, responses=FAILED)
-    def create_note(body: CreateIn, person: Editor) -> Written:
+    def create_note(body: CreateIn, person: Someone) -> Written:
         return run([{"op": "create_note", **body.model_dump()}], person)
 
     @api.patch("/notes/{id}", response_model=ResultOut, responses=FAILED)
-    def patch_note(id: str, body: PatchIn, person: Editor, view: View) -> Written:
+    def patch_note(id: str, body: PatchIn, person: Someone, view: View) -> Written:
         guid = guid_param(id, view[1])
         op = {"op": "update_note", "note": {"guid": guid}, **body.model_dump()}
         return run([op], person)
@@ -797,7 +840,7 @@ def build_api(
     @api.delete("/notes/{id}", response_model=ResultOut, responses=FAILED)
     def delete_note(
         id: str,
-        person: Editor,
+        person: Someone,
         view: View,
         version: str | None = None,
         force: bool = False,
@@ -819,7 +862,7 @@ def build_api(
         "/notes/{id}/relations/{target_id}", response_model=ResultOut, responses=FAILED
     )
     def put_relation(
-        id: str, target_id: str, body: RelationIn, person: Editor, view: View
+        id: str, target_id: str, body: RelationIn, person: Someone, view: View
     ) -> Written:
         source, target = guid_param(id, view[1]), guid_param(target_id, view[1])
         return run(
@@ -837,7 +880,9 @@ def build_api(
     @api.delete(
         "/notes/{id}/relations/{target_id}", response_model=ResultOut, responses=FAILED
     )
-    def delete_relation(id: str, target_id: str, person: Editor, view: View) -> Written:
+    def delete_relation(
+        id: str, target_id: str, person: Someone, view: View
+    ) -> Written:
         source, target = guid_param(id, view[1]), guid_param(target_id, view[1])
         return run(
             [
@@ -851,11 +896,13 @@ def build_api(
         )
 
     @api.post("/changesets", response_model=ResultOut, responses=FAILED)
-    def post_changeset(changeset: Changeset, person: Editor) -> Written:
+    def post_changeset(changeset: Changeset, person: Someone) -> Written:
         return finish(changeset, person)
 
-    def save_upload(file: UploadFile) -> str:
+    def save_upload(file: UploadFile, person: Person | None) -> str:
         data = file.file.read(MAX_UPLOAD_BYTES + 1)
+        if drafts and person:
+            drafts.check_space(person, len(data))
         try:
             return store.save_upload(file.filename or "", data)
         except UploadError as e:
@@ -863,19 +910,19 @@ def build_api(
             raise ApiError(status, e.code, str(e), "file") from e
 
     @api.post("/uploads")
-    def post_upload(file: UploadFile) -> UploadOut:
-        return UploadOut(upload_id=save_upload(file))
+    def post_upload(file: UploadFile, person: Someone) -> UploadOut:
+        return UploadOut(upload_id=save_upload(file, person))
 
     @api.post("/notes/{id}/picture", response_model=ResultOut, responses=FAILED)
     def post_picture(
         id: str,
         file: UploadFile,
-        person: Editor,
+        person: Someone,
         view: View,
         alt: Annotated[str, Form()] = "",
     ) -> Written:
         guid = guid_param(id, view[1])
-        upload_id = save_upload(file)
+        upload_id = save_upload(file, person)
         return run(
             [
                 {
@@ -889,7 +936,7 @@ def build_api(
         )
 
     @api.delete("/notes/{id}/picture", response_model=ResultOut, responses=FAILED)
-    def delete_picture(id: str, person: Editor, view: View) -> Written:
+    def delete_picture(id: str, person: Someone, view: View) -> Written:
         return run(
             [{"op": "remove_picture", "note": {"guid": guid_param(id, view[1])}}],
             person,
@@ -966,11 +1013,18 @@ def build_api(
     @api.get("/session")
     def session(request: Request) -> SessionOut:
         if hosting is None:
-            return SessionOut(hosted=False, can_edit=True, can_login=False, user=None)
+            return SessionOut(
+                hosted=False,
+                can_edit=True,
+                can_publish=True,
+                can_login=False,
+                user=None,
+            )
         user = user_of(request.scope)
         return SessionOut(
             hosted=True,
-            can_edit=hosting.may_edit(user),
+            can_edit=hosting.may_suggest(user),
+            can_publish=hosting.may_edit(user),
             can_login=hosting.client_id != "",
             user=user.login if user else None,
             privacy=PrivacyOut(operator=hosting.operator, contact=hosting.contact)
@@ -1015,21 +1069,61 @@ def build_api(
 
     @api.get("/draft")
     def get_draft(own: Own, view: View) -> DraftOut:
-        pending = own[0].pending(own[1])
+        draft, pending = own[0].draft(own[1])
         published = store.dataset
-        return DraftOut(changes=[change_out(view[1], published, p) for p in pending])
+        return DraftOut(
+            changes=[change_out(view[1], published, p) for p in pending],
+            sent_at=iso(draft.sent_at) if draft.sent_at else None,
+            outcome=OutcomeOut(**draft.outcome.__dict__) if draft.outcome else None,
+        )
 
     @api.post("/draft/discard", status_code=204, responses=FAILED)
     def discard_changes(body: KeysIn, own: Own) -> None:
-        own[0].discard(own[1], keys_of(body))
+        own[0].discard(own[1], keys_of(body.keys))
 
     @api.post("/draft/keep", status_code=204, responses=FAILED)
     def keep_changes(body: KeysIn, own: Own) -> None:
-        own[0].keep(own[1], keys_of(body))
+        own[0].keep(own[1], keys_of(body.keys))
 
     @api.post("/draft/publish", response_model=ResultOut, responses=FAILED)
     def publish_draft(body: PublishIn, own: Own) -> Written:
         return answer(own[0].publish(own[1], commit_message(body.message)), own[1])
+
+    @api.post("/draft/send", status_code=204, responses=FAILED)
+    def send_draft(body: PublishIn, own: Own) -> None:
+        own[0].send(own[1], commit_message(body.message))
+
+    @api.post("/draft/take-back", status_code=204, responses=FAILED)
+    def take_back_draft(own: Own) -> None:
+        own[0].take_back(own[1])
+
+    @api.post("/draft/dismiss", status_code=204, responses=FAILED)
+    def dismiss_outcome(own: Own) -> None:
+        own[0].dismiss(own[1])
+
+    @api.get("/reviews")
+    def get_reviews(own: Own) -> list[ReviewOut]:
+        published = store.dataset
+        return [
+            ReviewOut(
+                person=r.person.id,
+                login=r.person.login,
+                message=r.draft.message.removeprefix("data: "),
+                sent_at=iso(r.draft.sent_at or 0),
+                version=r.version,
+                changes=[
+                    change_out(r.dataset, published, p, own=False) for p in r.pending
+                ],
+            )
+            for r in own[0].reviews()
+        ]
+
+    @api.post("/reviews/{person}", responses=FAILED)
+    def decide_review(person: int, body: DecisionIn, own: Own) -> DecisionOut:
+        accept, editor = keys_of(body.accept), own[1].login
+        trailer = f"Reviewed-by: {editor}"
+        count = own[0].decide(person, body.version, accept, body.comment, trailer)
+        return DecisionOut(accepted=count)
 
     @api.get("/uploads/{file}")
     def get_upload(file: str) -> FileResponse:
@@ -1039,7 +1133,7 @@ def build_api(
         return FileResponse(path, headers=PRIVATE)
 
     @api.get("/events")
-    def events(person: Editor) -> StreamingResponse:
+    def events(person: Someone) -> StreamingResponse:
         def look() -> int:
             store.refresh()
             return drafts.view(person)[0] if drafts and person else store.revision
@@ -1053,7 +1147,7 @@ def build_api(
     app.include_router(api)
 
     @app.get("/media/{file}")
-    def media(file: str, person: Editor) -> FileResponse:
+    def media(file: str, person: Someone) -> FileResponse:
         mine = drafts.picture(person, file) if drafts and person else None
         if mine and mine.is_file():
             return FileResponse(mine, headers=PRIVATE)
@@ -1071,6 +1165,11 @@ def build_api(
     @app.exception_handler(ApiError)
     async def api_error(_: Request, e: ApiError) -> JSONResponse:
         return error_response(e.status, e.code, e.message, e.field)
+
+    @app.exception_handler(DraftError)
+    async def draft_error(_: Request, e: DraftError) -> JSONResponse:
+        status = 409 if e.code in CONFLICT_CODES else 422
+        return error_response(status, e.code, str(e))
 
     @app.exception_handler(FilesInvalidError)
     async def files_invalid(_: Request, e: FilesInvalidError) -> JSONResponse:

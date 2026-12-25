@@ -2,10 +2,14 @@ import { expect, test, type Browser } from "@playwright/test";
 
 const URL = process.env.E2E_HOSTED_URL ?? "";
 
-async function editorPage(browser: Browser) {
+async function pageOf(browser: Browser, who: "EDITOR" | "GUEST") {
   const context = await browser.newContext();
   await context.addCookies([
-    { name: "session", value: process.env.E2E_EDITOR_COOKIE ?? "", url: URL },
+    {
+      name: "session",
+      value: process.env[`E2E_${who}_COOKIE`] ?? "",
+      url: URL,
+    },
   ]);
   return context.newPage();
 }
@@ -14,7 +18,7 @@ test("an editor collects edits in a draft and publishes them together", async ({
   page,
   browser,
 }) => {
-  const editor = await editorPage(browser);
+  const editor = await pageOf(browser, "EDITOR");
   const found = await page.request.get(`${URL}/api/notes?q=Abraham Lincoln`);
   const [note] = (await found.json()) as { id: string }[];
   const address = `${URL}/#/note/${note?.id ?? ""}`;
@@ -57,5 +61,74 @@ test("an editor collects edits in a draft and publishes them together", async ({
   await page.reload();
   await expect(page.getByText("a second thought")).toBeVisible();
   await expect(page.getByText("a first thought")).toHaveCount(0);
+  await editor.context().close();
+});
+
+test("a guest suggests edits and an editor decides about each field", async ({
+  page,
+  browser,
+}) => {
+  const guest = await pageOf(browser, "GUEST");
+  const editor = await pageOf(browser, "EDITOR");
+  const found = await page.request.get(`${URL}/api/notes?q=Andrew Johnson`);
+  const [note] = (await found.json()) as { id: string }[];
+  const address = `${URL}/#/note/${note?.id ?? ""}`;
+  await guest.goto(address);
+  await expect(guest.getByRole("button", { name: /^Feedback/ })).toHaveCount(0);
+  for (const [name, text] of [
+    ["Notes", "a good idea"],
+    ["Known for", "a bad idea"],
+  ] as const) {
+    await guest
+      .getByRole("button", { name: new RegExp(`^Edit ${name}`) })
+      .click();
+    await guest.getByRole("textbox", { name }).fill(text);
+    await guest.keyboard.press("Control+Enter");
+    await expect(guest.getByRole("textbox", { name })).toHaveCount(0);
+  }
+  const draft = guest.getByRole("button", { name: /^Draft/ });
+  await expect(draft).toHaveText("Draft 2");
+  await draft.click();
+  const mine = guest.getByRole("dialog", { name: "Your draft" });
+  await mine.getByRole("textbox").fill("found in a book");
+  await mine.getByRole("button", { name: "Send for review" }).click();
+  await expect(mine.getByRole("button", { name: "Take back" })).toBeVisible();
+  await expect(draft).toHaveText("Draft in review");
+
+  await editor.goto(address);
+  await editor.getByRole("button", { name: /^Feedback/ }).click();
+  const review = editor.getByRole("region", {
+    name: "Suggestion of e2e-guest",
+  });
+  await expect(review).toContainText("found in a book");
+  const decide = review.getByRole("button", { name: /^(Decide|Publish)/ });
+  await expect(decide).toBeDisabled();
+  await review
+    .getByRole("listitem", { name: "Notes" })
+    .getByRole("button", { name: "Accept" })
+    .click();
+  await review
+    .getByRole("listitem", { name: "Known for" })
+    .getByRole("button", { name: "Reject" })
+    .click();
+  await review.getByRole("textbox").fill("the second one is wrong");
+  await expect(decide).toHaveText("Publish 1, reject 1");
+  await decide.click();
+  await expect(review).toHaveCount(0);
+
+  await guest.reload();
+  await expect(draft).toHaveText("Draft reviewed");
+  await draft.click();
+  const decision = mine.getByRole("region", {
+    name: "Decision of the editors",
+  });
+  await expect(decision).toContainText("1 published, 1 not accepted");
+  await expect(decision).toContainText("the second one is wrong");
+  await decision.getByRole("button", { name: "OK" }).click();
+  await expect(draft).toHaveText("Draft");
+  await page.goto(address);
+  await expect(page.getByText("a good idea")).toBeVisible();
+  await expect(page.getByText("a bad idea")).toHaveCount(0);
+  await guest.context().close();
   await editor.context().close();
 });

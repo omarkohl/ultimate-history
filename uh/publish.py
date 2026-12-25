@@ -131,8 +131,10 @@ class Publisher:
         store.on_write = self._record
 
     def _record(self, result: Result, actor: str, message: str) -> None:
+        subject, _, trailer = message.partition("\n")
+        text = f"{subject or message_of(result)}\n{trailer}".strip()
         try:
-            self._commit(message or message_of(result), author_of(actor))
+            self._commit(text, author_of(actor))
         except GitError as e:
             log.error("the edit is saved but not committed: %s", e)
         self._wake.set()

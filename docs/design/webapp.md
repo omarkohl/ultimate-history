@@ -486,10 +486,11 @@ Decision and alternatives: [ADR 003](../adr/003-hosted-version.md). Operation:
   | Who | May |
   |---|---|
   | visitor | all reads except `/api/validate`, `/api/events`, `/api/feedback`, `/api/draft` and `/api/uploads/*`; `POST /api/feedback` |
-  | editor (`UH_EDITORS`) | also these and all writes |
+  | other GitHub user, if there is a privacy notice | edits in the own draft, "Send for review" |
+  | editor (`UH_EDITORS`) | all reads, publishes the own draft, decides about drafts of others |
   | nobody | `/api/query`, `/api/sync` (local app only) |
 
-  A new write route is closed for visitors by default. It also sets the security headers.
+  A new write route is for editors only by default. It also sets the security headers.
 - **`drafts`:** a write of a signed-in person never goes to the store. It changes the draft of this person
   (`/api/draft`, in the SQLite file of `feedback`). The rules are in the domain module `draft`:
   - A draft is a list of changes: note, field (or relation, picture, whole note), old and new value. The old
@@ -499,10 +500,15 @@ Decision and alternatives: [ADR 003](../adr/003-hosted-version.md). Operation:
   - "Publish" makes one changeset from the draft and gives it to the store: same checks, one commit.
   - It is a conflict if the published value is neither the old nor the new value. The person keeps or discards
     the own value. Other fields of the same note are no conflict.
+  - "Send for review" locks the draft until its author takes it back or an editor decides. The editor accepts or
+    rejects each change (`/api/reviews`). The accepted ones are one commit with the contributor as author and
+    the line `Reviewed-by`. The contributor sees the result and the comment in the draft dialog.
+  - A decision names the version that the editor saw. If the draft or the notes changed, it is refused.
+  - Limits for people who are not editors: 1 MB for a draft, 500 MB for all uploads together.
   - New pictures stay in the uploads folder of the clone until then. Unused ones go after 7 days, at a start.
 - **`publish`:** the store calls it after each write; it commits, pushes and merges `main`. A git
   error never fails an edit: the files are written, the next cycle tries again.
-- **`GET /api/session`:** `{hosted, can_edit, can_login, user, privacy}`. The UI shows visitors a read view
+- **`GET /api/session`:** `{hosted, can_edit, can_publish, can_login, user, privacy}`. The UI shows visitors a read view
   without edit controls and data gaps, and starts on the time axis. `allows()` filters keys, help and
   palette.
 - **`feedback`:** messages of visitors in one SQLite file, until an editor closes them. No name, address or

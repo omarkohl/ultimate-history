@@ -1148,6 +1148,190 @@
         }
       }
     },
+    "/api/draft/send": {
+      "post": {
+        "summary": "Send Draft",
+        "operationId": "send_draft_api_draft_send_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/draft/take-back": {
+      "post": {
+        "summary": "Take Back Draft",
+        "operationId": "take_back_draft_api_draft_take_back_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/draft/dismiss": {
+      "post": {
+        "summary": "Dismiss Outcome",
+        "operationId": "dismiss_outcome_api_draft_dismiss_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reviews": {
+      "get": {
+        "summary": "Get Reviews",
+        "operationId": "get_reviews_api_reviews_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ReviewOut"
+                  },
+                  "type": "array",
+                  "title": "Response Get Reviews Api Reviews Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reviews/{person}": {
+      "post": {
+        "summary": "Decide Review",
+        "operationId": "decide_review_api_reviews__person__post",
+        "parameters": [
+          {
+            "name": "person",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Person"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          }
+        }
+      }
+    },
     "/api/uploads/{file}": {
       "get": {
         "summary": "Get Upload",
@@ -1620,6 +1804,46 @@
           }
         ]
       },
+      "DecisionIn": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "accept": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Accept"
+          },
+          "comment": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Comment",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "accept"
+        ],
+        "title": "DecisionIn"
+      },
+      "DecisionOut": {
+        "properties": {
+          "accepted": {
+            "type": "integer",
+            "title": "Accepted"
+          }
+        },
+        "type": "object",
+        "required": [
+          "accepted"
+        ],
+        "title": "DecisionOut"
+      },
       "DeleteNote": {
         "properties": {
           "op": {
@@ -1705,11 +1929,34 @@
             },
             "type": "array",
             "title": "Changes"
+          },
+          "sent_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sent At"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OutcomeOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
         "required": [
-          "changes"
+          "changes",
+          "sent_at",
+          "outcome"
         ],
         "title": "DraftOut"
       },
@@ -2272,6 +2519,32 @@
           }
         ]
       },
+      "OutcomeOut": {
+        "properties": {
+          "accepted": {
+            "type": "integer",
+            "title": "Accepted"
+          },
+          "rejected": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Rejected"
+          },
+          "comment": {
+            "type": "string",
+            "title": "Comment"
+          }
+        },
+        "type": "object",
+        "required": [
+          "accepted",
+          "rejected",
+          "comment"
+        ],
+        "title": "OutcomeOut"
+      },
       "PatchIn": {
         "properties": {
           "version": {
@@ -2612,6 +2885,47 @@
         ],
         "title": "ResultOut"
       },
+      "ReviewOut": {
+        "properties": {
+          "person": {
+            "type": "integer",
+            "title": "Person"
+          },
+          "login": {
+            "type": "string",
+            "title": "Login"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "sent_at": {
+            "type": "string",
+            "title": "Sent At"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/ChangeOut"
+            },
+            "type": "array",
+            "title": "Changes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "person",
+          "login",
+          "message",
+          "sent_at",
+          "version",
+          "changes"
+        ],
+        "title": "ReviewOut"
+      },
       "SessionOut": {
         "properties": {
           "hosted": {
@@ -2621,6 +2935,10 @@
           "can_edit": {
             "type": "boolean",
             "title": "Can Edit"
+          },
+          "can_publish": {
+            "type": "boolean",
+            "title": "Can Publish"
           },
           "can_login": {
             "type": "boolean",
@@ -2652,6 +2970,7 @@
         "required": [
           "hosted",
           "can_edit",
+          "can_publish",
           "can_login",
           "user"
         ],

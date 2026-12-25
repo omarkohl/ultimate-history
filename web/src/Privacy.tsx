@@ -43,14 +43,15 @@ export function PrivacyDialog({
         the latest after 12 months. Backups can keep it for 30 more days. Please
         write no personal data that is not necessary.
       </p>
-      <h3>When you sign in to edit</h3>
+      <h3>When you sign in to suggest or edit</h3>
       <p>
         You sign in with GitHub. Your GitHub name and number are in a cookie in
         your browser for 30 days, or until you sign out. Your changes are in a
-        draft on the server, with your GitHub name and number, until you publish
-        or discard them. A draft that you do not touch for 12 months is deleted.
-        Published edits are public in the history of the project on GitHub, with
-        your GitHub name. They stay there.
+        draft on the server, with your GitHub name and number, until they are
+        published, rejected or discarded. The editors read a draft only after
+        you send it for review. A draft that you do not touch for 12 months is
+        deleted. Published changes are public in the history of the project on
+        GitHub, with your GitHub name. They stay there.
       </p>
       <h3>Why, and your rights</h3>
       <p>
