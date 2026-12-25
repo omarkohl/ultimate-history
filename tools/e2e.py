@@ -8,7 +8,9 @@ import sys
 import tempfile
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import IO
 
 from uh.app import ensure_ui_built
 
@@ -30,6 +32,7 @@ SKIP = shutil.ignore_patterns(
     "test-results",
 )
 STOP_SECONDS = 15
+SHARDS = 3
 
 
 def free_port() -> int:
@@ -82,10 +85,9 @@ def make_remote(repo: Path) -> None:
         subprocess.run(["git", *args], cwd=repo, check=True)
 
 
-def main() -> int:
+def run_suite(args: list[str], stdout: IO[bytes] | None = None) -> int:
+    """Run Playwright against servers on their own copy of the repo."""
     web = ROOT / "web"
-    # Must be current here: the server would run `npm ci` through the symlink below.
-    ensure_ui_built(web)
     with tempfile.TemporaryDirectory(prefix="uh-e2e-") as tmp:
         repo = Path(tmp) / "repo"
         shutil.copytree(ROOT, repo, ignore=SKIP)
@@ -114,15 +116,55 @@ def main() -> int:
                 "E2E_HOSTED_URL": hosted_url,
                 "E2E_REPO": str(repo),
             }
-            args = ["npx", "playwright", "test", *sys.argv[1:]]
-            code = subprocess.run(args, cwd=web, env=env, check=False).returncode
+            code = subprocess.run(
+                ["npx", "playwright", "test", *args],
+                cwd=web,
+                env=env,
+                stdout=stdout,
+                stderr=None if stdout is None else subprocess.STDOUT,
+                check=False,
+            ).returncode
         finally:
             for server in servers:
                 stop(server)
         if code != 0:
             for log in logs:
-                print(log.read_text(errors="replace")[-3000:])
+                text = log.read_text(errors="replace")[-3000:]
+                if stdout is None:
+                    print(text)
+                else:
+                    stdout.write(text.encode())
         return code
+
+
+def run_shard(number: int) -> tuple[int, str]:
+    # Playwright empties its output folder at the start, so each shard needs its own.
+    args = [
+        "--project=main",
+        f"--shard={number}/{SHARDS}",
+        f"--output=test-results/shard-{number}",
+    ]
+    with tempfile.TemporaryFile() as out:
+        code = run_suite(args, out)
+        out.seek(0)
+        return code, out.read().decode(errors="replace")
+
+
+def run_all() -> int:
+    codes = []
+    with ThreadPoolExecutor(SHARDS) as pool:
+        for code, output in pool.map(run_shard, range(1, SHARDS + 1)):
+            print(output, flush=True)
+            codes.append(code)
+    codes.append(run_suite(["--project=speed", "--output=test-results/speed"]))
+    return max(codes, key=abs)
+
+
+def main() -> int:
+    # Must be current here: the servers would run `npm ci` through the symlink.
+    ensure_ui_built(ROOT / "web")
+    args = sys.argv[1:]
+    return run_suite(args) if args else run_all()
 
 
 if __name__ == "__main__":

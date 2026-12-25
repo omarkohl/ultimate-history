@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from tools.check_web import check_web
 from uh.app import ensure_ui_built, openapi_json
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -81,3 +82,24 @@ def test_dependencies_are_installed_again_when_the_lock_file_is_newer(
     ensure_ui_built(web)
 
     assert npm_log.read_text().splitlines()[0] == "ci"
+
+
+def test_web_check_installs_only_after_a_change_of_the_lock_file(
+    npm_log: Path, tmp_path: Path
+) -> None:
+    web = make_web(tmp_path)
+    lock = web / "package-lock.json"
+    lock.write_text("{}")
+
+    check_web(web)
+    assert npm_log.read_text().splitlines() == ["ci", "run check"]
+
+    npm_log.unlink()
+    check_web(web)
+    assert npm_log.read_text().splitlines() == ["run check"]
+
+    npm_log.unlink()
+    later = lock.stat().st_mtime + 60
+    os.utime(lock, (later, later))
+    check_web(web)
+    assert npm_log.read_text().splitlines() == ["ci", "run check"]

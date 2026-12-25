@@ -154,7 +154,8 @@ fails on a sample. ESLint disables need a reason: `// eslint-disable-next-line r
 
 `uv run main.py test-e2e` builds the UI, copies the repo to a temp dir, starts `serve` and a
 read-only `serve-hosted` there and runs Playwright (`web/e2e/`, Chromium) against it, so nothing touches `src/data/`. Extra
-arguments go to Playwright (`-g name`). Install the browser once with
+arguments go to Playwright (`-g name`). Without arguments it runs three groups of tests at the same time, each with
+its own copy and servers, and then `speed.spec.ts` alone. Install the browser once with
 `npx --prefix web playwright install chromium`. Tests seed their notes through the API, navigate
 with clicks and keys (palette, never URLs with ids) and find elements by role, label or text.
 `speed.spec.ts` checks the budget of design section 7 (key action < 50 ms, save < 200 ms, medians).
@@ -167,6 +168,8 @@ uv run main.py fix           # format + lint fix
 uv run main.py format-check  # or: format, lint, typecheck, test, validate, web, test-e2e
 uv run main.py commit-messages  # or with a git range: HEAD~3..HEAD
 ```
+
+`test` uses all processor cores (`pytest -n auto`). `web` runs `npm ci` only if `package-lock.json` changed.
 
 `make` lists the same commands as short targets (`make check`, `make test ARGS="-k name"`).
 

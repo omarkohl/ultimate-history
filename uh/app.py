@@ -81,9 +81,13 @@ def dependencies_outdated(web_dir: Path) -> bool:
     return lock.is_file() and lock.stat().st_mtime > installed.stat().st_mtime
 
 
-def ensure_ui_built(web_dir: Path) -> None:
+def ensure_dependencies(web_dir: Path) -> None:
     if dependencies_outdated(web_dir):
         run_npm(web_dir, "ci")
+
+
+def ensure_ui_built(web_dir: Path) -> None:
+    ensure_dependencies(web_dir)
     dist = web_dir / "dist" / "index.html"
     newest = max((p.stat().st_mtime for p in ui_sources(web_dir)), default=0.0)
     if not dist.is_file() or dist.stat().st_mtime < newest:
