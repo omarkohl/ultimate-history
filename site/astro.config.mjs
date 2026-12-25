@@ -1,5 +1,6 @@
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
+import { PREVIEW } from "./src/preview.mjs";
 
 const page = (label, slug) => ({ label, slug });
 
@@ -19,15 +20,10 @@ export default defineConfig({
         "./src/docs.css",
       ],
       components: { SocialIcons: "./src/components/DocsNav.astro" },
-      head: [
-        {
-          tag: "meta",
-          attrs: {
-            property: "og:image",
-            content: "https://ultimatehistory.org/preview.png",
-          },
-        },
-      ],
+      head: Object.entries(PREVIEW).map(([property, content]) => ({
+        tag: "meta",
+        attrs: { property, content },
+      })),
       editLink: {
         baseUrl: "https://github.com/omarkohl/ultimate-history/edit/main/site/",
       },

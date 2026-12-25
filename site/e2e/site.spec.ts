@@ -102,3 +102,44 @@ test("all links between the pages of the site work", async ({ page }) => {
     10,
   );
 });
+
+for (const path of ["/", "/docs/", "/docs/study/"]) {
+  test(`${path} has a title, a text and a picture to share`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const meta = await page.evaluate(() =>
+      Object.fromEntries(
+        [...document.querySelectorAll("meta")].map((m) => [
+          m.getAttribute("property") ?? m.name,
+          m.content,
+        ]),
+      ),
+    );
+    expect(meta).toMatchObject({
+      "og:site_name": "Ultimate History",
+      "og:title": expect.stringMatching(/./),
+      "og:description": expect.stringMatching(/./),
+      "og:url": `https://ultimatehistory.org${path}`,
+      "og:image": "https://ultimatehistory.org/preview.png",
+      "og:image:alt": expect.stringMatching(/./),
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "twitter:card": "summary_large_image",
+    });
+  });
+}
+
+// web/index.html of the app names the second one.
+for (const picture of ["/preview.png", "/preview-app.png"]) {
+  test(`${picture} has the size that the pages say`, async ({ page }) => {
+    await page.goto("/");
+    const size = await page.evaluate(async (src) => {
+      const image = new Image();
+      image.src = src;
+      await image.decode();
+      return [image.naturalWidth, image.naturalHeight];
+    }, picture);
+    expect(size).toEqual([1200, 630]);
+  });
+}

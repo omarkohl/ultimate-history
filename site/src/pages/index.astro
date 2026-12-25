@@ -33,6 +33,7 @@ import Screen from "../components/Screen.astro";
 import Story, { type Step } from "../components/Story.astro";
 import { findEntry, parseDeck } from "../lib/deck";
 import { ANKIWEB, APP, REPOSITORY } from "../links";
+import { PREVIEW } from "../preview.mjs";
 
 const deck = parseDeck(
   JSON.parse(
@@ -76,10 +77,17 @@ const description = `A free Anki deck of ${deck.persons.length} people, ${deck.e
     <link rel="canonical" href={Astro.site} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Ultimate History" />
+    <meta property="og:site_name" content="Ultimate History" />
+    <meta property="og:locale" content="en" />
+    <meta
+      property="og:title"
+      content="Ultimate History: learn history by its connections"
+    />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={Astro.site} />
-    <meta property="og:image" content={new URL("/preview.png", Astro.site)} />
+    {Object.entries(PREVIEW).map(([property, content]) => (
+      <meta property={property} content={content} />
+    ))}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#152c66" />
   </head>

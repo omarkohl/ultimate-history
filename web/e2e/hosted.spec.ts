@@ -149,3 +149,12 @@ test("the browser tab has an icon", async ({ page }) => {
   });
   expect(width).toBeGreaterThan(0);
 });
+
+test("a shared link has a title, a text and a picture", async ({ request }) => {
+  const response = await request.get(process.env.E2E_HOSTED_URL ?? "");
+  const html = await response.text();
+  for (const name of ["og:title", "og:description", "og:image:alt"]) {
+    expect(html).toMatch(new RegExp(`property="${name}"\\s+content="[^"]+"`));
+  }
+  expect(html).toContain("https://ultimatehistory.org/preview-app.png");
+});
