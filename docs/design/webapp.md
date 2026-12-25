@@ -380,7 +380,7 @@ v1 features:
 - Detail editor: fields show as rendered HTML. Inline edit as simple text (line breaks, lists, `*italic*`,
   `**bold**`, Markdown links) or as raw HTML, with a preview. No WYSIWYG editor: browsers rewrite the
   HTML (`<div>`, `&nbsp;`), so a small edit would change unrelated parts of the text.
-- Preview Anki cards (button next to the title of the note, also for visitors): question and answer sides one after the other. The
+- Preview Anki cards (button below the note, also for visitors): question and answer sides one after the other. The
   server fills the templates of `src/note_models` for each request, by the rules of Anki.
 - Relations editor: autocomplete target, edit description. A group for persons and one for events, each with
   "★ 3 of 5" (the limit is per target type), important ones first. A star or the `a` key toggles `important`.

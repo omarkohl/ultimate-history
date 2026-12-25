@@ -7,11 +7,11 @@ import {
   reverseOf,
   type RelationGroup,
 } from "./lib/relations";
-import { NoteHead } from "./NoteHead";
+import { PreviewButton } from "./PreviewButton";
 import { RelationList, RelationsTitle } from "./RelationList";
 import { Way } from "./Way";
 import { noteHash } from "./lib/route";
-import { plainText, withoutCloze } from "./lib/text";
+import { plainText, titleOf, withoutCloze } from "./lib/text";
 
 interface Props {
   note: Note | null;
@@ -59,7 +59,7 @@ export function NoteView({ note, relations, byGuid, onFeedback }: Props) {
 
   return (
     <article>
-      <NoteHead note={note} />
+      <h2>{titleOf(note)}</h2>
       {note.picture && (
         <section className="picture" aria-label="Picture">
           <img
@@ -116,13 +116,14 @@ export function NoteView({ note, relations, byGuid, onFeedback }: Props) {
         {others.length > 0 && <h3>One-way from other notes</h3>}
         {others.map(incoming)}
       </section>
-      {onFeedback && (
-        <p className="note-actions">
+      <div className="note-actions">
+        {onFeedback && (
           <button type="button" onClick={onFeedback}>
             Report a mistake
           </button>
-        </p>
-      )}
+        )}
+        <PreviewButton note={note} />
+      </div>
     </article>
   );
 }

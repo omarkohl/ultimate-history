@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NoteHead } from "./NoteHead";
+import { PreviewButton } from "./PreviewButton";
 import { ConfirmDelete } from "./ConfirmDelete";
 import { Field } from "./Field";
 import { Picture } from "./Picture";
@@ -73,7 +73,7 @@ export function NoteDetail({
 
   return (
     <article>
-      <NoteHead note={note} />
+      <h2>{title}</h2>
       {!isCard(note.type) && (
         <Picture note={note} onSaveField={saveField} onLost={onLost} />
       )}
@@ -103,7 +103,8 @@ export function NoteDetail({
         actions={edits}
         onNewCard={onNewCard}
       />
-      <p className="note-actions">
+      <div className="note-actions">
+        <PreviewButton note={note} />
         <button
           type="button"
           onClick={() => {
@@ -113,7 +114,7 @@ export function NoteDetail({
         >
           Delete note
         </button>
-      </p>
+      </div>
       {confirming && (
         <ConfirmDelete
           title={title}
