@@ -102,11 +102,7 @@ export function TimeChooser({
         Show
       </button>
       <Hint label="About the years">
-        <p>Write 1815, 44 BCE or 7 million BCE.</p>
-        <p>
-          On the timeline you can also {touch ? "tap" : "drag over"} the bar
-          with the years.
-        </p>
+        <p>Write 1815, 44 BCE or 7 million BCE, or choose a period below.</p>
       </Hint>
       <Options
         id={list}

@@ -19,7 +19,6 @@ import {
   buildLogAxis,
   formatPeriod,
   hasRoom,
-  marksAround,
   px,
   ticks,
   yearAt,
@@ -204,7 +203,7 @@ interface AxisProps {
   items: TimelineItem[];
   filtered: boolean;
   period: Period | null;
-  onPeriod: (period: Period | null) => void;
+  onCenter: (clientX: number) => void;
 }
 
 function AxisHeader({
@@ -215,23 +214,9 @@ function AxisHeader({
   items,
   filtered,
   period,
-  onPeriod,
+  onCenter,
 }: AxisProps) {
-  const [drag, setDrag] = useState<{
-    x: number;
-    at: number;
-    to: number;
-  } | null>(null);
-  const yearOfEvent = (e: React.PointerEvent) =>
-    yearAt(
-      axis,
-      e.clientX - e.currentTarget.getBoundingClientRect().left,
-      scale,
-    );
   const bucketScale = axis.log ? scale : packed;
-  const shown = drag
-    ? marksAround(axis, bucketScale, drag.at, drag.to)
-    : period;
   const buckets = useMemo(
     () => density(items, axis, bucketScale),
     [items, axis, bucketScale],
@@ -241,36 +226,11 @@ function AxisHeader({
     <div
       className="tl-axis"
       role="group"
-      aria-label="Select a period"
-      title="Click a bar or drag over the years to show only that period"
+      aria-label="Years"
+      title="Click a year to center it, drag to move the timeline"
       style={{ height: HEADER }}
-      onPointerDown={(e) => {
-        e.stopPropagation();
-        if (e.button === 0) {
-          e.currentTarget.setPointerCapture(e.pointerId);
-          const at = yearOfEvent(e);
-          setDrag({ x: e.clientX, at, to: at });
-        }
-      }}
-      onPointerMove={(e) => {
-        if (drag) {
-          const moved =
-            drag.to !== drag.at || Math.abs(e.clientX - drag.x) > DRAG_PX;
-          setDrag({ ...drag, to: moved ? yearOfEvent(e) : drag.at });
-        }
-      }}
-      onPointerUp={() => {
-        if (drag && shown) {
-          const again =
-            drag.to === drag.at &&
-            shown.from === period?.from &&
-            shown.to === period.to;
-          onPeriod(again ? null : shown);
-        }
-        setDrag(null);
-      }}
-      onPointerCancel={() => {
-        setDrag(null);
+      onClick={(e) => {
+        onCenter(e.clientX);
       }}
     >
       {ticks(axis, scale, seen).map((t) => (
@@ -286,15 +246,15 @@ function AxisHeader({
             ...placed(b.start, b.end),
             height: 2 + (DENSITY_PX * b.count) / most,
           }}
-          title={`${formatPeriod({ from: b.year, to: b.to })}: ${String(b.count)} notes. Click to show only these years, drag to select more.`}
+          title={`${formatPeriod({ from: b.year, to: b.to })}: ${String(b.count)} notes`}
         />
       ))}
-      {shown && (
+      {period && (
         <span
           className="tl-period"
-          style={placed(axis.position(shown.from), axis.position(shown.to))}
+          style={placed(axis.position(period.from), axis.position(period.to))}
         >
-          <span>{formatPeriod(shown)}</span>
+          <span>{formatPeriod(period)}</span>
         </span>
       )}
     </div>
@@ -398,7 +358,6 @@ interface Props {
   onSelect: (guid: string | null) => void;
   onOpen: (guid: string) => void;
   period: Period | null;
-  onPeriod: (period: Period | null) => void;
   /** A click on the bar of a named period. */
   onPick: (period: NamedPeriod) => void;
 }
@@ -420,7 +379,6 @@ export function TimeAxis({
   onSelect,
   onOpen,
   period,
-  onPeriod,
   onPick,
 }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
@@ -653,6 +611,18 @@ export function TimeAxis({
     },
     [axis, moveTo],
   );
+
+  const centerOn = (clientX: number) => {
+    const el = scroller.current;
+    if (el) {
+      const { left, width } = el.getBoundingClientRect();
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+      el.scrollBy({
+        left: clientX - left - width / 2,
+        behavior: still.matches ? "instant" : "smooth",
+      });
+    }
+  };
 
   const zoomDot = useCallback(
     (clientX: number) => {
@@ -953,6 +923,7 @@ export function TimeAxis({
           oldest={oldest}
           now={now}
           items={timeline.items}
+          shown={items}
           view={overview}
           onGo={(year) => {
             jumped.current = true;
@@ -1064,7 +1035,7 @@ export function TimeAxis({
             items={anyPeriod}
             filtered={anyPeriod.length < timeline.items.length}
             period={period}
-            onPeriod={onPeriod}
+            onCenter={centerOn}
           />
           {period && (
             <span
@@ -1175,12 +1146,12 @@ export function TimeAxis({
         </button>
         <Hint label="About the timeline">
           <p>
-            The strip at the top shows all time. Click or drag in it to move the
-            timeline.
+            The strip at the top shows all time. Click near a mark to go to that
+            note, or drag to move the timeline.
           </p>
           <p>
-            Click a year in the bar below the strip, or drag over several, to
-            see only that period.
+            Click a year in the bar below the strip to center it. Drag anywhere
+            to move.
           </p>
           <p>Ctrl and the mouse wheel, or two fingers, change the zoom.</p>
           <p>?2 on a note: there are 2 questions about it.</p>

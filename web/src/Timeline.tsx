@@ -168,9 +168,6 @@ export function Timeline({
           onSelect={select}
           onOpen={open}
           period={period}
-          onPeriod={(next) => {
-            setFilter({ ...filter, period: next });
-          }}
           onPick={(p) => {
             const on = p.name === period?.name;
             setFilter({ ...filter, period: on ? null : p });

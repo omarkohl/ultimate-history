@@ -152,35 +152,6 @@ const roundStep = (years: number) =>
 export const bucketStep = (scale: number) =>
   Math.max(BUCKET_YEARS, roundStep(MIN_BUCKET_PX / scale));
 
-/** A click takes one bar of the density; a drag snaps to the marks of the axis. */
-export function periodBetween(a: number, b: number, scale: number): Period {
-  const bucket = bucketStep(scale);
-  const step = a === b ? bucket : Math.min(tickStep(scale), bucket);
-  const from = Math.floor(Math.min(a, b) / step) * step;
-  return {
-    from,
-    to: Math.max(Math.ceil(Math.max(a, b) / step) * step, from + step),
-  };
-}
-
-/** As `periodBetween`; a logarithmic axis has marks but no equal steps. */
-export function marksAround(
-  axis: Axis,
-  scale: number,
-  a: number,
-  b: number,
-): Period {
-  if (!axis.log) {
-    return periodBetween(a, b, scale);
-  }
-  const [first, last] = [Math.min(a, b), Math.max(a, b)];
-  const marks = marksOf(axis, scale);
-  return {
-    from: marks.findLast((y) => y <= first) ?? first,
-    to: marks.find((y) => y > last) ?? axis.to,
-  };
-}
-
 /** The marks of the axis with both ends. */
 export function marksOf(axis: Axis, scale: number): number[] {
   const inner = ticks(axis, scale).map((t) => t.year);

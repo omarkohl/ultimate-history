@@ -1669,12 +1669,12 @@ main > .timeline {
 .tl-strip > i {
   position: absolute;
   bottom: 0;
-  width: 1px;
-  height: 4px;
+  width: 2px;
+  height: 5px;
   background: var(--text-muted);
-  opacity: 0.35;
+  opacity: 0.5;
 }
-.tl-strip > button {
+.tl-place {
   position: absolute;
   top: 1px;
   height: 16px;
@@ -1689,10 +1689,6 @@ main > .timeline {
   border-left: 1px solid var(--border-strong);
   border-radius: 0;
   box-shadow: none;
-}
-.tl-strip > button:hover {
-  color: var(--text);
-  text-decoration: underline;
 }
 .tl-frame {
   position: absolute;
@@ -1732,8 +1728,7 @@ main > .timeline {
   z-index: 3;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
-  cursor: crosshair;
-  touch-action: pan-x;
+  cursor: pointer;
   user-select: none;
 }
 .tl-period,

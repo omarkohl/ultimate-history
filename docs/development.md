@@ -132,12 +132,11 @@ applies the filter and shows the relations of the active note and its card;
 position while the list is open. `lib/axis.ts` maps years to places. The linear axis is true to length. A browser
 cannot scroll billions of pixels, so a near view covers only the time around one year (`MAX_PX`, `around`); near its
 end, or after a jump, the axis is built again around the new year. `Overview.tsx`, the strip with all time, only
-moves the view: a click or a drag there never changes the zoom. Blue is for persons, orange for events, violet for
+moves the view: a click or a drag there never changes the zoom. A click near a note goes to the note. Blue is for persons, orange for events, violet for
 periods, gray for the years on the screen. `lib/timeline.ts` packs the rows. Only CSS
 (`--k`) computes the item positions, so a zoom step does not render the items again. Keys there:
 arrows, `Home`, `End`, `+`, `-`, `0` (the selected period, else the notes after 4000 BCE; on the log scale all time), `l` (log scale), `Enter` (editor); `Ctrl`+wheel zooms, drag pans.
-A click on a bar of the time bar or a drag over it selects a period (again: all years); notes that were there for a
-part of it stay. A click keeps a note selected while you scroll (`Esc`,
+A click on the time bar centers that year; it never filters (the Time menu and the search field do). A click keeps a note selected while you scroll (`Esc`,
 `✕` or a click on an empty place ends it); its card has the "Edit" button, and "Jump to it" scrolls the axis back to the note. A double-click or `Enter` opens it at
 once. Without a click, the note below the pointer is active. The active note has lines to its relations; an arrow in a circle marks a one-way relation, as in the
 neighborhood graph.

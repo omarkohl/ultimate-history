@@ -5,6 +5,13 @@ const axis = (page: Page) => page.getByRole("group", { name: "Time axis" });
 const bar = (page: Page, name: string) =>
   axis(page).getByRole("link", { name: new RegExp(`^${name},`) });
 
+/** The line at the left of the label is the year. */
+const clickYear = (page: Page, label: string, right = 1) =>
+  page
+    .getByRole("group", { name: "All time" })
+    .getByText(label, { exact: true })
+    .click({ position: { x: right, y: 8 } });
+
 test("v shows the open note on the time axis and goes back to the editor", async ({
   page,
   request,
@@ -186,16 +193,22 @@ test("the strip with all time moves the view and keeps the zoom", async ({
   const edo = axis(page).getByRole("button", { name: /^Edo period/ });
   const width = async () => (await edo.boundingBox())?.width ?? 0;
   const strip = page.getByRole("group", { name: "All time" });
-  await strip.getByRole("button", { name: "1800" }).click();
+  await clickYear(page, "1800");
   await expect(edo).toBeInViewport();
   const before = await width();
   expect(before).toBeGreaterThan(0);
 
-  await strip.getByRole("button", { name: "100M BCE" }).click();
+  await clickYear(page, "100M BCE");
   await expect(era).toBeInViewport();
-  await expect(
-    axis(page).getByText("100M BCE", { exact: true }),
-  ).toBeInViewport();
+  const labels = axis(page).getByText(/^(9\d|10\d)(\.\d+)?M BCE$/);
+  await expect
+    .poll(async () => {
+      const boxes = await Promise.all(
+        (await labels.all()).map((l) => l.boundingBox()),
+      );
+      return boxes.some((b) => b !== null && b.x >= 0 && b.x < 1280);
+    })
+    .toBe(true);
   const box = await strip.boundingBox();
   const [x, y] = [box?.x ?? 0, (box?.y ?? 0) + 18];
   await page.mouse.move(x + (box?.width ?? 0) * 0.5, y);
@@ -205,7 +218,7 @@ test("the strip with all time moves the view and keeps the zoom", async ({
   await page.mouse.up();
   await expect(era).toBeInViewport();
 
-  await strip.getByRole("button", { name: "1800" }).click();
+  await clickYear(page, "1800");
   await expect(edo).toBeInViewport();
   expect(await width()).toBeCloseTo(before, 0);
   await page.getByRole("button", { name: /^Time/ }).click();
@@ -240,10 +253,7 @@ test("a period can be selected on the timeline and edited", async ({
   const card = page.getByRole("complementary", { name: "Selected note" });
   await expect(card).toContainText("An age of tests");
   await expect(era).toBeInViewport();
-  await page
-    .getByRole("group", { name: "All time" })
-    .getByRole("button", { name: "4B BCE" })
-    .click();
+  await clickYear(page, "4B BCE");
   await expect(era).not.toBeInViewport();
   await card.getByRole("button", { name: "Jump to it" }).click();
   await expect(era).toBeInViewport();
@@ -262,14 +272,18 @@ test("a period can be selected on the timeline and edited", async ({
   ).toBeVisible();
 });
 
+test("a click on the strip near a note goes to the note", async ({ page }) => {
+  await openApp(page);
+  await page.getByRole("link", { name: "Timeline" }).click();
+  await clickYear(page, "10M BCE", 14);
+  await expect(bar(page, "Toumaï")).toBeInViewport();
+});
+
 test("a jump reaches a very old note", async ({ page }) => {
   await openThroughPalette(page, "Toumaï");
   await page.keyboard.press("v");
   await expect(bar(page, "Toumaï")).toBeInViewport();
-  await page
-    .getByRole("group", { name: "All time" })
-    .getByRole("button", { name: "1800" })
-    .click();
+  await clickYear(page, "1800");
   await expect(bar(page, "Toumaï")).toHaveCount(0);
   await page.getByRole("button", { name: "Jump to it" }).click();
   await expect(bar(page, "Toumaï")).toBeInViewport();
@@ -334,39 +348,37 @@ test("a type key filters the time axis and the list", async ({ page }) => {
   await expect(page.getByText(/^Filter on/)).toHaveCount(0);
 });
 
-test("a click or a drag on the time bar shows only that period", async ({
+test("a click or a drag on the years moves the axis and filters nothing", async ({
   page,
   request,
 }) => {
-  await seedPerson(request, "E2E Period Person");
-  await openThroughPalette(page, "E2E Period Person");
+  await seedPerson(request, "E2E Years Person");
+  await openThroughPalette(page, "E2E Years Person");
   await page.keyboard.press("v");
-  const own = bar(page, "E2E Period Person");
+  const own = bar(page, "E2E Years Person");
   await expect(own).toBeFocused();
-  const header = page.getByRole("group", { name: "Select a period" });
-  const box = await own.boundingBox();
-  // Measured each time: the filter rows above can move the bar.
-  const row = async () => ((await header.boundingBox())?.y ?? 0) + 40;
-  const x = (years: number) => (box?.x ?? 0) + ((box?.width ?? 0) * years) / 50;
+  const years = page.getByRole("group", { name: "Years" });
+  const row = ((await years.boundingBox())?.y ?? 0) + 40;
+  const left = async () => (await own.boundingBox())?.x ?? 0;
+  const middle = await axis(page).evaluate((el) => {
+    const { x, width } = el.getBoundingClientRect();
+    return x + width / 2;
+  });
 
-  await page.mouse.click(x(10), await row());
-  const chips = page.getByRole("list", { name: "Active filters" });
-  await expect(chips).toHaveText(/1800–1824/);
-  await expect(own).toBeAttached();
+  await page.mouse.click((await left()) + 2, row);
+  await expect
+    .poll(async () => Math.abs((await left()) - middle))
+    .toBeLessThan(10);
 
-  const y = await row();
-  await page.mouse.move(x(60), y);
+  await page.mouse.move(middle, row);
   await page.mouse.down();
-  await page.mouse.move(x(90), y, { steps: 4 });
+  await page.mouse.move(middle - 200, row, { steps: 4 });
   await page.mouse.up();
-  await expect(chips).toHaveText(/1850–1899/);
-  await expect(own).toBeAttached();
-  await page.mouse.click(x(60), await row());
-  await page.mouse.click(x(80), await row());
-  await expect(chips).toHaveText(/1875–1899/);
-  await expect(own).toHaveCount(0);
-
-  await page.mouse.click(x(80), await row());
-  await expect(chips).toHaveCount(0);
-  await expect(own).toBeAttached();
+  await expect
+    .poll(async () => Math.abs((await left()) - (middle - 200)))
+    .toBeLessThan(10);
+  await expect(page.getByRole("list", { name: "Active filters" })).toHaveCount(
+    0,
+  );
+  await expect(own).toHaveClass(/is-active/);
 });

@@ -6,8 +6,6 @@ import {
   formatPeriod,
   formatYear,
   hasRoom,
-  marksAround,
-  periodBetween,
   px,
   ticks,
   yearAt,
@@ -160,25 +158,7 @@ describe("yearAt", () => {
   });
 });
 
-describe("periodBetween", () => {
-  it("takes the whole bar of the density for a click", () => {
-    expect(periodBetween(1812, 1812, 5)).toEqual({ from: 1800, to: 1825 });
-    expect(periodBetween(-3, -3, 5)).toEqual({ from: -25, to: 0 });
-  });
-
-  it("snaps a drag to the marks, in both directions", () => {
-    expect(periodBetween(1812, 1861, 5)).toEqual({ from: 1800, to: 1875 });
-    expect(periodBetween(1861, 1812, 5)).toEqual({ from: 1800, to: 1875 });
-    expect(periodBetween(1812.4, 1816.2, 30)).toEqual({ from: 1812, to: 1818 });
-  });
-
-  it("takes longer steps where a century is only a few pixels", () => {
-    expect(periodBetween(-66.5e6, -66.5e6, 1e-6)).toEqual({
-      from: -70e6,
-      to: -60e6,
-    });
-  });
-
+describe("formatPeriod", () => {
   it("is named by its first and last year", () => {
     expect(formatPeriod({ from: 1800, to: 1825 })).toBe("1800–1824");
     expect(formatPeriod({ from: -25, to: 25 })).toBe("25 BCE–24");
@@ -213,22 +193,6 @@ describe("the logarithmic axis", () => {
     const gaps = places.slice(1).map((x, i) => x - (places[i] ?? 0));
     expect(Math.min(...gaps)).toBeGreaterThanOrEqual(60);
     expect(marks.map((t) => t.label)).toContain("1B BCE");
-  });
-
-  it("snaps a period to the marks", () => {
-    const marks = ticks(axis, 1000).map((t) => t.year);
-    const { from, to } = marksAround(axis, 1000, 1801, 1850);
-    expect(from).toBeLessThanOrEqual(1801);
-    expect(to).toBeGreaterThan(1850);
-    expect(marks).toEqual(expect.arrayContaining([from, to]));
-    expect(marksAround(axis, 100, FIRST, FIRST).from).toBe(FIRST);
-  });
-
-  it("keeps the rule of the linear axis there", () => {
-    const linear = buildLinearAxis(1800, 1900, 5);
-    expect(marksAround(linear, 5, 1812, 1812)).toEqual(
-      periodBetween(1812, 1812, 5),
-    );
   });
 });
 
