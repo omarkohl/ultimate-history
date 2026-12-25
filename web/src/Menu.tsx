@@ -77,8 +77,8 @@ export function Menu({ label, chosen, title, icon, children }: Props) {
           {phone && (
             <div className="sheet-head">
               <strong>{title}</strong>
-              <button type="button" onClick={close}>
-                Done
+              <button type="button" aria-label="Close" onClick={close}>
+                ✕
               </button>
             </div>
           )}

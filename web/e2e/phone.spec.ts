@@ -92,7 +92,7 @@ test("the filters fit on a phone and can be closed", async ({ page }) => {
     await page.getByRole("button", { name: button }).tap();
     const sheet = page.getByRole("dialog", { name });
     await expectOnScreen(sheet);
-    await sheet.getByRole("button", { name: "Done" }).tap();
+    await sheet.getByRole("button", { name: "Close" }).tap();
     await expect(sheet).toHaveCount(0);
   }
   await page.getByRole("button", { name: /^Persons/ }).tap();
