@@ -1209,6 +1209,14 @@ footer p[role="alert"] {
   box-shadow: var(--shadow);
   animation: rise 160ms ease-out;
 }
+.dialog.about {
+  max-height: 80vh;
+  padding: var(--space-5);
+  line-height: 1.6;
+}
+.dialog.about p {
+  margin: 0 0 var(--space-3);
+}
 .dialog:focus-visible {
   outline: none;
 }

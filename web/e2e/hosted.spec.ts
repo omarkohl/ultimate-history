@@ -53,6 +53,44 @@ test("a visitor browses the site and cannot edit", async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
+test("a visitor finds the source code and the license of the content", async ({
+  page,
+}) => {
+  await page.goto(process.env.E2E_HOSTED_URL ?? "");
+  const about = page.getByRole("contentinfo", { name: "About" });
+  await expect(about.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+    "href",
+    "https://github.com/omarkohl/ultimate-history",
+  );
+  await expect(
+    about.getByRole("link", { name: "CC BY-SA 4.0" }),
+  ).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/4.0/");
+  await expect(about).toContainText("Source & license");
+});
+
+test("a visitor from a random link can read what the site is", async ({
+  page,
+}) => {
+  await page.goto(process.env.E2E_HOSTED_URL ?? "");
+  const open = page.getByRole("button", { name: "What is this site?" });
+  await open.click();
+  const dialog = page.getByRole("dialog", { name: "About Ultimate History" });
+  await expect(dialog).toContainText("Anki");
+  await expect(
+    dialog.getByRole("link", { name: "Get the deck" }),
+  ).toHaveAttribute("href", "https://ankiweb.net/shared/info/1816180599");
+
+  await dialog.getByRole("heading", { level: 2 }).click();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: "Close" }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(open).toBeFocused();
+
+  await open.click();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+});
+
 test("the browser tab has an icon", async ({ page }) => {
   await page.goto(process.env.E2E_HOSTED_URL ?? "");
   const width = await page.evaluate(async () => {

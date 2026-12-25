@@ -7,6 +7,7 @@ import {
   type CSSProperties,
 } from "react";
 import { useStore } from "zustand";
+import { AboutDialog, AboutFooter } from "./About";
 import { Account } from "./Account";
 import { AnkiActions } from "./AnkiActions";
 import { FilterBar } from "./FilterBar";
@@ -90,7 +91,9 @@ export function App() {
     type: NoteType;
     about: Note | null;
   } | null>(null);
-  const [overlay, setOverlay] = useState<"palette" | "help" | null>(null);
+  const [overlay, setOverlay] = useState<"palette" | "help" | "about" | null>(
+    null,
+  );
   const [notice, setNotice] = useState({ text: "", n: 0 });
   const focusListNext = useRef(false);
 
@@ -489,11 +492,25 @@ export function App() {
         </p>
       )}
       {canEdit && <StatusBar />}
+      {visiting && (
+        <AboutFooter
+          onOpen={() => {
+            setOverlay("about");
+          }}
+        />
+      )}
       {overlay === "palette" && (
         <Palette
           notes={notes}
           actions={PALETTE_ACTIONS.filter((a) => allowed(a.id))}
           onPick={pick}
+          onClose={() => {
+            setOverlay(null);
+          }}
+        />
+      )}
+      {overlay === "about" && (
+        <AboutDialog
           onClose={() => {
             setOverlay(null);
           }}
