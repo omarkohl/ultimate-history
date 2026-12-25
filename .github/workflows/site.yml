@@ -1,7 +1,15 @@
 name: site
 
-# By hand, so that the site changes together with the deck on AnkiWeb.
+# The paths are all the files that the build of the site reads.
 on:
+  push:
+    branches: [main]
+    paths:
+      - site/**
+      - build/Ultimate_History/deck.json
+      - src/media/**
+      - docs/imgs/**
+      - .github/workflows/site.yml
   workflow_dispatch:
 
 permissions:

@@ -166,8 +166,9 @@ uv run main.py site            # all checks: format, types, tests, build, browse
 Take the pictures of the app again after a visible change:
 `npm run --prefix site screenshots -- http://127.0.0.1:8765` (address of a [read-only copy](hosting.md#try-it)).
 
-**Publish:** `gh workflow run site.yml` builds `main` and puts it on GitHub Pages. Do it after a deck release, so that
-the numbers agree with AnkiWeb, or after a change of the page. Set up, one time only:
+**Publish:** a push to `main` publishes the site if it changes a file that the site uses (`site/`, the deck in
+`build/`, `src/media/`, `docs/imgs/`). The numbers can thus be newer than the deck on AnkiWeb. To publish by hand:
+`gh workflow run site.yml`. Set up, one time only:
 
 1. GitHub, "Settings", "Pages": Source "GitHub Actions", Custom domain `ultimatehistory.org`.
 2. DNS: replace the `A` and `AAAA` records of `ultimatehistory.org` with those of
@@ -264,9 +265,7 @@ Read [deck-updates.md](deck-updates.md) first: it says which changes break the u
 
 12. Go to https://ankiweb.net/decks and share the deck. Copy the description from [ankiweb-description.md](ankiweb-description.md) (update it first with the latest version and changes).
 
-13. Publish the [project site](#project-site-site): `gh workflow run site.yml`
-
-14. Bump the version to the next `-dev` by repeating steps 1-3.
+13. Bump the version to the next `-dev` by repeating steps 1-3.
 
 ## Releasing the App
 
