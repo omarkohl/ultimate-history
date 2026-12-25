@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- The cards have a font without serifs also on devices that do not have Verdana
+
 ## [0.5.0] - 2026-12-25
 
 **A normal import does not update the notes of 0.4.0, because the note types have new fields.** Follow the
