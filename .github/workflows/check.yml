@@ -46,6 +46,19 @@ jobs:
       - run: npm ci --prefix web
       - run: npm run --prefix web check
 
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci --prefix site
+      - run: npx --prefix site playwright install --with-deps chromium
+      - run: npm run --prefix site check
+
   test-e2e:
     runs-on: ubuntu-latest
     steps:

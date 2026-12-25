@@ -150,6 +150,31 @@ dependency-cruiser, vitest with 90 % coverage on `src/lib/**`), `npm run fix`. D
 rules are in `web/.dependency-cruiser.cjs`; `web/test/depcruise.test.ts` proves each one
 fails on a sample. ESLint disables need a reason: `// eslint-disable-next-line rule -- why`.
 
+## Project site (`site/`)
+
+The static page at <https://ultimatehistory.org>, built with [Astro](https://astro.build). It links to the deck on
+AnkiWeb and to the app. The numbers, the chart and the sentences come from `build/Ultimate_History/deck.json` at
+build time; if a link of the story is no longer in the deck, the build fails. The credits of the pictures come from
+"Source & License".
+
+```bash
+npm ci --prefix site
+npm run --prefix site dev      # http://localhost:4321
+uv run main.py site            # all checks: format, types, tests, build, browser tests
+```
+
+Take the pictures of the app again after a visible change:
+`npm run --prefix site screenshots -- http://127.0.0.1:8765` (address of a [read-only copy](hosting.md#try-it)).
+
+**Publish:** `gh workflow run site.yml` builds `main` and puts it on GitHub Pages. Do it after a deck release, so that
+the numbers agree with AnkiWeb, or after a change of the page. Set up, one time only:
+
+1. GitHub, "Settings", "Pages": Source "GitHub Actions", Custom domain `ultimatehistory.org`.
+2. DNS: replace the `A` and `AAAA` records of `ultimatehistory.org` with those of
+   [GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site#configuring-an-apex-domain),
+   and add `www` as a `CNAME` to `omarkohl.github.io`.
+3. When GitHub has the certificate, turn on "Enforce HTTPS".
+
 ## End-to-end tests
 
 `uv run main.py test-e2e` builds the UI, copies the repo to a temp dir, starts `serve` and a
@@ -165,7 +190,7 @@ with clicks and keys (palette, never URLs with ids) and find elements by role, l
 ```bash
 uv run main.py check         # all checks, stops at the first failure
 uv run main.py fix           # format + lint fix
-uv run main.py format-check  # or: format, lint, typecheck, test, validate, web, test-e2e
+uv run main.py format-check  # or: format, lint, typecheck, test, validate, web, site, test-e2e
 uv run main.py commit-messages  # or with a git range: HEAD~3..HEAD
 ```
 
@@ -239,7 +264,9 @@ Read [deck-updates.md](deck-updates.md) first: it says which changes break the u
 
 12. Go to https://ankiweb.net/decks and share the deck. Copy the description from [ankiweb-description.md](ankiweb-description.md) (update it first with the latest version and changes).
 
-13. Bump the version to the next `-dev` by repeating steps 1-3.
+13. Publish the [project site](#project-site-site): `gh workflow run site.yml`
+
+14. Bump the version to the next `-dev` by repeating steps 1-3.
 
 ## Releasing the App
 

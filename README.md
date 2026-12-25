@@ -8,6 +8,8 @@ The underlying idea of this project is to view history as a **graph of events an
 
 <a href="docs/imgs/history-as-graph.png"><img src="docs/imgs/history-as-graph.png" width="100%" alt="History as a graph"></a>
 
+Project site: [ultimatehistory.org](https://ultimatehistory.org)
+
 ## Screenshots
 
 <div class="grid" markdown>

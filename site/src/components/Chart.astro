@@ -1,0 +1,142 @@
+---
+import type { Deck } from "../lib/deck";
+import { packRows } from "../lib/chart";
+
+interface Props {
+  deck: Deck;
+  bright: string[];
+}
+
+const { deck, bright } = Astro.props;
+const FROM = 1540;
+const TO = 1960;
+const lives = packRows(deck.persons, { from: FROM, to: TO, gap: 6 });
+const rows = Math.max(...lives.map((b) => b.row)) + 1;
+const events = deck.events.flatMap(({ start }) =>
+  start !== null && start >= FROM && start <= TO ? [start] : [],
+);
+const share = (year: number) => `${((year - FROM) / (TO - FROM)) * 100}%`;
+---
+
+<figure class="chart">
+  <div class="plot" aria-hidden="true">
+    <svg
+      class="lives"
+      viewBox={`${FROM} 0 ${TO - FROM} ${rows}`}
+      preserveAspectRatio="none"
+    >
+      {lives.map((b) => (
+        <line
+          x1={b.start}
+          x2={b.end}
+          y1={rows - b.row - 0.5}
+          y2={rows - b.row - 0.5}
+          class:list={{ bright: bright.includes(b.name) }}
+        />
+      ))}
+    </svg>
+    <svg
+      class="events"
+      viewBox={`${FROM} 0 ${TO - FROM} 1`}
+      preserveAspectRatio="none"
+    >
+      {events.map((x) => (
+        <line x1={x} x2={x} y1="0" y2="1" />
+      ))}
+    </svg>
+    <div class="years">
+      {[1600, 1700, 1800, 1900].map((year) => (
+        <span style={`left:${share(year)}`}>{year}</span>
+      ))}
+    </div>
+  </div>
+  <figcaption>
+    <span>
+      <i class="key-life"></i>a life in the deck
+    </span>
+    <span>
+      <i class="key-event"></i>an event
+    </span>
+    <span>
+      <i class="key-bright"></i>the people in the story below
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .plot {
+    animation: draw 1.4s cubic-bezier(0.3, 0, 0.2, 1) both;
+  }
+  svg {
+    display: block;
+    width: 100%;
+  }
+  .lives {
+    height: var(--chart-height);
+  }
+  line {
+    vector-effect: non-scaling-stroke;
+    stroke: var(--life);
+    stroke-width: 2;
+  }
+  line.bright {
+    stroke: #fff;
+    stroke-width: 4;
+  }
+  .events {
+    height: 1.5rem;
+    margin-top: 0.6rem;
+  }
+  .events line {
+    stroke: var(--event);
+    stroke-width: 2;
+  }
+  .years {
+    position: relative;
+    height: 2.2rem;
+    border-top: 1px solid var(--life);
+    font-variant-numeric: tabular-nums;
+  }
+  .years span {
+    position: absolute;
+    padding: 0.35rem 0 0 0.4rem;
+    border-left: 1px solid var(--life);
+    font-size: 0.875rem;
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 0.75rem var(--gutter) 1.5rem;
+    font-size: 0.875rem;
+  }
+  figcaption span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  i {
+    width: 1.5rem;
+    height: 2px;
+    background: var(--life);
+  }
+  .key-event {
+    width: 2px;
+    height: 1rem;
+    background: var(--event);
+  }
+  .key-bright {
+    height: 4px;
+    background: #fff;
+  }
+  @keyframes draw {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+</style>

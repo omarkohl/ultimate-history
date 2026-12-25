@@ -29,6 +29,9 @@ test: ## Run the Python tests (ARGS="-k name")
 validate: ## Validate the data files (ARGS=--auto-fix)
 	$(RUN) validate $(ARGS)
 
+site: ## Check and build the project site
+	$(RUN) site
+
 web: ## Run all checks of the web app
 	$(RUN) web
 

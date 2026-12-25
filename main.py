@@ -16,7 +16,8 @@ COMMANDS = {
     "typecheck": "uv run mypy",
     "test": "uv run pytest -n auto",
     "validate": "uv run main.py validate",
-    "web": "uv run python -m tools.check_web",
+    "web": "uv run python -m tools.check_web web",
+    "site": "uv run python -m tools.check_web site",
     "test-e2e": "uv run python -m tools.e2e",
     "check-apkg": "uv run python -m tools.check_apkg",
     "test-image": "uv run python -m tools.check_image",
@@ -29,6 +30,7 @@ CHECK_ORDER = [
     "test",
     "validate",
     "web",
+    "site",
     "test-e2e",
 ]
 
@@ -105,7 +107,7 @@ def main() -> None:
         print("                      Use --auto-fix to automatically apply fixes")
         print("  commit-messages     Check commit messages")
         print("                      Use [<git range>], default: not on origin/main")
-        print("  format, format-check, lint, typecheck, test, web, test-e2e")
+        print("  format, format-check, lint, typecheck, test, web, site, test-e2e")
         print("                      Single checks")
         print("  serve               Start the local web app and API (127.0.0.1)")
         print("                      Use --port <n> (or UH_PORT), --no-ui")

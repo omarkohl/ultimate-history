@@ -1,5 +1,6 @@
-"""Run all checks of the web app; install its packages only if they changed."""
+"""Run all checks of `web/` or `site/`; install packages only if they changed."""
 
+import sys
 from pathlib import Path
 
 from uh.app import ensure_dependencies, run_npm
@@ -11,4 +12,4 @@ def check_web(web: Path) -> None:
 
 
 if __name__ == "__main__":
-    check_web(Path(__file__).resolve().parent.parent / "web")
+    check_web(Path(__file__).resolve().parent.parent / sys.argv[1])

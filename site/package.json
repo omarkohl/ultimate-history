@@ -1,0 +1,34 @@
+{
+  "name": "uh-site",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "format:check": "prettier --check .",
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "check": "npm run format:check && npm run typecheck && npm run test && npm run build && npm run e2e",
+    "fix": "prettier --write .",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "5.3.1",
+    "@fontsource/libre-caslon-condensed": "5.3.2",
+    "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@playwright/test": "1.66.0",
+    "@types/node": "26.6.12",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

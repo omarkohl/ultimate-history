@@ -40,6 +40,22 @@ updates:
       security:
         applies-to: security-updates
         patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 7
+    ignore:
+      # @astrojs/check does not support it yet.
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
+    groups:
+      all:
+        patterns: ["*"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
   - package-ecosystem: docker
     directory: /
     schedule:

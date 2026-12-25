@@ -12,3 +12,7 @@ web/coverage/
 web/test-results/
 web/playwright-report/
 deploy/hosted.env
+site/node_modules/
+site/dist/
+site/.astro/
+site/test-results/

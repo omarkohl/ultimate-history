@@ -1,0 +1,266 @@
+---
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import "@fontsource/libre-caslon-condensed/latin-600.css";
+import "@fontsource-variable/instrument-sans/wght.css";
+import "../style.css";
+import haydn from "../../../src/media/uh_joseph-haydn.jpg";
+import beethoven from "../../../src/media/uh_ludwig-van-beethoven.jpg";
+import napoleon from "../../../src/media/uh_napoleon-bonaparte.jpg";
+import metternich from "../../../src/media/uh_klemens-von-metternich.jpeg";
+import bismarck from "../../../src/media/uh_otto-von-bismarck.jpg";
+import wilhelm from "../../../src/media/uh_wilhelm-ii.jpg";
+import offensive from "../../../src/media/uh_german-spring-offensive-kaiserschlacht.jpg";
+import pictureQuestion from "../../../docs/imgs/person-picture-to-name-01-question.png";
+import pictureAnswer from "../../../docs/imgs/person-picture-to-name-02-answer.png";
+import relatedQuestion from "../../../docs/imgs/person-related-event-01-question.png";
+import relatedAnswer from "../../../docs/imgs/person-related-event-02-answer.png";
+import qaQuestion from "../../../docs/imgs/qa-01-question.png";
+import qaAnswer from "../../../docs/imgs/qa-02-answer.png";
+import timelineLight from "../assets/timeline-light.png";
+import timelineDark from "../assets/timeline-dark.png";
+import phoneLight from "../assets/phone-light.png";
+import phoneDark from "../assets/phone-dark.png";
+import Card from "../components/Card.astro";
+import Chart from "../components/Chart.astro";
+import Screen from "../components/Screen.astro";
+import Story, { type Step } from "../components/Story.astro";
+import { findEntry, parseDeck } from "../lib/deck";
+import { ANKIWEB, APP, REPOSITORY } from "../links";
+
+const deck = parseDeck(
+  JSON.parse(
+    readFileSync(resolve("../build/Ultimate_History/deck.json"), "utf8"),
+  ),
+);
+const steps: Step[] = [
+  { name: "Joseph Haydn", picture: haydn, zoom: 1.3 },
+  { name: "Ludwig van Beethoven", picture: beethoven, zoom: 1.2 },
+  { name: "Napoleon Bonaparte", picture: napoleon, focus: "50% 6%", zoom: 2.6 },
+  {
+    name: "Klemens von Metternich",
+    picture: metternich,
+    focus: "48% 10%",
+    zoom: 1.9,
+  },
+  { name: "Otto von Bismarck", picture: bismarck },
+  { name: "Wilhelm II", picture: wilhelm },
+  {
+    name: "German Spring Offensive (Kaiserschlacht)",
+    picture: offensive,
+    focus: "50% 50%",
+    event: true,
+  },
+];
+const credits = steps.map(({ name }) => ({
+  name,
+  html: findEntry(deck, name).source.split("Image: ").at(-1) ?? "",
+}));
+const links = Math.floor(deck.links / 100) * 100;
+const description = `A free Anki deck of ${deck.persons.length} people, ${deck.events.length} events and ${deck.periods.length} periods, and the links between them.`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ultimate History: learn history by its connections</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ultimate History" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:image" content={new URL("/preview.png", Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#152c66" />
+  </head>
+  <body>
+    <div class="hero">
+      <header>
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="" width="32" height="32" />
+          Ultimate History
+        </a>
+        <nav aria-label="Main">
+          <a href={APP}>App</a>
+          <a href={REPOSITORY}>GitHub</a>
+        </nav>
+      </header>
+      <div class="intro">
+        <h1>Learn history by its connections</h1>
+        <p>
+          Ultimate History is a free Anki deck of {deck.persons.length} people,{" "}
+          {deck.events.length} events and {deck.periods.length} periods. More
+          than {links.toLocaleString("en")} links say, in one sentence each,
+          what they have to do with each other.
+        </p>
+        <p class="actions">
+          <a class="button" href={ANKIWEB}>
+            Get the deck
+          </a>
+          <a class="button quiet" href={APP}>
+            Explore the timeline
+          </a>
+        </p>
+      </div>
+      <Chart deck={deck} bright={steps.map((s) => s.name)} />
+    </div>
+
+    <main>
+      <section class="split" aria-labelledby="story">
+        <div class="lead">
+          <h2 id="story">From a music lesson to a world war in six links</h2>
+          <p>
+            A date alone is easy to forget. It stays when you know who taught
+            whom, who fought whom, and what came of it.
+          </p>
+          <p>
+            Each sentence here is on a card of the deck. Follow a name to go on
+            from there in the app.
+          </p>
+        </div>
+        <Story deck={deck} steps={steps} />
+      </section>
+
+      <section aria-labelledby="cards">
+        <h2 id="cards">What the cards ask</h2>
+        <p class="wide">
+          Names, faces, dates, and the links between them. The answer always
+          shows more than you need, so that you see the context each time.
+        </p>
+        <div class="cards">
+          <Card
+            title="Who is this?"
+            question={pictureQuestion}
+            answer={pictureAnswer}
+            questionAlt="Anki card with a portrait and a question mark"
+            answerAlt="The answer: Abraham Lincoln, what he is known for, his dates and related people"
+          />
+          <Card
+            title="Name one related event"
+            question={relatedQuestion}
+            answer={relatedAnswer}
+            questionAlt="Anki card that asks for one event related to Charles Dickens"
+            answerAlt="The answer: Victorian Era, Industrial Revolution or Great Exhibition, each with a reason"
+          />
+          <Card
+            title="What was it for?"
+            question={qaQuestion}
+            answer={qaAnswer}
+            questionAlt="Anki card: What was the main goal of the Congress of Vienna?"
+            answerAlt="The answer: to restore political stability in Europe after the Napoleonic Wars"
+          />
+        </div>
+      </section>
+
+      <section aria-labelledby="app">
+        <div class="app-text">
+          <h2 id="app">See it all on one timeline</h2>
+          <p class="wide">
+            The web app shows the whole deck. Select Beethoven and you see his
+            teacher, his contemporaries and the wars he lived through. You need
+            no account and no Anki.
+          </p>
+          <p>
+            <a class="button" href={APP}>
+              Open the app
+            </a>
+          </p>
+        </div>
+        <div class="screens">
+          <Screen
+            class="desktop"
+            light={timelineLight}
+            dark={timelineDark}
+            alt="Timeline of the app: Beethoven is selected, with lines to Bach, Haydn, Goethe, Schubert and Napoleon"
+            widths={[720, 1360, 2200]}
+            sizes="(max-width: 72rem) 100vw, 1000px"
+          />
+          <Screen
+            class="phone"
+            light={phoneLight}
+            dark={phoneDark}
+            alt="The app on a phone: the note about Beethoven with his portrait, dates and what he is known for"
+            widths={[272, 544, 780]}
+            sizes="272px"
+          />
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="start">
+        <div class="lead">
+          <h2 id="start">Start today</h2>
+          <p>
+            Anki shows you each card again just before you forget it. It is free
+            for Windows, macOS, Linux and Android. The iPhone app is paid.
+          </p>
+        </div>
+        <ol class="start">
+          <li>
+            <h3>Install Anki</h3>
+            <p>
+              Get it from{" "}
+              <a href="https://apps.ankiweb.net/">apps.ankiweb.net</a>.
+            </p>
+          </li>
+          <li>
+            <h3>Add the deck</h3>
+            <p>
+              Download it <a href={ANKIWEB}>from AnkiWeb</a> and open the file.
+              Do you have an older version? Read{" "}
+              <a
+                href={`${REPOSITORY}/blob/main/docs/installation.md#updating-the-deck`}
+              >
+                how to update
+              </a>{" "}
+              first.
+            </p>
+          </li>
+          <li>
+            <h3>Choose a place and a century</h3>
+            <p>
+              Tags let you begin with the part that interests you. The{" "}
+              <a href={`${REPOSITORY}/blob/main/docs/learning.md`}>
+                learning tips
+              </a>{" "}
+              say how, and which settings help.
+            </p>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <p>
+          Ultimate History is open source.{" "}
+          <a href={`${REPOSITORY}/issues`}>Report a mistake</a> or{" "}
+          <a href={`${REPOSITORY}/blob/main/CONTRIBUTING.md`}>
+            help to improve the deck
+          </a>
+          .
+        </p>
+        <p>
+          Text:{" "}
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+            CC BY-SA 4.0
+          </a>
+          . Code: <a href={`${REPOSITORY}/blob/main/LICENSE-CODE`}>MIT</a>.
+        </p>
+        <details>
+          <summary>Pictures on this page</summary>
+          <ul>
+            {credits.map((c) => (
+              <li>
+                {c.name}: <Fragment set:html={c.html} />
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
+    </footer>
+  </body>
+</html>

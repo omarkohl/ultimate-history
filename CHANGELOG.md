@@ -48,6 +48,7 @@ one time only. You keep your learning progress.
 - Neo4j and its scripts removed; a local web app with an HTTP API replaces them
 - The web app can be hosted: visitors browse, listed GitHub users edit (docs/hosting.md)
 - Visitors of the web app can read what it is, and find the source code and the license
+- Project site for ultimatehistory.org (site/)
 
 ## [0.4.0] - 2026-01-20
 
