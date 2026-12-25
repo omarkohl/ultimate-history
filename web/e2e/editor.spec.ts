@@ -102,8 +102,11 @@ test("a field shows its HTML and is edited as text or as raw HTML", async ({
   await expect(source).toHaveValue(/^First line<br><a href="https/);
   await source.fill('x <img src="x" onerror="document.title=1"> <u>y</u>');
   await page.keyboard.press("Control+Enter");
-  await expect(page.getByText("x y")).toBeVisible();
+  await expect(page.getByText(/<img src="x".* is not allowed/)).toBeVisible();
   await expect(page.locator("dl img")).toHaveCount(0);
+  await source.fill("x <b>y</b>");
+  await page.keyboard.press("Control+Enter");
+  await expect(page.getByText("x y")).toBeVisible();
 });
 
 test("a click outside closes a field and keeps the change", async ({

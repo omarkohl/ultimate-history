@@ -350,3 +350,52 @@ def test_a_period_is_a_relation_target_with_its_own_places() -> None:
         ds, relations=tuple(replace(r, important=True) for r in ds.relations)
     )
     assert codes(validate(full, [])) == {"too_many_important"}
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "a<br>b",
+        "<b>a</b> <strong>b</strong> <i>c</i> <em>d</em>",
+        "H<sub>2</sub>O, 2<sup>nd</sup>",
+        "<ul><li>a</li></ul><ol><li>b</li></ol>",
+        '<a href="https://example.org/a_(b)?c=1&d=2">x</a>',
+        '<a href="http://example.org">x</a>',
+        "1 < 2 and 3 <4 and <= 5 and a > b &lt;script&gt;",
+    ],
+)
+def test_html_that_is_allowed(text: str) -> None:
+    assert validate(dataset(person("p1", "A", notes=text)), []) == []
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "<script>alert(1)</script>",
+        "<script src=x",
+        '<img src="x" onerror="alert(1)">',
+        '<b onclick="alert(1)">x</b>',
+        '<a href="javascript:alert(1)">x</a>',
+        '<a href="https://example.org" onclick="alert(1)">x</a>',
+        "<a href='https://example.org'>x</a>",
+        "<a>x</a>",
+        "<div>x</div>",
+        "<BR>",
+        "<!-- x -->",
+        "<svg/onload=alert(1)>",
+        "<{{c1::script}}>",
+    ],
+)
+def test_other_html_is_refused_in_every_text(text: str) -> None:
+    ds = dataset(
+        person("p1", "A", notes=text),
+        event("e1", "B", summary=text),
+        relations=(Relation("p1", "e1", text),),
+    )
+    found = {(e.guid, e.field) for e in validate(ds, []) if e.code == "bad_html"}
+    assert found == {("p1", "notes"), ("e1", "summary"), ("p1", "relations")}
+
+
+def test_a_picture_description_is_plain_text() -> None:
+    ds = dataset(person("p1", "A", picture="uh_a.png", picture_alt="A <face>"))
+    assert validate(ds, ["uh_a.png"]) == []

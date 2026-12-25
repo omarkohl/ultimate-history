@@ -1,8 +1,6 @@
 import { createElement, Fragment, useMemo, type ReactNode } from "react";
 
-const TAGS = new Set(
-  "b strong i em u s sub sup br ul ol li p div span blockquote".split(" "),
-);
+const TAGS = new Set("b strong i em sub sup br ul ol li".split(" "));
 
 function children(node: Node): ReactNode[] {
   return [...node.childNodes].map(toReact);
@@ -30,7 +28,7 @@ function toReact(node: Node, key: number): ReactNode {
   return createElement(TAGS.has(tag) ? tag : Fragment, { key }, children(node));
 }
 
-/** Shows a field as Anki does. Only known tags, no attributes, web links only. */
+/** Shows a field as Anki does. Only the tags that the server allows, no attributes, web links only. */
 export function Html({ html }: { html: string }) {
   const content = useMemo(
     () => children(new DOMParser().parseFromString(html, "text/html").body),

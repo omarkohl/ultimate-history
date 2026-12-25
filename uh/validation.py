@@ -19,6 +19,11 @@ _MEDIA_EXTENSIONS = (*IMAGE_EXTENSIONS, ".gif")
 _CLOZE = re.compile(
     r"\{\{c[1-9]\d*::(?!\s*(?:::|\}\}))(?:(?!\{\{|\}\}).)+\}\}", re.DOTALL
 )
+_TAGS = ["b", "strong", "i", "em", "sub", "sup", "ul", "ol", "li"]
+# Anki runs scripts in cards, so all other HTML is refused, not repaired.
+_HTML = re.compile(
+    rf'<(?:br|/?(?:{"|".join(_TAGS)})|a href="https?://[^\s"<>]+"|/a)>|<(?=[\s\d=]|$)'
+)
 _NAME_FIELDS: dict[NoteType, str] = {
     "person": "name",
     "event": "name",
@@ -71,6 +76,18 @@ def _period(year: int) -> str:
     suffix = "th" if teen else {1: "st", 2: "nd", 3: "rd"}.get(century % 10, "th")
     era = "_BCE" if year < 0 else ""
     return f"UH::Period::{century}{suffix}_Century{era}"
+
+
+def _bad_html(text: str) -> str | None:
+    rest = _HTML.sub("", text)
+    if "<" not in rest:
+        return None
+    found = rest[rest.index("<") :][:30]
+    allowed = ", ".join(["br", *_TAGS])
+    return (
+        f'{found!r} is not allowed: only {allowed} and <a href="https://…">, '
+        "without other attributes"
+    )
 
 
 def periods_of(note: Note) -> set[str] | None:
@@ -145,6 +162,8 @@ def _note_errors(note: Note, vocabulary: set[str]) -> list[Error]:
         value: str = getattr(note, field)
         if value != value.strip():
             add(field, "whitespace", "leading or trailing whitespace")
+        if field != "picture_alt" and (html := _bad_html(value)):
+            add(field, "bad_html", html)
     name_field = _NAME_FIELDS.get(note.type)
     if name_field and not getattr(note, name_field):
         add(name_field, "missing_name", f"{name_field} is required")
@@ -203,6 +222,9 @@ def _relation_errors(dataset: Dataset) -> list[Error]:
             out.append(Error(rel.source, "relations", "bad_target_type", msg))
         elif rel.important:
             important[(rel.source, target.type)] += 1
+        if html := _bad_html(rel.description):
+            msg = f"description for {target.name}: {html}"
+            out.append(Error(rel.source, "relations", "bad_html", msg))
         if rel.description != rel.description.strip():
             msg = f"description for {target.name}: whitespace at the ends"
             out.append(Error(rel.source, "relations", "whitespace", msg))
