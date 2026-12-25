@@ -1,0 +1,46 @@
+---
+title: Choose a topic
+description: Learn one region, century or theme of the Ultimate History deck with a filtered deck in Anki. With a list of all tags.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Shot from "../../../components/Shot.astro";
+import TagList from "../../../components/TagList.astro";
+
+Each note has tags for its region, its century and often its theme. With a **filtered deck** you learn only the cards that have the tags you want.
+
+<Steps>
+
+1. In Anki, select **Tools > Create Filtered Deck**.
+
+2. Enter a name and a search. This search finds the new cards about Europe in the 19th century:
+
+   ```text
+   tag:UH::Period::19th_Century tag:UH::Region::Europe is:new
+   ```
+
+3. Click **Build**.
+
+   <Shot
+     name="anki/filtered-deck"
+     alt="Window to create a filtered deck in Anki, with the name Europe in the 19th century and the search from step 2"
+     width={520}
+   />
+
+</Steps>
+
+The cards go back to the main deck when you have learned them. The [Anki manual](https://docs.ankiweb.net/filtered-decks.html) says more.
+
+## More searches
+
+| You want to learn             | Search                                                                  |
+| ----------------------------- | ----------------------------------------------------------------------- |
+| New cards about science       | `tag:UH::Theme::Science is:new`                                         |
+| New cards about all of Asia   | `tag:UH::Region::Asia is:new`                                           |
+| New cards about two centuries | `(tag:UH::Period::17th_Century or tag:UH::Period::18th_Century) is:new` |
+
+## All tags
+
+The number says how many notes have the tag. A region includes its parts.
+
+<TagList />

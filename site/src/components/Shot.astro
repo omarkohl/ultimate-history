@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  /** File name in `assets/docs/` without `-light.png`. */
+  name: string;
+  alt: string;
+  width?: number;
+}
+
+const { name, alt, width = 600 } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/docs/**/*.{png,webp}",
+  { eager: true },
+);
+const find = (theme: string) => {
+  const file = Object.entries(files).find(([path]) =>
+    path.replace(/\.\w+$/, "").endsWith(`/docs/${name}-${theme}`),
+  );
+  if (!file) {
+    throw new Error(`no picture ${name}-${theme}`);
+  }
+  return file[1].default;
+};
+const size = { widths: [width, width * 2], sizes: `${String(width)}px` };
+---
+
+<div class="shot" style={`max-width: ${String(width)}px`}>
+  <Image src={find("light")} alt={alt} class="dark:sl-hidden" {...size} />
+  <Image src={find("dark")} alt={alt} class="light:sl-hidden" {...size} />
+</div>
+
+<style>
+  img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.6rem;
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+title: Study tips
+description: Settings in Anki for the Ultimate History deck, how to rate your answers, and which cards to learn first.
+---
+
+import CardSides from "../../../components/CardSides.astro";
+import Shot from "../../../components/Shot.astro";
+
+## Settings
+
+Click the gear next to the deck, then **Options**.
+
+### Burying: turn it on
+
+Each person or event has several cards. Without burying, you see them on the same day and one card gives away the next. The start is then too easy, and you fail the cards some weeks later. We strongly recommend these settings:
+
+<Shot
+  name="anki/burying"
+  alt="Deck options, Burying: all three switches are on"
+  width={480}
+/>
+
+### Display order: make it random
+
+A random order makes sure that you remember the fact and not its place between other cards. For example:
+
+<Shot
+  name="anki/display-order"
+  alt="Deck options, Display Order: new card gather order is Deck, then random notes; new card sort order is Random; review sort order is Deck, then due date"
+  width={480}
+/>
+
+## Rate your answers
+
+### Only the question counts
+
+Each card asks for one thing. The answer shows more, to help you see the context. Rate a card as wrong only if you did not know **the thing it asked for**.
+
+This card asks what Beethoven is known for. It does not matter if you forgot when he died.
+
+<CardSides
+  name="person-name-to-known-for"
+  question="Card with the name and portrait of Ludwig van Beethoven. It asks what he is known for."
+  answer="The answer: German composer who bridged Classical and Romantic music, and more context"
+/>
+
+### One related person, event or period is enough
+
+If a card asks for something related, name **one** correct example. You do not have to learn the list.
+
+<CardSides
+  name="event-name-to-related-person"
+  question="Card with the name French Revolution. It asks for one related person."
+  answer="The answer: a list of related people, each with a reason"
+/>
+
+### Choose how exact your dates are
+
+The dates are as exact as the sources allow: `18 June 1815`, `June 1815`, `1815`, or `c. 1760` for an estimate. Decide **before** you start how exact your answer must be, and stay with it:
+
+| Precision    | Example           |
+| ------------ | ----------------- |
+| Exact date   | 4 July 1776       |
+| **Year**     | 1776              |
+| Decade       | 1770s             |
+| Half-century | late 18th century |
+
+The year is a good choice for most people. For an estimate (`c.`), a near answer is correct, because nobody knows the real date.
+
+## Learn one topic first, then mix
+
+New cards are easier if they belong together. [Choose a region and a century](/docs/topics/) and learn its new cards first. When you know them, review all cards together.
+
+## Do not change the notes
+
+The next [update](/docs/update/) overwrites your changes. If something is wrong, [tell us](/docs/corrections/). You can always add your own notes, also in the same deck and with the same note types.

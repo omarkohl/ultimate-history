@@ -1,0 +1,45 @@
+---
+title: From 0.4.0 to 0.5.0
+description: The special steps, one time only, to update the Ultimate History deck from version 0.4.0 or older to 0.5.0.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Shot from "../../../components/Shot.astro";
+
+Version 0.5.0 has new fields, so a normal import adds the new notes but **does not update your old notes**. Follow these steps one time. You keep your learning progress.
+
+:::caution
+The import overwrites your own changes in the notes, also in the personal fields. To keep the personal fields, [update with CrowdAnki](/docs/crowdanki/#update) instead.
+:::
+
+<Steps>
+
+1. Sync all your devices. Then use Anki 23.10 or later **on a computer**.
+
+2. Download the new file [from AnkiWeb](https://ankiweb.net/shared/info/1816180599) or [from GitHub](https://github.com/omarkohl/ultimate-history/releases/latest).
+
+3. In Anki, select **File > Import** and choose the file.
+
+4. Click **Updates** to open the options below it. Turn on **Merge note types** and set **Update notes** to **Always**.
+
+   <Shot
+     name="anki/import-options"
+     alt="Import options in Anki: Updates is open, Merge note types is on, Update notes is set to Always"
+     width={560}
+   />
+
+5. Click **Import**.
+
+6. Sync. When Anki asks, select **Upload to AnkiWeb**.
+
+7. Select **Tools > Empty Cards** and delete the empty cards. A few old cards are now empty because four events became periods.
+
+</Steps>
+
+## Did you already do a normal import?
+
+Do the steps above now. They repair the deck.
+
+## The next updates
+
+After this, a [normal import](/docs/update/) is enough again.

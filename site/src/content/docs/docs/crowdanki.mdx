@@ -1,0 +1,61 @@
+---
+title: Use CrowdAnki
+description: Install and update the Ultimate History deck with the CrowdAnki add-on and keep your personal fields.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Shot from "../../../components/Shot.astro";
+
+[CrowdAnki](https://ankiweb.net/shared/info/1788670778) is an add-on for Anki on a computer. Use it if you want to keep your own text in the personal fields, get changes before they are released, or [help to improve the deck](https://github.com/omarkohl/ultimate-history/blob/main/CONTRIBUTING.md).
+
+:::caution
+Do you have the deck from an `.apkg` file already? CrowdAnki then moves all your cards to a second deck, `Ultimate History_2`, and the first deck is empty. You keep your progress.
+:::
+
+## Install
+
+<Steps>
+
+1. In Anki, select **Tools > Add-ons > Get Add-ons**, enter the code `1788670778`, and restart Anki.
+
+2. Get the files of the deck:
+
+   ```bash
+   git clone https://github.com/omarkohl/ultimate-history.git
+   ```
+
+   Without Git, [download the ZIP file](https://github.com/omarkohl/ultimate-history/archive/refs/heads/main.zip) and extract it.
+
+3. In Anki, select **File > CrowdAnki: Import from disk** and choose the folder `build/Ultimate_History`.
+
+</Steps>
+
+## Update
+
+<Steps>
+
+1. Get the changes with `git pull`, or download the ZIP file again.
+
+2. Select **File > CrowdAnki: Import from disk** and choose `build/Ultimate_History` again.
+
+3. Select the [personal fields](#keep-your-personal-fields) that you want to keep, and click **OK**.
+
+</Steps>
+
+For the update from 0.4.0 to 0.5.0, CrowdAnki shows five "Change Note Type" windows. Click **OK** in each one and change nothing.
+
+## Keep your personal fields
+
+Some note types have fields for your own text:
+
+- Personal Notes
+- Personal Related Person 1 to 3
+- Personal Related Event 1 to 3
+
+Each import shows the list **Personal Fields**. Select the ones that you use, for each note type. CrowdAnki then keeps their content.
+
+<Shot
+  name="anki/crowdanki"
+  alt="Import window of CrowdAnki: Personal Related Person 1 to 3 are selected in the list Personal Fields"
+  width={560}
+/>

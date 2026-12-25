@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.5.0] - 2026-12-25
 
 **A normal import does not update the notes of 0.4.0, because the note types have new fields.** Follow the
-[steps for this update](https://github.com/omarkohl/ultimate-history/blob/main/docs/installation.md#update-from-040-to-050-one-time-only),
+[steps for this update](https://ultimatehistory.org/docs/update-to-0-5/),
 one time only. You keep your learning progress.
 
 ### Added
@@ -53,7 +53,7 @@ one time only. You keep your learning progress.
 - Neo4j and its scripts removed; a local web app with an HTTP API replaces them
 - The web app can be hosted: visitors browse, listed GitHub users edit (docs/hosting.md)
 - Visitors of the web app can read what it is, and find the source code and the license
-- Project site for ultimatehistory.org (site/)
+- Project site for ultimatehistory.org (site/), with the user guide: how to install, update and study, with search
 
 ## [0.4.0] - 2026-01-20
 

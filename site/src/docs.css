@@ -1,0 +1,42 @@
+:root {
+  --sl-font: "Instrument Sans Variable";
+  --sl-color-accent-low: #1a2c5e;
+  --sl-color-accent: #5b8def;
+  --sl-color-accent-high: #b9ceff;
+  --sl-color-white: #fff;
+  --sl-color-gray-1: #e4e9f5;
+  --sl-color-gray-2: #c6cfe4;
+  --sl-color-gray-3: #9fabc7;
+  --sl-color-gray-4: #56617d;
+  --sl-color-gray-5: #2b3656;
+  --sl-color-gray-6: #18213a;
+  --sl-color-black: #0e1426;
+}
+:root[data-theme="light"] {
+  --sl-color-accent-low: #dbe6fd;
+  --sl-color-accent: #2450b8;
+  --sl-color-accent-high: #152c66;
+  --sl-color-white: #18213a;
+  --sl-color-gray-1: #18213a;
+  --sl-color-gray-2: #2b3656;
+  --sl-color-gray-3: #56617d;
+  --sl-color-gray-4: #7f8aa6;
+  --sl-color-gray-5: #cfd8ea;
+  --sl-color-gray-6: #e8eef9;
+  --sl-color-gray-7: #f4f7fc;
+  --sl-color-black: #fff;
+}
+h1,
+.sl-markdown-content :is(h2, h3) {
+  font-family: "Libre Caslon Condensed", Georgia, serif;
+}
+h1 {
+  --sl-text-h1: clamp(2.6rem, 2rem + 2vw, 3.5rem);
+  --sl-line-height-headings: 1.05;
+}
+.sl-markdown-content h2 {
+  --sl-text-h2: 2.2rem;
+}
+.sl-markdown-content h3 {
+  --sl-text-h3: 1.6rem;
+}

@@ -8,7 +8,7 @@ The underlying idea of this project is to view history as a **graph of events an
 
 <a href="docs/imgs/history-as-graph.png"><img src="docs/imgs/history-as-graph.png" width="100%" alt="History as a graph"></a>
 
-Project site: [ultimatehistory.org](https://ultimatehistory.org)
+Project site: [ultimatehistory.org](https://ultimatehistory.org) ([user guide](https://ultimatehistory.org/docs/))
 
 ## Screenshots
 
@@ -19,15 +19,15 @@ Project site: [ultimatehistory.org](https://ultimatehistory.org)
     <img src="docs/imgs/person-related-event-01-question.png" width="400" alt="Person to related event example">
 </div>
 
-[View all screenshots](docs/screenshots.md)
+[View all card types](https://ultimatehistory.org/docs/cards/)
 
 ## Deck Installation & Update
 
-See [docs/installation.md](docs/installation.md) for instructions on how to install and update the deck.
+The user guide says how to [install](https://ultimatehistory.org/docs/install/) and [update](https://ultimatehistory.org/docs/update/) the deck.
 
 ## Learning with this Deck
 
-See [docs/learning.md](docs/learning.md) for recommendations on how to study effectively with this deck.
+See the [study tips](https://ultimatehistory.org/docs/study/) and how to [choose a topic](https://ultimatehistory.org/docs/topics/).
 
 ## Web App
 

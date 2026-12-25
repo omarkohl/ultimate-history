@@ -36,12 +36,69 @@ test("without JavaScript the answers are visible", async ({ browser }) => {
 });
 
 for (const width of [320, 390, 820, 1440]) {
-  test(`fits a screen of ${String(width)} px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 800 });
-    await page.goto("/");
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    );
-    expect(overflow).toBe(0);
-  });
+  for (const path of ["/", "/docs/", "/docs/update-to-0-5/", "/docs/topics/"]) {
+    test(`${path} fits a screen of ${String(width)} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflow).toBe(0);
+    });
+  }
 }
+
+test("the guide is found from the start page and by search", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Guide" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Learn with Ultimate History" }),
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: "Search" }).click();
+  await page.getByRole("textbox", { name: "Search" }).fill("merge note types");
+  await page
+    .getByRole("dialog", { name: "Search" })
+    .getByRole("link", { name: "From 0.4.0 to 0.5.0" })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/update-to-0-5/);
+  await expect(
+    page.getByRole("img", { name: /Merge note types is on/ }),
+  ).toBeVisible();
+});
+
+test("all links between the pages of the site work", async ({ page }) => {
+  const seen = new Map<string, Set<string>>();
+  const wanted = new Set<string>();
+  const queue = ["/"];
+  for (let path = queue.pop(); path !== undefined; path = queue.pop()) {
+    if (seen.has(path)) {
+      continue;
+    }
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(200);
+    const { ids, links } = await page.evaluate(() => ({
+      ids: [...document.querySelectorAll("[id]")].map((e) => e.id),
+      links: [...document.querySelectorAll("a")]
+        .map((a) => new URL(a.href))
+        .filter((u) => u.origin === location.origin)
+        .map((u) => u.pathname + u.hash),
+    }));
+    seen.set(path, new Set(ids));
+    for (const link of links) {
+      wanted.add(link);
+      queue.push(link.split("#")[0] ?? "/");
+    }
+  }
+  const broken = [...wanted].filter((link) => {
+    const [path = "/", id] = link.split("#");
+    return id && !seen.get(path)?.has(decodeURIComponent(id));
+  });
+  expect(broken).toEqual([]);
+  expect([...seen.keys()].filter((p) => p.startsWith("/docs/"))).toHaveLength(
+    10,
+  );
+});

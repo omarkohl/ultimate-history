@@ -15,9 +15,11 @@
     "e2e": "playwright test",
     "check": "npm run format:check && npm run typecheck && npm run test && npm run build && npm run e2e",
     "fix": "prettier --write .",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "cards": "node scripts/cards.mjs"
   },
   "dependencies": {
+    "@astrojs/starlight": "0.43.4",
     "@fontsource-variable/instrument-sans": "5.3.1",
     "@fontsource/libre-caslon-condensed": "5.3.2",
     "astro": "7.5.2"
@@ -28,6 +30,7 @@
     "@types/node": "26.6.12",
     "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",
+    "sharp": "0.35.6",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   },

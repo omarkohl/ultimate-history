@@ -14,11 +14,13 @@ New users can ignore this. 0.5.0 has new fields, so a normal import does not upd
 
 1. Sync all your devices. Then use Anki 23.10 or later on a computer.
 2. File > Import: select the new file.
-3. Turn on "Merge note types" and set "Update notes" to "Always". Import.
+3. Click "Updates" to open its options. Turn on "Merge note types" and set "Update notes" to "Always". Import.
 4. Sync, and select "Upload to AnkiWeb".
 5. Tools > Empty Cards: delete the empty cards.
 
-You keep your learning progress. The import overwrites your own changes, also in the personal fields; [CrowdAnki](https://github.com/omarkohl/ultimate-history/blob/main/docs/installation.md) can keep them. If you already did a normal import, do these steps now; they repair the deck.
+The [guide](https://ultimatehistory.org/docs/update-to-0-5/) shows these steps with a picture.
+
+You keep your learning progress. The import overwrites your own changes, also in the personal fields; [CrowdAnki](https://ultimatehistory.org/docs/crowdanki/) can keep them. If you already did a normal import, do these steps now; they repair the deck.
 
 ## What's New in 0.5.0
 
@@ -36,15 +38,15 @@ See the [changelog](https://github.com/omarkohl/ultimate-history/blob/main/CHANG
 
 See [github.com/omarkohl/ultimate-history](https://github.com/omarkohl/ultimate-history) for more information and to submit bug reports and your own improvements! Everyone can collaborate on improving this deck.
 
-You can use CrowdAnki to update this deck with maximum flexibility. See the [instructions](https://github.com/omarkohl/ultimate-history/blob/main/docs/installation.md).
+You can use CrowdAnki to update this deck with maximum flexibility. See the [instructions](https://ultimatehistory.org/docs/crowdanki/).
 
-Check the [learning recommendations](https://github.com/omarkohl/ultimate-history/blob/main/docs/learning.md) for this deck.
+Read the [guide](https://ultimatehistory.org/docs/): study tips, how to choose a topic, and help.
 
 <div class="grid" markdown>
     <img src="https://github.com/omarkohl/ultimate-history/blob/main/docs/imgs/person-picture-to-name-01-question.png?raw=true" width="400" alt="Person card example - Question">
     <img src="https://github.com/omarkohl/ultimate-history/blob/main/docs/imgs/person-picture-to-name-02-answer.png?raw=true" width="400" alt="Event card example - Answer">
 </div>
 
-[View all screenshots](https://github.com/omarkohl/ultimate-history/blob/main/docs/screenshots.md)
+[View all card types](https://ultimatehistory.org/docs/cards/)
 
 **Version: 0.5.0** (see the [changelog](https://github.com/omarkohl/ultimate-history/blob/main/CHANGELOG.md) for all changes)

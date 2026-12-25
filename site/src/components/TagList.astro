@@ -1,0 +1,52 @@
+---
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { countTags } from "../lib/tags";
+
+const { notes } = JSON.parse(
+  readFileSync(resolve("../build/Ultimate_History/deck.json"), "utf8"),
+) as { notes: { tags: string[] }[] };
+const groups = [
+  { title: "Periods", tags: countTags(notes, "Period") },
+  { title: "Regions", tags: countTags(notes, "Region") },
+  { title: "Themes", tags: countTags(notes, "Theme") },
+];
+---
+
+{groups.map(({ title, tags }) => (
+  <details>
+    <summary>
+      {title} ({tags.length})
+    </summary>
+    <table>
+      <thead>
+        <tr>
+          <th>Tag</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {tags.map((t) => (
+          <tr>
+            <td>
+              <code>{t.tag}</code>
+            </td>
+            <td>{t.notes}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+))}
+
+<style>
+  table {
+    display: table;
+    width: 100%;
+  }
+  th:last-child,
+  td:last-child {
+    width: 5rem;
+    text-align: right;
+  }
+</style>

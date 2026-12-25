@@ -1,0 +1,41 @@
+---
+import Shot from "./Shot.astro";
+
+interface Props {
+  /** File name in `assets/docs/cards/` without the side and the theme. */
+  name: string;
+  /** What the card shows, for people who do not see it. */
+  question: string;
+  answer: string;
+}
+
+const { name, question, answer } = Astro.props;
+---
+
+<div class="sides not-content">
+  <figure>
+    <figcaption>Question</figcaption>
+    <Shot name={`cards/${name}-question`} alt={question} width={340} />
+  </figure>
+  <figure>
+    <figcaption>Answer</figcaption>
+    <Shot name={`cards/${name}-answer`} alt={answer} width={340} />
+  </figure>
+</div>
+
+<style>
+  .sides {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+  }
+  figure {
+    margin: 0;
+  }
+  figcaption {
+    margin-bottom: 0.35rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+</style>

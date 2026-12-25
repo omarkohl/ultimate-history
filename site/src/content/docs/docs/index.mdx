@@ -1,0 +1,44 @@
+---
+title: Learn with Ultimate History
+description: How to install, update and study the Ultimate History deck for Anki.
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+import CardSides from "../../../components/CardSides.astro";
+
+Ultimate History is a free deck for [Anki](https://apps.ankiweb.net/), a flashcard program that shows you each card again just before you forget it. The deck treats history as a graph: the cards ask about people, events and periods, and also about the links between them.
+
+<CardGrid>
+  <LinkCard
+    title="Install the deck"
+    description="For a new user, from AnkiWeb or GitHub."
+    href="/docs/install/"
+  />
+  <LinkCard
+    title="Update the deck"
+    description="Get the newest version and keep your progress."
+    href="/docs/update/"
+  />
+  <LinkCard
+    title="Study tips"
+    description="Settings that help, and how to rate your answers."
+    href="/docs/study/"
+  />
+  <LinkCard
+    title="Choose a topic"
+    description="Learn one region or century first."
+    href="/docs/topics/"
+  />
+</CardGrid>
+
+## What a card looks like
+
+This card asks for one event that is related to Beethoven. The answer gives several, each with the reason. You need to name only one.
+
+<CardSides
+  name="person-name-to-related-event"
+  question="Card with the name and portrait of Ludwig van Beethoven. It asks for one related event."
+  answer="The answer: a list of related events, for example the French Revolution, each with a reason"
+/>
+
+See [all card types](/docs/cards/), or look at every note without Anki in the [web app](https://app.ultimatehistory.org).

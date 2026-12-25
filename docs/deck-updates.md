@@ -37,7 +37,8 @@ only if the note type has the same fields and card templates as before: same nam
 `ID`, has the ID of the note in the app. Each answer has a link with it to
 `https://app.ultimatehistory.org/#/note/{{ID}}`, where people can report a mistake.
 
-Users follow the steps in [installation.md](installation.md#update-from-040-to-050-one-time-only).
+Users follow the steps in the [user guide](https://ultimatehistory.org/docs/update-to-0-5/)
+(`site/src/content/docs/docs/update-to-0-5.mdx`).
 [ankiweb-description.md](ankiweb-description.md) has a copy; remove it when few people still have 0.4.0.
 
 "Always" is necessary: the merge gives the old notes a new date, so "If newer" then skips them.

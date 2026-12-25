@@ -191,6 +191,15 @@ uv run main.py site            # all checks: format, types, tests, build, browse
 Take the pictures of the app again after a visible change:
 `npm run --prefix site screenshots -- http://127.0.0.1:8765` (address of a [read-only copy](hosting.md#try-it)).
 
+**User guide** (`/docs/`): how to install, update and study. The pages are in `site/src/content/docs/docs/`, the
+navigation is in `site/astro.config.mjs` ([Starlight](https://starlight.astro.build) makes the search and the theme).
+The search works in a build only, not in `dev`: `npm run --prefix site build`, then `npx --prefix site astro preview
+--root site`. Links between the pages are tested. Update the guide in the same commit as the behavior it describes.
+
+After a change of the card templates, take the pictures of the cards again:
+`npm run --prefix site cards -- http://127.0.0.1:8765` (address of the local app). The pictures of Anki itself
+(`site/src/assets/docs/anki/`) are made by hand, one for the light and one for the dark theme.
+
 **Publish:** a push to `main` publishes the site if it changes a file that the site uses (`site/`, the deck in
 `build/`, `src/media/`, `docs/imgs/`). The numbers can thus be newer than the deck on AnkiWeb. To publish by hand:
 `gh workflow run site.yml`. Set up, one time only:
