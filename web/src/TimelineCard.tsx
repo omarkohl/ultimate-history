@@ -1,6 +1,9 @@
+import { useStore } from "zustand";
+import { PHONE, useMedia } from "./hooks";
 import { GAP_LABELS, type Gaps } from "./lib/gaps";
 import { noteHash, viewHash } from "./lib/route";
 import type { Card, Link } from "./lib/timeline";
+import { setSmallCard, viewStore } from "./lib/view";
 
 /** What the card shows of a note; a question has no dates and no place. */
 export interface CardNote {
@@ -37,6 +40,40 @@ export function TimelineCard({
   onJump,
   onClose,
 }: Props) {
+  const phone = useMedia(PHONE);
+  const smallCard = useStore(viewStore, (s) => s.smallCard);
+  const close = (
+    <button
+      type="button"
+      className="quiet"
+      aria-label="Close"
+      title="Clear the selection (Esc)"
+      onClick={onClose}
+    >
+      ✕
+    </button>
+  );
+  if (phone && pinned && smallCard) {
+    return (
+      <aside
+        className="timeline-card is-pinned is-small"
+        aria-label="Selected note"
+      >
+        <button
+          type="button"
+          className="card-line"
+          onClick={() => {
+            setSmallCard(false);
+          }}
+        >
+          <span className="sr-only">Show more about</span>
+          <span aria-hidden="true">▴</span>
+          <strong>{item.name}</strong> <small>{item.dates}</small>
+        </button>
+        {close}
+      </aside>
+    );
+  }
   const oneWay = links.filter((l) => l.oneWay).length;
   return (
     <aside
@@ -74,15 +111,19 @@ export function TimelineCard({
       </div>
       {pinned && (
         <div className="timeline-card-actions">
-          <button
-            type="button"
-            className="quiet"
-            aria-label="Close"
-            title="Clear the selection (Esc)"
-            onClick={onClose}
-          >
-            ✕
-          </button>
+          {close}
+          {phone && (
+            <button
+              type="button"
+              className="quiet"
+              aria-label="Show less"
+              onClick={() => {
+                setSmallCard(true);
+              }}
+            >
+              ▾
+            </button>
+          )}
           {onJump && (
             <button
               type="button"

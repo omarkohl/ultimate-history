@@ -1121,7 +1121,7 @@ textarea.raw {
   font-weight: 600;
   line-height: 1;
   color: var(--text-muted);
-  background: transparent;
+  background: var(--surface);
   border-radius: 50%;
   box-shadow: none;
 }
@@ -2260,7 +2260,7 @@ main > .timeline {
   .tl-strip {
     height: 28px;
   }
-  .tl-strip > button {
+  .tl-place {
     height: 24px;
     line-height: 22px;
   }
@@ -2327,6 +2327,41 @@ main > .timeline {
     order: 1;
     min-width: 2.5rem;
     border-color: var(--border-strong);
+  }
+  .timeline-card.is-small {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0 var(--space-2);
+  }
+  .timeline-card.is-small > button {
+    min-height: 2.75rem;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  .card-line {
+    flex: 1;
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    min-width: 0;
+    padding: var(--space-2) var(--space-1);
+    text-align: left;
+    white-space: nowrap;
+  }
+  .card-line > :is(strong, small) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-line > small {
+    flex-shrink: 20;
+  }
+  .timeline-card-actions > [aria-label="Close"] {
+    order: 2;
+  }
+  .timeline-view:has(.is-small) .timeline-zoom {
+    display: none;
   }
 }
 @media (max-width: 359px) {

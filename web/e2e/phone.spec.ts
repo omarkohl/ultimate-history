@@ -171,6 +171,34 @@ test("the timeline keeps the selected note in view above its card", async ({
   await expect(title(page, "Axis Walker")).toBeVisible();
 });
 
+test("the card on the timeline shrinks to one line and comes back", async ({
+  page,
+  request,
+}) => {
+  await seedPerson(request, "Card Shrinker");
+  await openNote(page, "Card Shrinker");
+  await page.getByRole("link", { name: "Timeline" }).tap();
+  const card = page.getByRole("complementary", { name: "Selected note" });
+  const zoom = page.getByRole("group", { name: "Zoom" });
+  await expect(card).toContainText("is only a test");
+
+  await card.getByRole("button", { name: "Show less" }).tap();
+  await expect(card).not.toContainText("is only a test");
+  await expect(card).toContainText("Card Shrinker");
+  await expect(zoom).toBeHidden();
+  expect((await card.boundingBox())?.height).toBeLessThan(60);
+
+  await card.getByRole("button", { name: "Show more" }).tap();
+  await expect(card).toContainText("is only a test");
+  await expectOnScreen(card.getByRole("link", { name: "Edit" }));
+  await expect(zoom).toBeVisible();
+
+  await card.getByRole("button", { name: "Show less" }).tap();
+  await card.getByRole("button", { name: "Close" }).tap();
+  await expect(card).toHaveCount(0);
+  await expect(zoom).toBeVisible();
+});
+
 test("two fingers zoom the timeline", async ({ page, request }) => {
   await seedPerson(request, "Pinch Person");
   await openNote(page, "Pinch Person");

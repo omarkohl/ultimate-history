@@ -366,6 +366,7 @@ server revision is newer, so agent changes appear live while the human watches.
 
 Layout: list (left) · detail/editor (center) · 1-hop neighborhood graph (right).
 On a phone these are three screens, one at a time, and every action has a button: no keys, no hover.
+The card on the timeline can shrink to one line there, which also hides the zoom buttons (two fingers zoom).
 Help that is not needed all the time is behind a small "?" (`Hint.tsx`): hover, click or `Enter`.
 URLs: `#/note/<id>` and `#/timeline/<id>`, so browser back/forward work and both views have the same
 selected note.
