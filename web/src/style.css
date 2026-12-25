@@ -392,13 +392,26 @@ main > [aria-label="Detail"] {
   padding-top: var(--space-2);
   scroll-padding-top: 3.5rem;
 }
-main > [aria-label="Detail"] h2 {
+main > [aria-label="Detail"] :is(h2:not(.note-head > h2), .note-head) {
   position: sticky;
   top: calc(-1 * var(--space-2));
   z-index: 1;
   margin: 0 calc(-1 * var(--space-1)) var(--space-1);
   padding: var(--space-2) var(--space-1);
   background: var(--bg);
+}
+.note-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.note-head > h2 {
+  flex: 1;
+  margin: 0;
+}
+.note-head > button {
+  flex: none;
+  font-size: var(--fs-sm);
 }
 main > [aria-label="List"] {
   padding: 0;

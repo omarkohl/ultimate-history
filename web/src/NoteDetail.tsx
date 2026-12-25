@@ -74,7 +74,17 @@ export function NoteDetail({
 
   return (
     <article>
-      <h2>{title}</h2>
+      <div className="note-head">
+        <h2>{title}</h2>
+        <button
+          type="button"
+          onClick={() => {
+            setPreviewing(true);
+          }}
+        >
+          Preview Anki cards
+        </button>
+      </div>
       {!isCard(note.type) && (
         <Picture note={note} onSaveField={saveField} onLost={onLost} />
       )}
@@ -105,14 +115,6 @@ export function NoteDetail({
         onNewCard={onNewCard}
       />
       <p className="note-actions">
-        <button
-          type="button"
-          onClick={() => {
-            setPreviewing(true);
-          }}
-        >
-          Preview Anki cards
-        </button>
         <button
           type="button"
           onClick={() => {

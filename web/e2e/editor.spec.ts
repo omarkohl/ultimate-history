@@ -334,7 +334,9 @@ test("the Anki cards of a note can be clicked through", async ({
 }) => {
   await seedPerson(request, "E2E Card Person");
   await openThroughPalette(page, "E2E Card Person");
-  await page.getByRole("button", { name: "Preview Anki cards" }).click();
+  const preview = page.getByRole("button", { name: "Preview Anki cards" });
+  await expect(preview).toBeInViewport({ ratio: 1 });
+  await preview.click();
   const dialog = page.getByRole("dialog", {
     name: "Anki cards of E2E Card Person",
   });
