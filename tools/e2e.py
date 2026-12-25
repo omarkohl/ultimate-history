@@ -79,7 +79,7 @@ def make_remote(repo: Path) -> None:
     user = ["-c", "user.name=e2e", "-c", "user.email=e2e@localhost"]
     for args in (
         ["init", "--quiet", "--initial-branch=main"],
-        ["add", "src/data", "src/media"],
+        ["add", "src"],
         [*user, "commit", "--quiet", "--no-gpg-sign", "--message=start"],
     ):
         subprocess.run(["git", *args], cwd=repo, check=True)

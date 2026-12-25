@@ -7,10 +7,11 @@ import {
   reverseOf,
   type RelationGroup,
 } from "./lib/relations";
+import { NoteHead } from "./NoteHead";
 import { RelationList, RelationsTitle } from "./RelationList";
 import { Way } from "./Way";
 import { noteHash } from "./lib/route";
-import { plainText, titleOf, withoutCloze } from "./lib/text";
+import { plainText, withoutCloze } from "./lib/text";
 
 interface Props {
   note: Note | null;
@@ -57,7 +58,7 @@ export function NoteView({ note, relations, byGuid }: Props) {
 
   return (
     <article>
-      <h2>{titleOf(note)}</h2>
+      <NoteHead note={note} />
       {note.picture && (
         <section className="picture" aria-label="Picture">
           <img

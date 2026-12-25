@@ -53,6 +53,30 @@ test("a visitor browses the site and cannot edit", async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
+test("a visitor can look at the Anki cards of a note", async ({ page }) => {
+  await page.goto(process.env.E2E_HOSTED_URL ?? "");
+  await expect(page.getByRole("region", { name: "Timeline" })).toBeVisible();
+  await page.keyboard.press("Control+k");
+  await page
+    .getByRole("combobox", { name: "Search notes and actions" })
+    .fill("Otto von Bismarck");
+  await page.keyboard.press("Enter");
+  await page
+    .getByRole("complementary", { name: "Selected note" })
+    .getByRole("link", { name: "Open" })
+    .click();
+
+  await page.getByRole("button", { name: "Preview Anki cards" }).click();
+
+  const dialog = page.getByRole("dialog", {
+    name: "Anki cards of Otto von Bismarck",
+  });
+  await expect(dialog).toContainText("Card 1 of");
+  await expect(dialog.frameLocator("iframe").locator("body")).not.toBeEmpty();
+  await dialog.getByRole("button", { name: "Show answer" }).click();
+  await expect(dialog).toContainText("(answer)");
+});
+
 test("a visitor finds the source code and the license of the content", async ({
   page,
 }) => {

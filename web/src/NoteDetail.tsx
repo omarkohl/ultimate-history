@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CardPreview } from "./CardPreview";
+import { NoteHead } from "./NoteHead";
 import { ConfirmDelete } from "./ConfirmDelete";
 import { Field } from "./Field";
 import { Picture } from "./Picture";
@@ -43,7 +43,6 @@ export function NoteDetail({
   const [tagErrors, setTagErrors] = useState<string[]>([]);
   const [deleteErrors, setDeleteErrors] = useState<string[]>([]);
   const [confirming, setConfirming] = useState(false);
-  const [previewing, setPreviewing] = useState(false);
 
   if (note === null) {
     return <p>Select a note.</p>;
@@ -74,17 +73,7 @@ export function NoteDetail({
 
   return (
     <article>
-      <div className="note-head">
-        <h2>{title}</h2>
-        <button
-          type="button"
-          onClick={() => {
-            setPreviewing(true);
-          }}
-        >
-          Preview Anki cards
-        </button>
-      </div>
+      <NoteHead note={note} />
       {!isCard(note.type) && (
         <Picture note={note} onSaveField={saveField} onLost={onLost} />
       )}
@@ -125,14 +114,6 @@ export function NoteDetail({
           Delete note
         </button>
       </p>
-      {previewing && (
-        <CardPreview
-          note={note}
-          onClose={() => {
-            setPreviewing(false);
-          }}
-        />
-      )}
       {confirming && (
         <ConfirmDelete
           title={title}
