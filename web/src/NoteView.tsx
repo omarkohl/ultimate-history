@@ -17,10 +17,11 @@ interface Props {
   note: Note | null;
   relations: Relation[];
   byGuid: Map<string, Note>;
+  onFeedback: (() => void) | null;
 }
 
 /** The note for visitors: only what is filled in, and nothing to click by mistake. */
-export function NoteView({ note, relations, byGuid }: Props) {
+export function NoteView({ note, relations, byGuid, onFeedback }: Props) {
   if (note === null) {
     return <p>Select a note.</p>;
   }
@@ -115,6 +116,13 @@ export function NoteView({ note, relations, byGuid }: Props) {
         {others.length > 0 && <h3>One-way from other notes</h3>}
         {others.map(incoming)}
       </section>
+      {onFeedback && (
+        <p className="note-actions">
+          <button type="button" onClick={onFeedback}>
+            Report a mistake
+          </button>
+        </p>
+      )}
     </article>
   );
 }

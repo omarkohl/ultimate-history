@@ -111,7 +111,7 @@ Rejected:
   | Layer | Modules | May import |
   |---|---|---|
   | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset`, `cards`, `anki_edits` | domain, stdlib without I/O, `pydantic` |
-  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `crowdanki` (writes the deck), `sync` and `publish` (git), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
+  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `crowdanki` (writes the deck), `sync` and `publish` (git) and `feedback` (SQLite file), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
   | composition root | `app` | everything |
 
   The domain does no I/O and reads no clock, randomness or environment. The codec
@@ -485,16 +485,19 @@ Decision and alternatives: [ADR 003](../adr/003-hosted-version.md). Operation:
 
   | Who | May |
   |---|---|
-  | visitor | all reads except `/api/validate` and `/api/events` |
+  | visitor | all reads except `/api/validate`, `/api/events` and `/api/feedback`; `POST /api/feedback` |
   | editor (`UH_EDITORS`) | also these and all writes |
   | nobody | `/api/query`, `/api/sync` (local app only) |
 
   A new write route is closed for visitors by default. It also sets the security headers.
 - **`publish`:** the store calls it after each write; it commits, pushes and merges `main`. A git
   error never fails an edit: the files are written, the next cycle tries again.
-- **`GET /api/session`:** `{hosted, can_edit, can_login, user}`. The UI shows visitors a read view
+- **`GET /api/session`:** `{hosted, can_edit, can_login, user, privacy}`. The UI shows visitors a read view
   without edit controls and data gaps, and starts on the time axis. `allows()` filters keys, help and
   palette.
+
+- **`feedback`:** messages of visitors in one SQLite file, until an editor closes them. No name, address or
+  account is stored. It is off without an operator for the privacy notice, and in the local app.
 
 ## 10. Phases
 

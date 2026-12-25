@@ -23,7 +23,7 @@ from fastapi import (
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, StringConstraints
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
@@ -31,6 +31,7 @@ from uh.auth import AccessMiddleware, Hosting, auth_router, user_of
 from uh.cards import TemplateError, cards_of
 from uh.changeset import Changeset, Errors, Result
 from uh.dates import year_of
+from uh.feedback import MAX_TEXT, Feedback, TooManyError
 from uh.index import QueryError
 from uh.middleware import SecurityMiddleware, error_body
 from uh.model import (
@@ -202,11 +203,32 @@ class StatusOut(BaseModel):
     merge_failed: bool = False
 
 
+class PrivacyOut(BaseModel):
+    operator: str
+    contact: str
+
+
 class SessionOut(BaseModel):
     hosted: bool
     can_edit: bool
     can_login: bool
     user: str | None
+    privacy: PrivacyOut | None = None
+
+
+class FeedbackIn(BaseModel):
+    text: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=MAX_TEXT)
+    ]
+    note_id: str | None = None
+
+
+class FeedbackOut(BaseModel):
+    id: int
+    at: str
+    note_id: str | None
+    note_title: str
+    text: str
 
 
 class QueryIn(BaseModel):
@@ -472,6 +494,7 @@ def build_api(
     ui_dir: Path | None = None,
     hosting: Hosting | None = None,
     publisher: Publisher | None = None,
+    feedback: Feedback | None = None,
 ) -> FastAPI:
     boot = uuid.uuid4().hex[:8]
     app = FastAPI(
@@ -807,7 +830,45 @@ def build_api(
             can_edit=hosting.may_edit(user),
             can_login=hosting.client_id != "",
             user=user.login if user else None,
+            privacy=PrivacyOut(operator=hosting.operator, contact=hosting.contact)
+            if hosting.operator
+            else None,
         )
+
+    def open_feedback() -> Feedback:
+        if feedback is None:
+            raise ApiError(404, "not_found", "feedback is off")
+        return feedback
+
+    @api.post("/feedback", status_code=204, responses=FAILED)
+    def post_feedback(body: FeedbackIn, request: Request) -> None:
+        guid = guid_param(body.note_id) if body.note_id else ""
+        peer = request.client.host if request.client else ""
+        address = request.headers.get("x-forwarded-for", peer).split(",")[-1].strip()
+        try:
+            open_feedback().add(address, guid, body.text)
+        except TooManyError as e:
+            raise ApiError(429, "too_many", str(e)) from e
+
+    @api.get("/feedback")
+    def get_feedback() -> list[FeedbackOut]:
+        ds = store.dataset
+        return [
+            FeedbackOut(
+                id=m.id,
+                at=m.at,
+                note_id=note_id(m.note) if note else None,
+                note_title=title_of(note) if note else "",
+                text=m.text,
+            )
+            for m in open_feedback().messages()
+            for note in [ds.note(m.note)]
+        ]
+
+    @api.delete("/feedback/{message}", status_code=204, responses=FAILED)
+    def delete_feedback(message: int) -> None:
+        if not open_feedback().close(message):
+            raise ApiError(404, "not_found", "this message is closed already")
 
     @api.get("/events")
     def events() -> StreamingResponse:

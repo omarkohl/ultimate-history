@@ -9,6 +9,7 @@ import {
 import { useStore } from "zustand";
 import { AboutDialog, AboutFooter } from "./About";
 import { AnkiErrors } from "./AnkiActions";
+import { FeedbackForm } from "./FeedbackForm";
 import { FilterBar } from "./FilterBar";
 import { Graph } from "./Graph";
 import { Header } from "./Header";
@@ -25,7 +26,9 @@ import {
 import { Timeline } from "./Timeline";
 import { NoteDetail } from "./NoteDetail";
 import { NewNote } from "./NewNote";
+import { InboxDialog } from "./Inbox";
 import { NoteView } from "./NoteView";
+import { PrivacyDialog } from "./Privacy";
 import { NoteList } from "./NoteList";
 import { PanelToggle } from "./PanelToggle";
 import { Palette } from "./Palette";
@@ -105,9 +108,9 @@ export function App() {
     type: NoteType;
     about: Note | null;
   } | null>(null);
-  const [overlay, setOverlay] = useState<"palette" | "help" | "about" | null>(
-    null,
-  );
+  const [overlay, setOverlay] = useState<
+    "palette" | "help" | "about" | "privacy" | "feedback" | "inbox" | null
+  >(null);
   const [notice, setNotice] = useState({ text: "", n: 0 });
   const focusListNext = useRef(false);
 
@@ -356,6 +359,16 @@ export function App() {
   const openAbout = () => {
     setOverlay("about");
   };
+  const privacy = session?.privacy ?? null;
+  const open = (dialog: "privacy" | "feedback" | "inbox") =>
+    privacy === null
+      ? null
+      : () => {
+          setOverlay(dialog);
+        };
+  const closeOverlay = () => {
+    setOverlay(null);
+  };
 
   return (
     <>
@@ -381,6 +394,7 @@ export function App() {
             setOverlay("help");
           }}
           onAbout={openAbout}
+          onInbox={canEdit ? open("inbox") : null}
           onUndo={() => {
             run("undo");
           }}
@@ -480,6 +494,7 @@ export function App() {
                   note={current}
                   relations={relations}
                   byGuid={byGuid}
+                  onFeedback={open("feedback")}
                 />
               ) : creating !== null ? (
                 <NewNote
@@ -565,11 +580,22 @@ export function App() {
         )}
         {overlay === "about" && (
           <AboutDialog
-            onClose={() => {
-              setOverlay(null);
-            }}
+            onClose={closeOverlay}
+            onFeedback={open("feedback")}
+            onPrivacy={open("privacy")}
           />
         )}
+        {overlay === "privacy" && privacy && (
+          <PrivacyDialog privacy={privacy} onClose={closeOverlay} />
+        )}
+        {overlay === "feedback" && privacy && (
+          <FeedbackForm
+            about={onTimeline ? null : current}
+            privacy={privacy}
+            onClose={closeOverlay}
+          />
+        )}
+        {overlay === "inbox" && <InboxDialog onClose={closeOverlay} />}
         {overlay === "help" && (
           <Help
             allowed={allowed}
@@ -580,7 +606,13 @@ export function App() {
         )}
       </div>
       {canEdit && <StatusBar />}
-      {visiting && <AboutFooter onOpen={openAbout} />}
+      {visiting && (
+        <AboutFooter
+          onOpen={openAbout}
+          onFeedback={open("feedback")}
+          onPrivacy={open("privacy")}
+        />
+      )}
     </>
   );
 }

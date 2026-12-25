@@ -21,7 +21,8 @@ USER_URL = "https://api.github.com/user"
 TIMEOUT_SECONDS = 10
 
 LOCAL_ONLY = {"/api/sync", "/api/query"}
-EDITOR_READS = {"/api/validate", "/api/events"}
+EDITOR_READS = {"/api/validate", "/api/events", "/api/feedback"}
+OPEN_WRITES = {("POST", "/api/feedback"), ("POST", "/auth/logout")}
 CSP = "; ".join(
     (
         "default-src 'self'",
@@ -57,6 +58,8 @@ class Hosting:
     client_id: str
     editors: frozenset[str]
     fetch_user: Callable[[str], GithubUser] = field(repr=False)
+    operator: str = ""
+    contact: str = ""
 
     @property
     def https(self) -> bool:
@@ -190,7 +193,7 @@ class AccessMiddleware:
                 error_body("local_only", "only available in the local app"), 403
             )
         read = scope["method"] in SAFE_METHODS and path not in EDITOR_READS
-        if read or path == "/auth/logout":
+        if read or (scope["method"], path) in OPEN_WRITES:
             return None
         user = user_of(scope)
         if user is None:

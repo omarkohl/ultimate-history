@@ -7,12 +7,14 @@ const LOCAL: Session = {
   can_edit: true,
   can_login: false,
   user: null,
+  privacy: null,
 };
 const VISITOR: Session = {
   hosted: true,
   can_edit: false,
   can_login: true,
   user: null,
+  privacy: null,
 };
 const EDITOR: Session = { ...VISITOR, can_edit: true, user: "ed" };
 

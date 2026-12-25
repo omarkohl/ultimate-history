@@ -105,6 +105,45 @@ export async function postSync(
   return (await response.json()) as components["schemas"]["SyncOut"];
 }
 
+export type FeedbackMessage = components["schemas"]["FeedbackOut"];
+
+export async function postFeedback(
+  text: string,
+  noteId: string | null,
+  fetchFn: typeof fetch = fetch,
+): Promise<void> {
+  const response = await fetchFn("/api/feedback", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text, note_id: noteId }),
+  });
+  if (!response.ok) {
+    throw await failure(response);
+  }
+}
+
+export async function getFeedback(
+  fetchFn: typeof fetch = fetch,
+): Promise<FeedbackMessage[]> {
+  const response = await fetchFn("/api/feedback");
+  if (!response.ok) {
+    throw await failure(response);
+  }
+  return (await response.json()) as FeedbackMessage[];
+}
+
+export async function deleteFeedback(
+  id: number,
+  fetchFn: typeof fetch = fetch,
+): Promise<void> {
+  const response = await fetchFn(`/api/feedback/${String(id)}`, {
+    method: "DELETE",
+  });
+  if (!response.ok) {
+    throw await failure(response);
+  }
+}
+
 export async function postPicture(
   id: string,
   file: File,

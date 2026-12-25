@@ -1,5 +1,6 @@
 """Run the Playwright tests against a server on a temp copy of the repo."""
 
+import json
 import os
 import shutil
 import socket
@@ -8,9 +9,12 @@ import sys
 import tempfile
 import time
 import urllib.request
+from base64 import b64encode
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import IO
+
+from itsdangerous import TimestampSigner
 
 from uh.app import ensure_ui_built
 
@@ -33,6 +37,8 @@ SKIP = shutil.ignore_patterns(
 )
 STOP_SECONDS = 15
 SHARDS = 3
+EDITOR = "e2e-editor"
+SESSION_SECRET = "only-for-the-tests-" * 2
 
 
 def free_port() -> int:
@@ -74,6 +80,12 @@ def stop(server: subprocess.Popen[bytes]) -> None:
         server.kill()
 
 
+def editor_cookie() -> str:
+    """The cookie of a signed-in editor: a test cannot sign in with GitHub."""
+    session = json.dumps({"user": {"login": EDITOR, "id": 1}}).encode()
+    return TimestampSigner(SESSION_SECRET).sign(b64encode(session)).decode()
+
+
 def make_remote(repo: Path) -> None:
     """The hosted server clones the data, so it needs a commit to clone."""
     user = ["-c", "user.name=e2e", "-c", "user.email=e2e@localhost"]
@@ -101,6 +113,12 @@ def run_suite(args: list[str], stdout: IO[bytes] | None = None) -> int:
             "UH_GIT_REMOTE": str(repo),
             "UH_CLONE_DIR": str(Path(tmp) / "clone"),
             "UH_BIND": "127.0.0.1",
+            "UH_GITHUB_CLIENT_ID": "e2e",
+            "UH_GITHUB_CLIENT_SECRET": "e2e",
+            "UH_SESSION_SECRET": SESSION_SECRET,
+            "UH_EDITORS": EDITOR,
+            "UH_PRIVACY_NAME": "E2E Operator",
+            "UH_PRIVACY_CONTACT": "mail@example.org",
             "UH_PORT": str(hosted_port),
         }
         servers = [
@@ -114,6 +132,7 @@ def run_suite(args: list[str], stdout: IO[bytes] | None = None) -> int:
                 **os.environ,
                 "E2E_URL": url,
                 "E2E_HOSTED_URL": hosted_url,
+                "E2E_EDITOR_COOKIE": editor_cookie(),
                 "E2E_REPO": str(repo),
             }
             code = subprocess.run(

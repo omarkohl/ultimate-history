@@ -1,5 +1,6 @@
 import { Account } from "./Account";
 import { AnkiActions, AnkiErrors } from "./AnkiActions";
+import { InboxButton } from "./Inbox";
 import { Menu } from "./Menu";
 import type { Session } from "./lib/api";
 import { viewHash } from "./lib/route";
@@ -23,6 +24,8 @@ interface Props {
   onHelp: () => void;
   onAbout: () => void;
   onUndo: () => void;
+  /** Null for visitors, and where the site has no feedback. */
+  onInbox: (() => void) | null;
 }
 
 export function Header({
@@ -39,6 +42,7 @@ export function Header({
   onHelp,
   onAbout,
   onUndo,
+  onInbox,
 }: Props) {
   const visiting = session !== null && !session.can_edit;
   const phoneMenu = (
@@ -47,6 +51,7 @@ export function Header({
       allowed={allowed}
       onAbout={onAbout}
       onUndo={onUndo}
+      onInbox={onInbox}
     />
   );
   const mainTitle = (
@@ -111,6 +116,7 @@ export function Header({
               <AnkiErrors />
             </AnkiActions>
           )}
+          {onInbox && <InboxButton onOpen={onInbox} />}
           {session?.hosted && <Account session={session} />}
           {visiting && (
             <button type="button" className="about-button" onClick={onAbout}>
@@ -131,7 +137,8 @@ function PhoneMenu({
   allowed,
   onAbout,
   onUndo,
-}: Pick<Props, "session" | "allowed" | "onAbout" | "onUndo">) {
+  onInbox,
+}: Pick<Props, "session" | "allowed" | "onAbout" | "onUndo" | "onInbox">) {
   const account =
     session?.hosted === true && (session.user !== null || session.can_login);
   if (session === null) {
@@ -146,6 +153,7 @@ function PhoneMenu({
               Undo last change
             </button>
           )}
+          {onInbox && <InboxButton onOpen={onInbox} />}
           {allowed("sync") && <AnkiActions />}
           {account && <Account session={session} />}
           {!session.can_edit && (

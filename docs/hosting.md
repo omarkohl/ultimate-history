@@ -66,6 +66,7 @@ Caddy gets the TLS certificate by itself. Without the GitHub values the site is 
 | `UH_GITHUB_CLIENT_ID`, `UH_GITHUB_CLIENT_SECRET` | the OAuth app |
 | `UH_SESSION_SECRET` | signs the login cookies; a new value signs everybody out |
 | `UH_EDITORS` | GitHub logins, comma-separated; `*` lets every GitHub user edit |
+| `UH_PRIVACY_NAME`, `UH_PRIVACY_CONTACT` | your name and an e-mail address (or a web page) for the privacy notice; both turn feedback on |
 | `UH_GIT_BRANCH`, `UH_GIT_UPSTREAM` | review branch (`web-edits`) and source branch (`main`) |
 
 ## Review the edits
@@ -77,6 +78,27 @@ of the same row can conflict.) The branch can stay; the next edits use it again.
 The server fetches every 5 minutes and merges `main` into its data. If that fails, the site keeps
 its data, editors see it below the header, and the log has the reason. To repair it, merge `main`
 into `web-edits` on your computer, resolve the conflict and push `web-edits`.
+
+## Feedback
+
+With `UH_PRIVACY_NAME` and `UH_PRIVACY_CONTACT`, visitors can send a message without an account, and the app shows
+a privacy notice. **Read the notice before you turn it on** (`web/src/Privacy.tsx`): it is a draft, not legal advice.
+Add who runs your server, and any log or statistics that you add.
+
+- Editors see the number of open messages and the list. "Done" deletes a message. After 12 months the server
+  deletes it.
+- Limits: 2,000 characters, 5 messages per hour for each address (one IPv6 network counts as one), 100 per hour
+  for all. The addresses are in memory only. The server reads the last address in `X-Forwarded-For`, so it must
+  be behind a proxy that sets this header, like the Caddy of the Compose file.
+- The messages are in `/data/feedback.sqlite`, not in git. **Backup:** once a day, from the computer that keeps it:
+
+  ```bash
+  ssh <server> 'cd ultimate-history && docker compose --env-file hosted.env exec -T app python -c "import sqlite3; print(chr(10).join(sqlite3.connect(\"/data/feedback.sqlite\").iterdump()))"' \
+    > "feedback-$(date +%F).sql"
+  find . -name 'feedback-*.sql' -mtime +29 -delete   # the notice promises 30 days
+  ```
+
+  To restore: `sqlite3 feedback.sqlite < feedback-<date>.sql`. A lost file loses only open messages, never a note.
 
 ## Operation
 

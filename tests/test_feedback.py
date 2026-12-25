@@ -1,0 +1,176 @@
+import sqlite3
+from pathlib import Path
+from typing import Any
+
+import pytest
+from fastapi.testclient import TestClient
+
+from tests.factories import make_repo
+from tests.test_hosted import ENV, URL, codes, hosting, login
+from uh.api import build_api
+from uh.app import create_store, hosted_config
+from uh.feedback import Feedback
+from uh.model import note_id
+
+HOUR = 3600
+DAY = 24 * HOUR
+
+
+class Clock:
+    now = 1_800_000_000.0
+
+    def __call__(self) -> float:
+        return self.now
+
+
+class Site:
+    def __init__(self, tmp_path: Path) -> None:
+        self.db = tmp_path / "feedback.sqlite"
+        self.clock = Clock()
+        self.repo = make_repo(tmp_path)
+        self.start()
+
+    def start(self) -> None:
+        app = build_api(
+            create_store(self.repo),
+            8765,
+            hosting=hosting(operator="Test Operator", contact="mail@example.org"),
+            feedback=Feedback(self.db, self.clock),
+        )
+        self.visitor, self.editor = (
+            TestClient(app, base_url=URL, follow_redirects=False) for _ in range(2)
+        )
+        login(self.editor)
+
+    def send(
+        self, text: str = "a mistake", ip: str = "203.0.113.1", **more: str
+    ) -> Any:
+        return self.visitor.post(
+            "/api/feedback",
+            json={"text": text, **more},
+            headers={"X-Forwarded-For": ip},
+        )
+
+    def texts(self) -> list[str]:
+        return [i["text"] for i in self.editor.get("/api/feedback").json()]
+
+
+@pytest.fixture
+def site(tmp_path: Path) -> Site:
+    return Site(tmp_path)
+
+
+def test_a_visitor_sends_feedback_and_an_editor_closes_it(site: Site) -> None:
+    assert site.send(" wrong year ", note_id=note_id("p1")).status_code == 204
+    assert site.send("nice site").status_code == 204
+    site.start()
+
+    first, second = site.editor.get("/api/feedback").json()
+
+    assert (first["text"], first["note_title"]) == ("wrong year", "Test Person A")
+    assert first["note_id"] == note_id("p1")
+    assert first["at"] == "2027-01-15T08:00:00+00:00"
+    assert (second["note_id"], second["note_title"]) == (None, "")
+    assert site.editor.delete(f"/api/feedback/{first['id']}").status_code == 204
+    assert codes(site.editor.delete(f"/api/feedback/{first['id']}")) == ["not_found"]
+    assert site.texts() == ["nice site"]
+
+
+def test_feedback_on_a_note_that_is_gone_stays(site: Site) -> None:
+    site.send("about it", note_id=note_id("q1"))
+    version = site.editor.get(f"/api/notes/{note_id('q1')}").json()["version"]
+    path = f"/api/notes/{note_id('q1')}?version={version}"
+    assert site.editor.delete(path).status_code == 200
+    (item,) = site.editor.get("/api/feedback").json()
+    assert (item["text"], item["note_id"], item["note_title"]) == ("about it", None, "")
+
+
+def test_only_editors_read_and_close_feedback(site: Site) -> None:
+    site.send()
+    assert codes(site.visitor.get("/api/feedback")) == ["login_required"]
+    assert codes(site.visitor.delete("/api/feedback/1")) == ["login_required"]
+    login(site.visitor, "guest")
+    assert codes(site.visitor.get("/api/feedback")) == ["not_an_editor"]
+    assert site.send("from a guest").status_code == 204
+
+
+def test_another_site_cannot_send_feedback(site: Site) -> None:
+    answer = site.visitor.post(
+        "/api/feedback", json={"text": "x"}, headers={"Origin": "https://evil.example"}
+    )
+    assert codes(answer) == ["forbidden_origin"]
+
+
+@pytest.mark.parametrize(
+    ("text", "status"), [("", 422), (" \n ", 422), ("x" * 2000, 204), ("x" * 2001, 422)]
+)
+def test_the_size_of_a_message_is_limited(site: Site, text: str, status: int) -> None:
+    assert site.send(text).status_code == status
+
+
+def test_an_unknown_note_is_refused(site: Site) -> None:
+    assert codes(site.send(note_id=note_id("nope"))) == ["not_found"]
+
+
+def test_one_address_can_send_five_messages_an_hour(site: Site) -> None:
+    for _ in range(5):
+        assert site.send().status_code == 204
+    refused = site.send()
+    assert (refused.status_code, codes(refused)) == (429, ["too_many"])
+    assert site.send(ip="203.0.113.2").status_code == 204
+    # The proxy adds the real address at the end; the client can write the rest.
+    assert site.send(ip="198.51.100.9, 203.0.113.1").status_code == 429
+    site.clock.now += HOUR
+    assert site.send().status_code == 204
+
+
+def test_all_addresses_of_one_ipv6_network_count_as_one(site: Site) -> None:
+    for i in range(5):
+        assert site.send(ip=f"2001:db8:1:2::{i}").status_code == 204
+    assert site.send(ip="2001:db8:1:2:ffff::1").status_code == 429
+    assert site.send(ip="2001:db8:1:3::1").status_code == 204
+
+
+def test_many_addresses_together_have_a_limit_too(site: Site) -> None:
+    sent = [site.send(ip=f"203.0.113.{i}").status_code for i in range(101)]
+    assert sent == [204] * 100 + [429]
+
+
+def test_old_feedback_is_deleted_after_a_year(site: Site) -> None:
+    site.send("old")
+    site.clock.now += 300 * DAY
+    site.send("newer")
+    assert site.texts() == ["old", "newer"]
+    site.clock.now += 66 * DAY
+    assert site.texts() == ["newer"]
+
+
+def test_the_address_is_not_in_the_database(site: Site) -> None:
+    site.send(ip="203.0.113.77")
+    assert b"203.0.113" not in site.db.read_bytes()
+    with sqlite3.connect(site.db) as db:
+        columns = [row[1] for row in db.execute("PRAGMA table_info(feedback)")]
+    assert columns == ["id", "at", "note", "text"]
+
+
+def test_the_page_knows_whom_the_privacy_notice_names(site: Site) -> None:
+    privacy = site.visitor.get("/api/session").json()["privacy"]
+    assert privacy == {"operator": "Test Operator", "contact": "mail@example.org"}
+
+
+def test_without_a_privacy_notice_there_is_no_feedback(tmp_path: Path) -> None:
+    app = build_api(create_store(make_repo(tmp_path)), 8765, hosting=hosting())
+    client = TestClient(app, base_url=URL, follow_redirects=False)
+    assert client.get("/api/session").json()["privacy"] is None
+    assert codes(client.post("/api/feedback", json={"text": "x"})) == ["not_found"]
+
+
+def test_feedback_needs_the_name_and_the_contact(tmp_path: Path) -> None:
+    clone = {**ENV, "UH_CLONE_DIR": str(tmp_path / "repo")}
+    assert hosted_config(clone).feedback_db is None
+    named = {**clone, "UH_PRIVACY_NAME": "Test Operator"}
+    with pytest.raises(SystemExit, match="UH_PRIVACY_CONTACT"):
+        hosted_config(named)
+    config = hosted_config({**named, "UH_PRIVACY_CONTACT": "mail@example.org"})
+    assert config.feedback_db == tmp_path / "feedback.sqlite"
+    assert config.hosting.contact == "mail@example.org"

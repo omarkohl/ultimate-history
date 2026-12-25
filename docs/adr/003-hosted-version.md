@@ -40,4 +40,4 @@ contributions through git must keep working.
 - Contributions are attributed in the git history with the GitHub no-reply address.
 - One server process only; the lock and the clone are not shared.
 - Conflicts between `main` and the review branch are repaired by a human with git.
-- No rate limit and no abuse protection beyond the list. Needed before `UH_EDITORS=*`.
+- No rate limit and no abuse protection beyond the list, except for feedback (ADR 005). Needed before `UH_EDITORS=*`.

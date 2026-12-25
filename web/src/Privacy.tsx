@@ -1,0 +1,65 @@
+import { Dialog } from "./Dialog";
+import type { Session } from "./lib/api";
+
+export type Operator = NonNullable<Session["privacy"]>;
+
+function Contact({ contact }: { contact: string }) {
+  if (/^https?:\/\//.test(contact)) {
+    return <a href={contact}>{contact}</a>;
+  }
+  return contact.includes("@") ? (
+    <a href={`mailto:${contact}`}>{contact}</a>
+  ) : (
+    contact
+  );
+}
+
+export function PrivacyDialog({
+  privacy,
+  onClose,
+}: {
+  privacy: Operator;
+  onClose: () => void;
+}) {
+  return (
+    <Dialog title="Privacy" onClose={onClose}>
+      <p>
+        Responsible for this site: {privacy.operator},{" "}
+        <Contact contact={privacy.contact} />.
+      </p>
+      <h3>When you read</h3>
+      <p>
+        You need no account. There are no cookies for readers, no statistics and
+        no content from other servers. The width of the panels is saved in your
+        browser only. Your browser sends its IP address, because the server
+        needs it for the answer. The app does not store it.
+      </p>
+      <h3>When you send feedback</h3>
+      <p>
+        The server stores your text, the time and the note that it is about. It
+        does not store your name or your IP address. The address stays in memory
+        for about an hour, to limit the number of messages. Only the editors of
+        this site read your text. They delete it when they are done with it, at
+        the latest after 12 months. Backups can keep it for 30 more days. Please
+        write no personal data that is not necessary.
+      </p>
+      <h3>When you sign in to edit</h3>
+      <p>
+        You sign in with GitHub. Your GitHub name and number are in a cookie in
+        your browser for 30 days, or until you sign out. Your edits are public
+        in the history of the project on GitHub, with your GitHub name. They
+        stay there.
+      </p>
+      <h3>Why, and your rights</h3>
+      <p>
+        The reason is the legitimate interest to run this site and to correct
+        its mistakes (Art. 6(1)(f) GDPR). You can ask what is stored about you,
+        have it corrected or deleted, and object to its use: write to the
+        address above. You can also complain to a data protection authority.
+      </p>
+      <button type="button" onClick={onClose}>
+        Close
+      </button>
+    </Dialog>
+  );
+}

@@ -18,6 +18,7 @@ const LOCAL: Session = {
   can_edit: true,
   can_login: false,
   user: null,
+  privacy: null,
 };
 
 const EDITS = new Set([

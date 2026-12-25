@@ -15,7 +15,14 @@ from tests.factories import PERIOD, REGION, make_repo, note_file
 from uh import auth, health
 from uh.api import build_api
 from uh.app import create_store, hosted_config
-from uh.auth import LOCAL_ONLY, GithubUser, Hosting, LoginError, github_fetcher
+from uh.auth import (
+    LOCAL_ONLY,
+    OPEN_WRITES,
+    GithubUser,
+    Hosting,
+    LoginError,
+    github_fetcher,
+)
 from uh.model import note_id
 from uh.publish import Publisher, author_of
 
@@ -80,6 +87,7 @@ def test_visitors_can_read_everything_they_need(site: TestClient) -> None:
         "can_edit": False,
         "can_login": True,
         "user": None,
+        "privacy": None,
     }
 
 
@@ -89,9 +97,11 @@ def test_no_write_route_accepts_a_visitor_or_a_guest(site: TestClient) -> None:
         (method, re.sub(r"\{\w+\}", note_id("p1"), path))
         for path, methods in schema["paths"].items()
         for method in methods
-        if method not in ("get", "head", "options") and path not in LOCAL_ONLY
+        if method not in ("get", "head", "options")
+        and path not in LOCAL_ONLY
+        and (method.upper(), path) not in OPEN_WRITES
     ]
-    assert len(writes) == 9
+    assert len(writes) == 10
     for method, path in writes:
         assert codes(site.request(method, path, json={})) == ["login_required"], path
     login(site, "guest")
@@ -186,6 +196,7 @@ def test_the_local_app_has_no_login(tmp_path: Path) -> None:
         "can_edit": True,
         "can_login": False,
         "user": None,
+        "privacy": None,
     }
     assert local.get("/auth/login").status_code == 404
 

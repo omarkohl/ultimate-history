@@ -20,6 +20,7 @@ from fastapi import FastAPI
 
 from uh.api import build_api
 from uh.auth import Hosting, github_fetcher
+from uh.feedback import Feedback
 from uh.publish import Publisher
 from uh.store import Store
 
@@ -161,6 +162,7 @@ class HostedConfig:
     token: str = field(repr=False)
     bind: str
     port: int
+    feedback_db: Path | None = None
 
 
 def hosted_config(env: Mapping[str, str]) -> HostedConfig:
@@ -183,6 +185,11 @@ def hosted_config(env: Mapping[str, str]) -> HostedConfig:
     upstream = env.get("UH_GIT_UPSTREAM") or "main"
     if branch == upstream:
         sys.exit("UH_GIT_BRANCH must not be the upstream branch: edits need a review")
+    operator = env.get("UH_PRIVACY_NAME", "")
+    contact = ""
+    if operator:
+        contact = need("UH_PRIVACY_CONTACT", "the privacy notice needs it")
+    clone = Path(env.get("UH_CLONE_DIR") or HOSTED_CLONE)
     return HostedConfig(
         hosting=Hosting(
             public_url=public_url,
@@ -190,14 +197,17 @@ def hosted_config(env: Mapping[str, str]) -> HostedConfig:
             client_id=client_id,
             editors=frozenset(e for e in editors if e),
             fetch_user=github_fetcher(client_id, client_secret),
+            operator=operator,
+            contact=contact,
         ),
-        clone=Path(env.get("UH_CLONE_DIR") or HOSTED_CLONE),
+        clone=clone,
         remote=need("UH_GIT_REMOTE", "the repository with the data"),
         branch=branch,
         upstream=upstream,
         token=env.get("UH_GIT_TOKEN", ""),
         bind=env.get("UH_BIND") or "0.0.0.0",
         port=int(env.get("UH_PORT") or DEFAULT_PORT),
+        feedback_db=clone.parent / "feedback.sqlite" if operator else None,
     )
 
 
@@ -210,7 +220,8 @@ def serve_hosted() -> None:
     store = create_store(config.clone)
     publisher.attach(store)
     ui_dir = REPO_DIR / "web" / "dist"
-    app = build_api(store, config.port, ui_dir, config.hosting, publisher)
+    feedback = Feedback(config.feedback_db) if config.feedback_db else None
+    app = build_api(store, config.port, ui_dir, config.hosting, publisher, feedback)
     worker = threading.Thread(
         target=publisher.run, args=(UPSTREAM_CHECK_SECONDS,), daemon=True
     )
