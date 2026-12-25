@@ -15,6 +15,7 @@ import { Header } from "./Header";
 import { Help } from "./Help";
 import {
   PHONE,
+  TABLET,
   saveScrollPlace,
   useKeymap,
   useMedia,
@@ -94,6 +95,7 @@ export function App() {
   const listWidth = useStore(panelStore, (s) => s.list);
   const graphWidth = useStore(panelStore, (s) => s.graph);
   const phone = useMedia(PHONE);
+  const tablet = useMedia(TABLET);
   const savedClosed = useStore(panelStore, (s) => s.closed);
   /** A phone shows one panel at a time, so none of them is closed. */
   const closed = phone ? NONE_CLOSED : savedClosed;
@@ -360,6 +362,7 @@ export function App() {
       <div className="app">
         <Header
           phone={phone}
+          tablet={tablet}
           onTimeline={onTimeline}
           noteId={routeId}
           noteScreen={
@@ -406,7 +409,7 @@ export function App() {
             filter={filter}
             shown={visible.length}
             curating={canEdit}
-            hidden={phone && !onTimeline && screen !== "list"}
+            hidden={phone && !tablet && !onTimeline && screen !== "list"}
             onChange={setFilter}
           />
         )}

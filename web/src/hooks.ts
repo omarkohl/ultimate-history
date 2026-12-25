@@ -25,6 +25,9 @@ export function useRoute(): Route {
 
 /** One screen at a time; the same width as in style.css. */
 export const PHONE = "(max-width: 900px)";
+/** Room for the list next to the open note; the same size as in style.css. */
+export const TABLET =
+  "(min-width: 700px) and (max-width: 900px) and (min-height: 501px)";
 /** No mouse, so also no hints about keys. */
 export const TOUCH = "(hover: none)";
 

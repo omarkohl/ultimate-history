@@ -8,6 +8,8 @@ export type NoteScreen = "note" | "graph";
 
 interface Props {
   phone: boolean;
+  /** Has the list next to the note, so there is no way back to it. */
+  tablet: boolean;
   onTimeline: boolean;
   noteId: string | null;
   /** What a phone shows of the open note; null on the other screens. */
@@ -25,6 +27,7 @@ interface Props {
 
 export function Header({
   phone,
+  tablet,
   onTimeline,
   noteId,
   noteScreen,
@@ -46,13 +49,24 @@ export function Header({
       onUndo={onUndo}
     />
   );
+  const mainTitle = (
+    <h1>
+      <a href={viewHash(visiting, null)} title="Go to the main page">
+        Ultimate History
+      </a>
+    </h1>
+  );
   if (phone && noteScreen !== null) {
     return (
       <header>
-        <a className="back" href={viewHash(false, null)}>
-          <span aria-hidden="true">‹ </span>
-          <span className="sr-only">Back to the </span>List
-        </a>
+        {tablet ? (
+          mainTitle
+        ) : (
+          <a className="back" href={viewHash(false, null)}>
+            <span aria-hidden="true">‹ </span>
+            <span className="sr-only">Back to the </span>List
+          </a>
+        )}
         <nav aria-label="View">
           {(["note", "graph"] as const).map((screen) => (
             <button
@@ -74,11 +88,7 @@ export function Header({
   }
   return (
     <header>
-      <h1>
-        <a href={viewHash(visiting, null)} title="Go to the main page">
-          Ultimate History
-        </a>
-      </h1>
+      {mainTitle}
       <nav aria-label="View" title="Switch the view (v)">
         {[false, true].map((timeline) => (
           <a

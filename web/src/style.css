@@ -2378,6 +2378,23 @@ main > .timeline {
   }
 }
 /* A phone on its side: the height is for the content. */
+@media (min-width: 700px) and (max-width: 900px) and (min-height: 501px) {
+  main:not(.timeline-main) {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+  main:not(.timeline-main) > * {
+    grid-column: 2;
+  }
+  main > [aria-label="List"] {
+    grid-column: 1;
+    border-right: 1px solid var(--border);
+  }
+  main[data-screen] > [aria-label="List"],
+  main[data-screen="list"] > [aria-label="Detail"] {
+    visibility: visible;
+  }
+}
+
 @media (max-width: 900px) and (max-height: 500px) {
   .tl-overview {
     display: none;
