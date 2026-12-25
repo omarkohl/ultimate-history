@@ -26,6 +26,8 @@ export function Graph({ guid, graph }: Props) {
   const [selected, setSelected] = useState<string | null>(null);
   const [box, setBox] = useState({ width: 0, height: 0, scrollTop: 0 });
   const scroller = useRef<HTMLDivElement>(null);
+  /** The note that a finger shows first; the next tap opens it. */
+  const firstTap = useRef<string | null>(null);
   const hood = useMemo(() => neighborhood(graph, guid), [graph, guid]);
 
   useLayoutEffect(() => {
@@ -143,8 +145,21 @@ export function Graph({ guid, graph }: Props) {
               onFocus={() => {
                 setSelected(n.guid);
               }}
-              onPointerEnter={() => {
-                setSelected(n.guid);
+              onPointerEnter={(e) => {
+                if (e.pointerType !== "touch") {
+                  setSelected(n.guid);
+                }
+              }}
+              onPointerDown={(e) => {
+                firstTap.current =
+                  e.pointerType === "touch" && n !== shown ? n.guid : null;
+              }}
+              onClick={(e) => {
+                if (firstTap.current === n.guid) {
+                  e.preventDefault();
+                  setSelected(n.guid);
+                }
+                firstTap.current = null;
               }}
             >
               <span>{n.label}</span>
@@ -172,6 +187,9 @@ export function Graph({ guid, graph }: Props) {
       <div className="graph-selection" aria-live="polite">
         {shown ? (
           <>
+            <a className="button touch-only" href={noteHash(shown.id)}>
+              Open
+            </a>
             <strong>{shown.label}</strong> <small>{shown.dates}</small>
             {shown.to !== null && (
               <p>
@@ -195,7 +213,7 @@ export function Graph({ guid, graph }: Props) {
           <p>
             {neighbors.length === 0
               ? "No relations yet."
-              : "Point at a note to read its relation. ★ is important. An arrow in a circle is a one-way relation."}
+              : "Point at a note or tap it to read its relation. ★ is important. An arrow in a circle is a one-way relation."}
           </p>
         )}
       </div>

@@ -365,6 +365,7 @@ Principle: **load everything once, do everything client-side.** The full snapsho
 server revision is newer, so agent changes appear live while the human watches.
 
 Layout: list (left) · detail/editor (center) · 1-hop neighborhood graph (right).
+On a phone these are three screens, one at a time, and every action has a button: no keys, no hover.
 URLs: `#/note/<id>` and `#/timeline/<id>`, so browser back/forward work and both views have the same
 selected note.
 

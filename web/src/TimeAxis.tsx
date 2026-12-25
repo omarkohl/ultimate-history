@@ -56,6 +56,8 @@ const ZOOM_STEP = 1.4;
 const DOT_ZOOM = 6;
 const DOT_NAMES = 12;
 const DRAG_PX = 4;
+/** Fingers nearer than this count as this far, else a small move zooms much. */
+const MIN_PINCH_PX = 40;
 /** Marks outside the screen are made only this far. */
 const PAGE_PX = 2000;
 /** The least time that a zoom to one note shows. */
@@ -361,7 +363,8 @@ function isInside(bar: HTMLElement, view: HTMLElement): boolean {
     a.right > b.left &&
     a.left < b.right &&
     a.top >= b.top + HEADER &&
-    a.bottom <= b.bottom
+    a.bottom <=
+      b.bottom - parseFloat(getComputedStyle(view).scrollPaddingBottom)
   );
 }
 
@@ -864,6 +867,57 @@ export function TimeAxis({
     };
   }, [zoom]);
 
+  const pinch = useRef<{ gap: number; scale: number; year: number } | null>(
+    null,
+  );
+  const onPinch = useEffectEvent((e: TouchEvent) => {
+    const el = scroller.current;
+    const [a, b] = e.touches;
+    if (!el || !a || !b) {
+      return;
+    }
+    if (e.cancelable) {
+      e.preventDefault();
+    }
+    const gap = Math.max(
+      Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY),
+      MIN_PINCH_PX,
+    );
+    const x = (a.clientX + b.clientX) / 2 - el.getBoundingClientRect().left;
+    const k = rendered.current;
+    pinch.current ??= {
+      gap,
+      scale: k,
+      year: yearAt(axis, el.scrollLeft + x, k),
+    };
+    const { scale: before, gap: first, year } = pinch.current;
+    moveTo((before * gap) / first, year, x);
+  });
+  useEffect(() => {
+    const el = scroller.current;
+    const move = (e: TouchEvent) => {
+      onPinch(e);
+    };
+    const change = (e: TouchEvent) => {
+      pinch.current = null;
+      el?.removeEventListener("touchmove", move);
+      if (e.touches.length === 2) {
+        el?.addEventListener("touchmove", move, { passive: false });
+        onPinch(e);
+      }
+    };
+    const kinds = ["touchstart", "touchend", "touchcancel"] as const;
+    for (const kind of kinds) {
+      el?.addEventListener(kind, change, { passive: false });
+    }
+    return () => {
+      el?.removeEventListener("touchmove", move);
+      for (const kind of kinds) {
+        el?.removeEventListener(kind, change);
+      }
+    };
+  }, []);
+
   const onKeyDown = (e: React.KeyboardEvent) => {
     const button = (e.target as Element).closest("button") !== null;
     if (e.ctrlKey || e.metaKey || e.altKey || (button && e.key === "Enter")) {
@@ -930,7 +984,7 @@ export function TimeAxis({
           }
         }}
         onPointerOver={(e) => {
-          if (!drag.current?.moved) {
+          if (!drag.current?.moved && e.pointerType !== "touch") {
             onActive(guidAt(e.target));
           }
         }}

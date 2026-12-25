@@ -50,26 +50,31 @@ export function TagEditor({ tags, vocabulary, errors, onChange }: Props) {
         ))}
       </ul>
       <label htmlFor={`${id}-input`}>Add tag</label>
-      <input
-        id={`${id}-input`}
-        list={`${id}-options`}
-        value={input}
-        aria-invalid={messages.length > 0}
-        aria-describedby={messages.length > 0 ? `${id}-errors` : undefined}
-        onChange={(e) => {
-          setInput(e.target.value);
-          setLocal("");
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" && !e.ctrlKey && !e.metaKey) {
-            e.preventDefault();
-            add();
-          } else if (e.key === "Escape") {
-            e.currentTarget.blur();
-            e.stopPropagation();
-          }
-        }}
-      />
+      <div className="add-tag">
+        <input
+          id={`${id}-input`}
+          list={`${id}-options`}
+          value={input}
+          aria-invalid={messages.length > 0}
+          aria-describedby={messages.length > 0 ? `${id}-errors` : undefined}
+          onChange={(e) => {
+            setInput(e.target.value);
+            setLocal("");
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.ctrlKey && !e.metaKey) {
+              e.preventDefault();
+              add();
+            } else if (e.key === "Escape") {
+              e.currentTarget.blur();
+              e.stopPropagation();
+            }
+          }}
+        />
+        <button type="button" className="touch-only" onClick={add}>
+          Add
+        </button>
+      </div>
       <datalist id={`${id}-options`}>
         {options.map((o) => (
           <option key={o} value={o} />

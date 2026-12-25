@@ -218,8 +218,8 @@ test("the side panels close and open again, also on a narrow screen", async ({
 
   await page.setViewportSize({ width: 600, height: 900 });
   await expect(detail).toBeInViewport();
-  await page.getByRole("button", { name: "Show the list" }).click();
-  await expect(list).toBeVisible();
   await page.keyboard.press("g");
   await expect(graph).toBeFocused();
+  await page.getByRole("link", { name: "Back to the list" }).click();
+  await expect(list).toBeVisible();
 });

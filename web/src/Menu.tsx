@@ -1,19 +1,22 @@
 import { useId, useRef, useState, type ReactNode } from "react";
-import { useClickOutside } from "./hooks";
+import { PHONE, useClickOutside, useMedia } from "./hooks";
 
 interface Props {
   label: string;
   /** Number of selected values, shown on the button. */
   chosen: number;
   title: string;
+  /** Shown in place of the label. */
+  icon?: string;
   children: (close: () => void) => ReactNode;
 }
 
 /** A button that opens the choices of one filter criterion. */
-export function Menu({ label, chosen, title, children }: Props) {
+export function Menu({ label, chosen, title, icon, children }: Props) {
   const id = useId();
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const phone = useMedia(PHONE);
   const [open, setOpen] = useState(false);
   useClickOutside(box, open, () => {
     setOpen(false);
@@ -26,6 +29,7 @@ export function Menu({ label, chosen, title, children }: Props) {
       <button
         ref={button}
         type="button"
+        aria-label={icon === undefined ? undefined : label}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? id : undefined}
@@ -34,9 +38,16 @@ export function Menu({ label, chosen, title, children }: Props) {
           setOpen(!open);
         }}
       >
-        {label}
-        {chosen > 0 && <span className="count">{chosen}</span>} ▾
+        {icon === undefined ? (
+          <>
+            {label}
+            {chosen > 0 && <span className="count">{chosen}</span>} ▾
+          </>
+        ) : (
+          icon
+        )}
       </button>
+      {open && phone && <div className="sheet-backdrop" onClick={close} />}
       {open && (
         <div
           id={id}
@@ -51,6 +62,14 @@ export function Menu({ label, chosen, title, children }: Props) {
             }
           }}
         >
+          {phone && (
+            <div className="sheet-head">
+              <strong>{title}</strong>
+              <button type="button" onClick={close}>
+                Done
+              </button>
+            </div>
+          )}
           {children(close)}
         </div>
       )}

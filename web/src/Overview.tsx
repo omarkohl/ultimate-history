@@ -1,4 +1,5 @@
 import type { CSSProperties, Ref } from "react";
+import { PHONE, useMedia } from "./hooks";
 import { buildLogAxis, formatYear, type Period } from "./lib/axis";
 import type { TimelineItem } from "./lib/timeline";
 
@@ -6,6 +7,8 @@ const PLACES = [
   -4e9, -1e9, -1e8, -1e7, -1e6, -100_000, -10_000, 1, 1000, 1500, 1800, 1900,
   2000,
 ];
+/** With room for the names on a narrow strip. */
+const PHONE_PLACES = [-4e9, -1e8, -1e6, -10_000, 1800];
 
 const share = (oldest: number, now: number, year: number) => {
   const axis = buildLogAxis(oldest, now);
@@ -32,6 +35,7 @@ interface Props {
 
 /** All time in one strip, because the true scale would need days of scrolling. */
 export function Overview({ oldest, now, items, view, onGo }: Props) {
+  const phone = useMedia(PHONE);
   const axis = buildLogAxis(oldest, now);
   const at = (year: number): CSSProperties => ({
     left: share(oldest, now, year),
@@ -65,7 +69,7 @@ export function Overview({ oldest, now, items, view, onGo }: Props) {
           <i key={i.guid} style={at(i.start)} />
         ))}
         <span className="tl-frame" />
-        {PLACES.map((year) => (
+        {(phone ? PHONE_PLACES : PLACES).map((year) => (
           <button
             key={year}
             type="button"

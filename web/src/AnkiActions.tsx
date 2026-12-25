@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useStore } from "zustand";
 import type { ApiErrorItem } from "./lib/api";
 import { statusStore, type SyncKind } from "./lib/status";
@@ -24,11 +25,33 @@ export function ApiErrorList({ errors }: { errors: ApiErrorItem[] }) {
   );
 }
 
-export function AnkiActions() {
-  const running = useStore(statusStore, (s) => s.running);
+export function AnkiErrors() {
   const outcome = useStore(statusStore, (s) => s.outcome);
   const failure = useStore(statusStore, (s) => s.failure);
   const errors = outcome?.errors ?? [];
+  if (failure === null && errors.length === 0) {
+    return null;
+  }
+  return (
+    <div className="anki-errors">
+      <div role="alert">
+        <p>{failure ?? "Done, but the data has errors:"}</p>
+        {errors.length > 0 && <ApiErrorList errors={errors} />}
+      </div>
+      <button
+        type="button"
+        onClick={() => {
+          statusStore.getState().dismiss();
+        }}
+      >
+        Close
+      </button>
+    </div>
+  );
+}
+
+export function AnkiActions({ children }: { children?: ReactNode }) {
+  const running = useStore(statusStore, (s) => s.running);
   return (
     <div className="anki-actions" role="group" aria-label="Anki">
       {ACTIONS.map(({ kind, label }) => (
@@ -43,22 +66,7 @@ export function AnkiActions() {
           {label}
         </button>
       ))}
-      {(failure !== null || errors.length > 0) && (
-        <div className="anki-errors">
-          <div role="alert">
-            <p>{failure ?? "Done, but the data has errors:"}</p>
-            {errors.length > 0 && <ApiErrorList errors={errors} />}
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              statusStore.getState().dismiss();
-            }}
-          >
-            Close
-          </button>
-        </div>
-      )}
+      {children}
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from "react";
+import { TOUCH, useMedia } from "./hooks";
 import { moved, optionId, Options } from "./Options";
 import { formatYear, type Period } from "./lib/axis";
 import { periodLabel, type NamedPeriod } from "./lib/periods";
@@ -21,6 +22,7 @@ export function TimeChooser({
   onDone,
 }: Props) {
   const list = useId();
+  const touch = useMedia(TOUCH);
   const [active, setActive] = useState(-1);
   const options = useMemo(() => {
     const regions = [...new Set(periods.map((p) => p.region))];
@@ -60,7 +62,7 @@ export function TimeChooser({
       <label>
         From
         <input
-          autoFocus
+          autoFocus={!touch}
           aria-controls={list}
           aria-activedescendant={
             active >= 0 ? optionId(list, active) : undefined
@@ -99,8 +101,8 @@ export function TimeChooser({
         Show
       </button>
       <p className="popup-hint">
-        1815, 44 BCE or 7 million BCE. On the timeline you can also drag over
-        the bar with the years.
+        1815, 44 BCE or 7 million BCE. On the timeline you can also{" "}
+        {touch ? "tap" : "drag over"} the bar with the years.
       </p>
       <Options
         id={list}

@@ -84,6 +84,14 @@ export function Field({ note, field, onSave, onLost }: Props) {
           onSave={() => void save()}
           onCancel={close}
         />
+        <p className="field-actions touch-only">
+          <button type="button" className="primary" onClick={() => void save()}>
+            Save
+          </button>
+          <button type="button" onClick={close}>
+            Cancel
+          </button>
+        </p>
       </div>
     );
   }

@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from "react";
+import { TOUCH, useMedia } from "./hooks";
 import { moved, optionId, Options } from "./Options";
 import { categoryOf, findTags, type TagGroup } from "./lib/tags";
 
@@ -10,6 +11,7 @@ interface Props {
 
 export function TagChooser({ groups, chosen, onToggle }: Props) {
   const list = useId();
+  const touch = useMedia(TOUCH);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(-1);
   const options = useMemo(
@@ -31,7 +33,7 @@ export function TagChooser({ groups, chosen, onToggle }: Props) {
   return (
     <>
       <input
-        autoFocus
+        autoFocus={!touch}
         role="combobox"
         aria-label="Search tags"
         aria-expanded="true"

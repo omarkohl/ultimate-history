@@ -216,6 +216,7 @@ button:focus-visible {
   outline: none;
 }
 button[type="submit"],
+button.primary,
 button[aria-pressed="true"] {
   background: var(--accent);
   border-color: var(--accent);
@@ -223,6 +224,7 @@ button[aria-pressed="true"] {
   font-weight: 600;
 }
 button[type="submit"]:hover,
+button.primary:hover,
 button[aria-pressed="true"]:hover {
   filter: brightness(1.08);
   background: var(--accent);
@@ -753,11 +755,6 @@ dd {
 .edit-button:focus-visible {
   opacity: 1;
 }
-@media (hover: none) {
-  .edit-button {
-    opacity: 1;
-  }
-}
 .html ul,
 .html ol {
   margin: 0;
@@ -862,11 +859,14 @@ textarea.raw {
   background: var(--accent-soft);
   border-radius: 999px;
 }
-.tag-editor input {
+.add-tag {
+  display: flex;
+  gap: var(--space-2);
   max-width: 24rem;
 }
 
-.form-actions {
+.form-actions,
+.field-actions {
   display: flex;
   gap: var(--space-2);
   margin: var(--space-4) 0 0;
@@ -1535,7 +1535,7 @@ main > .timeline {
   border-color: transparent;
   box-shadow: none;
 }
-.timeline-card-actions .button {
+.button {
   padding: 0.3rem 0.9rem;
   color: var(--accent-text);
   font-weight: 600;
@@ -1543,7 +1543,7 @@ main > .timeline {
   background: var(--accent);
   border-radius: var(--radius);
 }
-.timeline-card-actions .button:hover {
+.button:hover {
   filter: brightness(1.08);
 }
 .timeline-card .hint {
@@ -1572,6 +1572,7 @@ main > .timeline {
 
 /* Timeline: --k is the scale (px per year), items carry years */
 .tl {
+  touch-action: pan-x pan-y;
   flex: 1;
   min-height: 0;
   overflow: auto;
@@ -1875,51 +1876,409 @@ main > .timeline {
   stroke-linejoin: round;
 }
 
-/* Responsive */
-@media (max-width: 900px) {
-  .app {
-    height: auto;
-    min-height: 100dvh;
+/* Touch: no hover, no keys, and a finger is wide */
+.touch-only {
+  display: none;
+}
+@media (hover: none) {
+  button.touch-only,
+  a.touch-only {
+    display: inline-block;
   }
-  main {
+  p.touch-only {
+    display: flex;
+  }
+  /* Below 16px, Safari zooms the page when an input gets the focus. */
+  input:not([type="checkbox"]),
+  textarea,
+  select,
+  textarea.raw {
+    font-size: max(1rem, 16px);
+  }
+  :where(
+      header,
+      footer,
+      article,
+      form,
+      .filter-bar,
+      .list-head,
+      .dialog,
+      .timeline-zoom,
+      .timeline-card
+    )
+    button {
+    min-height: 2.5rem;
+  }
+  main > [aria-label="Detail"] {
+    scroll-padding-bottom: 8rem;
+  }
+  .way:has(> .field-value) .arrow {
+    margin-top: 0.55rem;
+  }
+  .field-value.inline {
+    min-height: 0;
+    padding-block: var(--space-2);
+  }
+  .edit-button {
+    min-width: 2.5rem;
+    opacity: 1;
+  }
+  dd.field-value {
+    min-height: 2.5rem;
+    padding: 0.5rem 2.8rem 0.5rem 0.4rem;
+  }
+  .option {
+    min-height: 2.5rem;
+  }
+  .filter-status li button,
+  .tag-editor li button,
+  .chip button {
+    min-width: 2rem;
+    min-height: 2rem;
+  }
+  .relations li {
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto auto;
+  }
+  .relations li:has(> .lead) {
+    grid-template-columns: 1.6rem minmax(0, 1fr) auto auto;
+  }
+  .relations li > div:not(.reverse-draft) > a {
     display: block;
+    padding: var(--space-2) 0 var(--space-1);
+  }
+  .relations li > .quiet {
+    min-width: 2.5rem;
+  }
+  .relations form label:has(input[type="checkbox"]) {
+    padding: var(--space-2) 0;
+  }
+}
+
+/* Phone: one screen at a time. The same width as PHONE in hooks.ts */
+@media (max-width: 900px) {
+  main > *,
+  .timeline-card {
+    overscroll-behavior: contain;
+  }
+
+  header {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    min-height: 3rem;
+    padding: var(--space-1) var(--space-3);
+  }
+  header:has(.sheet-backdrop) {
+    z-index: 9;
+  }
+  header h1 {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    font-size: 1rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  header nav {
+    gap: 0;
+  }
+  header nav > * {
+    display: flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.6rem;
+    font-weight: 600;
+  }
+  header nav button {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  header nav button[aria-pressed="true"],
+  header nav button[aria-pressed="true"]:hover {
+    color: var(--text);
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: var(--shadow-sm);
+    filter: none;
+  }
+  header .back {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 2.5rem;
+    padding-right: var(--space-2);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .phone-menu,
+  .phone-menu .anki-actions {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .phone-menu .account {
+    margin: 0;
+    padding: var(--space-2) 0;
+    font-size: var(--fs);
+  }
+  .anki-errors {
+    position: static;
+    width: auto;
+    max-width: none;
+    max-height: 40dvh;
+    border-radius: 0;
+  }
+
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 8;
+    background: var(--backdrop);
+    animation: fade 120ms ease-out;
+  }
+  .menu > .popup {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 36rem;
+    max-height: 75dvh;
+    margin-inline: auto;
+    padding: 0 var(--space-3) var(--space-3);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    animation: rise 160ms ease-out;
+  }
+  .menu > .popup ul {
+    flex: 1 0 100%;
+    max-height: none;
+  }
+  .sheet-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex: 1 0 100%;
+    align-items: center;
+    justify-content: space-between;
+    margin-inline: calc(-1 * var(--space-3));
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface);
+  }
+
+  .filter-row {
+    padding: var(--space-2) var(--space-3);
+  }
+  .search-box {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+  }
+  .type-buttons {
+    flex: 1 0 100%;
+  }
+  .filter-status {
+    flex-wrap: nowrap;
+    padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+  }
+  .filter-status > strong,
+  .filter-status > button {
     flex: none;
   }
-  main > * {
-    overflow: visible;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
+  .filter-status ul {
+    display: flex;
+    flex: 1;
+    gap: var(--space-1);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
-  main > [aria-label="List"] {
-    max-height: 40dvh;
-    overflow: auto;
+  .filter-status li {
+    flex: none;
+  }
+
+  main {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  main > * {
+    grid-area: 1 / 1;
+    padding-inline: var(--space-3);
+    border-right: 0;
   }
   main > .splitter {
     display: none;
   }
-  main > aside {
-    height: 26rem;
-    border-bottom: 0;
+  /* Not "display", because the list must keep its scroll position. */
+  main[data-screen="list"] > :not([aria-label="List"]),
+  main[data-screen="note"] > :not([aria-label="Detail"]),
+  main[data-screen="graph"] > :not([aria-label="Graph"]) {
+    visibility: hidden;
   }
-  main > .is-closed {
-    height: 2.4rem;
+  .list-head {
+    height: 3rem;
+    padding-inline: var(--space-3);
   }
-  .panel-toggle.is-closed {
-    padding: 0 var(--space-3);
-    writing-mode: horizontal-tb;
+  .note-list .list-group {
+    top: 3rem;
   }
-  main > .is-closed .panel-toggle > span:first-child {
-    transform: rotate(90deg);
+  .note-list a {
+    padding: 0.7rem var(--space-3);
+    white-space: normal;
   }
-  main.timeline-main {
-    height: 80dvh;
+  article,
+  form {
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+  dl,
+  .relations {
+    padding-inline: var(--space-3);
+  }
+  .picture {
+    justify-items: center;
+  }
+  .picture dl {
+    width: 100%;
+  }
+  .relations .new-card {
+    flex-wrap: wrap;
+  }
+  .form-actions {
+    position: sticky;
+    bottom: calc(-1 * var(--space-4));
+    z-index: 2;
+    margin-inline: calc(-1 * var(--space-3));
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .form-actions > * {
+    flex: 1;
+  }
+  .graph-selection {
+    height: 11rem;
+  }
+  .graph-selection > .button {
+    float: right;
+    margin: 0 0 var(--space-1) var(--space-2);
+  }
+
+  .overlay {
+    padding: var(--space-4) var(--space-3);
+  }
+  .dialog,
+  .dialog.about {
+    max-height: 100%;
+    padding: var(--space-4);
+  }
+  .app > p[role="status"] {
+    right: var(--space-3);
+    left: var(--space-3);
+    bottom: 4rem;
+    max-width: none;
   }
   footer {
-    position: sticky;
-    bottom: 0;
+    white-space: nowrap;
   }
-  header > span {
-    margin-left: 0;
+  footer[aria-label="About"] p {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tl-strip {
+    height: 28px;
+  }
+  .tl-strip > button {
+    height: 24px;
+    line-height: 22px;
+  }
+  .timeline-zoom {
+    position: static;
+    align-self: flex-end;
+    height: 2.5rem;
+    margin: -3rem var(--space-2) var(--space-2) 0;
+  }
+  .timeline-undated {
+    right: auto;
+    bottom: var(--space-2);
+    left: var(--space-2);
+  }
+  .timeline-view:has(.timeline-card) .timeline-undated {
+    display: none;
+  }
+  /* Room for the zoom buttons. */
+  .tl {
+    scroll-padding-bottom: 4rem;
+  }
+  .timeline-card small {
+    display: block;
+  }
+  /* Below the axis, not over it, so that it never covers the selected note. */
+  .timeline-card {
+    position: relative;
+    inset: auto;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    width: 100%;
+    max-height: 45%;
+    overflow: auto;
+    border-width: 1px 0 0;
+    border-radius: 0;
+  }
+  .timeline-card img {
+    width: 3.5rem;
+    height: 4.5rem;
+  }
+  .timeline-card > img + div {
+    max-width: calc(100% - 3.5rem - var(--space-3));
+  }
+  .timeline-card-actions {
+    position: sticky;
+    bottom: calc(-1 * var(--space-3));
+    flex: 1 0 100%;
+    margin-bottom: calc(-1 * var(--space-3));
+    padding-block: var(--space-1) var(--space-3);
+    background: var(--surface);
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .timeline-card-actions > * {
+    flex: 1;
+    text-align: center;
+  }
+  .timeline-card-actions .button {
+    display: grid;
+    place-items: center;
+  }
+  .timeline-card-actions .quiet {
+    flex: none;
+    order: 1;
+    min-width: 2.5rem;
+    border-color: var(--border-strong);
+  }
+}
+@media (max-width: 359px) {
+  header nav > * {
+    padding: 0 0.35rem;
+  }
+}
+/* A phone on its side: the height is for the content. */
+@media (max-width: 900px) and (max-height: 500px) {
+  .tl-overview,
+  footer[aria-label="About"] {
+    display: none;
+  }
+  .timeline-card {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 55%;
+    max-height: 100%;
+    border-width: 1px 1px 0 0;
   }
 }
 

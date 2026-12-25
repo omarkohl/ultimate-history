@@ -2,18 +2,36 @@ import { useDialogFocus } from "./hooks";
 
 const REPOSITORY = "https://github.com/omarkohl/ultimate-history";
 
-export function AboutFooter({ onOpen }: { onOpen: () => void }) {
+const LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/";
+
+const Rights = () => (
+  <>
+    Source code and data on <a href={REPOSITORY}>GitHub</a>. Text:{" "}
+    <a href={LICENSE}>CC BY-SA 4.0</a>. Pictures: see “Source & license” of each
+    note.
+  </>
+);
+
+export function AboutFooter({
+  short,
+  onOpen,
+}: {
+  short: boolean;
+  onOpen: () => void;
+}) {
   return (
     <footer aria-label="About">
       <p>
         <button type="button" onClick={onOpen}>
           What is this site?
         </button>{" "}
-        Source code and data on <a href={REPOSITORY}>GitHub</a>. Text:{" "}
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/">
-          CC BY-SA 4.0
-        </a>
-        . Pictures: see “Source & license” of each note.
+        {short ? (
+          <>
+            <a href={REPOSITORY}>GitHub</a> <a href={LICENSE}>CC BY-SA 4.0</a>
+          </>
+        ) : (
+          <Rights />
+        )}
       </p>
     </footer>
   );
@@ -66,6 +84,9 @@ export function AboutDialog({ onClose }: { onClose: () => void }) {
             help to improve the content
           </a>
           .
+        </p>
+        <p>
+          <Rights />
         </p>
         <button type="button" onClick={onClose}>
           Close

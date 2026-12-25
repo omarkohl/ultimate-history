@@ -8,12 +8,19 @@ import {
 } from "react";
 import { useStore } from "zustand";
 import { AboutDialog, AboutFooter } from "./About";
-import { Account } from "./Account";
-import { AnkiActions } from "./AnkiActions";
+import { AnkiErrors } from "./AnkiActions";
 import { FilterBar } from "./FilterBar";
 import { Graph } from "./Graph";
+import { Header } from "./Header";
 import { Help } from "./Help";
-import { useKeymap, useRoute } from "./hooks";
+import {
+  PHONE,
+  saveScrollPlace,
+  useKeymap,
+  useMedia,
+  useRoute,
+  useScrollPlace,
+} from "./hooks";
 import { Timeline } from "./Timeline";
 import { NoteDetail } from "./NoteDetail";
 import { NewNote } from "./NewNote";
@@ -34,6 +41,7 @@ import {
 } from "./lib/filter";
 import { buildGraph } from "./lib/graph";
 import { stepId } from "./lib/list";
+import type { Panel } from "./lib/panels";
 import { viewHash } from "./lib/route";
 import { namedPeriods } from "./lib/periods";
 import type { PaletteAction, PaletteEntry } from "./lib/search";
@@ -70,6 +78,7 @@ const TIMELINE_ACTIONS = new Set<Action>([
 ]);
 
 const CLOSED_WIDTH = "2.4rem";
+const NONE_CLOSED: Panel[] = [];
 const NO_RELATIONS: Relation[] = [];
 const THIS_YEAR = new Date().getFullYear();
 
@@ -85,7 +94,11 @@ export function App() {
   const { onTimeline, noteId: routeId } = useRoute();
   const listWidth = useStore(panelStore, (s) => s.list);
   const graphWidth = useStore(panelStore, (s) => s.graph);
-  const closed = useStore(panelStore, (s) => s.closed);
+  const phone = useMedia(PHONE);
+  const savedClosed = useStore(panelStore, (s) => s.closed);
+  /** A phone shows one panel at a time, so none of them is closed. */
+  const closed = phone ? NONE_CLOSED : savedClosed;
+  const [graphShown, setGraphShown] = useState(false);
   const filter = useStore(viewStore, (s) => s.filter);
   const [creating, setCreating] = useState<{
     type: NoteType;
@@ -143,7 +156,23 @@ export function App() {
   if ((current?.id ?? null) !== seenId) {
     setSeenId(current?.id ?? null);
     setCreating(null);
+    if (current === null) {
+      setGraphShown(false);
+    }
   }
+  const screen =
+    creating !== null
+      ? "note"
+      : current === null
+        ? "list"
+        : graphShown
+          ? "graph"
+          : "note";
+  const detail = useRef<HTMLElement>(null);
+  useScrollPlace(
+    detail,
+    onTimeline || creating !== null ? null : (current?.id ?? null),
+  );
   useEffect(() => {
     if (notice.text === "") {
       return;
@@ -240,6 +269,7 @@ export function App() {
       } else if (action === "add-relation") {
         document.querySelector<HTMLElement>("[data-add-relation]")?.focus();
       } else if (action === "graph") {
+        setGraphShown(true);
         if (closed.includes("graph")) {
           panelStore.getState().toggle("graph");
         }
@@ -247,9 +277,15 @@ export function App() {
           document.querySelector<HTMLElement>("[data-graph]")?.focus();
         });
       } else if (action === "toggle-list") {
-        panelStore.getState().toggle("list");
+        if (!phone) {
+          panelStore.getState().toggle("list");
+        }
       } else if (action === "toggle-graph") {
-        panelStore.getState().toggle("graph");
+        if (phone) {
+          setGraphShown(!graphShown);
+        } else {
+          panelStore.getState().toggle("graph");
+        }
       } else if (action === "toggle-anki") {
         document.activeElement
           ?.closest("[data-relation]")
@@ -271,6 +307,8 @@ export function App() {
     [
       allowed,
       closed,
+      graphShown,
+      phone,
       onTimeline,
       go,
       overlay,
@@ -304,37 +342,30 @@ export function App() {
 
   return (
     <div className="app">
-      <header>
-        <h1>
-          <a href={viewHash(visiting, null)} title="Go to the main page">
-            Ultimate History
-          </a>
-        </h1>
-        <nav aria-label="View" title="Switch the view (v)">
-          {[false, true].map((timeline) => (
-            <a
-              key={String(timeline)}
-              href={viewHash(timeline, routeId)}
-              aria-current={timeline === onTimeline ? "page" : undefined}
-            >
-              {timeline ? "Timeline" : "List"}
-            </a>
-          ))}
-        </nav>
-        <span>
-          {snapshot && canEdit ? `Revision ${String(snapshot.revision)}` : ""}
-        </span>
-        {allowed("sync") && <AnkiActions />}
-        {session?.hosted && <Account session={session} />}
-        <button
-          type="button"
-          onClick={() => {
-            setOverlay("help");
-          }}
-        >
-          ?
-        </button>
-      </header>
+      <Header
+        phone={phone}
+        onTimeline={onTimeline}
+        noteId={routeId}
+        noteScreen={
+          screen === "list" || onTimeline || creating !== null ? null : screen
+        }
+        onNoteScreen={(next) => {
+          setGraphShown(next === "graph");
+        }}
+        onList={() => {
+          setCreating(null);
+        }}
+        session={session}
+        revision={snapshot && canEdit ? snapshot.revision : null}
+        allowed={allowed}
+        onHelp={() => {
+          setOverlay("help");
+        }}
+        onUndo={() => {
+          run("undo");
+        }}
+      />
+      {phone && allowed("sync") && <AnkiErrors />}
       {error !== null && (
         <p role="alert">
           {error}{" "}
@@ -357,6 +388,7 @@ export function App() {
           filter={filter}
           shown={visible.length}
           curating={canEdit}
+          hidden={phone && !onTimeline && screen !== "list"}
           onChange={setFilter}
         />
       )}
@@ -375,6 +407,7 @@ export function App() {
       )}
       {ready && !onTimeline && (
         <main
+          data-screen={screen}
           style={
             {
               "--list": closed.includes("list")
@@ -391,7 +424,7 @@ export function App() {
             className={closed.includes("list") ? "is-closed" : undefined}
           >
             <div className="list-head">
-              <PanelToggle panel="list" label="List" />
+              {!phone && <PanelToggle panel="list" label="List" />}
               {!closed.includes("list") && (
                 <>
                   <span>{visible.length} notes</span>
@@ -416,7 +449,11 @@ export function App() {
           ) : (
             <Splitter panel="list" label="Resize the list" side="left" />
           )}
-          <section aria-label="Detail">
+          <section
+            aria-label="Detail"
+            ref={detail}
+            onScrollEnd={saveScrollPlace}
+          >
             {!canEdit ? (
               <NoteView note={current} relations={relations} byGuid={byGuid} />
             ) : creating !== null ? (
@@ -477,7 +514,7 @@ export function App() {
             aria-label="Graph"
             className={closed.includes("graph") ? "is-closed" : undefined}
           >
-            <PanelToggle panel="graph" label="Relations" />
+            {!phone && <PanelToggle panel="graph" label="Relations" />}
             {!closed.includes("graph") &&
               current !== null &&
               creating === null && (
@@ -492,8 +529,9 @@ export function App() {
         </p>
       )}
       {canEdit && <StatusBar />}
-      {visiting && (
+      {visiting && (!phone || onTimeline || screen === "list") && (
         <AboutFooter
+          short={phone}
           onOpen={() => {
             setOverlay("about");
           }}

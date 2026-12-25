@@ -1,0 +1,215 @@
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { seedPerson } from "./helpers";
+
+const WIDTH = 390;
+const HEIGHT = 844;
+
+test.use({
+  viewport: { width: WIDTH, height: HEIGHT },
+  isMobile: true,
+  hasTouch: true,
+});
+
+const list = (page: Page) => page.getByRole("list", { name: "Notes" });
+const title = (page: Page, name: string) =>
+  page.getByRole("heading", { level: 2, name });
+
+async function openNote(page: Page, name: string): Promise<void> {
+  await page.goto("/");
+  await page.getByRole("combobox", { name: "Search and filter" }).fill(name);
+  await list(page).getByRole("link", { name }).tap();
+  await expect(title(page, name)).toBeVisible();
+}
+
+async function expectOnScreen(target: Locator): Promise<void> {
+  await expect(target).toBeVisible();
+  await expect
+    .poll(async () => {
+      const box = await target.boundingBox();
+      return (
+        box !== null &&
+        box.x >= 0 &&
+        box.y >= 0 &&
+        box.x + box.width <= WIDTH &&
+        box.y + box.height <= HEIGHT
+      );
+    })
+    .toBe(true);
+}
+
+test("a phone shows the list or the note, not both", async ({
+  page,
+  request,
+}) => {
+  await seedPerson(request, "Phone Reader");
+  await openNote(page, "Phone Reader");
+  await expect(list(page)).toBeHidden();
+
+  await page.getByRole("link", { name: "Back to the list" }).tap();
+  await expect(list(page)).toBeVisible();
+  await expect(title(page, "Phone Reader")).toHaveCount(0);
+});
+
+test("a note opens at its start, and the way back keeps the place", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const links = list(page).getByRole("link");
+  const far = links.nth(60);
+  await far.scrollIntoViewIfNeeded();
+  await far.tap();
+  const detail = page.getByRole("region", { name: "Detail" });
+  const related = detail
+    .getByRole("region", { name: "Relations" })
+    .getByRole("listitem")
+    .getByRole("link")
+    .last();
+  await related.scrollIntoViewIfNeeded();
+  const place = () => detail.evaluate((el) => el.scrollTop);
+  await expect.poll(place).toBeGreaterThan(300);
+  const before = await place();
+  await related.tap();
+  await expect.poll(place).toBe(0);
+
+  await page.goBack();
+  await expect
+    .poll(async () => Math.abs((await place()) - before))
+    .toBeLessThan(5);
+  await page.getByRole("link", { name: "Back to the list" }).tap();
+  await expect(far).toBeInViewport();
+});
+
+test("the filters fit on a phone and can be closed", async ({ page }) => {
+  await page.goto("/");
+  await expect(list(page)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Persons/ })).toHaveCount(0);
+  await page.getByRole("button", { name: "Filters" }).tap();
+  for (const [button, name] of [
+    ["Time", "Choose years or a period"],
+    ["Tags", "Choose tags"],
+    ["To do", "Choose data gaps"],
+  ] as const) {
+    await page.getByRole("button", { name: button }).tap();
+    const sheet = page.getByRole("dialog", { name });
+    await expectOnScreen(sheet);
+    await sheet.getByRole("button", { name: "Done" }).tap();
+    await expect(sheet).toHaveCount(0);
+  }
+  await page.getByRole("button", { name: /^Persons/ }).tap();
+  await expect(page.getByRole("button", { name: "Filters 1" })).toBeVisible();
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBe(WIDTH);
+});
+
+test("a tap in the graph shows the relation, then opens the note", async ({
+  page,
+  request,
+}) => {
+  const from = await seedPerson(request, "Graph Tapper");
+  const to = await seedPerson(request, "Graph Target");
+  await request.put(`/api/notes/${from.id}/relations/${to.id}`, {
+    data: { description: "taught the target", one_way: true },
+  });
+  await openNote(page, "Graph Tapper");
+  await page.getByRole("button", { name: "Graph", exact: true }).tap();
+  const graph = page.getByRole("group", { name: "Neighborhood graph" });
+  await expectOnScreen(graph);
+  await graph.getByRole("link", { name: /^Graph Target/ }).tap();
+  await expect(graph).toContainText("taught the target");
+  await expect(page).toHaveURL(new RegExp(from.id));
+
+  await graph.getByRole("link", { name: "Open", exact: true }).tap();
+  await expect(page).toHaveURL(new RegExp(to.id));
+});
+
+test("an edit can be saved, canceled and undone without a keyboard", async ({
+  page,
+  request,
+}) => {
+  await seedPerson(request, "Thumb Editor");
+  await openNote(page, "Thumb Editor");
+  const edit = page.getByRole("button", { name: /^Edit Known for/ });
+  const field = page.getByRole("textbox", { name: "Known for" });
+
+  await edit.tap();
+  await field.fill("a mistake");
+  await page.getByRole("button", { name: "Cancel" }).tap();
+  await expect(edit).toHaveAccessibleName(/only a test/);
+
+  await edit.tap();
+  await field.fill("a good change");
+  await page.getByRole("button", { name: "Save" }).tap();
+  await expect(edit).toHaveAccessibleName(/a good change/);
+
+  await page.getByRole("button", { name: "Menu" }).tap();
+  await page.getByRole("button", { name: "Undo last change" }).tap();
+  await expect(edit).toHaveAccessibleName(/only a test/);
+});
+
+test("the timeline keeps the selected note in view above its card", async ({
+  page,
+  request,
+}) => {
+  await seedPerson(request, "Axis Walker");
+  await openNote(page, "Axis Walker");
+  await page.getByRole("link", { name: "Timeline" }).tap();
+  const card = page.getByRole("complementary", { name: "Selected note" });
+  await expectOnScreen(card);
+  const bar = page.getByRole("link", { name: /^Axis Walker, / });
+  await expectOnScreen(bar.getByText("Axis Walker"));
+  const boxes = await Promise.all([bar.boundingBox(), card.boundingBox()]);
+  expect((boxes[0]?.y ?? 0) + (boxes[0]?.height ?? 0)).toBeLessThanOrEqual(
+    boxes[1]?.y ?? 0,
+  );
+  const zoom = await page.getByRole("group", { name: "Zoom" }).boundingBox();
+  expect((boxes[0]?.y ?? 0) + (boxes[0]?.height ?? 0)).toBeLessThanOrEqual(
+    zoom?.y ?? 0,
+  );
+  expect(boxes[1]?.width).toBeGreaterThan(WIDTH * 0.9);
+
+  await card.getByRole("link", { name: "Edit" }).tap();
+  await expect(title(page, "Axis Walker")).toBeVisible();
+});
+
+test("two fingers zoom the timeline", async ({ page, request }) => {
+  await seedPerson(request, "Pinch Person");
+  await openNote(page, "Pinch Person");
+  await page.getByRole("link", { name: "Timeline" }).tap();
+  const bar = page.getByRole("link", { name: /^Pinch Person, / });
+  await expect(bar).toBeInViewport();
+  const width = async () => (await bar.boundingBox())?.width ?? 0;
+  const before = await width();
+  const touch = await page.context().newCDPSession(page);
+  const fingers = (gap: number) => [
+    { x: WIDTH / 2 - gap, y: 400, id: 1 },
+    { x: WIDTH / 2 + gap, y: 400, id: 2 },
+  ];
+  await touch.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: fingers(80),
+  });
+  for (const gap of [70, 55, 40]) {
+    await touch.send("Input.dispatchTouchEvent", {
+      type: "touchMove",
+      touchPoints: fingers(gap),
+    });
+  }
+  await touch.send("Input.dispatchTouchEvent", {
+    type: "touchEnd",
+    touchPoints: [],
+  });
+  await expect.poll(width).toBeLessThan(before * 0.7);
+});
+
+test("a new note uses the whole phone, with its buttons in reach", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "+ New" }).tap();
+  const form = page.getByRole("form", { name: "New person" });
+  await expect(form).toBeVisible();
+  await expect(list(page)).toBeHidden();
+  await expectOnScreen(form.getByRole("button", { name: "Create" }));
+  await form.getByRole("button", { name: "Cancel" }).tap();
+  await expect(list(page)).toBeVisible();
+});

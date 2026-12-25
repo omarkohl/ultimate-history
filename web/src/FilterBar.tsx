@@ -1,5 +1,6 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { FilterStatus } from "./FilterStatus";
+import { PHONE, useMedia } from "./hooks";
 import { Menu } from "./Menu";
 import { SearchBox } from "./SearchBox";
 import { TagChooser } from "./TagChooser";
@@ -29,6 +30,8 @@ interface Props {
   filter: NoteFilter;
   shown: number;
   curating: boolean;
+  /** Hidden, not removed: it keeps what is open. */
+  hidden: boolean;
   onChange: (filter: NoteFilter) => void;
 }
 
@@ -40,8 +43,11 @@ export function FilterBar({
   filter,
   shown,
   curating,
+  hidden,
   onChange,
 }: Props) {
+  const phone = useMedia(PHONE);
+  const [open, setOpen] = useState(false);
   const all = useMemo(
     () => countTypes(notes, NO_FILTER, context),
     [notes, context],
@@ -60,9 +66,11 @@ export function FilterBar({
   );
   const gaps = useMemo(() => countGaps(context.gaps), [context]);
   const filtered = isFiltered(filter);
+  const chosen =
+    types.length + filter.tags.length + (period ? 1 : 0) + (gap ? 1 : 0);
 
   return (
-    <search className="filter-bar" aria-label="Filters">
+    <search className="filter-bar" aria-label="Filters" hidden={hidden}>
       <div className="filter-row">
         <SearchBox
           filter={filter}
@@ -71,81 +79,98 @@ export function FilterBar({
           shown={shown}
           onChange={onChange}
         />
-        <div role="group" aria-label="Note types" className="type-buttons">
-          {NOTE_TYPES.map((t, i) => (
-            <button
-              key={t}
-              type="button"
-              aria-pressed={types.includes(t)}
-              title={`Show only ${TYPE_LABELS[t]}; several types can be on (${String(i + 1)})`}
-              onClick={() => {
-                onChange({ ...filter, types: toggled(types, t) });
-              }}
+        {phone && (
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={() => {
+              setOpen(!open);
+            }}
+          >
+            Filters {chosen > 0 && <span className="count">{chosen}</span>}{" "}
+            {open ? "▴" : "▾"}
+          </button>
+        )}
+        {(!phone || open) && (
+          <>
+            <div role="group" aria-label="Note types" className="type-buttons">
+              {NOTE_TYPES.map((t, i) => (
+                <button
+                  key={t}
+                  type="button"
+                  aria-pressed={types.includes(t)}
+                  title={`Show only ${TYPE_LABELS[t]}; several types can be on (${String(i + 1)})`}
+                  onClick={() => {
+                    onChange({ ...filter, types: toggled(types, t) });
+                  }}
+                >
+                  {phone ? "" : `${String(i + 1)} `}
+                  {TYPE_LABELS[t]} (
+                  {filtered && matching[t] !== all[t]
+                    ? `${String(matching[t])} of ${String(all[t])}`
+                    : all[t]}
+                  )
+                </button>
+              ))}
+            </div>
+            <Menu
+              label="Time"
+              title="Choose years or a period"
+              chosen={period ? 1 : 0}
             >
-              {i + 1} {TYPE_LABELS[t]} (
-              {filtered && matching[t] !== all[t]
-                ? `${String(matching[t])} of ${String(all[t])}`
-                : all[t]}
-              )
-            </button>
-          ))}
-        </div>
-        <Menu
-          label="Time"
-          title="Choose years or a period"
-          chosen={period ? 1 : 0}
-        >
-          {(close) => (
-            <TimeChooser
-              period={period}
-              periods={periods}
-              count={(p) =>
-                filterNotes(notes, { ...filter, period: p }, context).length
-              }
-              onChange={(next) => {
-                onChange({ ...filter, period: next });
-              }}
-              onDone={close}
-            />
-          )}
-        </Menu>
-        <Menu label="Tags" title="Choose tags" chosen={filter.tags.length}>
-          {() => (
-            <TagChooser
-              groups={tags}
-              chosen={filter.tags}
-              onToggle={(tag) => {
-                onChange({ ...filter, tags: toggled(filter.tags, tag) });
-              }}
-            />
-          )}
-        </Menu>
-        {curating && (
-          <Menu label="To do" title="Choose data gaps" chosen={gap ? 1 : 0}>
-            {(close) => (
-              <ul className="gap-options">
-                {GAP_KINDS.map((kind) => (
-                  <li key={kind}>
-                    <button
-                      type="button"
-                      aria-pressed={gap === kind}
-                      onClick={() => {
-                        onChange({
-                          ...filter,
-                          gap: gap === kind ? null : kind,
-                        });
-                        close();
-                      }}
-                    >
-                      {GAP_LABELS[kind]}{" "}
-                      <span className="count">{gaps[kind]}</span>
-                    </button>
-                    <p className="popup-hint">{GAP_HINTS[kind]}</p>
-                  </li>
-                ))}
-              </ul>
+              {(close) => (
+                <TimeChooser
+                  period={period}
+                  periods={periods}
+                  count={(p) =>
+                    filterNotes(notes, { ...filter, period: p }, context).length
+                  }
+                  onChange={(next) => {
+                    onChange({ ...filter, period: next });
+                  }}
+                  onDone={close}
+                />
+              )}
+            </Menu>
+            <Menu label="Tags" title="Choose tags" chosen={filter.tags.length}>
+              {() => (
+                <TagChooser
+                  groups={tags}
+                  chosen={filter.tags}
+                  onToggle={(tag) => {
+                    onChange({ ...filter, tags: toggled(filter.tags, tag) });
+                  }}
+                />
+              )}
+            </Menu>
+            {curating && (
+              <Menu label="To do" title="Choose data gaps" chosen={gap ? 1 : 0}>
+                {(close) => (
+                  <ul className="gap-options">
+                    {GAP_KINDS.map((kind) => (
+                      <li key={kind}>
+                        <button
+                          type="button"
+                          aria-pressed={gap === kind}
+                          onClick={() => {
+                            onChange({
+                              ...filter,
+                              gap: gap === kind ? null : kind,
+                            });
+                            close();
+                          }}
+                        >
+                          {GAP_LABELS[kind]}{" "}
+                          <span className="count">{gaps[kind]}</span>
+                        </button>
+                        <p className="popup-hint">{GAP_HINTS[kind]}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </Menu>
             )}
-          </Menu>
+          </>
         )}
       </div>
       {filtered && (

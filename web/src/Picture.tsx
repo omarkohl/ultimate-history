@@ -7,6 +7,7 @@ import {
 } from "react";
 import { Errors } from "./Errors";
 import { Field } from "./Field";
+import { TOUCH, useMedia } from "./hooks";
 import type { ApiErrorItem } from "./lib/api";
 import {
   ACCEPT,
@@ -32,6 +33,7 @@ export function Picture({ note, onSaveField, onLost }: Props) {
   const chooser = useRef<HTMLInputElement>(null);
   const choose = useRef<HTMLButtonElement>(null);
   const uploading = useRef(false);
+  const touch = useMedia(TOUCH);
 
   const upload = async (file: File) => {
     if (uploading.current) {
@@ -112,7 +114,9 @@ export function Picture({ note, onSaveField, onLost }: Props) {
         />
       ) : (
         <p>
-          No picture. Drop an image here, choose a file or paste with Ctrl+V.
+          {touch
+            ? "No picture."
+            : "No picture. Drop an image here, choose a file or paste with Ctrl+V."}
         </p>
       )}
       <p>

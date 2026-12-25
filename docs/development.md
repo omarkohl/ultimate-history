@@ -113,6 +113,14 @@ filters and selects the period, so its card has the "Edit" button. The periods r
 years ago has the same width. Notes that are too near to each other become a dot with a number
 (`clusterItems`); hover shows the names, a click zooms in. Each scale keeps its own place.
 
+Phone (`PHONE` in `hooks.ts`, at most 900 px wide): one screen at a time, the list, the note or its graph
+(`data-screen` in `App.tsx`). An open note has "‹ List", "Note", "Graph" and "Timeline" in the header (`Header.tsx`);
+Undo, Sync and the account are in the menu ☰. "Filters" opens the types and menus, and each menu is a sheet from the
+bottom (`Menu.tsx`). The card of the timeline stands below the axis. The closed panels and widths of the desktop have no
+effect. Without a mouse (`TOUCH`, `.touch-only`), an edit has "Save" and "Cancel", a first tap in the graph shows the
+relation and the next one opens the note, and two fingers zoom the timeline. A note opens at its top; the way back in
+the history keeps the place (`useScrollPlace`).
+
 Selection: the URL holds the selected note in both views (`#/note/<id>`, `#/timeline/<id>`,
 `lib/route.ts`), so a change of the view keeps it, also when there is none. The palette keeps the view.
 

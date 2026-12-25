@@ -1,3 +1,4 @@
+import { PHONE, useMedia } from "./hooks";
 import { NO_FILTER, toggled, TYPE_LABELS, type NoteFilter } from "./lib/filter";
 import { GAP_LABELS } from "./lib/gaps";
 import { periodLabel } from "./lib/periods";
@@ -45,10 +46,13 @@ interface Props {
 
 /** Always visible while a filter hides notes. */
 export function FilterStatus({ filter, shown, total, onChange }: Props) {
+  const phone = useMedia(PHONE);
   return (
     <div className="filter-status">
       <strong role="status">
-        Filter on: {shown} of {total} shown, {total - shown} hidden
+        {phone
+          ? `${String(shown)} of ${String(total)}`
+          : `Filter on: ${String(shown)} of ${String(total)} shown, ${String(total - shown)} hidden`}
       </strong>
       <ul aria-label="Active filters">
         {chipsOf(filter).map((c) => (
@@ -72,7 +76,7 @@ export function FilterStatus({ filter, shown, total, onChange }: Props) {
           onChange(NO_FILTER);
         }}
       >
-        Clear filters
+        {phone ? "Clear" : "Clear filters"}
       </button>
     </div>
   );

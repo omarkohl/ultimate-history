@@ -1,6 +1,8 @@
 import {
+  useCallback,
   useEffect,
   useEffectEvent,
+  useLayoutEffect,
   useRef,
   useSyncExternalStore,
   type RefObject,
@@ -19,6 +21,52 @@ export function useRoute(): Route {
   return parseHash(
     useSyncExternalStore(subscribeHash, () => window.location.hash),
   );
+}
+
+/** One screen at a time; the same width as in style.css. */
+export const PHONE = "(max-width: 900px)";
+/** No mouse, so also no hints about keys. */
+export const TOUCH = "(hover: none)";
+
+export function useMedia(query: string): boolean {
+  const subscribe = useCallback(
+    (cb: () => void) => {
+      const media = window.matchMedia(query);
+      media.addEventListener("change", cb);
+      return () => {
+        media.removeEventListener("change", cb);
+      };
+    },
+    [query],
+  );
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+  );
+}
+
+function savedTop(): number {
+  const state: unknown = window.history.state;
+  return typeof state === "object" &&
+    state !== null &&
+    "top" in state &&
+    typeof state.top === "number"
+    ? state.top
+    : 0;
+}
+
+/** A new page starts at its top; the way back in the history keeps its place. */
+export function useScrollPlace(
+  ref: RefObject<HTMLElement | null>,
+  page: string | null,
+): void {
+  useLayoutEffect(() => {
+    ref.current?.scrollTo(0, savedTop());
+  }, [ref, page]);
+}
+
+export function saveScrollPlace(e: React.UIEvent): void {
+  window.history.replaceState({ top: e.currentTarget.scrollTop }, "");
 }
 
 function isInteractive(target: EventTarget | null): boolean {
