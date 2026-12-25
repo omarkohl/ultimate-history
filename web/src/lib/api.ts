@@ -96,10 +96,9 @@ export async function postChangeset(
 }
 
 export async function postSync(
-  kind: "sync" | "import-anki",
   fetchFn: typeof fetch = fetch,
 ): Promise<components["schemas"]["SyncOut"]> {
-  const response = await fetchFn(`/api/${kind}`, { method: "POST" });
+  const response = await fetchFn("/api/sync", { method: "POST" });
   if (!response.ok) {
     throw await failure(response);
   }

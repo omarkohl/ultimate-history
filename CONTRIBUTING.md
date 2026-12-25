@@ -24,7 +24,7 @@ Note that this guide refers exclusively to modifying the content of the cards, f
 2. **Import** the deck from the `build/` directory in this repository
 3. **Make your edits** in Anki
 4. **Export** using CrowdAnki to the `build/` directory
-5. **Fork and submit a pull request** with your changes (see above)
+5. **Fork and submit a pull request** with your changes (see above). The maintainers take your edits out of the export, so your personal fields and review data do not matter
 
 ## Guidelines
 

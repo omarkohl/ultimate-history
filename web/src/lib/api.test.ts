@@ -144,14 +144,14 @@ describe("postSync", () => {
       return Promise.resolve(Response.json({ errors: [] }));
     };
 
-    expect(await postSync("import-anki", fetchFn)).toEqual({ errors: [] });
-    expect(seen).toEqual([{ url: "/api/import-anki", method: "POST" }]);
+    expect(await postSync(fetchFn)).toEqual({ errors: [] });
+    expect(seen).toEqual([{ url: "/api/sync", method: "POST" }]);
   });
 
   it("carries the server error of a failed run", async () => {
     const errors = [{ op: null, field: "", code: "sync_failed", message: "x" }];
 
-    const error = await postSync("sync", stubFetch(500, { errors })).catch(
+    const error = await postSync(stubFetch(500, { errors })).catch(
       (e: unknown) => e,
     );
 

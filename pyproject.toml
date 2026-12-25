@@ -5,7 +5,6 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "brain-brew>=0.3.11",
     "fastapi>=0.155.0",
     "itsdangerous>=2.2.0",
     "pydantic>=2.14.1",
@@ -41,7 +40,6 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 [tool.mypy]
 strict = true
 files = ["uh", "tests", "main.py", ".claude/hooks"]
-mypy_path = "typings"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

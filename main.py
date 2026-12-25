@@ -6,7 +6,7 @@ from pathlib import Path
 
 from uh.app import create_store, openapi_json, serve_hosted
 from uh.app import serve as serve_app
-from uh.cli import sync_command, validate_command
+from uh.cli import anki_edits_command, sync_command, validate_command
 
 COMMANDS = {
     "commit-messages": "uv run python -m tools.commit_messages",
@@ -42,9 +42,10 @@ def run(cmd: str) -> None:
         sys.exit(result.returncode)
 
 
-def anki_to_source() -> None:
-    """Import Anki changes back to source."""
-    run("uv run brainbrew run recipes/anki_to_source.yaml")
+def anki_edits() -> None:
+    """List or apply the edits of a CrowdAnki export."""
+    store = create_store(Path(__file__).resolve().parent)
+    sys.exit(anki_edits_command(sys.argv[2:], store))
 
 
 def validate() -> None:
@@ -102,7 +103,9 @@ def main() -> None:
         print("\nAvailable commands:")
         print("  sync                Write the Anki deck to build/ and validate")
         print("  source-to-anki      The same as sync")
-        print("  anki-to-source      Import Anki changes back to source")
+        print("  anki-edits          List the edits made in Anki, from build/")
+        print("                      Use [<deck.json>] [--base <deck.json>]")
+        print("                      Use --apply all|1,3 to write them")
         print("  validate            Validate references in CSV files")
         print("                      Use --auto-fix to automatically apply fixes")
         print("  commit-messages     Check commit messages")
@@ -127,7 +130,7 @@ def main() -> None:
     commands = {
         "sync": sync,
         "source-to-anki": sync,
-        "anki-to-source": anki_to_source,
+        "anki-edits": anki_edits,
         "validate": validate,
         "serve": serve,
         "serve-hosted": hosted,

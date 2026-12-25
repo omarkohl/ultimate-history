@@ -46,7 +46,7 @@ from uh.model import (
 from uh.note_models import read_note_model
 from uh.publish import Publisher
 from uh.store import MAX_UPLOAD_BYTES, FilesInvalidError, Store, UploadError
-from uh.sync import SyncError, SyncResult, import_anki, sync
+from uh.sync import SyncError, SyncResult, sync
 from uh.validation import Error, check_files, period_mismatches
 
 MAX_JSON_BYTES = 1_000_000
@@ -749,10 +749,6 @@ def build_api(
     @api.post("/sync")
     def post_sync() -> SyncOut:
         return sync_out(sync)
-
-    @api.post("/import-anki")
-    def post_import_anki() -> SyncOut:
-        return sync_out(import_anki)
 
     def sync_out(action: Callable[[Store], SyncResult]) -> SyncOut:
         now = datetime.now(UTC).isoformat(timespec="seconds")

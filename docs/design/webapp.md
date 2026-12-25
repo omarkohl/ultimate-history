@@ -39,8 +39,6 @@ Facts that drive this design:
 - **Fixed slots in Anki.** Max 5 related persons, 5 related events and 5 related periods per note (Anki note
   fields). This is an Anki limit, not a data limit (§5.1).
 - **Relations are directed.** A→B and B→A are separate, each with its own description.
-- **brain-brew writes CSV with minimal quoting** (not `QUOTE_ALL`). Any CSV written by
-  `anki-to-source` must be canonicalized afterwards.
 - **The Neo4j sync was manual** (`csv_to_neo4j` overwrites, `neo4j_to_csv` exports).
   Forgetting a step loses data. This is part of the current friction.
 
@@ -64,7 +62,7 @@ jj commit … && jj git push
   versions → validate on a copy → write the touched files (temp file + `os.replace`) and
   media → swap in the new state → rebuild SQLite index → bump `revision` → SSE event.
   A global lock makes writes serial.
-- **External changes** (rebase, Excel, `anki-to-source`, `validate --auto-fix`): before each
+- **External changes** (rebase, Excel, `anki-edits --apply`, `validate --auto-fix`): before each
   request the server compares `(mtime_ns, size)` of the data files with its last load. If
   they differ, it reloads. Writes always re-check under the lock.
 - **Invalid files** (merge conflict, broken reference, bad Excel edit): reload fails. The
@@ -72,12 +70,14 @@ jj commit … && jj git push
   UI, and refuses writes (`409 files_invalid`) until the files are fixed (by hand or with
   `validate --auto-fix`).
 - **Canonical output:** a write rewrites each touched file in canonical form. If a file was
-  not canonical before (Excel, brain-brew quoting), the diff also shows that normalization.
+  not canonical before (Excel), the diff also shows that normalization.
 - **Sync** (UI action, `POST /api/sync`, `main.py sync`): canonicalize all files (load + write; a
   new row gets a GUID), write `build/Ultimate_History/` for CrowdAnki, then validate. Shows the
-  validation result. **Import Anki edits** = `anki-to-source` + canonicalize. The server reloads by itself.
+  validation result.
+- **Edits made in Anki** (`main.py anki-edits`): the difference between a CrowdAnki export and its release, as
+  changeset operations. A person chooses the ones to write. The server reloads by itself.
 - The CLI (`main.py`) never writes data files while the server runs, except `sync`,
-  `anki-to-source` and `validate --auto-fix`. The server sees their changes and reloads.
+  `anki-edits --apply` and `validate --auto-fix`. The server sees their changes and reloads.
   A write that races one of them can be lost; this is accepted (single user, rare).
 
 Rejected:
@@ -110,18 +110,13 @@ Rejected:
 
   | Layer | Modules | May import |
   |---|---|---|
-  | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset`, `cards` | domain, stdlib without I/O, `pydantic` |
-  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `crowdanki` (writes the deck), `sync` (subprocess) and `publish` (git), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
+  | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset`, `cards`, `anki_edits` | domain, stdlib without I/O, `pydantic` |
+  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `crowdanki` (writes the deck), `sync` and `publish` (git), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
   | composition root | `app` | everything |
 
   The domain does no I/O and reads no clock, randomness or environment. The codec
   converts `bytes ↔ Dataset`; the store reads and writes the files. The GUID generator
   is passed in by `app`. No interfaces ("ports") for adapters with one implementation.
-- **brain-brew runs as a subprocess** (`brainbrew run recipes/…`), only for "Import Anki edits".
-  brain-brew's `main()` uses argparse, a singleton `FileManager` and sets global logging to
-  DEBUG. Calling it as a library in a long-running server risks stale singleton state and
-  noisy logs. Exception: `brain_brew.utils.generate_anki_guid` is a pure function (stdlib
-  imports only); `app` passes it to the domain for new GUIDs.
 - **Python package** `uh/` at the repo root (`src/` is taken by deck data).
 - **One place for data rules.** The checks of `tools/validate_*.py` move into `uh`:
   - format → canonical check: the file bytes must equal the codec output.
@@ -220,7 +215,7 @@ tag(name PRIMARY KEY, description) -- vocabulary, from src/data/tags.csv
   reports non-empty ones.
 - Round-trip rule: load then write must give byte-identical files for the current
   `src/data/`. A golden test enforces it.
-- New notes get a GUID from `brain_brew.utils.generate_anki_guid`.
+- New notes get a GUID like the ones of Anki (`new_anki_guid` in `app`).
 - **Pictures:** the codec parses `<img alt="…" src="…">` (alt optional, in this order) into
   `picture` and `picture_alt` and generates the same HTML. Alt is stored decoded and
   escaped on write (`&`, `"`, `<`, `>`). Any other cell form is a load error.
@@ -239,7 +234,7 @@ Storage in git:
 
 - **Decision:** the `related person 1–5` / `related event 1–5` / `related period 1–5` columns hold
   the `important` relations, as today. A new file `src/data/relation_extra.csv` holds all
-  other relations. brain-brew does not read it (the recipe lists files explicitly).
+  other relations.
 - Columns of `relation_extra.csv`: `source guid`, `source`, `target`, `description`.
   - `source guid` identifies the source. It is needed because QA and cloze notes have no
     name.
@@ -268,7 +263,7 @@ Behavior:
   would say nothing about it. `one_way` marks these relations, so the data gaps do not list them. A
   reverse relation removes the mark. The marks are in `src/data/relation_one_way.csv` (`source guid`,
   `source`, `target guid`, `target`; the names are labels for humans), because the relation cells are
-  card text. brain-brew does not read the file. A mark without its relation is dropped on load.
+  card text. A mark without its relation is dropped on load.
 - Validation report lists notes with room on the card and stored relations to fill it (a
   curation to-do list).
 
@@ -308,7 +303,6 @@ GET    /api/tags                         vocabulary + usage counts
 POST   /api/query                        {sql}, read-only, local mode only
 GET    /api/status                       revision, files valid / errors, last sync result
 POST   /api/sync                         canonicalize + write build/ + validate → report
-POST   /api/import-anki                  anki-to-source + canonicalize
 GET    /api/events                       SSE: {"revision": n} after any write or reload
 GET    /media/{file}                     from src/media/
 ```
@@ -396,7 +390,7 @@ v1 features:
   An event picture is only on the backs of the Anki cards: on the front it could give the answer away.
   The description of the current picture (alt text) is a field like the others. The editor reminds the user to fill `source & license`.
 - Neighborhood graph: click a node to navigate. The side panels are resizable and can be closed.
-- Actions: Sync, Import Anki edits. A notice shows the result, file errors stay below the header.
+- Action: Sync. A notice shows the result, file errors stay below the header.
 - Footer (last sync; for visitors license and source code): below the screen, the page scrolls to it. Visitors
   also open "About" in the header.
 - Errors are shown where they are caused (field, relation row, tags, picture, Sync button), never only at the
@@ -493,7 +487,7 @@ Decision and alternatives: [ADR 003](../adr/003-hosted-version.md). Operation:
   |---|---|
   | visitor | all reads except `/api/validate` and `/api/events` |
   | editor (`UH_EDITORS`) | also these and all writes |
-  | nobody | `/api/query`, `/api/sync`, `/api/import-anki` (local app only) |
+  | nobody | `/api/query`, `/api/sync` (local app only) |
 
   A new write route is closed for visitors by default. It also sets the security headers.
 - **`publish`:** the store calls it after each write; it commits, pushes and merges `main`. A git
@@ -530,8 +524,8 @@ Test behavior through public entry points; tests must not break on an internal r
   files block writes, pictures, `important` limit and split, Host/Origin checks, read-only SQL.
 - **Unit (rare):** parsers only — dates, references, codec details.
 - **Golden:** load + write of the real `src/data/` is byte-identical.
-- **Sync:** on a temp copy; files canonical and valid afterwards, the deck equal to the one that
-  brain-brew writes (until brain-brew goes, ADR 005).
+- **Sync:** on a temp copy; files canonical and valid afterwards, each note with the
+  fields of its note type.
 - **Invariant tests that enumerate:** every non-GET route refuses a foreign `Origin`;
   every changeset op has an `inverse` test.
 - **Architecture test:** the layer table of §4, as import rules with a reason in each

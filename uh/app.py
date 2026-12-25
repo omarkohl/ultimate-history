@@ -3,6 +3,7 @@ import json
 import os
 import secrets
 import shutil
+import string
 import subprocess
 import sys
 import tempfile
@@ -15,7 +16,6 @@ from types import FrameType
 from urllib.parse import urlparse
 
 import uvicorn
-from brain_brew.utils import generate_anki_guid
 from fastapi import FastAPI
 
 from uh.api import build_api
@@ -36,8 +36,20 @@ class ServeConfig:
     repo: Path
 
 
+GUID_CHARS = string.ascii_letters + string.digits + "!#$%&()*+,-./:;<=>?@[]^_`{|}~"
+
+
+def new_anki_guid() -> str:
+    """A random 64-bit number in the characters that Anki uses for its GUIDs."""
+    number, out = secrets.randbits(64), ""
+    while number or not out:
+        number, digit = divmod(number, len(GUID_CHARS))
+        out = GUID_CHARS[digit] + out
+    return out
+
+
 def create_store(repo_dir: Path) -> Store:
-    return Store(repo_dir, generate_anki_guid)
+    return Store(repo_dir, new_anki_guid)
 
 
 def create_app(repo_dir: Path, port: int, ui: bool) -> FastAPI:

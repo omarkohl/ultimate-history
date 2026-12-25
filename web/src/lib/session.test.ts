@@ -34,7 +34,6 @@ describe("allows", () => {
   it("lets editors edit on a server, but not sync with Anki", () => {
     expect(allows(EDITOR, "edit")).toBe(true);
     expect(allows(EDITOR, "sync")).toBe(false);
-    expect(allows(EDITOR, "import-anki")).toBe(false);
   });
 });
 

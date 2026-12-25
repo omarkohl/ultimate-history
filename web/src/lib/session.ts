@@ -28,7 +28,7 @@ const EDITS = new Set([
   "toggle-anki",
   "undo",
 ]);
-const ANKI = new Set(["sync", "import-anki"]);
+const ANKI = new Set(["sync"]);
 
 export function allows(session: Session, action: string): boolean {
   return (

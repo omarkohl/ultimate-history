@@ -71,11 +71,11 @@ describe("status store", () => {
       client({
         getStatus: () => Promise.reject(new Error("down")),
         runSync: () =>
-          Promise.reject(new ApiError(500, [error("brain-brew failed")])),
+          Promise.reject(new ApiError(500, [error("export failed")])),
       }),
     );
-    await store.getState().run("sync");
-    expect(store.getState().failure).toBe("Sync failed: brain-brew failed");
+    await store.getState().run();
+    expect(store.getState().failure).toBe("Sync failed: export failed");
     expect(store.getState().readFailure).toBe(
       "Could not read the status: down",
     );
@@ -89,10 +89,10 @@ describe("status store", () => {
         runSync: () => Promise.resolve({ errors: [error("dup")] }),
       }),
     );
-    await store.getState().run("sync");
+    await store.getState().run();
     const s = store.getState();
-    expect(s.running).toBeNull();
-    expect(s.outcome).toEqual({ kind: "sync", errors: [error("dup")] });
+    expect(s.running).toBe(false);
+    expect(s.outcome).toEqual({ errors: [error("dup")] });
     expect(s.status?.revision).toBe(2);
   });
 
@@ -100,11 +100,11 @@ describe("status store", () => {
     const store = createStatusStore(
       client({
         runSync: () =>
-          Promise.reject(new ApiError(500, [error("brain-brew failed")])),
+          Promise.reject(new ApiError(500, [error("export failed")])),
       }),
     );
-    await store.getState().run("import-anki");
-    expect(store.getState().failure).toBe("Import failed: brain-brew failed");
+    await store.getState().run();
+    expect(store.getState().failure).toBe("Sync failed: export failed");
     expect(store.getState().outcome).toBeNull();
     store.getState().dismiss();
     expect(store.getState().failure).toBeNull();
@@ -121,9 +121,9 @@ describe("status store", () => {
         }),
     );
     const store = createStatusStore(client({ runSync }));
-    const first = store.getState().run("sync");
-    expect(store.getState().running).toBe("sync");
-    await store.getState().run("import-anki");
+    const first = store.getState().run();
+    expect(store.getState().running).toBe(true);
+    await store.getState().run();
     finish();
     await first;
     expect(runSync).toHaveBeenCalledTimes(1);
@@ -135,7 +135,7 @@ describe("summarize", () => {
     expect(
       summarize(
         status({ files_valid: false, errors: [error("a"), error("b")] }),
-        null,
+        false,
       ),
     ).toBe("Data files are invalid (2 errors); writes are refused");
   });
@@ -143,37 +143,36 @@ describe("summarize", () => {
   it("describes the last sync", () => {
     const last = { at: "2026-10-21T10:00:00+00:00", ok: true, error_count: 0 };
     expect(
-      summarize(status({ last_sync: { ...last, message: "" } }), null),
+      summarize(status({ last_sync: { ...last, message: "" } }), false),
     ).toMatch(/^Last sync \d\d:\d\d: no validation errors$/);
     expect(
       summarize(
         status({
           last_sync: { ...last, ok: false, error_count: 1, message: "" },
         }),
-        null,
+        false,
       ),
     ).toMatch(/^Last sync \d\d:\d\d: 1 validation error$/);
   });
 
   it("says when nothing ran yet", () => {
-    expect(summarize(status(), null)).toBe("No sync yet");
-    expect(summarize(null, null)).toBe("");
+    expect(summarize(status(), false)).toBe("No sync yet");
+    expect(summarize(null, false)).toBe("");
   });
 
   it("tells editors of a server where their edits are", () => {
-    expect(summarize(status({ unpublished: 0 }), null)).toBe(
+    expect(summarize(status({ unpublished: 0 }), false)).toBe(
       "All edits are in the review branch",
     );
-    expect(summarize(status({ unpublished: 2 }), null)).toBe(
+    expect(summarize(status({ unpublished: 2 }), false)).toBe(
       "Saved; 2 edits on the way to the review branch",
     );
     expect(
-      summarize(status({ unpublished: 0, merge_failed: true }), null),
+      summarize(status({ unpublished: 0, merge_failed: true }), false),
     ).toContain("could not be merged");
   });
 
   it("shows the busy state", () => {
-    expect(summarize(status(), "sync")).toBe("Syncing...");
-    expect(summarize(status(), "import-anki")).toBe("Importing Anki edits...");
+    expect(summarize(status(), true)).toBe("Syncing...");
   });
 });

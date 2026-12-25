@@ -791,24 +791,6 @@
         }
       }
     },
-    "/api/import-anki": {
-      "post": {
-        "summary": "Post Import Anki",
-        "operationId": "post_import_anki_api_import_anki_post",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/SyncOut"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/tags": {
       "get": {
         "summary": "Tags",

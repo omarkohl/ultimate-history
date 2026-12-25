@@ -1,9 +1,6 @@
 import csv
 import json
-import re
 import shutil
-import subprocess
-import sys
 from pathlib import Path
 from typing import Any
 
@@ -25,7 +22,7 @@ from uh.app import create_app, create_store
 from uh.cli import sync_command
 from uh.codec import decode, encode
 from uh.model import Dataset, Relation, note_id
-from uh.sync import SyncError, import_anki, sync
+from uh.sync import SyncError, sync
 
 ROOT = Path(__file__).resolve().parent.parent
 DECK = Path("build", "Ultimate_History")
@@ -36,7 +33,6 @@ ORIGIN = f"http://127.0.0.1:{PORT}"
 @pytest.fixture
 def repo(tmp_path: Path) -> Path:
     shutil.copytree(ROOT / "src", tmp_path / "src")
-    shutil.copytree(ROOT / "recipes", tmp_path / "recipes")
     return tmp_path
 
 
@@ -70,24 +66,6 @@ def assert_canonical(repo: Path) -> Dataset:
     assert isinstance(ds, Dataset)
     assert encode(ds) == files
     return ds
-
-
-def test_sync_writes_the_same_deck_as_brain_brew(repo: Path) -> None:
-    recipe = ROOT / "tests" / "brain_brew_export.yaml"
-    brainbrew = Path(sys.executable).parent / "brainbrew"
-    subprocess.run([brainbrew, "run", recipe], cwd=repo, check=True)
-    expected = (repo / DECK).rename(repo / "expected")
-
-    assert sync(create_store(repo)).errors == ()
-
-    theirs = json.loads((expected / "deck.json").read_text())
-    for note in theirs["notes"]:
-        assert note["fields"][-1] == ""
-        note["fields"][-1] = note_id(note["guid"])
-    lines = (repo / DECK / "deck.json").read_text().splitlines()
-    their_lines = json.dumps(theirs, indent=4, ensure_ascii=False).splitlines()
-    assert [p for p in zip(lines, their_lines, strict=True) if p[0] != p[1]] == []
-    assert media_of(repo / DECK / "media") == media_of(expected / "media")
 
 
 def test_a_period_has_the_same_fields_as_an_event(tmp_path: Path) -> None:
@@ -204,43 +182,10 @@ def test_sync_leaves_canonical_valid_files(repo: Path) -> None:
     assert assert_canonical(repo) == before
 
 
-def test_import_anki_of_the_exported_deck_changes_nothing(repo: Path) -> None:
-    store = create_store(repo)
-    before = store.dataset
-    sync(store)
-    assert import_anki(store).errors == ()
-    assert assert_canonical(repo) == before
-
-
-def test_import_anki_takes_edits_made_in_the_exported_deck(repo: Path) -> None:
-    sync(create_store(repo))
-    store = create_store(repo)
-    person = next(
-        n
-        for n in store.dataset.notes
-        if n.type == "person" and re.fullmatch(r"[A-Za-z ]{12,}", n.known_for)
-    )
-    deck = repo / DECK / "deck.json"
-    text = deck.read_text()
-    assert json.dumps(person.known_for)[1:-1] in text
-    deck.write_text(text.replace(person.known_for, "Edited in Anki", 1))
-
-    revision = store.revision
-    assert import_anki(store).errors == ()
-
-    edited = store.dataset.note(person.guid)
-    assert edited is not None
-    assert edited.known_for == "Edited in Anki"
-    assert store.revision > revision
-    assert_canonical(repo)
-
-
 def test_a_failing_run_is_reported(tmp_path: Path) -> None:
     store = create_store(make_repo(tmp_path / "bare"))
     with pytest.raises(SyncError, match="export failed"):
         sync(store)
-    with pytest.raises(SyncError, match="brain-brew anki_to_source failed"):
-        import_anki(store)
 
 
 def test_sync_endpoint_returns_the_validation_result(repo: Path) -> None:
@@ -248,7 +193,6 @@ def test_sync_endpoint_returns_the_validation_result(repo: Path) -> None:
     response = client.post("/api/sync")
     assert response.status_code == 200
     assert response.json() == {"errors": []}
-    assert client.post("/api/import-anki").json() == {"errors": []}
 
 
 def test_sync_endpoint_reports_a_failing_run(tmp_path: Path) -> None:
@@ -258,22 +202,6 @@ def test_sync_endpoint_reports_a_failing_run(tmp_path: Path) -> None:
     response = client.post("/api/sync")
     assert response.status_code == 500
     assert response.json()["errors"][0]["code"] == "sync_failed"
-
-
-def test_import_anki_times_out_instead_of_hanging(
-    repo: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    monkeypatch.setattr("uh.sync.TIMEOUT_SECONDS", 0.01)
-    with pytest.raises(SyncError, match="timed out"):
-        import_anki(create_store(repo))
-
-
-def test_import_anki_reports_a_missing_brain_brew(
-    repo: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
-) -> None:
-    monkeypatch.setattr(sys, "executable", str(tmp_path / "nowhere" / "python"))
-    with pytest.raises(SyncError, match="could not start"):
-        import_anki(create_store(repo))
 
 
 def test_status_keeps_the_last_sync_result(repo: Path, tmp_path: Path) -> None:

@@ -1,8 +1,14 @@
 import argparse
+import json
 import os
+import re
+import subprocess
 from pathlib import Path
 
-from uh.store import DATA_FILES, Store
+from uh.anki_edits import DeckNote, Edit, Question, find_edits, read_deck
+from uh.changeset import Changeset, Errors
+from uh.crowdanki import DECK_FOLDER
+from uh.store import DATA_FILES, FilesInvalidError, Store
 from uh.sync import SyncError, sync
 from uh.validation import Error, FixResult, autofix, check_files
 
@@ -64,4 +70,83 @@ def sync_command(store: Store) -> int:
         _print_errors(list(result.errors))
         return 1
     print("Synced. No validation errors.")
+    return 0
+
+
+def _show(prefix: str, item: Edit | Question) -> None:
+    print(f"{prefix} {item.title}, {item.field}")
+    for sign, text in (("-", item.old), ("+", item.new)):
+        for line in text.splitlines():
+            print(f"     {sign} {line}")
+    if isinstance(item, Question):
+        print(f"     {item.why}")
+
+
+def _release(repo: Path, export: Path, base: Path | None) -> dict[str, DeckNote]:
+    """The deck that the export comes from: its description has the version."""
+    if base is not None:
+        return read_deck(json.loads(base.read_text(encoding="utf-8")))
+    description = json.loads(export.read_text(encoding="utf-8")).get("desc", "")
+    version = re.search(r"Version:\s*</b>\s*([\w.-]+)", description)
+    if version is None:
+        raise ValueError("the export has no version of the deck")
+    path = (DECK_FOLDER / "deck.json").as_posix()
+    shown = subprocess.run(
+        ["git", "show", f"v{version[1]}:{path}"],
+        cwd=repo,
+        capture_output=True,
+        check=False,
+    )
+    if shown.returncode != 0:
+        raise ValueError(f"git has no release v{version[1]}")
+    return read_deck(json.loads(shown.stdout))
+
+
+def _chosen(text: str, count: int) -> list[int]:
+    if text == "all":
+        return list(range(count))
+    numbers = [int(n) if n.strip().isdecimal() else 0 for n in text.split(",")]
+    if not all(1 <= n <= count for n in numbers):
+        raise SystemExit(f"--apply needs 'all' or numbers from 1 to {count}")
+    return sorted({n - 1 for n in numbers})
+
+
+def anki_edits_command(argv: list[str], store: Store) -> int:
+    parser = argparse.ArgumentParser(prog="main.py anki-edits")
+    default = store.repo_dir / DECK_FOLDER / "deck.json"
+    parser.add_argument("export", type=Path, nargs="?", default=default)
+    parser.add_argument("--base", type=Path, help="deck.json of the release")
+    parser.add_argument("--apply", metavar="all|1,3", help="write these edits")
+    args = parser.parse_args(argv)
+    try:
+        release = _release(store.repo_dir, args.export, args.base)
+        export = read_deck(json.loads(args.export.read_text(encoding="utf-8")))
+    except (OSError, ValueError, KeyError) as e:
+        print(f"cannot compare: {e}. Give the deck.json of the release with --base.")
+        return 1
+    found = find_edits(release, export, store.view()[1])
+    if not found.edits and not found.questions:
+        print("No edits.")
+        return 0
+    for number, edit in enumerate(found.edits, start=1):
+        _show(f"{number}.", edit)
+    if found.questions:
+        print("\nDecide these by hand, they are never applied:")
+        for question in found.questions:
+            _show("  *", question)
+    if args.apply is None:
+        return 0
+    ops = [found.edits[i].op for i in _chosen(args.apply, len(found.edits))]
+    try:
+        result = store.write(Changeset(ops=ops))
+    except FilesInvalidError as e:
+        print("The data files have errors:")
+        _print_errors(list(e.errors))
+        return 1
+    if isinstance(result, Errors):
+        print("\nNothing is written:")
+        for error in result.errors:
+            print(f"  [{error.code}] {error.field}: {error.message}")
+        return 1
+    print(f"\n{len(ops)} edits written.")
     return 0

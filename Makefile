@@ -59,8 +59,8 @@ sync: ## Write the Anki deck to build/ and validate
 source-to-anki: ## The same as sync
 	$(RUN) source-to-anki
 
-anki-to-source: ## Import Anki changes back to source
-	$(RUN) anki-to-source
+anki-edits: ## List the edits made in Anki, from build/ (ARGS="--apply 1,3")
+	$(RUN) anki-edits $(ARGS)
 
 check-apkg: ## Test a release file (ARGS="<new .apkg> <old .apkg>...")
 	$(RUN) check-apkg $(ARGS)

@@ -7,26 +7,24 @@ import {
   type Status,
 } from "./api";
 
-export type SyncKind = "sync" | "import-anki";
-
 export interface StatusClient {
   getStatus: () => Promise<Status>;
-  runSync: (kind: SyncKind) => Promise<{ errors: ApiErrorItem[] }>;
+  runSync: () => Promise<{ errors: ApiErrorItem[] }>;
 }
 
 export const httpStatusClient: StatusClient = {
   getStatus: () => getStatus(),
-  runSync: (kind) => postSync(kind),
+  runSync: () => postSync(),
 };
 
 export interface StatusState {
   status: Status | null;
-  running: SyncKind | null;
-  outcome: { kind: SyncKind; errors: ApiErrorItem[] } | null;
+  running: boolean;
+  outcome: { errors: ApiErrorItem[] } | null;
   failure: string | null;
   readFailure: string | null;
   refresh: () => Promise<void>;
-  run: (kind: SyncKind) => Promise<void>;
+  run: () => Promise<void>;
   /** Hides the errors of the last run. */
   dismiss: () => void;
 }
@@ -35,12 +33,9 @@ function plural(n: number, word: string): string {
   return `${String(n)} ${word}${n === 1 ? "" : "s"}`;
 }
 
-export function summarize(
-  status: Status | null,
-  running: SyncKind | null,
-): string {
-  if (running !== null) {
-    return running === "sync" ? "Syncing..." : "Importing Anki edits...";
+export function summarize(status: Status | null, running: boolean): string {
+  if (running) {
+    return "Syncing...";
   }
   if (status === null) {
     return "";
@@ -83,7 +78,7 @@ export function createStatusStore(
 ): StoreApi<StatusState> {
   return createStore<StatusState>((set, get) => ({
     status: null,
-    running: null,
+    running: false,
     outcome: null,
     failure: null,
     readFailure: null,
@@ -97,24 +92,24 @@ export function createStatusStore(
         set({ readFailure: `Could not read the status: ${describe(e)}` });
       }
     },
-    run: async (kind) => {
-      if (get().running !== null) {
+    run: async () => {
+      if (get().running) {
         return;
       }
-      set({ running: kind, outcome: null, failure: null });
+      set({ running: true, outcome: null, failure: null });
       try {
-        const { errors } = await client.runSync(kind);
-        set({ outcome: { kind, errors } });
+        const { errors } = await client.runSync();
+        set({ outcome: { errors } });
       } catch (e) {
         set({
-          failure: `${kind === "sync" ? "Sync" : "Import"} failed: ${
+          failure: `Sync failed: ${
             e instanceof ApiError && e.errors[0]
               ? e.errors[0].message
               : describe(e)
           }`,
         });
       }
-      set({ running: null });
+      set({ running: false });
       await get().refresh();
     },
   }));

@@ -4,9 +4,8 @@ This guide covers the technical details for developing and maintaining the Ultim
 
 ## Architecture
 
-The app writes the deck in the CrowdAnki format (`uh/crowdanki.py`). [brain-brew](https://github.com/ohare93/brain-brew)
-still imports edits made in Anki; it goes with the next steps of
-[ADR 005](adr/005-json-files-drafts-and-feedback.md).
+The app writes the deck in the CrowdAnki format (`uh/crowdanki.py`) and finds the edits that somebody made in
+Anki (`uh/anki_edits.py`). Why: [ADR 005](adr/005-json-files-drafts-and-feedback.md).
 
 - `build/` - CrowdAnki files (generated, do not edit manually)
 - `src/data/` - CSV source files (edit these)
@@ -18,13 +17,31 @@ still imports edits made in Anki; it goes with the next steps of
 # Most common workflow: canonicalize the CSV files, write the deck to build/, validate
 uv run main.py sync
 
-# Import edits made in Anki from build/ (CrowdAnki JSON format) into the CSV files
-uv run main.py anki-to-source
+# List the edits made in Anki, from a CrowdAnki export in build/, then write some of them
+uv run main.py anki-edits
+uv run main.py anki-edits --apply 1,3
 
 # Verify and fix data
 uv run main.py validate
 uv run main.py validate --auto-fix
 ```
+
+### Edits made in Anki
+
+A pull request with a CrowdAnki export is never merged: a collection in use changes thousands of lines
+without any edit. Take the edits out of it:
+
+```bash
+git fetch origin pull/<number>/head
+git show FETCH_HEAD:build/Ultimate_History/deck.json > /tmp/deck.json
+uv run main.py anki-edits /tmp/deck.json
+uv run main.py anki-edits /tmp/deck.json --apply all
+```
+
+The command compares the export with the release that its deck description names (tag `v<version>`; for another
+base use `--base <deck.json>`). It ignores the personal fields, the tags `leech` and `marked`, the order and
+the study options. Pictures, deleted notes, unknown names and fields that changed in the app too are only
+listed: a person decides.
 
 ## Local web app and API
 
@@ -35,7 +52,7 @@ uv run main.py serve --port 8766 # or UH_PORT=8766, one server per checkout
 ```
 
 The API schema is at `/openapi.json` (every changeset op has an example); `/docs` shows it.
-`POST /api/sync` writes the deck like `main.py sync`, and `POST /api/import-anki` runs brain-brew;
+`POST /api/sync` writes the deck like `main.py sync`;
 the answer lists the validation errors.
 Every change is validated and written to the CSV files at once (design section 3). Review
 with `jj diff`. The server only accepts requests with a local `Host`, and write requests with
@@ -148,8 +165,8 @@ newest one; undos run one after another. Only the `update_note` and `delete_note
 relation or picture. A refused inverse (conflict, validation) is dropped and its errors show for
 5 s in a status line below the main view; after a network or HTTP failure it stays on the stack.
 
-Sync (`Ctrl+S`, the header buttons or the palette) and "Import Anki edits" run through
-`lib/status.ts` (`POST /api/sync`, `/api/import-anki`). `AnkiActions.tsx` has the buttons
+Sync (`Ctrl+S`, the header button or the palette) runs through
+`lib/status.ts` (`POST /api/sync`). `AnkiActions.tsx` has the button
 and shows the errors of a run below them until closed. `StatusBar.tsx` shows the file errors of `/api/status` (20 at
 most) and the result of the last sync; it refreshes with every revision.
 

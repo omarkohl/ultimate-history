@@ -101,7 +101,7 @@ def test_no_write_route_accepts_a_visitor_or_a_guest(site: TestClient) -> None:
 
 def test_routes_for_the_own_computer_are_off(site: TestClient) -> None:
     login(site)
-    for path in ("/api/sync", "/api/import-anki", "/api/query"):
+    for path in ("/api/sync", "/api/query"):
         response = site.post(path, json={"sql": "SELECT 1"})
         assert (response.status_code, codes(response)) == (403, ["local_only"]), path
 

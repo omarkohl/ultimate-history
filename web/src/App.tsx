@@ -56,7 +56,6 @@ const PALETTE_ACTIONS: PaletteAction[] = [
   { id: "help", label: "Show keyboard help" },
   { id: "timeline", label: "Switch between the timeline and the list (v)" },
   { id: "sync", label: "Sync with Anki (Ctrl+S)" },
-  { id: "import-anki", label: "Import Anki edits" },
   ...NOTE_TYPES.map((t) => ({
     id: `type-${t}`,
     label: `Show only ${TYPE_LABELS[t]}, or all again`,
@@ -122,9 +121,8 @@ export function App() {
     () =>
       statusStore.subscribe(({ outcome }, before) => {
         if (outcome?.errors.length === 0 && outcome !== before.outcome) {
-          const done = outcome.kind === "sync" ? "Sync" : "Import";
           setNotice((old) => ({
-            text: `${done} done: no validation errors`,
+            text: "Sync done: no validation errors",
             n: old.n + 1,
           }));
         }
@@ -259,7 +257,7 @@ export function App() {
       } else if (action === "help") {
         setOverlay("help");
       } else if (action === "sync") {
-        void statusStore.getState().run("sync");
+        void statusStore.getState().run();
       } else if (action === "undo") {
         void snapshotStore
           .getState()
@@ -339,8 +337,8 @@ export function App() {
     setOverlay(null);
     if (entry.kind === "note") {
       window.location.hash = viewHash(onTimeline, entry.id);
-    } else if (entry.id === "sync" || entry.id === "import-anki") {
-      void statusStore.getState().run(entry.id);
+    } else if (entry.id === "sync") {
+      void statusStore.getState().run();
     } else if (isAction(entry.id)) {
       const picked = actionNoteType(entry.id);
       if (picked !== null) {

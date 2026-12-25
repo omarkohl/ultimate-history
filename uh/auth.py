@@ -20,7 +20,7 @@ TOKEN_URL = "https://github.com/login/oauth/access_token"
 USER_URL = "https://api.github.com/user"
 TIMEOUT_SECONDS = 10
 
-LOCAL_ONLY = {"/api/sync", "/api/import-anki", "/api/query"}
+LOCAL_ONLY = {"/api/sync", "/api/query"}
 EDITOR_READS = {"/api/validate", "/api/events"}
 CSP = "; ".join(
     (

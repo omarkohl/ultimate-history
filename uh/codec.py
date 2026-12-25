@@ -26,7 +26,7 @@ KINDS: tuple[NoteType, ...] = ("person", "event", "qa", "cloze", "period")
 PERSONAL_KINDS = ("person", "event", "period")
 PERSONAL_TARGETS = ("person", "event")
 
-_OWN_COLUMNS: dict[NoteType, dict[str, str]] = {
+OWN_COLUMNS: dict[NoteType, dict[str, str]] = {
     "person": {
         "name": "name",
         "known for": "known_for",
@@ -69,7 +69,7 @@ class LoadErrors:
 
 
 def header_of(kind: NoteType) -> list[str]:
-    cols = ["guid", *_OWN_COLUMNS[kind]]
+    cols = ["guid", *OWN_COLUMNS[kind]]
     for target in TARGET_KINDS:
         cols += [f"related {target} {i}" for i in range(1, 6)]
         if kind in PERSONAL_KINDS and target in PERSONAL_TARGETS:
@@ -320,7 +320,7 @@ def _note_of(
     kind: NoteType, row: dict[str, str], file: str, number: int, errors: list[LoadError]
 ) -> Note:
     values = {
-        attr: row[col] for col, attr in _OWN_COLUMNS[kind].items() if attr != "picture"
+        attr: row[col] for col, attr in OWN_COLUMNS[kind].items() if attr != "picture"
     }
     note = Note(
         guid=row["guid"],
@@ -499,7 +499,7 @@ def _ends(rel: Relation, dataset: Dataset) -> tuple[Note, Note]:
 def row_of(note: Note, dataset: Dataset) -> dict[str, str]:
     row = dict.fromkeys(header_of(note.type), "")
     row["guid"] = note.guid
-    for col, attr in _OWN_COLUMNS[note.type].items():
+    for col, attr in OWN_COLUMNS[note.type].items():
         if attr == "picture":
             row[col] = _picture_cell(note)
         else:

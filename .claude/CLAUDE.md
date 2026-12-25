@@ -22,7 +22,6 @@ These rules override consistency with surrounding (legacy) code.
 ## Project Structure
 
 - `main.py` - Task runner for common commands
-- `recipes/` - Brainbrew recipe for the import from Anki
 - `src/data/` - Raw data used to generate Anki decks (edit these)
 - `src/note_models/` - Note type and card type templates (HTML, CSS)
 - `build/` - Generated Anki decks for CrowdAnki plugin (DO NOT edit manually or read it)
@@ -31,7 +30,7 @@ These rules override consistency with surrounding (legacy) code.
 
 Use `uv run main.py <command>`:
 - `sync` - Write the deck to `build/` and validate the data
-- `anki-to-source` - Import Anki changes back to source
+- `anki-edits` - List the edits of a CrowdAnki export in `build/`; `--apply 1,3` writes them
 
 ## Development Workflow
 

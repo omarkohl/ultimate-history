@@ -25,10 +25,10 @@ test("Ctrl+S syncs with Anki and the status bar shows the result", async ({
   expect(dataFile("person.csv")).toContain("E2E Sync Person");
 });
 
-test("Import Anki edits runs from the header", async ({ page }) => {
+test("the button in the header syncs too", async ({ page }) => {
   await openApp(page);
 
-  await page.getByRole("button", { name: "Import Anki edits" }).click();
+  await page.getByRole("button", { name: "Sync" }).click();
 
   await expect(statusBar(page)).toContainText(
     /Last sync \d\d:\d\d: no validation errors/,

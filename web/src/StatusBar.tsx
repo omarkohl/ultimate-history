@@ -15,7 +15,7 @@ export function StatusBar() {
     void statusStore.getState().refresh();
   }, [revision]);
 
-  const publishing = running === null && (status?.unpublished ?? 0) > 0;
+  const publishing = !running && (status?.unpublished ?? 0) > 0;
   useEffect(() => {
     if (!publishing) {
       return;
@@ -43,11 +43,11 @@ export function StatusProblems() {
     <>
       {readFailure !== null && <p role="alert">{readFailure}</p>}
       {status?.merge_failed === true && (
-        <p role="alert">{summarize(status, null)}</p>
+        <p role="alert">{summarize(status, false)}</p>
       )}
       {status?.files_valid === false && (
         <div className="data-errors" role="alert">
-          <p>{summarize(status, null)}</p>
+          <p>{summarize(status, false)}</p>
           <ApiErrorList errors={status.errors} />
         </div>
       )}

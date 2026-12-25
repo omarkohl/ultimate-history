@@ -1,0 +1,233 @@
+"""Finds the edits that a person made in Anki, in a CrowdAnki export of the deck."""
+
+from collections.abc import Iterator, Mapping
+from dataclasses import dataclass, field
+from typing import Any
+
+from uh.changeset import CreateNote, NoteRef, Op, SetRelation, UpdateNote
+from uh.codec import KINDS, OWN_COLUMNS
+from uh.model import TARGET_KINDS, Dataset, NoteType, Relation
+from uh.references import parse_reference
+
+# Anki sets these itself, or the person for the own reviews.
+ANKI_TAGS = {"leech", "marked"}
+_COMMON = {"notes": "notes", "source & license": "source_license"}
+
+
+@dataclass(frozen=True)
+class DeckNote:
+    guid: str
+    kind: NoteType
+    fields: dict[str, str]
+    tags: frozenset[str]
+
+    @property
+    def title(self) -> str:
+        return next(iter(self.fields.values()))
+
+
+@dataclass(frozen=True)
+class Edit:
+    title: str
+    field: str
+    old: str
+    new: str
+    op: Op
+
+
+@dataclass(frozen=True)
+class Question:
+    """A difference that a program must not decide."""
+
+    title: str
+    field: str
+    old: str
+    new: str
+    why: str
+
+
+@dataclass
+class Found:
+    edits: list[Edit] = field(default_factory=list)
+    questions: list[Question] = field(default_factory=list)
+
+
+def read_deck(deck: Mapping[str, Any]) -> dict[str, DeckNote]:
+    models: dict[str, tuple[NoteType, list[str]]] = {}
+    for model in deck["note_models"]:
+        for kind in KINDS:
+            if model["name"].lower() == f"ultimate history | {kind}":
+                names = [f["name"].lower() for f in model["flds"]]
+                models[model["crowdanki_uuid"]] = (kind, names)
+    notes: dict[str, DeckNote] = {}
+    for note in deck["notes"]:
+        if note["note_model_uuid"] in models:
+            kind, names = models[note["note_model_uuid"]]
+            values = [v.replace("&nbsp;", " ").strip() for v in note["fields"]]
+            notes[note["guid"]] = DeckNote(
+                note["guid"],
+                kind,
+                dict(zip(names, values, strict=True)),
+                frozenset(note["tags"]) - ANKI_TAGS,
+            )
+    return notes
+
+
+def find_edits(
+    release: Mapping[str, DeckNote], export: Mapping[str, DeckNote], dataset: Dataset
+) -> Found:
+    return _Search(release, export, dataset).run()
+
+
+class _Search:
+    def __init__(
+        self,
+        release: Mapping[str, DeckNote],
+        export: Mapping[str, DeckNote],
+        dataset: Dataset,
+    ) -> None:
+        self.release = release
+        self.export = export
+        self.dataset = dataset
+        self.found = Found()
+        self.names: dict[tuple[str, str], str] = {}
+        for guid, note in [*export.items(), *release.items()]:
+            self.names[(note.kind, note.title)] = guid
+        for known in dataset.notes:
+            self.names.setdefault((known.type, known.name), known.guid)
+
+    def run(self) -> Found:
+        for guid, note in self.export.items():
+            if guid not in self.release and self.dataset.note(guid) is None:
+                self.create(note)
+        for guid, note in self.export.items():
+            old = self.release.get(guid)
+            if self.dataset.note(guid) is None:
+                if old is None:
+                    self.relations(note, {})
+                elif old != note:
+                    self.ask(note.title, "note", "", "", "the app deleted this note")
+            elif old is None:
+                self.ask(note.title, "note", "", "", "not in the release")
+            elif old.kind != note.kind:
+                self.ask(note.title, "type", old.kind, note.kind, "change it by hand")
+            else:
+                self.compare(old, note)
+        for guid, old in self.release.items():
+            if guid not in self.export and self.dataset.note(guid) is not None:
+                self.ask(old.title, "deleted", "", "", "delete it in the app, or not")
+        return self.found
+
+    def ask(self, title: str, name: str, old: str, new: str, why: str) -> None:
+        self.found.questions.append(Question(title, name, old, new, why))
+
+    def create(self, note: DeckNote) -> None:
+        fields = {attr: note.fields.get(c, "") for c, attr in _texts(note.kind)}
+        op = CreateNote(
+            op="create_note",
+            guid=note.guid,
+            type=note.kind,
+            fields=fields,
+            tags=sorted(note.tags),
+        )
+        text = "\n".join(v for v in fields.values() if v)
+        self.found.edits.append(Edit(note.title, "new note", "", text, op))
+        if note.fields.get("picture"):
+            why = "add the picture in the app"
+            self.ask(note.title, "picture", "", note.fields["picture"], why)
+
+    def compare(self, old: DeckNote, new: DeckNote) -> None:
+        current = self.dataset.note(new.guid)
+        assert current is not None
+        ref, version = NoteRef(guid=new.guid), self.dataset.version(new.guid)
+        for column, attr in _texts(new.kind):
+            before, after = old.fields.get(column, ""), new.fields.get(column, "")
+            now = getattr(current, attr)
+            if after in (before, now):
+                continue
+            if now != before:
+                why = f"the app has now: {now or '(empty)'}"
+                self.ask(new.title, attr, before, after, why)
+                continue
+            op = UpdateNote(
+                op="update_note", note=ref, version=version, fields={attr: after}
+            )
+            self.found.edits.append(Edit(new.title, attr, before, after, op))
+        pictures = [n.fields.get("picture", "") for n in (old, new)]
+        if pictures[0] != pictures[1]:
+            why = "change the picture in the app"
+            self.ask(new.title, "picture", pictures[0], pictures[1], why)
+        tags = (set(current.tags) | (new.tags - old.tags)) - (old.tags - new.tags)
+        if tags != set(current.tags):
+            op = UpdateNote(
+                op="update_note", note=ref, version=version, tags=sorted(tags)
+            )
+            gone = " ".join(sorted(set(current.tags) - tags))
+            added = " ".join(sorted(tags - set(current.tags)))
+            self.found.edits.append(Edit(new.title, "tags", gone, added, op))
+        self.relations(new, old.fields)
+
+    def relations(self, note: DeckNote, before: Mapping[str, str]) -> None:
+        stored = {r.target: r for r in self.dataset.outgoing(note.guid)}
+        for kind in TARGET_KINDS:
+            old = dict(self.cells(kind, before, note.title, ask=False))
+            new = dict(self.cells(kind, note.fields, note.title, ask=True))
+            # First what frees a place on the card.
+            for target in old.keys() - new.keys():
+                rel = stored.get(target)
+                if rel is not None and rel.important:
+                    self.relate(note, kind, rel, old[target][0], "", rel.description)
+            for target in new:
+                rel = stored.get(target)
+                if new[target] == old.get(target):
+                    continue
+                if rel and rel.important and rel.description == new[target][1]:
+                    continue
+                if rel and target in old and rel.description != old[target][1]:
+                    why = f"the app has now: {rel.description or '(empty)'}"
+                    texts = old[target][0], new[target][0]
+                    self.ask(note.title, f"related {kind}", *texts, why)
+                    continue
+                stored_text = rel.description if rel else ""
+                shown = old[target][0] if target in old else stored_text
+                rel = Relation(note.guid, target)
+                self.relate(note, kind, rel, shown, *new[target])
+
+    def relate(
+        self,
+        note: DeckNote,
+        kind: str,
+        rel: Relation,
+        old: str,
+        new: str,
+        description: str,
+    ) -> None:
+        op = SetRelation(
+            op="set_relation",
+            source=NoteRef(guid=rel.source),
+            target=NoteRef(guid=rel.target),
+            description=description,
+            important=new != "",
+        )
+        field_name = f"related {kind}" + ("" if new else ", not on the card now")
+        self.found.edits.append(Edit(note.title, field_name, old, new, op))
+
+    def cells(
+        self, kind: str, fields: Mapping[str, str], title: str, *, ask: bool
+    ) -> Iterator[tuple[str, tuple[str, str]]]:
+        """The target and, for each, the cell and the description in it."""
+        for i in range(1, 6):
+            cell = fields.get(f"related {kind} {i}", "")
+            if cell:
+                ref = parse_reference(cell)
+                target = self.names.get((kind, ref.name))
+                if target is not None:
+                    yield target, (cell, ref.description or "")
+                elif ask:
+                    why = f"no {kind} has this name"
+                    self.ask(title, f"related {kind}", "", cell, why)
+
+
+def _texts(kind: NoteType) -> list[tuple[str, str]]:
+    columns = {**OWN_COLUMNS[kind], **_COMMON}
+    return [(c, attr) for c, attr in columns.items() if attr != "picture"]
