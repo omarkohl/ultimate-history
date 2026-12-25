@@ -12,41 +12,14 @@ const Rights = () => (
   </>
 );
 
-interface FooterProps {
-  onOpen: () => void;
+interface Props {
+  onClose: () => void;
   /** Null where the site has no feedback. */
   onFeedback: (() => void) | null;
   onPrivacy: (() => void) | null;
 }
 
-export function AboutFooter({ onOpen, onFeedback, onPrivacy }: FooterProps) {
-  return (
-    <footer aria-label="About">
-      <p>
-        <button type="button" onClick={onOpen}>
-          What is this site?
-        </button>{" "}
-        {onFeedback && (
-          <button type="button" onClick={onFeedback}>
-            Feedback
-          </button>
-        )}{" "}
-        {onPrivacy && (
-          <button type="button" onClick={onPrivacy}>
-            Privacy
-          </button>
-        )}{" "}
-        <Rights />
-      </p>
-    </footer>
-  );
-}
-
-export function AboutDialog({
-  onClose,
-  onFeedback,
-  onPrivacy,
-}: Omit<FooterProps, "onOpen"> & { onClose: () => void }) {
+export function AboutDialog({ onClose, onFeedback, onPrivacy }: Props) {
   const dialog = useDialogFocus();
   return (
     <div

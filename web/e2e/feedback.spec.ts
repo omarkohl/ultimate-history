@@ -23,7 +23,7 @@ test("a visitor reports a mistake and an editor reads and closes it", async ({
   await form.getByRole("button", { name: "Send" }).click();
   await expect(form).toContainText("Thank you!");
   await form.getByRole("button", { name: "Close" }).click();
-  await expect(page.getByRole("button", { name: /^Feedback/ })).toHaveCount(1);
+  await expect(page.getByRole("button", { name: /^Feedback/ })).toHaveCount(0);
 
   const signedIn = await browser.newContext();
   await signedIn.addCookies([
@@ -53,8 +53,9 @@ test("a visitor reports a mistake and an editor reads and closes it", async ({
 
 test("the privacy notice names the operator", async ({ page }) => {
   await page.goto(URL);
+  await page.getByRole("button", { name: "About", exact: true }).click();
   await page
-    .getByRole("contentinfo", { name: "About" })
+    .getByRole("dialog", { name: "About Ultimate History" })
     .getByRole("button", { name: "Privacy" })
     .click();
   const notice = page.getByRole("dialog", { name: "Privacy" });

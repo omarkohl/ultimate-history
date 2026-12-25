@@ -361,6 +361,8 @@ Layout: list (left) · detail/editor (center) · 1-hop neighborhood graph (right
 On a phone these are three screens, one at a time, and every action has a button: no keys, no hover.
 An upright tablet (from 700 px) shows the list next to the note or the graph.
 The card on the timeline can shrink to one line there, which also hides the zoom buttons (two fingers zoom).
+The status line of the editors is the end of the list there: a page that scrolls below a list that scrolls got
+stuck halfway.
 Help that is not needed all the time is behind a small "?" (`Hint.tsx`): hover, click or `Enter`.
 URLs: `#/note/<id>` and `#/timeline/<id>`, so browser back/forward work and both views have the same
 selected note.
@@ -391,8 +393,9 @@ v1 features:
   The description of the current picture (alt text) is a field like the others. The editor reminds the user to fill `source & license`.
 - Neighborhood graph: click a node to navigate. The side panels are resizable and can be closed.
 - Action: Sync. A notice shows the result, file errors stay below the header.
-- Footer (last sync; for visitors license and source code): below the screen, the page scrolls to it. Visitors
-  also open "About" in the header.
+- "About" in the header (on a phone: in the menu) has all about the site: what it is, license, source code,
+  feedback and privacy. There is no footer for it, because everything below a scrolling list is hard to reach.
+- Status line for editors (last sync): below the screen, the page scrolls to it.
 - Errors are shown where they are caused (field, relation row, tags, picture, Sync button), never only at the
   top or bottom of the page, and scroll into view.
 

@@ -7,7 +7,7 @@ import {
   type CSSProperties,
 } from "react";
 import { useStore } from "zustand";
-import { AboutDialog, AboutFooter } from "./About";
+import { AboutDialog } from "./About";
 import { AnkiErrors } from "./AnkiActions";
 import { DraftDialog } from "./DraftDialog";
 import { FeedbackForm } from "./FeedbackForm";
@@ -494,6 +494,7 @@ export function App() {
               {!closed.includes("list") && (
                 <NoteList notes={visible} currentId={routeId} />
               )}
+              {phone && canPublish && <StatusBar />}
             </section>
             {closed.includes("list") ? (
               <div />
@@ -624,14 +625,7 @@ export function App() {
           />
         )}
       </div>
-      {canPublish && <StatusBar />}
-      {visiting && (
-        <AboutFooter
-          onOpen={openAbout}
-          onFeedback={open("feedback")}
-          onPrivacy={open("privacy")}
-        />
-      )}
+      {!phone && canPublish && <StatusBar />}
     </>
   );
 }

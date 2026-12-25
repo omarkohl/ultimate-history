@@ -81,11 +81,11 @@ test("a visitor finds the source code and the license of the content", async ({
   page,
 }) => {
   await page.goto(process.env.E2E_HOSTED_URL ?? "");
-  const about = page.getByRole("contentinfo", { name: "About" });
-  await expect(about.getByRole("link", { name: "GitHub" })).toHaveAttribute(
-    "href",
-    "https://github.com/omarkohl/ultimate-history",
-  );
+  await page.getByRole("button", { name: "About", exact: true }).click();
+  const about = page.getByRole("dialog", { name: "About Ultimate History" });
+  await expect(
+    about.getByRole("link", { name: "GitHub", exact: true }),
+  ).toHaveAttribute("href", "https://github.com/omarkohl/ultimate-history");
   await expect(
     about.getByRole("link", { name: "CC BY-SA 4.0" }),
   ).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/4.0/");
@@ -96,7 +96,7 @@ test("a visitor from a random link can read what the site is", async ({
   page,
 }) => {
   await page.goto(process.env.E2E_HOSTED_URL ?? "");
-  const open = page.getByRole("button", { name: "What is this site?" });
+  const open = page.getByRole("button", { name: "About", exact: true });
   await open.click();
   const dialog = page.getByRole("dialog", { name: "About Ultimate History" });
   await expect(dialog).toContainText("Anki");
@@ -119,25 +119,19 @@ test("a visitor from a random link can read what the site is", async ({
   await expect(dialog).toHaveCount(0);
 });
 
-test("the footer is below the content and takes no space from it", async ({
+test("nothing is below the screen, a phone has About in the menu", async ({
   page,
 }) => {
   await page.goto(process.env.E2E_HOSTED_URL ?? "");
-  const about = page.getByRole("contentinfo", { name: "About" });
-  for (const width of [1280, 390]) {
-    await page.setViewportSize({ width, height: 800 });
-    await expect(page.getByRole("region", { name: "Timeline" })).toBeVisible();
-    await expect(about).not.toBeInViewport();
-    await page.mouse.move(width / 2, 500);
-    await expect(async () => {
-      await page.mouse.wheel(0, 20000);
-      await expect(about).toBeInViewport({ ratio: 0.9, timeout: 500 });
-    }).toPass();
-    await page.evaluate(() => {
-      window.scrollTo(0, 0);
-    });
-  }
+  const below = () =>
+    page.evaluate(
+      () => document.documentElement.scrollHeight - window.innerHeight,
+    );
+  await expect(page.getByRole("region", { name: "Timeline" })).toBeVisible();
+  expect(await below()).toBe(0);
+  await page.setViewportSize({ width: 390, height: 800 });
   await page.getByRole("button", { name: "Menu" }).click();
+  expect(await below()).toBe(0);
   await page.getByRole("button", { name: "About", exact: true }).click();
   await expect(
     page.getByRole("dialog", { name: "About Ultimate History" }),

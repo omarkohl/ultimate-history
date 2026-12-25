@@ -2296,6 +2296,10 @@ main > .timeline {
     height: 3rem;
     padding-inline: var(--space-3);
   }
+  footer {
+    padding: var(--space-3);
+    text-align: center;
+  }
   .note-list .list-group {
     top: 3rem;
   }

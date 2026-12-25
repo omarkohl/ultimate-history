@@ -124,7 +124,7 @@ export function Header({
           {onDraft && <DraftButton onOpen={onDraft} />}
           {onInbox && <InboxButton onOpen={onInbox} />}
           {session?.hosted && <Account session={session} />}
-          {visiting && (
+          {session?.hosted && (
             <button type="button" className="about-button" onClick={onAbout}>
               About
             </button>
@@ -167,7 +167,7 @@ function PhoneMenu({
           {onInbox && <InboxButton onOpen={onInbox} />}
           {allowed("sync") && <AnkiActions />}
           {account && <Account session={session} />}
-          {!session.can_edit && (
+          {session.hosted && (
             <button type="button" onClick={onAbout}>
               About
             </button>

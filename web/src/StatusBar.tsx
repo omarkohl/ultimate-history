@@ -6,10 +6,12 @@ import { snapshotStore } from "./lib/store";
 
 const PUBLISH_CHECK_MS = 5000;
 
-export function StatusBar() {
+/** Always on the page, so it also keeps the status fresh. */
+export function StatusProblems() {
   const revision = useStore(snapshotStore, (s) => s.snapshot?.revision);
   const status = useStore(statusStore, (s) => s.status);
   const running = useStore(statusStore, (s) => s.running);
+  const readFailure = useStore(statusStore, (s) => s.readFailure);
 
   useEffect(() => {
     void statusStore.getState().refresh();
@@ -29,17 +31,6 @@ export function StatusBar() {
   }, [publishing]);
 
   return (
-    <footer aria-label="Status">
-      <p role="status">{summarize(status, running)}</p>
-    </footer>
-  );
-}
-
-/** Not in the footer: nobody would see them there. */
-export function StatusProblems() {
-  const status = useStore(statusStore, (s) => s.status);
-  const readFailure = useStore(statusStore, (s) => s.readFailure);
-  return (
     <>
       {readFailure !== null && <p role="alert">{readFailure}</p>}
       {status?.merge_failed === true && (
@@ -52,5 +43,15 @@ export function StatusProblems() {
         </div>
       )}
     </>
+  );
+}
+
+export function StatusBar() {
+  const status = useStore(statusStore, (s) => s.status);
+  const running = useStore(statusStore, (s) => s.running);
+  return (
+    <footer aria-label="Status">
+      <p role="status">{summarize(status, running)}</p>
+    </footer>
   );
 }
