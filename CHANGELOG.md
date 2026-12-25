@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-25
+
 **A normal import does not update the notes of 0.4.0, because the note types have new fields.** Follow the
 [steps for this update](https://github.com/omarkohl/ultimate-history/blob/main/docs/installation.md#update-from-040-to-050-one-time-only),
 one time only. You keep your learning progress.
@@ -23,7 +25,10 @@ one time only. You keep your learning progress.
 - Modern East Asia: Meiji Restoration, Xinhai Revolution, Emperor Meiji, Sun Yat-sen
 - Roman Republic: Hannibal, Scipio Africanus, Second Punic War, Third Punic War, Spartacus, Third Servile War, Julius Caesar, Pompey, Cicero, Mark Antony, Cleopatra, Gallic Wars, Caesar's Civil War, Assassination of Julius Caesar, Battle of Actium
 - Roman Empire: Augustus, Battle of the Teutoburg Forest, Tiberius, Jesus of Nazareth, Claudius, Nero, Seneca the Younger, Great Fire of Rome, First Jewish–Roman War, Vespasian, Eruption of Mount Vesuvius, Trajan, Hadrian, Septimius Severus, Crisis of the Third Century, Diocletian, Constantine the Great, Battle of the Milvian Bridge, Edict of Milan, First Council of Nicaea, Theodosius I, Augustine of Hippo, Sack of Rome by the Visigoths, Fall of the Western Roman Empire
-- 17th century: Henry IV of France, Edict of Nantes, Louis XIII, Cardinal Mazarin, Ferdinand II, Albrecht von Wallenstein, Battle of Lützen, John III Sobieski, William Shakespeare, James VI and I, Gunpowder Plot, Voyage of the Mayflower, Charles I of England, Thomas Hobbes, Stuart Restoration, Charles II of England, Great Fire of London, James II of England
+- Thirty Years' War and Louis XIV: Second Defenestration of Prague, Thirty Years' War, Gustavus Adolphus, Cardinal Richelieu, Peace of Westphalia, Louis XIV, Revocation of the Edict of Nantes, Battle of Vienna
+- England in the 17th century: English Civil War, Execution of Charles I, Oliver Cromwell, Glorious Revolution, William III of Orange, John Locke
+- Scientific Revolution: Johannes Kepler, Galileo Galilei, Trial of Galileo, René Descartes, Isaac Newton, Publication of Newton's Principia
+- More of the 17th century: Henry IV of France, Edict of Nantes, Louis XIII, Cardinal Mazarin, Ferdinand II (Holy Roman Emperor), Albrecht von Wallenstein, Battle of Lützen, John III Sobieski, William Shakespeare, James VI and I, Gunpowder Plot, Voyage of the Mayflower, Charles I of England, Thomas Hobbes, Stuart Restoration, Charles II of England, Great Fire of London, James II of England
 - Around 1700: Gottfried Wilhelm Leibniz, Peter the Great, Great Northern War, War of the Spanish Succession, Johann Sebastian Bach, Maria Theresa
 - Japan: Battle of Sekigahara, Tokugawa Ieyasu
 - 11 questions and 9 cloze cards that connect existing notes: causes, sequences and differences, from the first hominins to World War II
@@ -31,7 +36,7 @@ one time only. You keep your learning progress.
 - 28 periods of history and prehistory, from the Hadean to the Cold War (Pax Romana, Victorian Era, Age of Enlightenment and Classical period (music) were events before), with cards for their dates and meaning, one important person, one important event, and one period before, after or around them (new note type)
 - Pictures for 144 events and 27 periods, with a description, the source and the license
 - Persons, events and questions can relate to periods; the backs of the person and event cards show them (new fields `Related Period 1` to `5`)
-- All note types have a new field `ID`, so that a later version can link from a card to its note in the web app
+- The back of each card has a link to its note on [app.ultimatehistory.org](https://app.ultimatehistory.org), where you can see all its relations and correct it (new field `ID` in all note types)
 
 ### Changed
 - Each relation is important or not; the important ones are on the cards
@@ -118,7 +123,8 @@ one time only. You keep your learning progress.
 ### Added
 - Initial release
 
-[Unreleased]: https://github.com/omarkohl/ultimate-history/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/omarkohl/ultimate-history/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/omarkohl/ultimate-history/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/omarkohl/ultimate-history/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/omarkohl/ultimate-history/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/omarkohl/ultimate-history/compare/v0.2.0...v0.2.1

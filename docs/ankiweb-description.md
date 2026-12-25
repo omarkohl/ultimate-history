@@ -20,14 +20,15 @@ New users can ignore this. 0.5.0 has new fields, so a normal import does not upd
 
 You keep your learning progress. The import overwrites your own changes, also in the personal fields; [CrowdAnki](https://github.com/omarkohl/ultimate-history/blob/main/docs/installation.md) can keep them. If you already did a normal import, do these steps now; they repair the deck.
 
-## What's New in 0.4.0
+## What's New in 0.5.0
 
-This release adds **early 20th century content**, focusing on World War I and the Russian Revolution:
-- **WWI**: 8 major battles/events and 14 key leaders from all major powers
-- **Russian Revolution**: events from 1905 through the Civil War, including Lenin, Trotsky, and the Romanovs
-- **Ancient Rome**: Marcus Aurelius and the Antonine period (11 new entities)
-- **Classical music**: Mozart and Schubert
-- **Pre-WWI diplomacy**: the alliance system and crises that led to war
+The deck grows from 211 to 400 notes:
+- **New topics**: the Roman Republic and Empire, the 17th and 18th centuries, modern East Asia, the years between the wars, and World War II
+- **Periods**: 28 periods of history and prehistory, from the Hadean to the Cold War, with their own cards
+- **Connections**: more relations between persons, events and periods, and new questions about causes and differences
+- **Pictures** for almost all events and periods
+- **Exact dates** for 200 persons and events, and many corrected facts
+- **A link on each card** to its note on [app.ultimatehistory.org](https://app.ultimatehistory.org), where you can see all its relations and correct it
 
 See the [changelog](https://github.com/omarkohl/ultimate-history/blob/main/CHANGELOG.md) for full details.
 
@@ -46,4 +47,4 @@ Check the [learning recommendations](https://github.com/omarkohl/ultimate-histor
 
 [View all screenshots](https://github.com/omarkohl/ultimate-history/blob/main/docs/screenshots.md)
 
-**Version: 0.4.0** (see the [changelog](https://github.com/omarkohl/ultimate-history/blob/main/CHANGELOG.md) for all changes)
+**Version: 0.5.0** (see the [changelog](https://github.com/omarkohl/ultimate-history/blob/main/CHANGELOG.md) for all changes)
