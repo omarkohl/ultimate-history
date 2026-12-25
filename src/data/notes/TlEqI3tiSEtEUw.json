@@ -1,0 +1,43 @@
+{
+  "type": "person",
+  "name": "Georgy Zhukov",
+  "known_for": "Most famous Soviet marshal of World War II, who defended Moscow and conquered Berlin",
+  "date_start": "1 December 1896",
+  "date_end": "18 June 1974",
+  "picture": "uh_georgy-zhukov.jpg",
+  "picture_alt": "Black-and-white photograph of Zhukov in a uniform covered with medals",
+  "notes": "Born to a poor peasant family. He accepted the German surrender in Berlin in May 1945. Stalin moved him to minor commands after the war because of his popularity; from 1955 to 1957 he was Minister of Defense. Born 19 November 1896 in the Old Style calendar. Russian: [ˈʐukəf]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%D0%B9_%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%D0%BE%D0%B2%D0%B8%D1%87_%D0%96%D1%83%D0%BA%D0%BE%D0%B2_%D0%B2_%D0%B2%D0%BE%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9_%D1%84%D0%BE%D1%80%D0%BC%D0%B5_(cropped).jpg\">Wikimedia Commons</a> by Mil.ru (<a href=\"https://creativecommons.org/licenses/by/4.0\">CC BY 4.0</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war in which he won some of the most important Soviet victories",
+      "important": true
+    },
+    {
+      "target": "RWVSKktnanQ4JA",
+      "description": "invasion that began when he was Chief of the General Staff and whose advance he stopped in front of Moscow",
+      "important": true
+    },
+    {
+      "target": "SmN2USVbLDF5Ng",
+      "description": "Western counterpart with whom he had a friendly relationship after the victory",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "dictator whom he served as deputy supreme commander and who later feared his popularity",
+      "important": true
+    },
+    {
+      "target": "YzIjO2VIWkY6Wg",
+      "description": "battle for which he helped to plan the counterattack that surrounded the German army",
+      "important": true
+    }
+  ]
+}

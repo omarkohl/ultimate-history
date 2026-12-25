@@ -1,0 +1,50 @@
+{
+  "type": "person",
+  "name": "Maria Theresa",
+  "known_for": "Only woman who ruled the Habsburg lands in her own right, and a reformer of army, taxes and schools",
+  "date_start": "13 May 1717",
+  "date_end": "29 November 1780",
+  "picture": "uh_maria-theresa.jpg",
+  "picture_alt": "Painting of Maria Theresa in a dress with lace and a red ermine cloak, beside her crowns",
+  "notes": "She had 16 children. Her father had asked the European powers to accept a daughter as heir (the Pragmatic Sanction), but several attacked her in 1740. In 1774 she introduced compulsory schooling. She was empress only through her husband, Francis I.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Kaiserin_Maria_Theresia_(HRR).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics",
+    "UH::Theme::Society",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "JUcodyleJn5PNw",
+      "description": "child prodigy who played for her at Schönbrunn in 1762",
+      "important": true
+    },
+    {
+      "target": "RHVmY3hdIXwlOw",
+      "description": "war whose Austrian candidate, the later Charles VI, was her father",
+      "important": true
+    },
+    {
+      "target": "Ri87UXFQLklxXw",
+      "description": "lifelong enemy who took the rich province of Silesia from her",
+      "important": true
+    },
+    {
+      "target": "SEFRL11QX2kwJA",
+      "description": "empress with whom she took part in the first partition of Poland, against her own conscience",
+      "important": true
+    },
+    {
+      "target": "T2wrK2MhdXY_Og",
+      "description": "youngest daughter, whom she married to the French heir and warned in letters about her way of life",
+      "important": true
+    },
+    {
+      "target": "cVRjVGZheV0hMQ",
+      "description": "war in which she tried in vain to win back Silesia",
+      "important": true
+    }
+  ]
+}

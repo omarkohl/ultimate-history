@@ -1,0 +1,45 @@
+{
+  "type": "person",
+  "name": "Joseph Haydn",
+  "known_for": "Classical composer; 'Father of the Symphony'; developed classical forms and mentored Beethoven",
+  "date_start": "31 March 1732",
+  "date_end": "31 May 1809",
+  "picture": "uh_joseph-haydn.jpg",
+  "picture_alt": "painted portrait",
+  "notes": "Composed over 100 symphonies and established the classical symphony and string quartet forms; served the Esterházy family for most of his career.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Joseph_Haydn#/media/File:Joseph_Haydn.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Culture"
+  ],
+  "relations": [
+    {
+      "target": "JUcodyleJn5PNw",
+      "description": "close friend whom Haydn called 'the greatest composer known to me' and dedicated string quartets to",
+      "important": true
+    },
+    {
+      "target": "ZXBMNltBQUl2aw",
+      "description": "student whom Haydn taught during Beethoven's early years in Vienna",
+      "important": true
+    },
+    {
+      "target": "ZjVzNG1laTp4eQ",
+      "description": "artistic era Haydn defined through his symphonies, string quartets, and other compositions",
+      "important": true
+    },
+    {
+      "target": "cCplLy1FeTBbeA",
+      "description": "intellectual movement that shaped the cultural climate in which Haydn composed",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "eksxRCk0Siw5JA",
+      "description": "literary contemporary who shared Haydn's role in shaping European cultural life",
+      "important": true
+    }
+  ]
+}

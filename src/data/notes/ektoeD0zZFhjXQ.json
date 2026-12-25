@@ -1,0 +1,45 @@
+{
+  "type": "person",
+  "name": "Augustine of Hippo",
+  "known_for": "Christian bishop in North Africa whose Confessions and City of God shaped Western theology and philosophy",
+  "date_start": "13 November 354",
+  "date_end": "28 August 430",
+  "picture": "uh_augustine-of-hippo.jpg",
+  "picture_alt": "Painting of Augustine as a bishop at his desk, with a burning heart in his hand and light from the word truth",
+  "notes": "Born in Thagaste in present-day Algeria. He was converted in Milan under the influence of Bishop Ambrose and his mother Monica. He died while the Vandals besieged his city, Hippo.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Saint_Augustine_by_Philippe_de_Champaigne.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::4th_Century",
+    "UH::Period::5th_Century",
+    "UH::Region::Africa::North",
+    "UH::Theme::Culture",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "RH1DWG8yZS5Naw",
+      "description": "founder of the faith to which he converted at the age of 31",
+      "important": true
+    },
+    {
+      "target": "RiNqTjk0QTY8cg",
+      "description": "emperor whom he praised in the City of God",
+      "important": true
+    },
+    {
+      "target": "c0w7KFtnPXV-cQ",
+      "description": "philosopher whose \"I think, therefore I am\" resembles his own argument \"if I am mistaken, I am\"",
+      "important": true
+    },
+    {
+      "target": "d0J0QV1bOmE1Vg",
+      "description": "author whose lost dialogue Hortensius woke his love of philosophy at the age of 19",
+      "important": true
+    },
+    {
+      "target": "dUR4PHhYb2xMWw",
+      "description": "shock to which he answered with his main work, The City of God",
+      "important": true
+    }
+  ]
+}

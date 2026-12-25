@@ -1,0 +1,85 @@
+{
+  "type": "person",
+  "name": "Nicholas II of Russia",
+  "known_for": "Last tsar of Russia; reign ended with abdication during Russian Revolution; executed by Bolsheviks.",
+  "date_start": "18 May 1868",
+  "date_end": "17 July 1918",
+  "picture": "uh_nicholas-ii-of-russia.jpg",
+  "picture_alt": "Nicholas is pale-eyed, bearded, of slim build and wearing a uniform and medals.",
+  "notes": "Became tsar in 1894 and was crowned in 1896. Resisted political reform despite growing pressure, leading to the 1905 Revolution. Reluctantly granted the October Manifesto establishing a parliament (Duma) but continued autocratic rule. Russia's catastrophic losses in World War I led to the February Revolution (1917). Abdicated in March 1917; executed with his family by Bolsheviks in July 1918. Born 6 May 1868 in the Old Style calendar.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Nicholas_II_of_Russia#/media/File:Mikola_II_(cropped)-2.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "KTl0OCRefSFQMQ",
+      "description": "leader of the Provisional Government that followed Nicholas's abdication"
+    },
+    {
+      "target": "NUNZOXBsJHJ5dQ",
+      "description": "agreement signed by Russia under his reign, which aligned it with France and Britain"
+    },
+    {
+      "target": "NzBnWWZsPGtdWA",
+      "description": "married in 1894; her influence and reliance on Rasputin increasingly isolated him from reality and competent counsel",
+      "important": true
+    },
+    {
+      "target": "Q2JhTkI_US9gIQ",
+      "description": "maternal grandfather, whose daughter Dagmar (Maria Feodorovna) married Alexander III"
+    },
+    {
+      "target": "Tj0hR0tVbGNqKg",
+      "description": "father whose sudden death in 1894 left Nicholas unprepared for the throne",
+      "important": true
+    },
+    {
+      "target": "V3ZLOHNEKkVrTw",
+      "description": "war with Japan that followed the failure of negotiations, which historians attribute to Nicholas",
+      "important": true
+    },
+    {
+      "target": "XXV-KWwwfTcwKA",
+      "description": "mystic whose influence over Alexandra and government appointments weakened Nicholas's authority",
+      "important": true
+    },
+    {
+      "target": "YihRV1N9MEwtPw",
+      "description": "event that drew Russia into World War I, which precipitated the collapse of Nicholas's regime",
+      "important": true
+    },
+    {
+      "target": "ZUdPXmFDUCkoeQ",
+      "description": "fellow royal whose assassination triggered World War I and ultimately destabilized Nicholas's regime",
+      "important": true
+    },
+    {
+      "target": "cXE0JDNWKHlEVA",
+      "description": "overthrown and forced to abdicate on March 15, 1917, ending the 300-year Romanov dynasty after massive protests and military mutinies",
+      "important": true
+    },
+    {
+      "target": "dTZ4TX5KQHApNA",
+      "description": "alliance that committed Russia to support France militarily and drew it into WWI in 1914",
+      "important": true
+    },
+    {
+      "target": "dTtxZ0E0Ql5qOQ",
+      "description": "emperor who visited him after an attack in Japan in 1891 and whose country defeated Russia in 1905"
+    },
+    {
+      "target": "dmlRTnRxPFVYXg",
+      "description": "conservative tutor and advisor who shaped Nicholas's autocratic worldview",
+      "important": true
+    },
+    {
+      "target": "eF17eE1iPl54ZQ",
+      "description": "executed along with his wife Alexandra, five children, and four servants on July 17, 1918, by Bolsheviks at Yekaterinburg",
+      "important": true
+    }
+  ]
+}

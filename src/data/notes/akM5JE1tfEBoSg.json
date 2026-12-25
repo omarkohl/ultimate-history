@@ -1,0 +1,44 @@
+{
+  "type": "person",
+  "name": "Chiang Kai-shek",
+  "known_for": "Leader of Nationalist China in the war against Japan, who lost the civil war to the Communists and withdrew to Taiwan",
+  "date_start": "31 October 1887",
+  "date_end": "5 April 1975",
+  "picture": "uh_chiang-kai-shek.png",
+  "picture_alt": "Black-and-white photograph of a smiling, bald Chiang with a mustache, in a high-collared tunic",
+  "notes": "In the Xi'an Incident of December 1936 his own generals kidnapped him to make him form a common front with the Communists against Japan. He ruled Taiwan until his death. In Mandarin his name is Jiang Jieshi.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:%E8%94%A3%E4%B8%AD%E6%AD%A3%E7%B8%BD%E7%B5%B1%E7%8E%89%E7%85%A7.png\">Wikimedia Commons</a> by Office of the President, Republic of China (Taiwan) (Attribution)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QjdXQF4-RypsMw",
+      "description": "war in which he led China but lost much of the strength that he later needed against the Communists",
+      "important": true
+    },
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war in which China was one of the main Allies under his leadership",
+      "important": true
+    },
+    {
+      "target": "TlhaNihDQV4hRQ",
+      "description": "founder of the party, whose successor he became",
+      "important": true
+    },
+    {
+      "target": "Z21daUE9OCkzag",
+      "description": "revolution for which he returned from his military training in Japan",
+      "important": true
+    },
+    {
+      "target": "cn4hNzRhRCxUeQ",
+      "description": "invasion that he did not resist with force, because he wanted to defeat the Communists first",
+      "important": true
+    }
+  ]
+}

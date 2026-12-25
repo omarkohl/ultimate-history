@@ -1,0 +1,44 @@
+{
+  "type": "person",
+  "name": "Isaac Newton",
+  "known_for": "English physicist and mathematician who formulated the laws of motion and universal gravitation in the Principia (1687)",
+  "date_start": "4 January 1643",
+  "date_end": "31 March 1727",
+  "picture": "uh_isaac-newton.jpg",
+  "picture_alt": "Portrait of Isaac Newton in his late forties with long grey hair, in a dark brown robe",
+  "notes": "Born 25 December 1642 in the Julian calendar then used in England, which is 4 January 1643 in the Gregorian calendar. Died 20 March in the Julian calendar.",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Isaac_Newton#/media/File:Portrait_of_Sir_Isaac_Newton,_1689_(brightened).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "RkNIZSEseCYyZQ",
+      "description": "extended Galileo's study of falling bodies and motion into the general laws of motion and gravitation",
+      "important": true
+    },
+    {
+      "target": "ZTZYQSlmbD40UA",
+      "description": "writer who spread Newton's physics in France and helped to make the story of the falling apple known",
+      "important": true
+    },
+    {
+      "target": "Zll2azJqNmdIMg",
+      "description": "rival who published first, but whom he accused of theft; today both are regarded as independent inventors",
+      "important": true
+    },
+    {
+      "target": "cCRwU3VBW3I1Uw",
+      "description": "was the author of the Principia",
+      "important": true
+    },
+    {
+      "target": "cTtkY0s9cSxLSw",
+      "description": "showed that Kepler's laws of planetary motion follow from his law of universal gravitation",
+      "important": true
+    }
+  ]
+}

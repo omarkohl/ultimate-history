@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "Konstantin Pobedonostsev",
+  "known_for": "Russian conservative statesman; tutor and advisor to Alexander III and Nicholas II; advocate of autocracy and Orthodoxy.",
+  "date_start": "1827",
+  "date_end": "23 March 1907",
+  "picture": "uh_konstantin-pobedonostsev.jpg",
+  "notes": "Served as Chief Procurator of the Holy Synod (1880–1905), making him effectively head of the Russian Orthodox Church. Fiercely opposed constitutional reforms, parliamentarism, and liberal ideas. His philosophy of autocracy, Orthodoxy, and nationality shaped Russian policy for decades. Viewed democracy as 'the great lie of our time.' Russian: [kənstɐnʲˈtʲin pəbʲɪdɐˈnostsɨf]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Konstantin_Pobedonostsev#/media/File:KPPobedonostsev.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "SV5RIUQhNzdLSg",
+      "description": "tsar whom Pobedonostsev tutored from childhood and advised during early reign",
+      "important": true
+    },
+    {
+      "target": "Tj0hR0tVbGNqKg",
+      "description": "tsar whom Pobedonostsev tutored and influenced toward reactionary policies",
+      "important": true
+    },
+    {
+      "target": "bn1dbUE-VjxvIQ",
+      "description": "tsar whose assassination reinforced Pobedonostsev's belief in strong autocratic rule",
+      "important": true
+    },
+    {
+      "target": "ejttfj0uYyozaQ",
+      "description": "event that elevated Pobedonostsev's influence and marked a turn toward reaction",
+      "important": true
+    }
+  ]
+}

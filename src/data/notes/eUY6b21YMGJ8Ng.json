@@ -1,0 +1,76 @@
+{
+  "type": "period",
+  "name": "Classical antiquity",
+  "summary": "Age of the ancient Greek and Roman world around the Mediterranean Sea",
+  "date_start": "c. 800 BCE",
+  "date_end": "c. 500",
+  "picture": "uh_classical-antiquity.jpg",
+  "picture_alt": "Photograph of the Parthenon in Athens",
+  "notes": "From the 8th century BCE to the 5th century.",
+  "source_license": "https://en.wikipedia.org/wiki/Classical_antiquity<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg\">Wikimedia Commons</a> by Steve Swayne (<a href=\"https://creativecommons.org/licenses/by/2.0\">CC BY 2.0</a>)",
+  "tags": [
+    "UH::Region::Europe"
+  ],
+  "relations": [
+    {
+      "target": "QTxNWXBacGJMYA",
+      "description": "last part of it, in which emperors ruled the Mediterranean world",
+      "important": true
+    },
+    {
+      "target": "TUd1Nz45YzRAWA",
+      "description": "Often taken as its end",
+      "important": true
+    },
+    {
+      "target": "TXszaWB3IVZ0aw",
+      "description": "last active ruler of the Ptolemaic kingdom of Egypt",
+      "important": true
+    },
+    {
+      "target": "Ty9kajNMWk1EJQ",
+      "description": "came after it in Europe, when the Western Roman Empire had fallen",
+      "important": true
+    },
+    {
+      "target": "YmVDIWZpVzhBTw",
+      "description": "age in the Near East that overlaps with its beginning",
+      "important": true
+    },
+    {
+      "target": "ZTdKI3oxOT5xZg",
+      "description": "general who conquered Gaul and became dictator of Rome",
+      "important": true
+    },
+    {
+      "target": "ZTg2PUhhSHE_eA",
+      "description": "victory over Antony and Cleopatra that made Octavian ruler of the Roman world",
+      "important": true
+    },
+    {
+      "target": "a2Z7fS5sKHBqfQ",
+      "description": "part of it, in which Rome became the strongest power of the Mediterranean",
+      "important": true
+    },
+    {
+      "target": "c0VSWGFPZDt-cg",
+      "description": "first Roman emperor",
+      "important": true
+    },
+    {
+      "target": "d0J0QV1bOmE1Vg",
+      "description": "statesman whose speeches became the model of Latin prose",
+      "important": true
+    },
+    {
+      "target": "dyRRLiR4cm5Qeg",
+      "description": "general of Carthage who led an army with elephants over the Alps against Rome",
+      "important": true
+    },
+    {
+      "target": "eXk-TT5gbi5pcw",
+      "description": "war in which Rome defeated Carthage, its great rival in the western Mediterranean",
+      "important": true
+    }
+  ]
+}

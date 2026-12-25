@@ -1,0 +1,32 @@
+{
+  "type": "person",
+  "name": "Stephen A. Douglas",
+  "known_for": "American politician; advocate of popular sovereignty; Lincoln's rival in 1858 debates and 1860 presidential election.",
+  "date_start": "23 April 1813",
+  "date_end": "3 June 1861",
+  "picture": "uh_stephen-a-douglas.png",
+  "notes": "Senator from Illinois; architect of the Kansas-Nebraska Act (1854) which allowed territories to decide on slavery through popular sovereignty. Despite opposing Lincoln, he urged loyalty to the Union after war began and campaigned for Lincoln's war policies until his sudden death in June 1861.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Stephen_A._Douglas#/media/File:Stephen_A_Douglas_-_headshot.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "S3I9QVBfZGp1UA",
+      "description": "political rival who debated Douglas in 1858 and defeated him in the 1860 presidential election",
+      "important": true
+    },
+    {
+      "target": "aEJXYjBjPSlqaQ",
+      "description": "Senate colleague; their disagreements over slavery expansion reflected the deepening sectional crisis",
+      "important": true
+    },
+    {
+      "target": "dUQpM1ooXWc0",
+      "description": "conflict precipitated by tensions Douglas tried to manage through popular sovereignty; he supported Lincoln after Fort Sumter but died less than two months into the war",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "cloze",
+  "text": "The Tokugawa shoguns ruled Japan from the years after the Battle of {{c1::Sekigahara}} (1600) until the {{c2::Meiji Restoration}} (1868).",
+  "notes": "This time is the Edo period, named after the seat of the shoguns, now Tokyo.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Edo_period\">Edo period</a>",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RSFoR3hvd0lJRw",
+      "important": true
+    },
+    {
+      "target": "bWJkdF0qbE5YeQ",
+      "important": true
+    },
+    {
+      "target": "bXkja1E3eFhlbg",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "period",
+  "name": "Early Middle Ages",
+  "summary": "First centuries after the fall of the Western Roman Empire: few people, small towns and new kingdoms in western Europe",
+  "date_start": "c. 500",
+  "date_end": "c. 1000",
+  "picture": "uh_early-middle-ages.jpg",
+  "picture_alt": "Golden book cover with gems of the Codex Aureus of St. Emmeram",
+  "source_license": "https://en.wikipedia.org/wiki/Early_Middle_Ages<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Codex_Aureus_Sankt_Emmeram.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Europe"
+  ],
+  "relations": [
+    {
+      "target": "TUd1Nz45YzRAWA",
+      "description": "Often taken as its start",
+      "important": true
+    },
+    {
+      "target": "czJHblMrbH1UPA",
+      "description": "came after it, when the population of Europe grew fast",
+      "important": true
+    },
+    {
+      "target": "eUY6b21YMGJ8Ng",
+      "description": "came before it, as the age of the Greek and Roman world",
+      "important": true
+    }
+  ]
+}

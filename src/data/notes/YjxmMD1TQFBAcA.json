@@ -1,0 +1,38 @@
+{
+  "type": "person",
+  "name": "Joseph Dalton Hooker",
+  "known_for": "British botanist and explorer; Darwin's closest friend and confidant; founder of geographical botany; director of Kew Gardens.",
+  "date_start": "30 June 1817",
+  "date_end": "10 December 1911",
+  "picture": "uh_joseph-dalton-hooker.jpg",
+  "notes": "Regarded as instrumental in the birth of modern botany. Co-authored <i>Genera Plantarum</i> (1862–1883), still one of the most important contributions to plant taxonomy. Director of Royal Botanic Gardens at Kew (1865–1885).",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Joseph_Dalton_Hooker#/media/File:Joseph_Dalton_Hooker_NLM3.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "R0orREI5OHUjKw",
+      "description": "closest friend who confided his theory of evolution to Hooker fifteen years before publication; exchanged 1,400 letters over forty years",
+      "important": true
+    },
+    {
+      "target": "TGxlaVc3OS9YVQ",
+      "description": "close friend and fellow defender of Darwin's theory; member of the X-Club together",
+      "important": true
+    },
+    {
+      "target": "a0Zac1NCfTlVMQ",
+      "description": "co-discoverer of natural selection whose papers Hooker jointly presented with Darwin to the Linnean Society in 1858",
+      "important": true
+    },
+    {
+      "target": "bUE_OX41Z15gag",
+      "description": "Darwin's groundbreaking work which Hooker was first to publicly support in <i>Flora Tasmaniae</i>",
+      "important": true
+    }
+  ]
+}

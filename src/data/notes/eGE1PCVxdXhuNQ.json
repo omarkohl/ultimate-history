@@ -1,0 +1,31 @@
+{
+  "type": "person",
+  "name": "Lucy",
+  "known_for": "Famous Australopithecus afarensis fossil; demonstrated bipedalism in early hominins",
+  "date_start": "c. 3,200,000 BCE",
+  "picture": "uh_lucy.jpg",
+  "notes": "Australopithecus afarensis. Found in Hadar, eastern Ethiopia. As an adult, she stood about 1m tall and weighed just under 30kg. She regularly walked on two legs. Modern humans are not direct descendants of Lucy.<br><br>Also known as Dinkʼinesh. Named after 'Lucy in the Sky with Diamonds', which was playing on the camp radio when she was discovered.",
+  "source_license": "An African History of Africa by Zeinab Badawi (Penguin Random House UK, 2025)<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Lucy_(Australopithecus)#/media/File:Reconstruction_of_the_fossil_skeleton_of_%22Lucy%22_the_Australopithecus_afarensis.jpg\">Wikipedia</a> (Creative Commons Attribution-Share Alike 2.0 Generic)",
+  "tags": [
+    "UH::Period::Prehistory",
+    "UH::Region::Africa::East",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "ZjxaYWUjcWFzQQ",
+      "description": "earlier hominin in human evolutionary timeline",
+      "important": true
+    },
+    {
+      "target": "Zn1lLW87fTVgRw",
+      "description": "hominin of a related species, Australopithecus africanus, from southern Africa",
+      "important": true
+    },
+    {
+      "target": "ayN2O3otI0BMIQ",
+      "description": "later Australopithecus species",
+      "important": true
+    }
+  ]
+}

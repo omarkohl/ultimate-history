@@ -1,0 +1,40 @@
+{
+  "type": "event",
+  "name": "Second Moroccan Crisis",
+  "summary": "Crisis when Germany sent the gunboat Panther to Agadir; resolved with France gaining Morocco and Germany receiving Congo territory",
+  "date_start": "1 July 1911",
+  "date_end": "4 November 1911",
+  "picture": "uh_second-moroccan-crisis.jpg",
+  "picture_alt": "Photograph of the German gunboat Panther",
+  "notes": "In April 1911, France sent troops into Morocco, violating the 1906 Algeciras agreement. Germany responded by sending the gunboat SMS Panther to Agadir on July 1, 1911, ostensibly to protect German interests. The crisis sparked war fears; Britain made preparations for potential conflict. The convention of November 4, 1911, resolved the crisis: France gained a protectorate over Morocco while Germany received territory in the French Congo. The crisis further hardened the alliance system and increased the sense that a general European war was inevitable.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:SMS_Panther.gif\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Africa::Central",
+    "UH::Region::Africa::North",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "KkRhK31oPX5NSQ",
+      "description": "Anglo-French agreement that became stronger because Britain supported France in the crisis",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "war that came three years later, after the crisis had increased the estrangement between Britain and Germany",
+      "important": true
+    },
+    {
+      "target": "d2w-OW96XWdCRQ",
+      "description": "British Chancellor of the Exchequer whose Mansion House speech warned Germany during the crisis",
+      "important": true
+    },
+    {
+      "target": "fUFePlg8fUhyTw",
+      "description": "earlier crisis that humiliated Germany and made Wilhelm II determined not to back down again",
+      "important": true
+    }
+  ]
+}

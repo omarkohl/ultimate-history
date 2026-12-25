@@ -1,0 +1,52 @@
+{
+  "type": "event",
+  "name": "Assassination of Archduke Franz Ferdinand",
+  "summary": "Austro-Hungarian heir Franz Ferdinand and his wife Sophie assassinated in Sarajevo by Bosnian Serb student Gavrilo Princip; triggered July Crisis and outbreak of World War I.",
+  "date_start": "28 June 1914",
+  "picture": "uh_assassination-of-archduke-franz-ferdinand.jpg",
+  "picture_alt": "Newspaper drawing of Gavrilo Princip shooting at Franz Ferdinand and Sophie in their open car",
+  "notes": "Occurred June 28, 1914 in Sarajevo. Princip was 19-year-old member of Young Bosnia seeking to free Bosnia from Austrian rule. Chauffeur took wrong turn, stopped and reversed, giving Princip opportunity to shoot both Franz Ferdinand and Sophie at point-blank range. Set off July Crisis leading to World War I outbreak within one month. Princip sentenced to 20 years (too young for death penalty), died of tuberculosis in prison 1918.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:DC-1914-27-d-Sarajevo-cropped.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "the immediate trigger for WWI; Austria-Hungary used the assassination to issue an ultimatum to Serbia that led to war declarations",
+      "important": true
+    },
+    {
+      "target": "Rk1dS2xvXjl3WA",
+      "description": "carried out by the Bosnian Serb nationalist who shot Franz Ferdinand and Sophie at point-blank range in Sarajevo",
+      "important": true
+    },
+    {
+      "target": "SV5RIUQhNzdLSg",
+      "description": "tsar whose empire was drawn into World War I by the assassination, which led to the collapse of his regime",
+      "important": true
+    },
+    {
+      "target": "ZUdPXmFDUCkoeQ",
+      "description": "Archduke and heir presumptive to Austro-Hungarian throne, assassinated with his wife.",
+      "important": true
+    },
+    {
+      "target": "c1NQQUZeSW08bQ",
+      "description": "emperor whose empire was drawn into World War I by the assassination",
+      "important": true
+    },
+    {
+      "target": "cShYN2daXUMoJg",
+      "description": "triggered the diplomatic crisis when Austria-Hungary used the assassination to present an ultimatum to Serbia designed to be unacceptable",
+      "important": true
+    },
+    {
+      "target": "cnF8azMpLWlmdA",
+      "description": "Established the dual monarchy that Franz Ferdinand would have inherited.",
+      "important": true
+    }
+  ]
+}

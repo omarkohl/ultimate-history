@@ -1,0 +1,25 @@
+{
+  "type": "period",
+  "name": "Paleozoic",
+  "summary": "Era that began with the Cambrian explosion of animal life and ended with the largest known mass extinction",
+  "date_start": "c. 538,800,000 BCE",
+  "date_end": "c. 251,902,000 BCE",
+  "picture": "uh_paleozoic.jpg",
+  "picture_alt": "Drawing of trilobites on the sea floor",
+  "source_license": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf<br>https://en.wikipedia.org/wiki/Paleozoic<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Trilobite_Heinrich_Harder.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Global"
+  ],
+  "relations": [
+    {
+      "target": "RGFmSXBuMl8uLg",
+      "description": "came before it, when the first multicellular life appeared",
+      "important": true
+    },
+    {
+      "target": "bldCZFh7JFQrYg",
+      "description": "came after it, as the age of the dinosaurs",
+      "important": true
+    }
+  ]
+}

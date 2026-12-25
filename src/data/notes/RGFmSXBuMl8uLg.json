@@ -1,0 +1,25 @@
+{
+  "type": "period",
+  "name": "Proterozoic",
+  "summary": "Eon in which oxygen built up in the atmosphere and the first cells with a nucleus and the first multicellular life appeared",
+  "date_start": "c. 2,500,000,000 BCE",
+  "date_end": "c. 538,800,000 BCE",
+  "picture": "uh_proterozoic.jpg",
+  "picture_alt": "Photograph of a fossil of Dickinsonia, an early animal",
+  "source_license": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf<br>https://en.wikipedia.org/wiki/Proterozoic<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:DickinsoniaCostata.jpg\">Wikimedia Commons</a> by Verisimilus (<a href=\"https://creativecommons.org/licenses/by/2.5\">CC BY 2.5</a>)",
+  "tags": [
+    "UH::Region::Global"
+  ],
+  "relations": [
+    {
+      "target": "UH5eWndTTWgw",
+      "description": "came before it, when only simple single-celled life existed",
+      "important": true
+    },
+    {
+      "target": "dUI7Vl10M0E4UA",
+      "description": "came after it and began with the Cambrian explosion of animal life",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "type": "event",
+  "name": "Anschluss",
+  "summary": "Annexation of Austria by Nazi Germany",
+  "date_start": "12 March 1938",
+  "picture": "uh_anschluss.jpg",
+  "picture_alt": "Photograph of a huge crowd on the Heldenplatz in Vienna in March 1938",
+  "notes": "German troops met no resistance, and large crowds welcomed them. The law on the union followed on 13 March 1938. A referendum in April, which was not free, gave more than 99% approval. The word means \"joining\" or \"connection\". German: [ˈʔanʃlʊs]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Anschluss_Heldenplatz1.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "MHpKTjYmKHoldg",
+      "description": "treaty that prohibited a union of Germany and Austria",
+      "important": true
+    },
+    {
+      "target": "SXlkRT8_dmlKKg",
+      "description": "brought Austria's Jews under Nazi rule eight months before the pogrom",
+      "important": true
+    },
+    {
+      "target": "Tj54c1kxPSF3QA",
+      "description": "dictator who had protected Austria in 1934 but now accepted the annexation",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "dictator who was born in Austria and announced the union to a large crowd in Vienna",
+      "important": true
+    },
+    {
+      "target": "eW9MX0gkb210Uw",
+      "description": "agreement half a year later that gave Germany its next territory without a war",
+      "important": true
+    }
+  ]
+}

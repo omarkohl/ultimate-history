@@ -1,0 +1,28 @@
+{
+  "type": "event",
+  "name": "Second Defenestration of Prague",
+  "summary": "Protestant Bohemian nobles threw two imperial governors out of a window of Prague Castle, starting the Bohemian Revolt",
+  "date_start": "23 May 1618",
+  "picture": "uh_second-defenestration-of-prague.jpg",
+  "picture_alt": "Woodcut of men being thrown out of a window of Prague Castle",
+  "notes": "Happened on 23 May 1618. The two governors and their secretary survived the fall: Catholics credited angels, Protestants a dung heap.",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Prager_Fenstersturz_Wahrhafftige_Zeitung_aus_Prag.JPG\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "bD1AWyMhLW87JA",
+      "description": "sparked the Bohemian Revolt, which grew into the Thirty Years' War",
+      "important": true
+    },
+    {
+      "target": "d184W14tVlQ6Mw",
+      "description": "directed against the officials of the Habsburgs and their Catholic policy under their new king Ferdinand",
+      "important": true
+    }
+  ]
+}

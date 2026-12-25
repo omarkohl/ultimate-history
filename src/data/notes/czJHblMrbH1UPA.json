@@ -1,0 +1,25 @@
+{
+  "type": "period",
+  "name": "High Middle Ages",
+  "summary": "Middle part of the Middle Ages: the population of Europe grew fast, new land was farmed, and the Crusades began",
+  "date_start": "c. 1000",
+  "date_end": "c. 1300",
+  "picture": "uh_high-middle-ages.jpg",
+  "picture_alt": "Bayeux Tapestry with Duke William of Normandy and his riders",
+  "source_license": "https://en.wikipedia.org/wiki/High_Middle_Ages<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_WillelmDux.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Europe"
+  ],
+  "relations": [
+    {
+      "target": "Ty9kajNMWk1EJQ",
+      "description": "came before it, when few people lived in western Europe and towns were small",
+      "important": true
+    },
+    {
+      "target": "ZCRVVjZGLWVUOg",
+      "description": "came after it, with famine and the Black Death",
+      "important": true
+    }
+  ]
+}

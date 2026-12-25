@@ -1,0 +1,45 @@
+{
+  "type": "person",
+  "name": "Theodosius I",
+  "known_for": "Last emperor to rule both halves of the Roman Empire, who made Nicene Christianity the state religion",
+  "date_start": "11 January 347",
+  "date_end": "17 January 395",
+  "picture": "uh_theodosius-i.jpg",
+  "picture_alt": "Marble head of a young emperor with short hair and a headband, identified as Theodosius",
+  "notes": "Born in Spain. After a massacre in Thessalonica in 390, Bishop Ambrose of Milan made the emperor do public penance.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Bust_of_Theodosius_I.jpg\">Wikimedia Commons</a> by www.livius.org (<a href=\"https://creativecommons.org/licenses/by-sa/4.0\">CC BY-SA 4.0</a>)",
+  "tags": [
+    "UH::Period::4th_Century",
+    "UH::Region::Asia::West",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "SUkmJkNld3JmPA",
+      "description": "earlier emperor whose support for Christianity he completed",
+      "important": true
+    },
+    {
+      "target": "TUd1Nz45YzRAWA",
+      "description": "end of the western half, which was never again united with the east after his death",
+      "important": true
+    },
+    {
+      "target": "d3NaeUIhRHBtPA",
+      "description": "council whose creed he made the official faith of the empire",
+      "important": true
+    },
+    {
+      "target": "dUR4PHhYb2xMWw",
+      "description": "disaster fifteen years after his death, by the Goths with whom he had made peace",
+      "important": true
+    },
+    {
+      "target": "ektoeD0zZFhjXQ",
+      "description": "church father who praised him as a model of a Christian emperor",
+      "important": true
+    }
+  ]
+}

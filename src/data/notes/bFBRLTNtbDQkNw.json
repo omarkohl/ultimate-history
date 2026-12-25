@@ -1,0 +1,48 @@
+{
+  "type": "event",
+  "name": "Emancipation Proclamation (Proclamation 95)",
+  "summary": "Presidential proclamation issued by Lincoln declaring freedom for enslaved people in Confederate states; transformed the Civil War into a war to end slavery and enabled Black soldiers to join Union forces.",
+  "date_start": "1 January 1863",
+  "picture": "uh_emancipation-proclamation-proclamation-95.jpg",
+  "picture_alt": "Print with a free Black family at home in the center, between scenes of slavery and of freedom",
+  "notes": "Issued January 1, 1863. Declared free all enslaved people in rebellious states. Did not apply to border states or areas under Union control. Enabled nearly 200,000 Black soldiers and sailors to fight for the Union. Prevented European intervention on behalf of Confederacy by making the war about ending slavery.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Emancipation-_the_past_and_the_future_(20186657008).jpg\">Wikimedia Commons</a> (<a href=\"https://www.flickr.com/commons/usage/\">No known copyright restrictions</a>)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "S3I9QVBfZGp1UA",
+      "description": "President who issued the proclamation as a war measure.",
+      "important": true
+    },
+    {
+      "target": "Yk1BdWJNXjVvbQ",
+      "description": "Leading abolitionist who advocated for the proclamation and Black military service.",
+      "important": true
+    },
+    {
+      "target": "aThxW2BUJHlNOw",
+      "description": "Completed the work by permanently abolishing slavery.",
+      "important": true
+    },
+    {
+      "target": "cTFgJWwjfEdIIw",
+      "description": "campaign whose surrender secured the proclamation's promise",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "Contemporary period.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "dUQpM1ooXWc0",
+      "description": "Issued during the war, transformed its purpose to include ending slavery.",
+      "important": true
+    }
+  ]
+}

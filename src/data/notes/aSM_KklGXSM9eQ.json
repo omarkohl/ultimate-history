@@ -1,0 +1,49 @@
+{
+  "type": "event",
+  "name": "Peninsular War",
+  "summary": "Conflict in Iberia against Napoleon, involving Spain, Portugal, and Britain.",
+  "date_start": "2 May 1808",
+  "date_end": "17 April 1814",
+  "picture": "uh_peninsular-war.jpg",
+  "picture_alt": "Goya's painting \"The Third of May 1808\": French soldiers shoot Spanish rebels at night",
+  "notes": "A major drain on French resources and a turning point against Napoleon.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_thin_black_margin.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "Fought as part of the wider struggle between Napoleon and his enemies.",
+      "important": true
+    },
+    {
+      "target": "UCFnJl8laSpHJg",
+      "description": "Another major campaign that strained Napoleon’s resources.",
+      "important": true
+    },
+    {
+      "target": "ZEVRejNlODx-TQ",
+      "description": "Diplomats later addressed the consequences of these campaigns.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "ZXBMNltBQUl2aw",
+      "description": "Reacted artistically to the anti-Napoleonic struggle in works like “Wellington’s Victory”.",
+      "important": true
+    },
+    {
+      "target": "eW9LY15JaEpWbg",
+      "description": "Led British forces in Spain and Portugal against Napoleon.",
+      "important": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "Ordered the invasion of the Iberian Peninsula in his struggle with Britain.",
+      "important": true
+    }
+  ]
+}

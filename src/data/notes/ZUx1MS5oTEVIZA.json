@@ -1,0 +1,92 @@
+{
+  "type": "person",
+  "name": "Otto von Bismarck",
+  "known_for": "Unifying Germany; first Chancellor of the German Empire.",
+  "date_start": "1 April 1815",
+  "date_end": "30 July 1898",
+  "picture": "uh_otto-von-bismarck.jpg",
+  "picture_alt": "Head shot of Bismarck as an elderly man. He is balding and has a moustache.",
+  "notes": "Bismarck began as an outspoken conservative firebrand but became famous for his pragmatic \"Realpolitik,\" often outmaneuvering rivals through alliances, timing, and controlled crises. German: [ˈɔto fɔn ˈbɪsmaʁk]",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Otto_von_Bismarck#/media/File:Bundesarchiv_Bild_146-2005-0057,_Otto_von_Bismarck.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RXRkKn1tLy4xJA",
+      "description": "conflict that rallied the German states and led to the proclamation of the German Empire",
+      "important": true
+    },
+    {
+      "target": "RyxJZztYQWd7QA",
+      "description": "Ottoman sultan whose defeat was followed by the Congress of Berlin, at which Bismarck mediated"
+    },
+    {
+      "target": "RzJzKXZ3Onw8Tw",
+      "description": "Austro-Hungarian statesman with whom Bismarck cooperated at the Congress of Berlin",
+      "important": true
+    },
+    {
+      "target": "TUE2NHQuWHwvWA",
+      "description": "congress that Bismarck chaired as \"honest broker\"",
+      "important": true
+    },
+    {
+      "target": "Tk5lYWx2XkNNfA",
+      "description": "colonial partition that was formalized at the Berlin Conference, which Bismarck hosted"
+    },
+    {
+      "target": "YlpnWEh1cCRWdA",
+      "description": "unification that Bismarck orchestrated through political and military moves",
+      "important": true
+    },
+    {
+      "target": "akhxYkwkajtqLA",
+      "description": "socialist leader whose party Bismarck's anti-socialist laws targeted"
+    },
+    {
+      "target": "aytUfW9HfTBIPA",
+      "description": "conflict in which Bismarck used alliances to weaken Denmark and strengthen Prussia",
+      "important": true
+    },
+    {
+      "target": "bVNSaHRZXUdHZA",
+      "description": "emperor who dismissed Bismarck in 1890 and ended his careful alliance diplomacy",
+      "important": true
+    },
+    {
+      "target": "bn1dbUE-VjxvIQ",
+      "description": "tsar with whom Bismarck navigated shifting alliances in European diplomacy"
+    },
+    {
+      "target": "cC5pTD0jNlJoLw",
+      "description": "French emperor whose defeat in the Franco-Prussian War enabled German unification",
+      "important": true
+    },
+    {
+      "target": "cDFLRz1mUDlUWQ",
+      "description": "industrial expansion over which Bismarck presided in Germany after unification"
+    },
+    {
+      "target": "dFIxXzRZPnF6cg",
+      "description": "earlier statesman who pioneered methods that Bismarck's diplomatic approach drew on"
+    },
+    {
+      "target": "eDIwfj5rUX1keA",
+      "description": "monarch whom Bismarck served as chief minister and with whom he unified Germany",
+      "important": true
+    },
+    {
+      "target": "eixlNCRWRzpGVw",
+      "description": "Prussian field marshal whose military leadership complemented Bismarck’s diplomacy",
+      "important": true
+    },
+    {
+      "target": "eko0JXwxS1JONA",
+      "description": "decisive war engineered by Bismarck to exclude Austria from German affairs",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "qa",
+  "question": "How did the Great Depression help Hitler to come to power?",
+  "answer": "Mass unemployment made voters turn to extreme parties. The Nazi Party grew from 2.6% of the votes in 1928 to 37% in July 1932.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Great_Depression_in_Germany\">Great Depression in Germany</a>, <a href=\"https://en.wikipedia.org/wiki/July_1932_German_federal_election\">July 1932 German federal election</a>",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Economy",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "SkxjL3IoKCosYA",
+      "important": true
+    },
+    {
+      "target": "Zk1rI2dmM2RzcQ",
+      "important": true
+    },
+    {
+      "target": "ejpEalt7MUs7dw",
+      "important": true
+    }
+  ]
+}

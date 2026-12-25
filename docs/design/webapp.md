@@ -12,7 +12,7 @@
    No CLI needed except to start the server.
 4. Record all relations, not only the 5 per type that Anki can show.
 5. Later: a beautiful UI to explore the history graph (§7.1).
-6. Keep the CSV files. Excel and Anki (CrowdAnki) contributions must keep working.
+6. Edits made in Anki (CrowdAnki) must stay possible.
 7. Do not block a later hosted, multi-user version.
 
 ### Non-goals (v1)
@@ -27,7 +27,7 @@ Facts that drive this design:
 
 - **The data is tiny.** 124 persons, 80 events, 5 QA, 2 cloze, 863 relations, 4.8 MB media.
   Even 50× growth fits in memory in the browser.
-- **CSV is already canonical and fully deterministic.** Rows are sorted by the second column
+- **The CSV files of that time were canonical and fully deterministic.** Rows are sorted by the second column
   (case-insensitive, no ties today), references are sorted by name, tags are sorted
   (`tools/validate_format.py`). So CSV output can be generated from a set of notes and
   relations with no extra ordering data.
@@ -42,9 +42,10 @@ Facts that drive this design:
 - **The Neo4j sync was manual** (`csv_to_neo4j` overwrites, `neo4j_to_csv` exports).
   Forgetting a step loses data. This is part of the current friction.
 
-## 3. Key decision: CSV write-through
+## 3. Key decision: write-through to files
 
-**Decision:** the CSV files are always canonical. Each changeset is validated, then written
+**Decision:** the source is one JSON file per note (§5.2, [ADR 005](../adr/005-json-files-drafts-and-feedback.md)),
+always in canonical form. Each changeset is validated, then written
 to the files at once. The server holds the data in memory (domain objects + an in-memory
 SQLite index) and reloads it when the files change.
 
@@ -52,7 +53,7 @@ Workflow:
 
 ```
 jj git fetch && jj rebase -o main
-uv run main.py serve          # edits via web UI and coding agents, each one written to CSV
+uv run main.py serve          # edits via web UI and coding agents, each one written to the files
 jj diff                       # review (agent edits too)
                               # "Sync" in the UI (or `main.py sync`): write build/ + validate
 jj commit … && jj git push
@@ -62,17 +63,16 @@ jj commit … && jj git push
   versions → validate on a copy → write the touched files (temp file + `os.replace`) and
   media → swap in the new state → rebuild SQLite index → bump `revision` → SSE event.
   A global lock makes writes serial.
-- **External changes** (rebase, Excel, `anki-edits --apply`, `validate --auto-fix`): before each
+- **External changes** (rebase, editor, `anki-edits --apply`, `validate --auto-fix`): before each
   request the server compares `(mtime_ns, size)` of the data files with its last load. If
   they differ, it reloads. Writes always re-check under the lock.
-- **Invalid files** (merge conflict, broken reference, bad Excel edit): reload fails. The
+- **Invalid files** (merge conflict, broken reference, bad edit by hand): reload fails. The
   server keeps the last good state for reads, reports the errors in `/api/status` and the
   UI, and refuses writes (`409 files_invalid`) until the files are fixed (by hand or with
   `validate --auto-fix`).
 - **Canonical output:** a write rewrites each touched file in canonical form. If a file was
-  not canonical before (Excel), the diff also shows that normalization.
-- **Sync** (UI action, `POST /api/sync`, `main.py sync`): canonicalize all files (load + write; a
-  new row gets a GUID), write `build/Ultimate_History/` for CrowdAnki, then validate. Shows the
+  not canonical before (edit by hand), the diff also shows that normalization.
+- **Sync** (UI action, `POST /api/sync`, `main.py sync`): canonicalize all files (load + write), write `build/Ultimate_History/` for CrowdAnki, then validate. Shows the
   validation result.
 - **Edits made in Anki** (`main.py anki-edits`): the difference between a CrowdAnki export and its release, as
   changeset operations. A person chooses the ones to write. The server reloads by itself.
@@ -100,9 +100,9 @@ Rejected:
   ┌───────────────▼─────────────────────────────────────▼────────────┐
   │ Domain core: model, validation, changesets                        │
   ├───────────────────────────────────────────────────────────────────┤
-  │ Store: in-memory state, file check, write │ CSV codec │ SQL index │
+  │ Store: in-memory state, file check, write │ Codec     │ SQL index │
   └───────────────────────────────────────────────────────────────────┘
-                    src/data/*.csv, src/media/
+                    src/data/, src/media/
 ```
 
 - **One domain core.** All writes go through one function: `apply(changeset, actor)`.
@@ -177,13 +177,12 @@ relation(source_guid, target_guid, description,   -- description may be empty
          one_way BOOLEAN,         -- no reverse relation is needed (§5.1)
          PRIMARY KEY (source_guid, target_guid))
 note_tag(guid, tag)
-tag(name PRIMARY KEY, description) -- vocabulary, from src/data/tags.csv
+tag(name PRIMARY KEY, description) -- vocabulary, from src/data/tags.json
 ```
 
-- **Relations use GUIDs.** The codec resolves `Name (dates): description` on load (by name
-  within the column's type; the dates must match the target) and generates it on write
-  from the target's *current* name and dates. Renames and date fixes propagate
-  automatically. A reference that does not resolve makes the files invalid (§3).
+- **Relations use GUIDs,** in the files as the ID of the target. The text for Anki
+  (`Name (dates): description`) comes from the target's *current* name and dates, so a rename or a
+  corrected date changes one file. A reference that does not resolve makes the files invalid (§3).
 - Persons and events can be targets. QA and cloze can only be sources.
 - **Dates:** `1815`, `June 1815`, `18 June 1815`, each also with ` BCE`, and
   with `c. ` if the last part is an estimate (`c. 1760`, `c. June 1815`, `c. 1,700,000 BCE`), or empty. Any other format is a validation error. `year_*` = integer, BCE
@@ -198,27 +197,25 @@ tag(name PRIMARY KEY, description) -- vocabulary, from src/data/tags.csv
   no self-relation, target exists and has the right type, ≥1 Region and ≥1 Period tag,
   no tag twice, tags in the vocabulary (`tag` table), valid cloze syntax, a name (QA: question), no duplicate name, `known for`
   or `summary` (as `validate_format.py`), no leading/trailing whitespace, valid dates, no end before
-  the start. A name or description that a relation cell cannot give back on load (for example an
-  undated event `A: B`) is refused, also when the change is in the target note.
+  the start. A name or description that cannot be read back from a relation cell in Anki (for example an
+  undated event `A: B`) is refused, also when the change is in the target note:
+  `anki-edits` reads these cells.
 - **Period tags follow from the dates:** each century of an event, and of a person from the age of 20.
   A fixed rule, because "active period" was a different choice for each note. `/api/validate` reports
   differences; they are not errors, so a date can change without its tags in the same changeset.
-- **Tag vocabulary** moves from `CONTRIBUTING.md` into `src/data/tags.csv` (name,
-  description). It lists every allowed tag explicitly, parents included
+- **Tag vocabulary** is in `src/data/tags.json` (name: description). It lists every allowed tag explicitly, parents included
   (`UH::Region::Europe` is in use). Descriptions come from `CONTRIBUTING.md` only.
   Validation, UI autocomplete and `/api/tags` use it. `CONTRIBUTING.md` links to the file.
   New tags still need a GitHub issue first.
-- **Named periods** are notes of their own type, `src/data/period.csv`
+- **Named periods** are notes of their own type
   ([ADR 004](../adr/004-periods-are-notes.md)). They need a region tag, a start and a source, but no Period
   tag. An empty end means "until today".
-- Personal fields are not modelled. The codec writes them empty; the canonical check
-  reports non-empty ones.
+- Personal fields are not modelled. The deck has them empty.
 - Round-trip rule: load then write must give byte-identical files for the current
   `src/data/`. A golden test enforces it.
 - New notes get a GUID like the ones of Anki (`new_anki_guid` in `app`).
-- **Pictures:** the codec parses `<img alt="…" src="…">` (alt optional, in this order) into
-  `picture` and `picture_alt` and generates the same HTML. Alt is stored decoded and
-  escaped on write (`&`, `"`, `<`, `>`). Any other cell form is a load error.
+- **Pictures:** the files have `picture` (file name) and `picture_alt` as plain text. The deck gets
+  `<img alt="…" src="…">`, escaped (`&`, `"`, `<`, `>`).
   A picture change writes the file as `src/media/uh_<normalized-name>.<ext>` (rule: `image_name` in
   `uh/validation.py`) in the same write, deletes the replaced file, and renames the file
   when the person is renamed. Allowed uploads: jpg, jpeg, png.
@@ -230,27 +227,6 @@ Each relation has an `important` flag (a star in the UI). Max 5 person and 5 eve
 note can have it. Exactly those go into the Anki note. The name says what the curator decides;
 the Anki note is the result.
 
-Storage in git:
-
-- **Decision:** the `related person 1–5` / `related event 1–5` / `related period 1–5` columns hold
-  the `important` relations, as today. A new file `src/data/relation_extra.csv` holds all
-  other relations.
-- Columns of `relation_extra.csv`: `source guid`, `source`, `target`, `description`.
-  - `source guid` identifies the source. It is needed because QA and cloze notes have no
-    name.
-  - `source` is a label for humans: `Name (dates)` for persons, events and periods, the first 60
-    characters of the question/text (HTML removed, `…` if cut) for QA and cloze. The codec
-    generates it. On load, if `source guid` is empty (new row from Excel), the codec
-    resolves `source` by name (not QA and cloze).
-  - `target` uses the `Name (dates)` format, like the note columns. Type is from the target.
-  - Rows sorted by `source` (case-insensitive), then `target`.
-  - A relation in both a column and the extra file, or a row whose source does not exist
-    (for example deleted in Anki), is a load error.
-  - "Mark as important" = move a row from the extra file to a column. The app does this.
-- Rejected: one `relation.csv` with all relations and an `important` column, with the note
-  columns generated from it. Cleaner model, but contributors then see relations in two
-  places, and an edit in the note columns conflicts with the relation file.
-
 Behavior:
 
 - A new relation gets `important = true` if a slot is free, else `false`. `important = true`
@@ -261,11 +237,33 @@ Behavior:
   star only the important ones.
 - **One-way on purpose:** sometimes the target is only background ("contemporary period") and a reverse
   would say nothing about it. `one_way` marks these relations, so the data gaps do not list them. A
-  reverse relation removes the mark. The marks are in `src/data/relation_one_way.csv` (`source guid`,
-  `source`, `target guid`, `target`; the names are labels for humans), because the relation cells are
-  card text. A mark without its relation is dropped on load.
+  reverse relation removes the mark, also on load: two branches can each be right.
 - Validation report lists notes with room on the card and stored relations to fill it (a
   curation to-do list).
+
+### 5.2 Files
+
+`src/data/notes/<id>.json` is one note; `<id>` is the GUID in URL-safe base64 (`note_id`), like in the
+address of the note in the app. `src/data/tags.json` is the tag vocabulary.
+
+```json
+{
+  "type": "person",
+  "name": "Test Person",
+  "date_start": "1800",
+  "tags": ["UH::Region::Europe"],
+  "relations": [{"target": "ZTE", "description": "took part", "important": true}]
+}
+```
+
+- Only filled fields are there, one per line, each tag and each field of a relation on its own line. So
+  git shows and merges single fields.
+- A relation is in the file of its source. Relations are sorted by target ID, tags by name: two branches
+  that each add one seldom touch the same place.
+- The name is not in the file name: a rename would move the file, and git would lose parallel edits.
+- An unknown field, a field that is there twice (a merge can do that), a target that does not exist and
+  a sixth important relation of a type are load errors.
+- New notes come from the app or `anki-edits`, because the file name is the GUID.
 
 ## 6. API (for agents and the UI)
 
@@ -374,10 +372,10 @@ v1 features:
   nobody must know the menus. An active filter is always visible, with the number of hidden notes.
 - QA and cloze have no dates, so no bar on the timeline: each one is a mark at the notes it is about, and
   the time filter uses the dates of these notes. A relation is not required (a hard rule would refuse
-  notes from Anki and Excel); "To do" lists cards without one.
+  notes from Anki); "To do" lists cards without one.
 - Detail editor: fields show as rendered HTML. Inline edit as simple text (line breaks, lists, `*italic*`,
   `**bold**`, Markdown links) or as raw HTML, with a preview. No WYSIWYG editor: browsers rewrite the
-  HTML (`<div>`, `&nbsp;`), so a small edit would change unrelated parts of the CSV cell.
+  HTML (`<div>`, `&nbsp;`), so a small edit would change unrelated parts of the text.
 - Preview Anki cards (button next to the title of the note, also for visitors): question and answer sides one after the other. The
   server fills the templates of `src/note_models` for each request, by the rules of Anki.
 - Relations editor: autocomplete target, edit description. A group for persons and one for events, each with
@@ -472,8 +470,8 @@ and two columns by date read better than a circle, so it is own code too (`hoodL
   temp files are written first, then replaced one after the other.
 - Agent vs. UI conflicts on one note → `409` via `version` (§6).
 - External file edits are detected and reloaded (§3). Invalid files block writes.
-- Excel quirks (BOM, CRLF, minimal quoting) are accepted on load. Writes always produce
-  canonical CSV. `validate --auto-fix` stays available.
+- A BOM, CRLF and another JSON layout are accepted on load. Writes always produce the canonical
+  form. `validate --auto-fix` restores it too.
 
 ## 9. Hosted version
 
@@ -501,7 +499,7 @@ Decision and alternatives: [ADR 003](../adr/003-hosted-version.md). Operation:
 0. **Guardrails.** Lint, format, types, tests, coverage, one `check` command, CI, commit
    hook.
 1. **Core + API.** Domain model, CSV codec with round-trip test (incl.
-   `relation_extra.csv`), validation, changesets, store with write-through, SQL index,
+   the relations that are not on cards), validation, changesets, store with write-through, SQL index,
    HTTP API, Sync, new skill. Remove Neo4j.
    → Agent flow works. Neo4j gone.
 2. **UI v1.** Snapshot, list, editor, relations (important / other, reverse), picture

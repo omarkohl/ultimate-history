@@ -1,0 +1,37 @@
+{
+  "type": "person",
+  "name": "Wolfgang Amadeus Mozart",
+  "known_for": "Austrian composer and child prodigy who mastered every musical form of his era",
+  "date_start": "27 January 1756",
+  "date_end": "5 December 1791",
+  "picture": "uh_wolfgang-amadeus-mozart.jpg",
+  "notes": "Born in Salzburg, Mozart composed over 600 works including symphonies, operas (The Marriage of Figaro, Don Giovanni, The Magic Flute), concertos, and chamber music. His full baptismal name was Joannes Chrysostomus Wolfgangus Theophilus Mozart. He died at age 35 under mysterious circumstances. German: [ˈvɔlfɡaŋ amaˈdeːʊs ˈmoːtsaʁt]",
+  "source_license": "Claude Opus 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Mozart_Portrait_Croce.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Culture"
+  ],
+  "relations": [
+    {
+      "target": "S2hzN1IpLzxOJA",
+      "description": "empress for whom he played at the age of six",
+      "important": true
+    },
+    {
+      "target": "UHUxS2psQzhUPA",
+      "description": "close friend and mutual admirer who influenced each other's compositions",
+      "important": true
+    },
+    {
+      "target": "ZjVzNG1laTp4eQ",
+      "description": "central figure whose operas, symphonies, and concertos epitomize Classical ideals of balance and expression",
+      "important": true
+    },
+    {
+      "target": "Zls1X2RBa1NwQA",
+      "description": "composer whose fugues he discovered in the 1780s and whose youngest son he had met in London as a child",
+      "important": true
+    }
+  ]
+}

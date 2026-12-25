@@ -1,0 +1,53 @@
+{
+  "type": "person",
+  "name": "Jesus of Nazareth",
+  "known_for": "Jewish preacher from Galilee whose followers founded Christianity and believe that he is the Son of God",
+  "date_start": "c. 4 BCE",
+  "date_end": "c. 30",
+  "picture": "uh_jesus-of-nazareth.jpg",
+  "picture_alt": "Icon of Jesus with a halo and a beard, who blesses with one hand and holds a book in the other",
+  "notes": "Almost all historians agree that he lived and that he was crucified in Jerusalem under the Roman governor Pontius Pilate. Birth: usually dated between 6 and 4 BCE; the count of years \"before Christ\" rests on an error of a few years. Death: 30 or 33. \"Christ\" is the Greek word for Messiah, \"the anointed one\".",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Spas_vsederzhitel_sinay_(cropped1).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::1st_Century",
+    "UH::Region::Asia::West",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "SUkmJkNld3JmPA",
+      "description": "emperor who made his followers a favored religious community three centuries later",
+      "important": true
+    },
+    {
+      "target": "UXJfUiZdUVFMPA",
+      "description": "disaster for which his followers in Rome were punished",
+      "important": true
+    },
+    {
+      "target": "ZCloTVlpaTI9eQ",
+      "description": "center of the faith whose followers he persecuted",
+      "important": true
+    },
+    {
+      "target": "ZFVacDlMTyRhaA",
+      "description": "emperor in whose reign he preached and was crucified",
+      "important": true
+    },
+    {
+      "target": "c0VSWGFPZDt-cg",
+      "description": "emperor at the time of his birth, whose census the Gospel of Luke mentions",
+      "important": true
+    },
+    {
+      "target": "d3NaeUIhRHBtPA",
+      "description": "council that defined the belief that he is of the same substance as God the Father",
+      "important": true
+    },
+    {
+      "target": "ektoeD0zZFhjXQ",
+      "description": "center of his theology of grace",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "type": "person",
+  "name": "Louis Blanc",
+  "known_for": "French socialist politician, journalist and historian. Called for the creation of cooperatives in order to guarantee employment for the urban poor.&nbsp;Following the Revolution of 1848, became a member of the provisional government.",
+  "date_start": "29 October 1811",
+  "date_end": "6 December 1882",
+  "picture": "uh_louis-blanc.jpg",
+  "notes": "Advocated publicly funded workers’ associations as alternatives to capitalism.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Louis_Blanc#/media/File:Louis_Blanc_circa_1865.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QzZgZ201dz88Lw",
+      "description": "political colleague and rival during the 1848 French Provisional Government",
+      "important": true
+    },
+    {
+      "target": "RHR5WnE1VTlScQ",
+      "description": "uprising in which Blanc briefly held governmental authority and promoted social workshops",
+      "important": true
+    },
+    {
+      "target": "Rm5YPXB4MypiLg",
+      "description": "ideological contemporary who criticized and debated Blanc’s reformist socialist ideas",
+      "important": true
+    },
+    {
+      "target": "SDRRWkQmMFY-eA",
+      "description": "political era during which Blanc’s influence rose and fell amid factional struggles",
+      "important": true
+    },
+    {
+      "target": "ZGdpeUorQ2Q-eg",
+      "description": "uprising whose Communards shared Blanc's ideas of social republicanism",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "revolution that Blanc interpreted and wrote about in the context of social justice",
+      "important": true
+    },
+    {
+      "target": "dGhLNjNbWlcuVA",
+      "description": "fellow radical republican who cooperated with Blanc in early 1848 reforms",
+      "important": true
+    }
+  ]
+}

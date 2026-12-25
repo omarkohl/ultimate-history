@@ -1,0 +1,53 @@
+{
+  "type": "period",
+  "name": "Classical period (music)",
+  "summary": "Era of Western art music between the Baroque and Romantic periods, characterized by clarity, balance, and formal structure, centered in Vienna",
+  "date_start": "1750",
+  "date_end": "1820",
+  "picture": "uh_classical-period-music.jpg",
+  "picture_alt": "Watercolor of the child Mozart at the keyboard with his father and sister",
+  "notes": "The Classical period emerged as composers moved away from Baroque complexity toward cleaner melodic lines and homophonic textures. Vienna became the musical capital of Europe, earning this era the alternate name 'Viennese Classical period.' The best-known composers are Joseph Haydn, Wolfgang Amadeus Mozart, Ludwig van Beethoven, and Franz Schubert. Key developments include the sonata form, the symphony as a major genre, the string quartet, and the modern piano concerto. The period conventionally begins with the death of J.S. Bach (1750) and ends around Beethoven's late works (c. 1820), though boundaries are debated.",
+  "source_license": "https://en.wikipedia.org/wiki/Classical_period_(music)<br>Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Mozart_family_crop.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Europe::Central",
+    "UH::Theme::Culture"
+  ],
+  "relations": [
+    {
+      "target": "JUcodyleJn5PNw",
+      "description": "era during which Mozart composed his greatest works including symphonies, operas, and concertos",
+      "important": true
+    },
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "Occurred during the late Classical period and influenced composers like Beethoven.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "UHUxS2psQzhUPA",
+      "description": "Prolific composer whose symphonies and string quartets helped define the classical style.",
+      "important": true
+    },
+    {
+      "target": "ZXBMNltBQUl2aw",
+      "description": "Bridged the Classical and Romantic periods with his innovative compositions.",
+      "important": true
+    },
+    {
+      "target": "Zls1X2RBa1NwQA",
+      "description": "composer whose death in 1750 is often used as the end of the Baroque and the start of this period",
+      "important": true
+    },
+    {
+      "target": "cCplLy1FeTBbeA",
+      "description": "The intellectual movement that shaped classical music's emphasis on clarity and order.",
+      "important": true
+    },
+    {
+      "target": "fTAxKTM0W2ZtTw",
+      "description": "late Classical era that shaped Schubert's early compositions before his transition to Romanticism",
+      "important": true
+    }
+  ]
+}

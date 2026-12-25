@@ -1,0 +1,26 @@
+{
+  "type": "person",
+  "name": "Zinj",
+  "known_for": "Paranthropus boisei fossil; robust early hominin from East Africa",
+  "date_start": "c. 1,750,000 BCE",
+  "picture": "uh_zinj.jpg",
+  "notes": "Specimen originally named Zinjanthropus boisei, now classified as Paranthropus boisei. Found in northern Tanzania.",
+  "source_license": "An African History of Africa by Zeinab Badawi (Penguin Random House UK, 2025)<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Paranthropus_boisei#/media/File:Paranthropus_boisei_skull_(front).jpg\">Wikipedia</a> (Creative Commons Attribution-Share Alike 4.0 International)",
+  "tags": [
+    "UH::Period::Prehistory",
+    "UH::Region::Africa::East",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "Zn1lLW87fTVgRw",
+      "description": "earlier hominin from southern Africa",
+      "important": true
+    },
+    {
+      "target": "aEhQNTd6L21jTQ",
+      "description": "contemporary hominin species with more advanced tool use",
+      "important": true
+    }
+  ]
+}

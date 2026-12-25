@@ -1,0 +1,34 @@
+{
+  "type": "event",
+  "name": "Gallipoli Campaign",
+  "summary": "Failed Allied attempt to capture Constantinople by forcing the Dardanelles; Ottoman victory that launched Mustafa Kemal's career",
+  "date_start": "19 February 1915",
+  "date_end": "9 January 1916",
+  "picture": "uh_gallipoli-campaign.jpg",
+  "picture_alt": "Painting of boats and soldiers landing on the beach of Anzac Cove",
+  "notes": "The campaign began with a naval attack on February 19, 1915, and land invasions on April 25, 1915. The Allies (primarily Britain, France, Australia, and New Zealand) sought to knock the Ottoman Empire out of the war and open a supply route to Russia. The campaign was a disaster: Allied forces were pinned down on beaches facing determined Ottoman defenders. Mustafa Kemal (later Atatürk) emerged as a hero, helping repulse the landings at Anzac Cove and later commanding at crucial points. Allied casualties exceeded 250,000; Ottoman losses were similar. The evacuation was completed by January 9, 1916—ironically, the most successful part of the operation. April 25 is commemorated as Anzac Day in Australia and New Zealand.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Landing_at_Gallipoli_(13901951593).jpg\">Wikimedia Commons</a> by Archives New Zealand (<a href=\"https://creativecommons.org/licenses/by-sa/2.0\">CC BY-SA 2.0</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::West",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QCRVYXlMJmR9eA",
+      "description": "Ottoman officer who became a hero through his defense at Anzac Cove, which launched his career",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "failed Allied attempt to open a southern route to Russia and knock the Ottoman Empire out of the war, resulting in costly stalemate and evacuation",
+      "important": true
+    },
+    {
+      "target": "a25fbE4ubV1-Sg",
+      "description": "campaign promoted by Churchill, who lost his post at the Admiralty because of it",
+      "important": true
+    }
+  ]
+}

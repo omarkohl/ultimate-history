@@ -1,0 +1,55 @@
+{
+  "type": "person",
+  "name": "James II of England",
+  "known_for": "Last Catholic king of England, who lost his throne after less than four years",
+  "date_start": "24 October 1633",
+  "date_end": "16 September 1701",
+  "picture": "uh_james-ii-of-england.jpg",
+  "picture_alt": "Painting of James in armor with a long wig and an ermine cloak",
+  "notes": "His supporters were called Jacobites, from the Latin form of his name. They tried to win the throne back for his family until 1746. New York is named after him, because he was Duke of York before he became king. Old Style dates: born 14 October 1633, died 5 September 1701.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:James_II_by_Peter_Lely.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "RHVmY3hdIXwlOw",
+      "description": "broke out in the year of his death, partly because France recognized his son as king",
+      "important": true
+    },
+    {
+      "target": "RSNnLWNXXzVgVA",
+      "description": "cousin who gave him a palace and an army for the return to his throne",
+      "important": true
+    },
+    {
+      "target": "SVVUTW9iST5ESQ",
+      "description": "revolution that ended his rule after he fled to France",
+      "important": true
+    },
+    {
+      "target": "Z0VfRkhqJUouQg",
+      "description": "brother whom he followed on the throne in 1685",
+      "important": true
+    },
+    {
+      "target": "aEBPTXg8RnN5Rw",
+      "description": "father whose fate he feared when his own rule failed",
+      "important": true
+    },
+    {
+      "target": "aU84RmsuLi1pMg",
+      "description": "son-in-law and nephew who took his throne",
+      "important": true
+    },
+    {
+      "target": "eVUvX1BVW1QpQg",
+      "description": "disaster in which he organized the firefighting",
+      "important": true
+    }
+  ]
+}

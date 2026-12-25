@@ -1,0 +1,98 @@
+{
+  "type": "person",
+  "name": "Joseph Stalin",
+  "known_for": "Soviet dictator who industrialized the country by force, whose terror and policies killed millions, and who led it to victory in World War II",
+  "date_start": "18 December 1878",
+  "date_end": "5 March 1953",
+  "picture": "uh_joseph-stalin.jpg",
+  "picture_alt": "Black-and-white photograph of Stalin in a light marshal's uniform and peaked cap, with a thick mustache",
+  "notes": "Born Ioseb Jughashvili in Gori, Georgia; the name Stalin comes from the Russian word for steel. General Secretary of the Communist Party from 1922. Born 6 December 1878 in the Old Style calendar; he himself later gave 21 December 1879. Russian: [ˈstalʲɪn]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:StalinCropped1943.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "K0VrU1syJn1MZQ",
+      "description": "revolution in which he took part as a member of the Bolshevik Central Committee",
+      "important": true
+    },
+    {
+      "target": "MXpMd1t9fWYpNQ",
+      "description": "rival whom he defeated in the struggle for Lenin's succession, exiled and had murdered in 1940",
+      "important": true
+    },
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war from which he led the Soviet Union to victory and to control over Eastern Europe",
+      "important": true
+    },
+    {
+      "target": "REo4OS5ZM0Z1Wg",
+      "description": "president whose policy of containment was directed against him"
+    },
+    {
+      "target": "RWVSKktnanQ4JA",
+      "description": "attack that surprised him, although he had received many warnings",
+      "important": true
+    },
+    {
+      "target": "TT03aS85W3k1Tw",
+      "description": "Bolshevik leader under whom he rose; in his last notes Lenin advised to remove him as General Secretary",
+      "important": true
+    },
+    {
+      "target": "TU5nN3l1Zm9jZQ",
+      "description": "conference that he hosted and at which his army gave him the strongest position"
+    },
+    {
+      "target": "TlEqI3tiSEtEUw",
+      "description": "general whom he made his deputy supreme commander in 1942 and pushed aside after the war",
+      "important": true
+    },
+    {
+      "target": "Ty9NVFhXR2VBUg",
+      "description": "relief that he had demanded for years, to take German troops away from the east"
+    },
+    {
+      "target": "YzIjO2VIWkY6Wg",
+      "description": "victory in the city named after him, which increased his prestige"
+    },
+    {
+      "target": "ZCZGfDVkcWBrcg",
+      "description": "state whose creation he prepared and which he ruled from the late 1920s until 1953",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "partner in the pact of 1939 who attacked his country in 1941",
+      "important": true
+    },
+    {
+      "target": "a25fbE4ubV1-Sg",
+      "description": "British ally whom he met at Tehran and Yalta",
+      "important": true
+    },
+    {
+      "target": "a2R5fF0_MnBAKg",
+      "description": "campaign of terror with which he removed old Bolsheviks, officers and hundreds of thousands of ordinary people",
+      "important": true
+    },
+    {
+      "target": "bTZbYElsbjN4Pg",
+      "description": "treaty with which he gained eastern Poland and the Baltic states and trusted Hitler too long"
+    },
+    {
+      "target": "ckdpNWVWK1FwTw",
+      "description": "war in which he supplied weapons to the Republic"
+    },
+    {
+      "target": "ez5VQF1DJitAaA",
+      "description": "war in which he served as a political commissar and first clashed with Trotsky"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "cloze",
+  "text": "England in the 17th century:<ol><li>1649: {{c1::Charles I}} is executed; England becomes a republic</li><li>1660: the monarchy returns with {{c2::Charles II}}</li><li>1688: {{c3::James II}} loses the throne to {{c4::William of Orange}}</li></ol>",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Stuart_Restoration\">Stuart Restoration</a>, <a href=\"https://en.wikipedia.org/wiki/Glorious_Revolution\">Glorious Revolution</a>",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "Q2MsKF5dfE1KQw",
+      "important": true
+    },
+    {
+      "target": "SVVUTW9iST5ESQ",
+      "important": true
+    },
+    {
+      "target": "cVZpbTZbTFowbA",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "type": "person",
+  "name": "Albrecht von Wallenstein",
+  "known_for": "Bohemian commander who raised a huge private army for the emperor in the Thirty Years' War",
+  "date_start": "24 September 1583",
+  "date_end": "25 February 1634",
+  "picture": "uh_albrecht-von-wallenstein.jpg",
+  "picture_alt": "Painting of Wallenstein with a mustache and a pointed beard, dark armor and a commander's baton",
+  "notes": "He paid his army with forced contributions from the occupied areas. He was murdered in Eger (Cheb) by officers after the emperor suspected him of treason. Friedrich Schiller wrote three plays about him. German: [ˈvalənʃtaɪn]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Albrecht_von_Wallenstein.jpeg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "T2ZFaiRyaittOw",
+      "description": "most important opponent, against whom he was called back into service",
+      "important": true
+    },
+    {
+      "target": "aD9uLGd8Nlc8Qw",
+      "description": "battle after which he had to withdraw to Bohemia",
+      "important": true
+    },
+    {
+      "target": "bD1AWyMhLW87JA",
+      "description": "war in which he became rich and powerful as commander of the imperial army",
+      "important": true
+    },
+    {
+      "target": "cTtkY0s9cSxLSw",
+      "description": "astronomer who made horoscopes for him and spent his last years in his service in Sagan",
+      "important": true
+    },
+    {
+      "target": "d184W14tVlQ6Mw",
+      "description": "emperor who dismissed him, called him back and in the end approved his killing",
+      "important": true
+    }
+  ]
+}

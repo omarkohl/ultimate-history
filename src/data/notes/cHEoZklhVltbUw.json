@@ -1,0 +1,32 @@
+{
+  "type": "person",
+  "name": "John Roebuck",
+  "known_for": "British physician, chemist, and industrialist; pioneered sulfuric acid production; founded Carron ironworks; early backer of Watt's steam engine.",
+  "date_start": "1718",
+  "date_end": "17 July 1794",
+  "notes": "Revolutionized sulfuric acid production with leaden condensing chambers (1746). Founded Carron ironworks in 1759, the foundation of the Scottish iron industry. Elected Fellow of the Royal Society in 1764.",
+  "source_license": "Claude Sonnet 4.5",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Economy",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "TEh0eWRFKX03bg",
+      "description": "inventor whose steam engine Roebuck backed financially from 1768, receiving a two-thirds share in the invention",
+      "important": true
+    },
+    {
+      "target": "cFdIclNLKlFr",
+      "description": "manufacturer who took over Roebuck's share in Watt's patent after Roebuck's bankruptcy in 1772",
+      "important": true
+    },
+    {
+      "target": "d1hpWSh4dGNWVg",
+      "description": "transformation that Roebuck contributed to through innovations in chemistry, iron industry, and backing Watt's engine",
+      "important": true
+    }
+  ]
+}

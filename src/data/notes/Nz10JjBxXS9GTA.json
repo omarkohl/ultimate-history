@@ -1,0 +1,57 @@
+{
+  "type": "person",
+  "name": "Maximilien Robespierre",
+  "known_for": "French revolutionary leader; architect of the Reign of Terror",
+  "date_start": "6 May 1758",
+  "date_end": "28 July 1794",
+  "picture": "uh_maximilien-robespierre.jpg",
+  "notes": "Known as \"The Incorruptible\" for his austere lifestyle. A lawyer by training, he opposed the death penalty before the Revolution but later became its chief advocate. Arrested on 9 Thermidor, he was guillotined the next day without trial, along with 21 supporters. French: [maksimiljɛ̃ ʁɔbɛspjɛʁ]",
+  "source_license": "Image: <a href=\"https://en.wikipedia.org/wiki/File:Robespierre.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "MCpueW81PWIxQA",
+      "description": "former ally whose arrest and execution he supported in 1794",
+      "important": true
+    },
+    {
+      "target": "QCEmKGJ1KU0pQA",
+      "description": "period of mass executions that he led as dominant member of the Committee of Public Safety",
+      "important": true
+    },
+    {
+      "target": "RkhlXW9IJmdOJQ",
+      "description": "fellow radical Jacobin, murdered two weeks before Robespierre joined the Committee of Public Safety",
+      "important": true
+    },
+    {
+      "target": "T2wrK2MhdXY_Og",
+      "description": "queen who was tried and executed while he led the Committee of Public Safety",
+      "important": true
+    },
+    {
+      "target": "Y1ZQR10-REhMRA",
+      "description": "philosopher whom he admired above all others",
+      "important": true
+    },
+    {
+      "target": "bFdiQ01qJktFQg",
+      "description": "coup that overthrew him on 27 July 1794; he was guillotined the next day",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "led the radical Jacobin faction and orchestrated the Reign of Terror",
+      "important": true
+    },
+    {
+      "target": "dzZ1cX1xJWV3UQ",
+      "description": "deposed king whose execution he demanded in the National Convention",
+      "important": true
+    }
+  ]
+}

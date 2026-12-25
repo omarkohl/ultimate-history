@@ -1,0 +1,76 @@
+{
+  "type": "period",
+  "name": "Roman Republic",
+  "summary": "Time after the kings, when elected consuls and the Senate governed Rome",
+  "date_start": "c. 509 BCE",
+  "date_end": "27 BCE",
+  "picture": "uh_roman-republic.jpg",
+  "picture_alt": "Fresco of Cicero speaking against Catiline in the Senate",
+  "notes": "The start is the traditional date.",
+  "source_license": "https://en.wikipedia.org/wiki/Roman_Republic<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Cicero_Denounces_Catiline_in_the_Roman_Senate_by_Cesare_Maccari_-_3.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Europe"
+  ],
+  "relations": [
+    {
+      "target": "QTxNWXBacGJMYA",
+      "description": "came after it, when Augustus became the first emperor",
+      "important": true
+    },
+    {
+      "target": "RkRXdyNxLVBScA",
+      "description": "general who first was an ally of Caesar and then fought against him",
+      "important": true
+    },
+    {
+      "target": "UHBiPk49MEh4KA",
+      "description": "general who defeated Hannibal at Zama",
+      "important": true
+    },
+    {
+      "target": "ZTdKI3oxOT5xZg",
+      "description": "Dictator near the end of the Republic",
+      "important": true
+    },
+    {
+      "target": "ZTg2PUhhSHE_eA",
+      "description": "last great battle of its civil wars, which left Octavian without a rival",
+      "important": true
+    },
+    {
+      "target": "aWVXXURjQGh-LQ",
+      "description": "slave revolt led by Spartacus, which Crassus put down",
+      "important": true
+    },
+    {
+      "target": "bSFeeD1OeDFNSA",
+      "description": "Senators killed the dictator",
+      "important": true
+    },
+    {
+      "target": "d0J0QV1bOmE1Vg",
+      "description": "consul who defended its institutions in its last decades",
+      "important": true
+    },
+    {
+      "target": "dkpObjgjZEZZYA",
+      "description": "war that gave Caesar sole power",
+      "important": true
+    },
+    {
+      "target": "dyRRLiR4cm5Qeg",
+      "description": "general of Carthage who won great victories over it in Italy",
+      "important": true
+    },
+    {
+      "target": "eUY6b21YMGJ8Ng",
+      "description": "age of the Greek and Roman world to which it belongs",
+      "important": true
+    },
+    {
+      "target": "eXk-TT5gbi5pcw",
+      "description": "Rome defeated Hannibal's Carthage",
+      "important": true
+    }
+  ]
+}

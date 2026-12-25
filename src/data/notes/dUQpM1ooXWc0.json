@@ -1,0 +1,96 @@
+{
+  "type": "event",
+  "name": "American Civil War",
+  "summary": "A major conflict in the United States between the Union and the Confederacy, primarily over slavery and states’ rights; it reshaped global views on democracy, warfare, and emancipation.",
+  "date_start": "12 April 1861",
+  "date_end": "1865",
+  "picture": "uh_american-civil-war.jpg",
+  "picture_alt": "Colored print of Union and Confederate soldiers with cannons at the Battle of Gettysburg",
+  "notes": "European powers—especially Britain and France—considered recognizing the Confederacy but ultimately stayed neutral. The war accelerated technological warfare developments like ironclads, rail logistics, and rapid telegraph communication.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Battle_of_Gettysburg,_by_Currier_and_Ives.png\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "S3I9QVBfZGp1UA",
+      "description": "Led the Union and made abolition of slavery a central war aim.",
+      "important": true
+    },
+    {
+      "target": "SGo-K0JsWGQyeQ",
+      "description": "Union general whose victories were decisive in winning the war.",
+      "important": true
+    },
+    {
+      "target": "Yk1BdWJNXjVvbQ",
+      "description": "abolitionist who recruited Black troops and advocated for emancipation during the war"
+    },
+    {
+      "target": "YlpbUVVQOyohTg",
+      "description": "vice president and before that military governor of Tennessee during the war"
+    },
+    {
+      "target": "Z3x8ZClrXngtcA",
+      "description": "Commanded the main Confederate army and shaped the conflict’s military course.",
+      "important": true
+    },
+    {
+      "target": "aDZAckVfTj95Tg",
+      "description": "senator who tried to manage the tensions that led to the war through popular sovereignty; supported Lincoln after Fort Sumter"
+    },
+    {
+      "target": "aEJXYjBjPSlqaQ",
+      "description": "president of the Confederate States from 1861 to 1865",
+      "important": true
+    },
+    {
+      "target": "aThxW2BUJHlNOw",
+      "description": "abolition of slavery that resulted from the war",
+      "important": true
+    },
+    {
+      "target": "aWBHKX5TSkg2PA",
+      "description": "Secretary of State who kept the UK and France from recognizing the Confederacy"
+    },
+    {
+      "target": "bFBRLTNtbDQkNw",
+      "description": "proclamation that transformed the war's purpose to include ending slavery",
+      "important": true
+    },
+    {
+      "target": "bipUcUtFNTpWMA",
+      "description": "Rail networks played a crucial role in troop and supply movements.",
+      "important": true
+    },
+    {
+      "target": "cDFLRz1mUDlUWQ",
+      "description": "Postwar growth accelerated industrial and technological change.",
+      "important": true
+    },
+    {
+      "target": "cTFgJWwjfEdIIw",
+      "description": "final phase of the war"
+    },
+    {
+      "target": "cnUxXWdHaE5RcA",
+      "description": "the Confederacy's most celebrated general before his accidental death"
+    },
+    {
+      "target": "d1hpWSh4dGNWVg",
+      "description": "Industrialization created economic and social divisions between North and South.",
+      "important": true
+    },
+    {
+      "target": "dmlqe31AanhmVA",
+      "description": "decisive turning point in the war"
+    },
+    {
+      "target": "eSVNNlIqYnVvYw",
+      "description": "Union general whose campaigns through the South devastated the Confederate capacity to wage war",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "type": "event",
+  "name": "Battle of Waterloo",
+  "summary": "Napoleon's final defeat by Wellington and Blücher; ended the Hundred Days and the Napoleonic Wars.",
+  "date_start": "18 June 1815",
+  "picture": "uh_battle-of-waterloo.jpg",
+  "picture_alt": "Painting of the battlefield with infantry, cavalry and smoke",
+  "notes": "Fought on June 18, 1815. Napoleon's delay waiting for dry ground allowed Prussian reinforcements to arrive, sealing his defeat.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Battle_of_Waterloo_1815.PNG\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "The Battle of Waterloo was the final battle of the Napoleonic Wars.",
+      "important": true
+    },
+    {
+      "target": "ZEVRejNlODx-TQ",
+      "description": "The post-war settlement was ongoing when Waterloo was fought.",
+      "important": true
+    },
+    {
+      "target": "ajZ6UipjKlpxdw",
+      "description": "Led the Prussian army whose arrival turned the tide of battle.",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "The wars grew out of revolutionary France.",
+      "important": true
+    },
+    {
+      "target": "eW9LY15JaEpWbg",
+      "description": "Commanded the allied army that defeated Napoleon.",
+      "important": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "Led French forces in his final battle before second abdication and exile.",
+      "important": true
+    }
+  ]
+}

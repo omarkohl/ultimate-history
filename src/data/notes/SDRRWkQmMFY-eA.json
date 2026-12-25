@@ -1,0 +1,62 @@
+{
+  "type": "event",
+  "name": "Second French Republic",
+  "summary": "Short-lived republican government formed after the 1848 revolution in France.",
+  "date_start": "24 February 1848",
+  "date_end": "2 December 1852",
+  "picture": "uh_second-french-republic.jpg",
+  "picture_alt": "Painting of Alphonse de Lamartine refusing the red flag in front of the town hall of Paris",
+  "notes": "Ended when Louis-Napoleon declared himself Emperor Napoleon III.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Philippoteaux_-_Lamartine_in_front_of_the_Town_Hall_of_Paris_rejects_the_red_flag.jpg\">Wikimedia Commons</a> (<a href=\"https://creativecommons.org/publicdomain/zero/1.0/deed.en\">CC0</a>)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QzZgZ201dz88Lw",
+      "description": "head of the provisional government and Foreign Minister",
+      "important": true
+    },
+    {
+      "target": "R30zJUw5PXdGNg",
+      "description": "Served briefly in the provisional government, advocating social reforms.",
+      "important": true
+    },
+    {
+      "target": "RHR5WnE1VTlScQ",
+      "description": "Created as a direct outcome of the 1848 revolution in France.",
+      "important": true
+    },
+    {
+      "target": "RXRkKn1tLy4xJA",
+      "description": "The war ended the Second Empire that had replaced the Republic.",
+      "important": true
+    },
+    {
+      "target": "ZGdpeUorQ2Q-eg",
+      "description": "Later radical republicanism emerged after the fall of the Second Empire.",
+      "important": true
+    },
+    {
+      "target": "cC5pTD0jNlJoLw",
+      "description": "Elected president of the Republic before proclaiming himself emperor; born Louis-Napoléon Bonaparte.",
+      "important": true
+    },
+    {
+      "target": "cnhmL1NeaiNJUg",
+      "description": "Participated in politics and later chronicled the era’s struggles.",
+      "important": true
+    },
+    {
+      "target": "dGhLNjNbWlcuVA",
+      "description": "Minister of the Interior in the provisional government",
+      "important": true
+    },
+    {
+      "target": "dVNvWDA7JDZXXQ",
+      "description": "novelist who supported the revolution that established the republic and attempted to enter politics"
+    }
+  ]
+}

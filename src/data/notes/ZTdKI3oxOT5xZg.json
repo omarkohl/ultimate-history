@@ -1,0 +1,68 @@
+{
+  "type": "person",
+  "name": "Julius Caesar",
+  "known_for": "Roman general who conquered Gaul, won a civil war and became dictator for life",
+  "date_start": "12 July 100 BCE",
+  "date_end": "15 March 44 BCE",
+  "picture": "uh_julius-caesar.jpg",
+  "picture_alt": "Marble head of Caesar with a lined face, short hair and a high forehead",
+  "notes": "His family name became a title for rulers: Kaiser and tsar both come from Caesar. In 46 BCE he introduced the Julian calendar with a leap day every four years. Some sources give 13 July as his birthday. He was never emperor.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Retrato_de_Julio_C%C3%A9sar_(26724093101)_(cropped).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::1st_Century_BCE",
+    "UH::Region::Europe::Southern",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RkRXdyNxLVBScA",
+      "description": "ally and son-in-law who became his enemy in the civil war",
+      "important": true
+    },
+    {
+      "target": "RnxOR2hHfSRTcw",
+      "description": "conquest that brought him fame, money and an experienced army",
+      "important": true
+    },
+    {
+      "target": "TV5aZWl7P3Bkfg",
+      "description": "loyal officer who gave the famous speech at his funeral",
+      "important": true
+    },
+    {
+      "target": "TXszaWB3IVZ0aw",
+      "description": "queen of Egypt whom he put back on her throne and with whom he probably had a son, Caesarion",
+      "important": true
+    },
+    {
+      "target": "bSFeeD1OeDFNSA",
+      "description": "murder a few weeks after he had become dictator for life",
+      "important": true
+    },
+    {
+      "target": "c0VSWGFPZDt-cg",
+      "description": "great-nephew whom he adopted in his will and who completed the change from republic to monarchy",
+      "important": true
+    },
+    {
+      "target": "d0J0QV1bOmE1Vg",
+      "description": "orator who opposed his rule but whose style he admired and whom he pardoned after the civil war",
+      "important": true
+    },
+    {
+      "target": "dkB0WzNfdn5BRg",
+      "description": "dictator whose murder he made into a tragedy"
+    },
+    {
+      "target": "dkpObjgjZEZZYA",
+      "description": "war that he started because he did not want to give up his army and return as a private person",
+      "important": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "general who studied his campaigns and wrote a commentary on them on Saint Helena"
+    }
+  ]
+}

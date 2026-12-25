@@ -1,0 +1,31 @@
+{
+  "type": "cloze",
+  "text": "The wars between Rome and Carthage:<ul><li>Second Punic War: {{c1::Hannibal}} invaded Italy, but {{c2::Scipio Africanus}} defeated him in Africa</li><li>Third Punic War: Rome {{c3::destroyed Carthage}}</li></ul>",
+  "notes": "The decisive battle of the second war was at Zama in 202 BCE.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Battle_of_Zama\">Battle of Zama</a>, <a href=\"https://en.wikipedia.org/wiki/Third_Punic_War\">Third Punic War</a>",
+  "tags": [
+    "UH::Period::2nd_Century_BCE",
+    "UH::Period::3rd_Century_BCE",
+    "UH::Region::Africa::North",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "UHBiPk49MEh4KA",
+      "important": true
+    },
+    {
+      "target": "aDA_Lk01IXdjbg",
+      "important": true
+    },
+    {
+      "target": "dyRRLiR4cm5Qeg",
+      "important": true
+    },
+    {
+      "target": "eXk-TT5gbi5pcw",
+      "important": true
+    }
+  ]
+}

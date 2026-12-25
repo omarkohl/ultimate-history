@@ -1,0 +1,15 @@
+{
+  "type": "cloze",
+  "text": "{{c1::Simón Bolívar}} played a central role in the independence of:<br><ul><li>{{c2::Bolivia}}</li><li>{{c3::Colombia}}</li><li>{{c4::Ecuador}}</li><li>{{c5::Peru}}</li><li>{{c6::Venezuela}}</li></ul>",
+  "notes": "Known as “El Libertador,” Bolívar envisioned a large unified Latin American state, though regional divisions prevented it.",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::South"
+  ],
+  "relations": [
+    {
+      "target": "by9vVDdqbjJ3Vw",
+      "important": true
+    }
+  ]
+}

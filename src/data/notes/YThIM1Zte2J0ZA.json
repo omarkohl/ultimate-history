@@ -1,0 +1,38 @@
+{
+  "type": "person",
+  "name": "Douglas Haig",
+  "known_for": "British Field Marshal and Commander-in-Chief of the BEF, controversial for Somme and Passchendaele casualties",
+  "date_start": "19 June 1861",
+  "date_end": "29 January 1928",
+  "picture": "uh_douglas-haig.jpg",
+  "notes": "Born June 19, 1861, in Edinburgh, into a wealthy whisky-distilling family of ancient Scottish lineage. Graduate of the Royal Military College at Sandhurst. Served in Sudan (1898) and the South African War (1899–1902). Became Commander of the British Expeditionary Force (BEF) in France in December 1915. Directed the Battle of the Somme (July–November 1916), which cost 420,000 British casualties; the first day alone saw nearly 57,500 casualties including 19,240 killed—the bloodiest day in British military history. Also commanded at Passchendaele (1917). Nicknamed 'Butcher Haig' for the two million British casualties under his command. Led the successful final Allied offensive of 1918. His reputation remains controversial. After the war, helped establish the Royal British Legion. American General Pershing called him 'the man who won the war.' Vast numbers attended his funeral in 1928.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Sir_Douglas_Haig.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "OS9nRGYlKTFDcg",
+      "description": "coordinated British and French operations as commanders on the Western Front, including joint offensives and mutual support",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "commanded British forces on the Western Front from December 1915, leading costly offensives including the Somme but ultimately achieving victory",
+      "important": true
+    },
+    {
+      "target": "WzBnIX4oPkNDPQ",
+      "description": "Allied Supreme Commander who coordinated Haig's British forces in the final offensives of 1918",
+      "important": true
+    },
+    {
+      "target": "a1QyNlVDXnlDJg",
+      "description": "commanded British forces in the offensive that cost 420,000 British casualties including 19,240 killed on the first day alone—the bloodiest day in British military history",
+      "important": true
+    }
+  ]
+}

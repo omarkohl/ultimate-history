@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "Gustav Stresemann",
+  "known_for": "German Chancellor and foreign minister who reconciled Germany with France after World War I",
+  "date_start": "10 May 1878",
+  "date_end": "3 October 1929",
+  "picture": "uh_gustav-stresemann.jpg",
+  "picture_alt": "Black-and-white photograph of a bald Stresemann in a dark suit, with a small mustache",
+  "notes": "Chancellor only from August to November 1923, then foreign minister until his death. He shared the Nobel Peace Prize of 1926 with the French foreign minister Aristide Briand. German: [ˈɡʊstaf ˈʃtʁeːzəˌman]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_146-1989-040-27,_Gustav_Stresemann.jpg\">Wikimedia Commons</a> by Bundesarchiv, Bild 146-1989-040-27 (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en\">CC BY-SA 3.0 de</a>)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "UXk2XjprSEg4Pg",
+      "description": "coup attempt that took place while he was Chancellor",
+      "important": true
+    },
+    {
+      "target": "cU1KOj5sbSgkMQ",
+      "description": "agreements that were his greatest success and brought him the Nobel Peace Prize",
+      "important": true
+    },
+    {
+      "target": "dj4yMVl5LTRhaQ",
+      "description": "organization into which he led Germany in 1926",
+      "important": true
+    },
+    {
+      "target": "ejpEalt7MUs7dw",
+      "description": "republic that he helped to stabilize in 1923 and represented abroad until his death",
+      "important": true
+    }
+  ]
+}

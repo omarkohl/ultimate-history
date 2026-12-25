@@ -1,0 +1,43 @@
+{
+  "type": "event",
+  "name": "Second Sino-Japanese War",
+  "summary": "Japanese invasion of China, which became the Asian part of World War II",
+  "date_start": "7 July 1937",
+  "date_end": "September 1945",
+  "picture": "uh_second-sino-japanese-war.jpg",
+  "picture_alt": "Photograph of Japanese soldiers with gas masks in the ruins of Shanghai",
+  "notes": "It began with a clash at the Marco Polo Bridge near Beijing. In the Nanjing Massacre, which began in December 1937, Japanese troops murdered a very large number of civilians and prisoners; estimates vary from tens of thousands to 300,000.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Japanese_Special_Naval_Landing_Forces_in_Battle_of_Shanghai_1937.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "merged into the world war after the attack on Pearl Harbor",
+      "important": true
+    },
+    {
+      "target": "ZUt3RFQwdyh1Lg",
+      "description": "emperor of Japan during the war",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "leader who directed the Chinese resistance from the wartime capital Chongqing",
+      "important": true
+    },
+    {
+      "target": "azlIM2ZVJENPOw",
+      "description": "led to the American oil embargo and so to the attack",
+      "important": true
+    },
+    {
+      "target": "cn4hNzRhRCxUeQ",
+      "description": "earlier conquest from which Japan continued its expansion into China",
+      "important": true
+    }
+  ]
+}

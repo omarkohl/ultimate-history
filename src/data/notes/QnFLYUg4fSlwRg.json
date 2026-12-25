@@ -1,0 +1,245 @@
+{
+  "type": "event",
+  "name": "World War I",
+  "summary": "Global conflict between Allied and Central Powers that killed 9 million soldiers and ended four empires",
+  "date_start": "28 July 1914",
+  "date_end": "11 November 1918",
+  "picture": "uh_world-war-i.jpg",
+  "picture_alt": "Photograph of Australian soldiers on a wooden track through a destroyed forest near Ypres",
+  "notes": "Began July 28, 1914, when Austria-Hungary declared war on Serbia, triggering a cascade of alliance obligations. The Central Powers (Germany, Austria-Hungary, Ottoman Empire, Bulgaria) fought the Allied Powers (France, Britain, Russia, Italy, Japan, USA, and others). The war introduced trench warfare, poison gas, tanks, submarines, and aircraft on a massive scale. Major fronts included the Western Front (France/Belgium), Eastern Front (Russia), Italian Front, Balkans, Middle East, and colonial theaters. The war killed approximately 9 million soldiers and 21 million wounded, plus 5+ million civilian deaths from disease, starvation, and exposure. Four imperial dynasties collapsed: the Habsburgs, Hohenzollerns, Ottomans, and Romanovs. Ended with the Armistice of November 11, 1918, and formally concluded by the Treaty of Versailles (June 28, 1919).",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Chateau_Wood_Ypres_1917.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Global",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "I316anI9e2JIdA",
+      "description": "Germany's last major offensive, whose failure led to German defeat"
+    },
+    {
+      "target": "I3NUckJ6KEpbVw",
+      "description": "German commander on the Eastern Front, who later dominated German war strategy",
+      "important": true
+    },
+    {
+      "target": "K0VrU1syJn1MZQ",
+      "description": "revolution that took Russia out of the war and freed German forces for the west"
+    },
+    {
+      "target": "KSZzc2gwKTBeNg",
+      "description": "end of the alliance system that had preserved European peace, which contributed to the tensions that led to war"
+    },
+    {
+      "target": "KTl0OCRefSFQMQ",
+      "description": "leader of the Russian Provisional Government, undermined by his decision to continue the war"
+    },
+    {
+      "target": "KkRhK31oPX5NSQ",
+      "description": "agreement between Britain and France that helped to determine the alliances when the war broke out"
+    },
+    {
+      "target": "MHpKTjYmKHoldg",
+      "description": "treaty that formally ended the war with Germany",
+      "important": true
+    },
+    {
+      "target": "MkJRNEYhXkorKQ",
+      "description": "German Chancellor at the outbreak of the war, who had issued the 'blank check' to Austria-Hungary"
+    },
+    {
+      "target": "N3Vdakt7Kk9RSg",
+      "description": "failed Allied attempt to knock the Ottoman Empire out of the war"
+    },
+    {
+      "target": "N3cySjg-JkVuMw",
+      "description": "earlier crisis that damaged the relations of Austria-Hungary with Serbia and Russia"
+    },
+    {
+      "target": "NFRlK3R1PjJOPg",
+      "description": "battle that ended German hopes of a quick victory and led to four years of trench warfare"
+    },
+    {
+      "target": "NUNZOXBsJHJ5dQ",
+      "description": "agreement that completed the Triple Entente, the Allied alignment when the war broke out in 1914"
+    },
+    {
+      "target": "NzBnWWZsPGtdWA",
+      "description": "Russian empress whose German origins led to false rumors of espionage during the war"
+    },
+    {
+      "target": "ODw8S3hQJHh5cw",
+      "description": "French Prime Minister from November 1917, who rallied France through the war's final year",
+      "important": true
+    },
+    {
+      "target": "OS9nRGYlKTFDcg",
+      "description": "defender of Verdun and later Commander-in-Chief, who suppressed the 1917 mutinies with reforms"
+    },
+    {
+      "target": "OSYwRU4qPnlAWQ",
+      "description": "crisis three years before the war that increased the estrangement between Britain and Germany"
+    },
+    {
+      "target": "QCRVYXlMJmR9eA",
+      "description": "Ottoman officer who gained experience and reputation at Gallipoli and on other fronts"
+    },
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "followed only two decades later by a second and even deadlier world war"
+    },
+    {
+      "target": "REo4OS5ZM0Z1Wg",
+      "description": "war in which the later president Truman commanded an artillery battery"
+    },
+    {
+      "target": "RWVkKT4oWzlEQQ",
+      "description": "treaty that brought the last formal peace of the war, with Turkey"
+    },
+    {
+      "target": "Rk1dS2xvXjl3WA",
+      "description": "assassin whose killing of Archduke Franz Ferdinand led to the outbreak of the war"
+    },
+    {
+      "target": "S2l0UGNLJE5RQw",
+      "description": "conference at which the victorious Allies established the peace terms"
+    },
+    {
+      "target": "TitYWWRXeytdQg",
+      "description": "US president who kept the US neutral until 1917 and then brought American forces into the war",
+      "important": true
+    },
+    {
+      "target": "Tj54c1kxPSF3QA",
+      "description": "war over which Mussolini broke with the Socialists"
+    },
+    {
+      "target": "UFtiOShGKkQqRQ",
+      "description": "Quartermaster General who effectively directed Germany's military strategy from 1916"
+    },
+    {
+      "target": "WD05SXdjPFczag",
+      "description": "armistice that ended the fighting on November 11, 1918",
+      "important": true
+    },
+    {
+      "target": "WzBnIX4oPkNDPQ",
+      "description": "Supreme Allied Commander who coordinated the final offensives that won the war",
+      "important": true
+    },
+    {
+      "target": "XVg-XXpCPSUrUw",
+      "description": "treaty that ended Russia's participation in the war on harsh German terms"
+    },
+    {
+      "target": "XXV-KWwwfTcwKA",
+      "description": "mystic whose influence on ministerial appointments undermined the Russian war effort"
+    },
+    {
+      "target": "YThIM1Zte2J0ZA",
+      "description": "commander of the British forces on the Western Front from December 1915"
+    },
+    {
+      "target": "YihRV1N9MEwtPw",
+      "description": "immediate trigger of the war, after which Austria-Hungary issued an ultimatum to Serbia",
+      "important": true
+    },
+    {
+      "target": "ZDwyTGl9XV4xSw",
+      "description": "early German victory on the Eastern Front that made Hindenburg's and Ludendorff's reputations"
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "war in which Hitler served on the Western Front as a messenger"
+    },
+    {
+      "target": "ZXZ9QXRpQGF1Uw",
+      "description": "builder of the German navy, whose arms race with Britain helped to bring Britain into the war"
+    },
+    {
+      "target": "a1FXJGtXK1R2MA",
+      "description": "war whose Ottoman defeat led to the Turkish struggle against partition"
+    },
+    {
+      "target": "a1QyNlVDXnlDJg",
+      "description": "massive Anglo-French offensive with over one million casualties for minimal territorial gains"
+    },
+    {
+      "target": "a25fbE4ubV1-Sg",
+      "description": "war in which the later prime minister Churchill served as minister and as an officer at the front"
+    },
+    {
+      "target": "aUYmRnFoXjBBQA",
+      "description": "earlier revolution whose lack of lasting reform left the regime vulnerable to the strains of the war"
+    },
+    {
+      "target": "aVZycX1FKjdbeA",
+      "description": "commander of the American Expeditionary Forces, who kept them under a unified American command"
+    },
+    {
+      "target": "an5zXlc2XWsyRA",
+      "description": "earlier wars that enlarged Serbia, alarmed Austria-Hungary, and destabilized the region"
+    },
+    {
+      "target": "b0xUZFElJEEqKw",
+      "description": "longest battle of the war, in which Germany attempted to 'bleed France white'",
+      "important": true
+    },
+    {
+      "target": "bVNSaHRZXUdHZA",
+      "description": "German emperor who led Germany into the war and supported Austria-Hungary's ultimatum to Serbia",
+      "important": true
+    },
+    {
+      "target": "bVNiIUZza3VIew",
+      "description": "war that left Italy with unrest and nationalist anger, which helped the Fascists to power"
+    },
+    {
+      "target": "c1ZPNjBxKkgxSg",
+      "description": "German Chief of Staff from 1914 to 1916, who orchestrated major operations including Verdun"
+    },
+    {
+      "target": "cShYN2daXUMoJg",
+      "description": "diplomatic crisis in which alliance obligations turned an assassination into a continental war",
+      "important": true
+    },
+    {
+      "target": "cXE0JDNWKHlEVA",
+      "description": "revolution triggered by Russia's military failures and war exhaustion"
+    },
+    {
+      "target": "d2w-OW96XWdCRQ",
+      "description": "British Prime Minister from December 1916, who provided more energetic war leadership"
+    },
+    {
+      "target": "dTZ4TX5KQHApNA",
+      "description": "alliance activated in 1914 that committed Russia and France to act against Germany and Austria-Hungary"
+    },
+    {
+      "target": "diNwPkg2c2B6QQ",
+      "description": "age that historians let end with the outbreak of this war",
+      "important": true
+    },
+    {
+      "target": "dj4yMVl5LTRhaQ",
+      "description": "created after the war to prevent another one"
+    },
+    {
+      "target": "e291bnVaKE9FOA",
+      "description": "German Chief of Staff at the outbreak of the war, replaced after his failure at the Marne"
+    },
+    {
+      "target": "ejpEalt7MUs7dw",
+      "description": "war whose loss turned the German Empire into a republic"
+    },
+    {
+      "target": "ez5VQF1DJitAaA",
+      "description": "civil war that emerged from Russia's withdrawal from the war, with Allied intervention against the Reds"
+    },
+    {
+      "target": "fUFePlg8fUhyTw",
+      "description": "early crisis that increased the tensions between the alliances"
+    }
+  ]
+}

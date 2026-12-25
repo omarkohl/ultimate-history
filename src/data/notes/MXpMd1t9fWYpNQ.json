@@ -1,0 +1,62 @@
+{
+  "type": "person",
+  "name": "Leon Trotsky",
+  "known_for": "Bolshevik revolutionary who was key leader of the October Revolution and founder of the Red Army",
+  "date_start": "7 November 1879",
+  "date_end": "21 August 1940",
+  "picture": "uh_leon-trotsky.jpg",
+  "notes": "Born Lev Davidovich Bronstein on November 7, 1879, in Yanovka, Ukraine. Joined revolutionary movements as a teenager and was exiled to Siberia twice. Initially aligned with the Mensheviks but joined the Bolsheviks in 1917. Elected chairman of the Petrograd Soviet in September 1917. Played a crucial role in organizing the October Revolution alongside Lenin. Served as People's Commissar for Foreign Affairs (1917–1918), negotiating the Treaty of Brest-Litovsk. Founded and commanded the Red Army (1918–1924), leading it to victory in the Russian Civil War. After Lenin's death, lost the power struggle to Stalin. Expelled from the Communist Party (1927) and exiled from the Soviet Union (1929). Assassinated by Soviet agent Ramón Mercader with an ice axe in Mexico City on August 21, 1940. Born 26 October 1879 in the Old Style calendar.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Leon_Trotsky_1918_(3x4_rotated_cropped_b).jpg\">Wikipedia</a> (CC0 1.0)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "K0VrU1syJn1MZQ",
+      "description": "organized the Military Revolutionary Committee as chairman of the Petrograd Soviet, planning and executing the seizure of power",
+      "important": true
+    },
+    {
+      "target": "TT03aS85W3k1Tw",
+      "description": "revolutionary partner who provided the political leadership while Trotsky organized the military aspects of the October Revolution",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "rival who defeated him in the struggle for power, exiled him and ordered his murder",
+      "important": true
+    },
+    {
+      "target": "ZCZGfDVkcWBrcg",
+      "description": "state that he helped to create and that exiled him in 1929"
+    },
+    {
+      "target": "a2R5fF0_MnBAKg",
+      "description": "terror in which he was the main accused in his absence and lost many former comrades"
+    },
+    {
+      "target": "aUYmRnFoXjBBQA",
+      "description": "served as chairman of the St. Petersburg Soviet during the revolution, gaining crucial experience in revolutionary leadership",
+      "important": true
+    },
+    {
+      "target": "cXE0JDNWKHlEVA",
+      "description": "returned from exile to Petrograd in May 1917, joining the Bolsheviks and becoming chairman of the Petrograd Soviet",
+      "important": true
+    },
+    {
+      "target": "eF17eE1iPl54ZQ",
+      "description": "wrote in his diary that he learned of the execution only afterwards, but defended it as necessary",
+      "important": true
+    },
+    {
+      "target": "ez5VQF1DJitAaA",
+      "description": "founded and commanded the Red Army, transforming it from a disorganized force into an effective military that defeated the Whites and foreign intervention",
+      "important": true
+    }
+  ]
+}

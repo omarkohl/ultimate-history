@@ -1,0 +1,32 @@
+{
+  "type": "person",
+  "name": "Jean-Paul Marat",
+  "known_for": "Radical journalist and politician; published L'Ami du peuple; assassinated by Charlotte Corday",
+  "date_start": "24 May 1743",
+  "date_end": "13 July 1793",
+  "picture": "uh_jean-paul-marat.jpg",
+  "notes": "Suffered from a painful skin disease that forced him to work from a medicinal bath. Assassinated by Charlotte Corday on July 13, 1793, while in his bathtub. His death was immortalized in David's painting \"The Death of Marat.\" French: [ʒɑ̃ pɔl maʁa]",
+  "source_license": "Image: <a href=\"https://en.wikipedia.org/wiki/File:Jean-Paul_Marat_portre.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "MCpueW81PWIxQA",
+      "description": "fellow revolutionary leader in early radical phase",
+      "important": true
+    },
+    {
+      "target": "Nz10JjBxXS9GTA",
+      "description": "fellow radical Jacobin",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "radical voice calling for purges of counter-revolutionaries",
+      "important": true
+    }
+  ]
+}

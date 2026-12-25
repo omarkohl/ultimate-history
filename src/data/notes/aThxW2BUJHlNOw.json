@@ -1,0 +1,59 @@
+{
+  "type": "event",
+  "name": "Thirteenth Amendment to the US Constitution",
+  "summary": "Constitutional amendment that abolished slavery and involuntary servitude throughout the United States; first of the three Reconstruction Amendments.",
+  "date_start": "6 December 1865",
+  "picture": "uh_thirteenth-amendment-to-the-us-constitution.jpg",
+  "picture_alt": "Print of the cheering House of Representatives after the vote for the amendment",
+  "notes": "Passed by Senate April 8, 1864, and House January 31, 1865. Ratified December 6, 1865 when Georgia became the 27th state to ratify. Proclaimed December 18, 1865. Exception clause allows involuntary servitude as punishment for crime.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:AdoptionOf13thAmendment.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "S3I9QVBfZGp1UA",
+      "description": "President who pushed for the amendment's passage, though he was assassinated before ratification.",
+      "important": true
+    },
+    {
+      "target": "Yk1BdWJNXjVvbQ",
+      "description": "abolitionist whose life work the amendment fulfilled",
+      "important": true
+    },
+    {
+      "target": "YlpbUVVQOyohTg",
+      "description": "President who secured ratification by requiring Southern states to ratify as part of Reconstruction.",
+      "important": true
+    },
+    {
+      "target": "aWBHKX5TSkg2PA",
+      "description": "Secretary of State who proclaimed the amendment on December 18, 1865.",
+      "important": true
+    },
+    {
+      "target": "bFBRLTNtbDQkNw",
+      "description": "The amendment completed what the proclamation began.",
+      "important": true
+    },
+    {
+      "target": "cTFgJWwjfEdIIw",
+      "description": "campaign whose surrender enabled the amendment's ratification",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "Contemporary period.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "dUQpM1ooXWc0",
+      "description": "The war led to the amendment's passage.",
+      "important": true
+    }
+  ]
+}

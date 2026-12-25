@@ -1,0 +1,33 @@
+{
+  "type": "event",
+  "name": "Gunpowder Plot",
+  "summary": "Failed plan of English Catholics to blow up the king and Parliament",
+  "date_start": "5 November 1605",
+  "picture": "uh_gunpowder-plot.jpg",
+  "picture_alt": "Printed ballad about the plot with a woodcut of Westminster",
+  "notes": "The leader was Robert Catesby. Guy Fawkes was found with 36 barrels of gunpowder under the House of Lords. The British still celebrate the failure on 5 November with fires and fireworks. The date is in the Old Style calendar.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:GunpowderPlot.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "ckQzTCRhLn5nUw",
+      "description": "later conflict in which fear of a Catholic conspiracy was again a factor",
+      "important": true
+    },
+    {
+      "target": "dkB0WzNfdn5BRg",
+      "description": "crime to which his play Macbeth probably alludes",
+      "important": true
+    },
+    {
+      "target": "ent1PTM_VkpCWA",
+      "description": "king who was the target",
+      "important": true
+    }
+  ]
+}

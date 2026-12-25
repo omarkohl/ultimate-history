@@ -1,0 +1,70 @@
+{
+  "type": "event",
+  "name": "Thirty Years' War",
+  "summary": "Devastating religious and political conflict in the Holy Roman Empire that drew in most European powers and left parts of Germany heavily depopulated",
+  "date_start": "23 May 1618",
+  "date_end": "24 October 1648",
+  "picture": "uh_thirty-years-war.jpg",
+  "picture_alt": "Painting of soldiers defending a churchyard",
+  "notes": "France, though Catholic, entered the war against the Habsburgs in 1635, turning it into a Habsburg-Bourbon power struggle as well as a religious one.",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Lessing_-_The_Siege_(Defense_of_a_Church_Courtyard_During_the_Thirty_Years%E2%80%99_War)_-_Google_Art_Project.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Northern",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QVlrTiglREohSg",
+      "description": "began with the Bohemian Revolt that followed the defenestration of two imperial governors in Prague",
+      "important": true
+    },
+    {
+      "target": "RFZqPFp1YjI6Kw",
+      "description": "France entered openly in 1635 against the Habsburgs under his direction",
+      "important": true
+    },
+    {
+      "target": "T2ZFaiRyaittOw",
+      "description": "Swedish intervention from 1630 saved the Protestant cause in Germany",
+      "important": true
+    },
+    {
+      "target": "Y3p1bVdmUkZoLw",
+      "description": "king under whom France entered the war on the side of the Protestants"
+    },
+    {
+      "target": "YioqISE9YGQ5Yw",
+      "description": "commander who changed it with an army that lived from the occupied land",
+      "important": true
+    },
+    {
+      "target": "aD9uLGd8Nlc8Qw",
+      "description": "battle after which the Protestant side had no comparable leader",
+      "important": true
+    },
+    {
+      "target": "aHRbMExtWmxXSA",
+      "description": "French minister who continued the war after the death of Richelieu",
+      "important": true
+    },
+    {
+      "target": "bz1QajNgWXdPaw",
+      "description": "ended through negotiations at Osnabrück and Münster",
+      "important": true
+    },
+    {
+      "target": "d184W14tVlQ6Mw",
+      "description": "emperor whose Catholic policy in Bohemia and Germany drove the war",
+      "important": true
+    },
+    {
+      "target": "ent1PTM_VkpCWA",
+      "description": "king whose son-in-law Frederick of the Palatinate accepted the crown of Bohemia"
+    }
+  ]
+}

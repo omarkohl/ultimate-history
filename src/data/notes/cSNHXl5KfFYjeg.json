@@ -1,0 +1,16 @@
+{
+  "type": "qa",
+  "question": "What was the primary cause of the American Civil War?",
+  "answer": "Conflict over slavery, especially its expansion into new territories.",
+  "notes": "The war saw major technological changes such as ironclads, telegraphs, and railroads, and resulted in the abolition of slavery.",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::North"
+  ],
+  "relations": [
+    {
+      "target": "dUQpM1ooXWc0",
+      "important": true
+    }
+  ]
+}

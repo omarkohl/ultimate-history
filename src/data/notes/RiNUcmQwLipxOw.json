@@ -1,0 +1,39 @@
+{
+  "type": "period",
+  "name": "Cenozoic",
+  "summary": "Current geological era, which began when the dinosaurs other than birds died out; mammals and birds became much more diverse",
+  "date_start": "c. 66,000,000 BCE",
+  "picture": "uh_cenozoic.jpg",
+  "picture_alt": "Drawing of Palaeotherium, an early hoofed mammal",
+  "source_license": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf<br>https://en.wikipedia.org/wiki/Cenozoic<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Paleotherium_magnum.jpg\">Wikimedia Commons</a> by ДиБгд (<a href=\"https://creativecommons.org/licenses/by-sa/4.0\">CC BY-SA 4.0</a>)",
+  "tags": [
+    "UH::Region::Global"
+  ],
+  "relations": [
+    {
+      "target": "QVlmRV5-RFZyKw",
+      "description": "part of it with repeated ice ages",
+      "important": true
+    },
+    {
+      "target": "ZjxaYWUjcWFzQQ",
+      "description": "very early hominin from this era",
+      "important": true
+    },
+    {
+      "target": "bldCZFh7JFQrYg",
+      "description": "came before it, as the age of the dinosaurs",
+      "important": true
+    },
+    {
+      "target": "cm43IyY8XTtseA",
+      "description": "its current epoch, which includes all of written history",
+      "important": true
+    },
+    {
+      "target": "eGE1PCVxdXhuNQ",
+      "description": "early hominin from this era who walked upright",
+      "important": true
+    }
+  ]
+}

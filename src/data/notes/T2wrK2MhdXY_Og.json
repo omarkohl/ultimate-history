@@ -1,0 +1,42 @@
+{
+  "type": "person",
+  "name": "Marie Antoinette",
+  "known_for": "Queen of France, executed during the French Revolution; became a symbol of royal excess",
+  "date_start": "2 November 1755",
+  "date_end": "16 October 1793",
+  "picture": "uh_marie-antoinette.jpg",
+  "notes": "Born an Austrian archduchess, she became a symbol of royal excess. The famous quote \"Let them eat cake\" was never actually said by her. She was tried for treason and executed by guillotine on October 16, 1793, nine months after her husband.",
+  "source_license": "Image: <a href=\"https://en.wikipedia.org/wiki/File:Marie-Antoinette,_1775_-_Musée_Antoine_Lécuyer.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "Nz10JjBxXS9GTA",
+      "description": "revolutionary who prosecuted her during the Terror",
+      "important": true
+    },
+    {
+      "target": "QCEmKGJ1KU0pQA",
+      "description": "period during which the Revolutionary Tribunal tried and executed her",
+      "important": true
+    },
+    {
+      "target": "S2hzN1IpLzxOJA",
+      "description": "mother who arranged her marriage to seal the alliance with France",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "revolution that overthrew the monarchy and led to her execution in October 1793",
+      "important": true
+    },
+    {
+      "target": "dzZ1cX1xJWV3UQ",
+      "description": "husband, whom she married in 1770 to strengthen the alliance between Austria and France",
+      "important": true
+    }
+  ]
+}

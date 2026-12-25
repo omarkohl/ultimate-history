@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "Neville Chamberlain",
+  "known_for": "British Prime Minister known for the policy of appeasement toward Hitler",
+  "date_start": "18 March 1869",
+  "date_end": "9 November 1940",
+  "picture": "uh_neville-chamberlain.jpg",
+  "picture_alt": "Black-and-white photograph of Chamberlain in a dark suit with a wing collar and a mustache",
+  "notes": "On his return from Munich he spoke of \"peace for our time\". He was a son of the politician Joseph Chamberlain and a half-brother of Austen Chamberlain, who had negotiated the Locarno Treaties.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Neville-Chamberlain.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war that proved the failure of his policy and led to his resignation in May 1940",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "dictator whose demands he tried to satisfy with concessions",
+      "important": true
+    },
+    {
+      "target": "a25fbE4ubV1-Sg",
+      "description": "successor who had been the sharpest critic of the Munich Agreement",
+      "important": true
+    },
+    {
+      "target": "eW9MX0gkb210Uw",
+      "description": "agreement that made him popular for a short time and later became the symbol of failed appeasement",
+      "important": true
+    }
+  ]
+}

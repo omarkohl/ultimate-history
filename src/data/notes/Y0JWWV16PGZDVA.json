@@ -1,0 +1,38 @@
+{
+  "type": "person",
+  "name": "Haile Selassie",
+  "known_for": "Last emperor of Ethiopia, who resisted the Italian invasion and appealed to the League of Nations",
+  "date_start": "23 July 1892",
+  "date_end": "27 August 1975",
+  "picture": "uh_haile-selassie.jpg",
+  "picture_alt": "Color picture of a bearded Haile Selassie in a dark dress uniform with gold epaulettes and medals",
+  "notes": "Regent from 1916 and emperor from 1930 until a military coup in 1974. His title before the coronation, Ras Tafari, gave the Rastafari movement its name.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Haile_Selassie_in_full_dress_(3x4_cropped).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Africa::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war that allowed him to return to his throne in 1941 with British help",
+      "important": true
+    },
+    {
+      "target": "R1MseUExN1lxYQ",
+      "description": "invasion that drove him into exile from 1936 until his return in 1941",
+      "important": true
+    },
+    {
+      "target": "Tj54c1kxPSF3QA",
+      "description": "dictator who attacked his country without a declaration of war",
+      "important": true
+    },
+    {
+      "target": "dj4yMVl5LTRhaQ",
+      "description": "assembly to which he appealed in Geneva in June 1936 with a famous speech",
+      "important": true
+    }
+  ]
+}

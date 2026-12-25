@@ -1,0 +1,47 @@
+{
+  "type": "event",
+  "name": "French Invasion of Egypt and Syria",
+  "summary": "Napoleon's military expedition to Egypt and Syria; initially successful with victories at the Pyramids, but undermined by naval defeat at Aboukir Bay and failed siege of Acre; resulted in French scientific discoveries including the Rosetta Stone.",
+  "date_start": "19 May 1798",
+  "date_end": "1801",
+  "picture": "uh_french-invasion-of-egypt-and-syria.jpg",
+  "picture_alt": "Painting of the Battle of the Pyramids",
+  "notes": "Expedition departed Toulon May 19, 1798. Captured Malta June 12. Battle of the Pyramids July 21 defeated Mamluks. Nelson destroyed French fleet at Battle of the Nile (Aboukir Bay) August 1-3, 1798, stranding French army. Napoleon advanced into Syria but failed to capture Acre after two-month siege (March-May 1799). Napoleon departed Egypt August 23, 1799, leaving General Kléber in command. French forces finally surrendered to British September 1801. Commission des Sciences et des Arts discovered Rosetta Stone in 1799.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Francois-Louis-Joseph_Watteau_001.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Africa::North",
+    "UH::Region::Asia::West",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "This expedition was a precursor to the Napoleonic Wars.",
+      "important": true
+    },
+    {
+      "target": "UXpmTSRhWW5QeA",
+      "description": "Destroyed the French fleet at the Battle of the Nile, stranding Napoleon's army in Egypt.",
+      "important": true
+    },
+    {
+      "target": "ZEVRejNlODx-TQ",
+      "description": "Later event that dealt with Napoleon's legacy.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "The expedition occurred during the Revolutionary period.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "Commanded the expedition seeking to threaten British India and establish French presence in the East.",
+      "important": true
+    }
+  ]
+}

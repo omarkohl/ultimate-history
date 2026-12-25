@@ -1,0 +1,42 @@
+{
+  "type": "person",
+  "name": "Lucius Verus",
+  "known_for": "Roman co-emperor with Marcus Aurelius (161-169); first time Rome had two emperors with equal power",
+  "date_start": "15 December 130",
+  "date_end": "c. January 169",
+  "picture": "uh_lucius-verus.jpg",
+  "notes": "Though often overshadowed by Marcus Aurelius, Lucius Verus was an effective military commander who led the Parthian War (161-166). He was known for his love of pleasure and luxury, contrasting with the austere Marcus. He died suddenly in 169, possibly from the plague his soldiers brought back from Parthia.",
+  "source_license": "Image: <a href=\"https://en.wikipedia.org/wiki/File:Lucius_Verus_-_MET_-_L.2007.26.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::2nd_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "K11MclVtIypsQw",
+      "description": "co-emperor with equal authority (161-169), the first such arrangement in Roman history",
+      "important": true
+    },
+    {
+      "target": "OTRxVHFQXl4qfQ",
+      "description": "his soldiers returning from the Parthian War (161-166) brought the plague to the Roman Empire",
+      "important": true
+    },
+    {
+      "target": "Q35NZzBKQE51ew",
+      "description": "adoptive father whom Lucius succeeded in 161 together with Marcus Aurelius",
+      "important": true
+    },
+    {
+      "target": "VF5BKkhQPiMpXg",
+      "description": "wife since 164, who gained the title Augusta through the marriage",
+      "important": true
+    },
+    {
+      "target": "fXE8Z1dTKSZebw",
+      "description": "wars for which Lucius went to Aquileia with Marcus Aurelius in 168; he died on the way back in 169",
+      "important": true
+    }
+  ]
+}

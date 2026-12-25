@@ -1,0 +1,65 @@
+{
+  "type": "event",
+  "name": "Hungarian Revolution of 1848–1849",
+  "summary": "Hungarian uprising against Habsburg rule seeking independence and liberal reforms; inspired by wider European revolutions but crushed by combined Austrian and Russian forces.",
+  "date_start": "15 March 1848",
+  "date_end": "1849",
+  "picture": "uh_hungarian-revolution-of-18481849.jpg",
+  "picture_alt": "Painting of Sándor Petőfi reciting his National Song to the crowd",
+  "notes": "Revolution began March 15, 1848, with 12 points of demands including press freedom and independent Hungarian ministry. Hungary declared independence and dethroned the Habsburgs on April 14, 1849. Crushed by Austro-Russian forces; last Hungarian units surrendered August 13, 1849. Followed by harsh Austrian martial law until 1867.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:March15.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RHR5WnE1VTlScQ",
+      "description": "The Hungarian Revolution was part of this wider wave of European revolutions.",
+      "important": true
+    },
+    {
+      "target": "RzJzKXZ3Onw8Tw",
+      "description": "participant who was sentenced to death in absentia but later pardoned",
+      "important": true
+    },
+    {
+      "target": "ZEVRejNlODx-TQ",
+      "description": "Established the Habsburg dominance over Hungary that revolutionaries sought to overthrow.",
+      "important": true
+    },
+    {
+      "target": "bDhSfTNrZDpkbA",
+      "description": "member of the first Hungarian responsible ministry, who played a key role in the uprising",
+      "important": true
+    },
+    {
+      "target": "c1NQQUZeSW08bQ",
+      "description": "Emperor who called in Russian military aid to crush the revolution.",
+      "important": true
+    },
+    {
+      "target": "cnF8azMpLWlmdA",
+      "description": "compromise that ended the absolutist rule imposed after the failed revolution",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "Contemporary period during which this occurred.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "d01HKm4laDlUUw",
+      "description": "Tsar who sent about 200,000 troops to help Austria defeat Hungary.",
+      "important": true
+    },
+    {
+      "target": "dEg1KjthY2Zsbw",
+      "description": "Political leader who became virtual dictator and head of state after Hungary declared independence.",
+      "important": true
+    }
+  ]
+}

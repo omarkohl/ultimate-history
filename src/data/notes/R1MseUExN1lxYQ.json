@@ -1,0 +1,39 @@
+{
+  "type": "event",
+  "name": "Second Italo-Ethiopian War",
+  "summary": "Conquest of one of the last independent states of Africa by Fascist Italy",
+  "date_start": "3 October 1935",
+  "date_end": "May 1936",
+  "picture": "uh_second-italo-ethiopian-war.jpg",
+  "picture_alt": "Photograph of Italian soldiers with a cannon in a rocky landscape",
+  "notes": "Italy used poison gas, although it had signed the Geneva Protocol that prohibits it. Italian troops entered Addis Ababa on 5 May 1936, but Ethiopian resistance continued until the liberation in 1941.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Passo_Uarieu.jpg\">Wikimedia Commons</a> by unknown author (<a href=\"https://creativecommons.org/licenses/by-sa/4.0\">CC BY-SA 4.0</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Africa::East",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Tj54c1kxPSF3QA",
+      "description": "dictator who wanted a new Roman Empire and revenge for the Italian defeat at Adwa in 1896",
+      "important": true
+    },
+    {
+      "target": "Tk5lYWx2XkNNfA",
+      "description": "earlier colonial partition, which Ethiopia had survived as an independent state",
+      "important": true
+    },
+    {
+      "target": "Y0JWWV16PGZDVA",
+      "description": "emperor who led the defense and went into exile in May 1936",
+      "important": true
+    },
+    {
+      "target": "dj4yMVl5LTRhaQ",
+      "description": "organization whose half-hearted sanctions did not stop the attack on one of its members",
+      "important": true
+    }
+  ]
+}

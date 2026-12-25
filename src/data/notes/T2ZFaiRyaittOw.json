@@ -1,0 +1,50 @@
+{
+  "type": "person",
+  "name": "Gustavus Adolphus",
+  "known_for": "Swedish king who modernized warfare, made Sweden a great power and led the Protestant side in the Thirty Years' War",
+  "date_start": "19 December 1594",
+  "date_end": "16 November 1632",
+  "picture": "uh_gustavus-adolphus.jpg",
+  "picture_alt": "Portrait of Gustavus Adolphus with a moustache and pointed beard, in a lace collar",
+  "notes": "Called the \"Lion of the North\". Killed at the Battle of Lützen in 1632, which his army won. Old Style dates: born 9 December 1594, died 6 November 1632.",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Gustavus_Adolphus_of_Sweden#/media/File:Attributed_to_Jacob_Hoefnagel_-_Gustavus_Adolphus,_King_of_Sweden_1611-1632_-_Google_Art_Project.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Northern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RFZqPFp1YjI6Kw",
+      "description": "paid for his intervention in Germany with French subsidies under the Treaty of Bärwalde (1631)",
+      "important": true
+    },
+    {
+      "target": "YioqISE9YGQ5Yw",
+      "description": "commander against whom he fought at Nuremberg and in his last battle",
+      "important": true
+    },
+    {
+      "target": "ZCpnck04TW9OSQ",
+      "description": "ended the position as a great power that he had won for Sweden",
+      "important": true
+    },
+    {
+      "target": "aD9uLGd8Nlc8Qw",
+      "description": "battle that his army won but in which he was killed",
+      "important": true
+    },
+    {
+      "target": "bD1AWyMhLW87JA",
+      "description": "landed in Pomerania in 1630 and led the Protestant side until his death in 1632",
+      "important": true
+    },
+    {
+      "target": "d184W14tVlQ6Mw",
+      "description": "emperor whose power in northern Germany he saw as a threat to Sweden",
+      "important": true
+    }
+  ]
+}

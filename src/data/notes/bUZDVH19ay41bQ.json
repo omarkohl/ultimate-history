@@ -1,0 +1,44 @@
+{
+  "type": "event",
+  "name": "Second French Empire",
+  "summary": "Napoleon III's imperial regime; period of industrialization and modernization of France that ended with defeat in the Franco-Prussian War.",
+  "date_start": "2 December 1852",
+  "date_end": "4 September 1870",
+  "picture": "uh_second-french-empire.jpg",
+  "picture_alt": "Print of the proclamation of the empire in front of the town hall of Paris",
+  "notes": "Established after coup d'état on December 2, 1851. Era of major Paris reconstruction and economic growth. Ended with Napoleon III's capture at Sedan in 1870.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Proclamation_de_l%27Empire,_%C3%A0_l%27H%C3%B4tel_de_ville,_le_2_d%C3%A9cembre_1852.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RXRkKn1tLy4xJA",
+      "description": "War that ended the Second Empire.",
+      "important": true
+    },
+    {
+      "target": "Y2ktflBONnpuWQ",
+      "description": "Napoleon III's major foreign policy venture.",
+      "important": true
+    },
+    {
+      "target": "cC5pTD0jNlJoLw",
+      "description": "Nephew of Napoleon Bonaparte who ruled France as emperor.",
+      "important": true
+    },
+    {
+      "target": "cnhmL1NeaiNJUg",
+      "description": "writer who criticized the regime vehemently from exile in the Channel Islands",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "Contemporary period, Napoleon III and Victoria were contemporaries.",
+      "important": true,
+      "one_way": true
+    }
+  ]
+}

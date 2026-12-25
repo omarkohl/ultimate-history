@@ -1,0 +1,55 @@
+{
+  "type": "event",
+  "name": "First International",
+  "summary": "First international organization uniting socialist and labor movements; founded by Marx and others, dissolved after splits between communists and anarchists.",
+  "date_start": "28 September 1864",
+  "date_end": "15 July 1876",
+  "picture": "uh_first-international.jpg",
+  "picture_alt": "Group photograph of the delegates of the Geneva Congress in 1866",
+  "notes": "Also known as the International Workingmen's Association. Established theoretical foundations for modern socialism, communism, and anarchism.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Geneva_Congress_of_the_First_International,_1866.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "RHR5WnE1VTlScQ",
+      "description": "Earlier revolutionary wave that influenced socialist movements.",
+      "important": true
+    },
+    {
+      "target": "Rm5YPXB4MypiLg",
+      "description": "Led the General Council and wrote the organization's founding documents.",
+      "important": true
+    },
+    {
+      "target": "ZGdpeUorQ2Q-eg",
+      "description": "Major revolutionary event that occurred during the First International's existence.",
+      "important": true
+    },
+    {
+      "target": "akhxYkwkajtqLA",
+      "description": "socialist who worked alongside Marx in the organization to unite workers' movements",
+      "important": true
+    },
+    {
+      "target": "b2s3c2RubyEuMw",
+      "description": "socialist who helped to guide the organization, especially when Marx's health declined",
+      "important": true
+    },
+    {
+      "target": "cWhYfSRuUjNiJA",
+      "description": "Leading anarchist whose conflict with Marx led to the International's split in 1872.",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "Occurred during this period, part of 19th century political movements.",
+      "important": true,
+      "one_way": true
+    }
+  ]
+}

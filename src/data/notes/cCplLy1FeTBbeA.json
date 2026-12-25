@@ -1,0 +1,94 @@
+{
+  "type": "period",
+  "name": "Age of Enlightenment",
+  "summary": "Intellectual movement emphasizing reason, science, and individual rights over tradition and religious authority; philosophers like Voltaire, Locke, and Rousseau challenged absolutism and laid foundations for modern democracy",
+  "date_start": "1687",
+  "date_end": "1789",
+  "picture": "uh_age-of-enlightenment.jpg",
+  "picture_alt": "Painting of writers and philosophers at a reading in a Paris salon",
+  "notes": "Key ideas: natural rights, separation of powers, social contract, religious tolerance. Major centers: France (philosophes), Scotland (Scottish Enlightenment), Germany (Aufklärung). The movement's dates are often marked from Newton's Principia (1687) to the French Revolution (1789).",
+  "source_license": "https://en.wikipedia.org/wiki/Age_of_Enlightenment<br>Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Les_salons_au_XVIIIe_si%C3%A8cle_-_Histoire_Image.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Europe",
+    "UH::Theme::Culture",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "RHQ6cmFNbCw0Yw",
+      "description": "chemist of the Scottish Enlightenment, alongside David Hume, Adam Smith, and James Hutton"
+    },
+    {
+      "target": "Ri87UXFQLklxXw",
+      "description": "king who was regarded as the model of the enlightened ruler"
+    },
+    {
+      "target": "SEFRL11QX2kwJA",
+      "description": "empress who corresponded with its philosophers but did not abolish serfdom"
+    },
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "Post-Enlightenment conflicts tested and spread Enlightenment political ideas.",
+      "important": true
+    },
+    {
+      "target": "Y1ZQR10-REhMRA",
+      "description": "philosopher who added the ideas of popular sovereignty and of natural feeling",
+      "important": true
+    },
+    {
+      "target": "ZTZYQSlmbD40UA",
+      "description": "writer who made its ideas popular in all of Europe with plays, letters and satire",
+      "important": true
+    },
+    {
+      "target": "ZjVzNG1laTp4eQ",
+      "description": "Musical style reflected Enlightenment values of balance and rational form.",
+      "important": true
+    },
+    {
+      "target": "Zll2azJqNmdIMg",
+      "description": "early thinker of the movement in Germany"
+    },
+    {
+      "target": "b206aXQmPUc-VQ",
+      "description": "put its political ideas into the founding document of a state",
+      "important": true
+    },
+    {
+      "target": "bDpFNjBfNGgodQ",
+      "description": "philosopher whose theory of knowledge and political philosophy influenced Voltaire, Rousseau, and the Scottish Enlightenment",
+      "important": true
+    },
+    {
+      "target": "c0w7KFtnPXV-cQ",
+      "description": "philosopher whose idea of an autonomous human reason became a basis of the movement",
+      "important": true
+    },
+    {
+      "target": "cCRwU3VBW3I1Uw",
+      "description": "scientific work whose publication is often taken as the beginning of the movement",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "Revolutionary ideals drew heavily from Enlightenment philosophy about rights and reason.",
+      "important": true
+    },
+    {
+      "target": "dX5KWj8_fFMpTA",
+      "description": "age to whose last part it belongs",
+      "important": true
+    },
+    {
+      "target": "diNwPkg2c2B6QQ",
+      "description": "age that began with the French Revolution, which drew on its ideas",
+      "important": true
+    },
+    {
+      "target": "eksxRCk0Siw5JA",
+      "description": "Embodied Enlightenment ideals through his literary and scientific works.",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "person",
+  "name": "Taung Child",
+  "known_for": "First Australopithecus africanus discovered; provided early evidence for human origins in Africa",
+  "date_start": "c. 2,800,000 BCE",
+  "picture": "uh_taung-child.jpg",
+  "notes": "Australopithecus africanus. Provided the first hint that Darwin may have been correct about humans originating in Africa.",
+  "source_license": "An African History of Africa by Zeinab Badawi (Penguin Random House UK, 2025)<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Taung_Child#/media/File:Taung_child.jpg\">Wikipedia</a> (Creative Commons Attribution-Share Alike 4.0 International)",
+  "tags": [
+    "UH::Period::Prehistory",
+    "UH::Region::Africa::Southern",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "R0orREI5OHUjKw",
+      "description": "naturalist whose theory this fossil supported",
+      "important": true
+    },
+    {
+      "target": "Zn1lLW87fTVgRw",
+      "description": "later specimen of same species (Australopithecus africanus)",
+      "important": true
+    },
+    {
+      "target": "eGE1PCVxdXhuNQ",
+      "description": "earlier Australopithecus species",
+      "important": true
+    }
+  ]
+}

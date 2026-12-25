@@ -1,0 +1,44 @@
+{
+  "type": "person",
+  "name": "Christian IX",
+  "known_for": "King of Denmark; known as 'father-in-law of Europe' due to children's strategic marriages into European royal families.",
+  "date_start": "8 April 1818",
+  "date_end": "29 January 1906",
+  "picture": "uh_christian-ix.jpg",
+  "notes": "Became king in 1863 at age 44. His children married into British, Russian, Greek, and other royal families, making him ancestor to many 20th-century European monarchs. The Schleswig-Holstein question dominated his early reign, resulting in territorial losses to Prussia. Despite this setback, skillfully maintained Denmark's position through dynastic connections.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Christian_IX#/media/File:Christian_IX_of_Denmark_color_altered.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Northern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "SV5RIUQhNzdLSg",
+      "description": "grandson through daughter Dagmar (Maria Feodorovna) who married Alexander III",
+      "important": true
+    },
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "fellow monarch whose son Edward VII married Christian's daughter Alexandra",
+      "important": true
+    },
+    {
+      "target": "aytUfW9HfTBIPA",
+      "description": "conflict in which Denmark lost Schleswig and Holstein to Prussia and Austria, a major crisis early in Christian's reign",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "period during which Christian's children married into the major European royal houses",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "eDIwfj5rUX1keA",
+      "description": "rival monarch during the crisis over Schleswig-Holstein",
+      "important": true
+    }
+  ]
+}

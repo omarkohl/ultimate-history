@@ -1,0 +1,58 @@
+{
+  "type": "event",
+  "name": "Expansion of Railways",
+  "summary": "Rapid spread of railway networks that transformed travel and industry.",
+  "date_start": "1830",
+  "date_end": "1870",
+  "picture": "uh_expansion-of-railways.jpg",
+  "picture_alt": "Painting of a passenger train on the Liverpool and Manchester Railway",
+  "notes": "Enabled mass transportation, urban growth, and national integration.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Opening_Liverpool_and_Manchester_Railway.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe",
+    "UH::Theme::Economy"
+  ],
+  "relations": [
+    {
+      "target": "Qi8pcmdaNzdvWg",
+      "description": "Built major railway lines that demonstrated the potential of rail transport.",
+      "important": true
+    },
+    {
+      "target": "S2UtTE5EOFA5dQ",
+      "description": "engineer who had built a third of England's railway system by 1850",
+      "important": true
+    },
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "Her use of rail travel popularized the new mode of transportation.",
+      "important": true
+    },
+    {
+      "target": "SzkuM2JNWEtURw",
+      "description": "Helped pioneer railway technology adopted across Europe.",
+      "important": true
+    },
+    {
+      "target": "Tk5lYWx2XkNNfA",
+      "description": "Railroads became tools of colonial control and resource extraction.",
+      "important": true
+    },
+    {
+      "target": "cDFLRz1mUDlUWQ",
+      "description": "Laid infrastructure later used for heavy industry and mass production.",
+      "important": true
+    },
+    {
+      "target": "d1hpWSh4dGNWVg",
+      "description": "Grew out of earlier industrial advances in steam and iron.",
+      "important": true
+    },
+    {
+      "target": "dUQpM1ooXWc0",
+      "description": "war in which railways played a crucial role in troop and supply movements",
+      "important": true
+    }
+  ]
+}

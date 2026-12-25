@@ -1,0 +1,64 @@
+{
+  "type": "event",
+  "name": "Austro-Prussian War",
+  "summary": "Conflict between Austria and Prussia for dominance in Germany.",
+  "date_start": "14 June 1866",
+  "date_end": "July 1866",
+  "picture": "uh_austro-prussian-war.jpg",
+  "picture_alt": "Painting of the Battle of Königgrätz with King Wilhelm I and his staff on horseback",
+  "notes": "Paved the way for Prussian leadership in German unification.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Schlacht-bei-koeniggraetz-von-georg-bleibtreu.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RHR5WnE1VTlScQ",
+      "description": "Earlier struggles influenced nationalist rivalries between Austria and Prussia.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "RXRkKn1tLy4xJA",
+      "description": "Follow-up conflict that finalized unification.",
+      "important": true
+    },
+    {
+      "target": "YlpnWEh1cCRWdA",
+      "description": "Cleared the way for Prussian leadership of Germany.",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "description": "Engineered the conflict to exclude Austria from German affairs.",
+      "important": true
+    },
+    {
+      "target": "aytUfW9HfTBIPA",
+      "description": "earlier war over the duchies whose control Prussia and Austria then fought about",
+      "important": true
+    },
+    {
+      "target": "c1NQQUZeSW08bQ",
+      "description": "emperor whose position was weakened by the defeat, which excluded Austria from German affairs",
+      "important": true
+    },
+    {
+      "target": "cnF8azMpLWlmdA",
+      "description": "settlement with Hungary that became necessary because the defeat weakened Austria",
+      "important": true
+    },
+    {
+      "target": "eDIwfj5rUX1keA",
+      "description": "Prussian king under whom victory paved the way to German unification.",
+      "important": true
+    },
+    {
+      "target": "eixlNCRWRzpGVw",
+      "description": "Planned and executed Prussian military strategy in the war.",
+      "important": true
+    }
+  ]
+}

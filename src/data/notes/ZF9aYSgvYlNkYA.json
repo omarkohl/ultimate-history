@@ -1,0 +1,45 @@
+{
+  "type": "person",
+  "name": "Henry IV of France",
+  "known_for": "First French king of the Bourbon family, a former Protestant who ended the religious wars in his country",
+  "date_start": "13 December 1553",
+  "date_end": "14 May 1610",
+  "picture": "uh_henry-iv-of-france.jpg",
+  "picture_alt": "Painting of Henry with a gray beard, black clothes and a large white ruff",
+  "notes": "He became Catholic in 1593 to be accepted by Paris. The famous sentence \"Paris is well worth a mass\" may not be his. A Catholic fanatic, François Ravaillac, stabbed him to death in his coach.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Frans_Pourbus_the_Younger_(Antwerp_1569_-_Paris_1622)_-_Henri_IV,_King_of_France_(1553-1610)_-_RCIN_402972_-_Royal_Collection.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "R01jLkZGJT13Iw",
+      "description": "order with which he protected his former fellow Protestants after decades of civil war",
+      "important": true
+    },
+    {
+      "target": "RSNnLWNXXzVgVA",
+      "description": "grandson who destroyed his work of religious toleration",
+      "important": true
+    },
+    {
+      "target": "TVpDfF5uMUJWcA",
+      "description": "later decision that ended the toleration he had granted",
+      "important": true
+    },
+    {
+      "target": "Y3p1bVdmUkZoLw",
+      "description": "son who followed him on the throne at the age of eight",
+      "important": true
+    },
+    {
+      "target": "aEBPTXg8RnN5Rw",
+      "description": "father-in-law, whom he never met",
+      "important": true
+    }
+  ]
+}

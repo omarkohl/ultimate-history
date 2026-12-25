@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "Vespasian",
+  "known_for": "Roman emperor who restored order after the civil war of the year 69 and began the Colosseum",
+  "date_start": "17 November 9",
+  "date_end": "23 June 79",
+  "picture": "uh_vespasian.jpg",
+  "picture_alt": "Marble head of Vespasian, bald, with a lined and serious face",
+  "notes": "He came from a family that did not belong to the old nobility. When his son complained about a tax on urine, he is said to have held a coin under his nose: money does not smell (\"pecunia non olet\").",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Vespasian,_from_Naples,_c._AD_70,_Ny_Carlsberg_Glyptotek,_Copenhagen_(13646730625).jpg\">Wikimedia Commons</a> by Carole Raddato (<a href=\"https://creativecommons.org/licenses/by-sa/2.0\">CC BY-SA 2.0</a>)",
+  "tags": [
+    "UH::Period::1st_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "S0BHWCV1KDhWTQ",
+      "description": "disaster that struck Campania shortly after his death",
+      "important": true
+    },
+    {
+      "target": "bkxQMWVSfmtlPQ",
+      "description": "emperor under whom he won fame as commander of a legion in Britain",
+      "important": true
+    },
+    {
+      "target": "c0wsd3NEe05EYw",
+      "description": "emperor who gave him the command in Judea",
+      "important": true
+    },
+    {
+      "target": "cEdld1ZVK3hUJg",
+      "description": "war that he commanded when his troops made him emperor",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "type": "event",
+  "name": "Franco-Russian Alliance",
+  "summary": "Military alliance between France and Russia against potential German aggression",
+  "date_start": "4 January 1894",
+  "notes": "Formalized in 1894 after years of negotiations. Both powers felt isolated: France sought an ally after its defeat by Germany (1871), while Russia was alienated from Germany and Austria-Hungary. The alliance committed both nations to mobilize if either was attacked by Germany or its allies. This diplomatic alignment broke Germany's diplomatic isolation of France and created the potential for a two-front war that German military planners feared. Combined with the Entente Cordiale (1904) and Anglo-Russian Entente (1907), it formed the Triple Entente that fought WWI against the Central Powers.",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "KkRhK31oPX5NSQ",
+      "description": "formed the foundation of the Triple Entente when France's alliance with Russia was complemented by Britain's agreement with France",
+      "important": true
+    },
+    {
+      "target": "NUNZOXBsJHJ5dQ",
+      "description": "Russia's alliance with France preceded and facilitated the later Anglo-Russian agreement that completed the Triple Entente",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "the military alliance activated in 1914, committing both powers to coordinate against Germany and Austria-Hungary",
+      "important": true
+    },
+    {
+      "target": "SV5RIUQhNzdLSg",
+      "description": "Russia's commitment under the tsar to support France militarily, which would draw Russia into WWI in 1914",
+      "important": true
+    }
+  ]
+}

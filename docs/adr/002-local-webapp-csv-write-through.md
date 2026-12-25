@@ -1,6 +1,6 @@
 # ADR 002: Local Web App with CSV Write-Through
 
-* **Status:** Accepted, will change with [ADR 005](005-json-files-drafts-and-feedback.md)
+* **Status:** Accepted; the CSV files and brain-brew are replaced by [ADR 005](005-json-files-drafts-and-feedback.md)
 * **Date:** 2026-10
 * **Supersedes:** [ADR 001](001-neo4j-for-graph-storage.md)
 * **Details:** [Design: Replace Neo4j with a Local Web App](../design/webapp.md)

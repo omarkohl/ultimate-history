@@ -1,0 +1,54 @@
+{
+  "type": "person",
+  "name": "Catherine the Great",
+  "known_for": "German-born empress who took the Russian throne from her husband and expanded Russia to the Black Sea",
+  "date_start": "2 May 1729",
+  "date_end": "17 November 1796",
+  "picture": "uh_catherine-the-great.jpg",
+  "picture_alt": "Painting of Catherine with a small crown, a laurel wreath and an ermine cloak",
+  "notes": "Born Sophie of Anhalt-Zerbst. She came to power in a coup against Peter III in 1762. Russia, Prussia and Austria divided Poland among themselves in three partitions during her reign (1772, 1793 without Austria, and 1795). Old Style dates: born 21 April 1729, died 6 November 1796.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Catherine_II_after_Roslin,_Rokotov_(1780s,_Kunsthistorisches_Museum).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Ri87UXFQLklxXw",
+      "description": "king with whom she took part in the first partition of Poland",
+      "important": true
+    },
+    {
+      "target": "S2hzN1IpLzxOJA",
+      "description": "ruler who took part in the partition of Poland; Frederick is said to have remarked that she wept, but she took",
+      "important": true
+    },
+    {
+      "target": "TmEhO216Z1d8Lg",
+      "description": "grandson whose education she directed; she preferred him to her own son Paul",
+      "important": true
+    },
+    {
+      "target": "ZTZYQSlmbD40UA",
+      "description": "philosopher with whom she exchanged letters for years and whose library she bought after his death",
+      "important": true
+    },
+    {
+      "target": "cCNtbzpBe0ZzKg",
+      "description": "tsar whose work she continued and to whom she put up a famous monument",
+      "important": true
+    },
+    {
+      "target": "cCplLy1FeTBbeA",
+      "description": "movement whose writers she read and supported, although she ruled as an autocrat",
+      "important": true
+    },
+    {
+      "target": "cVRjVGZheV0hMQ",
+      "description": "war that Russia left under her husband Peter III and that she did not enter again",
+      "important": true
+    }
+  ]
+}

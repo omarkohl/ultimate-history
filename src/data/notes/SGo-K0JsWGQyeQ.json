@@ -1,0 +1,54 @@
+{
+  "type": "person",
+  "name": "Ulysses S. Grant",
+  "known_for": "Union general and later U.S. President",
+  "date_start": "27 April 1822",
+  "date_end": "23 July 1885",
+  "picture": "uh_ulysses-s-grant.jpg",
+  "picture_alt": "Photograph of Ulysses S. Grant's upper body",
+  "notes": "Oversaw key Union victories; presidency focused on Reconstruction reforms.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Ulysses_S._Grant#/media/File:Ulysses_S._Grant_1870-1880.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "S3I9QVBfZGp1UA",
+      "description": "president who elevated Grant to command and relied on his victories to preserve the Union",
+      "important": true
+    },
+    {
+      "target": "YlpbUVVQOyohTg",
+      "description": "president with whom Grant broke over Reconstruction policy and whom he succeeded",
+      "important": true
+    },
+    {
+      "target": "Z3x8ZClrXngtcA",
+      "description": "principal Confederate opponent whom Grant ultimately compelled to surrender at Appomattox",
+      "important": true
+    },
+    {
+      "target": "cTFgJWwjfEdIIw",
+      "description": "final series of operations through which Grant secured Lee’s surrender and effectively ended the war",
+      "important": true
+    },
+    {
+      "target": "dUQpM1ooXWc0",
+      "description": "defining conflict in which Grant rose from regimental commander to general-in-chief",
+      "important": true
+    },
+    {
+      "target": "dmlqe31AanhmVA",
+      "description": "brilliant and innovative campaign that Grant commanded with the Union Army of the Tennessee",
+      "important": true
+    },
+    {
+      "target": "eSVNNlIqYnVvYw",
+      "description": "close military colleague whose coordinated campaigns complemented Grant’s overall strategy",
+      "important": true
+    }
+  ]
+}

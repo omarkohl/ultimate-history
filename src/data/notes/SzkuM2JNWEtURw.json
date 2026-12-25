@@ -1,0 +1,42 @@
+{
+  "type": "person",
+  "name": "George Stephenson",
+  "known_for": "Railway pioneer; built the first practical locomotives",
+  "date_start": "9 June 1781",
+  "date_end": "12 August 1848",
+  "picture": "uh_george-stephenson.jpg",
+  "notes": "Known as the 'Father of Railways' for his engineering breakthroughs.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/George_Stephenson#/media/File:George_Stephenson_-_Project_Gutenberg_etext_13103.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "Qi8pcmdaNzdvWg",
+      "description": "contemporary railway engineer whose parallel achievements defined early rail transport",
+      "important": true
+    },
+    {
+      "target": "S2UtTE5EOFA5dQ",
+      "description": "son and engineering collaborator who helped refine and extend his locomotive designs",
+      "important": true
+    },
+    {
+      "target": "bipUcUtFNTpWMA",
+      "description": "transport revolution whose technology Stephenson helped to pioneer",
+      "important": true
+    },
+    {
+      "target": "d1hpWSh4dGNWVg",
+      "description": "economic transformation of which Stephenson's steam locomotives became a hallmark",
+      "important": true
+    },
+    {
+      "target": "dkAybzhqd2QtIw",
+      "description": "contemporary engineer and father of Isambard, of the other famous father-son engineering duo",
+      "important": true
+    }
+  ]
+}

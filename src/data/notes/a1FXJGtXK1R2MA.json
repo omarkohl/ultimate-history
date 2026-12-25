@@ -1,0 +1,40 @@
+{
+  "type": "event",
+  "name": "Turkish War of Independence",
+  "summary": "War in which the Turkish National Movement defeated the Allied partition of Anatolia, which led to the Republic of Turkey",
+  "date_start": "May 1919",
+  "date_end": "24 July 1923",
+  "picture": "uh_turkish-war-of-independence.jpg",
+  "picture_alt": "Photograph of Mustafa Kemal inspecting a line of soldiers in 1922",
+  "notes": "Greek troops landed at Smyrna (İzmir) on 15 May 1919 and Mustafa Kemal at Samsun on 19 May 1919; both dates are given as the start. The fighting ended with the Armistice of Mudanya in October 1922.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Atat%C3%BCrk_asker%C3%AE_birlikleri_denetlerken,_%C4%B0zmit,_18_Haziran_1922.png\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::West",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QCRVYXlMJmR9eA",
+      "description": "leader of the national movement, who won the war and founded the republic",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "war after which the Allies occupied and tried to divide the defeated Ottoman Empire",
+      "important": true
+    },
+    {
+      "target": "RWVkKT4oWzlEQQ",
+      "description": "peace treaty that ended the war and recognized the result",
+      "important": true
+    },
+    {
+      "target": "d2w-OW96XWdCRQ",
+      "description": "British Prime Minister who supported the Greek campaign in Anatolia; its failure helped to end his government",
+      "important": true
+    }
+  ]
+}

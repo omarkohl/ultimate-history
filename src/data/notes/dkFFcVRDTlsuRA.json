@@ -1,0 +1,16 @@
+{
+  "type": "qa",
+  "question": "What major issue triggered the Crimean War?",
+  "answer": "Disputes between Russia and the Ottoman Empire over the protection of Christian minorities and influence in holy sites.",
+  "notes": "The war is famous for Florence Nightingale’s reforms to battlefield medicine and for being one of the first conflicts heavily documented by newspapers and photographers. It also marked the decline of the Concert of Europe.",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe"
+  ],
+  "relations": [
+    {
+      "target": "eEMzam1zTjhrbA",
+      "important": true
+    }
+  ]
+}

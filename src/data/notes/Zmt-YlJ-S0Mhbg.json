@@ -1,0 +1,42 @@
+{
+  "type": "person",
+  "name": "Antonio José de Sucre",
+  "known_for": "South American revolutionary general; Bolívar's most trusted commander; first president of Bolivia.",
+  "date_start": "3 February 1795",
+  "date_end": "4 June 1830",
+  "picture": "uh_antonio-josé-de-sucre.png",
+  "notes": "Won the decisive Battle of Ayacucho (1824), which effectively ended Spanish rule in South America. Served as first president of Bolivia (1826–1828). Known for military brilliance and administrative skill. Assassinated in 1830 at age 35, a loss Bolívar called the greatest blow to the independence cause. Spanish: [anˈtonjo xoˈse ðe ˈsukɾe]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Antonio_José_de_Sucre#/media/File:Antonio_José_de_Sucre._Michelena,_Arturo._1895,_Legislative_Palace,_La_Paz.png\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::South",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "REh5LS5sfG1KVA",
+      "description": "fellow liberator whose efforts Sucre built upon in the liberation of Peru",
+      "important": true
+    },
+    {
+      "target": "Tz52b2BUXTwrcA",
+      "description": "fellow independence leader and ally in Bolívar's revolutionary campaigns",
+      "important": true
+    },
+    {
+      "target": "US5GeTVnJlMyWQ",
+      "description": "campaign in which Sucre played a decisive military role under Bolívar's command",
+      "important": true
+    },
+    {
+      "target": "by9vVDdqbjJ3Vw",
+      "description": "revolutionary leader who Sucre served as chief general and closest confidant",
+      "important": true
+    },
+    {
+      "target": "c3VbUVs9fkVAQw",
+      "description": "war in which Sucre rose through the patriot ranks to become one of Bolívar's most trusted commanders",
+      "important": true
+    }
+  ]
+}

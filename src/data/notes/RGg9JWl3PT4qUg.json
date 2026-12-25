@@ -1,0 +1,53 @@
+{
+  "type": "event",
+  "name": "Concert of Europe",
+  "summary": "Diplomatic system of balance of power among European great powers established after the Napoleonic Wars to maintain stability and prevent major conflicts.",
+  "date_start": "1815",
+  "date_end": "c. 1848",
+  "picture": "uh_concert-of-europe.jpg",
+  "picture_alt": "Map of the states of Europe in 1815, after the Congress of Vienna",
+  "notes": "System of periodic conferences among five great powers (Britain, Russia, Austria, Prussia, France) to maintain balance of power and suppress revolutionary movements. Challenged by revolutions of 1830 and especially 1848, which combined nationalist and liberal ideas against the conservative order.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Europe_1815_map_en.png\">Wikimedia Commons</a> by Alexander Altenhof (<a href=\"https://creativecommons.org/licenses/by-sa/4.0\">CC BY-SA 4.0</a>)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RHR5WnE1VTlScQ",
+      "description": "Challenged the Concert system and marked the end of its original form.",
+      "important": true
+    },
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "The Concert was created to prevent recurrence of such conflicts.",
+      "important": true
+    },
+    {
+      "target": "TUE2NHQuWHwvWA",
+      "description": "congress that continued the tradition of balance-of-power diplomacy",
+      "important": true
+    },
+    {
+      "target": "TmEhO216Z1d8Lg",
+      "description": "Russian emperor and one of the leading personalities maintaining the system.",
+      "important": true
+    },
+    {
+      "target": "ZEVRejNlODx-TQ",
+      "description": "Established the Concert of Europe system.",
+      "important": true
+    },
+    {
+      "target": "ckElXXw-UGJEZw",
+      "description": "British foreign secretary who was instrumental in establishing the Concert.",
+      "important": true
+    },
+    {
+      "target": "dFIxXzRZPnF6cg",
+      "description": "Austrian chancellor who chaired the Congress of Vienna and was a leading architect of the Concert system.",
+      "important": true
+    }
+  ]
+}

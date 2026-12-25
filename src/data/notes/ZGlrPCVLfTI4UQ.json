@@ -1,0 +1,37 @@
+{
+  "type": "person",
+  "name": "Faustina the Younger",
+  "known_for": "Roman empress; wife of Marcus Aurelius; mother of Commodus and Lucilla",
+  "date_start": "c. 130",
+  "date_end": "c. 175",
+  "picture": "uh_faustina-the-younger.jpg",
+  "notes": "She bore Marcus Aurelius at least 13 children, though most died young. She accompanied Marcus on his military campaigns, earning the title 'Mother of the Camps' from soldiers. Ancient sources accused her of infidelity and involvement in the revolt of Avidius Cassius, though Marcus always defended her honor. Some sources give 176 as the year of her death.",
+  "source_license": "Image: <a href=\"https://en.wikipedia.org/wiki/File:Faustina_Minor_Louvre_Ma1144.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::2nd_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "K11MclVtIypsQw",
+      "description": "husband since 145, to whom she bore at least 13 children and whom she accompanied on military campaigns",
+      "important": true
+    },
+    {
+      "target": "Q35NZzBKQE51ew",
+      "description": "father, whose adopted son and successor Marcus Aurelius she married",
+      "important": true
+    },
+    {
+      "target": "U09EITBXQEBAKg",
+      "description": "mother; he was one of only two sons to survive to adulthood out of at least 13 children",
+      "important": true
+    },
+    {
+      "target": "VF5BKkhQPiMpXg",
+      "description": "mother; Lucilla was her eldest surviving daughter",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "type": "event",
+  "name": "Operation Barbarossa",
+  "summary": "German invasion of the Soviet Union, the largest land offensive in history",
+  "date_start": "22 June 1941",
+  "date_end": "5 December 1941",
+  "picture": "uh_operation-barbarossa.jpg",
+  "picture_alt": "Photograph of German soldiers crossing the Soviet border with a cannon",
+  "notes": "Named after the medieval emperor Frederick Barbarossa. More than 3 million Axis soldiers attacked along a front of about 2,900 km. The advance stopped in front of Moscow in December 1941.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:German_troops_crossing_the_Soviet_border.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war whose largest front it opened",
+      "important": true
+    },
+    {
+      "target": "SClySGE5fSVNZQ",
+      "description": "invasion with which the systematic mass murder of the Jews began",
+      "important": true
+    },
+    {
+      "target": "TTg7NE5VdFBbaA",
+      "description": "air campaign that Germany had not won before it turned to the east"
+    },
+    {
+      "target": "TlEqI3tiSEtEUw",
+      "description": "advance that was stopped in front of Moscow under his command",
+      "important": true
+    },
+    {
+      "target": "UCFnJl8laSpHJg",
+      "description": "earlier invasion that also began in June and also failed after an advance as far as Moscow",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "dictator who had ignored many warnings of the attack",
+      "important": true
+    },
+    {
+      "target": "YzIjO2VIWkY6Wg",
+      "description": "followed in 1942 by a new offensive that ended in the defeat on the Volga",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "dictator who wanted land in the East and the destruction of the Soviet Union",
+      "important": true
+    },
+    {
+      "target": "a2R5fF0_MnBAKg",
+      "description": "terror that had robbed the Red Army of many experienced officers before the attack"
+    },
+    {
+      "target": "bTZbYElsbjN4Pg",
+      "description": "non-aggression treaty that Germany broke with the attack",
+      "important": true
+    }
+  ]
+}

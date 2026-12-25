@@ -1,0 +1,33 @@
+{
+  "type": "event",
+  "name": "Battle of the Somme",
+  "summary": "Massive Anglo-French offensive; first day was bloodiest in British military history; introduced tanks to warfare",
+  "date_start": "1 July 1916",
+  "date_end": "18 November 1916",
+  "picture": "uh_battle-of-the-somme.jpg",
+  "picture_alt": "Photograph of British soldiers in a captured German trench in July 1916",
+  "notes": "Fought July 1–November 18, 1916, along the Somme River in France. The initial artillery bombardment failed to destroy German defenses or barbed wire. The first day (July 1, 1916) saw nearly 57,500 British casualties including approximately 19,240 killed—the bloodiest single day in British military history. By the battle's end: British casualties approximately 420,000, French approximately 200,000, German approximately 450,000–600,000. Gains were minimal—about 6 miles at the deepest point. Tanks were introduced to warfare on September 15, 1916. The battle exemplifies WWI's industrial slaughter and remains synonymous with futile carnage. Commander Douglas Haig's reputation never recovered in the public eye, though historians continue to debate whether the casualties were avoidable.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Cheshire_Regiment_trench_Somme_1916.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "massive Anglo-French offensive that exemplified the war's industrial slaughter with over one million casualties for minimal territorial gains",
+      "important": true
+    },
+    {
+      "target": "YThIM1Zte2J0ZA",
+      "description": "commander of the British forces in the offensive, which cost 420,000 British casualties",
+      "important": true
+    },
+    {
+      "target": "b0xUZFElJEEqKw",
+      "description": "launched partly to relieve German pressure on Verdun; the two battles ran concurrently in 1916, draining both sides' resources",
+      "important": true
+    }
+  ]
+}

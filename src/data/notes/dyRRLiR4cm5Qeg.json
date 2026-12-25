@@ -1,0 +1,40 @@
+{
+  "type": "person",
+  "name": "Hannibal",
+  "known_for": "Carthaginian general who crossed the Alps with elephants and defeated the Romans several times in Italy",
+  "date_start": "247 BCE",
+  "date_end": "c. 183 BCE",
+  "picture": "uh_hannibal.jpg",
+  "picture_alt": "Black-and-white photograph of a marble bust of a bearded man with a helmet and a cloak, traditionally identified as Hannibal",
+  "notes": "His victory at Cannae in 216 BCE, in which he surrounded a larger army, is still studied by officers. As a boy he is said to have sworn never to be a friend of Rome. He killed himself with poison in Bithynia (present-day Turkey) to avoid capture. Some sources give 182 or 181 BCE as the year of his death.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Hannibal_Barca_bust_from_Capua_photo.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::2nd_Century_BCE",
+    "UH::Period::3rd_Century_BCE",
+    "UH::Region::Africa::North",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "UHBiPk49MEh4KA",
+      "description": "Roman general who learned from his tactics and defeated him at Zama",
+      "important": true
+    },
+    {
+      "target": "aDA_Lk01IXdjbg",
+      "description": "destruction of his home city, a generation after his death",
+      "important": true
+    },
+    {
+      "target": "eXk-TT5gbi5pcw",
+      "description": "war that he carried into Italy but could not win",
+      "important": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "general who crossed the Alps in 1800 and let the painter David put the name Hannibal on a rock next to his own",
+      "important": true
+    }
+  ]
+}

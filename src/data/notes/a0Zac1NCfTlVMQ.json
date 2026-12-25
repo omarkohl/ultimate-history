@@ -1,0 +1,48 @@
+{
+  "type": "person",
+  "name": "Alfred Russel Wallace",
+  "known_for": "Naturalist; co-discoverer of natural selection",
+  "date_start": "8 January 1823",
+  "date_end": "7 November 1913",
+  "picture": "uh_alfred-russel-wallace.jpg",
+  "notes": "Conducted major fieldwork in the Malay Archipelago; pioneer of biogeography.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Alfred_Russel_Wallace#/media/File:Alfred-Russel-Wallace-c1895.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "R0orREI5OHUjKw",
+      "description": "scientific counterpart whose parallel theory of natural selection prompted joint publication",
+      "important": true
+    },
+    {
+      "target": "SkNgNmFfMC9SXw",
+      "description": "voyage behind Darwin's work on evolution by natural selection, a theory Wallace conceived independently",
+      "important": true
+    },
+    {
+      "target": "TGxlaVc3OS9YVQ",
+      "description": "evolutionary advocate who supported Wallace and Darwin’s ideas in public debates",
+      "important": true
+    },
+    {
+      "target": "YjxmMD1TQFBAcA",
+      "description": "botanist who presented Wallace's and Darwin's papers jointly to the Linnean Society in 1858",
+      "important": true
+    },
+    {
+      "target": "bUE_OX41Z15gag",
+      "description": "book by Darwin on natural selection, which Wallace had independently conceived",
+      "important": true
+    },
+    {
+      "target": "cTFOI1Q0UyFRVg",
+      "description": "influential geologist who helped bring Wallace’s work to Darwin’s attention",
+      "important": true
+    }
+  ]
+}

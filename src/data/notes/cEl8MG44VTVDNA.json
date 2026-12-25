@@ -1,0 +1,29 @@
+{
+  "type": "person",
+  "name": "John III Sobieski",
+  "known_for": "Polish king who led the relief of Vienna against the Ottoman army",
+  "date_start": "17 August 1629",
+  "date_end": "17 June 1696",
+  "picture": "uh_john-iii-sobieski.jpg",
+  "picture_alt": "Painting of Sobieski in Roman-style armor with a red cloak and a mustache",
+  "notes": "He was elected king in 1674. His letters to his French wife Marie Casimire (Marysieńka) are classic Polish literature. Polish: [ˈjan ˈtʂɛtɕi sɔˈbʲɛskʲi]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Schultz_John_III_Sobieski.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RCljdShTcWEtbw",
+      "description": "victory that made him famous in all of Europe as the savior of Christian Europe",
+      "important": true
+    },
+    {
+      "target": "RSNnLWNXXzVgVA",
+      "description": "French king who had been his ally at first but did not help Vienna",
+      "important": true
+    }
+  ]
+}

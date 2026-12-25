@@ -1,0 +1,41 @@
+{
+  "type": "person",
+  "name": "Trajan",
+  "known_for": "Roman emperor under whom the empire reached its greatest extent",
+  "date_start": "18 September 53",
+  "date_end": "August 117",
+  "picture": "uh_trajan.jpg",
+  "picture_alt": "Marble bust of Trajan with a wreath and a cloak over one shoulder",
+  "notes": "He was the first emperor from a province, born in Italica near Seville. His column in Rome shows the wars against the Dacians in present-day Romania. Later emperors were greeted with the wish to be \"better than Trajan\". The day of his death, 8 or 9 August, is not certain.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Traianus_Glyptothek_Munich_72.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::1st_Century",
+    "UH::Period::2nd_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "MSQwOTJyKThBMg",
+      "description": "period in which the empire under him was at its largest",
+      "important": true
+    },
+    {
+      "target": "S0BHWCV1KDhWTQ",
+      "description": "disaster described by Pliny the Younger, who later wrote him letters as governor of Bithynia",
+      "important": true
+    },
+    {
+      "target": "Si8_ekBrX1JtVw",
+      "description": "successor and relative who gave up his conquests in Mesopotamia",
+      "important": true
+    },
+    {
+      "target": "c0VSWGFPZDt-cg",
+      "description": "first emperor, who had advised against further expansion",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "type": "event",
+  "name": "Balkan Wars",
+  "summary": "Two wars that drove the Ottoman Empire out of all its European territory except Eastern Thrace, enlarged Serbia, and increased tensions with Austria-Hungary",
+  "date_start": "8 October 1912",
+  "date_end": "August 1913",
+  "picture": "uh_balkan-wars.jpg",
+  "picture_alt": "Bulgarian postcard of the Battle of Lule Burgas in 1912",
+  "notes": "The First Balkan War (October 1912–May 1913) pitted the Balkan League (Greece, Serbia, Montenegro, Bulgaria) against the Ottoman Empire. The Ottomans suffered catastrophic defeat, losing 83% of their European territories. The Treaty of London (May 1913) ended the war and created independent Albania. The Second Balkan War (June–August 1913) erupted when Bulgaria attacked its former allies, dissatisfied with its territorial gains. Bulgaria was defeated by Serbia, Greece, Romania, and the Ottoman Empire. The Treaty of Bucharest (August 1913) significantly enlarged Serbia. Austria-Hungary, alarmed by Serbia's growth, became increasingly determined to crush it. The wars were a direct prelude to WWI—as one historian noted, 'The First World War was not the Third Balkan War; rather the Balkan Wars were the beginning of the First World War.'",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Luleburgaz_Battle_Postcard.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "N3cySjg-JkVuMw",
+      "description": "wars preceded by this annexation, which frustrated Serbia in the north",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "destabilized the region and significantly enlarged Serbia, alarming Austria-Hungary and creating the conditions for the assassination of Franz Ferdinand",
+      "important": true
+    },
+    {
+      "target": "cShYN2daXUMoJg",
+      "description": "crisis for which the wars set the stage, with rising tension between Serbia and Austria-Hungary",
+      "important": true
+    }
+  ]
+}

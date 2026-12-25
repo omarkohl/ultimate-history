@@ -3,7 +3,7 @@ import shutil
 import threading
 import uuid
 from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from functools import partial
 from pathlib import Path
 
@@ -17,26 +17,37 @@ from uh.changeset import (
     apply,
 )
 from uh.codec import (
-    EXTRA_FILE,
-    KINDS,
-    ONE_WAY_FILE,
+    NOTES_FOLDER,
     TAGS_FILE,
     LoadErrors,
     decode,
     encode,
-    fill_guids,
 )
 from uh.index import Index
 from uh.model import Dataset
 from uh.validation import IMAGE_EXTENSIONS, Error, extension_of, load_errors
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
-DATA_FILES = (
-    *(f"{kind}.csv" for kind in KINDS),
-    EXTRA_FILE,
-    ONE_WAY_FILE,
-    TAGS_FILE,
-)
+
+
+def read_data_files(data_dir: Path) -> dict[str, bytes]:
+    return {name: (data_dir / name).read_bytes() for name in _data_files(data_dir)}
+
+
+def write_data_file(data_dir: Path, name: str, content: bytes) -> None:
+    temp = _temp(data_dir / name)
+    temp.write_bytes(content)
+    os.replace(temp, data_dir / name)
+
+
+def _data_files(data_dir: Path) -> list[str]:
+    tags = [TAGS_FILE] if (data_dir / TAGS_FILE).is_file() else []
+    notes = (data_dir / NOTES_FOLDER).glob("*.json")
+    return [*tags, *sorted(f"{NOTES_FOLDER}{p.name}" for p in notes)]
+
+
+def _temp(path: Path) -> Path:
+    return path.with_name(f".{path.name}.tmp")
 
 
 class UploadError(ValueError):
@@ -64,7 +75,7 @@ class Store:
         self.revision = 0
         self.on_write: Callable[[Result, str], None] | None = None
         self._lock = threading.RLock()
-        self._signature: tuple[tuple[int, int] | None, ...] = ()
+        self._signature: dict[str, tuple[int, int]] = {}
         self._load()
 
     def media_files(self) -> list[str]:
@@ -75,11 +86,7 @@ class Store:
             return self.revision, self.dataset
 
     def read_files(self) -> dict[str, bytes]:
-        return {
-            name: (self.data_dir / name).read_bytes()
-            for name in DATA_FILES
-            if (self.data_dir / name).exists()
-        }
+        return read_data_files(self.data_dir)
 
     def refresh(self) -> bool:
         with self._lock:
@@ -97,13 +104,11 @@ class Store:
     def canonicalize(self) -> None:
         with self._lock:
             files = self.read_files()
-            loaded = decode(fill_guids(files, self.new_guid))
+            loaded = decode(files)
             if not isinstance(loaded, LoadErrors):
                 for name, content in encode(loaded).items():
                     if files.get(name) != content:
-                        temp = self.data_dir / f".{name}.tmp"
-                        temp.write_bytes(content)
-                        os.replace(temp, self.data_dir / name)
+                        write_data_file(self.data_dir, name, content)
             self.refresh()
 
     def save_upload(self, filename: str, data: bytes) -> str:
@@ -169,16 +174,13 @@ class Store:
             and (self.media_dir / m.new_name).exists()
         )
 
-    def _read_signature(self) -> tuple[tuple[int, int] | None, ...]:
-        out: list[tuple[int, int] | None] = []
-        for name in DATA_FILES:
-            try:
+    def _read_signature(self) -> dict[str, tuple[int, int]]:
+        out: dict[str, tuple[int, int]] = {}
+        for name in _data_files(self.data_dir):
+            with suppress(FileNotFoundError):
                 stat = (self.data_dir / name).stat()
-            except FileNotFoundError:
-                out.append(None)
-            else:
-                out.append((stat.st_mtime_ns, stat.st_size))
-        return tuple(out)
+                out[name] = (stat.st_mtime_ns, stat.st_size)
+        return out
 
     def _load(self) -> None:
         signature = self._read_signature()
@@ -192,29 +194,32 @@ class Store:
 
     def _commit(self, result: Result) -> None:
         old, new = encode(self.dataset), encode(result.dataset)
-        changed = [name for name, content in new.items() if old[name] != content]
+        changed = [n for n, content in new.items() if old.get(n) != content]
+        removed = old.keys() - new.keys()
+        (self.data_dir / NOTES_FOLDER).mkdir(exist_ok=True)
         temps: list[Path] = []
         try:
             for name in changed:
-                temp = self.data_dir / f".{name}.tmp"
+                temp = _temp(self.data_dir / name)
                 temps.append(temp)
                 temp.write_bytes(new[name])
             finish = self._stage_media(result.media, temps)
             for name in changed:
-                os.replace(self.data_dir / f".{name}.tmp", self.data_dir / name)
+                os.replace(_temp(self.data_dir / name), self.data_dir / name)
         except BaseException:
             for temp in temps:
                 temp.unlink(missing_ok=True)
             raise
+        for name in removed:
+            (self.data_dir / name).unlink(missing_ok=True)
         for step in finish:
             step()
         self.dataset = result.dataset
         self.index = Index(result.dataset)
         fresh = self._read_signature()
-        self._signature = tuple(
-            fresh[i] if name in changed else self._signature[i]
-            for i, name in enumerate(DATA_FILES)
-        )
+        for name in removed:
+            self._signature.pop(name, None)
+        self._signature |= {name: fresh[name] for name in changed if name in fresh}
         self.revision += 1
 
     def _stage_media(

@@ -1,0 +1,42 @@
+{
+  "type": "event",
+  "name": "Appointment of Hitler as Chancellor",
+  "summary": "Transfer of the German government to the Nazi leader, which opened the way to dictatorship within months",
+  "date_start": "30 January 1933",
+  "picture": "uh_appointment-of-hitler-as-chancellor.jpg",
+  "picture_alt": "Photograph of Hitler in front of a radio microphone, shortly after he became chancellor",
+  "notes": "Franz von Papen persuaded the president to agree and became Vice-Chancellor; he believed that the conservatives could control Hitler. The Reichstag fire followed on 27 February and the Enabling Act on 23 March 1933. The Nazis called the event the Machtergreifung (seizure of power).",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-1987-0703-506,_Adolf_Hitler_vor_Rundfunk-Mikrofon.jpg\">Wikimedia Commons</a> by unknown author, Bundesarchiv (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en\">CC BY-SA 3.0 de</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "I3NUckJ6KEpbVw",
+      "description": "president who had long refused but then appointed Hitler on the advice of Papen",
+      "important": true
+    },
+    {
+      "target": "SClySGE5fSVNZQ",
+      "description": "made possible the persecution that ended in genocide",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "leader of the strongest party in parliament, who received the office",
+      "important": true
+    },
+    {
+      "target": "Zk1rI2dmM2RzcQ",
+      "description": "economic crisis whose mass unemployment had made the Nazis the strongest party",
+      "important": true
+    },
+    {
+      "target": "ejpEalt7MUs7dw",
+      "description": "democracy that ended in practice with the appointment and the laws of the next months",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "type": "person",
+  "name": "Johannes Kepler",
+  "known_for": "German astronomer who discovered the three laws of planetary motion",
+  "date_start": "27 December 1571",
+  "date_end": "15 November 1630",
+  "picture": "uh_johannes-kepler.jpg",
+  "picture_alt": "Portrait of Kepler in black clothes with a white ruff collar, with a hand on a globe",
+  "notes": "Imperial mathematician in Prague under Rudolf II after Tycho Brahe's death in 1601; his laws rest on Brahe's observations. German: [ˈjoːhan ˈkɛplɐ]",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Johannes_Kepler#/media/File:JKepler.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "RkNIZSEseCYyZQ",
+      "description": "Copernican contemporary whose telescope discoveries he defended in 1610",
+      "important": true
+    },
+    {
+      "target": "YioqISE9YGQ5Yw",
+      "description": "patron and employer in his last years, for whom he made horoscopes",
+      "important": true
+    },
+    {
+      "target": "cCRwU3VBW3I1Uw",
+      "description": "work that explained his three laws with one general law of gravitation",
+      "important": true
+    },
+    {
+      "target": "cTg_fHo7dihAeA",
+      "description": "English physicist who later explained Kepler's planetary laws with his theory of gravitation",
+      "important": true
+    },
+    {
+      "target": "d184W14tVlQ6Mw",
+      "description": "ruler who drove the Protestants, and so also him, out of Graz, and whom he later served as imperial mathematician",
+      "important": true
+    }
+  ]
+}

@@ -1,4 +1,3 @@
-import csv
 import json
 import shutil
 from pathlib import Path
@@ -14,6 +13,7 @@ from tests.factories import (
     dataset,
     event,
     make_repo,
+    note_file,
     period,
     person,
     qa,
@@ -61,7 +61,10 @@ def media_of(folder: Path) -> dict[str, bytes]:
 
 
 def assert_canonical(repo: Path) -> Dataset:
-    files = {p.name: p.read_bytes() for p in (repo / "src" / "data").glob("*.csv")}
+    data = repo / "src" / "data"
+    files = {
+        p.relative_to(data).as_posix(): p.read_bytes() for p in data.rglob("*.json")
+    }
     ds = decode(files)
     assert isinstance(ds, Dataset)
     assert encode(ds) == files
@@ -147,28 +150,9 @@ def test_sync_makes_the_media_of_the_deck_equal_to_the_source(tmp_path: Path) ->
     assert media_of(repo / DECK / "media") == {"a.jpg": b"new"}
 
 
-def test_sync_gives_new_rows_a_guid(tmp_path: Path) -> None:
-    repo = small_repo(tmp_path)
-    file = repo / "src" / "data" / "qa.csv"
-    old = file.read_text()
-    row = old.splitlines()[1]
-    assert row.startswith('"q1","Q?"')
-    new = [row.replace('"q1","Q?"', f'"","New {i}?"') for i in (1, 2)]
-    file.write_text("\n".join([old.rstrip("\n"), *new, ""]))
-
-    assert sync(create_store(repo)).errors == ()
-
-    guids = {r["question"]: r["guid"] for r in csv.DictReader(file.open())}
-    assert guids["Q?"] == "q1"
-    assert len(guids["New 1?"]) > 5
-    assert len({*guids.values(), ""}) == 4
-    assert anki_note(exported(repo), guids["New 2?"])[1]["Question"] == "New 2?"
-
-
 def test_sync_does_not_export_files_that_cannot_be_loaded(tmp_path: Path) -> None:
     repo = small_repo(tmp_path)
-    file = repo / "src" / "data" / "person.csv"
-    file.write_text(file.read_text().replace("Test Person B (", "Nobody ("))
+    note_file(repo, "p2").unlink()
     result = sync(create_store(repo))
     assert [e.code for e in result.errors] == ["unknown_reference"]
     assert not (repo / DECK).exists()
@@ -176,8 +160,8 @@ def test_sync_does_not_export_files_that_cannot_be_loaded(tmp_path: Path) -> Non
 
 def test_sync_leaves_canonical_valid_files(repo: Path) -> None:
     before = create_store(repo).dataset
-    file = repo / "src" / "data" / "qa.csv"
-    file.write_bytes(file.read_bytes().replace(b'"', b"", 2))
+    file = next((repo / "src" / "data" / "notes").iterdir())
+    file.write_bytes(file.read_bytes().replace(b"  ", b" "))
     assert sync(create_store(repo)).errors == ()
     assert assert_canonical(repo) == before
 

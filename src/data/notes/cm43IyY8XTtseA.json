@@ -1,0 +1,22 @@
+{
+  "type": "period",
+  "name": "Holocene",
+  "summary": "Current geological epoch, which began after the last ice age and includes all of written history",
+  "date_start": "c. 9700 BCE",
+  "source_license": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf<br>https://en.wikipedia.org/wiki/Holocene",
+  "tags": [
+    "UH::Region::Global"
+  ],
+  "relations": [
+    {
+      "target": "QVlmRV5-RFZyKw",
+      "description": "came before it, with repeated ice ages",
+      "important": true
+    },
+    {
+      "target": "RiNUcmQwLipxOw",
+      "description": "era to which this epoch belongs",
+      "important": true
+    }
+  ]
+}

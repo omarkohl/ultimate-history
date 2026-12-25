@@ -1,0 +1,68 @@
+{
+  "type": "person",
+  "name": "Franz Joseph I of Austria",
+  "known_for": "Emperor of Austria and King of Hungary; ruled for almost 68 years through multiple crises",
+  "date_start": "18 August 1830",
+  "date_end": "21 November 1916",
+  "picture": "uh_franz-joseph-i-of-austria.jpg",
+  "notes": "Longest-reigning Habsburg monarch; witnessed empire's decline from great power to wartime collapse. German: [fʁants ˈjoːzɛf]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Franz_Joseph_I#/media/File:Franz_Joseph_I_of_Austria.1910_(cropped).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "N3cySjg-JkVuMw",
+      "description": "crisis that started when Franz Joseph announced the annexation of Bosnia and Herzegovina",
+      "important": true
+    },
+    {
+      "target": "QUdjMityRy9GNQ",
+      "description": "wife whose unconventional life and tragic assassination marked Franz Joseph's personal history",
+      "important": true
+    },
+    {
+      "target": "RzJzKXZ3Onw8Tw",
+      "description": "Hungarian statesman with whom Franz Joseph negotiated the Compromise that created Austria-Hungary",
+      "important": true
+    },
+    {
+      "target": "YihRV1N9MEwtPw",
+      "description": "event that drew Franz Joseph's empire into World War I",
+      "important": true
+    },
+    {
+      "target": "ZUdPXmFDUCkoeQ",
+      "description": "nephew and heir whose assassination triggered World War I",
+      "important": true
+    },
+    {
+      "target": "bDhSfTNrZDpkbA",
+      "description": "Hungarian politician with whom Franz Joseph negotiated the 1867 Compromise",
+      "important": true
+    },
+    {
+      "target": "cnF8azMpLWlmdA",
+      "description": "constitutional settlement that transformed the empire and established Franz Joseph as King of Hungary",
+      "important": true
+    },
+    {
+      "target": "dEg1KjthY2Zsbw",
+      "description": "Hungarian revolutionary whose 1848 uprising challenged Franz Joseph's early reign",
+      "important": true
+    },
+    {
+      "target": "dy9YNmIpYzZGaA",
+      "description": "revolution that Franz Joseph crushed with Russian military aid",
+      "important": true
+    },
+    {
+      "target": "eko0JXwxS1JONA",
+      "description": "defeat that excluded Austria from German affairs and weakened Franz Joseph's position",
+      "important": true
+    }
+  ]
+}

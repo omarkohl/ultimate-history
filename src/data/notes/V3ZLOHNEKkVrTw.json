@@ -1,0 +1,48 @@
+{
+  "type": "event",
+  "name": "Russo-Japanese War",
+  "summary": "War between Russia and Japan over Manchuria and Korea; first modern defeat of a European power by an Asian nation",
+  "date_start": "8 February 1904",
+  "date_end": "5 September 1905",
+  "picture": "uh_russo-japanese-war.jpg",
+  "picture_alt": "Japanese woodblock print of the Russian general Kuropatkin on horseback at the Battle of Liaoyang",
+  "notes": "Fought from February 8, 1904, to September 5, 1905. Japan initiated the war with a surprise attack on Port Arthur. Major battles included the siege of Port Arthur, the Battle of Mukden (the largest land battle before WWI), and the naval Battle of Tsushima, where Japan destroyed almost the entire Russian Baltic Fleet. Ended by the Treaty of Portsmouth, brokered by President Theodore Roosevelt (who won the Nobel Peace Prize for this). Japan gained recognition of its interests in Korea, the southern half of Sakhalin, and leases in Manchuria. Russia's defeat exposed the regime's weakness, contributing to the 1905 Revolution and ultimately the revolutions of 1917.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Battle_of_Liaoyang,_woodblock_print.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "SV5RIUQhNzdLSg",
+      "description": "tsar to whom historians attribute the failure of the negotiations with Japan before the war",
+      "important": true
+    },
+    {
+      "target": "Z21daUE9OCkzag",
+      "description": "fought mostly on Chinese territory, which showed the weakness of the Qing dynasty",
+      "important": true
+    },
+    {
+      "target": "aUYmRnFoXjBBQA",
+      "description": "military defeat exposed the regime's weakness and incompetence, sparking revolutionary unrest that forced the tsar to grant constitutional concessions",
+      "important": true
+    },
+    {
+      "target": "bWJkdF0qbE5YeQ",
+      "description": "started the modernization that made the victory over Russia possible",
+      "important": true
+    },
+    {
+      "target": "cn4hNzRhRCxUeQ",
+      "description": "gave Japan the railway and garrison in southern Manchuria from which it conquered the region in 1931",
+      "important": true
+    },
+    {
+      "target": "dTtxZ0E0Ql5qOQ",
+      "description": "war won by Japan in the reign of this emperor",
+      "important": true
+    }
+  ]
+}

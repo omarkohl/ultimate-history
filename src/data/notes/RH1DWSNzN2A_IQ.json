@@ -1,0 +1,16 @@
+{
+  "type": "qa",
+  "question": "What was the primary cause of the Revolutions of 1848 across Europe?",
+  "answer": "Demands for liberal reforms, national self-determination, and better socioeconomic conditions.",
+  "notes": "Although most revolutions failed, they accelerated nationalist movements and spread liberal political ideas.",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe"
+  ],
+  "relations": [
+    {
+      "target": "RHR5WnE1VTlScQ",
+      "important": true
+    }
+  ]
+}

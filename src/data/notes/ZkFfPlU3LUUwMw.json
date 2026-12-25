@@ -1,0 +1,33 @@
+{
+  "type": "event",
+  "name": "Battle of the Milvian Bridge",
+  "summary": "Battle at the Tiber in which Constantine defeated his rival Maxentius and won Rome",
+  "date_start": "28 October 312",
+  "picture": "uh_battle-of-the-milvian-bridge.jpg",
+  "picture_alt": "Fresco of the battle, with Constantine on a white horse",
+  "notes": "According to Christian authors, he saw a sign of Christ before the battle and the words \"In this sign you will conquer\". Maxentius drowned in the river.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Battle_of_the_Milvian_Bridge_by_Giulio_Romano,_1520-24.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::4th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Religion",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "SUkmJkNld3JmPA",
+      "description": "commander who won control of the western half of the empire",
+      "important": true
+    },
+    {
+      "target": "YDBxM1FoQGpN",
+      "description": "agreement a few months later that gave the Christians legal protection",
+      "important": true
+    },
+    {
+      "target": "ZCloTVlpaTI9eQ",
+      "description": "former emperor whose system of four rulers had broken down into a war between the sons of his partners",
+      "important": true
+    }
+  ]
+}

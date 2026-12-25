@@ -171,7 +171,7 @@ def _note_errors(note: Note, vocabulary: set[str]) -> list[Error]:
         add("tags", "missing_period_tag", "at least one Period tag is required")
     for tag in note.tags:
         if tag not in vocabulary:
-            add("tags", "unknown_tag", f"tag {tag!r} is not in tags.csv")
+            add("tags", "unknown_tag", f"tag {tag!r} is not in tags.json")
     if len(set(note.tags)) != len(note.tags):
         add("tags", "duplicate_tag", "a tag is listed twice")
     if note.type == "cloze":
@@ -284,10 +284,7 @@ def _media_errors(dataset: Dataset, media_files: Collection[str]) -> list[Error]
 
 
 def load_errors(errors: LoadErrors) -> list[Error]:
-    return [
-        Error("", e.file, e.code, f"row {e.row}, column {e.column!r}: {e.message}")
-        for e in errors.errors
-    ]
+    return [Error("", e.file, e.code, e.message) for e in errors.errors]
 
 
 def check_files(files: dict[str, bytes], media_files: Collection[str]) -> list[Error]:
@@ -296,9 +293,7 @@ def check_files(files: dict[str, bytes], media_files: Collection[str]) -> list[E
         return load_errors(dataset)
     errors = validate(dataset, media_files)
     for name, content in encode(dataset).items():
-        if files[name].removeprefix(b"\xef\xbb\xbf") != content or files[
-            name
-        ].startswith(b"\xef\xbb\xbf"):
+        if files[name] != content:
             errors.append(
                 Error("", name, "not_canonical", "file differs from canonical form")
             )
@@ -308,7 +303,7 @@ def check_files(files: dict[str, bytes], media_files: Collection[str]) -> list[E
 def autofix(
     files: dict[str, bytes], media_files: Sequence[str]
 ) -> FixResult | list[Error]:
-    dataset = decode(files, repair=True)
+    dataset = decode(files)
     if isinstance(dataset, LoadErrors):
         return load_errors(dataset)
     taken = set(media_files)

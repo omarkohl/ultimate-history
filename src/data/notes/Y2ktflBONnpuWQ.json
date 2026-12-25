@@ -1,0 +1,59 @@
+{
+  "type": "event",
+  "name": "Second Italian War of Independence",
+  "summary": "War between France and Sardinia-Piedmont against Austria; resulted in Lombardy's transfer to Sardinia, advancing Italian unification.",
+  "date_start": "April 1859",
+  "date_end": "July 1859",
+  "picture": "uh_second-italian-war-of-independence.jpg",
+  "picture_alt": "Painting of Napoleon III on horseback at the Battle of Solferino",
+  "notes": "Major battles at Magenta and Solferino. France gained Savoy and Nice; Sardinia gained most of Lombardy.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Yvon_Bataille_de_Solferino_Compiegne.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "SSRMXVRMfnM8fA",
+      "description": "King of Sardinia-Piedmont who would become first King of unified Italy.",
+      "important": true
+    },
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "Context for French involvement in Italian affairs.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "ZzY2d1FjUzU4ZA",
+      "description": "Garibaldi's expedition, for which the war had set the stage",
+      "important": true
+    },
+    {
+      "target": "a2ozKiEyN1BbTA",
+      "description": "Sardinian Prime Minister who orchestrated the alliance with France.",
+      "important": true
+    },
+    {
+      "target": "bUZDVH19ay41bQ",
+      "description": "regime of Napoleon III, for whom the war was a major foreign policy venture",
+      "important": true
+    },
+    {
+      "target": "cC5pTD0jNlJoLw",
+      "description": "Allied with Sardinia to fight Austria in exchange for Savoy and Nice.",
+      "important": true
+    },
+    {
+      "target": "dFozZShzT3dJWg",
+      "description": "This war was a key stage in the unification process.",
+      "important": true
+    },
+    {
+      "target": "eEMzam1zTjhrbA",
+      "description": "Sardinia's participation won allies for unification.",
+      "important": true
+    }
+  ]
+}

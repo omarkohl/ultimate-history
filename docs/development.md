@@ -8,13 +8,13 @@ The app writes the deck in the CrowdAnki format (`uh/crowdanki.py`) and finds th
 Anki (`uh/anki_edits.py`). Why: [ADR 005](adr/005-json-files-drafts-and-feedback.md).
 
 - `build/` - CrowdAnki files (generated, do not edit manually)
-- `src/data/` - CSV source files (edit these)
+- `src/data/` - the notes, one JSON file each, and the tags (format: [design 5.2](design/webapp.md#52-files))
 - `src/note_models/` - Note types and card templates
 
 ## Common Development Tasks
 
 ```bash
-# Most common workflow: canonicalize the CSV files, write the deck to build/, validate
+# Most common workflow: canonicalize the data files, write the deck to build/, validate
 uv run main.py sync
 
 # List the edits made in Anki, from a CrowdAnki export in build/, then write some of them
@@ -54,7 +54,7 @@ uv run main.py serve --port 8766 # or UH_PORT=8766, one server per checkout
 The API schema is at `/openapi.json` (every changeset op has an example); `/docs` shows it.
 `POST /api/sync` writes the deck like `main.py sync`;
 the answer lists the validation errors.
-Every change is validated and written to the CSV files at once (design section 3). Review
+Every change is validated and written to the data files at once (design section 3). Review
 with `jj diff`. The server only accepts requests with a local `Host`, and write requests with
 no `Origin` or its own. Bodies over 1 MB (uploads over 10 MB) are refused.
 
@@ -328,7 +328,7 @@ curl -s localhost:8765/api/query -H 'Content-Type: application/json' \
   -d '{"sql": "SELECT source_guid, COUNT(*) n FROM relation GROUP BY source_guid ORDER BY n DESC LIMIT 10"}'
 ```
 
-Tables (SQLite, built from the CSV files; see `SCHEMA` in `uh/index.py`):
+Tables (SQLite, built from the data files; see `SCHEMA` in `uh/index.py`):
 
 - `note`: guid, type (person, event, qa, cloze), name, known_for, summary, date_start,
   date_end, year_start, year_end, picture, picture_alt, question, answer, text, notes,
@@ -348,5 +348,5 @@ Wikipedia!**
 Invoke it by asking Claude to add entities ("Add Napoleon Bonaparte", "Link Bismarck to the
 Franco-Prussian War") or with `/entity-manager`.
 
-Every change is written to the CSV files at once. Review with `jj diff`, then run
+Every change is written to the data files at once. Review with `jj diff`, then run
 `uv run main.py sync` and commit.

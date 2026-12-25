@@ -1,0 +1,53 @@
+{
+  "type": "person",
+  "name": "Simón Bolívar",
+  "known_for": "South American revolutionary leader; liberated multiple colonies from Spanish rule",
+  "date_start": "24 July 1783",
+  "date_end": "17 December 1830",
+  "picture": "uh_simón-bolívar.png",
+  "notes": "Known as 'El Libertador'; liberated Venezuela; Colombia; Ecuador; Peru; and Bolivia (named after him). Spanish: [siˈmon boˈliβaɾ]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Simón_Bolívar#/media/File:Bolivar_Arturo_Michelena.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::South",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "REh5LS5sfG1KVA",
+      "description": "fellow liberator with whom Bolívar coordinated efforts to free South America",
+      "important": true
+    },
+    {
+      "target": "SEtORmNhSFRpOQ",
+      "description": "constitutional assembly where Bolívar outlined his vision for Gran Colombia",
+      "important": true
+    },
+    {
+      "target": "Tz52b2BUXTwrcA",
+      "description": "political ally who helped establish Gran Colombia alongside Bolívar",
+      "important": true
+    },
+    {
+      "target": "US5GeTVnJlMyWQ",
+      "description": "war in which Bolívar led the northern expedition and took command after San Martín's departure in 1822",
+      "important": true
+    },
+    {
+      "target": "Zmt-YlJ-S0Mhbg",
+      "description": "trusted general who secured key victories for Bolívar's independence campaigns",
+      "important": true
+    },
+    {
+      "target": "byk0cn4lbW5LQg",
+      "description": "created the republic that helped him with weapons and shelter in 1816",
+      "important": true
+    },
+    {
+      "target": "c3VbUVs9fkVAQw",
+      "description": "prolonged struggle in which Bolívar led patriot forces against Spanish colonial rule",
+      "important": true
+    }
+  ]
+}

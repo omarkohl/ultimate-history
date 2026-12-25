@@ -1,0 +1,57 @@
+{
+  "type": "person",
+  "name": "Constantine the Great",
+  "known_for": "First Roman emperor who supported Christianity, and founder of a new capital on the Bosporus",
+  "date_start": "27 February 272",
+  "date_end": "22 May 337",
+  "picture": "uh_constantine-the-great.jpg",
+  "picture_alt": "Bronze head of Constantine with large eyes and thick hair over the forehead",
+  "notes": "Constantinople, today Istanbul, was dedicated in 330 on the site of the Greek city of Byzantium and stayed a capital for more than 1,500 years. He was baptized only shortly before his death. The year of his birth is not completely certain.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Constantine_I_the_Great.jpg\">Wikimedia Commons</a> by Apaleutos25 (<a href=\"https://creativecommons.org/licenses/by-sa/4.0\">CC BY-SA 4.0</a>)",
+  "tags": [
+    "UH::Period::3rd_Century",
+    "UH::Period::4th_Century",
+    "UH::Region::Asia::West",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RH1DWG8yZS5Naw",
+      "description": "founder of the religion that he supported and accepted",
+      "important": true
+    },
+    {
+      "target": "RiNqTjk0QTY8cg",
+      "description": "later emperor who completed the change to a Christian empire",
+      "important": true
+    },
+    {
+      "target": "TUd1Nz45YzRAWA",
+      "description": "did not affect the eastern half with its capital Constantinople, which he had founded",
+      "important": true
+    },
+    {
+      "target": "YDBxM1FoQGpN",
+      "description": "agreement with his co-emperor Licinius that ended the persecution of Christians",
+      "important": true
+    },
+    {
+      "target": "ZCloTVlpaTI9eQ",
+      "description": "emperor at whose court he grew up and whose system of four rulers he destroyed",
+      "important": true
+    },
+    {
+      "target": "ZkFfPlU3LUUwMw",
+      "description": "victory that he attributed to the God of the Christians",
+      "important": true
+    },
+    {
+      "target": "d3NaeUIhRHBtPA",
+      "description": "council that he called and opened himself",
+      "important": true
+    }
+  ]
+}

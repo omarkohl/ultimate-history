@@ -1,0 +1,44 @@
+{
+  "type": "event",
+  "name": "Yalta Conference",
+  "summary": "Meeting of Roosevelt, Churchill and Stalin in Crimea about the order of Europe after the war",
+  "date_start": "4 February 1945",
+  "date_end": "11 February 1945",
+  "picture": "uh_yalta-conference.jpg",
+  "picture_alt": "Photograph of Churchill, Roosevelt and Stalin sitting side by side",
+  "notes": "It took place in the Livadia Palace, a former summer residence of the tsars. The three leaders agreed on occupation zones in Germany. Stalin promised free elections in Poland, but did not keep the promise.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Yalta_Conference_(Churchill,_Roosevelt,_Stalin)_(B%26W).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Region::Global",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war whose end and results in Europe were discussed",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "host whose army already occupied most of eastern Europe",
+      "important": true
+    },
+    {
+      "target": "a25fbE4ubV1-Sg",
+      "description": "prime minister who tried in vain to protect the independence of Poland",
+      "important": true
+    },
+    {
+      "target": "dj4yMVl5LTRhaQ",
+      "description": "earlier peace organization that the planned United Nations was to replace",
+      "important": true
+    },
+    {
+      "target": "djVdTkxmWUBtJg",
+      "description": "president who wanted Soviet help against Japan and a United Nations organization; he died two months later",
+      "important": true
+    }
+  ]
+}

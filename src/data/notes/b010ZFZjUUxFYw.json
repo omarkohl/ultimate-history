@@ -1,0 +1,40 @@
+{
+  "type": "period",
+  "name": "Edo period",
+  "summary": "Age in which the Tokugawa shoguns ruled Japan and strictly limited contact with other countries",
+  "date_start": "1603",
+  "date_end": "1868",
+  "picture": "uh_edo-period.jpg",
+  "picture_alt": "Woodblock print of travelers on the bridge Nihonbashi in Edo",
+  "source_license": "https://en.wikipedia.org/wiki/Edo_period<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Hiroshige_le_pont_Nihonbashi_%C3%A0_l%27aube.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Asia::East"
+  ],
+  "relations": [
+    {
+      "target": "RSFoR3hvd0lJRw",
+      "description": "victory that gave Tokugawa Ieyasu control over Japan and led to this period",
+      "important": true
+    },
+    {
+      "target": "bWJkdF0qbE5YeQ",
+      "description": "Ended the rule of the shoguns",
+      "important": true
+    },
+    {
+      "target": "bXkja1E3eFhlbg",
+      "description": "First Tokugawa shogun",
+      "important": true
+    },
+    {
+      "target": "dTtxZ0E0Ql5qOQ",
+      "description": "emperor in whose name the rule of the shoguns was ended",
+      "important": true
+    },
+    {
+      "target": "dX5KWj8_fFMpTA",
+      "description": "age in Europe at the same time as most of it",
+      "important": true
+    }
+  ]
+}

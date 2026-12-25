@@ -1,0 +1,69 @@
+{
+  "type": "person",
+  "name": "Paul von Hindenburg",
+  "known_for": "German field marshal and hero of Tannenberg who became Chief of the General Staff and later President of the Weimar Republic",
+  "date_start": "2 October 1847",
+  "date_end": "2 August 1934",
+  "picture": "uh_paul-von-hindenburg.jpg",
+  "notes": "Born October 2, 1847, in Posen, Prussia (now Poznań, Poland). Served in the Austro-Prussian War (1866) and Franco-Prussian War (1870–71). Retired in 1911 but recalled to active duty in August 1914. With Ludendorff, achieved a crushing victory over Russia at the Battle of Tannenberg (August 1914). Named the battle after the site of a 1410 Teutonic defeat for propaganda purposes. Appointed Chief of the General Staff in 1916, effectively becoming supreme commander of German forces. The Hindenburg-Ludendorff duo dominated German military and political affairs. Elected President of the Weimar Republic in 1925 and re-elected in 1932. Despite opposing the Nazis, appointed Hitler as Chancellor in January 1933. Died August 2, 1934. German: [paʊl fɔn ˈhɪndənbʊʁk]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Bundesarchiv_Bild_183-C06886,_Paul_v._Hindenburg_(cropped)(2).jpg\">Wikipedia</a> (CC BY-SA 3.0 DE)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "I316anI9e2JIdA",
+      "description": "last offensive under Hindenburg as nominal Chief of the General Staff, to which he lent his prestige",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "commanded German forces on the Eastern Front alongside Ludendorff, becoming a legendary figure after Tannenberg and later dominating German war strategy",
+      "important": true
+    },
+    {
+      "target": "SkxjL3IoKCosYA",
+      "description": "fateful decision of his presidency, which he made on the advice of Franz von Papen",
+      "important": true
+    },
+    {
+      "target": "UFtiOShGKkQqRQ",
+      "description": "inseparable military partnership that dominated the German war effort; Hindenburg provided prestige and leadership while Ludendorff handled strategy and tactics",
+      "important": true
+    },
+    {
+      "target": "ZDwyTGl9XV4xSw",
+      "description": "commanded German forces to a crushing victory over Russia, becoming a national hero and establishing his legendary status",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "politician whom he defeated in the presidential election of 1932 but appointed Chancellor in January 1933",
+      "important": true
+    },
+    {
+      "target": "bVNSaHRZXUdHZA",
+      "description": "forced his abdication in November 1918, informing the Kaiser that the army would no longer support him",
+      "important": true
+    },
+    {
+      "target": "c1ZPNjBxKkgxSg",
+      "description": "Chief of Staff whom Hindenburg replaced in August 1916 after the Verdun strategy failed",
+      "important": true
+    },
+    {
+      "target": "e291bnVaKE9FOA",
+      "description": "earlier Chief of Staff, replaced by Falkenhayn, whom Hindenburg in turn succeeded in 1916",
+      "important": true
+    },
+    {
+      "target": "ejpEalt7MUs7dw",
+      "description": "republic whose president he was from 1925 until his death in 1934, although he was a monarchist",
+      "important": true
+    }
+  ]
+}

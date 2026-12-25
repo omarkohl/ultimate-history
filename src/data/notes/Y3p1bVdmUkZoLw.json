@@ -1,0 +1,44 @@
+{
+  "type": "person",
+  "name": "Louis XIII",
+  "known_for": "French king who left much of the government to his powerful chief minister and entered the Thirty Years' War",
+  "date_start": "27 September 1601",
+  "date_end": "14 May 1643",
+  "picture": "uh_louis-xiii.jpg",
+  "picture_alt": "Painting of Louis in black armor with long dark hair, a white sash and a baton",
+  "notes": "He became king at the age of eight; his mother, Marie de' Medici, ruled for him at first. In 1617 he took power by force and sent her away from the court. French: [lwi tʁɛz]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Luis_XIII,_rey_de_Francia_(Philippe_de_Champaigne).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RFZqPFp1YjI6Kw",
+      "description": "chief minister whom he supported against all intrigues, also against his own mother",
+      "important": true
+    },
+    {
+      "target": "RSNnLWNXXzVgVA",
+      "description": "son who was born after 23 years of marriage and became king at the age of four",
+      "important": true
+    },
+    {
+      "target": "ZF9aYSgvYlNkYA",
+      "description": "father whose murder made him king as a child",
+      "important": true
+    },
+    {
+      "target": "aHRbMExtWmxXSA",
+      "description": "minister whom he appointed after the death of Richelieu and who was godfather of his son",
+      "important": true
+    },
+    {
+      "target": "bD1AWyMhLW87JA",
+      "description": "war that his country entered openly in 1635 against the Habsburgs",
+      "important": true
+    }
+  ]
+}

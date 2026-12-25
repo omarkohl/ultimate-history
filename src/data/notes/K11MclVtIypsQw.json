@@ -1,0 +1,78 @@
+{
+  "type": "person",
+  "name": "Marcus Aurelius",
+  "known_for": "Roman emperor (161-180) and Stoic philosopher; author of Meditations; last of the Five Good Emperors",
+  "date_start": "26 April 121",
+  "date_end": "17 March 180",
+  "picture": "uh_marcus-aurelius.jpg",
+  "notes": "Marcus Aurelius wrote his philosophical work Meditations in Greek while campaigning along the Danube. Unlike his predecessors, he broke with tradition by naming his biological son Commodus as heir rather than adopting a capable successor. He was the first emperor to rule jointly with a co-emperor (Lucius Verus).",
+  "source_license": "Image: <a href=\"https://en.wikipedia.org/wiki/File:MSR-ra-61-b-1-DM.jpg\">Wikipedia</a> (CC BY-SA 4.0)",
+  "tags": [
+    "UH::Period::2nd_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "ITQpVzZTJHhybA",
+      "description": "Stoic teacher whose recorded teachings profoundly influenced Marcus"
+    },
+    {
+      "target": "MSQwOTJyKThBMg",
+      "description": "traditionally considered the last emperor of the Pax Romana; his death in 180 marks its conventional end",
+      "important": true
+    },
+    {
+      "target": "OTRxVHFQXl4qfQ",
+      "description": "ruled during; the plague killed millions and severely weakened Rome's military and economy",
+      "important": true
+    },
+    {
+      "target": "Q35NZzBKQE51ew",
+      "description": "adoptive father who groomed Marcus to become emperor",
+      "important": true
+    },
+    {
+      "target": "RzJQWzwlJWlweQ",
+      "description": "daughter-in-law, wife of Commodus"
+    },
+    {
+      "target": "SG1RW1tUfVdzNA",
+      "description": "earlier Roman Stoic who also combined philosophy and power"
+    },
+    {
+      "target": "Si8_ekBrX1JtVw",
+      "description": "emperor who noticed him as a child and called him Verissimus, \"the most truthful\""
+    },
+    {
+      "target": "U09EITBXQEBAKg",
+      "description": "broke with adoptive succession tradition by naming his biological son as heir",
+      "important": true
+    },
+    {
+      "target": "VF5BKkhQPiMpXg",
+      "description": "father; arranged her politically advantageous marriage to co-emperor Lucius Verus",
+      "important": true
+    },
+    {
+      "target": "ZGlrPCVLfTI4UQ",
+      "description": "married in 145; she bore him at least 13 children and accompanied him on military campaigns",
+      "important": true
+    },
+    {
+      "target": "ZVM-RChFJSMkSA",
+      "description": "shared imperial power as co-emperors with equal authority (161-169), the first such arrangement in Roman history",
+      "important": true
+    },
+    {
+      "target": "cjB0Nn5PMHEucA",
+      "description": "predecessor under whom he began his career and into whose family he adopted himself"
+    },
+    {
+      "target": "fXE8Z1dTKSZebw",
+      "description": "personally commanded Roman forces on the Danube frontier, spending most of his later reign on campaign",
+      "important": true
+    }
+  ]
+}

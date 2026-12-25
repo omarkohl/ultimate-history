@@ -1,0 +1,54 @@
+{
+  "type": "event",
+  "name": "American Revolutionary War",
+  "summary": "War in which thirteen British colonies in North America won their independence",
+  "date_start": "19 April 1775",
+  "date_end": "3 September 1783",
+  "picture": "uh_american-revolutionary-war.jpg",
+  "picture_alt": "Painting of the British surrender at Yorktown, with officers on horseback between two lines of soldiers",
+  "notes": "It began with the battles of Lexington and Concord. The British defeat at Yorktown in October 1781 was decisive, and the Treaty of Paris ended the war. France, Spain and the Dutch Republic also fought against Britain.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Surrender_of_Lord_Cornwallis.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Y0lMUCpVRioxXw",
+      "description": "French volunteer who commanded American troops at Yorktown",
+      "important": true
+    },
+    {
+      "target": "b0UyI1A0Q2VaSg",
+      "description": "commander of the Continental Army during the complete war",
+      "important": true
+    },
+    {
+      "target": "b206aXQmPUc-VQ",
+      "description": "document with which the colonies changed their fight for rights into a fight for independence",
+      "important": true
+    },
+    {
+      "target": "cVRjVGZheV0hMQ",
+      "description": "earlier war whose debts led Britain to tax its colonies",
+      "important": true
+    },
+    {
+      "target": "cVpVYjhjJng8eA",
+      "description": "one of the first steps to the English colonies that later became independent",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "revolution for which the war was an example and a cause, because it ruined the French state finances",
+      "important": true
+    },
+    {
+      "target": "dzZ1cX1xJWV3UQ",
+      "description": "French king who supported the Americans with money, ships and troops",
+      "important": true
+    }
+  ]
+}

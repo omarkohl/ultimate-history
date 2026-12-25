@@ -1,0 +1,45 @@
+{
+  "type": "person",
+  "name": "Tiberius",
+  "known_for": "Second Roman emperor, a successful general who spent his last years on the island of Capri far from Rome",
+  "date_start": "16 November 42 BCE",
+  "date_end": "16 March 37",
+  "picture": "uh_tiberius.jpg",
+  "picture_alt": "Marble bust of the young Tiberius with short hair combed over the forehead",
+  "notes": "He left a full treasury, but trials for treason made him unpopular with the Senate. The town of Tiberias on the Sea of Galilee is named after him.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:8095_-_Roma_-_Ara_Pacis_-_Tiberio_-_Foto_Giovanni_Dall%27Orto_-_28-Mar-2008.jpg\">Wikimedia Commons</a> by Giovanni Dall'Orto (Attribution license, copyright holder allows any use with attribution)",
+  "tags": [
+    "UH::Period::1st_Century",
+    "UH::Period::1st_Century_BCE",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "MSQwOTJyKThBMg",
+      "description": "period of peace that he preserved, because he avoided new wars of conquest",
+      "important": true
+    },
+    {
+      "target": "RH1DWG8yZS5Naw",
+      "description": "preacher who was crucified in Judea during his reign",
+      "important": true
+    },
+    {
+      "target": "bWoxPUd5TXgyYA",
+      "description": "disaster after which he secured the Rhine border",
+      "important": true
+    },
+    {
+      "target": "bkxQMWVSfmtlPQ",
+      "description": "nephew whom he kept out of high offices",
+      "important": true
+    },
+    {
+      "target": "c0VSWGFPZDt-cg",
+      "description": "stepfather who adopted him as heir only after other candidates had died",
+      "important": true
+    }
+  ]
+}

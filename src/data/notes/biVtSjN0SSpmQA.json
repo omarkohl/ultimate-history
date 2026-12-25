@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "Francisco Franco",
+  "known_for": "Nationalist general who won the Spanish Civil War and ruled Spain as dictator until his death",
+  "date_start": "4 December 1892",
+  "date_end": "20 November 1975",
+  "picture": "uh_francisco-franco.jpg",
+  "picture_alt": "Black-and-white photograph of Franco in uniform, with a receding hairline and a mustache",
+  "notes": "He kept Spain out of World War II as a formal participant, but sent the volunteer Blue Division to fight the Soviet Union. In 1969 he named Juan Carlos as his successor, who then led Spain to democracy. Spanish: [fɾanˈθisko ˈfɾaŋko]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Francisco_Franco_posed_portrait_photograph.jpg\">Wikimedia Commons</a> (CC0)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war in which he favored the Axis but stayed out as a formal participant",
+      "important": true
+    },
+    {
+      "target": "Tj54c1kxPSF3QA",
+      "description": "Fascist ally who sent troops to help him in the civil war",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "dictator who helped him to win the civil war, but whom he did not join in World War II after their meeting at Hendaye in 1940",
+      "important": true
+    },
+    {
+      "target": "ckdpNWVWK1FwTw",
+      "description": "war that he won and that made him dictator of Spain",
+      "important": true
+    }
+  ]
+}

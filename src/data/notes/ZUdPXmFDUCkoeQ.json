@@ -1,0 +1,43 @@
+{
+  "type": "person",
+  "name": "Archduke Franz Ferdinand of Austria",
+  "known_for": "Heir presumptive to Austro-Hungarian throne; his assassination triggered World War I.",
+  "date_start": "18 December 1863",
+  "date_end": "28 June 1914",
+  "picture": "uh_archduke-franz-ferdinand-of-austria.jpg",
+  "notes": "Became heir presumptive in 1896. Married morganatically to Sophie Chotek, which caused controversy as their children were excluded from succession. Advocated for federalist reforms to give Slavs greater autonomy within the empire. Assassinated with his wife in Sarajevo on June 28, 1914, by Serbian nationalist Gavrilo Princip, precipitating World War I. German: [fʁants ˈfɛʁdinant]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Archduke_Franz_Ferdinand_of_Austria#/media/File:Ferdinand_Schmutzer_-_Franz_Ferdinand_von_Österreich-Este,_um_1914_(cropped).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QUdjMityRy9GNQ",
+      "description": "aunt by marriage whose tragic death preceded Franz Ferdinand's own assassination",
+      "important": true
+    },
+    {
+      "target": "SV5RIUQhNzdLSg",
+      "description": "fellow royal whose empire would also collapse in the war Franz Ferdinand's death triggered",
+      "important": true
+    },
+    {
+      "target": "YihRV1N9MEwtPw",
+      "description": "his murder in Sarajevo by Gavrilo Princip became the immediate trigger for World War I",
+      "important": true
+    },
+    {
+      "target": "c1NQQUZeSW08bQ",
+      "description": "uncle whose heir Franz Ferdinand became after the suicide of Crown Prince Rudolf",
+      "important": true
+    },
+    {
+      "target": "cnF8azMpLWlmdA",
+      "description": "constitutional arrangement Franz Ferdinand planned to reform if he became emperor",
+      "important": true
+    }
+  ]
+}

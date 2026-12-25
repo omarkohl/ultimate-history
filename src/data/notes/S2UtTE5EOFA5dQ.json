@@ -1,0 +1,42 @@
+{
+  "type": "person",
+  "name": "Robert Stephenson",
+  "known_for": "English civil engineer; designer of locomotives and railway bridges; only son of George Stephenson; called 'the greatest engineer of the 19th century.'",
+  "date_start": "16 October 1803",
+  "date_end": "12 October 1859",
+  "picture": "uh_robert-stephenson.jpg",
+  "notes": "Built pioneering tubular bridges including Britannia Bridge (1850) and High Level Bridge (1849). Built the London &amp; Birmingham Railway (1838), first railway into London. The Rocket locomotive (1829) revolutionized rail travel. Buried in Westminster Abbey.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Robert_Stephenson#/media/File:Robert_Stephenson_1856.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "Qi8pcmdaNzdvWg",
+      "description": "friend and professional rival, fellow great engineer of the Victorian era",
+      "important": true
+    },
+    {
+      "target": "SzkuM2JNWEtURw",
+      "description": "father and engineering partner, the 'Father of Railways,' whom Robert assisted and surpassed in technical skill",
+      "important": true
+    },
+    {
+      "target": "bipUcUtFNTpWMA",
+      "description": "railway development to which Stephenson contributed extensively; by 1850 he had built a third of England's railway system",
+      "important": true
+    },
+    {
+      "target": "d1hpWSh4dGNWVg",
+      "description": "transformation driven by Stephenson's railway and bridge engineering innovations",
+      "important": true
+    },
+    {
+      "target": "dkAybzhqd2QtIw",
+      "description": "father of Isambard and part of the other famous father-son engineering team of the era",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "type": "person",
+  "name": "Jean-Jacques Rousseau",
+  "known_for": "Philosopher from Geneva who wrote The Social Contract and argued that legitimate power comes from the people",
+  "date_start": "28 June 1712",
+  "date_end": "2 July 1778",
+  "picture": "uh_jean-jacques-rousseau.jpg",
+  "picture_alt": "Pastel portrait of Rousseau in a brown coat, with a gray wig",
+  "notes": "His book Emile (1762) influenced education; it was condemned in Paris and in Geneva, so he had to flee. He gave his own five children to a foundling hospital. French: [ʒɑ̃ʒak ʁuso]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Maurice_Quentin_de_La_Tour_-_Portrait_of_Jean-Jacques_Rousseau_-_adjusted.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Culture",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "Nz10JjBxXS9GTA",
+      "description": "revolutionary who admired him and tried to put his ideas about virtue into practice",
+      "important": true
+    },
+    {
+      "target": "RSxjfSY8Zkh9Og",
+      "description": "earlier theorist whose view of man in the state of nature he turned around",
+      "important": true
+    },
+    {
+      "target": "ZTZYQSlmbD40UA",
+      "description": "opponent who mocked his ideas about nature and society",
+      "important": true
+    },
+    {
+      "target": "cCplLy1FeTBbeA",
+      "description": "movement to which he belonged, although he criticized its belief in progress and reason",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "revolution whose leaders used his idea of the general will; his remains were moved to the Panthéon in 1794",
+      "important": true
+    }
+  ]
+}

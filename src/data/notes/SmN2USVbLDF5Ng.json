@@ -1,0 +1,50 @@
+{
+  "type": "person",
+  "name": "Dwight D. Eisenhower",
+  "known_for": "Supreme Allied Commander in western Europe in World War II and US President from 1953 to 1961",
+  "date_start": "14 October 1890",
+  "date_end": "28 March 1969",
+  "picture": "uh_dwight-d-eisenhower.jpg",
+  "picture_alt": "Color photograph of a bald, older Eisenhower in a gray suit and blue tie",
+  "notes": "His nickname was Ike. In his farewell address in 1961 he warned of the influence of the \"military-industrial complex\".",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Dwight_D._Eisenhower,_official_photo_portrait,_May_29,_1959.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Americas::North",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war in which he commanded the Allied forces in North Africa, Italy and western Europe",
+      "important": true
+    },
+    {
+      "target": "REo4OS5ZM0Z1Wg",
+      "description": "predecessor as president, with whom his relationship became cold",
+      "important": true
+    },
+    {
+      "target": "TlEqI3tiSEtEUw",
+      "description": "Soviet counterpart in occupied Germany, whom he respected and visited in Moscow in 1945",
+      "important": true
+    },
+    {
+      "target": "Ty9NVFhXR2VBUg",
+      "description": "operation that he commanded and for whose failure he had already written a note that took the blame",
+      "important": true
+    },
+    {
+      "target": "aVZycX1FKjdbeA",
+      "description": "general on whose staff he worked in the 1920s",
+      "important": true
+    },
+    {
+      "target": "djVdTkxmWUBtJg",
+      "description": "president who chose him as Supreme Commander for the invasion of France",
+      "important": true
+    }
+  ]
+}

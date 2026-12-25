@@ -1,0 +1,41 @@
+{
+  "type": "person",
+  "name": "Septimius Severus",
+  "known_for": "Roman emperor from Africa who came to power in a civil war and based his rule on the army",
+  "date_start": "11 April 145",
+  "date_end": "4 February 211",
+  "picture": "uh_septimius-severus.jpg",
+  "picture_alt": "Marble bust of Septimius Severus with a curly beard and a cloak of light stone",
+  "notes": "Born in Leptis Magna in present-day Libya. He died in York during a campaign in Britain. His last advice to his sons is said to have been: \"Be harmonious, enrich the soldiers, and scorn all others.\"",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Septimius_Severus_busto-Musei_Capitolini.jpg\">Wikimedia Commons</a> by antmoose (<a href=\"https://creativecommons.org/licenses/by/2.0\">CC BY 2.0</a>)",
+  "tags": [
+    "UH::Period::2nd_Century",
+    "UH::Period::3rd_Century",
+    "UH::Region::Africa::North",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "K11MclVtIypsQw",
+      "description": "emperor whose adopted son he claimed to be, to make his rule legitimate",
+      "important": true
+    },
+    {
+      "target": "Si8_ekBrX1JtVw",
+      "description": "builder of the wall in Britain, which he repaired before his campaign in Scotland",
+      "important": true
+    },
+    {
+      "target": "U09EITBXQEBAKg",
+      "description": "emperor whose murder began the civil war that brought him to power, and whom he later had declared a god",
+      "important": true
+    },
+    {
+      "target": "cERmVmctIW4sOw",
+      "description": "period of military emperors that began when his dynasty ended in 235",
+      "important": true
+    }
+  ]
+}

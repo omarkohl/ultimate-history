@@ -1,0 +1,51 @@
+{
+  "type": "event",
+  "name": "War of the Spanish Succession",
+  "summary": "European war about whether a French prince could inherit the throne and the empire of Spain",
+  "date_start": "1701",
+  "date_end": "1714",
+  "picture": "uh_war-of-the-spanish-succession.jpg",
+  "picture_alt": "Painting of Louis XIV presenting his grandson Philip as king of Spain",
+  "notes": "The last Spanish Habsburg had died without children in 1700. The French prince stayed king of Spain, but the crowns of France and Spain had to stay separate. Britain received Gibraltar in the Peace of Utrecht (1713).",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Philippe_de_France_proclam%C3%A9_roi_d%27Espagne.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Southern",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RSNnLWNXXzVgVA",
+      "description": "king whose grandson received the Spanish crown and who almost ruined France in the war",
+      "important": true
+    },
+    {
+      "target": "Rn1CKm8pOXN4JQ",
+      "description": "exiled king whose son Louis XIV recognized as king of England, which helped to bring England into the war",
+      "important": true
+    },
+    {
+      "target": "S2hzN1IpLzxOJA",
+      "description": "war in which her father fought for the Spanish crown; the lack of a male heir became a problem again with her",
+      "important": true
+    },
+    {
+      "target": "ZCpnck04TW9OSQ",
+      "description": "war in the north and east of Europe at the same time",
+      "important": true
+    },
+    {
+      "target": "aU84RmsuLi1pMg",
+      "description": "organizer of the alliance against France, who died before the main fighting began",
+      "important": true
+    },
+    {
+      "target": "cVRjVGZheV0hMQ",
+      "description": "later war, by which Britain completed its rise over France",
+      "important": true
+    }
+  ]
+}

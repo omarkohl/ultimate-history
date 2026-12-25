@@ -1,23 +1,16 @@
+import json
+from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 from tests.factories import period
-from uh.codec import LoadErrors, decode, encode
+from uh.codec import LoadErrors, decode, encode, path_of, row_of
 from uh.model import Dataset, Note, Relation, Tag, guid_of, note_id
 
 DATA = Path(__file__).resolve().parent.parent / "src" / "data"
-FILES = (
-    "person.csv",
-    "event.csv",
-    "qa.csv",
-    "cloze.csv",
-    "relation_extra.csv",
-    "relation_one_way.csv",
-    "tags.csv",
-    "period.csv",
-)
 
 TAGS = ("UH::Period::19th_Century", "UH::Region::Europe")
 
@@ -106,8 +99,23 @@ def sample() -> Dataset:
     )
 
 
+def changed(ds: Dataset, guid: str, edit: Callable[[Any], None]) -> dict[str, bytes]:
+    files = encode(ds)
+    value = json.loads(files[path_of(guid)])
+    edit(value)
+    return {**files, path_of(guid): json.dumps(value).encode()}
+
+
+def codes(files: dict[str, bytes]) -> set[tuple[str, str]]:
+    return {(e.file, e.code) for e in errors_of(files).errors}
+
+
 def test_real_data_round_trips_byte_identical() -> None:
-    files = {name: (DATA / name).read_bytes() for name in FILES}
+    files = {
+        p.relative_to(DATA).as_posix(): p.read_bytes()
+        for p in DATA.rglob("*")
+        if p.is_file()
+    }
     assert encode(decoded(files)) == files
 
 
@@ -119,136 +127,151 @@ def test_round_trip_of_constructed_dataset() -> None:
     assert set(again.tags) == set(ds.tags)
 
 
-def test_encode_is_canonical() -> None:
-    files = files_of(sample())
-    lines = files["person.csv"].decode().splitlines()
-    assert lines[1].startswith('"p2","test person a"')
-    assert lines[2].startswith('"p1","Test Person B"')
-    assert files["person.csv"].endswith(b'"\n')
-    assert b"\r" not in files["person.csv"]
-    extra = files["relation_extra.csv"].decode().splitlines()
-    assert extra[0] == '"source guid","source","target","description"'
-    assert len(extra) == 3
-
-
-def test_references_are_sorted_by_name_and_generated_from_target() -> None:
+def test_a_note_file_has_only_what_is_filled_in_one_line_per_field() -> None:
     ds = Dataset(
-        notes=(
-            person("p1", "Source"),
-            person("p2", "b Target"),
-            person("p3", "A Target", "1", ""),
-        ),
-        relations=(Relation("p1", "p2", "x", True), Relation("p1", "p3", "", True)),
-        tags=(),
+        notes=(person("p1", "Test Person Ä", end=""), event("e1", "Test Event A")),
+        relations=(Relation("p1", "e1", 'a "word"', True, one_way=True),),
     )
-    row = next(
-        r for r in files_of(ds)["person.csv"].decode().splitlines() if "Source" in r
+    assert (
+        encode(ds)["notes/cDE.json"].decode()
+        == """{
+  "type": "person",
+  "name": "Test Person Ä",
+  "known_for": "known Test Person Ä",
+  "date_start": "1800",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe"
+  ],
+  "relations": [
+    {
+      "target": "ZTE",
+      "description": "a \\"word\\"",
+      "important": true,
+      "one_way": true
+    }
+  ]
+}
+"""
     )
-    assert row.index("A Target (1)") < row.index("b Target (1800–1850): x")
 
 
-def test_tags_are_sorted_with_comma_space() -> None:
-    row = files_of(sample())["qa.csv"].decode().splitlines()[1]
-    assert row.endswith('"UH::Period::19th_Century, UH::Region::Europe"')
+def test_the_order_in_memory_does_not_change_the_files() -> None:
+    ds = sample()
+    turned = Dataset(ds.notes[::-1], ds.relations[::-1], ds.tags[::-1])
+    assert encode(turned) == encode(ds)
+    assert decoded(encode(turned)) == decoded(encode(ds))
 
 
-def test_decode_tolerates_bom_crlf_and_minimal_quoting() -> None:
+def test_a_rename_changes_only_the_file_of_the_note() -> None:
+    ds = sample()
+    notes = tuple(replace(n, name="New") if n.guid == "p2" else n for n in ds.notes)
+    before, after = encode(ds), encode(replace(ds, notes=notes))
+    assert {f for f in after if after[f] != before[f]} == {path_of("p2")}
+
+
+def test_notes_are_ordered_by_kind_and_title() -> None:
+    order = [n.guid for n in decoded(files_of(sample())).notes]
+    assert order == ["p2", "p1", "e1", "q1", "c1"]
+
+
+def test_decode_tolerates_bom_crlf_and_another_layout() -> None:
     files = files_of(sample())
     messy = {
-        name: b"\xef\xbb\xbf" + content.replace(b'"', b"").replace(b"\n", b"\r\n")
+        name: b"\xef\xbb\xbf"
+        + json.dumps(json.loads(content), indent=4).replace("\n", "\r\n").encode()
         for name, content in files.items()
-        if name == "tags.csv"
     }
-    out = {**files, **messy}
-    assert decoded(out).tags == decoded(files).tags
+    assert decoded(messy) == decoded(files)
 
 
-def test_unknown_and_missing_columns_are_errors() -> None:
-    files = files_of(sample())
-    files["qa.csv"] = files["qa.csv"].replace(b'"answer"', b'"answr"')
-    codes = {e.code for e in errors_of(files).errors}
-    assert {"unknown_column", "missing_column"} <= codes
+def bad_important(value: Any) -> None:
+    value["relations"][0]["important"] = "yes"
 
 
-def test_unknown_reference_gets_suggestion_and_all_errors_are_collected() -> None:
-    files = files_of(sample())
-    files["person.csv"] = (
-        files["person.csv"]
-        .replace(b"test person a (1800", b"test persn a (1800")
-        .replace(b"Test Event A (c. 1,700,000 BCE", b"Test Event A (1900")
-    )
-    errs = errors_of(files).errors
-    assert {e.code for e in errs} == {"unknown_reference", "date_mismatch"}
+def twice(value: Any) -> None:
+    value["relations"] += value["relations"]
 
 
-def test_did_you_mean() -> None:
-    ds = Dataset(
-        notes=(person("p1", "Source"), person("p2", "Napoleon Bonaparte")),
-        relations=(Relation("p1", "p2", "x", True),),
-    )
-    files = files_of(ds)
-    files["person.csv"] = files["person.csv"].replace(
-        b"Napoleon Bonaparte (", b"Napoleon Bonapart ("
-    )
+@pytest.mark.parametrize(
+    ("edit", "code"),
+    [
+        (lambda v: v.update(known_four="x"), "unknown_field"),
+        (lambda v: v.update(question="x"), "unknown_field"),
+        (lambda v: v["relations"][0].update(name="x"), "unknown_field"),
+        (lambda v: v.update(type="place"), "bad_type"),
+        (lambda v: v.pop("type"), "bad_type"),
+        (lambda v: v.update(name=1800), "bad_value"),
+        (lambda v: v.update(tags="UH::Region::Europe"), "bad_value"),
+        (lambda v: v.update(relations=["ZTE"]), "bad_value"),
+        (lambda v: v["relations"][0].pop("target"), "bad_value"),
+        (lambda v: v["relations"][0].update(target="!!"), "bad_value"),
+        (bad_important, "bad_value"),
+        (twice, "duplicate_relation"),
+        (lambda v: v["relations"][0].update(target="bm9wZQ"), "unknown_reference"),
+        (lambda v: v["relations"][0].update(target="cTE"), "bad_target_type"),
+    ],
+)
+def test_a_wrong_value_is_reported_with_its_file(
+    edit: Callable[[Any], None], code: str
+) -> None:
+    assert codes(changed(sample(), "p1", edit)) == {(path_of("p1"), code)}
+
+
+@pytest.mark.parametrize(
+    ("content", "code"),
+    [
+        (b"<<<<<<< HEAD", "bad_json"),
+        (b"[]", "bad_value"),
+        (b"\xff", "bad_encoding"),
+        (b'{"type": "qa", "answer": "a", "answer": "b"}', "duplicate_field"),
+    ],
+)
+def test_a_file_that_cannot_be_read_is_reported_once(content: bytes, code: str) -> None:
+    files = {**files_of(sample()), path_of("p2"): content}
+    assert codes(files) == {(path_of("p2"), code)}
+
+
+def test_a_json_error_names_the_line() -> None:
+    files = {**files_of(sample()), path_of("q1"): b'{\n  "type": "qa",\n  oops\n}'}
     (err,) = errors_of(files).errors
-    assert "did you mean 'Napoleon Bonaparte (1800–1850)'" in err.message
+    assert err.message.startswith("line 3: ")
 
 
-def test_extra_source_resolved_by_label_when_guid_empty() -> None:
+def test_errors_of_all_files_are_collected() -> None:
+    files = {**files_of(sample()), path_of("q1"): b"", path_of("c1"): b""}
+    assert len(errors_of(files).errors) == 2
+
+
+@pytest.mark.parametrize("name", ["otto von bismarck", "cDF", ""])
+def test_the_file_name_must_be_the_id_of_the_note(name: str) -> None:
     files = files_of(sample())
-    files["relation_extra.csv"] = (
-        b'"source guid","source","target","description"\n'
-        b'"","Test Event A (c. 1,700,000 BCE)",'
-        b'"Test Person B (1801\xe2\x80\x931851)","d"\n'
+    file = f"notes/{name}.json"
+    files[file] = files[path_of("q1")]
+    assert codes(files) == {(file, "bad_file_name")}
+
+
+def test_missing_tags_are_an_error() -> None:
+    files = files_of(sample())
+    del files["tags.json"]
+    assert codes(files) == {("tags.json", "missing_file")}
+
+
+def test_two_merged_branches_can_give_too_many_important_relations() -> None:
+    others = [person(f"o{i}", f"Test Person {i}") for i in range(6)]
+    ds = Dataset(
+        (person("p1", "Source"), *others),
+        tuple(Relation("p1", n.guid, "", True) for n in others),
     )
-    rel = [r for r in decoded(files).relations if r.source == "e1" and not r.important]
-    assert rel == [Relation("e1", "p1", "d", False)]
+    assert codes(encode(ds)) == {(path_of("p1"), "too_many_important")}
 
 
-def test_extra_dangling_source_and_duplicates_are_errors() -> None:
-    files = files_of(sample())
-    row = b'"nope","x","Test Person B (1801\xe2\x80\x931851)",""\n'
-    dup = b'"q1","Q?","test person a (1800\xe2\x80\x931850)",""\n'
-    files["relation_extra.csv"] += row + dup
-    codes = {e.code for e in errors_of(files).errors}
-    assert codes == {"unknown_source", "duplicate_relation"}
-
-
-def test_relation_in_column_and_extra_is_error() -> None:
-    files = files_of(sample())
-    files["relation_extra.csv"] += (
-        b'"p1","Test Person B (1801\xe2\x80\x931851)",'
-        b'"test person a (1800\xe2\x80\x931850)","dup"\n'
+def test_one_way_marks_are_dropped_when_there_is_a_reverse_relation() -> None:
+    ds = Dataset(
+        (person("p1", "Test Person A"), event("e1", "Test Event A")),
+        (Relation("p1", "e1", "x", True, one_way=True), Relation("e1", "p1", "back")),
     )
-    assert {e.code for e in errors_of(files).errors} == {"duplicate_relation"}
-
-
-def test_bad_picture_cell_is_error() -> None:
-    files = files_of(sample())
-    files["person.csv"] = files["person.csv"].replace(b'"uh_b.png"', b'"just text"')
-    files["person.csv"] = files["person.csv"].replace(b"<img", b"<IMG")
-    assert "bad_picture" in {e.code for e in errors_of(files).errors}
-
-
-def test_missing_file_is_error() -> None:
-    files = files_of(sample())
-    del files["qa.csv"]
-    assert {e.code for e in errors_of(files).errors} == {"missing_file"}
-
-
-def test_duplicate_guid_is_error() -> None:
-    files = files_of(sample())
-    files["cloze.csv"] = files["cloze.csv"].replace(b'"c1"', b'"p1"')
-    assert "duplicate_guid" in {e.code for e in errors_of(files).errors}
-
-
-def test_personal_fields_are_written_empty() -> None:
-    files = files_of(sample())
-    files["qa.csv"] = files["qa.csv"].replace(b'"personal notes"', b'"personal notes"')
-    header, row = files["qa.csv"].decode().splitlines()[:2]
-    cols = header.split('","')
-    cells = row.split('","')
-    assert cells[cols.index("personal notes")] == ""
+    assert not any(r.one_way for r in decoded(encode(ds)).relations)
 
 
 def test_note_id_round_trip() -> None:
@@ -283,39 +306,24 @@ def test_version_ignores_target_rename_but_not_own_changes() -> None:
     assert changed.version("p1") != base
 
 
-def test_duplicate_column_is_error() -> None:
-    files = files_of(sample())
-    files["qa.csv"] = files["qa.csv"].replace(b'"answer"', b'"question"', 1)
-    assert "duplicate_column" in {e.code for e in errors_of(files).errors}
-
-
-def test_error_row_is_physical_line_number() -> None:
-    files = files_of(sample())
-    files["qa.csv"] = (
-        files["qa.csv"].replace(b'"Q?"', b'"multi\nline"') + b'"only one cell"\n'
-    )
-    (err,) = errors_of(files).errors
-    assert (err.code, err.row) == ("bad_row", 4)
-
-
 def test_picture_name_with_quote_round_trips() -> None:
     ds = Dataset(notes=(person("p1", "A", picture='a"b.png'),))
     assert decoded(files_of(ds)).notes == ds.notes
 
 
-def test_rows_with_equal_names_are_ordered_by_guid() -> None:
-    ds = Dataset(notes=(qa("z", "Same?"), qa("a", "same?")))
-    lines = files_of(ds)["qa.csv"].decode().splitlines()
-    assert lines[1].startswith('"a"')
-
-
-def test_relation_to_a_note_with_only_an_end_date_round_trips() -> None:
-    notes = (person("p1", "Test Person A"), person("p2", "Test Person B", start=""))
-    relations = (Relation("p1", "p2", "x", True), Relation("p2", "p1", "y", False))
-    ds = Dataset(notes, relations)
-    loaded = decode(encode(ds))
-    assert isinstance(loaded, Dataset), loaded
-    assert set(loaded.relations) == set(ds.relations)
+def test_references_on_a_card_are_sorted_by_name_and_generated_from_target() -> None:
+    ds = Dataset(
+        notes=(
+            person("p1", "Source"),
+            person("p2", "b Target"),
+            person("p3", "A Target", "1", ""),
+        ),
+        relations=(Relation("p1", "p2", "x", True), Relation("p1", "p3", "", True)),
+    )
+    row = row_of(ds.notes[0], ds)
+    assert row["related person 1"] == "A Target (1)"
+    assert row["related person 2"] == "b Target (1800–1850): x"
+    assert row["personal notes"] == ""
 
 
 def test_relation_cells_show_only_the_years_of_exact_dates() -> None:
@@ -323,63 +331,17 @@ def test_relation_cells_show_only_the_years_of_exact_dates() -> None:
         person("p1", "Test Person A", start="5 May 1800", end="June 1850"),
         event("e1", "Test Event A", start="21 February 1916", end="18 December 1916"),
         event("e2", "Test Event B", start="18 June 1815"),
+        period("t1", "Test Era", date_end=""),
     )
     relations = (
         Relation("p1", "e1", "x", True),
         Relation("p1", "e2", "y", True),
-        Relation("e1", "p1", "z", False),
+        Relation("p1", "t1", "", True),
+        Relation("e1", "p1", "z", True),
     )
     ds = Dataset(notes, relations)
-    files = encode(ds)
-    assert b'"Test Event A (1916): x"' in files["event.csv"] + files["person.csv"]
-    assert b'"Test Event B (1815): y"' in files["person.csv"]
-    assert "Test Person A (1800–1850)".encode() in files["relation_extra.csv"]
-    assert b'"21 February 1916","18 December 1916"' in files["event.csv"]
-    loaded = decode(files)
-    assert isinstance(loaded, Dataset), loaded
-    assert set(loaded.relations) == set(ds.relations)
-
-
-def one_way_sample() -> Dataset:
-    return Dataset(
-        notes=(person("p1", "Test Person A"), event("e1", "Test Event A")),
-        relations=(Relation("p1", "e1", "x", True, one_way=True),),
-    )
-
-
-def test_one_way_marks_have_their_own_file() -> None:
-    files = encode(one_way_sample())
-    assert files["relation_one_way.csv"].decode().splitlines() == [
-        '"source guid","source","target guid","target"',
-        '"p1","Test Person A (1800–1850)","e1","Test Event A (1810)"',
-    ]
-    assert decoded(files).relations == one_way_sample().relations
-
-
-def test_outdated_one_way_marks_are_dropped() -> None:
-    files = encode(one_way_sample())
-    ds = one_way_sample()
-    without = encode(Dataset(ds.notes, ()))
-    without["relation_one_way.csv"] = files["relation_one_way.csv"]
-    assert decoded(without).relations == ()
-    both = (*ds.relations, Relation("e1", "p1", "back", False))
-    answered = encode(Dataset(ds.notes, both))
-    answered["relation_one_way.csv"] = files["relation_one_way.csv"]
-    assert not any(r.one_way for r in decoded(answered).relations)
-
-
-def test_a_period_is_a_note_with_relations() -> None:
-    ds = Dataset(
-        notes=(period("t1", "Test Era", date_end=""), event("e1", "Test Event A")),
-        relations=(Relation("t1", "e1", "x", True), Relation("e1", "t1", "y", True)),
-    )
-    files = encode(ds)
-    header, row = files["period.csv"].decode().splitlines()
-    assert header.startswith('"guid","name","summary","start date","end date",')
-    event_header = files["event.csv"].decode().splitlines()[0]
-    assert sorted(header.split(",")) == sorted(event_header.split(","))
-    assert row.startswith('"t1","Test Era","sum Test Era","1700","",')
-    assert "Test Event A (1810): x" in row
-    assert b'"Test Era (1700\xe2\x80\x93today): y"' in files["event.csv"]
-    assert set(decoded(files).notes) == set(ds.notes)
-    assert set(decoded(files).relations) == set(ds.relations)
+    row = row_of(notes[0], ds)
+    assert row["related event 1"] == "Test Event A (1916): x"
+    assert row["related event 2"] == "Test Event B (1815): y"
+    assert row["related period 1"] == "Test Era (1700–today)"
+    assert row_of(notes[1], ds)["related person 1"] == "Test Person A (1800–1850): z"

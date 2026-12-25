@@ -1,0 +1,38 @@
+{
+  "type": "person",
+  "name": "Mikhail Kutuzov",
+  "known_for": "Russian field marshal; defeated Napoleon's 1812 invasion through strategic retreat and attrition",
+  "date_start": "16 September 1745",
+  "date_end": "28 April 1813",
+  "picture": "uh_mikhail-kutuzov.jpg",
+  "notes": "Famous for trading space for time; allowed Napoleon to occupy Moscow while Russian winter and supply shortages destroyed the French army during its retreat. Old Style dates: born 5 September 1745, died 16 April 1813. Some sources give 1747 as the year of birth.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Mikhail_Kutuzov#/media/File:Kutuzov_by_Volkov.png\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "conflicts in which Kutuzov emerged as Russia's leading military figure",
+      "important": true
+    },
+    {
+      "target": "TmEhO216Z1d8Lg",
+      "description": "tsar under whom Kutuzov commanded Russian forces during the 1812 campaign",
+      "important": true
+    },
+    {
+      "target": "UCFnJl8laSpHJg",
+      "description": "catastrophic campaign in which Kutuzov's strategy of retreat devastated Napoleon's army",
+      "important": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "adversary whose Grande Armée Kutuzov destroyed through strategic withdrawal",
+      "important": true
+    }
+  ]
+}

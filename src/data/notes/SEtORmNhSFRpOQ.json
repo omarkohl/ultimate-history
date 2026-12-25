@@ -1,0 +1,44 @@
+{
+  "type": "event",
+  "name": "Congress of Angostura",
+  "summary": "Revolutionary congress convened by Bolívar that proclaimed Gran Colombia, uniting Venezuela, New Granada, and Quito; Bolívar delivered his influential address on constitutional government.",
+  "date_start": "15 February 1819",
+  "picture": "uh_congress-of-angostura.jpg",
+  "picture_alt": "Photograph of the house in Angostura, today Ciudad Bolívar, in which the congress met",
+  "notes": "Opened February 15, 1819, in Angostura (today Ciudad Bolívar). Bolívar delivered address warning against imitating Anglo-American institutions and advocating centralized government with hereditary Senate. December 17, 1819, congress proclaimed Gran Colombia through the Fundamental Law of the Republic, uniting Venezuela, New Granada, and Quito. Bolívar appointed president, Santander vice president. Full constitution later written by Congress of Cúcuta (1821).",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:House_of_the_Congress_of_Angostura.jpg\">Wikimedia Commons</a> by Guillermo Ramos Flamerich (<a href=\"https://creativecommons.org/licenses/by/2.5\">CC BY 2.5</a>)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::South",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "European conflicts provided context for Latin American independence movements.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "Tz52b2BUXTwrcA",
+      "description": "Appointed vice president of Gran Colombia at the congress.",
+      "important": true
+    },
+    {
+      "target": "by9vVDdqbjJ3Vw",
+      "description": "Convened the congress and delivered his famous address on February 15, 1819.",
+      "important": true
+    },
+    {
+      "target": "c3VbUVs9fkVAQw",
+      "description": "The congress was convened during the independence struggle.",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "Later contemporary period.",
+      "important": true,
+      "one_way": true
+    }
+  ]
+}

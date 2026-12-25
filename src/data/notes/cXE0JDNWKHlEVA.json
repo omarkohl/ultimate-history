@@ -1,0 +1,68 @@
+{
+  "type": "event",
+  "name": "February Revolution",
+  "summary": "Russian revolution that overthrew Tsar Nicholas II and established the Provisional Government",
+  "date_start": "8 March 1917",
+  "date_end": "16 March 1917",
+  "picture": "uh_february-revolution.jpg",
+  "picture_alt": "Photograph of a crowd with a banner demanding a republic in Petrograd in March 1917",
+  "notes": "Began March 8, 1917 (February 23 Old Style), in Petrograd with demonstrations by workers and women demanding bread. Soldiers refused to fire on crowds and joined the protesters. The Duma defied the tsar's order to dissolve. Nicholas II abdicated on March 15, ending the 300-year Romanov dynasty. A Provisional Government was formed under Prince Lvov (later Kerensky), sharing power uneasily with the Petrograd Soviet. The Provisional Government's decision to continue the war proved fatally unpopular. Lenin returned from exile in April. Russia's war effort collapsed amid desertion and mutiny, setting the stage for the October Revolution.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Manifestaci%C3%B3nAFavorDeLaRep%C3%BAblicaPetrogrado1917--russiainrevolut00jone.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "K0VrU1syJn1MZQ",
+      "description": "created unstable conditions with dual power between the Provisional Government and Petrograd Soviet that the Bolsheviks exploited to seize control",
+      "important": true
+    },
+    {
+      "target": "KTl0OCRefSFQMQ",
+      "description": "socialist lawyer who became Prime Minister of the Provisional Government, continuing the war despite popular opposition",
+      "important": true
+    },
+    {
+      "target": "MXpMd1t9fWYpNQ",
+      "description": "returned from exile to Petrograd in May 1917, joining the Bolsheviks and becoming chairman of the Petrograd Soviet",
+      "important": true
+    },
+    {
+      "target": "NzBnWWZsPGtdWA",
+      "description": "empress whose reliance on Rasputin and political interference contributed to the delegitimization of the monarchy"
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "Russia's military failures and war exhaustion triggered mass protests that overthrew the tsar and destabilized the Eastern Front",
+      "important": true
+    },
+    {
+      "target": "SV5RIUQhNzdLSg",
+      "description": "overthrown and forced to abdicate on March 15, 1917, ending the 300-year Romanov dynasty",
+      "important": true
+    },
+    {
+      "target": "TT03aS85W3k1Tw",
+      "description": "returned to Russia in April 1917 via sealed train, delivering his April Theses calling for soviet power and 'All Power to the Soviets'",
+      "important": true
+    },
+    {
+      "target": "XXV-KWwwfTcwKA",
+      "description": "mystic whose scandalous influence over the imperial family helped to discredit the monarchy months before the revolution",
+      "important": true
+    },
+    {
+      "target": "aUYmRnFoXjBBQA",
+      "description": "drew on lessons from the failed 1905 uprising, particularly the role of soviets and military defections",
+      "important": true
+    },
+    {
+      "target": "eF17eE1iPl54ZQ",
+      "description": "execution of the tsar's family, whose imprisonment began with the revolution",
+      "important": true
+    }
+  ]
+}

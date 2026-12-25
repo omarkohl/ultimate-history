@@ -1,0 +1,55 @@
+{
+  "type": "person",
+  "name": "Frederick the Great",
+  "known_for": "King of Prussia who made his state a great power and ruled as an enlightened absolutist",
+  "date_start": "24 January 1712",
+  "date_end": "17 August 1786",
+  "picture": "uh_frederick-the-great.jpg",
+  "picture_alt": "Painting of Frederick in a blue coat with a star, with a baton and a map in his hands",
+  "notes": "He called himself the first servant of the state, played and composed for the flute, and built the palace of Sanssouci in Potsdam. As crown prince he tried to flee from his strict father, who had his friend Katte executed for it.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Friedrich_der_Gro%C3%9Fe_-_Johann_Georg_Ziesenis_-_Google_Cultural_Institute_(cropped_2).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Culture",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "S2hzN1IpLzxOJA",
+      "description": "enemy who attacked her in the first months of her reign and took Silesia",
+      "important": true
+    },
+    {
+      "target": "SEFRL11QX2kwJA",
+      "description": "empress who left the war against him in 1762 and with whom he divided Polish territory in 1772",
+      "important": true
+    },
+    {
+      "target": "ZTZYQSlmbD40UA",
+      "description": "philosopher with whom he exchanged letters for decades and who lived at his court from 1750 to 1753",
+      "important": true
+    },
+    {
+      "target": "Zls1X2RBa1NwQA",
+      "description": "composer who visited him in 1747 and dedicated a work to him",
+      "important": true
+    },
+    {
+      "target": "cCplLy1FeTBbeA",
+      "description": "movement whose ideas he supported with religious toleration and the abolition of torture in most cases",
+      "important": true
+    },
+    {
+      "target": "cVRjVGZheV0hMQ",
+      "description": "war that he began with the invasion of Saxony and survived only narrowly",
+      "important": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "later conqueror who visited his tomb in Potsdam in 1806 after the defeat of Prussia",
+      "important": true
+    }
+  ]
+}

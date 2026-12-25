@@ -1,0 +1,25 @@
+{
+  "type": "cloze",
+  "text": "Three agreements formed the Triple Entente:<ul><li>1894: France and {{c1::Russia}}</li><li>1904: France and {{c2::Britain}}</li><li>1907: {{c3::Britain and Russia}}</li></ul>",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Triple_Entente\">Triple Entente</a>",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "KkRhK31oPX5NSQ",
+      "important": true
+    },
+    {
+      "target": "NUNZOXBsJHJ5dQ",
+      "important": true
+    },
+    {
+      "target": "dTZ4TX5KQHApNA",
+      "important": true
+    }
+  ]
+}

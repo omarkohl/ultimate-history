@@ -1,0 +1,76 @@
+{
+  "type": "person",
+  "name": "Napoleon III",
+  "known_for": "Emperor of the French; modernized France and fought in major European conflicts",
+  "date_start": "20 April 1808",
+  "date_end": "9 January 1873",
+  "picture": "uh_napoleon-iii.jpg",
+  "picture_alt": "Napoleon III in his early fifties, posing for a portrait in his Grand Cabinet.",
+  "notes": "Born Charles-Louis Napoléon Bonaparte. He was elected president in 1848, then upon no longer being constitutionally re-electable in 1851 he seized power by force and later declared himself Emperor of the French. He was the first president, second emperor, and last monarch of France. He implemented major public works in Paris; his rule ended after defeat by Prussia.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Napoleon_III#/media/File:Franz_Xaver_Winterhalter_Napoleon_III.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QzZgZ201dz88Lw",
+      "description": "poet and politician whom Louis Napoleon defeated in the 1848 presidential election"
+    },
+    {
+      "target": "RXRkKn1tLy4xJA",
+      "description": "disastrous conflict that led to Napoleon III’s capture and the fall of the Second French Empire",
+      "important": true
+    },
+    {
+      "target": "SDRRWkQmMFY-eA",
+      "description": "republic that elected Louis-Napoléon president before he proclaimed himself emperor",
+      "important": true
+    },
+    {
+      "target": "SSRMXVRMfnM8fA",
+      "description": "Sardinian (later Italian) monarch whose unification ambitions Napoleon III initially supported",
+      "important": true
+    },
+    {
+      "target": "Y2ktflBONnpuWQ",
+      "description": "campaign where Napoleon III aided Sardinia against Austria, advancing Italian unification",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "description": "Prussian statesman whose diplomacy and wars ultimately led to Napoleon III’s downfall",
+      "important": true
+    },
+    {
+      "target": "a2ozKiEyN1BbTA",
+      "description": "Sardinian statesman who secured Napoleon III's alliance to defeat Austria",
+      "important": true
+    },
+    {
+      "target": "bUZDVH19ay41bQ",
+      "description": "regime that Napoleon III ruled as emperor",
+      "important": true
+    },
+    {
+      "target": "cnhmL1NeaiNJUg",
+      "description": "writer who opposed Napoleon III's authoritarian regime and went into long exile",
+      "important": true
+    },
+    {
+      "target": "dFozZShzT3dJWg",
+      "description": "unification that Napoleon III supported and then constrained through diplomacy and war"
+    },
+    {
+      "target": "eDIwfj5rUX1keA",
+      "description": "Prussian king who was proclaimed German Emperor after Napoleon III's defeat",
+      "important": true
+    },
+    {
+      "target": "eEMzam1zTjhrbA",
+      "description": "conflict in which Napoleon III sought to reassert French influence in Europe",
+      "important": true
+    }
+  ]
+}

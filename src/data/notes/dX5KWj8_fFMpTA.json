@@ -1,0 +1,80 @@
+{
+  "type": "period",
+  "name": "Early modern period",
+  "summary": "Age between the Middle Ages and the modern age: European voyages of exploration, the Reformation, the Scientific Revolution and the Enlightenment",
+  "date_start": "c. 1500",
+  "date_end": "c. 1800",
+  "picture": "uh_early-modern-period.jpg",
+  "picture_alt": "World map of 1507, the first with the name America",
+  "source_license": "https://en.wikipedia.org/wiki/Early_modern_period<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Waldseemuller_map_2.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Europe"
+  ],
+  "relations": [
+    {
+      "target": "RSNnLWNXXzVgVA",
+      "description": "king of France who became the model of an absolute ruler",
+      "important": true
+    },
+    {
+      "target": "RkNIZSEseCYyZQ",
+      "description": "astronomer whose observations with the telescope supported the view that the Earth moves around the Sun",
+      "important": true
+    },
+    {
+      "target": "ZCRVVjZGLWVUOg",
+      "description": "came before it, as the last part of the Middle Ages",
+      "important": true
+    },
+    {
+      "target": "ZURrSkpXY0RlTA",
+      "description": "cultural movement that continued into its first century",
+      "important": true
+    },
+    {
+      "target": "b010ZFZjUUxFYw",
+      "description": "age of Japan under the Tokugawa shoguns, who strictly limited contact with other countries",
+      "important": true
+    },
+    {
+      "target": "bD1AWyMhLW87JA",
+      "description": "religious and political war that devastated central Europe",
+      "important": true
+    },
+    {
+      "target": "bz1QajNgWXdPaw",
+      "description": "treaties that ended the Thirty Years' War",
+      "important": true
+    },
+    {
+      "target": "cCNtbzpBe0ZzKg",
+      "description": "tsar who made Russia a great power in Europe",
+      "important": true
+    },
+    {
+      "target": "cCRwU3VBW3I1Uw",
+      "description": "work often taken as the high point of the Scientific Revolution",
+      "important": true
+    },
+    {
+      "target": "cCplLy1FeTBbeA",
+      "description": "intellectual movement in its last part, which put reason above tradition",
+      "important": true
+    },
+    {
+      "target": "cTg_fHo7dihAeA",
+      "description": "scientist whose laws of motion and gravity completed the Scientific Revolution",
+      "important": true
+    },
+    {
+      "target": "ckQzTCRhLn5nUw",
+      "description": "war between king and parliament that led to the execution of Charles I",
+      "important": true
+    },
+    {
+      "target": "diNwPkg2c2B6QQ",
+      "description": "came after it, as the age of revolutions and industrialization",
+      "important": true
+    }
+  ]
+}

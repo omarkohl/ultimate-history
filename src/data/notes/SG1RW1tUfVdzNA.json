@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "Seneca the Younger",
+  "known_for": "Stoic philosopher, writer of tragedies and adviser of a Roman emperor who later forced him to kill himself",
+  "date_start": "c. 4 BCE",
+  "date_end": "65",
+  "picture": "uh_seneca-the-younger.jpg",
+  "picture_alt": "Marble double bust with the head of the bald Seneca in front",
+  "notes": "Born in Córdoba in Spain. In his Letters to Lucilius he gives practical advice about time, wealth and death. Critics pointed out that he praised a simple life but was one of the richest men of Rome.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Duble_herma_of_Socrates_and_Seneca_Antikensammlung_Berlin_07.jpg\">Wikimedia Commons</a> by Calidius (<a href=\"http://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a>)",
+  "tags": [
+    "UH::Period::1st_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Culture",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "ITQpVzZTJHhybA",
+      "description": "younger Stoic who came from slavery, not from wealth",
+      "important": true
+    },
+    {
+      "target": "K11MclVtIypsQw",
+      "description": "later Stoic who, as emperor, had the power that he had only advised",
+      "important": true
+    },
+    {
+      "target": "bkxQMWVSfmtlPQ",
+      "description": "emperor who banished him to Corsica for eight years",
+      "important": true
+    },
+    {
+      "target": "c0wsd3NEe05EYw",
+      "description": "pupil whom he guided as emperor and who ordered his death after a conspiracy",
+      "important": true
+    }
+  ]
+}

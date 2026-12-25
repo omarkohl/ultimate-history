@@ -1,0 +1,26 @@
+{
+  "type": "period",
+  "name": "Iron Age (Near East)",
+  "summary": "Age that followed the collapse of many Bronze Age states in the eastern Mediterranean, when iron replaced bronze for tools and weapons",
+  "date_start": "c. 1200 BCE",
+  "date_end": "c. 550 BCE",
+  "picture": "uh_iron-age-near-east.jpg",
+  "picture_alt": "Assyrian relief of King Ashurbanipal shooting an arrow from his chariot",
+  "notes": "The end is a convention: the rise of the Achaemenid Empire. Other regions have other dates.",
+  "source_license": "https://en.wikipedia.org/wiki/Iron_Age<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Ashurbanipal_in_a_chariot,_wall_relief,_7th_century_BC,_from_Nineveh,_the_British_Museum.jpg\">Wikimedia Commons</a> by Osama Shukir Muhammed Amin FRCP(Glasg) (<a href=\"https://creativecommons.org/licenses/by-sa/4.0\">CC BY-SA 4.0</a>)",
+  "tags": [
+    "UH::Region::Asia::West"
+  ],
+  "relations": [
+    {
+      "target": "RnVIQyx0dyN-QA",
+      "description": "came before it, when tools and weapons were made of bronze",
+      "important": true
+    },
+    {
+      "target": "eUY6b21YMGJ8Ng",
+      "description": "age of Greece and Rome, which began before this age ended",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "type": "person",
+  "name": "David Lloyd George",
+  "known_for": "British Prime Minister who led Britain through the latter half of WWI and was key figure at the Paris Peace Conference",
+  "date_start": "17 January 1863",
+  "date_end": "26 March 1945",
+  "picture": "uh_david-lloyd-george.jpg",
+  "notes": "Born January 17, 1863, in Manchester but raised in Wales. Liberal MP for Carnarvon Boroughs for 55 years (1890–1945). As Chancellor of the Exchequer (1908–1915), introduced the 'People's Budget' of 1909 and laid foundations for the British welfare state. Minister of Munitions (1915–1916), then Prime Minister from December 1916 to 1922. One of the 'Big Four' at the Paris Peace Conference alongside Clemenceau, Wilson, and Orlando. Took a middle position between Wilson's idealism and Clemenceau's desire to punish Germany. Created Earl Lloyd-George of Dwyfor shortly before his death on March 26, 1945.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:David_Lloyd_George_LCCN2014698950_(cropped).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "MHpKTjYmKHoldg",
+      "description": "sought a middle ground between Wilson's idealism and Clemenceau's severity, fearing that overly harsh terms would destabilize Europe",
+      "important": true
+    },
+    {
+      "target": "ODw8S3hQJHh5cw",
+      "description": "French counterpart at the Paris Peace Conference, whose demands Lloyd George attempted to moderate",
+      "important": true
+    },
+    {
+      "target": "OSYwRU4qPnlAWQ",
+      "description": "crisis in which Lloyd George warned Germany with his Mansion House speech of July 1911",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "served as British Prime Minister from December 1916, replacing Asquith to provide more energetic war leadership",
+      "important": true
+    },
+    {
+      "target": "S2l0UGNLJE5RQw",
+      "description": "represented Britain at the conference, balancing between French demands for security and American idealism while protecting British imperial interests",
+      "important": true
+    },
+    {
+      "target": "TitYWWRXeytdQg",
+      "description": "US president who championed the League of Nations at the Paris Peace Conference while Lloyd George balanced competing demands",
+      "important": true
+    },
+    {
+      "target": "a1FXJGtXK1R2MA",
+      "description": "conflict in which he backed Greece; the Chanak Crisis of 1922 contributed to his fall",
+      "important": true
+    },
+    {
+      "target": "a25fbE4ubV1-Sg",
+      "description": "friend and ally in the Liberal government before the war, whom he brought back into office in 1917",
+      "important": true
+    },
+    {
+      "target": "dj4yMVl5LTRhaQ",
+      "description": "organization whose creation he supported as British Prime Minister at the peace conference"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "type": "event",
+  "name": "Third Servile War",
+  "summary": "Greatest slave uprising of the Roman Republic, which began in a school for gladiators in Capua",
+  "date_start": "73 BCE",
+  "date_end": "71 BCE",
+  "picture": "uh_third-servile-war.jpg",
+  "picture_alt": "Illustration of the death of Spartacus in battle",
+  "notes": "Marcus Licinius Crassus defeated the rebels. He had 6,000 prisoners crucified along the Appian Way between Rome and Capua.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Tod_des_Spartacus_by_Hermann_Vogel.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::1st_Century_BCE",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Society",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RkRXdyNxLVBScA",
+      "description": "general who caught a group of fugitives at the end and claimed the honor of ending the war",
+      "important": true
+    },
+    {
+      "target": "UEpFUSMlLEJsVQ",
+      "description": "leader of the uprising",
+      "important": true
+    },
+    {
+      "target": "byk0cn4lbW5LQg",
+      "description": "later uprising of enslaved people that, unlike this one, was successful",
+      "important": true
+    }
+  ]
+}

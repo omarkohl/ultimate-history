@@ -1,0 +1,38 @@
+{
+  "type": "person",
+  "name": "Grigori Rasputin",
+  "known_for": "Siberian mystic whose influence over Tsarina Alexandra scandalized Russia and weakened the monarchy",
+  "date_start": "21 January 1869",
+  "date_end": "30 December 1916",
+  "picture": "uh_grigori-rasputin.jpg",
+  "notes": "Siberian peasant and self-styled holy man who gained access to the imperial family through his apparent ability to ease the suffering of hemophiliac heir Alexei. His influence over Alexandra grew enormous, especially during WWI when Nicholas was at the front. Rasputin's appointments of incompetent ministers and his scandalous personal life (heavy drinking, womanizing) became a public spectacle that delegitimized the monarchy. His influence was seen as proof the regime was corrupt and irrational. A group of nobles assassinated him in December 1916. The famous story that he survived poison and shots and then drowned is not supported by the autopsy, which recorded death by a bullet to the head. His death came too late to save the monarchy. Russian: [ɡrʲɪˈɡorʲɪj jɪˈfʲiməvʲɪtɕ rɐˈsputʲɪn] Old Style dates: born 9 January 1869, died 17 December 1916.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Rasputin_PA.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "NzBnWWZsPGtdWA",
+      "description": "gained enormous influence over the tsarina through his ability to ease her hemophiliac son Alexei's suffering",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "his influence peaked during the war when Nicholas was at the front, making disastrous ministerial appointments that undermined the war effort",
+      "important": true
+    },
+    {
+      "target": "SV5RIUQhNzdLSg",
+      "description": "his influence over Alexandra and interference in government appointments weakened Nicholas's authority and scandalized Russian society",
+      "important": true
+    },
+    {
+      "target": "cXE0JDNWKHlEVA",
+      "description": "his scandalous influence over the imperial family contributed to the delegitimization of the monarchy; assassinated just months before the revolution",
+      "important": true
+    }
+  ]
+}

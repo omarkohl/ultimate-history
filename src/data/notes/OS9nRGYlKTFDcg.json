@@ -1,0 +1,53 @@
+{
+  "type": "person",
+  "name": "Philippe Pétain",
+  "known_for": "French Marshal and hero of Verdun in WWI, who later led Vichy France and collaborated with Nazi Germany",
+  "date_start": "24 April 1856",
+  "date_end": "23 July 1951",
+  "picture": "uh_philippe-pétain.jpg",
+  "notes": "Born April 24, 1856, in Cauchy-à-la-Tour. Rose to prominence as commander of French forces at the Battle of Verdun (1916), one of history's longest and bloodiest battles. The rallying cry 'Ils ne passeront pas' ('They shall not pass') is often attributed to him, but it came from his successor at Verdun, Robert Nivelle. Helped maintain French army morale during the mutinies of 1917. Made Marshal of France in 1918 and celebrated as a national hero. His later career was disastrous: at age 84, he became head of the Vichy regime (1940–1944), collaborating with Nazi Germany. After WWII, tried for treason and sentenced to death, commuted to life imprisonment by de Gaulle due to his age and WWI service. Died in prison on Île d'Yeu on July 23, 1951. His legacy remains deeply controversial in France. French: [filip petɛ̃]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Philippe_P%C3%A9tain_1941_Portrait_photograph.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Q098LzBpLihQeg",
+      "description": "defeat that brought him to power as the man who ended the fighting",
+      "important": true
+    },
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war in which he led the Vichy regime, for which he was convicted of treason",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "defended Verdun in 1916, becoming a French national hero; later served as Commander-in-Chief and suppressed the 1917 mutinies with reforms",
+      "important": true
+    },
+    {
+      "target": "UExfSj4kVWBfdQ",
+      "description": "former subordinate who opposed his regime from London and later changed his death sentence to life imprisonment",
+      "important": true
+    },
+    {
+      "target": "WzBnIX4oPkNDPQ",
+      "description": "French colleague who became Supreme Allied Commander while Pétain commanded the French forces",
+      "important": true
+    },
+    {
+      "target": "YThIM1Zte2J0ZA",
+      "description": "British commander with whom Pétain coordinated operations on the Western Front",
+      "important": true
+    },
+    {
+      "target": "b0xUZFElJEEqKw",
+      "description": "organized the French defense from February 1916 and maintained morale and supply, which made him a national hero",
+      "important": true
+    }
+  ]
+}

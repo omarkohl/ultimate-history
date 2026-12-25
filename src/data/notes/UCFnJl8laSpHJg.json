@@ -1,0 +1,58 @@
+{
+  "type": "event",
+  "name": "French Invasion of Russia",
+  "summary": "Napoleon’s failed campaign into Russia, marked by massive losses.",
+  "date_start": "24 June 1812",
+  "date_end": "14 December 1812",
+  "picture": "uh_french-invasion-of-russia.jpg",
+  "picture_alt": "Drawing of marching soldiers of the Grande Armée with an officer on horseback",
+  "notes": "The disastrous retreat severely weakened France’s military power.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:IV_corpo_durante_la_campagna_di_Russia.jpg\">Wikimedia Commons</a> (<a href=\"https://creativecommons.org/publicdomain/zero/1.0/deed.en\">CC0</a>)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RWVSKktnanQ4JA",
+      "description": "earlier invasion with which the German attack of 1941 is often compared",
+      "important": true
+    },
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "One of the decisive turning points of the war.",
+      "important": true
+    },
+    {
+      "target": "TmEhO216Z1d8Lg",
+      "description": "Defended the Russian Empire against Napoleon’s invasion.",
+      "important": true
+    },
+    {
+      "target": "ZCpnck04TW9OSQ",
+      "description": "earlier invasion of Russia, by Charles XII of Sweden, that also ended in disaster",
+      "important": true
+    },
+    {
+      "target": "ZEVRejNlODx-TQ",
+      "description": "The invasion’s failure led eventually to the peace negotiations.",
+      "important": true
+    },
+    {
+      "target": "ZTB3enw7dVcqQw",
+      "description": "Russian commander whose strategy of retreat and scorched earth devastated Napoleon's army",
+      "important": true
+    },
+    {
+      "target": "aSM_KklGXSM9eQ",
+      "description": "Coincided with other costly campaigns that weakened France.",
+      "important": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "Launched the ill-fated invasion that devastated his Grande Armée.",
+      "important": true
+    }
+  ]
+}

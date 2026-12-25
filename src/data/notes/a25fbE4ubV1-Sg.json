@@ -1,0 +1,90 @@
+{
+  "type": "person",
+  "name": "Winston Churchill",
+  "known_for": "British Prime Minister who led the country through World War II and refused to negotiate with Hitler",
+  "date_start": "30 November 1874",
+  "date_end": "24 January 1965",
+  "picture": "uh_winston-churchill.jpg",
+  "picture_alt": "Black-and-white photograph of a scowling Churchill in a dark suit, with one hand on his hip",
+  "notes": "In his first speech as prime minister he offered \"blood, toil, tears and sweat\". He lost the election of July 1945 but was prime minister again from 1951 to 1955. He won the Nobel Prize in Literature in 1953.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Sir_Winston_Churchill_-_19086236948_(restored).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "N3Vdakt7Kk9RSg",
+      "description": "failed campaign that he had promoted as First Lord of the Admiralty and that cost him the office",
+      "important": true
+    },
+    {
+      "target": "Q098LzBpLihQeg",
+      "description": "campaign that began on the day he became prime minister"
+    },
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war that made him the symbol of British resistance",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "war in which he was First Lord of the Admiralty, front-line officer and Minister of Munitions"
+    },
+    {
+      "target": "R1deN1VWTCtLRg",
+      "description": "predecessor whose appeasement he had criticized and in whose war cabinet he served as First Lord of the Admiralty",
+      "important": true
+    },
+    {
+      "target": "TTg7NE5VdFBbaA",
+      "description": "campaign to which he gave its name in a speech before it began",
+      "important": true
+    },
+    {
+      "target": "TU5nN3l1Zm9jZQ",
+      "description": "conference at which he was the weakest of the three leaders",
+      "important": true
+    },
+    {
+      "target": "Ty9NVFhXR2VBUg",
+      "description": "landing that he had long wanted to delay because he feared heavy losses"
+    },
+    {
+      "target": "UExfSj4kVWBfdQ",
+      "description": "leader of Free France, whom he supported in London from June 1940",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "ally against Germany, although he was a lifelong enemy of communism",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "enemy with whom he refused to negotiate in 1940",
+      "important": true
+    },
+    {
+      "target": "azlIM2ZVJENPOw",
+      "description": "attack that brought him the American ally for whom he had hoped"
+    },
+    {
+      "target": "d2w-OW96XWdCRQ",
+      "description": "friend and party colleague in the Liberal years, who made him Minister of Munitions in 1917"
+    },
+    {
+      "target": "djVdTkxmWUBtJg",
+      "description": "close ally with whom he announced the Atlantic Charter in August 1941",
+      "important": true
+    },
+    {
+      "target": "eW9MX0gkb210Uw",
+      "description": "agreement that he condemned in Parliament as a total defeat",
+      "important": true
+    }
+  ]
+}

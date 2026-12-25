@@ -1,0 +1,63 @@
+{
+  "type": "event",
+  "name": "Voyage of the HMS <i>Beagle</i>",
+  "summary": "Scientific expedition during which Darwin developed key evolutionary insights.",
+  "date_start": "27 December 1831",
+  "date_end": "2 October 1836",
+  "picture": "uh_voyage-of-the-hms-beagle.jpg",
+  "picture_alt": "Watercolor of the Beagle in Tierra del Fuego",
+  "notes": "Provided Darwin with crucial observations that led to his theory of natural selection.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:HMS_Beagle_by_Conrad_Martens.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::South",
+    "UH::Region::Europe",
+    "UH::Region::Oceania",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "R0orREI5OHUjKw",
+      "description": "Sailed on HMS Beagle, gathering observations that led to his theory of evolution.",
+      "important": true
+    },
+    {
+      "target": "TGxlaVc3OS9YVQ",
+      "description": "Became a leading defender of Darwin’s ideas after the voyage’s scientific results were published.",
+      "important": true
+    },
+    {
+      "target": "Tk5lYWx2XkNNfA",
+      "description": "Scientific exploration and classification later intersected with imperial expansion.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "a0Zac1NCfTlVMQ",
+      "description": "Later independently conceived a theory of evolution by natural selection, closely linked to Darwin’s work.",
+      "important": true
+    },
+    {
+      "target": "bUE_OX41Z15gag",
+      "description": "Darwin's observations and specimens gathered during the voyage provided crucial evidence for his theory of evolution by natural selection",
+      "important": true
+    },
+    {
+      "target": "cDFLRz1mUDlUWQ",
+      "description": "The science it inspired fed into later technological advances.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "cTFOI1Q0UyFRVg",
+      "description": "geologist whose <i>Principles of Geology</i> Darwin read and absorbed during the voyage",
+      "important": true
+    },
+    {
+      "target": "d1hpWSh4dGNWVg",
+      "description": "Took place during a period of expanding scientific curiosity and exploration.",
+      "important": true,
+      "one_way": true
+    }
+  ]
+}

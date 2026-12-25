@@ -1,0 +1,75 @@
+{
+  "type": "person",
+  "name": "Abraham Lincoln",
+  "known_for": "US President during the Civil War; abolished slavery",
+  "date_start": "12 February 1809",
+  "date_end": "15 April 1865",
+  "picture": "uh_abraham-lincoln.jpg",
+  "picture_alt": "Portrait of a bearded Abraham Lincoln showing his head and shoulders",
+  "notes": "Guided the Union through civil war and issued the Emancipation Proclamation.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Abraham_Lincoln#/media/File:Abraham_Lincoln_1863_Portrait_(3x4_cropped).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "SGo-K0JsWGQyeQ",
+      "description": "Union general whose military successes Lincoln relied on to win the Civil War",
+      "important": true
+    },
+    {
+      "target": "TlhaNihDQV4hRQ",
+      "description": "president whose Gettysburg Address influenced Sun's Three Principles of the People"
+    },
+    {
+      "target": "Yk1BdWJNXjVvbQ",
+      "description": "abolitionist who pressured Lincoln to make emancipation a war aim and to allow Black soldiers in the Union army",
+      "important": true
+    },
+    {
+      "target": "YlpbUVVQOyohTg",
+      "description": "vice president who succeeded Lincoln after the assassination"
+    },
+    {
+      "target": "aDZAckVfTj95Tg",
+      "description": "political rival whose debates with Lincoln shaped national discourse on slavery",
+      "important": true
+    },
+    {
+      "target": "aEJXYjBjPSlqaQ",
+      "description": "president of the Confederacy that Lincoln's Union government fought against",
+      "important": true
+    },
+    {
+      "target": "aThxW2BUJHlNOw",
+      "description": "constitutional abolition of slavery that Lincoln championed in his final months",
+      "important": true
+    },
+    {
+      "target": "aWBHKX5TSkg2PA",
+      "description": "secretary of state and close political partner throughout Lincoln’s presidency",
+      "important": true
+    },
+    {
+      "target": "b206aXQmPUc-VQ",
+      "description": "document whose promise of equality he used as an argument against slavery",
+      "important": true
+    },
+    {
+      "target": "bFBRLTNtbDQkNw",
+      "description": "landmark wartime measure through which Lincoln redefined the war’s purpose around ending slavery",
+      "important": true
+    },
+    {
+      "target": "dUQpM1ooXWc0",
+      "description": "central conflict of Lincoln’s presidency and the struggle to preserve the Union",
+      "important": true
+    },
+    {
+      "target": "eSVNNlIqYnVvYw",
+      "description": "general whom Lincoln promoted to command and whose 1864 victories helped his reelection"
+    }
+  ]
+}

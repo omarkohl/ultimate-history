@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "George Washington",
+  "known_for": "Commander of the American army in the War of Independence and first President of the United States",
+  "date_start": "22 February 1732",
+  "date_end": "14 December 1799",
+  "picture": "uh_george-washington.jpg",
+  "picture_alt": "Painting of an older Washington with white hair, in a black coat",
+  "notes": "President from 1789 to 1797; he refused a third term. In his will he freed the enslaved people whom he owned himself. Born 11 February 1731 in the Old Style calendar, in which the year began on 25 March.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Y0lMUCpVRioxXw",
+      "description": "young French general who was almost like a son to him and named his own son after him",
+      "important": true
+    },
+    {
+      "target": "byR0SHg6MllzUQ",
+      "description": "war that he won as commander in chief, less by great victories than by keeping his army together",
+      "important": true
+    },
+    {
+      "target": "cVRjVGZheV0hMQ",
+      "description": "war in whose North American part he gained his first experience as an officer",
+      "important": true
+    },
+    {
+      "target": "djVdTkxmWUBtJg",
+      "description": "president who in 1940 broke the custom of only two terms that Washington had started",
+      "important": true
+    }
+  ]
+}

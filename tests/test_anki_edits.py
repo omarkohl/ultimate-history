@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from tests.factories import dataset, event, make_repo, person
+from tests.factories import dataset, event, make_repo, note_file, person
 from uh.app import create_store
 from uh.cli import anki_edits_command
 from uh.crowdanki import DECK_FOLDER
@@ -191,7 +191,7 @@ def test_what_a_person_must_decide_is_listed_but_never_applied(
     export.change(
         lambda deck: deck.update(notes=[n for n in deck["notes"] if n["guid"] != "q1"])
     )
-    data = export.repo / "src" / "data" / "person.csv"
+    data = note_file(export.repo, "p1")
     data.write_text(data.read_text().replace("known Test Person A", "changed in app"))
     before = export.store().dataset
 

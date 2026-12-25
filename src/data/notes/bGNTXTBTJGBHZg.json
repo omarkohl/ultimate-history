@@ -1,0 +1,28 @@
+{
+  "type": "event",
+  "name": "Trial of Galileo",
+  "summary": "Roman Inquisition found Galileo \"vehemently suspect of heresy\" for defending heliocentrism; he recanted and lived under house arrest for the rest of his life",
+  "date_start": "1633",
+  "picture": "uh_trial-of-galileo.jpg",
+  "picture_alt": "Painting of Galileo standing before the Inquisition",
+  "notes": "The trial followed the publication of his Dialogue Concerning the Two Chief World Systems in 1632.",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Galileo_before_the_Holy_Office_-_Joseph-Nicolas_Robert-Fleury,_1847.png\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Religion",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "RkNIZSEseCYyZQ",
+      "description": "condemned for his defense of heliocentrism and held under house arrest",
+      "important": true
+    },
+    {
+      "target": "c0w7KFtnPXV-cQ",
+      "description": "philosopher who abandoned the publication of his Treatise on the World because of Galileo's condemnation",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "type": "event",
+  "name": "Battle of Actium",
+  "summary": "Naval battle off the coast of Greece that made Octavian the only ruler of the Roman world",
+  "date_start": "2 September 31 BCE",
+  "picture": "uh_battle-of-actium.jpg",
+  "picture_alt": "Baroque painting of the sea battle with galleys and sailing ships",
+  "notes": "Octavian's fleet was commanded by his friend Marcus Agrippa. The battle is often used as the end of the Roman Republic.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Castro_Battle_of_Actium.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::1st_Century_BCE",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "MSQwOTJyKThBMg",
+      "description": "long period of internal peace that followed the last civil war of the Republic",
+      "important": true
+    },
+    {
+      "target": "TV5aZWl7P3Bkfg",
+      "description": "defeat of his fleet, after which most of his soldiers went over to the enemy",
+      "important": true
+    },
+    {
+      "target": "TXszaWB3IVZ0aw",
+      "description": "defeat for the queen of Egypt, whose country became Roman in the next year",
+      "important": true
+    },
+    {
+      "target": "c0VSWGFPZDt-cg",
+      "description": "battle that opened his way to becoming the first emperor",
+      "important": true
+    }
+  ]
+}

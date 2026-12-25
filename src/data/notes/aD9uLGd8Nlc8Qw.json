@@ -1,0 +1,32 @@
+{
+  "type": "event",
+  "name": "Battle of Lützen",
+  "summary": "Battle near Leipzig that the Swedes won, but in which they lost their king",
+  "date_start": "16 November 1632",
+  "picture": "uh_battle-of-lützen.jpg",
+  "picture_alt": "Painting of the death of King Gustavus Adolphus of Sweden in the battle",
+  "notes": "The king became separated from his men in fog and smoke. In the Old Style calendar the date was 6 November 1632.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Battle_of_Lutzen.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "T2ZFaiRyaittOw",
+      "description": "king of Sweden who was killed while he led a cavalry attack",
+      "important": true
+    },
+    {
+      "target": "YioqISE9YGQ5Yw",
+      "description": "imperial commander, who had to leave the battlefield to the Swedes",
+      "important": true
+    },
+    {
+      "target": "bD1AWyMhLW87JA",
+      "description": "war in which it took the leader from the Protestant side",
+      "important": true
+    }
+  ]
+}

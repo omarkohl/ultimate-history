@@ -1,0 +1,54 @@
+{
+  "type": "event",
+  "name": "Venezuelan War of Independence",
+  "summary": "Venezuelan struggle for independence from Spanish colonial rule; achieved through prolonged military campaigns led by Bolívar culminating in the Battle of Carabobo and establishment of Gran Colombia.",
+  "date_start": "19 April 1810",
+  "date_end": "1823",
+  "picture": "uh_venezuelan-war-of-independence.jpg",
+  "picture_alt": "Painting of soldiers with a flag at the Battle of Carabobo",
+  "notes": "First Republic declared July 5, 1811, but collapsed after 1812 earthquake. Bolívar's Admirable Campaign of 1813 established Second Republic, which also fell. Battle of Boyacá (August 7, 1819) liberated New Granada. Decisive Battle of Carabobo (June 24, 1821) secured Venezuelan independence. Final Spanish forces defeated at Lake Maracaibo naval battle (July 24, 1823).",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:BatallaCarabobo01.JPG\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::South",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "SEtORmNhSFRpOQ",
+      "description": "Established Gran Colombia during the independence struggle.",
+      "important": true
+    },
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "Spain's involvement in European conflicts weakened colonial control, enabling independence movements.",
+      "important": true
+    },
+    {
+      "target": "Tz52b2BUXTwrcA",
+      "description": "independence fighter who fought alongside Bolívar in the war",
+      "important": true
+    },
+    {
+      "target": "US5GeTVnJlMyWQ",
+      "description": "parallel war of the broader South American independence struggle",
+      "important": true
+    },
+    {
+      "target": "Zmt-YlJ-S0Mhbg",
+      "description": "patriot officer who rose to become one of Bolívar's most trusted commanders",
+      "important": true
+    },
+    {
+      "target": "by9vVDdqbjJ3Vw",
+      "description": "Commander and political leader who led the independence movement and liberated Venezuela.",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "Later contemporary period.",
+      "important": true,
+      "one_way": true
+    }
+  ]
+}

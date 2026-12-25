@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "Oliver Cromwell",
+  "known_for": "English Parliamentarian general who won the English Civil War and ruled as Lord Protector after the execution of Charles I",
+  "date_start": "25 April 1599",
+  "date_end": "3 September 1658",
+  "picture": "uh_oliver-cromwell.jpg",
+  "picture_alt": "Portrait of Oliver Cromwell in plate armour with a white collar, with shoulder-length hair",
+  "notes": "Declined the crown offered by Parliament in 1657. After the Restoration his body was exhumed and posthumously executed in 1661.",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Oliver_Cromwell#/media/File:Oliver_Cromwell_by_Samuel_Cooper.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Q2MsKF5dfE1KQw",
+      "description": "came less than two years after his death and undid his republic",
+      "important": true
+    },
+    {
+      "target": "aEBPTXg8RnN5Rw",
+      "description": "king whom he defeated and whose execution he supported",
+      "important": true
+    },
+    {
+      "target": "cVZpbTZbTFowbA",
+      "description": "signed the death warrant of Charles I",
+      "important": true
+    },
+    {
+      "target": "ckQzTCRhLn5nUw",
+      "description": "rose from cavalry commander to Parliament's leading general",
+      "important": true
+    }
+  ]
+}

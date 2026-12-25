@@ -1,0 +1,49 @@
+{
+  "type": "person",
+  "name": "Hirohito",
+  "known_for": "Emperor of Japan for 62 years, before, during and after World War II",
+  "date_start": "29 April 1901",
+  "date_end": "7 January 1989",
+  "picture": "uh_hirohito.jpg",
+  "picture_alt": "Black-and-white photograph of the young Hirohito standing in dress uniform, with glasses and medals",
+  "notes": "His reign is called the Shōwa era. In August 1945 his voice was on the radio for the first time, when he announced the surrender. He was not tried for war crimes, and his share of the responsibility is still debated.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Hirohito_in_dress_uniform_(cropped).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QjdXQF4-RypsMw",
+      "description": "war that the Japanese army fought in his name",
+      "important": true
+    },
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war whose end he announced to his people on the radio",
+      "important": true
+    },
+    {
+      "target": "ZW80eyVtb3wtTA",
+      "description": "new weapon that he named in his radio speech as a reason for the surrender",
+      "important": true
+    },
+    {
+      "target": "azlIM2ZVJENPOw",
+      "description": "attack for which he had given his approval at a conference on 1 December 1941",
+      "important": true
+    },
+    {
+      "target": "cn4hNzRhRCxUeQ",
+      "description": "conquest that the army started on its own; he accepted it afterwards",
+      "important": true
+    },
+    {
+      "target": "dTtxZ0E0Ql5qOQ",
+      "description": "grandfather whose reign had made Japan a great power",
+      "important": true
+    }
+  ]
+}

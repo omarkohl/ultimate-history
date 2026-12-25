@@ -1,0 +1,28 @@
+{
+  "type": "event",
+  "name": "Great Fire of London",
+  "summary": "Fire that began in a bakery and destroyed most of the medieval City of London",
+  "date_start": "2 September 1666",
+  "date_end": "5 September 1666",
+  "picture": "uh_great-fire-of-london.jpg",
+  "picture_alt": "Painting of London in flames at night, seen from the Thames",
+  "notes": "It destroyed about 13,200 houses and the old St Paul's Cathedral, which Christopher Wren then built again. Only a few deaths were recorded. The diary of Samuel Pepys is a famous source. Some sources give 6 September as the end. Dates are in the Old Style calendar.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Great_Fire_London.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "Rn1CKm8pOXN4JQ",
+      "description": "king's brother, who led the fight against the fire as Duke of York",
+      "important": true
+    },
+    {
+      "target": "Z0VfRkhqJUouQg",
+      "description": "king who ordered houses to be pulled down to stop the fire",
+      "important": true
+    }
+  ]
+}

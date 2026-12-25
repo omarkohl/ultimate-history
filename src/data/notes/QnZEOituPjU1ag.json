@@ -1,0 +1,48 @@
+{
+  "type": "person",
+  "name": "Robert Gascoyne-Cecil, 3rd Marquess of Salisbury",
+  "known_for": "Conservative prime minister; served three terms; architect of British imperial policy in late Victorian era.",
+  "date_start": "3 February 1830",
+  "date_end": "22 August 1903",
+  "picture": "uh_robert-gascoyne-cecil-3rd-marquess-of-salisbury.jpg",
+  "notes": "Prime minister 1885–1886, 1886–1892, and 1895–1902. Also served as his own Foreign Secretary for much of his tenure. Advocated 'splendid isolation' in foreign policy while presiding over major imperial expansion. Last prime minister to govern from the House of Lords.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Robert_Gascoyne-Cecil,_3rd_Marquess_of_Salisbury#/media/File:Lord_Salisbury.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "monarch who preferred Salisbury to Gladstone and relied on him during the late Victorian period",
+      "important": true
+    },
+    {
+      "target": "TFA3eGojdTltNQ",
+      "description": "Conservative predecessor whose imperial vision Salisbury continued and refined",
+      "important": true
+    },
+    {
+      "target": "TUE2NHQuWHwvWA",
+      "description": "diplomatic conference where Salisbury represented Britain and helped redraw the map of the Balkans",
+      "important": true
+    },
+    {
+      "target": "Tk5lYWx2XkNNfA",
+      "description": "colonial competition in which Salisbury pursued British territorial interests",
+      "important": true
+    },
+    {
+      "target": "UWBoNUw5Pzk6Xw",
+      "description": "Liberal rival who alternated in power with Salisbury throughout the 1880s and 1890s",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "period during which Salisbury shaped British foreign policy and imperial expansion",
+      "important": true
+    }
+  ]
+}

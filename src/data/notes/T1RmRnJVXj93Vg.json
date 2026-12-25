@@ -1,0 +1,101 @@
+{
+  "type": "event",
+  "name": "Napoleonic Wars",
+  "summary": "A series of major European conflicts led by Napoleon’s French Empire against various coalitions.",
+  "date_start": "18 May 1803",
+  "date_end": "20 November 1815",
+  "picture": "uh_napoleonic-wars.jpg",
+  "picture_alt": "Painting of Napoleon on horseback at the Battle of Austerlitz",
+  "notes": "These wars dramatically redrew Europe’s borders and spread Napoleonic legal reforms far beyond France. They also accelerated nationalism in Germany, Italy, and Spain.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:La_bataille_d%27Austerlitz._2_decembre_1805_(Fran%C3%A7ois_G%C3%A9rard).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RGg9JWl3PT4qUg",
+      "description": "diplomatic system created to prevent the recurrence of such conflicts"
+    },
+    {
+      "target": "SFg_c29DTyU-fQ",
+      "description": "expedition that was a precursor to the wars"
+    },
+    {
+      "target": "TmEhO216Z1d8Lg",
+      "description": "Allied against Napoleon and played a key role in his eventual defeat.",
+      "important": true
+    },
+    {
+      "target": "UCFnJl8laSpHJg",
+      "description": "decisive turning point of the wars",
+      "important": true
+    },
+    {
+      "target": "UHlETl9USEkmZg",
+      "description": "final battle of the wars",
+      "important": true
+    },
+    {
+      "target": "US5GeTVnJlMyWQ",
+      "description": "independence war that became possible because the conflict weakened Spanish colonial control"
+    },
+    {
+      "target": "ZEVRejNlODx-TQ",
+      "description": "Settlement that ended the wars and reshaped Europe.",
+      "important": true
+    },
+    {
+      "target": "ZTB3enw7dVcqQw",
+      "description": "Russia's leading military figure in the wars",
+      "important": true
+    },
+    {
+      "target": "aElQYC87Lkphdw",
+      "description": "decisive naval battle of the wars"
+    },
+    {
+      "target": "aSM_KklGXSM9eQ",
+      "description": "One of the major campaigns of the broader Napoleonic conflict.",
+      "important": true
+    },
+    {
+      "target": "ajZ6UipjKlpxdw",
+      "description": "field marshal who led Prussian forces against French domination",
+      "important": true
+    },
+    {
+      "target": "c3VbUVs9fkVAQw",
+      "description": "independence war that became possible because the European conflicts weakened Spanish control"
+    },
+    {
+      "target": "cCplLy1FeTBbeA",
+      "description": "intellectual movement whose political ideas the wars tested and spread",
+      "important": true
+    },
+    {
+      "target": "ckElXXw-UGJEZw",
+      "description": "British statesman who coordinated coalition strategy"
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "The wars grew out of the revolutionary upheavals in France.",
+      "important": true
+    },
+    {
+      "target": "dFIxXzRZPnF6cg",
+      "description": "statesman who navigated Austria's survival and eventual victory"
+    },
+    {
+      "target": "eW9LY15JaEpWbg",
+      "description": "Commanded British and allied forces, defeating Napoleon at Waterloo.",
+      "important": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "Led France in a series of campaigns that reshaped Europe.",
+      "important": true
+    }
+  ]
+}

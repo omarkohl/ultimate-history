@@ -1,0 +1,53 @@
+{
+  "type": "event",
+  "name": "Appomattox Campaign",
+  "summary": "Final military campaign of the Civil War ending with Lee's surrender to Grant at Appomattox Court House; marked the effective end of the war.",
+  "date_start": "29 March 1865",
+  "date_end": "9 April 1865",
+  "picture": "uh_appomattox-campaign.jpg",
+  "picture_alt": "Photographs of Ulysses S. Grant and Robert E. Lee side by side",
+  "notes": "Campaign ran March 29–April 9, 1865. Included battles at Five Forks (April 1) and Sailor's Creek (April 6). Lee surrendered to Grant on April 9, 1865 at Appomattox Court House. Generous terms allowed Confederate soldiers to return home if they pledged to end fighting. War formally declared ended by President Johnson on August 20, 1866.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Grant%2BLee.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "SGo-K0JsWGQyeQ",
+      "description": "Union general who commanded forces and accepted Lee's surrender.",
+      "important": true
+    },
+    {
+      "target": "YlpbUVVQOyohTg",
+      "description": "President who formally declared the war's end on August 20, 1866.",
+      "important": true
+    },
+    {
+      "target": "Z3x8ZClrXngtcA",
+      "description": "Confederate general who surrendered the Army of Northern Virginia.",
+      "important": true
+    },
+    {
+      "target": "aThxW2BUJHlNOw",
+      "description": "Surrender enabled the amendment's ratification.",
+      "important": true
+    },
+    {
+      "target": "bFBRLTNtbDQkNw",
+      "description": "The surrender secured the proclamation's promise.",
+      "important": true
+    },
+    {
+      "target": "dUQpM1ooXWc0",
+      "description": "This campaign was the final phase of the war.",
+      "important": true
+    },
+    {
+      "target": "dmlqe31AanhmVA",
+      "description": "Grant's earlier campaign on the Mississippi",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "type": "event",
+  "name": "Stuart Restoration",
+  "summary": "Return of the monarchy in England, Scotland and Ireland after eleven years without a king",
+  "date_start": "May 1660",
+  "picture": "uh_stuart-restoration.jpg",
+  "picture_alt": "Painting of Charles II in his coronation robes with crown, orb and scepter",
+  "notes": "General George Monck had marched from Scotland to London and made new elections possible. The theatres, closed by the Puritans, opened again, and women appeared on the English stage as professional actors.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Charles_II_of_England_in_Coronation_robes.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Culture",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "SVVUTW9iST5ESQ",
+      "description": "second change of king within 30 years, which decided the conflict in favor of Parliament",
+      "important": true
+    },
+    {
+      "target": "Z0VfRkhqJUouQg",
+      "description": "king who returned from exile and entered London on his thirtieth birthday",
+      "important": true
+    },
+    {
+      "target": "bXZmTHNnUmItSg",
+      "description": "ruler whose death in 1658 left a gap that nobody could fill",
+      "important": true
+    },
+    {
+      "target": "cVZpbTZbTFowbA",
+      "description": "act whose surviving judges were now punished",
+      "important": true
+    },
+    {
+      "target": "ckQzTCRhLn5nUw",
+      "description": "war whose result was partly reversed",
+      "important": true
+    }
+  ]
+}

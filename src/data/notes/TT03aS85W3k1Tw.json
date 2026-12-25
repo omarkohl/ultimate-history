@@ -1,0 +1,63 @@
+{
+  "type": "person",
+  "name": "Vladimir Lenin",
+  "known_for": "Bolshevik revolutionary leader who led the October Revolution and founded the Soviet state",
+  "date_start": "22 April 1870",
+  "date_end": "21 January 1924",
+  "picture": "uh_vladimir-lenin.jpg",
+  "notes": "Born Vladimir Ilyich Ulyanov on April 22, 1870, in Simbirsk. Embraced revolutionary socialism after his older brother Aleksandr was executed in 1887 for plotting to assassinate Tsar Alexander III. Exiled to Siberia 1897–1900, then moved to Western Europe. Founded the Bolshevik faction after the 1903 party split. Returned to Russia in April 1917 via a sealed train provided by Germany. Signed the Treaty of Brest-Litovsk (1918) to exit WWI. Suffered strokes 1922–1923; died January 21, 1924. His embalmed body remains on display in Moscow's Red Square. Born 10 April 1870 in the Old Style calendar.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Lenin_in_1920_(cropped).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Asia",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "K0VrU1syJn1MZQ",
+      "description": "led the Bolshevik seizure of power in Petrograd, establishing the world's first communist state",
+      "important": true
+    },
+    {
+      "target": "KTl0OCRefSFQMQ",
+      "description": "political opponent who insisted on continuing the war, while Lenin promised 'Peace, Land, Bread'",
+      "important": true
+    },
+    {
+      "target": "MXpMd1t9fWYpNQ",
+      "description": "revolutionary partners who led the Bolshevik seizure of power; Trotsky organized the military aspects of the October Revolution while Lenin provided political leadership",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "leader whom Stalin succeeded, against the advice in Lenin's last notes",
+      "important": true
+    },
+    {
+      "target": "XVg-XXpCPSUrUw",
+      "description": "negotiated Russia's exit from WWI, accepting harsh German terms including loss of one-third of Russia's European population to consolidate Bolshevik power",
+      "important": true
+    },
+    {
+      "target": "ZCZGfDVkcWBrcg",
+      "description": "founded as the outcome of his revolution; he was already seriously ill"
+    },
+    {
+      "target": "cXE0JDNWKHlEVA",
+      "description": "returned to Russia in April 1917 after the revolution via a sealed train provided by Germany, delivering the April Theses that called for soviet power",
+      "important": true
+    },
+    {
+      "target": "eF17eE1iPl54ZQ",
+      "description": "led the Bolshevik government at the time; historians debate whether he ordered the execution or the Ural Soviet decided alone",
+      "important": true
+    },
+    {
+      "target": "ez5VQF1DJitAaA",
+      "description": "led the Bolshevik government throughout the civil war against White forces and foreign intervention",
+      "important": true
+    }
+  ]
+}

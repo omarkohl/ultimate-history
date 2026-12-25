@@ -1,0 +1,86 @@
+{
+  "type": "period",
+  "name": "Long nineteenth century",
+  "summary": "Age of revolutions, industrialization and European empires, between the French Revolution and the outbreak of World War I",
+  "date_start": "1789",
+  "date_end": "1914",
+  "picture": "uh_long-nineteenth-century.jpg",
+  "picture_alt": "Delacroix's painting \"Liberty Leading the People\" of the July Revolution of 1830",
+  "notes": "The British historian Eric Hobsbawm made the term popular. He divided it into the Age of Revolution (1789–1848), the Age of Capital (1848–1875) and the Age of Empire (1875–1914). Some historians use other dates, for example 1750–1914.",
+  "source_license": "https://en.wikipedia.org/wiki/Long_nineteenth_century<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Global"
+  ],
+  "relations": [
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "war whose outbreak marks its end",
+      "important": true
+    },
+    {
+      "target": "Rm5YPXB4MypiLg",
+      "description": "thinker whose criticism of industrial capitalism shaped the workers' movement",
+      "important": true
+    },
+    {
+      "target": "TDItZ2sjO09oSw",
+      "description": "came later, after World War I had ended the old order in Europe",
+      "important": true
+    },
+    {
+      "target": "Tk5lYWx2XkNNfA",
+      "description": "division of almost all of Africa between European empires",
+      "important": true
+    },
+    {
+      "target": "YlpnWEh1cCRWdA",
+      "description": "creation of a new great power in the center of Europe",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "description": "statesman who united Germany and changed the balance of power in Europe",
+      "important": true
+    },
+    {
+      "target": "cCplLy1FeTBbeA",
+      "description": "movement before it, whose ideas influenced the French Revolution",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "the reign of Queen Victoria in it, when British industry and empire were at their height",
+      "important": true
+    },
+    {
+      "target": "d1hpWSh4dGNWVg",
+      "description": "change to machines and factories, which transformed economy and society",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "revolution whose start marks its beginning",
+      "important": true
+    },
+    {
+      "target": "dFIxXzRZPnF6cg",
+      "description": "Austrian statesman who tried to hold back revolution and nationalism in its first half",
+      "important": true
+    },
+    {
+      "target": "dTtxZ0E0Ql5qOQ",
+      "description": "emperor in whose reign Japan became an industrial and colonial power",
+      "important": true
+    },
+    {
+      "target": "dX5KWj8_fFMpTA",
+      "description": "came before it, with the Reformation and the Enlightenment",
+      "important": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "general and emperor who spread many ideas of the French Revolution in Europe by war",
+      "important": true
+    }
+  ]
+}

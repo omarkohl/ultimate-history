@@ -1,0 +1,63 @@
+{
+  "type": "event",
+  "name": "Paris Peace Conference",
+  "summary": "Conference of Allied powers that produced the Treaty of Versailles and redrew the map of Europe",
+  "date_start": "18 January 1919",
+  "date_end": "21 January 1920",
+  "picture": "uh_paris-peace-conference.jpg",
+  "picture_alt": "Photograph of David Lloyd George, Vittorio Orlando, Georges Clemenceau and Woodrow Wilson",
+  "notes": "Opened January 18, 1919, at the Quai d'Orsay in Paris, exactly 48 years after the German Empire was proclaimed in the Hall of Mirrors at Versailles. Dominated by the 'Big Four': Clemenceau (France), Lloyd George (Britain), Wilson (USA), and Orlando (Italy). Germany and the other Central Powers were excluded from negotiations. Wilson pushed for his Fourteen Points and League of Nations; Clemenceau demanded security guarantees and punishment of Germany; Lloyd George sought a middle path. The conference produced treaties with all Central Powers, created the League of Nations, and established new nations including Poland, Czechoslovakia, and Yugoslavia. The conference's decisions—especially the harsh treatment of Germany—sowed seeds for future conflicts.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Big_four.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe",
+    "UH::Region::Global",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "MHpKTjYmKHoldg",
+      "description": "produced the final peace treaty with Germany, imposing harsh terms including war guilt, reparations, and territorial losses",
+      "important": true
+    },
+    {
+      "target": "ODw8S3hQJHh5cw",
+      "description": "French Prime Minister who chaired the conference and demanded harsh terms for Germany",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "gathered victorious Allied powers to establish peace terms and reshape the post-war world order",
+      "important": true
+    },
+    {
+      "target": "RWVkKT4oWzlEQQ",
+      "description": "later treaty that revised its settlement for the Ottoman lands",
+      "important": true
+    },
+    {
+      "target": "TitYWWRXeytdQg",
+      "description": "US President who championed his Fourteen Points and the League of Nations at the conference",
+      "important": true
+    },
+    {
+      "target": "WD05SXdjPFczag",
+      "description": "armistice that ended hostilities and began the peace negotiations",
+      "important": true
+    },
+    {
+      "target": "d2w-OW96XWdCRQ",
+      "description": "British representative who balanced French demands for security and American idealism",
+      "important": true
+    },
+    {
+      "target": "dj4yMVl5LTRhaQ",
+      "description": "adopted the Covenant that created the League",
+      "important": true
+    },
+    {
+      "target": "eW9MX0gkb210Uw",
+      "description": "settlement whose borders for Czechoslovakia the great powers gave up in 1938"
+    }
+  ]
+}

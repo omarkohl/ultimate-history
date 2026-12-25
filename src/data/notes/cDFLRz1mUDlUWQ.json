@@ -1,0 +1,69 @@
+{
+  "type": "event",
+  "name": "Second Industrial Revolution",
+  "summary": "Wave of industrialization marked by steel, electricity, and chemicals.",
+  "date_start": "1870",
+  "date_end": "1914",
+  "picture": "uh_second-industrial-revolution.jpg",
+  "picture_alt": "Painting of workers in an iron rolling mill",
+  "notes": "Laid foundations for modern industry, global trade, and technology.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Eisenwalzwerk_-_Google_Art_Project.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe",
+    "UH::Theme::Economy",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "Reigned over Britain during the height of late-19th-century industrial growth.",
+      "important": true
+    },
+    {
+      "target": "Tj0hR0tVbGNqKg",
+      "description": "tsar who promoted Russian industrialization and initiated the Trans-Siberian Railway in 1891",
+      "important": true
+    },
+    {
+      "target": "Tk5lYWx2XkNNfA",
+      "description": "Industrial powers sought overseas resources and markets.",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "description": "Presided over Germany’s rapid industrial expansion after unification.",
+      "important": true
+    },
+    {
+      "target": "bWJkdF0qbE5YeQ",
+      "description": "industrialization of Japan that belonged to this period"
+    },
+    {
+      "target": "bipUcUtFNTpWMA",
+      "description": "Relied on and extended railway infrastructure.",
+      "important": true
+    },
+    {
+      "target": "bn1dbUE-VjxvIQ",
+      "description": "Encouraged modernization and industrial development within the Russian Empire.",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "era whose late period overlapped with the new technological advances",
+      "important": true
+    },
+    {
+      "target": "d1hpWSh4dGNWVg",
+      "description": "earlier industrial changes on which the new technologies and industries were built",
+      "important": true
+    },
+    {
+      "target": "dUQpM1ooXWc0",
+      "description": "Postwar developments in the United States formed part of the new industrial age.",
+      "important": true
+    }
+  ]
+}

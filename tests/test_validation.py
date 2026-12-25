@@ -1,9 +1,10 @@
+import json
 from dataclasses import replace
 
 import pytest
 
 from tests.factories import PERIOD, REGION, cloze, dataset, event, period, person, qa
-from uh.codec import decode, encode
+from uh.codec import decode, encode, path_of
 from uh.model import Dataset, Note, Relation
 from uh.validation import (
     Error,
@@ -136,42 +137,35 @@ def files_of(ds: Dataset) -> dict[str, bytes]:
 
 def test_non_canonical_file_is_reported_per_file() -> None:
     files = files_of(dataset(person("p1", "A"), qa("q1")))
-    files["qa.csv"] = files["qa.csv"].replace(b'"', b"", 2)
+    files[path_of("q1")] = files[path_of("q1")].replace(b"  ", b" ")
     errs = check_files(files, [])
     assert [(e.guid, e.field, e.code) for e in errs] == [
-        ("", "qa.csv", "not_canonical")
+        ("", path_of("q1"), "not_canonical")
     ]
 
 
 def test_check_files_reports_load_errors() -> None:
     files = files_of(dataset(person("p1", "A")))
-    del files["qa.csv"]
+    del files["tags.json"]
     assert codes(check_files(files, [])) == {"missing_file"}
 
 
-def test_autofix_repairs_unambiguous_references_and_canonical_form() -> None:
+def test_autofix_restores_the_canonical_form() -> None:
+    files = files_of(dataset(person("p1", "A"), qa("q1")))
+    messy = {n: json.dumps(json.loads(c)).encode() for n, c in files.items()}
+    fixed = autofix(messy, [])
+    assert not isinstance(fixed, list)
+    assert fixed.files == files
+
+
+def test_autofix_does_not_guess_a_missing_target() -> None:
     ds = dataset(
         person("p1", "Source"),
-        person("p2", "Napoleon Bonaparte"),
-        event("e1", "Battle of Waterloo"),
-        relations=(Relation("p1", "p2", "x", True), Relation("p1", "e1", "y", True)),
+        person("p2", "Target"),
+        relations=(Relation("p1", "p2", "x", True),),
     )
     files = files_of(ds)
-    files["person.csv"] = (
-        files["person.csv"]
-        .replace(b"Napoleon Bonaparte (1800", b"Napoleon Bonapart (1800")
-        .replace(b"Battle of Waterloo (1810", b"Battle of Waterloo (1811")
-    )
-    fixed = autofix(files, [])
-    assert not isinstance(fixed, list)
-    assert check_files(fixed.files, []) == []
-    assert decode(fixed.files) == decode(files_of(ds))
-
-
-def test_autofix_does_not_guess_ambiguous_or_missing_targets() -> None:
-    ds = dataset(person("p1", "Source"), person("p2", "Napoleon Bonaparte"))
-    files = files_of(replace(ds, relations=(Relation("p1", "p2", "x", True),)))
-    files["person.csv"] = files["person.csv"].replace(b"Napoleon Bonaparte (", b"Zzz (")
+    del files[path_of("p2")]
     fixed = autofix(files, [])
     assert isinstance(fixed, list)
     assert codes(fixed) == {"unknown_reference"}
@@ -193,37 +187,6 @@ def decode_notes(files: dict[str, bytes]) -> tuple[Note, ...]:
     ds = decode(files)
     assert isinstance(ds, Dataset)
     return ds.notes
-
-
-def test_autofix_needs_exactly_one_close_name() -> None:
-    ds = dataset(
-        person("p1", "Source"),
-        person("p2", "Napoleon Bonaparte"),
-        person("p3", "Napoleon Bonapartf"),
-        relations=(Relation("p1", "p2", "x", True),),
-    )
-    files = files_of(ds)
-    files["person.csv"] = files["person.csv"].replace(
-        b"Napoleon Bonaparte (", b"Napoleon Bonapart ("
-    )
-    fixed = autofix(files, [])
-    assert isinstance(fixed, list)
-    assert codes(fixed) == {"unknown_reference"}
-
-
-def test_autofix_does_not_combine_a_name_fix_with_a_date_fix() -> None:
-    ds = dataset(
-        person("p1", "Source"),
-        person("p2", "Napoleon Bonaparte"),
-        relations=(Relation("p1", "p2", "x", True),),
-    )
-    files = files_of(ds)
-    files["person.csv"] = files["person.csv"].replace(
-        b"Napoleon Bonaparte (1800", b"Napoleon Bonapart (1799"
-    )
-    fixed = autofix(files, [])
-    assert isinstance(fixed, list)
-    assert codes(fixed) == {"date_mismatch"}
 
 
 def test_autofix_lowercases_the_extension() -> None:

@@ -1,0 +1,43 @@
+{
+  "type": "person",
+  "name": "Helmuth von Moltke the Younger",
+  "known_for": "German Chief of the General Staff at WWI's outbreak who modified the Schlieffen Plan and was replaced after the Marne",
+  "date_start": "25 May 1848",
+  "date_end": "18 June 1916",
+  "picture": "uh_helmuth-von-moltke-the-younger.jpg",
+  "notes": "Born May 25, 1848, in Gersdorff. Nephew of Generalfeldmarschall Helmuth von Moltke the Elder. Became Chief of the German General Staff in 1906 on the retirement of Alfred von Schlieffen. His appointment was controversial—critics charged he gained the position on his name and friendship with the Kaiser. Modified the Schlieffen Plan, weakening the right wing to strengthen the left flank defending Alsace-Lorraine. Also transferred troops east before the Battle of Tannenberg. His modifications and inability to control rapidly advancing armies contributed to the failure at the First Battle of the Marne (September 1914). Replaced by Erich von Falkenhayn on September 14, 1914. Later made a scapegoat for Germany's 'squandered victory.' Died June 18, 1916. German: [ˈhɛlmuːt fɔn ˈmɔltkə]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Generalleutnant_von_Moltke,_der_neue_Chef_des_Generalstabs,_1906_(cropped).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "I3NUckJ6KEpbVw",
+      "description": "replaced as Chief of Staff by Falkenhayn after the Marne; Hindenburg and Ludendorff would later succeed Falkenhayn in 1916",
+      "important": true
+    },
+    {
+      "target": "NFRlK3R1PjJOPg",
+      "description": "whose modified Schlieffen Plan and inability to control rapidly advancing armies led to failure and his replacement by Falkenhayn",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "served as German Chief of Staff at the war's outbreak, implementing his modified Schlieffen Plan until his failure at the Marne led to his replacement",
+      "important": true
+    },
+    {
+      "target": "c1ZPNjBxKkgxSg",
+      "description": "replaced as Chief of Staff after the failure at the Marne; Falkenhayn would serve until his own dismissal after Verdun",
+      "important": true
+    },
+    {
+      "target": "eixlNCRWRzpGVw",
+      "description": "uncle whose military legacy and position as Chief of the General Staff the younger Moltke inherited in 1906",
+      "important": true
+    }
+  ]
+}

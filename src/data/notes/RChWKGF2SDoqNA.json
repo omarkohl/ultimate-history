@@ -1,0 +1,40 @@
+{
+  "type": "person",
+  "name": "Toussaint Louverture",
+  "known_for": "Leader of the Haitian Revolution, who was born in slavery and became governor of Saint-Domingue",
+  "date_start": "c. 1743",
+  "date_end": "7 April 1803",
+  "picture": "uh_toussaint-louverture.jpg",
+  "picture_alt": "Painting of Louverture in a blue uniform with gold epaulettes and a large feathered hat",
+  "notes": "He was a free man for years before the uprising. The French arrested him in 1802, and he died in prison at Fort de Joux in the Jura mountains. His exact date of birth is not certain. French: [tusɛ̃ luvɛʁtyʁ]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Toussaint_Louverture_-_Girardin.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::Caribbean",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "UEpFUSMlLEJsVQ",
+      "description": "ancient slave leader with whom he was compared as the \"Black Spartacus\"",
+      "important": true
+    },
+    {
+      "target": "byk0cn4lbW5LQg",
+      "description": "revolution that he led from slavery to self-government but whose final victory he did not see",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "revolution on whose side he fought as a general after it abolished slavery in 1794",
+      "important": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "ruler who had him arrested and deported to France",
+      "important": true
+    }
+  ]
+}

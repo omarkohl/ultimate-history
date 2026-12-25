@@ -1,26 +1,20 @@
-import csv
+import json
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "src" / "data"
 
 
-def read_rows(name: str) -> list[dict[str, str]]:
-    with (DATA / name).open(encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
-
-
 def test_every_used_tag_is_in_the_vocabulary() -> None:
-    vocabulary = {row["name"] for row in read_rows("tags.csv")}
+    vocabulary = json.loads((DATA / "tags.json").read_text(encoding="utf-8"))
     used = {
         tag
-        for name in ("person.csv", "event.csv", "qa.csv", "cloze.csv", "period.csv")
-        for row in read_rows(name)
-        for tag in row["tags"].split(", ")
-        if tag
+        for file in (DATA / "notes").iterdir()
+        for tag in json.loads(file.read_text(encoding="utf-8"))["tags"]
     }
-    assert used - vocabulary == set()
+    assert used - vocabulary.keys() == set()
 
 
 def test_vocabulary_is_sorted_without_duplicates() -> None:
-    names = [row["name"] for row in read_rows("tags.csv")]
+    text = (DATA / "tags.json").read_text(encoding="utf-8")
+    names = [name for name, _ in json.loads(text, object_pairs_hook=list)]
     assert names == sorted(set(names), key=str.lower)

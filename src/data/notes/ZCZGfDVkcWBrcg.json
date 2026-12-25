@@ -1,0 +1,53 @@
+{
+  "type": "event",
+  "name": "Formation of the Soviet Union",
+  "summary": "Union of the Russian, Ukrainian, Byelorussian and Transcaucasian Soviet republics in one communist state",
+  "date_start": "30 December 1922",
+  "picture": "uh_formation-of-the-soviet-union.jpg",
+  "picture_alt": "Cover of the declaration and treaty that founded the Soviet Union",
+  "notes": "The state existed until December 1991. The full name was Union of Soviet Socialist Republics (USSR).",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Cover_of_the_1922_Declaration_and_Treaty_on_the_Formation_of_the_USSR.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::Central",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "K0VrU1syJn1MZQ",
+      "description": "revolution that brought the Bolsheviks to power and led to the new state",
+      "important": true
+    },
+    {
+      "target": "MXpMd1t9fWYpNQ",
+      "description": "founder of the Red Army, which had won the territories of the union; he was expelled from the country in 1929",
+      "important": true
+    },
+    {
+      "target": "TT03aS85W3k1Tw",
+      "description": "head of the first Soviet government, who insisted on a union of formally equal republics",
+      "important": true
+    },
+    {
+      "target": "TlhaNihDQV4hRQ",
+      "description": "supported Sun's Kuomintang with advisers and weapons soon after its foundation",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "Commissar for Nationalities who prepared the union and later ruled it as dictator",
+      "important": true
+    },
+    {
+      "target": "a2R5fF0_MnBAKg",
+      "description": "led under Stalin to the terror against its own citizens",
+      "important": true
+    },
+    {
+      "target": "ez5VQF1DJitAaA",
+      "description": "war whose Bolshevik victory made the union possible",
+      "important": true
+    }
+  ]
+}

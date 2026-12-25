@@ -1,0 +1,27 @@
+{
+  "type": "person",
+  "name": "Nikolai Milyutin",
+  "known_for": "Russian reformer; chief architect of the emancipation of the serfs and other Great Reforms under Alexander II.",
+  "date_start": "1818",
+  "date_end": "1872",
+  "picture": "uh_nikolai-milyutin.jpg",
+  "notes": "Principal author of legislation that fundamentally changed the Russian Empire between 1858–1864, including the emancipation statutes and zemstva (local self-government) legislation. Suffered paralytic stroke in 1866 and spent final years in seclusion.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Nikolay_Milyutin#/media/File:Nikolay_Milyutin.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "bE1YLUB7VThYSw",
+      "description": "reform that abolished serfdom in Russia, with Milyutin as principal drafter of the Emancipation Manifesto",
+      "important": true
+    },
+    {
+      "target": "bn1dbUE-VjxvIQ",
+      "description": "tsar whom Milyutin served as assistant minister of the interior and principal architect of liberal reforms",
+      "important": true
+    }
+  ]
+}

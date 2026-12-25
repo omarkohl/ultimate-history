@@ -1,0 +1,27 @@
+{
+  "type": "qa",
+  "question": "Constantine and Theodosius I both changed the place of Christianity in the Roman Empire. What is the difference?",
+  "answer": "Constantine permitted it (Edict of Milan, 313). Theodosius I made Nicene Christianity the state religion (380).",
+  "notes": "The order of 380 is the Edict of Thessalonica.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Edict_of_Milan\">Edict of Milan</a>, <a href=\"https://en.wikipedia.org/wiki/Edict_of_Thessalonica\">Edict of Thessalonica</a>",
+  "tags": [
+    "UH::Period::4th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "RiNqTjk0QTY8cg",
+      "important": true
+    },
+    {
+      "target": "SUkmJkNld3JmPA",
+      "important": true
+    },
+    {
+      "target": "YDBxM1FoQGpN",
+      "important": true
+    }
+  ]
+}

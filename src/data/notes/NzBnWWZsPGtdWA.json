@@ -1,0 +1,43 @@
+{
+  "type": "person",
+  "name": "Alexandra Feodorovna (Alix of Hesse)",
+  "known_for": "Last Tsarina of Russia; her reliance on Rasputin and German origins undermined the monarchy",
+  "date_start": "6 June 1872",
+  "date_end": "17 July 1918",
+  "picture": "uh_alexandra-feodorovna-alix-of-hesse.jpg",
+  "notes": "Born Princess Alix of Hesse in Germany, granddaughter of Queen Victoria. Married Nicholas II in 1894. Deeply devoted to her husband and children, especially her hemophiliac son Alexei. Her reliance on the mystic Rasputin to treat Alexei's hemophilia scandalized Russian society. During WWI, her German origins led to false rumors she was a German spy. She increasingly isolated Nicholas from competent advisors. Executed with her family by the Bolsheviks in July 1918. Russian: [ɐlʲɪkˈsandrə fʲɪˈodərəvnə]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Alexandra_Fyodorovna_LOC_01137u.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "her German origins during the war led to false rumors of espionage and treason, further undermining the regime",
+      "important": true
+    },
+    {
+      "target": "SV5RIUQhNzdLSg",
+      "description": "married in 1894; her increasing influence over him and reliance on Rasputin isolated the tsar from competent advisors",
+      "important": true
+    },
+    {
+      "target": "XXV-KWwwfTcwKA",
+      "description": "relied on the mystic to treat her hemophiliac son Alexei; her dependence on him scandalized society and undermined the monarchy",
+      "important": true
+    },
+    {
+      "target": "cXE0JDNWKHlEVA",
+      "description": "her German origins, reliance on Rasputin, and political interference contributed to the delegitimization of the monarchy",
+      "important": true
+    },
+    {
+      "target": "eF17eE1iPl54ZQ",
+      "description": "executed with her husband and children by the Bolsheviks in Yekaterinburg on July 17, 1918",
+      "important": true
+    }
+  ]
+}

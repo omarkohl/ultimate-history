@@ -1,0 +1,38 @@
+{
+  "type": "person",
+  "name": "Giuseppe Verdi",
+  "known_for": "Italian opera composer; his music became the soundtrack of the Risorgimento; elected to first Italian Parliament in 1861.",
+  "date_start": "10 October 1813",
+  "date_end": "27 January 1901",
+  "picture": "uh_giuseppe-verdi.jpg",
+  "notes": "Composed <i>Nabucco</i> (1842) with chorus 'Va, pensiero,' which became an unofficial anthem of the Risorgimento. <i>La battaglia di Legnano</i> (1849) was an opera with a patriotic purpose. Considered an emblematic figure of Italian national narrative alongside Cavour, Mazzini, and Garibaldi. Italian: [dʒuˈzɛppe ˈverdi] Some sources give 9 October 1813 as his date of birth.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Giuseppe_Verdi#/media/File:Primo_ritratto_boldiniano_di_Verdi.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Culture"
+  ],
+  "relations": [
+    {
+      "target": "SSRMXVRMfnM8fA",
+      "description": "king whose name was secretly praised through 'Viva Verdi' (Viva Vittorio Emanuele Re D'Italia); Verdi met with him in 1859",
+      "important": true
+    },
+    {
+      "target": "a2ozKiEyN1BbTA",
+      "description": "statesman who insisted Verdi be elected to the first Italian Parliament in 1861",
+      "important": true
+    },
+    {
+      "target": "bkVsLUJPeDRLOA",
+      "description": "nationalist leader whom Verdi met in London; requested Verdi write a patriotic hymn in 1848",
+      "important": true
+    },
+    {
+      "target": "dFozZShzT3dJWg",
+      "description": "nationalist movement for which Verdi's operas provided the soundtrack and shaped public sentiment",
+      "important": true
+    }
+  ]
+}

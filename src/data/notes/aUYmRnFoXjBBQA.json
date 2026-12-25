@@ -1,0 +1,44 @@
+{
+  "type": "event",
+  "name": "Russian Revolution of 1905",
+  "summary": "Revolutionary wave triggered by Bloody Sunday that forced Tsar Nicholas II to grant constitutional reforms including the Duma",
+  "date_start": "22 January 1905",
+  "picture": "uh_russian-revolution-of-1905.jpg",
+  "picture_alt": "Painting of cavalry attacking demonstrators on Bloody Sunday",
+  "notes": "Began with Bloody Sunday (January 22, 1905), when troops fired on peaceful demonstrators led by Father Georgy Gapon at the Winter Palace, killing over 100 (estimates vary widely). The massacre destroyed the image of the tsar as the people's protector. Strikes spread throughout Russia; the battleship Potemkin mutinied in June. The St. Petersburg Soviet was formed in October with Trotsky eventually becoming chairman. On October 17, the tsar issued the October Manifesto, promising civil liberties and an elected legislature (Duma). By early 1906, the government regained control—15,000 were executed or shot, 45,000 exiled. Though the revolution failed, it was a crucial precursor to 1917.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Bloody_Sunday_in_1905_by_Wojciech_Kossak.png\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "K0VrU1syJn1MZQ",
+      "description": "established patterns of worker soviets and military mutiny that the Bolsheviks would exploit more successfully in 1917",
+      "important": true
+    },
+    {
+      "target": "MXpMd1t9fWYpNQ",
+      "description": "chairman of the St. Petersburg Soviet during the revolution",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "the regime's failure to reform after 1905 left it vulnerable when WWI's strains triggered the 1917 revolutions",
+      "important": true
+    },
+    {
+      "target": "V3ZLOHNEKkVrTw",
+      "description": "military defeat that exposed the regime's weakness and sparked the unrest",
+      "important": true
+    },
+    {
+      "target": "cXE0JDNWKHlEVA",
+      "description": "first warning of the regime's fragility, establishing patterns of worker soviets and military mutiny that would culminate in the 1917 revolutions",
+      "important": true
+    }
+  ]
+}

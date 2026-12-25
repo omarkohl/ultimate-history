@@ -1,0 +1,93 @@
+{
+  "type": "period",
+  "name": "Victorian Era",
+  "summary": "Period of Queen Victoria's reign marked by British industrial dominance, vast imperial expansion, and major social and scientific changes.",
+  "date_start": "20 June 1837",
+  "date_end": "22 January 1901",
+  "picture": "uh_victorian-era.jpg",
+  "picture_alt": "Portrait of Queen Victoria on her throne",
+  "notes": "Britain became the world's first global industrial power. The empire expanded to rule one-fourth of the global population.",
+  "source_license": "https://en.wikipedia.org/wiki/Victorian_era<br>Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Queen_Victoria_-_Winterhalter_1859.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "QnZEOituPjU1ag",
+      "description": "prime minister who shaped British foreign policy and imperial expansion"
+    },
+    {
+      "target": "SUpGWmI8ZmF7JQ",
+      "description": "one of England's greatest philanthropists of the era"
+    },
+    {
+      "target": "SXlTSH1zTnsxSA",
+      "description": "defining cultural event of the era",
+      "important": true
+    },
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "Reigned for 63 years, longest in British history at the time.",
+      "important": true
+    },
+    {
+      "target": "TFA3eGojdTltNQ",
+      "description": "Prime Minister who had an exceptionally close relationship with Victoria and made her Empress of India.",
+      "important": true
+    },
+    {
+      "target": "Tk5lYWx2XkNNfA",
+      "description": "British imperial expansion was a defining feature of the era.",
+      "important": true
+    },
+    {
+      "target": "UWBoNUw5Pzk6Xw",
+      "description": "prime minister who dominated Liberal politics during the era",
+      "important": true
+    },
+    {
+      "target": "ZjFybTRILHFxbw",
+      "description": "Victoria's consort whose death in 1861 profoundly affected the queen and the era.",
+      "important": true
+    },
+    {
+      "target": "bUE_OX41Z15gag",
+      "description": "major scientific achievement of the era"
+    },
+    {
+      "target": "bWJqSG1PbGwoVA",
+      "description": "last Mughal emperor, whose reign ended when British rule over India was consolidated"
+    },
+    {
+      "target": "bjBPeG0vJlldUw",
+      "description": "rebellion during Victoria's reign that led to major changes in British India policy",
+      "important": true
+    },
+    {
+      "target": "cDFLRz1mUDlUWQ",
+      "description": "Major overlap with the late Victorian period drove further technological advances.",
+      "important": true
+    },
+    {
+      "target": "cVA7Sy5CJGpyeg",
+      "description": "Victoria's first Prime Minister, under whose guidance the era began"
+    },
+    {
+      "target": "d1hpWSh4dGNWVg",
+      "description": "The Victorian Era saw the culmination and continuation of industrialization.",
+      "important": true
+    },
+    {
+      "target": "dGc4LFMyREpRKw",
+      "description": "novelist who famously depicted and critiqued the social issues of the era",
+      "important": true
+    },
+    {
+      "target": "diNwPkg2c2B6QQ",
+      "description": "wider age of revolutions, industrialization and empires to which it belongs",
+      "important": true
+    }
+  ]
+}

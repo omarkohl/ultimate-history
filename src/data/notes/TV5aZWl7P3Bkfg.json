@@ -1,0 +1,53 @@
+{
+  "type": "person",
+  "name": "Mark Antony",
+  "known_for": "Roman general who ruled the eastern provinces, allied himself with the queen of Egypt and lost to Octavian",
+  "date_start": "14 January 83 BCE",
+  "date_end": "1 August 30 BCE",
+  "notes": "He, Octavian and Lepidus formed the Second Triumvirate in 43 BCE. After his defeat he killed himself in Alexandria.",
+  "source_license": "Claude Opus 5.6",
+  "tags": [
+    "UH::Period::1st_Century_BCE",
+    "UH::Region::Africa::North",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "TXszaWB3IVZ0aw",
+      "description": "queen of Egypt who was his ally and lover and the mother of three of his children",
+      "important": true
+    },
+    {
+      "target": "ZTdKI3oxOT5xZg",
+      "description": "commander under whom he made his career and whose political heir he wanted to be",
+      "important": true
+    },
+    {
+      "target": "ZTg2PUhhSHE_eA",
+      "description": "defeat from which he fled to Egypt behind the ships of Cleopatra",
+      "important": true
+    },
+    {
+      "target": "bSFeeD1OeDFNSA",
+      "description": "murder after which he turned the people of Rome against the conspirators",
+      "important": true
+    },
+    {
+      "target": "c0VSWGFPZDt-cg",
+      "description": "partner in the triumvirate and rival who defeated him",
+      "important": true
+    },
+    {
+      "target": "d0J0QV1bOmE1Vg",
+      "description": "orator whose speeches against him he answered with a death sentence",
+      "important": true
+    },
+    {
+      "target": "dkB0WzNfdn5BRg",
+      "description": "Roman whom he made a main character of two plays",
+      "important": true
+    }
+  ]
+}

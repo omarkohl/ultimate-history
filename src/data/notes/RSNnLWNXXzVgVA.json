@@ -1,0 +1,77 @@
+{
+  "type": "person",
+  "name": "Louis XIV",
+  "known_for": "French king, the \"Sun King\", who embodied absolute monarchy and made France the dominant power in Europe",
+  "date_start": "5 September 1638",
+  "date_end": "1 September 1715",
+  "picture": "uh_louis-xiv.jpg",
+  "picture_alt": "Louis XIV in coronation robes, wearing a long dark wig and a lace cravat",
+  "notes": "Reigned from 1643 to 1715, the longest verified reign of any sovereign monarch. French: [lwi katɔʁz]",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Louis_XIV#/media/File:Louis_XIV_of_France.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "R01jLkZGJT13Iw",
+      "description": "edict of his grandfather that he cancelled",
+      "important": true
+    },
+    {
+      "target": "RCljdShTcWEtbw",
+      "description": "battle for which Louis declined to help his Habsburg rival against the Ottomans",
+      "important": true
+    },
+    {
+      "target": "RFZqPFp1YjI6Kw",
+      "description": "inherited the strong centralized state that Richelieu built for his father",
+      "important": true
+    },
+    {
+      "target": "RHVmY3hdIXwlOw",
+      "description": "last and most expensive of his wars, fought for the claim of his grandson",
+      "important": true
+    },
+    {
+      "target": "Rn1CKm8pOXN4JQ",
+      "description": "cousin whom he received in exile and supported with troops for Ireland"
+    },
+    {
+      "target": "TVpDfF5uMUJWcA",
+      "description": "ended Protestant toleration to impose one religion in his kingdom",
+      "important": true
+    },
+    {
+      "target": "Y3p1bVdmUkZoLw",
+      "description": "father whom he followed on the throne at the age of four",
+      "important": true
+    },
+    {
+      "target": "Z0VfRkhqJUouQg",
+      "description": "cousin whom he paid in secret for his support against the Dutch"
+    },
+    {
+      "target": "ZF9aYSgvYlNkYA",
+      "description": "grandfather and founder of the Bourbon line, whose edict of toleration he ended",
+      "important": true
+    },
+    {
+      "target": "aHRbMExtWmxXSA",
+      "description": "chief minister of his youth, after whose death he ruled without a first minister",
+      "important": true
+    },
+    {
+      "target": "aU84RmsuLi1pMg",
+      "description": "main enemy, who led Dutch resistance to the 1672 invasion and built coalitions against him",
+      "important": true
+    },
+    {
+      "target": "cEl8MG44VTVDNA",
+      "description": "Polish king who left the alliance with France and helped the Habsburgs in Vienna"
+    }
+  ]
+}

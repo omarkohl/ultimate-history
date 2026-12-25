@@ -1,0 +1,43 @@
+{
+  "type": "event",
+  "name": "Locarno Treaties",
+  "summary": "Agreements in which Germany accepted its western borders with France and Belgium and joined the community of European powers again",
+  "date_start": "October 1925",
+  "picture": "uh_locarno-treaties.jpg",
+  "picture_alt": "Photograph of Gustav Stresemann, Austen Chamberlain and Aristide Briand at a small table",
+  "notes": "Negotiated in Locarno, Switzerland, in October 1925 and formally signed in London on 1 December 1925. Germany gave no guarantee for its eastern borders. The hopeful mood that followed was called the \"spirit of Locarno\".",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-R03618,_Locarno,_Gustav_Stresemann,_Chamberlain,_Briand.jpg\">Wikimedia Commons</a> by unknown author, Bundesarchiv (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en\">CC BY-SA 3.0 de</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "MHpKTjYmKHoldg",
+      "description": "peace treaty whose western borders Germany now accepted voluntarily",
+      "important": true
+    },
+    {
+      "target": "REEybTFGZ1BfQQ",
+      "description": "German foreign minister who proposed and negotiated the agreements",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "dictator who broke the agreements in 1936 with the march into the demilitarized Rhineland",
+      "important": true
+    },
+    {
+      "target": "dj4yMVl5LTRhaQ",
+      "description": "organization that Germany could join in 1926 as a result of the agreements",
+      "important": true
+    },
+    {
+      "target": "ejpEalt7MUs7dw",
+      "description": "republic that ended its diplomatic isolation with these agreements",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "type": "event",
+  "name": "Armistice of 11 November 1918",
+  "summary": "Armistice ending WWI, signed at 5 am and taking effect at 11 am on the 11th day of the 11th month",
+  "date_start": "11 November 1918",
+  "picture": "uh_armistice-of-11-november-1918.jpg",
+  "picture_alt": "Photograph of Ferdinand Foch and other Allied officers in front of the railway carriage of Compiègne",
+  "notes": "Signed at 5:00 am on November 11, 1918, in a railroad car in the Forest of Compiègne, France. Came into effect at 11:00 am—the 11th hour of the 11th day of the 11th month. Germany agreed to: cease hostilities, withdraw from invaded countries, surrender arms and military equipment, hand over submarines and naval vessels, evacuate the Rhineland. Fighting continued until 11:00 am; soldiers died in the final minutes. The armistice was effectively a German surrender, though not technically a capitulation. The war formally ended with the Treaty of Versailles (June 28, 1919). November 11 is commemorated annually as Armistice Day, Remembrance Day, or Veterans Day in many countries. Services include a moment of silence at 11:00 am.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Armisticetrain_(slight_crop).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe",
+    "UH::Region::Global",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "I316anI9e2JIdA",
+      "description": "failed offensive that exhausted German reserves and made defeat inevitable",
+      "important": true
+    },
+    {
+      "target": "Q098LzBpLihQeg",
+      "description": "humiliation that Hitler avenged in June 1940 in the same railway carriage",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "ended the fighting on November 11, 1918, concluding four years of unprecedented carnage",
+      "important": true
+    },
+    {
+      "target": "S2l0UGNLJE5RQw",
+      "description": "ended hostilities and began the peace negotiations that would reshape Europe and establish the League of Nations",
+      "important": true
+    },
+    {
+      "target": "UFtiOShGKkQqRQ",
+      "description": "general who demanded an immediate armistice on September 29, 1918, after the German Spring Offensive failed",
+      "important": true
+    },
+    {
+      "target": "WzBnIX4oPkNDPQ",
+      "description": "Supreme Allied Commander who presided over the armistice negotiations at Compiègne",
+      "important": true
+    },
+    {
+      "target": "ejpEalt7MUs7dw",
+      "description": "signed for Germany by a civilian, Matthias Erzberger, which helped nationalists to blame the democrats for the defeat",
+      "important": true
+    }
+  ]
+}

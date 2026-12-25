@@ -1,0 +1,63 @@
+{
+  "type": "event",
+  "name": "Congress of Berlin",
+  "summary": "Major diplomatic conference that revised the Treaty of San Stefano ending the Russo-Turkish War; redrew Balkan borders and maintained European balance of power.",
+  "date_start": "13 June 1878",
+  "date_end": "13 July 1878",
+  "picture": "uh_congress-of-berlin.jpg",
+  "picture_alt": "Painting of the statesmen at the congress, with Bismarck shaking hands in the center",
+  "notes": "Held June 13-July 13, 1878. Reduced Bulgaria's size from Treaty of San Stefano. Granted full independence to Serbia, Romania, Montenegro. Austria-Hungary occupied Bosnia-Herzegovina. Britain gained Cyprus. Bismarck played neutral mediator role. Demonstrated continued European great power diplomacy.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Congress_of_Berlin,_13_July_1878,_by_Anton_von_Werner.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QnZEOituPjU1ag",
+      "description": "British representative who helped to redraw the map of the Balkans"
+    },
+    {
+      "target": "RGg9JWl3PT4qUg",
+      "description": "Continuation of the balance of power diplomatic tradition.",
+      "important": true
+    },
+    {
+      "target": "RyxJZztYQWd7QA",
+      "description": "sultan whose Ottoman borders were redrawn by the congress after the Russian victory",
+      "important": true
+    },
+    {
+      "target": "RzJzKXZ3Onw8Tw",
+      "description": "Austro-Hungarian representative who secured control of Bosnia-Herzegovina",
+      "important": true
+    },
+    {
+      "target": "TFA3eGojdTltNQ",
+      "description": "British Prime Minister who secured Cyprus and limited Russian expansion.",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "description": "German Chancellor who chaired the congress as \"honest broker\".",
+      "important": true
+    },
+    {
+      "target": "bn1dbUE-VjxvIQ",
+      "description": "Russian tsar whose gains from the Russo-Turkish War were reduced by the congress.",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "Contemporary period, part of 19th century European diplomacy.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "eD5EXV95PWZeVw",
+      "description": "The congress revised the war's peace settlement.",
+      "important": true
+    }
+  ]
+}

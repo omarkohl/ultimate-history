@@ -1,0 +1,43 @@
+{
+  "type": "person",
+  "name": "William Tecumseh Sherman",
+  "known_for": "Union general; conducted March to the Sea through Georgia; pioneered total war strategy against Confederate infrastructure.",
+  "date_start": "8 February 1820",
+  "date_end": "14 February 1891",
+  "picture": "uh_william-tecumseh-sherman.jpg",
+  "picture_alt": "Black-and-white photograph of Sherman in uniform with his arms folded in front of him",
+  "notes": "Commanded the March to the Sea (1864), a devastating campaign from Atlanta to Savannah that destroyed Confederate supply lines and civilian morale. His theory of total war—targeting economic resources and infrastructure—became a model for modern warfare. Accepted Confederate surrender in North Carolina in April 1865.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/William_Tecumseh_Sherman#/media/File:William-Tecumseh-Sherman.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "S3I9QVBfZGp1UA",
+      "description": "president who promoted Sherman to command and relied on his 1864 victories for reelection",
+      "important": true
+    },
+    {
+      "target": "SGo-K0JsWGQyeQ",
+      "description": "close friend and commanding general under whom Sherman executed major campaigns",
+      "important": true
+    },
+    {
+      "target": "aWBHKX5TSkg2PA",
+      "description": "Secretary of State who worked with Sherman on post-war Reconstruction policies",
+      "important": true
+    },
+    {
+      "target": "dUQpM1ooXWc0",
+      "description": "conflict in which Sherman's campaigns through the South devastated Confederate capacity to wage war",
+      "important": true
+    },
+    {
+      "target": "dmlqe31AanhmVA",
+      "description": "siege operation under Grant in which Sherman's corps played a crucial role in securing Union control of the Mississippi River",
+      "important": true
+    }
+  ]
+}

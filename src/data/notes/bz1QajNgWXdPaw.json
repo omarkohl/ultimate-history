@@ -1,0 +1,35 @@
+{
+  "type": "event",
+  "name": "Peace of Westphalia",
+  "summary": "Treaties ending the Thirty Years' War, confirming the autonomy of the German princes and Dutch and Swiss independence",
+  "date_start": "24 October 1648",
+  "picture": "uh_peace-of-westphalia.jpg",
+  "picture_alt": "Painting of the delegates in Münster swearing the oath on the treaty between Spain and the Dutch Republic",
+  "notes": "Negotiated in Osnabrück and Münster and signed on 24 October 1648. Many historians dispute the view that it founded the modern system of sovereign states.",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Westfaelischer_Friede_in_Muenster_(Gerard_Terborch_1648).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Northern",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RFZqPFp1YjI6Kw",
+      "description": "French minister who blocked the first negotiations in 1636, because he wanted all his allies to be included",
+      "important": true
+    },
+    {
+      "target": "aHRbMExtWmxXSA",
+      "description": "chief minister of France whose diplomats took part in the negotiations",
+      "important": true
+    },
+    {
+      "target": "bD1AWyMhLW87JA",
+      "description": "settlement that ended the Thirty Years' War",
+      "important": true
+    }
+  ]
+}

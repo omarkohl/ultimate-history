@@ -1,0 +1,41 @@
+{
+  "type": "event",
+  "name": "Russo-Turkish War",
+  "summary": "War between Russia and allies against Ottoman Empire; resulted in independence of Romania, Serbia, and Montenegro and autonomy for Bulgaria.",
+  "date_start": "24 April 1877",
+  "date_end": "3 March 1878",
+  "picture": "uh_russo-turkish-war.jpg",
+  "picture_alt": "Painting of the defenders of the Shipka Pass on a rocky peak",
+  "notes": "Treaty of San Stefano (March 3, 1878) was revised by Congress of Berlin. Major step toward dismantling Ottoman control of the Balkans.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:The_defeat_of_Shipka_Peak,_Bulgarian_War_of_Independence.JPG\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Asia::West",
+    "UH::Region::Europe::Eastern",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RyxJZztYQWd7QA",
+      "description": "Ottoman Sultan during the war and defeat.",
+      "important": true
+    },
+    {
+      "target": "TUE2NHQuWHwvWA",
+      "description": "Conference that revised the war's settlement.",
+      "important": true
+    },
+    {
+      "target": "bn1dbUE-VjxvIQ",
+      "description": "Led Russia in support of Balkan independence movements.",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "Contemporary event, part of 19th century European conflicts.",
+      "important": true,
+      "one_way": true
+    }
+  ]
+}

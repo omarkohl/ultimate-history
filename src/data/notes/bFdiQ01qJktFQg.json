@@ -1,0 +1,37 @@
+{
+  "type": "event",
+  "name": "Thermidorian Reaction",
+  "summary": "Coup against Robespierre on 9 Thermidor (July 27, 1794), ending the Reign of Terror",
+  "date_start": "27 July 1794",
+  "picture": "uh_thermidorian-reaction.jpg",
+  "picture_alt": "Print of the execution of Robespierre and his supporters",
+  "notes": "Named after 9 Thermidor Year II in the French Republican Calendar (July 27, 1794). The Republican Calendar was adopted in 1793, replacing the Gregorian calendar with 12 months of 30 days each, named after natural phenomena. Thermidor (from Greek 'thermos' = heat) was the summer month roughly corresponding to July 19–August 17. French: Thermidor [tɛʁmidɔʁ]",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Execution_robespierre,_saint_just....jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "MCpueW81PWIxQA",
+      "description": "revolutionary leader whose execution had increased the opposition to Robespierre",
+      "important": true
+    },
+    {
+      "target": "Nz10JjBxXS9GTA",
+      "description": "leader of the Terror, who was overthrown by the coup and guillotined the next day",
+      "important": true
+    },
+    {
+      "target": "QCEmKGJ1KU0pQA",
+      "description": "period of mass executions that the coup ended",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "revolution that entered a more moderate phase after the coup",
+      "important": true
+    }
+  ]
+}

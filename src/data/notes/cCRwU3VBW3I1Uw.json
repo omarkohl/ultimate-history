@@ -1,0 +1,32 @@
+{
+  "type": "event",
+  "name": "Publication of Newton's Principia",
+  "summary": "Work setting out the laws of motion and universal gravitation, the foundation of classical mechanics",
+  "date_start": "July 1687",
+  "picture": "uh_publication-of-newtons-principia.jpg",
+  "picture_alt": "Title page of the first edition of 1687",
+  "notes": "Published on 5 July 1687. Edmond Halley urged Newton to write it and paid for the printing.",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Newton%27s_Principia_title_page.png\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "cCplLy1FeTBbeA",
+      "description": "movement whose beginning is often dated to this publication",
+      "important": true
+    },
+    {
+      "target": "cTg_fHo7dihAeA",
+      "description": "published this work in 1687",
+      "important": true
+    },
+    {
+      "target": "cTtkY0s9cSxLSw",
+      "description": "astronomer whose laws of planetary motion the work explained with universal gravitation",
+      "important": true
+    }
+  ]
+}

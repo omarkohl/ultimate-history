@@ -1,0 +1,48 @@
+{
+  "type": "person",
+  "name": "Andrew Johnson",
+  "known_for": "17th U.S. president; succeeded Lincoln after assassination; impeached but acquitted; opposed Reconstruction.",
+  "date_start": "29 December 1808",
+  "date_end": "31 July 1875",
+  "picture": "uh_andrew-johnson.jpg",
+  "picture_alt": "Monochrome photograph of the upper body of Andrew Johnson",
+  "notes": "Only Southern senator to remain loyal to Union in 1861. Became Lincoln's vice president in 1865 and president after assassination. Clashed with Radical Republicans over Reconstruction, vetoing civil rights legislation. Impeached by House in 1868 for violating Tenure of Office Act; acquitted by Senate by one vote. His lenient approach to former Confederates undermined protection of freed slaves.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Andrew_Johnson#/media/File:Andrew_Johnson_photo_portrait_head_and_shoulders,_c1870-1880-Edit1.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "S3I9QVBfZGp1UA",
+      "description": "president Johnson served as vice president; succeeded after Lincoln's assassination",
+      "important": true
+    },
+    {
+      "target": "SGo-K0JsWGQyeQ",
+      "description": "general who broke with Johnson over Reconstruction policy and succeeded him as president",
+      "important": true
+    },
+    {
+      "target": "aThxW2BUJHlNOw",
+      "description": "abolition of slavery ratified during Johnson's presidency but which he had opposed",
+      "important": true
+    },
+    {
+      "target": "aWBHKX5TSkg2PA",
+      "description": "Secretary of State who continued serving under Johnson and supported him during impeachment",
+      "important": true
+    },
+    {
+      "target": "cTFgJWwjfEdIIw",
+      "description": "final campaign of the war that Johnson formally declared over on August 20, 1866",
+      "important": true
+    },
+    {
+      "target": "dUQpM1ooXWc0",
+      "description": "conflict during which Johnson served as military governor of Tennessee and then vice president",
+      "important": true
+    }
+  ]
+}

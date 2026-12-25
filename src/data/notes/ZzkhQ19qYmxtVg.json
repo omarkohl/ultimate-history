@@ -1,0 +1,55 @@
+{
+  "type": "period",
+  "name": "Cold War",
+  "summary": "Rivalry between the United States and the Soviet Union and their allies, with a nuclear arms race and proxy wars but no direct war between the two",
+  "date_start": "1947",
+  "date_end": "1991",
+  "picture": "uh_cold-war.jpg",
+  "picture_alt": "Photograph of American tanks facing Soviet tanks at Checkpoint Charlie in Berlin in 1961",
+  "source_license": "https://en.wikipedia.org/wiki/Cold_War<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:US_Army_tanks_face_off_against_Soviet_tanks,_Berlin_1961.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Global"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war that left the United States and the Soviet Union as the two strongest powers",
+      "important": true
+    },
+    {
+      "target": "REo4OS5ZM0Z1Wg",
+      "description": "US president who announced the policy to contain communism",
+      "important": true
+    },
+    {
+      "target": "SmN2USVbLDF5Ng",
+      "description": "US president during the arms race of the 1950s",
+      "important": true
+    },
+    {
+      "target": "TDItZ2sjO09oSw",
+      "description": "came earlier, before World War II",
+      "important": true
+    },
+    {
+      "target": "TU5nN3l1Zm9jZQ",
+      "description": "conference of the Allies whose agreements on Eastern Europe soon caused disputes",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "leader of the Soviet Union at its start",
+      "important": true
+    },
+    {
+      "target": "ZW80eyVtb3wtTA",
+      "description": "first use of the weapons whose threat shaped the whole period",
+      "important": true
+    },
+    {
+      "target": "a25fbE4ubV1-Sg",
+      "description": "British statesman who made the term Iron Curtain famous",
+      "important": true
+    }
+  ]
+}

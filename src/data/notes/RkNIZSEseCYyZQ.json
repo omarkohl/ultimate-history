@@ -1,0 +1,44 @@
+{
+  "type": "person",
+  "name": "Galileo Galilei",
+  "known_for": "Italian astronomer and physicist who used the telescope to support the heliocentric model and was condemned by the Inquisition",
+  "date_start": "15 February 1564",
+  "date_end": "8 January 1642",
+  "picture": "uh_galileo-galilei.jpg",
+  "picture_alt": "Portrait of an elderly bearded Galileo in black clothes with a white collar, holding a scroll",
+  "notes": "The Roman Inquisition condemned him in 1633. He spent his last years under house arrest. Italian: [ɡaliˈlɛːo ɡaliˈlɛi]",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Galileo_Galilei#/media/File:Galileo_Galilei_(1564-1642)_RMG_BHC2700.tiff\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "RSxjfSY8Zkh9Og",
+      "description": "admirer who carried his ideas about motion into the theory of man and state",
+      "important": true
+    },
+    {
+      "target": "bGNTXTBTJGBHZg",
+      "description": "was tried in 1633 by the Roman Inquisition and forced to recant",
+      "important": true
+    },
+    {
+      "target": "c0w7KFtnPXV-cQ",
+      "description": "philosopher who learned about Galileo's ideas from Isaac Beeckman and gave up his own Treatise on the World after the condemnation",
+      "important": true
+    },
+    {
+      "target": "cTg_fHo7dihAeA",
+      "description": "later physicist whose laws of motion built on Galileo's work on motion and inertia",
+      "important": true
+    },
+    {
+      "target": "cTtkY0s9cSxLSw",
+      "description": "Copernican astronomer who publicly backed his 1610 telescope discoveries",
+      "important": true
+    }
+  ]
+}

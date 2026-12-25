@@ -1,0 +1,39 @@
+{
+  "type": "event",
+  "name": "Kristallnacht",
+  "summary": "Nazi pogrom against the Jews in Germany and Austria, with burned synagogues and destroyed shops",
+  "date_start": "9 November 1938",
+  "date_end": "10 November 1938",
+  "picture": "uh_kristallnacht.jpg",
+  "picture_alt": "Photograph of the destroyed Fasanenstrasse Synagogue in Berlin",
+  "notes": "The name (\"crystal night\") refers to the broken glass of the shop windows; in Germany the term Novemberpogrome is common today. The pretext was the murder of a German diplomat in Paris by Herschel Grynszpan. About 30,000 Jewish men were sent to concentration camps. German: [kʁɪsˈtalnaχt]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Interior_view_of_the_destroyed_Fasanenstrasse_Synagogue,_Berlin.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "RShgSmdBWTgqRQ",
+      "description": "annexation after which the Jews of Austria were persecuted too; the pogrom was very violent in Vienna",
+      "important": true
+    },
+    {
+      "target": "SClySGE5fSVNZQ",
+      "description": "came before the systematic murder that began in 1941",
+      "important": true
+    },
+    {
+      "target": "UXk2XjprSEg4Pg",
+      "description": "coup attempt whose anniversary the Nazi leaders were celebrating in Munich when the pogrom began",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "dictator who approved the action against the Jews",
+      "important": true
+    }
+  ]
+}

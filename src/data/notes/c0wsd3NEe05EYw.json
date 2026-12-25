@@ -1,0 +1,54 @@
+{
+  "type": "person",
+  "name": "Nero",
+  "known_for": "Last emperor of the family of Augustus, known for the murder of his mother and his performances as a singer",
+  "date_start": "15 December 37",
+  "date_end": "9 June 68",
+  "picture": "uh_nero.jpg",
+  "picture_alt": "Marble head of Nero with a thick neck and short curls over the forehead",
+  "notes": "He became emperor at the age of 16. Declared a public enemy by the Senate, he killed himself. The year after his death had four emperors.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Nero_Glyptothek_Munich_321.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::1st_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Culture",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "ITQpVzZTJHhybA",
+      "description": "philosopher who grew up as the slave of his secretary Epaphroditus",
+      "important": true
+    },
+    {
+      "target": "SG1RW1tUfVdzNA",
+      "description": "teacher and adviser whose influence kept the first years of his reign moderate",
+      "important": true
+    },
+    {
+      "target": "Si94RndLXj1vYw",
+      "description": "general whom he sent to Judea and who became emperor in the year after his death",
+      "important": true
+    },
+    {
+      "target": "UXJfUiZdUVFMPA",
+      "description": "disaster after which he built the Golden House, his huge palace, on the cleared land",
+      "important": true
+    },
+    {
+      "target": "bkxQMWVSfmtlPQ",
+      "description": "adoptive father and predecessor, who may have been poisoned to make way for him",
+      "important": true
+    },
+    {
+      "target": "c0VSWGFPZDt-cg",
+      "description": "founder of his dynasty and great-great-grandfather",
+      "important": true
+    },
+    {
+      "target": "cEdld1ZVK3hUJg",
+      "description": "uprising that began in his reign and against which he sent an experienced general",
+      "important": true
+    }
+  ]
+}

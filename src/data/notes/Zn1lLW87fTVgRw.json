@@ -1,0 +1,31 @@
+{
+  "type": "person",
+  "name": "Mrs Ples",
+  "known_for": "Australopithecus africanus fossil; proved bipedalism evolved before brain expansion",
+  "date_start": "c. 2,500,000 BCE",
+  "picture": "uh_mrs-ples.jpg",
+  "notes": "Plesianthropus transvaalensis. Found north of Johannesburg. A 2022 study gives a greater age of 3.4 to 3.7 million years. Her skull proved for the first time that walking upright had evolved well before any significant growth in brain size.",
+  "source_license": "An African History of Africa by Zeinab Badawi (Penguin Random House UK, 2025)<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Mrs._Ples#/media/File:Mrs_Ples_Face.jpg\">Wikipedia</a> (Creative Commons Attribution-Share Alike 4.0 International)",
+  "tags": [
+    "UH::Period::Prehistory",
+    "UH::Region::Africa::Southern",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "ayN2O3otI0BMIQ",
+      "description": "earlier specimen of same species (Australopithecus africanus)",
+      "important": true
+    },
+    {
+      "target": "d0g7e1ZhLDheTg",
+      "description": "later hominin from eastern Africa",
+      "important": true
+    },
+    {
+      "target": "eGE1PCVxdXhuNQ",
+      "description": "early hominin from eastern Africa",
+      "important": true
+    }
+  ]
+}

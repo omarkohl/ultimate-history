@@ -1,0 +1,58 @@
+{
+  "type": "person",
+  "name": "Woodrow Wilson",
+  "known_for": "28th US President who led America into WWI and proposed the Fourteen Points and League of Nations",
+  "date_start": "28 December 1856",
+  "date_end": "3 February 1924",
+  "picture": "uh_woodrow-wilson.jpg",
+  "notes": "Born December 28, 1856, in Staunton, Virginia. President of Princeton University before entering politics. Governor of New Jersey 1911–1913. Elected President in 1912. Re-elected in 1916 on the slogan 'He kept us out of war.' Asked Congress to declare war on Germany in April 1917 after unrestricted submarine warfare resumed. Presented the Fourteen Points to Congress in January 1918, outlining principles for a just peace including self-determination and the League of Nations. Won the Nobel Peace Prize (1919). The US Senate refused to ratify the Treaty of Versailles, and America never joined the League. Suffered a massive stroke in October 1919, leaving him incapacitated. Died February 3, 1924. Buried at Washington National Cathedral, the only president interred in the capital.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:President_Woodrow_Wilson_Harris_%26_Ewing_(3x4_cropped_b).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "MHpKTjYmKHoldg",
+      "description": "advocated for the League of Nations and Fourteen Points at the Paris Peace Conference, though the US Senate ultimately refused to ratify the treaty",
+      "important": true
+    },
+    {
+      "target": "ODw8S3hQJHh5cw",
+      "description": "French counterpart who sought harsh punishment of Germany, while Wilson advocated for a more lenient settlement",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "kept the US neutral until 1917, then brought American forces into the war, providing decisive resources and manpower for Allied victory",
+      "important": true
+    },
+    {
+      "target": "S2l0UGNLJE5RQw",
+      "description": "attended as US President, championing his Fourteen Points and the League of Nations, though facing resistance from European leaders",
+      "important": true
+    },
+    {
+      "target": "aVZycX1FKjdbeA",
+      "description": "general whom Wilson appointed to command the American Expeditionary Forces",
+      "important": true
+    },
+    {
+      "target": "d2w-OW96XWdCRQ",
+      "description": "worked together at the Paris Peace Conference, with Wilson championing the League of Nations while Lloyd George balanced competing demands",
+      "important": true
+    },
+    {
+      "target": "dj4yMVl5LTRhaQ",
+      "description": "organization that he proposed and that earned him the Nobel Peace Prize, although the US Senate refused to join",
+      "important": true
+    },
+    {
+      "target": "djVdTkxmWUBtJg",
+      "description": "president whose idea of a world organization Roosevelt took up again with the United Nations",
+      "important": true
+    }
+  ]
+}

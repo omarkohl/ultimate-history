@@ -1,0 +1,67 @@
+{
+  "type": "person",
+  "name": "Alexander I of Russia",
+  "known_for": "Emperor of Russia; key opponent of Napoleon",
+  "date_start": "23 December 1777",
+  "date_end": "1 December 1825",
+  "picture": "uh_alexander-i-of-russia.jpg",
+  "notes": "Balanced between liberal ideas and autocratic rule; oversaw Russia’s vast expansion. Old Style dates: born 12 December 1777, died 19 November 1825.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Alexander_I_of_Russia#/media/File:Alexander_I_of_Russia_by_G.Dawe_(1826,_Peterhof)-crop.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RGg9JWl3PT4qUg",
+      "description": "system of great-power cooperation that Alexander helped to maintain as one of its leading personalities",
+      "important": true
+    },
+    {
+      "target": "SEFRL11QX2kwJA",
+      "description": "grandmother who directed his education and wanted him as heir in place of his father"
+    },
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "conflict in which Alexander allied against Napoleon and played a key role in his defeat",
+      "important": true
+    },
+    {
+      "target": "UCFnJl8laSpHJg",
+      "description": "turning-point campaign in which Alexander’s resistance led to Napoleon’s collapse",
+      "important": true
+    },
+    {
+      "target": "ZEVRejNlODx-TQ",
+      "description": "major diplomatic gathering where Alexander shaped the post-Napoleonic European order",
+      "important": true
+    },
+    {
+      "target": "ZTB3enw7dVcqQw",
+      "description": "Russian field marshal whose strategy during the 1812 invasion aligned with Alexander’s aims",
+      "important": true
+    },
+    {
+      "target": "ckElXXw-UGJEZw",
+      "description": "British ally in coalition diplomacy against Napoleon",
+      "important": true
+    },
+    {
+      "target": "d01HKm4laDlUUw",
+      "description": "brother who succeeded him after his death",
+      "important": true
+    },
+    {
+      "target": "dFIxXzRZPnF6cg",
+      "description": "Austrian statesman who worked with Alexander in the coalition diplomacy against Napoleon",
+      "important": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "rival-turned-ally-turned-opponent whose conflicts with Russia shaped Alexander’s reign",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "type": "person",
+  "name": "Karl Marx",
+  "known_for": "Foundational theorist of socialism and communism; co-author of <em>The Communist Manifesto</em> (1848).",
+  "date_start": "5 May 1818",
+  "date_end": "14 March 1883",
+  "picture": "uh_karl-marx.png",
+  "picture_alt": "Black-and-white portrait photograph of Marx sitting",
+  "notes": "Marx spent most of his life in financial difficulty; much of his work was funded by Engels. He researched intensively at the British Museum and was buried in London. German: [kaʁl maʁks]",
+  "source_license": "Image: <a href=\"https://en.wikipedia.org/wiki/Karl_Marx#/media/File:Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored_&_Adjusted_(3x4_cropped_b).png\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "R30zJUw5PXdGNg",
+      "description": "reformist socialist whose ideas Marx criticized and debated"
+    },
+    {
+      "target": "RHR5WnE1VTlScQ",
+      "description": "European uprisings in which Marx was an active participant and analyst",
+      "important": true
+    },
+    {
+      "target": "UEpFUSMlLEJsVQ",
+      "description": "ancient rebel whom he admired as a true representative of the ancient proletariat",
+      "important": true
+    },
+    {
+      "target": "Z2dOKHR5Kjx0dg",
+      "description": "organization Marx helped lead to unite workers’ movements globally",
+      "important": true
+    },
+    {
+      "target": "ZGdpeUorQ2Q-eg",
+      "description": "uprising that Marx celebrated as a prototype of proletarian government",
+      "important": true
+    },
+    {
+      "target": "akhxYkwkajtqLA",
+      "description": "ally in socialist activism who helped propagate Marxist thought in Germany",
+      "important": true
+    },
+    {
+      "target": "b2s3c2RubyEuMw",
+      "description": "collaborator, benefactor, and co-author who helped develop and disseminate Marx’s ideas",
+      "important": true
+    },
+    {
+      "target": "cWhYfSRuUjNiJA",
+      "description": "ideological rival who opposed Marx's authoritarian socialism within the First International",
+      "important": true
+    },
+    {
+      "target": "d1hpWSh4dGNWVg",
+      "description": "economic and social transformation that shaped the conditions Marx critiqued",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "revolution that Marx analyzed as a key example of class struggle",
+      "important": true
+    },
+    {
+      "target": "eEMzam1zTjhrbA",
+      "description": "war on which Marx commented as a journalist and critic of European diplomacy"
+    }
+  ]
+}

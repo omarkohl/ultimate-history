@@ -1,0 +1,34 @@
+{
+  "type": "cloze",
+  "text": "Prussia unified Germany through three wars, against:<ol><li>1864: {{c1::Denmark}}</li><li>1866: {{c2::Austria}}</li><li>1870–1871: {{c3::France}}</li></ol>",
+  "notes": "In the first war Austria was still an ally of Prussia.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Unification_of_Germany\">Unification of Germany</a>",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RXRkKn1tLy4xJA",
+      "important": true
+    },
+    {
+      "target": "YlpnWEh1cCRWdA",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "important": true
+    },
+    {
+      "target": "aytUfW9HfTBIPA",
+      "important": true
+    },
+    {
+      "target": "eko0JXwxS1JONA",
+      "important": true
+    }
+  ]
+}

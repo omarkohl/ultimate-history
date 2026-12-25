@@ -1,0 +1,42 @@
+{
+  "type": "person",
+  "name": "Lucilla",
+  "known_for": "Roman empress; daughter of Marcus Aurelius; wife of co-emperor Lucius Verus; executed for conspiracy against Commodus",
+  "date_start": "7 March 148",
+  "date_end": "182",
+  "picture": "uh_lucilla.jpg",
+  "notes": "As wife of co-emperor Lucius Verus, Lucilla held the title of Augusta (empress). After Verus died, she was married to Claudius Pompeianus but resented losing status to her sister-in-law Bruttia Crispina. In 182, she led a failed assassination plot against Commodus; she was exiled to Capri and later executed. Some sources give 150 as the year of her birth.",
+  "source_license": "Image: <a href=\"https://en.wikipedia.org/wiki/File:Statue_of_Lucilla_detail.jpg\">Wikipedia</a> (CC BY-SA 4.0)",
+  "tags": [
+    "UH::Period::2nd_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "K11MclVtIypsQw",
+      "description": "father who arranged her politically advantageous marriage to co-emperor Lucius Verus",
+      "important": true
+    },
+    {
+      "target": "RzJQWzwlJWlweQ",
+      "description": "sister-in-law, wife of Commodus, who later met a similar fate on Capri",
+      "important": true
+    },
+    {
+      "target": "U09EITBXQEBAKg",
+      "description": "younger brother against whom Lucilla led a failed assassination conspiracy in 182 and who had her executed",
+      "important": true
+    },
+    {
+      "target": "ZGlrPCVLfTI4UQ",
+      "description": "mother; Lucilla was her eldest surviving daughter",
+      "important": true
+    },
+    {
+      "target": "ZVM-RChFJSMkSA",
+      "description": "married in 164; gained the title Augusta (empress) through this union",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "type": "event",
+  "name": "Fall of the Western Roman Empire",
+  "summary": "Traditional end of Antiquity, when the commander Odoacer removed the last emperor in Italy",
+  "date_start": "4 September 476",
+  "picture": "uh_fall-of-the-western-roman-empire.jpg",
+  "picture_alt": "Illustration of Romulus Augustulus giving up his crown before Odoacer",
+  "notes": "The emperor was the boy Romulus Augustulus. The end was a process of many decades, so some historians prefer other dates, for example 480. The Eastern Roman Empire, later called Byzantine, continued until 1453.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Young_Folks%27_History_of_Rome_illus420.png\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::5th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RiNqTjk0QTY8cg",
+      "description": "came 81 years after his death had finally divided the empire between his two sons",
+      "important": true
+    },
+    {
+      "target": "SUkmJkNld3JmPA",
+      "description": "founder of the eastern capital, where the Roman Empire survived for almost a thousand years more",
+      "important": true
+    },
+    {
+      "target": "c0VSWGFPZDt-cg",
+      "description": "first emperor, whose name the last emperor in Italy carried in the form \"little Augustus\"",
+      "important": true
+    },
+    {
+      "target": "cERmVmctIW4sOw",
+      "description": "earlier crisis, from which the empire had recovered once more",
+      "important": true
+    },
+    {
+      "target": "dUR4PHhYb2xMWw",
+      "description": "sign of weakness that announced the end of the western empire",
+      "important": true
+    }
+  ]
+}

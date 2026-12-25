@@ -1,0 +1,68 @@
+{
+  "type": "event",
+  "name": "Franco-Prussian War",
+  "summary": "War between France and Prussia that led to German unification.",
+  "date_start": "19 July 1870",
+  "date_end": "28 January 1871",
+  "picture": "uh_franco-prussian-war.jpg",
+  "picture_alt": "Painting of Napoleon III and Bismarck sitting side by side after the Battle of Sedan",
+  "notes": "Ended the French Empire and enabled the proclamation of the German Empire.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:BismarckundNapoleonIII.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Western",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "SDRRWkQmMFY-eA",
+      "description": "The fall of the Second Empire led to yet another French republican experiment.",
+      "important": true
+    },
+    {
+      "target": "YlpnWEh1cCRWdA",
+      "description": "Its outcome directly produced the German Empire.",
+      "important": true
+    },
+    {
+      "target": "ZGdpeUorQ2Q-eg",
+      "description": "The siege and defeat of Paris helped trigger the Commune.",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "description": "Used the war to rally German states and complete unification.",
+      "important": true
+    },
+    {
+      "target": "aytUfW9HfTBIPA",
+      "description": "first war in Bismarck's unification strategy, which the war with France completed"
+    },
+    {
+      "target": "bUZDVH19ay41bQ",
+      "description": "French regime that the war ended",
+      "important": true
+    },
+    {
+      "target": "cC5pTD0jNlJoLw",
+      "description": "French emperor, born Louis-Napoléon Bonaparte, defeated and deposed in the conflict.",
+      "important": true
+    },
+    {
+      "target": "eDIwfj5rUX1keA",
+      "description": "Prussian king who was crowned German emperor as a result of the war",
+      "important": true
+    },
+    {
+      "target": "eixlNCRWRzpGVw",
+      "description": "Commanded German forces to victory over France.",
+      "important": true
+    },
+    {
+      "target": "eko0JXwxS1JONA",
+      "description": "earlier war, after which the conflict with France finalized unification",
+      "important": true
+    }
+  ]
+}

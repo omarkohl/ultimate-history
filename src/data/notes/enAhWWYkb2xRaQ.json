@@ -1,0 +1,114 @@
+{
+  "type": "person",
+  "name": "Napoleon Bonaparte",
+  "known_for": "French military leader; Emperor of the French; reshaped Europe during the Napoleonic Wars.",
+  "date_start": "15 August 1769",
+  "date_end": "5 May 1821",
+  "picture": "uh_napoleon-bonaparte.jpg",
+  "picture_alt": "Portrait of Napoleon in his late thirties, in high-ranking white and dark blue military dress uniform. In the original image he stands amid rich 18th-century furniture laden with papers, and gazes at the viewer. His hair is Brutus style, cropped close but with a short fringe in front, and his right hand is tucked in his waistcoat.",
+  "notes": "Napoleon was born on Corsica shortly after it became French. Despite his later imperial power, he wrote romantic novels in his youth and was mocked in military school for his strong Corsican accent. French: [napɔleɔ̃ bɔnapaʁt]",
+  "source_license": "Image: <a href=\"https://en.wikipedia.org/wiki/Napoleon#/media/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RChWKGF2SDoqNA",
+      "description": "governor whose growing independence he ended by force in 1802"
+    },
+    {
+      "target": "Ri87UXFQLklxXw",
+      "description": "king whose generalship he admired and whose tomb he visited in 1806"
+    },
+    {
+      "target": "SFg_c29DTyU-fQ",
+      "description": "expedition that Napoleon commanded to threaten British India and establish French presence in the East"
+    },
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "continent-spanning conflicts dominated by Napoleon’s military campaigns",
+      "important": true
+    },
+    {
+      "target": "TmEhO216Z1d8Lg",
+      "description": "shifting ally and eventual key opponent who helped bring about Napoleon’s downfall",
+      "important": true
+    },
+    {
+      "target": "UCFnJl8laSpHJg",
+      "description": "ill-fated invasion that devastated Napoleon's Grande Armée",
+      "important": true
+    },
+    {
+      "target": "UHlETl9USEkmZg",
+      "description": "final battle before Napoleon's second abdication and exile",
+      "important": true
+    },
+    {
+      "target": "UXpmTSRhWW5QeA",
+      "description": "Britain’s foremost naval adversary who thwarted Napoleon’s ambitions at sea",
+      "important": true
+    },
+    {
+      "target": "ZTB3enw7dVcqQw",
+      "description": "Russian adversary who destroyed the Grande Armée through strategic withdrawal",
+      "important": true
+    },
+    {
+      "target": "ZTdKI3oxOT5xZg",
+      "description": "general and author whose wars he studied and about whom he dictated a book in exile"
+    },
+    {
+      "target": "ZXBMNltBQUl2aw",
+      "description": "composer who admired Napoleon before repudiating him after his imperial turn"
+    },
+    {
+      "target": "aElQYC87Lkphdw",
+      "description": "naval defeat that ended Napoleon's hope of the sea control he needed to invade Britain"
+    },
+    {
+      "target": "aSM_KklGXSM9eQ",
+      "description": "brutal Iberian conflict that drained French resources and undermined Napoleon’s power",
+      "important": true
+    },
+    {
+      "target": "ajZ6UipjKlpxdw",
+      "description": "Prussian field marshal who fought against Napoleon throughout the Napoleonic Wars"
+    },
+    {
+      "target": "byk0cn4lbW5LQg",
+      "description": "uprising that defeated his army and helped to make him give up his plans in America and sell Louisiana"
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "revolutionary upheaval that created the conditions for Napoleon’s rise",
+      "important": true
+    },
+    {
+      "target": "dFIxXzRZPnF6cg",
+      "description": "Austrian adversary who reshaped European politics after Napoleon's defeat",
+      "important": true
+    },
+    {
+      "target": "dVNvWDA7JDZXXQ",
+      "description": "novelist whose historical novels were influenced by Napoleon's era; his father served as general under Napoleon"
+    },
+    {
+      "target": "dyRRLiR4cm5Qeg",
+      "description": "general whose crossing of the Alps was the model for the fame of his own"
+    },
+    {
+      "target": "eW9LY15JaEpWbg",
+      "description": "commanding general who delivered Napoleon’s final defeat at Waterloo",
+      "important": true
+    },
+    {
+      "target": "eksxRCk0Siw5JA",
+      "description": "writer who admired Napoleon as an embodiment of great historical forces"
+    }
+  ]
+}

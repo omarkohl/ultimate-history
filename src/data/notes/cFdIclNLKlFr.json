@@ -1,0 +1,38 @@
+{
+  "type": "person",
+  "name": "Matthew Boulton",
+  "known_for": "English manufacturer and engineer; financed and commercialized James Watt's steam engine; key figure in the Industrial Revolution.",
+  "date_start": "3 September 1728",
+  "date_end": "17 August 1809",
+  "picture": "uh_matthew-boulton.jpg",
+  "notes": "Built the Soho manufactory near Birmingham in 1762. The Boulton & Watt engine almost single-handedly jump-started the Industrial Revolution in Britain. By 1800, nearly 500 steam engines had been installed in the British Isles and abroad.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Matthew_Boulton#/media/File:Matthew_Boulton.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Economy"
+  ],
+  "relations": [
+    {
+      "target": "RHQ6cmFNbCw0Yw",
+      "description": "chemist who initially supported Watt and helped facilitate connections for proper funding",
+      "important": true
+    },
+    {
+      "target": "TEh0eWRFKX03bg",
+      "description": "inventor and business partner whose steam engine Boulton financed and commercialized through their partnership formed in 1775",
+      "important": true
+    },
+    {
+      "target": "cHEoZklhVltbUw",
+      "description": "industrialist who went bankrupt; Boulton acquired his share in Watt's patent as debt repayment",
+      "important": true
+    },
+    {
+      "target": "d1hpWSh4dGNWVg",
+      "description": "economic transformation driven by Boulton & Watt's steam engine, which freed industry from geographical constraints",
+      "important": true
+    }
+  ]
+}

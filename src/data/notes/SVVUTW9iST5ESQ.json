@@ -1,0 +1,44 @@
+{
+  "type": "event",
+  "name": "Glorious Revolution",
+  "summary": "William of Orange's invasion drove the Catholic James II from the English throne; William and Mary accepted the Bill of Rights, limiting royal power",
+  "date_start": "November 1688",
+  "date_end": "1689",
+  "picture": "uh_glorious-revolution.jpg",
+  "picture_alt": "Painting of the landing of William of Orange and his Dutch army at Brixham",
+  "notes": "William landed at Torbay on 5 November 1688. The Bill of Rights followed in 1689.",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:William_of_Orange_III_and_his_Dutch_army_land_in_Brixham,_1688.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "Q2MsKF5dfE1KQw",
+      "description": "earlier return of the kings, which had left their conflict with Parliament unsolved",
+      "important": true
+    },
+    {
+      "target": "Rn1CKm8pOXN4JQ",
+      "description": "king who was driven out",
+      "important": true
+    },
+    {
+      "target": "TVpDfF5uMUJWcA",
+      "description": "persecution of French Protestants that made James II's demand for tolerance of Catholics badly timed",
+      "important": true
+    },
+    {
+      "target": "aU84RmsuLi1pMg",
+      "description": "invaded England and became king with Mary II",
+      "important": true
+    },
+    {
+      "target": "bDpFNjBfNGgodQ",
+      "description": "philosopher who wrote that his Two Treatises of Government defended the revolution",
+      "important": true
+    }
+  ]
+}

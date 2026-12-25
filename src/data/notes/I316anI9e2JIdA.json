@@ -1,0 +1,53 @@
+{
+  "type": "event",
+  "name": "German Spring Offensive (Kaiserschlacht)",
+  "summary": "Germany's last major offensive of World War I on the Western Front; initial successes but ultimate failure led to armistice",
+  "date_start": "21 March 1918",
+  "date_end": "18 July 1918",
+  "picture": "uh_german-spring-offensive-kaiserschlacht.jpg",
+  "picture_alt": "Map of the German advances on the Western Front in 1918",
+  "notes": "Series of German attacks from March 21–July 18, 1918. With Russia out of the war (Treaty of Brest-Litovsk) and American forces arriving, Ludendorff launched a final attempt to win before US strength became decisive. Using new stormtrooper tactics, Germans made their largest territorial gains since 1914, advancing 40 miles in places. Paris was shelled by long-range artillery. But Germany lacked reserves to exploit breakthroughs, and each offensive weakened their exhausted army. The crisis led to the appointment of Foch as Supreme Allied Commander. By July, the offensive had failed at enormous cost, and the Hundred Days Offensive began the Allied advance to victory. On September 29, 1918, Ludendorff demanded an armistice.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Western_front_1918_german.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "I3NUckJ6KEpbVw",
+      "description": "as nominal Chief of the General Staff, lent his prestige to Ludendorff's last gamble to win the war before American strength became decisive",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "Germany's last major offensive used troops freed from the Eastern Front but ultimately failed, leading to the Allied Hundred Days Offensive and German defeat",
+      "important": true
+    },
+    {
+      "target": "UFtiOShGKkQqRQ",
+      "description": "mastermind of the offensive, who used innovative stormtrooper tactics",
+      "important": true
+    },
+    {
+      "target": "WD05SXdjPFczag",
+      "description": "its failure exhausted German reserves and made defeat inevitable, leading Ludendorff to demand an armistice on September 29, 1918",
+      "important": true
+    },
+    {
+      "target": "WzBnIX4oPkNDPQ",
+      "description": "Supreme Allied Commander appointed during the crisis to coordinate the Allied response",
+      "important": true
+    },
+    {
+      "target": "XVg-XXpCPSUrUw",
+      "description": "treaty that freed German divisions from the Eastern Front for the offensive",
+      "important": true
+    },
+    {
+      "target": "bVNSaHRZXUdHZA",
+      "description": "emperor whose regime's fate depended on the offensive's success; its failure sealed Germany's defeat and led to his abdication",
+      "important": true
+    }
+  ]
+}

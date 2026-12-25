@@ -233,7 +233,7 @@ def target_run_by_commit_hook(
 
 def test_commit_hook_runs_only_validate_for_data_only_commit(tmp_path: Path) -> None:
     ran = target_run_by_commit_hook(
-        tmp_path, "jj commit -m x", ["src/data/person.csv", "src/media/uh_a.jpg"]
+        tmp_path, "jj commit -m x", ["src/data/notes/cDE.json", "src/media/uh_a.jpg"]
     )
 
     assert ran == "validate"
@@ -254,10 +254,10 @@ def test_commit_hook_runs_only_the_link_test_for_docs_only_commit(
 @pytest.mark.parametrize(
     "changed_files",
     [
-        ["src/data/person.csv", "src/uh/cli.py"],
-        ["src/data2/person.csv"],
+        ["src/data/notes/cDE.json", "src/uh/cli.py"],
+        ["src/data2/notes/cDE.json"],
         ["docs/development.md", "src/uh/cli.py"],
-        ["docs/development.md", "src/data/person.csv"],
+        ["docs/development.md", "src/data/notes/cDE.json"],
         ["src/docs/a.html"],
         [],
         None,
@@ -274,6 +274,6 @@ def test_commit_hook_runs_full_check_unless_commit_is_data_or_docs_only(
 def test_commit_hook_runs_full_check_for_squash_even_if_data_only(
     tmp_path: Path,
 ) -> None:
-    ran = target_run_by_commit_hook(tmp_path, "jj squash", ["src/data/person.csv"])
+    ran = target_run_by_commit_hook(tmp_path, "jj squash", ["src/data/notes/cDE.json"])
 
     assert ran == "check"

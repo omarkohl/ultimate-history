@@ -1,0 +1,38 @@
+{
+  "type": "person",
+  "name": "Gebhard Leberecht von Blücher",
+  "known_for": "Prussian field marshal; crucial role in Napoleon's defeat at Waterloo; known for aggressive tactics.",
+  "date_start": "16 December 1742",
+  "date_end": "12 September 1819",
+  "picture": "uh_gebhard-leberecht-von-blücher.jpg",
+  "notes": "Known as 'Marshal Forward' for his aggressive tactics. Led Prussian forces in the 1813 Leipzig campaign. Despite being 72 at Waterloo, his timely arrival with Prussian forces was decisive in defeating Napoleon. His boldness and determination made him a national hero in Prussia. German: [ˈɡeːphaʁt ˈleːbəʁɛçt fɔn ˈblyːçɐ]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Gebhard_Leberecht_von_Blücher#/media/File:George_Dawe_(1781-1829)_-_Field_Marshal_Prince_von_Blücher_(1742–1819)_-_WM.1536-1948_-_Apsley_House.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "prolonged conflict in which Blücher led Prussian forces against French domination",
+      "important": true
+    },
+    {
+      "target": "UHlETl9USEkmZg",
+      "description": "decisive engagement where Blücher's arrival turned the tide against Napoleon",
+      "important": true
+    },
+    {
+      "target": "eW9LY15JaEpWbg",
+      "description": "British commander whose army Blücher reinforced at Waterloo to secure Napoleon's final defeat",
+      "important": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "French emperor whom Blücher fought against throughout the Napoleonic Wars",
+      "important": true
+    }
+  ]
+}

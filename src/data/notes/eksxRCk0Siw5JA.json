@@ -1,0 +1,55 @@
+{
+  "type": "person",
+  "name": "Johann Wolfgang von Goethe",
+  "known_for": "German writer and polymath; author of <i>Faust</i>; leading figure of Sturm und Drang and Weimar Classicism",
+  "date_start": "28 August 1749",
+  "date_end": "22 March 1832",
+  "picture": "uh_johann-wolfgang-von-goethe.jpg",
+  "picture_alt": "Portrait by Joseph Karl Stieler, 1828",
+  "notes": "Wrote <i>The Sorrows of Young Werther</i> and <i>Faust</i>; also contributed to natural science, particularly color theory and morphology. German: [ˈjoːhan ˈvɔlfɡaŋ fɔn ˈɡøːtə]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Johann_Wolfgang_von_Goethe#/media/File:Goethe_(Stieler_1828).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Culture"
+  ],
+  "relations": [
+    {
+      "target": "S0BHWCV1KDhWTQ",
+      "description": "ancient disaster whose traces he saw at Pompeii on his Italian journey in 1787",
+      "important": true
+    },
+    {
+      "target": "UHUxS2psQzhUPA",
+      "description": "musical contemporary who shaped the cultural landscape alongside Goethe",
+      "important": true
+    },
+    {
+      "target": "ZXBMNltBQUl2aw",
+      "description": "composer whose works Goethe admired and with whom he corresponded",
+      "important": true
+    },
+    {
+      "target": "cCplLy1FeTBbeA",
+      "description": "intellectual movement that shaped Goethe's early development and worldview",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "upheaval that profoundly influenced European thought during Goethe's maturity",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "dkB0WzNfdn5BRg",
+      "description": "English playwright who was a model for his early dramas",
+      "important": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "military leader whom Goethe admired as an embodiment of great historical forces",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "period",
+  "name": "Mesozoic",
+  "summary": "Era known as the age of the dinosaurs, with the Triassic, Jurassic and Cretaceous Periods",
+  "date_start": "c. 251,902,000 BCE",
+  "date_end": "c. 66,000,000 BCE",
+  "picture": "uh_mesozoic.jpg",
+  "picture_alt": "Painting of a family of the dinosaur Europasaurus in a forest",
+  "source_license": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf<br>https://en.wikipedia.org/wiki/Mesozoic<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Europasaurus_holgeri_Scene_2.jpg\">Wikimedia Commons</a> by Gerhard Boeggemann (<a href=\"https://creativecommons.org/licenses/by-sa/2.5\">CC BY-SA 2.5</a>)",
+  "tags": [
+    "UH::Region::Global"
+  ],
+  "relations": [
+    {
+      "target": "RiNUcmQwLipxOw",
+      "description": "came after it, when mammals and birds became much more diverse",
+      "important": true
+    },
+    {
+      "target": "dUI7Vl10M0E4UA",
+      "description": "came before it and ended with the largest known mass extinction",
+      "important": true
+    }
+  ]
+}

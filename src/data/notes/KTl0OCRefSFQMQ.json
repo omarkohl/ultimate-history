@@ -1,0 +1,42 @@
+{
+  "type": "person",
+  "name": "Alexander Kerensky",
+  "known_for": "Led Russian Provisional Government between February and October Revolutions; decision to continue WWI proved fatal",
+  "date_start": "4 May 1881",
+  "date_end": "11 June 1970",
+  "picture": "uh_alexander-kerensky.jpg",
+  "notes": "Socialist lawyer who became Minister of War and then Prime Minister of the Provisional Government in July 1917. His fateful decision to continue Russia's participation in WWI despite mass desertion and popular opposition fatally undermined his government. Attempted to suppress the Bolsheviks but lacked military support. Fled Russia after the October Revolution and spent decades in exile, dying in New York in 1970. Russian: [ɐlʲɪˈksandr ˈkʲerʲɪnskʲɪj] Born 22 April 1881 in the Old Style calendar.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Alexander_Kerensky_1917_Crop.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "K0VrU1syJn1MZQ",
+      "description": "overthrown when Bolsheviks seized power; fled Russia as Lenin consolidated control",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "his fatal decision to continue Russia's participation despite mass desertion undermined his government and enabled the Bolshevik seizure of power",
+      "important": true
+    },
+    {
+      "target": "SV5RIUQhNzdLSg",
+      "description": "succeeded as head of government after the tsar's abdication, leading the Provisional Government that failed to address popular demands",
+      "important": true
+    },
+    {
+      "target": "TT03aS85W3k1Tw",
+      "description": "political opponent who outmaneuvered him with promises of 'Peace, Land, Bread' while Kerensky insisted on continuing the war",
+      "important": true
+    },
+    {
+      "target": "cXE0JDNWKHlEVA",
+      "description": "rose to prominence as minister in the Provisional Government established after Nicholas II's abdication",
+      "important": true
+    }
+  ]
+}

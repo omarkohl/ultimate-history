@@ -1,0 +1,39 @@
+{
+  "type": "event",
+  "name": "First Jewish–Roman War",
+  "summary": "Uprising in Judea against Rome that ended with the destruction of Jerusalem and its Temple",
+  "date_start": "66",
+  "date_end": "73",
+  "picture": "uh_first-jewishroman-war.jpg",
+  "picture_alt": "Replica of the relief on the Arch of Titus: Roman soldiers carry the menorah from the Temple of Jerusalem",
+  "notes": "The Temple was destroyed in the year 70; the Western Wall is a part of its outer wall. The last fortress, Masada, fell in 73 or 74. The main source is Flavius Josephus, a Jewish commander who went over to the Romans.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Arch_of_Titus_Menorah.png\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::1st_Century",
+    "UH::Region::Asia::West",
+    "UH::Theme::Religion",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RkRXdyNxLVBScA",
+      "description": "general who had brought Judea under Roman control in 63 BCE",
+      "important": true
+    },
+    {
+      "target": "Si8_ekBrX1JtVw",
+      "description": "emperor who put down the last great Jewish revolt and founded a Roman city on the ruins of Jerusalem",
+      "important": true
+    },
+    {
+      "target": "Si94RndLXj1vYw",
+      "description": "general who led the war until he became emperor and left the siege of Jerusalem to his son Titus",
+      "important": true
+    },
+    {
+      "target": "c0wsd3NEe05EYw",
+      "description": "emperor in whose reign the uprising began",
+      "important": true
+    }
+  ]
+}

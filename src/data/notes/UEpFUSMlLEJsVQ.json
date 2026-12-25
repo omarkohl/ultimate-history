@@ -1,0 +1,33 @@
+{
+  "type": "person",
+  "name": "Spartacus",
+  "known_for": "Gladiator from Thrace who led tens of thousands of escaped slaves against the Roman army",
+  "date_end": "71 BCE",
+  "picture": "uh_spartacus.jpg",
+  "picture_alt": "Marble statue from the 19th century of Spartacus, naked, with crossed arms and a broken chain",
+  "notes": "The ancient authors say that he died in battle, but his body was never found. The year of his birth is not known.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:%CE%A3%CF%80%CE%AC%CF%81%CF%84%CE%B1%CE%BA%CE%BF%CF%82_Spartacus,Espartaco_marble_statue_in_Louvre_%22%CE%9C%CE%B1%CE%B9%CE%B4%CE%BF%CE%B9_clan_-Meadow%22_slave_macedon-greek.jpg\">Wikimedia Commons</a> by Carole Raddato (<a href=\"https://creativecommons.org/licenses/by-sa/2.0\">CC BY-SA 2.0</a>)",
+  "tags": [
+    "UH::Period::1st_Century_BCE",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Society",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RChWKGF2SDoqNA",
+      "description": "later leader of a slave uprising, who was called the \"Black Spartacus\"",
+      "important": true
+    },
+    {
+      "target": "Rm5YPXB4MypiLg",
+      "description": "admirer who called him the most splendid man in all of ancient history",
+      "important": true
+    },
+    {
+      "target": "aWVXXURjQGh-LQ",
+      "description": "uprising that made him a symbol of the fight against slavery",
+      "important": true
+    }
+  ]
+}

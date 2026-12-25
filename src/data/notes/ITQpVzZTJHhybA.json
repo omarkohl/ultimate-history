@@ -1,0 +1,33 @@
+{
+  "type": "person",
+  "name": "Epictetus",
+  "known_for": "Greek Stoic philosopher; born a slave; his teachings in the Discourses greatly influenced Marcus Aurelius",
+  "date_start": "c. 50",
+  "date_end": "c. 135",
+  "picture": "uh_epictetus.jpg",
+  "notes": "Born a slave in Hierapolis (modern Turkey), Epictetus was lame—possibly from abuse by his master. After gaining freedom, he taught philosophy in Rome until Domitian banished all philosophers. His student Arrian recorded his teachings in the Discourses and the handbook Enchiridion, which Marcus Aurelius studied intensively.",
+  "source_license": "Image: <a href=\"https://en.wikipedia.org/wiki/File:Epicteti_Enchiridion_Latinis_versibus_adumbratum_(Oxford_1715)_frontispiece.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::1st_Century",
+    "UH::Period::2nd_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "K11MclVtIypsQw",
+      "description": "profoundly influenced through his Stoic teachings recorded in the Discourses and Enchiridion",
+      "important": true
+    },
+    {
+      "target": "SG1RW1tUfVdzNA",
+      "description": "older Stoic and imperial adviser, from the opposite end of Roman society",
+      "important": true
+    },
+    {
+      "target": "c0wsd3NEe05EYw",
+      "description": "emperor whose rich freedman Epaphroditus was his owner",
+      "important": true
+    }
+  ]
+}

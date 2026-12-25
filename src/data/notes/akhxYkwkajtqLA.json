@@ -1,0 +1,42 @@
+{
+  "type": "person",
+  "name": "Wilhelm Liebknecht",
+  "known_for": "German socialist leader; co-founder of the Social Democratic Party of Germany",
+  "date_start": "29 March 1826",
+  "date_end": "7 August 1900",
+  "picture": "uh_wilhelm-liebknecht.jpg",
+  "notes": "Imprisoned multiple times for his political activities; helped establish the foundations of German social democracy despite Bismarck's repressive anti-socialist legislation.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Wilhelm_Liebknecht#/media/File:Wilhelm_Liebknecht.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "Rm5YPXB4MypiLg",
+      "description": "close ally whose ideas Liebknecht propagated in Germany",
+      "important": true
+    },
+    {
+      "target": "YlpnWEh1cCRWdA",
+      "description": "political context in which Liebknecht organized socialist opposition",
+      "important": true
+    },
+    {
+      "target": "Z2dOKHR5Kjx0dg",
+      "description": "organization where Liebknecht worked alongside Marx to unite workers' movements",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "description": "chancellor whose anti-socialist laws targeted Liebknecht's party",
+      "important": true
+    },
+    {
+      "target": "b2s3c2RubyEuMw",
+      "description": "collaborator in building German socialist movement",
+      "important": true
+    }
+  ]
+}

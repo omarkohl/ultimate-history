@@ -1,0 +1,52 @@
+{
+  "type": "person",
+  "name": "Lajos Kossuth",
+  "known_for": "Hungarian nationalist leader of the 1848 revolution",
+  "date_start": "19 September 1802",
+  "date_end": "20 March 1894",
+  "picture": "uh_lajos-kossuth.jpg",
+  "notes": "Symbol of Hungarian independence; widely admired in liberal circles. Hungarian: [ˈlɒjoʃ ˈkoʃut]",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Lajos_Kossuth#/media/File:Kossuth_1852.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RHR5WnE1VTlScQ",
+      "description": "broader context of continental uprisings that inspired and shaped Kossuth’s agenda",
+      "important": true
+    },
+    {
+      "target": "RzJzKXZ3Onw8Tw",
+      "description": "participant in Kossuth's failed uprising who later pursued accommodation with Austria",
+      "important": true
+    },
+    {
+      "target": "bDhSfTNrZDpkbA",
+      "description": "fellow Hungarian statesman who, unlike Kossuth, pursued compromise with Austria",
+      "important": true
+    },
+    {
+      "target": "bkVsLUJPeDRLOA",
+      "description": "Italian nationalist with whom Kossuth shared republican and anti-Habsburg ideals",
+      "important": true
+    },
+    {
+      "target": "c1NQQUZeSW08bQ",
+      "description": "Habsburg monarch whose rule Kossuth opposed during Hungary’s struggle for independence",
+      "important": true
+    },
+    {
+      "target": "dGhLNjNbWlcuVA",
+      "description": "French colleague in exile on the revolutionary committee of Europe in London",
+      "important": true
+    },
+    {
+      "target": "dy9YNmIpYzZGaA",
+      "description": "national uprising led politically by Kossuth in pursuit of Hungarian independence",
+      "important": true
+    }
+  ]
+}

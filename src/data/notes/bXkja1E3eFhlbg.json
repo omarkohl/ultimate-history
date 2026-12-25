@@ -1,0 +1,35 @@
+{
+  "type": "person",
+  "name": "Tokugawa Ieyasu",
+  "known_for": "Founder of the last dynasty of shoguns, which ruled Japan from Edo until 1868",
+  "date_start": "31 January 1543",
+  "date_end": "1 June 1616",
+  "picture": "uh_tokugawa-ieyasu.jpg",
+  "picture_alt": "Hanging scroll with Ieyasu seated in black court dress under a curtain with his family crest",
+  "notes": "The emperor made him shogun in 1603. His government in the small castle town of Edo made it the later Tokyo. He is counted with Oda Nobunaga and Toyotomi Hideyoshi as one of the three unifiers of Japan. In 1614 he banned Christianity.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Tokugawa_Ieyasu2.JPG\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Period::17th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RSFoR3hvd0lJRw",
+      "description": "victory that made him the most powerful man in Japan",
+      "important": true
+    },
+    {
+      "target": "bWJkdF0qbE5YeQ",
+      "description": "end of the rule of his family after 265 years",
+      "important": true
+    },
+    {
+      "target": "dTtxZ0E0Ql5qOQ",
+      "description": "emperor who took back the power that he and his successors had held in the emperor's name",
+      "important": true
+    }
+  ]
+}

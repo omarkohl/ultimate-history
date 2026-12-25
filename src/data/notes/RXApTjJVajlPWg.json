@@ -1,0 +1,26 @@
+{
+  "type": "qa",
+  "question": "What showed that appeasement had failed, half a year after the Munich Agreement?",
+  "answer": "In March 1939 Germany occupied the rest of the Czech lands.",
+  "notes": "Britain then gave a guarantee to Poland. When Germany attacked Poland on 1 September 1939, World War II began.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Neville_Chamberlain\">Neville Chamberlain</a>, <a href=\"https://en.wikipedia.org/wiki/Anglo-Polish_alliance\">Anglo-Polish alliance</a>",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "important": true
+    },
+    {
+      "target": "R1deN1VWTCtLRg",
+      "important": true
+    },
+    {
+      "target": "eW9MX0gkb210Uw",
+      "important": true
+    }
+  ]
+}

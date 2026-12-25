@@ -1,0 +1,58 @@
+{
+  "type": "event",
+  "name": "Munich Agreement",
+  "summary": "Agreement of Germany, Italy, Britain and France that gave the Czechoslovak Sudetenland to Germany",
+  "date_start": "30 September 1938",
+  "picture": "uh_munich-agreement.jpg",
+  "picture_alt": "Photograph of Chamberlain, Daladier, Hitler, Mussolini and Ciano standing side by side",
+  "notes": "Czechoslovakia was not allowed to take part in the negotiations. In March 1939 Germany occupied the rest of the Czech lands, which showed that the agreement had failed.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Munich_Agreement_Bundesarchiv_Bild_183-R69173.jpg\">Wikimedia Commons</a> by unknown author, Bundesarchiv (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en\">CC BY-SA 3.0 de</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "only delayed the war by eleven months",
+      "important": true
+    },
+    {
+      "target": "R1deN1VWTCtLRg",
+      "description": "prime minister who flew to Germany three times to prevent a war",
+      "important": true
+    },
+    {
+      "target": "RShgSmdBWTgqRQ",
+      "description": "followed the annexation of Austria by half a year as the next step of German expansion",
+      "important": true
+    },
+    {
+      "target": "S2l0UGNLJE5RQw",
+      "description": "conference after which the state of Czechoslovakia received its borders",
+      "important": true
+    },
+    {
+      "target": "Tj54c1kxPSF3QA",
+      "description": "dictator who presented the German proposals as his own compromise",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "dictator who threatened war and received the Sudetenland",
+      "important": true
+    },
+    {
+      "target": "a25fbE4ubV1-Sg",
+      "description": "agreement whose best-known critic in Britain he was",
+      "important": true
+    },
+    {
+      "target": "bTZbYElsbjN4Pg",
+      "description": "agreement made without the Soviet Union, which increased Stalin's distrust of the West",
+      "important": true
+    }
+  ]
+}

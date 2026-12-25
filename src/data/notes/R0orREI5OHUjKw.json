@@ -1,0 +1,53 @@
+{
+  "type": "person",
+  "name": "Charles Darwin",
+  "known_for": "Theory of evolution by natural selection; author of <em>On the Origin of Species</em> (1859).",
+  "date_start": "12 February 1809",
+  "date_end": "19 April 1882",
+  "picture": "uh_charles-darwin.jpg",
+  "picture_alt": "Three-quarter length studio photo showing Darwin's characteristic large forehead and bushy eyebrows with deep-set eyes, pug nose, and mouth set in a determined look. He is bald on top, with dark hair and long side whiskers, but no beard or moustache. His jacket is dark, with very wide lapels, and his trousers are a light check pattern. His shirt features an upright wing collar, and his cravat is tucked into his waistcoat, which has a light, fine checked pattern.",
+  "notes": "Darwin initially studied medicine and then theology; he nearly abandoned science until the <em>Beagle</em> voyage changed his life. He delayed publishing his theory for decades due to concern over controversy.",
+  "source_license": "Image: <a href=\"https://en.wikipedia.org/wiki/Charles_Darwin#/media/File:Charles_Darwin_seated_crop.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "SkNgNmFfMC9SXw",
+      "description": "expedition during which Darwin gathered observations foundational to his evolutionary theory",
+      "important": true
+    },
+    {
+      "target": "TGxlaVc3OS9YVQ",
+      "description": "staunch defender of Darwin’s theory who popularized and advocated for evolutionary science",
+      "important": true
+    },
+    {
+      "target": "YjxmMD1TQFBAcA",
+      "description": "closest friend, to whom Darwin confided his theory fifteen years before publication; they exchanged 1,400 letters",
+      "important": true
+    },
+    {
+      "target": "a0Zac1NCfTlVMQ",
+      "description": "naturalist whose independent formulation of natural selection spurred Darwin to publish",
+      "important": true
+    },
+    {
+      "target": "ayN2O3otI0BMIQ",
+      "description": "fossil that supported Darwin's theory",
+      "important": true
+    },
+    {
+      "target": "bUE_OX41Z15gag",
+      "description": "landmark scientific event that introduced natural selection to the world",
+      "important": true
+    },
+    {
+      "target": "cTFOI1Q0UyFRVg",
+      "description": "geologist whose principles of uniformitarianism influenced Darwin’s thinking on gradual change",
+      "important": true
+    }
+  ]
+}

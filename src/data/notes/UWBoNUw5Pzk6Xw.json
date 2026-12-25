@@ -1,0 +1,37 @@
+{
+  "type": "person",
+  "name": "William Ewart Gladstone",
+  "known_for": "British Liberal prime minister; served four terms; championed domestic reform and Irish Home Rule.",
+  "date_start": "29 December 1809",
+  "date_end": "19 May 1898",
+  "picture": "uh_william-ewart-gladstone.jpg",
+  "notes": "Known as the 'Grand Old Man' of British politics. Served as prime minister 1868–1874, 1880–1885, 1886, and 1892–1894. Champion of Irish Home Rule, which split his party. Advocated for fiscal responsibility, free trade, and political reform. His moral earnestness and oratorical skill made him a towering figure in Victorian public life.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/William_Ewart_Gladstone#/media/File:William_Gladstone_by_Bassano.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QnZEOituPjU1ag",
+      "description": "Conservative successor who alternated in power with Gladstone during the late Victorian era",
+      "important": true
+    },
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "monarch who grew to dislike Gladstone intensely despite his long service as her prime minister",
+      "important": true
+    },
+    {
+      "target": "TFA3eGojdTltNQ",
+      "description": "Conservative rival whose opposing political philosophy and personality created one of history's great parliamentary rivalries",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "period during which Gladstone dominated Liberal politics and shaped British governance",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "type": "person",
+  "name": "Emperor Meiji",
+  "known_for": "Emperor of Japan during its change from a feudal state into an industrial and colonial power",
+  "date_start": "3 November 1852",
+  "date_end": "30 July 1912",
+  "picture": "uh_emperor-meiji.jpg",
+  "picture_alt": "Black-and-white photograph of the young emperor sitting in a Western-style dress uniform with a sword",
+  "notes": "His personal name was Mutsuhito; he became emperor in 1867 at the age of 14. The official date of his death is 30 July 1912, but some sources give 29 July.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Meiji_Emperor_(cropped)(b).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "SV5RIUQhNzdLSg",
+      "description": "tsar whose empire Japan defeated in 1905; in 1891 the emperor had visited him in Kyoto after an attack on the young heir in Ōtsu",
+      "important": true
+    },
+    {
+      "target": "V3ZLOHNEKkVrTw",
+      "description": "war during his reign that made Japan a great power",
+      "important": true
+    },
+    {
+      "target": "ZUt3RFQwdyh1Lg",
+      "description": "grandson who became emperor in 1926",
+      "important": true
+    },
+    {
+      "target": "bWJkdF0qbE5YeQ",
+      "description": "event that made him the official head of the government at the age of 15",
+      "important": true
+    },
+    {
+      "target": "bXkja1E3eFhlbg",
+      "description": "founder of the rule of the shoguns that ended under him",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "type": "person",
+  "name": "Robert E. Lee",
+  "known_for": "Confederate general during the American Civil War",
+  "date_start": "19 January 1807",
+  "date_end": "12 October 1870",
+  "picture": "uh_robert-e-lee.jpg",
+  "notes": "Considered a skilled tactician; became a symbol of the postwar South.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Robert_E._Lee#/media/File:Robert_Edward_Lee.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "SGo-K0JsWGQyeQ",
+      "description": "Union general whose relentless campaigns ultimately forced Lee’s surrender",
+      "important": true
+    },
+    {
+      "target": "aEJXYjBjPSlqaQ",
+      "description": "president of the Confederacy under whom Lee served as its leading general",
+      "important": true
+    },
+    {
+      "target": "cTFgJWwjfEdIIw",
+      "description": "concluding operations that culminated in Lee’s surrender and the effective end of the Confederacy",
+      "important": true
+    },
+    {
+      "target": "cnUxXWdHaE5RcA",
+      "description": "trusted Confederate corps commander who executed Lee’s strategies with great effectiveness",
+      "important": true
+    },
+    {
+      "target": "dUQpM1ooXWc0",
+      "description": "central conflict in which Lee emerged as the Confederacy’s foremost military leader",
+      "important": true
+    }
+  ]
+}

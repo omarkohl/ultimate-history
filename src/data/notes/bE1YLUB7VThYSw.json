@@ -1,0 +1,44 @@
+{
+  "type": "event",
+  "name": "Emancipation of the Serfs",
+  "summary": "Alexander II freed over 23 million Russian serfs, granting them rights of free citizens; major modernization reform prompted by Crimean War defeat.",
+  "date_start": "3 March 1861",
+  "picture": "uh_emancipation-of-the-serfs.jpg",
+  "picture_alt": "Painting of peasants in the snow listening to the reading of the manifesto",
+  "notes": "Issued March 3, 1861. While serfs gained personal freedom and were promised land, the acquisition process was slow and expensive.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Reading_of_the_Manifest_(Liberation_of_peasants)_-_Kustodiev,_1907.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "aGpGJEBJSzJ9OA",
+      "description": "principal drafter of the Emancipation Manifesto",
+      "important": true
+    },
+    {
+      "target": "bn1dbUE-VjxvIQ",
+      "description": "Issued the Emancipation Manifesto to modernize Russia and prevent revolution from below.",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "Contemporary with broader 19th century reform movements.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "eEMzam1zTjhrbA",
+      "description": "Defeat exposed Russia's backwardness and prompted reforms.",
+      "important": true
+    },
+    {
+      "target": "ejttfj0uYyozaQ",
+      "description": "He was assassinated partly due to dissatisfaction with pace of reforms.",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "period",
+  "name": "Renaissance",
+  "summary": "Cultural movement and age that began in Italy: scholars and artists returned to the learning of ancient Greece and Rome",
+  "date_start": "c. 1400",
+  "date_end": "c. 1600",
+  "picture": "uh_renaissance.jpg",
+  "picture_alt": "Leonardo da Vinci's drawing of the Vitruvian Man",
+  "notes": "Here the 15th and 16th centuries. Some historians use a longer period.",
+  "source_license": "https://en.wikipedia.org/wiki/Renaissance<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Da_Vinci_Vitruve_Luc_Viatour.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Europe"
+  ],
+  "relations": [
+    {
+      "target": "ZCRVVjZGLWVUOg",
+      "description": "age in which it began",
+      "important": true
+    },
+    {
+      "target": "dX5KWj8_fFMpTA",
+      "description": "age that began during it, with voyages of exploration and the Reformation",
+      "important": true
+    },
+    {
+      "target": "dkB0WzNfdn5BRg",
+      "description": "playwright of the late Renaissance in England",
+      "important": true
+    }
+  ]
+}

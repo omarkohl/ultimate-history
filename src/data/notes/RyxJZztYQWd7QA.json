@@ -1,0 +1,44 @@
+{
+  "type": "person",
+  "name": "Abdul Hamid II",
+  "known_for": "Ottoman sultan; ruled for 33 years; known for authoritarianism and losing territory in Russo-Turkish War.",
+  "date_start": "21 September 1842",
+  "date_end": "10 February 1918",
+  "picture": "uh_abdul-hamid-ii.png",
+  "notes": "Became sultan in 1876. Initially promised constitutional reforms but suspended parliament in 1878 and ruled autocratically for 30 years. Lost significant territory in Balkans to Russia and newly independent states. Survived despite Ottoman decline through playing European powers against each other. Deposed in 1909 by Young Turk revolution. Turkish: [abˈdylhaˈmit]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Abdul_Hamid_II#/media/File:Sultan_Gazi_Abdül_Hamid_II.png\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::West",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "British monarch whose government intervened at Congress of Berlin to limit Ottoman losses",
+      "important": true
+    },
+    {
+      "target": "TUE2NHQuWHwvWA",
+      "description": "diplomatic conference where European powers redrew Ottoman borders after Russian victory",
+      "important": true
+    },
+    {
+      "target": "Tj0hR0tVbGNqKg",
+      "description": "later tsar who, while still heir to the throne, commanded the left wing of the Russian army against Abdul Hamid's forces",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "description": "German chancellor who mediated at Congress of Berlin following Ottoman defeat",
+      "important": true
+    },
+    {
+      "target": "eD5EXV95PWZeVw",
+      "description": "devastating conflict in which the Ottomans lost territory and international standing",
+      "important": true
+    }
+  ]
+}

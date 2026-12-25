@@ -1,0 +1,63 @@
+{
+  "type": "event",
+  "name": "Battle of France",
+  "summary": "German conquest of France and the Low Countries in six weeks",
+  "date_start": "10 May 1940",
+  "date_end": "25 June 1940",
+  "picture": "uh_battle-of-france.jpg",
+  "picture_alt": "Painting of soldiers waiting on the beach of Dunkirk with ships and black smoke behind them",
+  "notes": "The main German attack went through the Ardennes and around the Maginot Line. More than 330,000 Allied soldiers escaped by sea from Dunkirk. Hitler had the armistice signed in the same railway carriage at Compiègne as in 1918.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:The_Withdrawal_from_Dunkirk,_June_1940_Art.IWMARTLD305.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "OS9nRGYlKTFDcg",
+      "description": "marshal of 84 years who became head of government and asked for an armistice",
+      "important": true
+    },
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war of which it was the first great turning point; it left Britain without its main ally",
+      "important": true
+    },
+    {
+      "target": "TTg7NE5VdFBbaA",
+      "description": "followed by the air campaign against Britain",
+      "important": true
+    },
+    {
+      "target": "Tj54c1kxPSF3QA",
+      "description": "dictator who attacked France on 10 June 1940, when it was almost defeated",
+      "important": true
+    },
+    {
+      "target": "Ty9NVFhXR2VBUg",
+      "description": "led to the German occupation that the Allies began to end four years later",
+      "important": true
+    },
+    {
+      "target": "UExfSj4kVWBfdQ",
+      "description": "general who led one of the few French counterattacks and then left for London",
+      "important": true
+    },
+    {
+      "target": "WD05SXdjPFczag",
+      "description": "armistice whose place and railway carriage Hitler used again to humiliate France",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "dictator who reached the height of his popularity in Germany with this victory",
+      "important": true
+    },
+    {
+      "target": "a25fbE4ubV1-Sg",
+      "description": "prime minister who took office on the day the attack began",
+      "important": true
+    }
+  ]
+}

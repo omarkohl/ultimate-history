@@ -106,7 +106,7 @@ def main() -> None:
         print("  anki-edits          List the edits made in Anki, from build/")
         print("                      Use [<deck.json>] [--base <deck.json>]")
         print("                      Use --apply all|1,3 to write them")
-        print("  validate            Validate references in CSV files")
+        print("  validate            Validate the data files")
         print("                      Use --auto-fix to automatically apply fixes")
         print("  commit-messages     Check commit messages")
         print("                      Use [<git range>], default: not on origin/main")

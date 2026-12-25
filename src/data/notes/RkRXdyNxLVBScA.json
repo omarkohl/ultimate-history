@@ -1,0 +1,49 @@
+{
+  "type": "person",
+  "name": "Pompey",
+  "known_for": "Roman general, called \"the Great\", who lost the struggle for power against Julius Caesar",
+  "date_start": "29 September 106 BCE",
+  "date_end": "28 September 48 BCE",
+  "picture": "uh_pompey.jpg",
+  "picture_alt": "Marble head of Pompey with a broad face and a lock of hair that stands up over the forehead",
+  "notes": "He cleared the Mediterranean of pirates in 67 BCE and reorganized the Roman East, including Syria and Judea. He was murdered when he landed in Egypt, one day before his 58th birthday.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:(Venice)_Pompey_the_Great,_Museo_Archeologico_Nazionale.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::1st_Century_BCE",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "ZTdKI3oxOT5xZg",
+      "description": "ally and father-in-law who later defeated him in the civil war",
+      "important": true
+    },
+    {
+      "target": "aWVXXURjQGh-LQ",
+      "description": "slave war for whose end he claimed the credit, to the anger of Crassus",
+      "important": true
+    },
+    {
+      "target": "bSFeeD1OeDFNSA",
+      "description": "murder that happened at his theatre, near his own statue",
+      "important": true
+    },
+    {
+      "target": "cEdld1ZVK3hUJg",
+      "description": "led to the loss of the Temple that he had entered as conqueror in 63 BCE",
+      "important": true
+    },
+    {
+      "target": "d0J0QV1bOmE1Vg",
+      "description": "statesman whom he helped to bring back from exile and who joined his side in the civil war",
+      "important": true
+    },
+    {
+      "target": "dkpObjgjZEZZYA",
+      "description": "war in which he led the side of the Senate and was defeated at Pharsalus",
+      "important": true
+    }
+  ]
+}

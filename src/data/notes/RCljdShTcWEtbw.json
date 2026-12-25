@@ -1,0 +1,27 @@
+{
+  "type": "event",
+  "name": "Battle of Vienna",
+  "summary": "Relief army under the Polish king John III Sobieski broke the Ottoman siege of Vienna, ending Ottoman expansion into Central Europe",
+  "date_start": "12 September 1683",
+  "picture": "uh_battle-of-vienna.jpg",
+  "picture_alt": "Painting of the battle between the relief army and the Ottomans in front of Vienna",
+  "notes": "The Ottoman siege began in July 1683. The battle took place on 12 September 1683.",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Anonym_Entsatz_Wien_1683.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RSNnLWNXXzVgVA",
+      "description": "French king who declined to help his Habsburg rival against the Ottomans",
+      "important": true
+    },
+    {
+      "target": "cEl8MG44VTVDNA",
+      "description": "commander of the relief army, who led a huge cavalry attack from the hills",
+      "important": true
+    }
+  ]
+}

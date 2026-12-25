@@ -1,0 +1,49 @@
+{
+  "type": "event",
+  "name": "Peruvian War of Independence",
+  "summary": "Independence struggle led first by San Martín who declared independence in 1821, then by Bolívar who secured final victory; culminated in the decisive battles of Junín and Ayacucho in 1824, ending Spanish rule in South America.",
+  "date_start": "1820",
+  "date_end": "1824",
+  "picture": "uh_peruvian-war-of-independence.jpg",
+  "picture_alt": "Painting of José de San Martín proclaiming the independence of Peru in Lima",
+  "notes": "San Martín landed at Pisco September 1820. Independence declared July 28, 1821 in Lima. Guayaquil Conference July 26, 1822 between San Martín and Bolívar to decide Peru's political fate; San Martín departed September 22, 1822. Bolívar arrived Lima September 1, 1823. Battle of Junín August 6, 1824 commanded by Bolívar. Battle of Ayacucho December 9, 1824 commanded by Sucre secured independence of Peru and all South America.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:La_Independencia_del_Per%C3%BA.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::South",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "REh5LS5sfG1KVA",
+      "description": "Led the Liberating Expedition from the south, declared independence July 28, 1821, and served as Protector.",
+      "important": true
+    },
+    {
+      "target": "SEtORmNhSFRpOQ",
+      "description": "Bolívar's earlier revolutionary congress.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "Weakened Spanish colonial control.",
+      "important": true
+    },
+    {
+      "target": "Zmt-YlJ-S0Mhbg",
+      "description": "Commanded the decisive Battle of Ayacucho in 1824.",
+      "important": true
+    },
+    {
+      "target": "by9vVDdqbjJ3Vw",
+      "description": "Led the northern expedition, took command after San Martín's departure in 1822.",
+      "important": true
+    },
+    {
+      "target": "c3VbUVs9fkVAQw",
+      "description": "Part of the broader South American independence struggle.",
+      "important": true
+    }
+  ]
+}

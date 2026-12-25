@@ -1,0 +1,31 @@
+{
+  "type": "period",
+  "name": "Paleolithic",
+  "summary": "Old Stone Age: people lived in small groups of hunters and gatherers and made tools of flaked stone",
+  "date_start": "c. 3,300,000 BCE",
+  "date_end": "c. 9700 BCE",
+  "picture": "uh_paleolithic.jpg",
+  "picture_alt": "Cave painting of an aurochs and other animals in Lascaux",
+  "notes": "The start is the date of the first known stone tools. The end differs by region.",
+  "source_license": "https://en.wikipedia.org/wiki/Paleolithic<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Lascaux_painting.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Global"
+  ],
+  "relations": [
+    {
+      "target": "QVlmRV5-RFZyKw",
+      "description": "epoch of ice ages to which most of it belongs",
+      "important": true
+    },
+    {
+      "target": "QihfeWQuamhPbA",
+      "description": "came later, when people changed from hunting and gathering to farming; many regions had a Mesolithic in between",
+      "important": true
+    },
+    {
+      "target": "aEhQNTd6L21jTQ",
+      "description": "early Homo species with a more advanced use of tools",
+      "important": true
+    }
+  ]
+}

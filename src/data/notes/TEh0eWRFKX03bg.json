@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "James Watt",
+  "known_for": "Engineer whose steam engine innovations powered industrialization",
+  "date_start": "30 January 1736",
+  "date_end": "25 August 1819",
+  "picture": "uh_james-watt.jpg",
+  "notes": "His engine improvements greatly increased industrial efficiency. Born 19 January 1736 in the Old Style calendar.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/James_Watt#/media/File:Watt_James_von_Breda.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Economy",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "RHQ6cmFNbCw0Yw",
+      "description": "scientist and friend whose studies of heat informed Watt’s understanding of steam power",
+      "important": true
+    },
+    {
+      "target": "cFdIclNLKlFr",
+      "description": "business partner who financed and manufactured Watt’s improved steam engines",
+      "important": true
+    },
+    {
+      "target": "cHEoZklhVltbUw",
+      "description": "early patron who supported Watt’s engine work before financial troubles forced a transfer of rights to Boulton",
+      "important": true
+    },
+    {
+      "target": "d1hpWSh4dGNWVg",
+      "description": "transformative era in which Watt’s engine became a foundational technology",
+      "important": true
+    }
+  ]
+}

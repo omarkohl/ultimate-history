@@ -1,0 +1,32 @@
+{
+  "type": "person",
+  "name": "Bruttia Crispina",
+  "known_for": "Roman empress; wife of Commodus; exiled and executed on accusations of adultery",
+  "date_start": "164",
+  "date_end": "191",
+  "picture": "uh_bruttia-crispina.jpg",
+  "notes": "She married Commodus around 178 when both were teenagers. The marriage produced no children. Around 188, Commodus accused her of adultery and exiled her to Capri—the same island where Lucilla had been sent. She was executed shortly after, likely on Commodus's orders.",
+  "source_license": "Image: <a href=\"https://en.wikipedia.org/wiki/File:L%27Image_et_le_Pouvoir_-_T%C3%AAte_de_Crispine_01.jpg\">Wikipedia</a> (CC BY-SA 3.0)",
+  "tags": [
+    "UH::Period::2nd_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "K11MclVtIypsQw",
+      "description": "father-in-law whose death in 180 brought her husband Commodus to power as sole emperor",
+      "important": true
+    },
+    {
+      "target": "U09EITBXQEBAKg",
+      "description": "husband who accused her of adultery, exiled her to Capri, and had her executed",
+      "important": true
+    },
+    {
+      "target": "VF5BKkhQPiMpXg",
+      "description": "sister-in-law who was executed in 182 after a failed assassination plot against Commodus; Bruttia would later meet a similar fate on Capri",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "type": "person",
+  "name": "Queen Victoria",
+  "known_for": "Longest-reigning British monarch of the 19th century; symbol of the Victorian era.",
+  "date_start": "24 May 1819",
+  "date_end": "22 January 1901",
+  "picture": "uh_queen-victoria.jpg",
+  "picture_alt": "Victoria wearing a lace cap and diamond jewellery",
+  "notes": "Victoria survived multiple assassination attempts and maintained an enormous correspondence network, shaping diplomacy through personal letters. Her descendants eventually sat on numerous European thrones.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Queen_Victoria#/media/File:Queen_Victoria_by_Bassano.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "Q2JhTkI_US9gIQ",
+      "description": "fellow monarch whose daughter Alexandra married Victoria's son Edward VII"
+    },
+    {
+      "target": "QnZEOituPjU1ag",
+      "description": "prime minister whom Victoria preferred to Gladstone and relied on during the late Victorian period",
+      "important": true
+    },
+    {
+      "target": "RyxJZztYQWd7QA",
+      "description": "sultan whose losses Victoria's government intervened to limit at the Congress of Berlin"
+    },
+    {
+      "target": "SUpGWmI8ZmF7JQ",
+      "description": "philanthropist to whom Victoria awarded a baroness title in 1871"
+    },
+    {
+      "target": "SXlTSH1zTnsxSA",
+      "description": "landmark event championed by Victoria and Albert showcasing British industrial and cultural achievements",
+      "important": true
+    },
+    {
+      "target": "TFA3eGojdTltNQ",
+      "description": "prime minister who cultivated a close relationship with Victoria and strengthened the monarchy’s public image",
+      "important": true
+    },
+    {
+      "target": "Tk5lYWx2XkNNfA",
+      "description": "partition of Africa during which Victoria became a symbol of British imperial expansion",
+      "important": true
+    },
+    {
+      "target": "UWBoNUw5Pzk6Xw",
+      "description": "long-serving prime minister whom Victoria grew to dislike intensely",
+      "important": true
+    },
+    {
+      "target": "ZjFybTRILHFxbw",
+      "description": "Victoria’s consort whose counsel strongly influenced her political and cultural outlook",
+      "important": true
+    },
+    {
+      "target": "bWJqSG1PbGwoVA",
+      "description": "last Mughal emperor, after whose defeat and exile Victoria assumed direct rule over India"
+    },
+    {
+      "target": "bipUcUtFNTpWMA",
+      "description": "new mode of transportation that Victoria's own rail travel popularized"
+    },
+    {
+      "target": "bjBPeG0vJlldUw",
+      "description": "uprising that led to the end of East India Company rule and Victoria becoming Empress of India",
+      "important": true
+    },
+    {
+      "target": "cDFLRz1mUDlUWQ",
+      "description": "late-19th-century industrial growth whose height in Britain fell in Victoria's reign"
+    },
+    {
+      "target": "cVA7Sy5CJGpyeg",
+      "description": "her first prime minister and trusted mentor during her early reign",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "period of industrial, cultural, and imperial expansion defined by her long reign",
+      "important": true
+    },
+    {
+      "target": "dFozZShzT3dJWg",
+      "description": "unification whose national aspirations Victoria's government often backed"
+    },
+    {
+      "target": "dGc4LFMyREpRKw",
+      "description": "novelist prominent in Victorian culture, with whom Victoria interacted publicly"
+    },
+    {
+      "target": "eEMzam1zTjhrbA",
+      "description": "war during Victoria's reign, with a major British deployment",
+      "important": true
+    },
+    {
+      "target": "eW45TGJPclIpPA",
+      "description": "leader who fought against Victoria's forces during the Indian rebellion"
+    }
+  ]
+}

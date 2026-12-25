@@ -1,0 +1,51 @@
+{
+  "type": "event",
+  "name": "Crisis of the Third Century",
+  "summary": "Half a century in which civil wars, invasions, plague and inflation almost destroyed the Roman Empire",
+  "date_start": "235",
+  "date_end": "284",
+  "picture": "uh_crisis-of-the-third-century.jpg",
+  "picture_alt": "Map of the divided Roman Empire in 271, with the Gallic Empire in the west and the Palmyrene Empire in the east",
+  "notes": "More than 20 emperors were recognized in Rome in this time, and most of them died by violence. For some years a Gallic Empire in the west and the empire of Palmyra under Zenobia in the east were independent. Aurelian reunited the empire by 274.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Map_of_Ancient_Rome_271_AD.svg\">Wikimedia Commons</a> by historicair and others (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a>)",
+  "tags": [
+    "UH::Period::3rd_Century",
+    "UH::Region::Asia::West",
+    "UH::Region::Europe",
+    "UH::Theme::Economy",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "MSQwOTJyKThBMg",
+      "description": "earlier period of stability, to which it was the opposite",
+      "important": true
+    },
+    {
+      "target": "OTRxVHFQXl4qfQ",
+      "description": "earlier epidemic that had already weakened the population and the economy",
+      "important": true
+    },
+    {
+      "target": "TUd1Nz45YzRAWA",
+      "description": "earlier near-collapse, two centuries before the final end in the west",
+      "important": true
+    },
+    {
+      "target": "ZCloTVlpaTI9eQ",
+      "description": "emperor whose reforms ended it",
+      "important": true
+    },
+    {
+      "target": "cjB0Nn5PMHEucA",
+      "description": "dynasty founder who had made the army the base of power, which later destroyed the stability of the state",
+      "important": true
+    },
+    {
+      "target": "fXE8Z1dTKSZebw",
+      "description": "earlier wars that already showed the pressure on the Danube border",
+      "important": true
+    }
+  ]
+}

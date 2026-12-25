@@ -1,0 +1,40 @@
+{
+  "type": "event",
+  "name": "Great Northern War",
+  "summary": "War in which Russia replaced Sweden as the leading power in northeastern Europe",
+  "date_start": "22 February 1700",
+  "date_end": "10 September 1721",
+  "picture": "uh_great-northern-war.jpg",
+  "picture_alt": "Painting of the Battle of Poltava",
+  "notes": "The decisive battle was at Poltava in present-day Ukraine in 1709, where the army of the Swedish king Charles XII was destroyed. In the Treaty of Nystad Russia received Estonia, Livonia and other Baltic areas.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Battle_of_Poltava_1709.PNG\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Region::Europe::Northern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RHVmY3hdIXwlOw",
+      "description": "war in western Europe at the same time, which kept the great powers from helping either side",
+      "important": true
+    },
+    {
+      "target": "T2ZFaiRyaittOw",
+      "description": "king who had made Sweden a great power one century before",
+      "important": true
+    },
+    {
+      "target": "UCFnJl8laSpHJg",
+      "description": "later invasion that failed for similar reasons: distance, cold and scorched earth",
+      "important": true
+    },
+    {
+      "target": "cCNtbzpBe0ZzKg",
+      "description": "tsar who lost the first battle at Narva, rebuilt his army and won the war",
+      "important": true
+    }
+  ]
+}

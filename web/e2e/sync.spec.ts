@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { dataFile, openApp, seedPerson } from "./helpers";
+import { noteFile, openApp, seedPerson } from "./helpers";
 
 const statusBar = (page: Page) =>
   page.getByRole("contentinfo", { name: "Status" });
@@ -22,7 +22,7 @@ test("Ctrl+S syncs with Anki and the status bar shows the result", async ({
   await expect(
     page.getByText("Sync done: no validation errors"),
   ).toBeInViewport();
-  expect(dataFile("person.csv")).toContain("E2E Sync Person");
+  expect(noteFile("E2E Sync Person")).not.toBe("");
 });
 
 test("the button in the header syncs too", async ({ page }) => {

@@ -1,0 +1,43 @@
+{
+  "type": "person",
+  "name": "Cardinal Mazarin",
+  "known_for": "Italian-born chief minister of France who kept the monarchy strong during the childhood of Louis XIV",
+  "date_start": "14 July 1602",
+  "date_end": "9 March 1661",
+  "picture": "uh_cardinal-mazarin.jpg",
+  "picture_alt": "Painting of Mazarin with a mustache, a red cap and red cardinal's clothes",
+  "notes": "Born Giulio Mazzarino in the Kingdom of Naples. High taxes under his government led to the Fronde (1648-1653), a series of revolts. His library in Paris is the oldest public library in France. French: [mazaʁɛ̃]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Cardinal_Mazarin_by_Pierre_Mignard_(Mus%C3%A9e_Cond%C3%A9)_(cropped).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RFZqPFp1YjI6Kw",
+      "description": "predecessor who discovered his talent and recommended him to the king",
+      "important": true
+    },
+    {
+      "target": "RSNnLWNXXzVgVA",
+      "description": "young king whom he educated in politics and who took over the government himself after his death",
+      "important": true
+    },
+    {
+      "target": "Y3p1bVdmUkZoLw",
+      "description": "king who made him a minister in the last months of his life",
+      "important": true
+    },
+    {
+      "target": "bD1AWyMhLW87JA",
+      "description": "war that he continued and brought to a successful end for France",
+      "important": true
+    },
+    {
+      "target": "bz1QajNgWXdPaw",
+      "description": "treaties whose French gains, such as rights in Alsace, he secured",
+      "important": true
+    }
+  ]
+}

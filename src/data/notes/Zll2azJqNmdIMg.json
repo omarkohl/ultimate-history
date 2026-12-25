@@ -1,0 +1,50 @@
+{
+  "type": "person",
+  "name": "Gottfried Wilhelm Leibniz",
+  "known_for": "German philosopher and mathematician who invented calculus independently and described binary arithmetic",
+  "date_start": "1 July 1646",
+  "date_end": "14 November 1716",
+  "picture": "uh_gottfried-wilhelm-leibniz.jpg",
+  "picture_alt": "Painting of Leibniz with a long dark wig and a brown cloak",
+  "notes": "He built a calculating machine that could do all four basic operations. His idea that we live in the best of all possible worlds was mocked by Voltaire in Candide. Born 21 June 1646 in the Old Style calendar. German: [ˈlaɪbnɪts]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Christoph_Bernhard_Francke_-_Bildnis_des_Philosophen_Leibniz_(ca._1695).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Culture",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "ZTZYQSlmbD40UA",
+      "description": "writer who made fun of his optimism with the figure of Doctor Pangloss",
+      "important": true
+    },
+    {
+      "target": "bDpFNjBfNGgodQ",
+      "description": "philosopher whose theory of knowledge he answered chapter by chapter in his New Essays",
+      "important": true
+    },
+    {
+      "target": "c0w7KFtnPXV-cQ",
+      "description": "rationalist whose philosophy he developed and criticized",
+      "important": true
+    },
+    {
+      "target": "cCNtbzpBe0ZzKg",
+      "description": "tsar whom he advised on science and law and to whom he suggested an academy",
+      "important": true
+    },
+    {
+      "target": "cCplLy1FeTBbeA",
+      "description": "movement that he prepared with his trust in reason",
+      "important": true
+    },
+    {
+      "target": "cTg_fHo7dihAeA",
+      "description": "rival in a bitter dispute about who had invented calculus first",
+      "important": true
+    }
+  ]
+}

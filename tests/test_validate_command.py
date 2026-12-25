@@ -4,20 +4,17 @@ from pathlib import Path
 import pytest
 
 import main
-from tests.factories import PERIOD, REGION, cloze, dataset, person, qa
-from uh.codec import encode
+from tests import factories
+from tests.factories import PERIOD, REGION, cloze, dataset, note_file, person, qa
 from uh.model import Dataset, Relation
 
 
 def make_repo(
     tmp_path: Path, media: tuple[str, ...] = (), ds: Dataset | None = None
 ) -> Path:
-    files = encode(ds or dataset(person("p1", "Test Person A"), qa("q1")))
-    data = tmp_path / "src" / "data"
-    data.mkdir(parents=True)
-    for name, content in files.items():
-        (data / name).write_bytes(content)
-    (tmp_path / "src" / "media").mkdir()
+    factories.make_repo(
+        tmp_path, ds or dataset(person("p1", "Test Person A"), qa("q1"))
+    )
     for name in media:
         (tmp_path / "src" / "media" / name).write_bytes(b"x")
     return tmp_path
@@ -55,9 +52,9 @@ def test_non_canonical_file_fails_then_auto_fix_rewrites_it(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     repo = make_repo(tmp_path)
-    qa_file = repo / "src" / "data" / "qa.csv"
+    qa_file = note_file(repo, "q1")
     canonical = qa_file.read_bytes()
-    qa_file.write_bytes(canonical.replace(b'"', b"", 2))
+    qa_file.write_bytes(canonical.replace(b"  ", b" "))
     assert run_validate(repo, monkeypatch) == 1
     assert run_validate(repo, monkeypatch, "--auto-fix") == 0
     assert qa_file.read_bytes() == canonical
@@ -66,24 +63,19 @@ def test_non_canonical_file_fails_then_auto_fix_rewrites_it(
 def test_auto_fix_renames_image_files(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    repo = make_repo(tmp_path, media=("old.png",))
-    person_file = repo / "src" / "data" / "person.csv"
-    person_file.write_bytes(
-        encode(dataset(person("p1", "Test Person A", picture="old.png"), qa("q1")))[
-            "person.csv"
-        ]
-    )
+    ds = dataset(person("p1", "Test Person A", picture="old.png"))
+    repo = make_repo(tmp_path, media=("old.png",), ds=ds)
     assert run_validate(repo, monkeypatch, "--auto-fix") == 0
     assert (repo / "src" / "media" / "uh_test-person-a.png").exists()
     assert not (repo / "src" / "media" / "old.png").exists()
-    assert b"uh_test-person-a.png" in person_file.read_bytes()
+    assert b"uh_test-person-a.png" in note_file(repo, "p1").read_bytes()
 
 
 def test_load_error_fails(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     repo = make_repo(tmp_path)
-    (repo / "src" / "data" / "qa.csv").unlink()
+    (repo / "src" / "data" / "tags.json").unlink()
     assert run_validate(repo, monkeypatch) == 1
     assert "missing_file" in capsys.readouterr().out
 

@@ -1,0 +1,53 @@
+{
+  "type": "event",
+  "name": "Execution of the Romanovs",
+  "summary": "Tsar Nicholas II and his family were executed by Bolsheviks at Yekaterinburg",
+  "date_start": "17 July 1918",
+  "picture": "uh_execution-of-the-romanovs.jpg",
+  "picture_alt": "Photograph of the basement room in which the family was shot, with the damaged wall",
+  "notes": "On July 17, 1918, Nicholas II, his wife Alexandra, their five children (Olga, Tatiana, Maria, Anastasia, and Alexei), and four servants were shot in the basement of the Ipatiev House in Yekaterinburg. The execution was ordered by the Ural Soviet amid fears that the advancing White Army might rescue them. Bodies were mutilated and hidden. The execution ended the Romanov dynasty. For decades, rumors persisted that some family members had escaped (especially Anastasia). In 1991, most remains were found and identified by DNA testing; the final two bodies (Alexei and Maria) were found in 2007. The Romanovs were canonized as martyrs by the Russian Orthodox Church in 2000.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Ipatyev_house_basement.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "K0VrU1syJn1MZQ",
+      "description": "the Bolshevik seizure of power placed the Romanovs under increasingly harsh Bolshevik control, culminating in their execution",
+      "important": true
+    },
+    {
+      "target": "MXpMd1t9fWYpNQ",
+      "description": "leading Bolshevik who was the planned prosecutor for a public trial of the tsar and later defended the execution in his diary",
+      "important": true
+    },
+    {
+      "target": "NzBnWWZsPGtdWA",
+      "description": "executed with her husband Nicholas II and their five children by Bolsheviks in the basement of Ipatiev House",
+      "important": true
+    },
+    {
+      "target": "SV5RIUQhNzdLSg",
+      "description": "tsar executed along with his wife Alexandra, five children, and four servants",
+      "important": true
+    },
+    {
+      "target": "TT03aS85W3k1Tw",
+      "description": "leader of the Bolshevik government; no written document proves that he ordered the execution",
+      "important": true
+    },
+    {
+      "target": "cXE0JDNWKHlEVA",
+      "description": "Nicholas II's overthrow in the revolution led to his family's imprisonment, setting the stage for their eventual execution",
+      "important": true
+    },
+    {
+      "target": "ez5VQF1DJitAaA",
+      "description": "occurred during the civil war when Bolsheviks feared the advancing White Army might rescue the imperial family and use them as a rallying symbol",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "type": "event",
+  "name": "Edict of Nantes",
+  "summary": "Royal order that gave the Protestants of France limited freedom of religion and equal civil rights",
+  "date_start": "April 1598",
+  "picture": "uh_edict-of-nantes.jpg",
+  "picture_alt": "The handwritten edict with its seal",
+  "notes": "The French Protestants are called Huguenots. The edict also gave them fortified towns for their safety. Sources give 13 or 30 April as the day.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Edit_de_nantes.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "RFZqPFp1YjI6Kw",
+      "description": "minister who took away the military rights of the Protestants after the siege of La Rochelle but left them their religious freedom",
+      "important": true
+    },
+    {
+      "target": "RSNnLWNXXzVgVA",
+      "description": "king who first limited and then cancelled it",
+      "important": true
+    },
+    {
+      "target": "TVpDfF5uMUJWcA",
+      "description": "decision of 1685 that ended it",
+      "important": true
+    },
+    {
+      "target": "ZF9aYSgvYlNkYA",
+      "description": "king who issued it, a former Protestant himself",
+      "important": true
+    }
+  ]
+}

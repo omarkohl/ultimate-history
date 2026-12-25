@@ -1,0 +1,27 @@
+{
+  "type": "qa",
+  "question": "How did the American Revolutionary War help to cause the French Revolution?",
+  "answer": "France paid for its support of the Americans with debts. The financial crisis forced Louis XVI to call the Estates-General in 1789.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Estates_General_of_1789\">Estates General of 1789</a>, <a href=\"https://en.wikipedia.org/wiki/France_in_the_American_Revolutionary_War\">France in the American Revolutionary War</a>",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Americas::North",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Economy",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "byR0SHg6MllzUQ",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "important": true
+    },
+    {
+      "target": "dzZ1cX1xJWV3UQ",
+      "important": true
+    }
+  ]
+}

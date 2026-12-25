@@ -1,0 +1,59 @@
+{
+  "type": "person",
+  "name": "Arthur Wellesley, 1st Duke of Wellington",
+  "known_for": "British field marshal and statesman; defeated Napoleon at Waterloo",
+  "date_start": "1 May 1769",
+  "date_end": "14 September 1852",
+  "picture": "uh_arthur-wellesley-1st-duke-of-wellington.jpg",
+  "notes": "Prominent military strategist and later a stabilizing political figure in post-Napoleonic Europe.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Arthur_Wellesley,_1st_Duke_of_Wellington#/media/File:Sir_Arthur_Wellesley,_1st_Duke_of_Wellington.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "conflict in which Wellington commanded British and allied forces and defeated Napoleon at Waterloo",
+      "important": true
+    },
+    {
+      "target": "UHlETl9USEkmZg",
+      "description": "decisive engagement in which Wellington, alongside Blücher, ended Napoleon’s rule",
+      "important": true
+    },
+    {
+      "target": "UXpmTSRhWW5QeA",
+      "description": "fellow British military hero whose naval victories complemented Wellington’s land campaigns",
+      "important": true
+    },
+    {
+      "target": "ZEVRejNlODx-TQ",
+      "description": "diplomatic settlement in which Wellington played a key role in shaping post-Napoleonic Europe",
+      "important": true
+    },
+    {
+      "target": "aSM_KklGXSM9eQ",
+      "description": "major theater where Wellington’s campaigns weakened Napoleon’s control over Europe",
+      "important": true
+    },
+    {
+      "target": "ajZ6UipjKlpxdw",
+      "description": "Prussian commander whose army reinforced Wellington at Waterloo and secured Napoleon's final defeat",
+      "important": true
+    },
+    {
+      "target": "ckElXXw-UGJEZw",
+      "description": "British foreign secretary who coordinated diplomacy alongside Wellington’s military efforts against Napoleon",
+      "important": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "principal adversary whom Wellington ultimately defeated at Waterloo",
+      "important": true
+    }
+  ]
+}

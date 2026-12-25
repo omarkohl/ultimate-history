@@ -1,0 +1,60 @@
+{
+  "type": "event",
+  "name": "Russian Civil War",
+  "summary": "War between the Bolshevik Red Army and anti-Bolshevik White forces; Red victory established Soviet rule",
+  "date_start": "7 November 1917",
+  "date_end": "25 October 1922",
+  "picture": "uh_russian-civil-war.jpg",
+  "picture_alt": "Soviet poster \"Beat the Whites with the Red Wedge\": a red triangle breaks into a white circle",
+  "notes": "Began in late 1917 following the October Revolution. The Red Army (Bolsheviks, led by Trotsky) fought the White Army (a loose coalition of monarchists, liberals, moderate socialists, and nationalists). Foreign powers (Britain, France, USA, Japan, and others) intervened on the White side, providing money, arms, and troops. The war was fought across the vast territory of the former Russian Empire. Both sides committed atrocities; famine and disease killed millions of civilians. Trotsky organized the Red Army into an effective fighting force. The Red victory was complete by 1922; the Soviet Union was formally established in December 1922. The war caused an estimated 7–12 million deaths (mostly civilians from famine and disease) and devastated the Russian economy.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Klinom_Krasnym_Bej_Belych.JPG\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "K0VrU1syJn1MZQ",
+      "description": "Bolshevik seizure of power that sparked the war",
+      "important": true
+    },
+    {
+      "target": "MXpMd1t9fWYpNQ",
+      "description": "founder and commander of the Red Army, which defeated the Whites and foreign intervention",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "emerged from Russia's withdrawal from WWI and the Bolshevik Revolution, with Allied powers intervening against the Reds",
+      "important": true
+    },
+    {
+      "target": "TT03aS85W3k1Tw",
+      "description": "leader of the Bolshevik government throughout the war",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "war in which the rivalry between Stalin and Trotsky began",
+      "important": true
+    },
+    {
+      "target": "XVg-XXpCPSUrUw",
+      "description": "Germany's defeat in WWI nullified the treaty, but the civil war prevented Russia from reclaiming all lost territories",
+      "important": true
+    },
+    {
+      "target": "ZCZGfDVkcWBrcg",
+      "description": "won by the Bolsheviks, who then united the Soviet republics in one state",
+      "important": true
+    },
+    {
+      "target": "eF17eE1iPl54ZQ",
+      "description": "execution carried out because the Bolsheviks feared that the advancing White Army might rescue the imperial family",
+      "important": true
+    }
+  ]
+}

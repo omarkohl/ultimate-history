@@ -1,0 +1,37 @@
+{
+  "type": "person",
+  "name": "Francisco de Paula Santander",
+  "known_for": "Colombian military and political leader; Bolívar's vice president; first constitutional president of New Granada.",
+  "date_start": "2 April 1792",
+  "date_end": "6 May 1840",
+  "picture": "uh_francisco-de-paula-santander.jpg",
+  "notes": "Known as 'The Man of Laws' for his emphasis on constitutional governance. Served as vice president of Gran Colombia (1819–1826) while Bolívar campaigned. Later became president of New Granada (1832–1837). His disagreements with Bolívar over centralism versus federalism contributed to Gran Colombia's dissolution. Spanish: [fɾanˈsisko ðe ˈpaula sanˈtandeɾ]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Francisco_de_Paula_Santander#/media/File:Santander_by_Acevedo_Bernal.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::South",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "SEtORmNhSFRpOQ",
+      "description": "constitutional assembly where Santander helped establish Gran Colombia's government structure",
+      "important": true
+    },
+    {
+      "target": "Zmt-YlJ-S0Mhbg",
+      "description": "fellow independence leader and ally in Bolívar's revolutionary campaigns",
+      "important": true
+    },
+    {
+      "target": "by9vVDdqbjJ3Vw",
+      "description": "revolutionary leader Santander served as vice president; their relationship deteriorated over constitutional conflicts",
+      "important": true
+    },
+    {
+      "target": "c3VbUVs9fkVAQw",
+      "description": "conflict in which Santander fought alongside Bolívar to liberate northern South America",
+      "important": true
+    }
+  ]
+}

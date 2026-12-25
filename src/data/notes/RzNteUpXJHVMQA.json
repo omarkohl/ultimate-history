@@ -1,0 +1,23 @@
+{
+  "type": "qa",
+  "question": "The Emancipation Proclamation (1863) and the Thirteenth Amendment (1865) were both against slavery. What is the difference?",
+  "answer": "The proclamation freed only the enslaved people in the rebel areas. The amendment abolished slavery in the whole country.",
+  "notes": "Slave states that had stayed in the Union, for example Kentucky, were not part of the proclamation.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Emancipation_Proclamation\">Emancipation Proclamation</a>, <a href=\"https://en.wikipedia.org/wiki/Thirteenth_Amendment_to_the_United_States_Constitution\">Thirteenth Amendment to the United States Constitution</a>",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "aThxW2BUJHlNOw",
+      "important": true
+    },
+    {
+      "target": "bFBRLTNtbDQkNw",
+      "important": true
+    }
+  ]
+}

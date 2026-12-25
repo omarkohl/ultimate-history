@@ -1,0 +1,46 @@
+{
+  "type": "person",
+  "name": "Gilbert du Motier, Marquis de Lafayette",
+  "known_for": "French aristocrat who fought for American independence and then for a constitutional monarchy in France",
+  "date_start": "6 September 1757",
+  "date_end": "20 May 1834",
+  "picture": "uh_gilbert-du-motier-marquis-de-lafayette.png",
+  "picture_alt": "Painting of the young Lafayette standing in a general's uniform with a white wig",
+  "notes": "He became a general of the American army at the age of 19. He proposed the first draft of the Declaration of the Rights of Man and of the Citizen in July 1789. In 1830 he again had a leading part in a revolution in Paris. French: [la fajɛt]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Gilbert_du_Motier_Marquis_de_Lafayette.PNG\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::North",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "YWowTntkI0ZucA",
+      "description": "event after which he received command of the National Guard; he sent the key of the prison to Washington",
+      "important": true
+    },
+    {
+      "target": "b0UyI1A0Q2VaSg",
+      "description": "commander whom he admired like a father; he named his son Georges Washington",
+      "important": true
+    },
+    {
+      "target": "byR0SHg6MllzUQ",
+      "description": "war for which he sailed to America at his own expense and in which he became a hero",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "revolution in which he commanded the National Guard of Paris until he had to flee in 1792",
+      "important": true
+    },
+    {
+      "target": "dzZ1cX1xJWV3UQ",
+      "description": "king whom he wanted to keep as a constitutional monarch",
+      "important": true
+    }
+  ]
+}

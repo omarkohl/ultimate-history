@@ -1,0 +1,36 @@
+{
+  "type": "event",
+  "name": "Edict of Milan",
+  "summary": "Agreement of two Roman emperors to permit Christianity and all other religions",
+  "date_start": "313",
+  "notes": "It also returned confiscated property to the Christians. It did not make Christianity the state religion. The other emperor was Licinius, who ruled in the East.",
+  "source_license": "Claude Opus 5.6",
+  "tags": [
+    "UH::Period::4th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "SUkmJkNld3JmPA",
+      "description": "emperor of the West who made the agreement",
+      "important": true
+    },
+    {
+      "target": "ZCloTVlpaTI9eQ",
+      "description": "ended the persecution that he had begun ten years before",
+      "important": true
+    },
+    {
+      "target": "ZkFfPlU3LUUwMw",
+      "description": "victory that made the agreement possible",
+      "important": true
+    },
+    {
+      "target": "d3NaeUIhRHBtPA",
+      "description": "allowed the Christians to meet openly and to discuss their differences",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "type": "event",
+  "name": "Crimean War",
+  "summary": "Conflict between the Russian Empire and an alliance of the Ottoman Empire, Britain, and France. Russia came out significantly weakened.",
+  "date_start": "October 1853",
+  "date_end": "1856",
+  "picture": "uh_crimean-war.jpg",
+  "picture_alt": "Print of French soldiers storming the Malakoff fortification at Sevastopol",
+  "notes": "One of the first modern wars, with railways, telegraphs, and war reporting.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:William_Simpson_-_Attack_on_the_Malakoff.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Rm5YPXB4MypiLg",
+      "description": "Commentated on the war as a journalist and critic of European diplomacy.",
+      "important": true
+    },
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "British monarch during the war, which involved major British deployment.",
+      "important": true
+    },
+    {
+      "target": "Tk5lYWx2XkNNfA",
+      "description": "Imperial rivalries evident in Crimea later extended into colonial competition.",
+      "important": true
+    },
+    {
+      "target": "Y2ktflBONnpuWQ",
+      "description": "later war for which Sardinia's participation in Crimea had won allies",
+      "important": true
+    },
+    {
+      "target": "ZEVRejNlODx-TQ",
+      "description": "Tested the balance-of-power system established at Vienna.",
+      "important": true
+    },
+    {
+      "target": "ZjFybTRILHFxbw",
+      "description": "prince consort who advised Victoria during the war and contributed to administrative military reforms"
+    },
+    {
+      "target": "a2ozKiEyN1BbTA",
+      "description": "Sardinian prime minister who joined the allies and used the peace congress in Paris in 1856 to raise the Italian question"
+    },
+    {
+      "target": "bE1YLUB7VThYSw",
+      "description": "reform prompted by the defeat, which had exposed Russia's backwardness",
+      "important": true
+    },
+    {
+      "target": "bn1dbUE-VjxvIQ",
+      "description": "Tsar who inherited the conflict and its consequences for Russian reform.",
+      "important": true
+    },
+    {
+      "target": "cC5pTD0jNlJoLw",
+      "description": "French emperor who used the war to reassert French influence in Europe",
+      "important": true
+    },
+    {
+      "target": "d01HKm4laDlUUw",
+      "description": "tsar whose empire's military and economic weaknesses the war exposed; he died before its conclusion",
+      "important": true
+    },
+    {
+      "target": "dFozZShzT3dJWg",
+      "description": "Piedmont’s role in the war raised its international standing.",
+      "important": true
+    }
+  ]
+}

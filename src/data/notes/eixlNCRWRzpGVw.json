@@ -1,0 +1,47 @@
+{
+  "type": "person",
+  "name": "Helmuth von Moltke the Elder",
+  "known_for": "Prussian field marshal; architect of German unification victories",
+  "date_start": "26 October 1800",
+  "date_end": "24 April 1891",
+  "picture": "uh_helmuth-von-moltke-the-elder.jpg",
+  "notes": "Introduced modern staff organization and rail-based mobilization. German: [ˈhɛlmuːt fɔn ˈmɔltkə]",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Helmuth_von_Moltke_the_Elder#/media/File:Portrait_of_Helmuth_von_Moltke_the_Elder_(by_Carl_Günther)_-_BNF_Gallica_(cropped).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RXRkKn1tLy4xJA",
+      "description": "major war where Moltke directed German forces to decisive triumph over France",
+      "important": true
+    },
+    {
+      "target": "YlpnWEh1cCRWdA",
+      "description": "unification for which Moltke's Prussian military campaigns were crucial",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "description": "political partner whose diplomacy and statecraft complemented Moltke’s military strategy",
+      "important": true
+    },
+    {
+      "target": "e291bnVaKE9FOA",
+      "description": "nephew who inherited the mantle of Chief of the General Staff but lacked his uncle's strategic brilliance, leading to failure at the Marne",
+      "important": true
+    },
+    {
+      "target": "eDIwfj5rUX1keA",
+      "description": "monarch under whom Moltke served as Chief of the General Staff during Prussia’s major wars",
+      "important": true
+    },
+    {
+      "target": "eko0JXwxS1JONA",
+      "description": "conflict in which Moltke’s operational planning secured rapid Prussian victory",
+      "important": true
+    }
+  ]
+}

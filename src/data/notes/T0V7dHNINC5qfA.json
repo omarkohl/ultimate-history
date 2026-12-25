@@ -1,0 +1,22 @@
+{
+  "type": "cloze",
+  "text": "The leadership trio of Italian unification included:<br><ul><li>{{c1::Cavour}}, {{c4::who handled diplomacy}}</li><li>{{c2::Garibaldi}}, {{c5::who led volunteer military campaigns}}</li><li>{{c3::Mazzini}}, {{c6::who promoted nationalist ideology}}</li></ul>",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe"
+  ],
+  "relations": [
+    {
+      "target": "a2ozKiEyN1BbTA",
+      "important": true
+    },
+    {
+      "target": "bkVsLUJPeDRLOA",
+      "important": true
+    },
+    {
+      "target": "dTIrMCxYLnhaXQ",
+      "important": true
+    }
+  ]
+}

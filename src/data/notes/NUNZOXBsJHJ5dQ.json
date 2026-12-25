@@ -1,0 +1,47 @@
+{
+  "type": "event",
+  "name": "Anglo-Russian Entente",
+  "summary": "Agreement between Britain and Russia settling colonial disputes and completing the Triple Entente with France",
+  "date_start": "31 August 1907",
+  "notes": "Signed August 31, 1907. Settled long-standing colonial rivalries over Persia (divided into spheres of influence), Afghanistan (recognized as British sphere), and Tibet (both to respect Chinese sovereignty). Combined with the Franco-Russian Alliance (1894) and the Entente Cordiale (1904), it completed the Triple Entente, aligning Britain, France, and Russia against the Triple Alliance of Germany, Austria-Hungary, and Italy. The agreement reflected shared concerns about German power.",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::Central",
+    "UH::Region::Asia::West",
+    "UH::Region::Europe::Eastern",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "KkRhK31oPX5NSQ",
+      "description": "completed the Triple Entente alignment that began with the Entente Cordiale between Britain and France",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "the Triple Entente alignment it completed helped determine the alliance structure when war broke out in 1914",
+      "important": true
+    },
+    {
+      "target": "SV5RIUQhNzdLSg",
+      "description": "signed by Russia under his reign, completing the diplomatic encirclement of Germany alongside France and Britain",
+      "important": true
+    },
+    {
+      "target": "dTZ4TX5KQHApNA",
+      "description": "earlier alliance that preceded and facilitated the entente, which completed the Triple Entente",
+      "important": true
+    },
+    {
+      "target": "dV44cyRVJExRfQ",
+      "description": "British king during whose reign the agreement was signed, completing his diplomatic efforts to align Britain with France and Russia",
+      "important": true
+    },
+    {
+      "target": "fUFePlg8fUhyTw",
+      "description": "crisis with Germany that can be seen as one reason for the agreement",
+      "important": true
+    }
+  ]
+}

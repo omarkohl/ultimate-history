@@ -1,0 +1,31 @@
+{
+  "type": "cloze",
+  "text": "The Edict of Nantes (1598) was issued by {{c1::Henry IV}} and revoked in 1685 by {{c2::Louis XIV}}.",
+  "notes": "Huguenots are French Protestants. Many of them left France after 1685.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Edict_of_Nantes\">Edict of Nantes</a>, <a href=\"https://en.wikipedia.org/wiki/Edict_of_Fontainebleau\">Edict of Fontainebleau</a>",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "R01jLkZGJT13Iw",
+      "important": true
+    },
+    {
+      "target": "RSNnLWNXXzVgVA",
+      "important": true
+    },
+    {
+      "target": "TVpDfF5uMUJWcA",
+      "important": true
+    },
+    {
+      "target": "ZF9aYSgvYlNkYA",
+      "important": true
+    }
+  ]
+}

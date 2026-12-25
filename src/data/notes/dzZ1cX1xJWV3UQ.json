@@ -1,0 +1,57 @@
+{
+  "type": "person",
+  "name": "Louis XVI",
+  "known_for": "Last King of France before the Revolution; executed by guillotine in 1793",
+  "date_start": "23 August 1754",
+  "date_end": "21 January 1793",
+  "picture": "uh_louis-xvi.jpg",
+  "notes": "An amateur locksmith with little interest in politics. His attempted flight to Varennes in 1791 destroyed public trust. Executed on January 21, 1793; his last words reportedly were \"I die innocent of all the crimes laid to my charge.\"",
+  "source_license": "Image: <a href=\"https://en.wikipedia.org/wiki/File:Antoine-François_Callet_-_Louis_XVI,_roi_de_France_et_de_Navarre_(1754-1793),_revêtu_du_grand_costume_royal_en_1779_-_Google_Art_Project.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "MCpueW81PWIxQA",
+      "description": "revolutionary who voted for Louis's execution",
+      "important": true
+    },
+    {
+      "target": "Nz10JjBxXS9GTA",
+      "description": "revolutionary who voted for Louis's execution",
+      "important": true
+    },
+    {
+      "target": "QCEmKGJ1KU0pQA",
+      "description": "executed months before it formally began",
+      "important": true
+    },
+    {
+      "target": "T2wrK2MhdXY_Og",
+      "description": "wife from the Austrian imperial family, whose unpopularity damaged the monarchy",
+      "important": true
+    },
+    {
+      "target": "Y0lMUCpVRioxXw",
+      "description": "general who tried to save the monarchy by means of a constitution",
+      "important": true
+    },
+    {
+      "target": "YWowTntkI0ZucA",
+      "description": "uprising in Paris three days after Louis had dismissed the minister Necker",
+      "important": true
+    },
+    {
+      "target": "byR0SHg6MllzUQ",
+      "description": "war that he supported to weaken Britain, at the price of a financial crisis",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "revolution that deposed him in 1792 and executed him in January 1793",
+      "important": true
+    }
+  ]
+}

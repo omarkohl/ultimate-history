@@ -1,0 +1,60 @@
+{
+  "type": "person",
+  "name": "Charles I of England",
+  "known_for": "King who believed in his divine right to rule, fought against his Parliament and was beheaded",
+  "date_start": "19 November 1600",
+  "date_end": "30 January 1649",
+  "picture": "uh_charles-i-of-england.jpg",
+  "picture_alt": "Full-length painting of Charles with long hair, a pointed beard and a long royal robe",
+  "notes": "From 1629 to 1640 he ruled without Parliament. In 1642 he entered the House of Commons with soldiers to arrest five members, but they had escaped. He was a great art collector and employed the painter Anthony van Dyck. Dates are in the Old Style calendar.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:King_Charles_I_after_original_by_van_Dyck.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Rn1CKm8pOXN4JQ",
+      "description": "younger son, who lost the throne in 1688 because of a similar conflict with Parliament",
+      "important": true
+    },
+    {
+      "target": "Z0VfRkhqJUouQg",
+      "description": "eldest surviving son, who got the throne back eleven years after his death",
+      "important": true
+    },
+    {
+      "target": "ZF9aYSgvYlNkYA",
+      "description": "father of his wife Henrietta Maria; she was a Catholic, which made people distrust the king",
+      "important": true
+    },
+    {
+      "target": "bXZmTHNnUmItSg",
+      "description": "opponent who won the war against him and signed his death warrant",
+      "important": true
+    },
+    {
+      "target": "cVZpbTZbTFowbA",
+      "description": "public death that he accepted with calm dignity",
+      "important": true
+    },
+    {
+      "target": "cVpVYjhjJng8eA",
+      "description": "earlier voyage that thousands of Puritans followed during his reign",
+      "important": true
+    },
+    {
+      "target": "ckQzTCRhLn5nUw",
+      "description": "war that he began when he raised his flag at Nottingham, and that he lost",
+      "important": true
+    },
+    {
+      "target": "ent1PTM_VkpCWA",
+      "description": "father who taught him that kings are responsible only to God",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "type": "event",
+  "name": "Treaty of Versailles",
+  "summary": "Peace treaty ending WWI that imposed harsh terms on Germany including war guilt, reparations, territorial losses, and military restrictions",
+  "date_start": "28 June 1919",
+  "picture": "uh_treaty-of-versailles.jpg",
+  "picture_alt": "Painting of the signing in the Hall of Mirrors at Versailles",
+  "notes": "Signed June 28, 1919, in the Hall of Mirrors at the Palace of Versailles—exactly five years after Franz Ferdinand's assassination. Key terms: Article 231 (the 'war guilt clause') made Germany solely responsible for the war; Germany lost 13% of its territory and 10% of its population (Alsace-Lorraine to France, West Prussia and Posen to Poland, all colonies); the Rhineland was demilitarized; the German army was limited to 100,000 men with no conscription, tanks, or air force; the navy was restricted to 15,000 men and no submarines; reparations were set in 1921 at 132 billion gold marks (£6.6 billion, equivalent to ~£284 billion in 2021); union with Austria (Anschluss) was prohibited; the League of Nations was established. Germans viewed the treaty as a 'Diktat' (dictated peace) and national humiliation. The treaty's harshness and the failure to enforce it consistently contributed to Hitler's rise and World War II. Foch reportedly said: 'This is not a peace. It is an armistice for twenty years'—WWI ended in 1918; WWII began in 1939.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:William_Orpen_-_The_Signing_of_Peace_in_the_Hall_of_Mirrors.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe",
+    "UH::Region::Global",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "ODw8S3hQJHh5cw",
+      "description": "major architect who insisted on German war guilt, massive reparations, and the return of Alsace-Lorraine",
+      "important": true
+    },
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "failed to secure a lasting peace"
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "formally ended the war with Germany, imposing harsh terms that shaped interwar Europe and contributed to future instability",
+      "important": true
+    },
+    {
+      "target": "RShgSmdBWTgqRQ",
+      "description": "prohibited the union that Germany carried out in 1938"
+    },
+    {
+      "target": "S2l0UGNLJE5RQw",
+      "description": "conference that produced the treaty",
+      "important": true
+    },
+    {
+      "target": "TitYWWRXeytdQg",
+      "description": "US president who advocated for the League of Nations, though the US Senate refused to ratify the treaty",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "treaty whose unpopularity in Germany Hitler used for his rise",
+      "important": true
+    },
+    {
+      "target": "cU1KOj5sbSgkMQ",
+      "description": "treaty whose western borders Germany confirmed voluntarily six years later",
+      "important": true
+    },
+    {
+      "target": "d2w-OW96XWdCRQ",
+      "description": "British negotiator who sought a middle ground between Wilson's idealism and Clemenceau's severity",
+      "important": true
+    },
+    {
+      "target": "dj4yMVl5LTRhaQ",
+      "description": "treaty that contained the Covenant; the League began its work when the treaty came into force",
+      "important": true
+    },
+    {
+      "target": "ejpEalt7MUs7dw",
+      "description": "treaty that burdened the young German democracy, whose politicians had to sign it",
+      "important": true
+    }
+  ]
+}

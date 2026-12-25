@@ -1,0 +1,29 @@
+{
+  "type": "cloze",
+  "text": "From the Roman Republic to the Empire:<ol><li>49 BCE: {{c1::Caesar}} crosses the Rubicon and starts a civil war</li><li>44 BCE: {{c2::Caesar is murdered}}</li><li>31 BCE: {{c3::Octavian}} defeats {{c4::Mark Antony and Cleopatra}} at Actium</li><li>27 BCE: the Senate gives Octavian the title {{c5::Augustus}}</li></ol>",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Crossing_the_Rubicon\">Crossing the Rubicon</a>, <a href=\"https://en.wikipedia.org/wiki/Battle_of_Actium\">Battle of Actium</a>, <a href=\"https://en.wikipedia.org/wiki/Augustus\">Augustus</a>",
+  "tags": [
+    "UH::Period::1st_Century_BCE",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "ZTg2PUhhSHE_eA",
+      "important": true
+    },
+    {
+      "target": "bSFeeD1OeDFNSA",
+      "important": true
+    },
+    {
+      "target": "c0VSWGFPZDt-cg",
+      "important": true
+    },
+    {
+      "target": "dkpObjgjZEZZYA",
+      "important": true
+    }
+  ]
+}

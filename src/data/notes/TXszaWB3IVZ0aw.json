@@ -1,0 +1,48 @@
+{
+  "type": "person",
+  "name": "Cleopatra",
+  "known_for": "Last queen of Ptolemaic Egypt, who tried to keep her country independent through alliances with powerful Romans",
+  "date_start": "c. 69 BCE",
+  "date_end": "August 30 BCE",
+  "picture": "uh_cleopatra.jpg",
+  "picture_alt": "Marble head of Cleopatra with a royal headband and her hair in a knot",
+  "notes": "Her family was of Macedonian Greek origin and had ruled Egypt since the time after Alexander the Great. She killed herself on 10 or 12 August 30 BCE; the story of the snake bite is not certain. Egypt then became a Roman province.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Kleopatra-VII.-Altes-Museum-Berlin1.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::1st_Century_BCE",
+    "UH::Region::Africa::North",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "TV5aZWl7P3Bkfg",
+      "description": "Roman ruler of the East, whose alliance with her ended in the defeat of both",
+      "important": true
+    },
+    {
+      "target": "ZTdKI3oxOT5xZg",
+      "description": "Roman whose support won her the throne against her brother",
+      "important": true
+    },
+    {
+      "target": "ZTg2PUhhSHE_eA",
+      "description": "battle that she left with her ships and that decided the fate of Egypt",
+      "important": true
+    },
+    {
+      "target": "c0VSWGFPZDt-cg",
+      "description": "victor who wanted to show her as a captive in Rome",
+      "important": true
+    },
+    {
+      "target": "dkB0WzNfdn5BRg",
+      "description": "queen whom he made one of his greatest female characters",
+      "important": true
+    },
+    {
+      "target": "dkpObjgjZEZZYA",
+      "description": "war during which the murder of Pompey in Egypt brought Caesar to Alexandria",
+      "important": true
+    }
+  ]
+}

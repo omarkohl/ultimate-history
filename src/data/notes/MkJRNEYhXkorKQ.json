@@ -1,0 +1,33 @@
+{
+  "type": "person",
+  "name": "Theobald von Bethmann Hollweg",
+  "known_for": "German Imperial Chancellor who issued the 'blank check' to Austria-Hungary and called Belgian neutrality a 'scrap of paper'",
+  "date_start": "29 November 1856",
+  "date_end": "1 January 1921",
+  "picture": "uh_theobald-von-bethmann-hollweg.jpg",
+  "notes": "Born November 29, 1856, into a successful commercial and agrarian family. Rose through the Prussian administration to become the youngest Landrat in Brandenburg (1886) and youngest Oberpräsident (1899). Appointed Chancellor by Wilhelm II in 1909 for his conciliatory political style. Initiated the July Crisis of 1914 with the 'blank check' to Austria-Hungary, assuring German support for action against Serbia. His description of Belgian neutrality as a 'scrap of paper' became notorious, especially in the United States. Opposed unrestricted submarine warfare but ultimately yielded to military pressure. Tried to secure US mediation in 1916, understanding that American entry would be decisive. Forced to resign on July 13, 1917, under pressure from Hindenburg and Ludendorff. Died of acute pneumonia on January 1, 1921, at his estate at Hohenfinow. German: [ˈteːobalt fɔn ˈbeːtman ˈhɔlveːk]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Theobald_von_Bethmann_Hollweg(cropped).jpg\">Wikipedia</a> (CC BY-SA 3.0)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "served as German Chancellor at the war's outbreak, issuing the 'blank check' to Austria-Hungary and later lamenting Belgium's violation as a 'scrap of paper'",
+      "important": true
+    },
+    {
+      "target": "bVNSaHRZXUdHZA",
+      "description": "emperor who appointed him Chancellor in 1909 and whose policies he implemented during the July Crisis",
+      "important": true
+    },
+    {
+      "target": "cShYN2daXUMoJg",
+      "description": "issued the 'blank check' assuring Germany's unconditional support for Austria-Hungary's action against Serbia, making war nearly inevitable",
+      "important": true
+    }
+  ]
+}

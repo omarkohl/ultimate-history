@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "Rani of Jhansi",
+  "known_for": "Queen of Jhansi; leading figure in Indian Rebellion of 1857; died in battle against British forces.",
+  "date_start": "c. 1828",
+  "date_end": "18 June 1858",
+  "picture": "uh_rani-of-jhansi.jpg",
+  "picture_alt": "Black-and-white portrait of the Rani of Jhansi holding a sword and riding crop, and wearing jewellery.",
+  "notes": "Born Manikarnika Tambe, also known as Rani Lakshmibai. Became regent of Jhansi for her minor adopted son after her husband's death in 1853. When the British refused to recognize the adoption and moved to annex Jhansi, she joined the 1857 rebellion. Led her troops in fierce defense of Jhansi and continued fighting after its fall. Died in battle at Gwalior in June 1858, becoming a symbol of Indian resistance and national heroism. Sources give 1827 to 1830, or 1835, as her year of birth, and some give 17 June 1858 as the date of her death.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Rani_of_Jhansi#/media/File:Rani_Lakshmibai.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Asia::South",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "British monarch whose forces Lakshmibai fought against during the rebellion",
+      "important": true
+    },
+    {
+      "target": "bWJqSG1PbGwoVA",
+      "description": "Mughal emperor proclaimed leader of the rebellion in which Lakshmibai was a key military commander",
+      "important": true
+    },
+    {
+      "target": "bjBPeG0vJlldUw",
+      "description": "uprising against British rule in which Lakshmibai led the defense of Jhansi and fought until her death in battle",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "period during which the rebellion challenged British control of India",
+      "important": true,
+      "one_way": true
+    }
+  ]
+}

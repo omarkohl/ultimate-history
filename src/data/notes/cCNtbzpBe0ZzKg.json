@@ -1,0 +1,40 @@
+{
+  "type": "person",
+  "name": "Peter the Great",
+  "known_for": "Tsar who modernized Russia after the model of western Europe and founded a new capital on the Baltic Sea",
+  "date_start": "9 June 1672",
+  "date_end": "8 February 1725",
+  "picture": "uh_peter-the-great.jpg",
+  "picture_alt": "Painting of Peter in armor with a blue sash and a small mustache, with a baton in his hand",
+  "notes": "He was about 2 meters tall. He put a tax on beards and took the title of emperor in 1721. His own son Alexei was sentenced to death for treason and died in prison. St. Petersburg was founded in 1703. Old Style dates: born 30 May 1672, died 28 January 1725.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Inconnu_d%27apr%C3%A8s_J.-M._Nattier,_Portrait_de_Pierre_Ier_(mus%C3%A9e_de_l%E2%80%99Ermitage).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "SEFRL11QX2kwJA",
+      "description": "later empress who saw herself as the one who completed his work and gave him the Bronze Horseman statue",
+      "important": true
+    },
+    {
+      "target": "ZCpnck04TW9OSQ",
+      "description": "war with which he won access to the Baltic Sea",
+      "important": true
+    },
+    {
+      "target": "Zll2azJqNmdIMg",
+      "description": "philosopher whom he met several times and paid as an adviser",
+      "important": true
+    },
+    {
+      "target": "aU84RmsuLi1pMg",
+      "description": "king who received him in the Netherlands and England on his journey to the West in 1697-1698",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "type": "person",
+  "name": "Thomas Henry Huxley",
+  "known_for": "Biologist and leading defender of Darwin’s theory. Nicknamed 'Darwin’s Bulldog' for his fierce advocacy of evolution.",
+  "date_start": "4 May 1825",
+  "date_end": "29 June 1895",
+  "picture": "uh_thomas-henry-huxley.jpg",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Thomas_Henry_Huxley#/media/File:Thomas_Henry_Huxley_by_Collier,_1885.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "R0orREI5OHUjKw",
+      "description": "scientific ally whose theory Huxley vigorously defended and popularized",
+      "important": true
+    },
+    {
+      "target": "SkNgNmFfMC9SXw",
+      "description": "voyage whose scientific results led to the ideas that Huxley defended",
+      "important": true
+    },
+    {
+      "target": "YjxmMD1TQFBAcA",
+      "description": "close friend and collaborator who joined Huxley in promoting evolutionary science",
+      "important": true
+    },
+    {
+      "target": "a0Zac1NCfTlVMQ",
+      "description": "fellow evolutionist whose work Huxley supported within the scientific community",
+      "important": true
+    },
+    {
+      "target": "bUE_OX41Z15gag",
+      "description": "book whose most vocal defender Huxley became",
+      "important": true
+    }
+  ]
+}

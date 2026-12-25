@@ -1,0 +1,33 @@
+{
+  "type": "event",
+  "name": "Sack of Rome by the Visigoths",
+  "summary": "Three days of plunder under King Alaric, the first capture of the city by a foreign enemy in about 800 years",
+  "date_start": "24 August 410",
+  "date_end": "27 August 410",
+  "picture": "uh_sack-of-rome-by-the-visigoths.jpg",
+  "picture_alt": "Painting of Visigoths pulling down the statue of an emperor",
+  "notes": "The capital of the Western Empire had already moved to Ravenna. Jerome wrote that the city which had taken the whole world was itself taken. The Gauls had captured Rome about 390 BCE.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Visigoths_sack_Rome.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::5th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RiNqTjk0QTY8cg",
+      "description": "carried out by the Goths, whom he had accepted as allies inside the empire",
+      "important": true
+    },
+    {
+      "target": "TUd1Nz45YzRAWA",
+      "description": "end of the western empire 66 years later",
+      "important": true
+    },
+    {
+      "target": "ektoeD0zZFhjXQ",
+      "description": "led to his book The City of God, a defense of Christianity against the charge that it had weakened Rome",
+      "important": true
+    }
+  ]
+}

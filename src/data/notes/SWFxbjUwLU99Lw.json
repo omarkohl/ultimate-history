@@ -1,0 +1,33 @@
+{
+  "type": "qa",
+  "question": "Who is known as the father of Italian unification?",
+  "answer": "Camillo Benso, Count of Cavour<br><br>Giuseppe Garibaldi, Giuseppe Mazzini and King Victor Emmanuel II are also possible answers. If you named one of them, decide yourself if you count it as correct.",
+  "notes": "The four are called the “Fathers of the Fatherland”. Cavour used diplomacy and alliances, Garibaldi led volunteer forces, Mazzini spread the national idea and Victor Emmanuel II became the first king of Italy.",
+  "source_license": "Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Expedition_of_the_Thousand\">Expedition of the Thousand</a>",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe"
+  ],
+  "relations": [
+    {
+      "target": "SSRMXVRMfnM8fA",
+      "important": true
+    },
+    {
+      "target": "a2ozKiEyN1BbTA",
+      "important": true
+    },
+    {
+      "target": "bkVsLUJPeDRLOA",
+      "important": true
+    },
+    {
+      "target": "dFozZShzT3dJWg",
+      "important": true
+    },
+    {
+      "target": "dTIrMCxYLnhaXQ",
+      "important": true
+    }
+  ]
+}

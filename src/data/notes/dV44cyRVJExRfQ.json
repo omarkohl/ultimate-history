@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "Edward VII",
+  "known_for": "King of the United Kingdom who cultivated the Entente Cordiale with France",
+  "date_start": "9 November 1841",
+  "date_end": "6 May 1910",
+  "picture": "uh_edward-vii.jpg",
+  "notes": "Born November 9, 1841, as Albert Edward, eldest son of Queen Victoria and Prince Albert. Waited 59 years to become king. Known for his charm, love of pleasure, and social skills. Became King Edward VII in 1901 on his mother's death. Made a triumphant visit to Paris in 1903, winning over initially hostile French crowds with his personal charm—a critical step toward the Entente Cordiale. The detailed negotiations were conducted by Lord Lansdowne and Théophile Delcassé, but Edward's influence and tireless efforts were essential. The Entente Cordiale, signed April 8, 1904, settled colonial disputes with France and laid the foundation for the Allied powers of WWI. Also cultivated good relations with Russia, contributing to the Triple Entente (1907). His reign saw a significant shift in British foreign policy from isolation to continental alliances. Died May 6, 1910.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:King-Edward-VII_(cropped)_(b).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "KSZzc2gwKTBeNg",
+      "description": "Wilhelm II's dismissal of Bismarck occurred while Edward was still Prince of Wales; Edward's subsequent reign would build the alliances Bismarck had worked to prevent",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "KkRhK31oPX5NSQ",
+      "description": "agreement whose diplomatic atmosphere Edward helped to create with state visits to Paris",
+      "important": true
+    },
+    {
+      "target": "NUNZOXBsJHJ5dQ",
+      "description": "agreement signed during his reign that completed his efforts to align Britain with France and Russia",
+      "important": true
+    },
+    {
+      "target": "bVNSaHRZXUdHZA",
+      "description": "uncle-nephew relationship (Edward was Wilhelm's mother's brother); Edward's diplomatic efforts to build the Entente Cordiale and Triple Entente countered German influence",
+      "important": true
+    }
+  ]
+}

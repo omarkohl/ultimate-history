@@ -1,0 +1,58 @@
+{
+  "type": "event",
+  "name": "Battle of Verdun",
+  "summary": "One of WWI's longest and bloodiest battles; symbol of French determination with rallying cry 'They shall not pass'",
+  "date_start": "21 February 1916",
+  "date_end": "18 December 1916",
+  "picture": "uh_battle-of-verdun.jpg",
+  "picture_alt": "Photograph of French soldiers leaving their trench to attack",
+  "notes": "Fought February 21–December 18, 1916, near Verdun, France. German Chief of Staff Erich von Falkenhayn intended to 'bleed France white' by attacking a position the French would defend at all costs. The battle became an apocalyptic struggle of attrition. Philippe Pétain organized the defense and maintained supply via the 'Voie Sacrée' (Sacred Way). General Robert Nivelle's rallying cry 'Ils ne passeront pas' ('They shall not pass') became legendary. Combined casualties exceeded 700,000 (approximately 377,000 French, 337,000 German). The battle ended essentially in a stalemate with minimal territorial changes but became a symbol of French determination and the war's senseless carnage.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Bataille_de_Verdun_1916.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "NFRlK3R1PjJOPg",
+      "description": "the German failure at the Marne in 1914 preceded Falkenhayn's strategy to break French will through the grinding attrition at Verdun",
+      "important": true
+    },
+    {
+      "target": "OS9nRGYlKTFDcg",
+      "description": "organizer of the French defense, who maintained morale and supply through the 10-month battle",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "longest battle of the war; Germany's attempt to 'bleed France white' failed but inflicted massive casualties on both sides",
+      "important": true
+    },
+    {
+      "target": "UExfSj4kVWBfdQ",
+      "description": "battle in which the young captain de Gaulle was captured in March 1916",
+      "important": true
+    },
+    {
+      "target": "UFtiOShGKkQqRQ",
+      "description": "as Quartermaster General alongside Hindenburg, opposed Falkenhayn's strategy of bleeding France at Verdun, contributing to the latter's dismissal",
+      "important": true
+    },
+    {
+      "target": "WzBnIX4oPkNDPQ",
+      "description": "as commander of French forces on the Somme in 1916, his offensive there helped relieve pressure on Verdun",
+      "important": true
+    },
+    {
+      "target": "a1QyNlVDXnlDJg",
+      "description": "offensive launched partly to relieve German pressure on Verdun; the two battles ran concurrently in 1916",
+      "important": true
+    },
+    {
+      "target": "c1ZPNjBxKkgxSg",
+      "description": "planned and ordered by German Chief of Staff as an attrition strategy to 'bleed France white,' though it cost Germany nearly equal casualties",
+      "important": true
+    }
+  ]
+}

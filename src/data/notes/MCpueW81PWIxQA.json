@@ -1,0 +1,47 @@
+{
+  "type": "person",
+  "name": "Georges Danton",
+  "known_for": "French revolutionary leader; first president of the Committee of Public Safety; executed during the Terror",
+  "date_start": "26 October 1759",
+  "date_end": "5 April 1794",
+  "picture": "uh_georges-danton.jpg",
+  "notes": "Known for his powerful oratory and physical presence. Famous quote: \"Boldness, more boldness, always boldness!\" Initially allied with Robespierre, he later advocated ending the Terror and was executed for \"moderation\" on April 5, 1794. French: [ʒɔʁʒ dɑ̃tɔ̃]",
+  "source_license": "Image: <a href=\"https://en.wikipedia.org/wiki/Georges_Danton#/media/File:Anonyme_-_Portrait_de_Georges_Danton_(1759-1794),_orateur_et_homme_politique_-_P712_-_musée_Carnavalet.jpg\">Wikipedia</a> (CC0)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "Nz10JjBxXS9GTA",
+      "description": "early ally who turned against Danton and had him arrested and executed in 1794",
+      "important": true
+    },
+    {
+      "target": "QCEmKGJ1KU0pQA",
+      "description": "period that he first supported and then wanted to end, for which he was executed as a moderate",
+      "important": true
+    },
+    {
+      "target": "RkhlXW9IJmdOJQ",
+      "description": "fellow revolutionary leader in the early radical phase",
+      "important": true
+    },
+    {
+      "target": "bFdiQ01qJktFQg",
+      "description": "coup less than four months after his execution, which had strengthened the opposition to Robespierre",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "revolution in whose first republican government he was a leading figure, as Minister of Justice in 1792",
+      "important": true
+    },
+    {
+      "target": "dzZ1cX1xJWV3UQ",
+      "description": "king for whose execution Danton voted in January 1793",
+      "important": true
+    }
+  ]
+}

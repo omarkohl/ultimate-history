@@ -1,0 +1,44 @@
+{
+  "type": "event",
+  "name": "First Moroccan Crisis",
+  "summary": "Crisis triggered by Kaiser Wilhelm II's Tangier visit that strengthened the Anglo-French Entente",
+  "date_start": "31 March 1905",
+  "date_end": "7 April 1906",
+  "picture": "uh_first-moroccan-crisis.jpg",
+  "picture_alt": "Photograph of the crowd at the visit of Wilhelm II to Tangier",
+  "notes": "On March 31, 1905, Kaiser Wilhelm II landed at Tangier and declared support for Moroccan independence, challenging French influence. Germany's real aim was to break the new Anglo-French Entente. The crisis backfired: the Algeciras Conference (1906) upheld French claims and diplomatically isolated Germany. The crisis strengthened rather than weakened Anglo-French ties and demonstrated the dangers of German provocations.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Guglielmo_II_a_Tangeri_(1905).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Africa::North",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "KkRhK31oPX5NSQ",
+      "description": "Anglo-French agreement that proved strong when Britain defended France in the crisis",
+      "important": true
+    },
+    {
+      "target": "NUNZOXBsJHJ5dQ",
+      "description": "agreement of the next year, for which the crisis can be seen as one reason",
+      "important": true
+    },
+    {
+      "target": "OSYwRU4qPnlAWQ",
+      "description": "second confrontation over Morocco, in which Wilhelm II did not want to back down again",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "war to which the crisis contributed by increasing the tensions between the Triple Alliance and the later Triple Entente",
+      "important": true
+    },
+    {
+      "target": "bVNSaHRZXUdHZA",
+      "description": "German emperor whose visit to Tangier on March 31, 1905 started the crisis",
+      "important": true
+    }
+  ]
+}

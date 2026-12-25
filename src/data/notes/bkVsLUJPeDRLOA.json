@@ -1,0 +1,42 @@
+{
+  "type": "person",
+  "name": "Giuseppe Mazzini",
+  "known_for": "Italian politician, journalist, and activist for the unification of Italy (Risorgimento) and spearhead of the Italian revolutionary movement.&nbsp;Influenced the Italian and European republican movements, the Constitution of Italy, and Europeanism, as well as politicians of a later period.",
+  "date_start": "22 June 1805",
+  "date_end": "10 March 1872",
+  "picture": "uh_giuseppe-mazzini.jpg",
+  "notes": "Italian: [dʒuˈzɛppe matˈtsiːni]",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Giuseppe_Mazzini#/media/File:Giuseppe_Mazzini.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RHR5WnE1VTlScQ",
+      "description": "continent-wide uprisings that aligned with Mazzini’s republican and nationalist aims",
+      "important": true
+    },
+    {
+      "target": "S3d4PUFMYDliJA",
+      "description": "cultural contemporary whose works became symbols of the nationalist movement Mazzini championed",
+      "important": true
+    },
+    {
+      "target": "dEg1KjthY2Zsbw",
+      "description": "kindred revolutionary with whom Mazzini shared republican and anti-absolutist ideals",
+      "important": true
+    },
+    {
+      "target": "dFozZShzT3dJWg",
+      "description": "nationalist movement in which Mazzini was a leading ideological force",
+      "important": true
+    },
+    {
+      "target": "dTIrMCxYLnhaXQ",
+      "description": "ally and fellow nationalist who collaborated with Mazzini in the struggle for Italian unification",
+      "important": true
+    }
+  ]
+}

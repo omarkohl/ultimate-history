@@ -1,0 +1,30 @@
+{
+  "type": "period",
+  "name": "Late Middle Ages",
+  "summary": "Last part of the Middle Ages: famine and the Black Death greatly reduced the population of Europe",
+  "date_start": "c. 1300",
+  "date_end": "c. 1500",
+  "picture": "uh_late-middle-ages.jpg",
+  "picture_alt": "Book painting of the Battle of Crécy with archers and knights",
+  "source_license": "https://en.wikipedia.org/wiki/Late_Middle_Ages<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Battle_of_crecy_froissart.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Europe"
+  ],
+  "relations": [
+    {
+      "target": "ZURrSkpXY0RlTA",
+      "description": "began in Italy during its last century",
+      "important": true
+    },
+    {
+      "target": "czJHblMrbH1UPA",
+      "description": "came before it, with a fast growth of the population and the first Crusades",
+      "important": true
+    },
+    {
+      "target": "dX5KWj8_fFMpTA",
+      "description": "came after it, with voyages of exploration and the Reformation",
+      "important": true
+    }
+  ]
+}

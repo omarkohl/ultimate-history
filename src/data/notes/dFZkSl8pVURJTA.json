@@ -1,0 +1,27 @@
+{
+  "type": "qa",
+  "question": "Why did defeat in the Crimean War lead to the emancipation of the serfs?",
+  "answer": "The defeat showed how backward Russia and its army of serfs were compared with Britain and France. Alexander II saw that reforms were necessary.",
+  "notes": "It was not the only reason: he also feared a revolt from below.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Emancipation_reform_of_1861\">Emancipation reform of 1861</a>, <a href=\"https://en.wikipedia.org/wiki/Crimean_War\">Crimean War</a>",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "bE1YLUB7VThYSw",
+      "important": true
+    },
+    {
+      "target": "bn1dbUE-VjxvIQ",
+      "important": true
+    },
+    {
+      "target": "eEMzam1zTjhrbA",
+      "important": true
+    }
+  ]
+}

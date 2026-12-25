@@ -1,0 +1,34 @@
+{
+  "type": "person",
+  "name": "José de San Martín",
+  "known_for": "South American revolutionary leader; liberated Argentina, Chile, and Peru from Spanish rule.",
+  "date_start": "25 February 1778",
+  "date_end": "17 August 1850",
+  "picture": "uh_josé-de-san-martín.jpg",
+  "picture_alt": "Portrait of José de San Martín, raising the flag of Argentina",
+  "notes": "Led Army of the Andes across the mountains to liberate Chile (1817–1818). Proclaimed Peruvian independence in 1821 and became 'Protector of Peru.' After the mysterious Guayaquil Conference with Bolívar (1822), he withdrew from public life and eventually went into self-imposed exile in Europe, where he died.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/José_de_San_Martín#/media/File:José_de_San_Martín_(retrato,_c.1828).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::South",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "US5GeTVnJlMyWQ",
+      "description": "campaign in which San Martín landed in Peru and declared its independence before ceding command to Bolívar",
+      "important": true
+    },
+    {
+      "target": "Zmt-YlJ-S0Mhbg",
+      "description": "Bolívar's general who completed the liberation campaigns San Martín initiated",
+      "important": true
+    },
+    {
+      "target": "by9vVDdqbjJ3Vw",
+      "description": "fellow liberator with whom San Martín met at Guayaquil to coordinate South American independence",
+      "important": true
+    }
+  ]
+}

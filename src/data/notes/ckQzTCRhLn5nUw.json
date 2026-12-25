@@ -1,0 +1,49 @@
+{
+  "type": "event",
+  "name": "English Civil War",
+  "summary": "Conflict between Royalists and Parliamentarians over royal power and religion, won by Parliament and its New Model Army",
+  "date_start": "22 August 1642",
+  "date_end": "3 September 1651",
+  "picture": "uh_english-civil-war.jpg",
+  "picture_alt": "Colored engraving of commanders on horseback at the Battle of Naseby",
+  "notes": "Part of the Wars of the Three Kingdoms, which also involved Scotland and Ireland.",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Battle_of_Naseby,_hand-coloured_copper_engraving.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Q2MsKF5dfE1KQw",
+      "description": "had led to the abolition of the monarchy, which now returned",
+      "important": true
+    },
+    {
+      "target": "RSxjfSY8Zkh9Og",
+      "description": "formed his theory, which he wrote in exile in France",
+      "important": true
+    },
+    {
+      "target": "aEBPTXg8RnN5Rw",
+      "description": "king whose conflict with Parliament led to the war",
+      "important": true
+    },
+    {
+      "target": "aWR-a1dFeEBeLQ",
+      "description": "earlier attack that had left a lasting fear of Catholic plots",
+      "important": true
+    },
+    {
+      "target": "bXZmTHNnUmItSg",
+      "description": "his cavalry and the New Model Army won the Parliamentary victory",
+      "important": true
+    },
+    {
+      "target": "cVZpbTZbTFowbA",
+      "description": "ended with the trial and beheading of the defeated king",
+      "important": true
+    }
+  ]
+}

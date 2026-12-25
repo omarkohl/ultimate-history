@@ -1,0 +1,48 @@
+{
+  "type": "person",
+  "name": "Robert Stewart, Viscount Castlereagh",
+  "known_for": "British Foreign Secretary; co-architect of the Congress of Vienna and post-Napoleonic European order",
+  "date_start": "18 June 1769",
+  "date_end": "12 August 1822",
+  "picture": "uh_robert-stewart-viscount-castlereagh.jpg",
+  "notes": "Chief diplomat during Britain's struggle against Napoleon; instrumental in forging the anti-French coalition and designing the post-war settlement that shaped 19th-century Europe.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Robert_Stewart,_Viscount_Castlereagh#/media/File:Castlereagh.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RGg9JWl3PT4qUg",
+      "description": "diplomatic system Castlereagh helped establish to maintain European stability",
+      "important": true
+    },
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "conflicts during which Castlereagh coordinated coalition strategy",
+      "important": true
+    },
+    {
+      "target": "TmEhO216Z1d8Lg",
+      "description": "ally in coalition diplomacy against Napoleon",
+      "important": true
+    },
+    {
+      "target": "ZEVRejNlODx-TQ",
+      "description": "diplomatic gathering where Castlereagh secured British interests and European balance of power",
+      "important": true
+    },
+    {
+      "target": "dFIxXzRZPnF6cg",
+      "description": "Austrian counterpart with whom Castlereagh shaped the post-Napoleonic settlement",
+      "important": true
+    },
+    {
+      "target": "eW9LY15JaEpWbg",
+      "description": "military leader whose campaigns Castlereagh supported through diplomacy",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "person",
+  "name": "Homo habilis",
+  "known_for": "Early Homo species; first hominin with significantly more advanced tool use",
+  "date_start": "c. 1,700,000 BCE",
+  "picture": "uh_homo-habilis.jpg",
+  "notes": "Found in northern Tanzania. Latin for 'dextrous man'. The skull was much closer to our own than Australopithecus or Paranthropus. This hominin would have enjoyed using its hands in a more sophisticated manner with fingers that could hold and manipulate objects such as stones and tools for cutting meat off the bone.",
+  "source_license": "An African History of Africa by Zeinab Badawi (Penguin Random House UK, 2025)<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:KNM_ER_1813_(H._habilis).png\">Wikipedia</a> (Creative Commons Attribution 4.0 International)",
+  "tags": [
+    "UH::Period::Prehistory",
+    "UH::Region::Africa::East",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "cSV1cHcpJCE5Rg",
+      "description": "later Homo erectus that survived while Homo habilis died out",
+      "important": true
+    },
+    {
+      "target": "d0g7e1ZhLDheTg",
+      "description": "contemporary Paranthropus species with different adaptations",
+      "important": true
+    }
+  ]
+}

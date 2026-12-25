@@ -1,0 +1,57 @@
+{
+  "type": "person",
+  "name": "Camillo Benso, Count of Cavour",
+  "known_for": "Piedmontese statesman; mastermind of Italian unification",
+  "date_start": "10 August 1810",
+  "date_end": "6 June 1861",
+  "picture": "uh_camillo-benso-count-of-cavour.jpg",
+  "notes": "Pragmatic liberal who combined diplomacy and opportunism to achieve unification; died shortly after seeing Italy united. Italian: [kaˈmillo ˈbɛnso kaˈvur]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Camillo_Benso,_Count_of_Cavour#/media/File:Camillo_Benso_Cavour_di_Ciseri.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "S3d4PUFMYDliJA",
+      "description": "composer whose election to the first Italian Parliament in 1861 Cavour insisted on",
+      "important": true
+    },
+    {
+      "target": "SSRMXVRMfnM8fA",
+      "description": "monarch Cavour served as prime minister and whose kingdom he expanded into unified Italy",
+      "important": true
+    },
+    {
+      "target": "Y2ktflBONnpuWQ",
+      "description": "conflict Cavour engineered through French alliance to drive Austria from northern Italy",
+      "important": true
+    },
+    {
+      "target": "ZzY2d1FjUzU4ZA",
+      "description": "Garibaldi's campaign, whose result Cavour used to achieve unification",
+      "important": true
+    },
+    {
+      "target": "cC5pTD0jNlJoLw",
+      "description": "French emperor whose alliance Cavour secured to defeat Austria",
+      "important": true
+    },
+    {
+      "target": "dFozZShzT3dJWg",
+      "description": "nationalist movement Cavour guided through diplomatic strategy and political maneuvering",
+      "important": true
+    },
+    {
+      "target": "dTIrMCxYLnhaXQ",
+      "description": "nationalist military leader whose conquests Cavour diplomatically incorporated into the Italian state",
+      "important": true
+    },
+    {
+      "target": "eEMzam1zTjhrbA",
+      "description": "war that Sardinia joined in 1855, which gave Cavour a place at the Congress of Paris to denounce Austrian interference in Italy",
+      "important": true
+    }
+  ]
+}

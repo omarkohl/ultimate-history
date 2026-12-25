@@ -1,0 +1,34 @@
+{
+  "type": "person",
+  "name": "Scipio Africanus",
+  "known_for": "Roman general who won the Second Punic War by an attack on Carthage itself",
+  "date_start": "c. 236 BCE",
+  "date_end": "c. 183 BCE",
+  "notes": "He received the name Africanus for his victory at Zama in 202 BCE. After political attacks in Rome he left the city, bitter about its lack of gratitude.",
+  "source_license": "Claude Opus 5.6",
+  "tags": [
+    "UH::Period::2nd_Century_BCE",
+    "UH::Period::3rd_Century_BCE",
+    "UH::Region::Africa::North",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "aDA_Lk01IXdjbg",
+      "description": "war won by his adoptive grandson, Scipio Aemilianus",
+      "important": true
+    },
+    {
+      "target": "dyRRLiR4cm5Qeg",
+      "description": "opponent whom he defeated at Zama and is said to have met before the battle",
+      "important": true
+    },
+    {
+      "target": "eXk-TT5gbi5pcw",
+      "description": "war that he ended with campaigns in Spain and Africa",
+      "important": true
+    }
+  ]
+}

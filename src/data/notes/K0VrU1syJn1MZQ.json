@@ -1,0 +1,75 @@
+{
+  "type": "event",
+  "name": "October Revolution",
+  "summary": "Bolshevik seizure of power in Russia that established the world's first communist state under Lenin",
+  "date_start": "7 November 1917",
+  "picture": "uh_october-revolution.jpg",
+  "picture_alt": "Photograph of soldiers and civilians in front of the Winter Palace after its capture",
+  "notes": "Occurred October 25–26, 1917 (November 7–8, New Style) in Petrograd. Lenin and the Bolsheviks had been preparing since September, when they gained a majority in the Petrograd Soviet (Trotsky became chairman). The Military Revolutionary Committee organized the seizure of key points. Red Guards and revolutionary soldiers and sailors took control of government buildings, the telegraph office, bridges, and train stations in a largely bloodless coup. The Winter Palace was stormed that night, and the Provisional Government ministers were arrested (Kerensky escaped). Power was transferred to the soviets with Lenin as chairman of the new government. The revolution led to the Russian Civil War (1917–1922), establishment of the Soviet Union, withdrawal from WWI via the Treaty of Brest-Litovsk, and decades of communist rule.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:After_the_capture_of_the_Winter_Palace_26_October_1917.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "KTl0OCRefSFQMQ",
+      "description": "overthrew his Provisional Government as his decision to continue WWI proved fatally unpopular",
+      "important": true
+    },
+    {
+      "target": "MXpMd1t9fWYpNQ",
+      "description": "chairman of the Petrograd Soviet who planned and executed the seizure of power",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "took Russia out of the war through the Treaty of Brest-Litovsk, freeing German forces to transfer west for the Spring Offensive",
+      "important": true
+    },
+    {
+      "target": "TT03aS85W3k1Tw",
+      "description": "leader of the Bolshevik seizure of power in Petrograd",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "revolution whose participants included the later dictator Stalin",
+      "important": true
+    },
+    {
+      "target": "XVg-XXpCPSUrUw",
+      "description": "Bolshevik need to consolidate power and end the war led Lenin to accept harsh German terms, surrendering vast territories",
+      "important": true
+    },
+    {
+      "target": "ZCZGfDVkcWBrcg",
+      "description": "led five years later to the creation of a union of Soviet republics"
+    },
+    {
+      "target": "a2R5fF0_MnBAKg",
+      "description": "revolution whose surviving leaders Stalin had executed twenty years later"
+    },
+    {
+      "target": "aUYmRnFoXjBBQA",
+      "description": "Bolsheviks applied lessons from 1905 about the power of soviets and armed insurrection",
+      "important": true
+    },
+    {
+      "target": "cXE0JDNWKHlEVA",
+      "description": "exploited the instability and dual power created by the February Revolution to seize control eight months later",
+      "important": true
+    },
+    {
+      "target": "eF17eE1iPl54ZQ",
+      "description": "execution that ended the increasingly harsh Bolshevik control over the imperial family"
+    },
+    {
+      "target": "ez5VQF1DJitAaA",
+      "description": "sparked the struggle between Bolshevik Red forces and anti-Bolshevik White forces backed by foreign intervention",
+      "important": true
+    }
+  ]
+}

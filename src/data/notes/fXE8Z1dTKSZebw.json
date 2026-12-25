@@ -1,0 +1,48 @@
+{
+  "type": "event",
+  "name": "Marcomannic Wars",
+  "summary": "Series of wars fought by Marcus Aurelius against Germanic tribes along the Danube frontier",
+  "date_start": "166",
+  "date_end": "180",
+  "picture": "uh_marcomannic-wars.jpg",
+  "picture_alt": "Relief of fighting soldiers on the Column of Marcus Aurelius",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Column_of_Marcus_Aurelius_-_detail4.jpg\">Wikimedia Commons</a> by Nico Kokkonen (<a href=\"https://creativecommons.org/licenses/by/3.0\">CC BY 3.0</a>)",
+  "tags": [
+    "UH::Period::2nd_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "K11MclVtIypsQw",
+      "description": "emperor who personally commanded the Roman forces and spent most of his later reign on campaign",
+      "important": true
+    },
+    {
+      "target": "OTRxVHFQXl4qfQ",
+      "description": "plague that weakened the Empire when the wars began",
+      "important": true
+    },
+    {
+      "target": "U09EITBXQEBAKg",
+      "description": "emperor who negotiated peace after the death of his father Marcus Aurelius in 180",
+      "important": true
+    },
+    {
+      "target": "ZVM-RChFJSMkSA",
+      "description": "co-emperor who went to the front at Aquileia with Marcus Aurelius in 168 and died on the way back",
+      "important": true
+    },
+    {
+      "target": "bWoxPUd5TXgyYA",
+      "description": "early example of the danger that Germanic alliances were for the empire",
+      "important": true
+    },
+    {
+      "target": "cERmVmctIW4sOw",
+      "description": "first signs of the invasions that the empire suffered in the third century",
+      "important": true
+    }
+  ]
+}

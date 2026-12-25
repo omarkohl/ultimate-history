@@ -1,0 +1,37 @@
+{
+  "type": "event",
+  "name": "Execution of Charles I",
+  "summary": "Parliament tried and publicly beheaded the English king, abolishing the monarchy and creating the Commonwealth",
+  "date_start": "30 January 1649",
+  "picture": "uh_execution-of-charles-i.jpg",
+  "picture_alt": "Print of the execution on a scaffold in front of the Banqueting House in London, with a large crowd",
+  "notes": "Carried out outside the Banqueting House in Whitehall on 30 January 1649. The Commonwealth was declared in May. The monarchy was restored in 1660.",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:The_execution_of_King_Charles_I_from_NPG.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "Q2MsKF5dfE1KQw",
+      "description": "began the time without a king that ended with the Restoration",
+      "important": true
+    },
+    {
+      "target": "aEBPTXg8RnN5Rw",
+      "description": "king who was executed for treason against his own people",
+      "important": true
+    },
+    {
+      "target": "bXZmTHNnUmItSg",
+      "description": "signed the king's death warrant and then dominated the new Commonwealth",
+      "important": true
+    },
+    {
+      "target": "ckQzTCRhLn5nUw",
+      "description": "followed Charles I's defeat in the English Civil War",
+      "important": true
+    }
+  ]
+}

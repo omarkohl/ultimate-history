@@ -1,0 +1,44 @@
+{
+  "type": "event",
+  "name": "The Holocaust",
+  "summary": "Genocide in which Nazi Germany and its helpers murdered about six million European Jews",
+  "date_start": "1941",
+  "date_end": "1945",
+  "picture": "uh_the-holocaust.jpg",
+  "picture_alt": "Photograph of Hungarian Jews on the ramp of Auschwitz-Birkenau, where the SS chose who was murdered at once",
+  "notes": "Two thirds of the Jews of Europe were murdered, by mass shootings and in extermination camps such as Auschwitz-Birkenau, Treblinka and Sobibor. The Wannsee Conference of 20 January 1942 coordinated the deportations. Some historians date the beginning to 1933. The Hebrew name is Shoah (\"catastrophe\"). The Nazis also murdered Roma, disabled people, Soviet prisoners of war and others.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Selection_on_the_ramp_at_Auschwitz-Birkenau,_1944_(Auschwitz_Album)_1b.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war under the cover of which the genocide took place",
+      "important": true
+    },
+    {
+      "target": "RWVSKktnanQ4JA",
+      "description": "invasion after which mobile killing units began the mass shootings of Jews",
+      "important": true
+    },
+    {
+      "target": "SXlkRT8_dmlKKg",
+      "description": "pogrom of 1938 that marked the change from discrimination to open violence",
+      "important": true
+    },
+    {
+      "target": "SkxjL3IoKCosYA",
+      "description": "beginning of the Nazi dictatorship, which excluded the Jews from public life from its first months",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "dictator whose antisemitism was the center of his ideology and who announced the destruction of the Jews in public",
+      "important": true
+    }
+  ]
+}

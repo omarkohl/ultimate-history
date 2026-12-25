@@ -1,0 +1,50 @@
+{
+  "type": "person",
+  "name": "James VI and I",
+  "known_for": "King of Scotland who also became king of England in 1603 and so united the two crowns",
+  "date_start": "19 June 1566",
+  "date_end": "27 March 1625",
+  "picture": "uh_james-vi-and-i.jpg",
+  "picture_alt": "Full-length painting of James in white clothes with a fur-lined golden cloak",
+  "notes": "He was the son of Mary, Queen of Scots, and followed the childless Elizabeth I in England. The English Bible translation of 1611, the King James Version, was made on his order. Dates are in the Old Style calendar.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:JamesIEngland.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "aEBPTXg8RnN5Rw",
+      "description": "son who took over his belief in the divine right of kings, but not his political skill",
+      "important": true
+    },
+    {
+      "target": "aWR-a1dFeEBeLQ",
+      "description": "attack that he survived because of an anonymous warning letter",
+      "important": true
+    },
+    {
+      "target": "bD1AWyMhLW87JA",
+      "description": "war that he tried to avoid, although his daughter was the queen of Bohemia for one winter",
+      "important": true
+    },
+    {
+      "target": "cVpVYjhjJng8eA",
+      "description": "emigration of Protestants who did not accept his Church of England",
+      "important": true
+    },
+    {
+      "target": "d184W14tVlQ6Mw",
+      "description": "emperor who drove his son-in-law, the \"Winter King\", out of Bohemia",
+      "important": true
+    },
+    {
+      "target": "dkB0WzNfdn5BRg",
+      "description": "playwright whose company he took under his protection in 1603",
+      "important": true
+    }
+  ]
+}

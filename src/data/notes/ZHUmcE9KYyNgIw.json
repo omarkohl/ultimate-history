@@ -1,0 +1,20 @@
+{
+  "type": "cloze",
+  "text": "Russia in 1917:<ul><li>February Revolution: the end of {{c1::the rule of the tsar}}</li><li>October Revolution: {{c2::the Bolsheviks}} overthrow {{c3::the Provisional Government}}</li></ul>",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/February_Revolution\">February Revolution</a>, <a href=\"https://en.wikipedia.org/wiki/October_Revolution\">October Revolution</a>",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "K0VrU1syJn1MZQ",
+      "important": true
+    },
+    {
+      "target": "cXE0JDNWKHlEVA",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "type": "person",
+  "name": "Nicholas I of Russia",
+  "known_for": "Tsar of Russia; autocratic ruler known for repression and militarism; reign ended with Crimean War defeat.",
+  "date_start": "6 July 1796",
+  "date_end": "2 March 1855",
+  "picture": "uh_nicholas-i-of-russia.jpg",
+  "notes": "Epitomized autocratic rule with the motto 'Orthodoxy, Autocracy, and Nationality.' Ruthlessly suppressed dissent and revolutionary movements both in Russia and abroad. Modernized the military but failed to address Russia's fundamental economic and social problems. Nicholas died during the Crimean War, at the Winter Palace in St. Petersburg. Old Style dates: born 25 June 1796, died 18 February 1855.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Nicholas_I_of_Russia#/media/File:Franz_Krüger_-_Portrait_of_Emperor_Nicholas_I_-_WGA12289.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RHR5WnE1VTlScQ",
+      "description": "wave of uprisings Nicholas helped suppress across Europe, earning him the title 'Gendarme of Europe'",
+      "important": true
+    },
+    {
+      "target": "TmEhO216Z1d8Lg",
+      "description": "brother whose death in 1825 led to a confused succession and the Decembrist revolt at the start of Nicholas's reign",
+      "important": true
+    },
+    {
+      "target": "ZEVRejNlODx-TQ",
+      "description": "diplomatic settlement Nicholas inherited and worked to preserve throughout his reign",
+      "important": true
+    },
+    {
+      "target": "bn1dbUE-VjxvIQ",
+      "description": "son and successor who reversed many of Nicholas's conservative policies",
+      "important": true
+    },
+    {
+      "target": "dFIxXzRZPnF6cg",
+      "description": "Austrian chancellor with whom Nicholas cooperated to suppress liberal movements",
+      "important": true
+    },
+    {
+      "target": "dy9YNmIpYzZGaA",
+      "description": "revolution that Nicholas helped Austria defeat with about 200,000 troops",
+      "important": true
+    },
+    {
+      "target": "eEMzam1zTjhrbA",
+      "description": "disastrous conflict that exposed Russia's military and economic weaknesses; Nicholas died before its conclusion",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "type": "person",
+  "name": "Charles Dickens",
+  "known_for": "Leading English novelist of the Victorian era",
+  "date_start": "7 February 1812",
+  "date_end": "9 June 1870",
+  "picture": "uh_charles-dickens.jpg",
+  "picture_alt": "Charles Dickens",
+  "notes": "Critiqued social inequality using vivid storytelling and memorable characters.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Charles_Dickens#/media/File:Dickens_Gurney_head.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Culture"
+  ],
+  "relations": [
+    {
+      "target": "SUpGWmI8ZmF7JQ",
+      "description": "philanthropist who partnered with Dickens on social reform projects",
+      "important": true
+    },
+    {
+      "target": "SXlTSH1zTnsxSA",
+      "description": "hallmark Victorian event Dickens reported on and commented upon in his journalism",
+      "important": true
+    },
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "monarch with whom Dickens interacted publicly, reflecting his prominence in Victorian culture",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "historical period whose social issues Dickens famously depicted and critiqued",
+      "important": true
+    },
+    {
+      "target": "d1hpWSh4dGNWVg",
+      "description": "transformative context that shaped the urban hardships central to Dickens’s novels",
+      "important": true
+    }
+  ]
+}

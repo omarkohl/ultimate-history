@@ -1,0 +1,37 @@
+{
+  "type": "event",
+  "name": "Battle of the Teutoburg Forest",
+  "summary": "Ambush in which Germanic tribes under Arminius destroyed three Roman legions",
+  "date_start": "9",
+  "picture": "uh_battle-of-the-teutoburg-forest.jpg",
+  "picture_alt": "Gravestone of the centurion Marcus Caelius, who fell in the battle",
+  "notes": "It happened in September of the year 9. The Roman commander Varus killed himself. The Romans never again used the numbers of the three lost legions (XVII, XVIII and XIX). The place was probably near Kalkriese in Lower Saxony. Arminius had served as an officer in the Roman army.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Epitaph_des_Marcus_Caelius.JPG\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::1st_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RnxOR2hHfSRTcw",
+      "description": "earlier conquest that had made the Rhine the border between Romans and Germanic tribes",
+      "important": true
+    },
+    {
+      "target": "ZFVacDlMTyRhaA",
+      "description": "general who secured the Rhine border after the defeat and as emperor gave up the conquest of Germania",
+      "important": true
+    },
+    {
+      "target": "c0VSWGFPZDt-cg",
+      "description": "emperor who, according to Suetonius, cried \"Quinctilius Varus, give me back my legions!\"",
+      "important": true
+    },
+    {
+      "target": "fXE8Z1dTKSZebw",
+      "description": "later wars with Germanic peoples, on the Danube",
+      "important": true
+    }
+  ]
+}

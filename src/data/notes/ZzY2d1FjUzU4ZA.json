@@ -1,0 +1,49 @@
+{
+  "type": "event",
+  "name": "Expedition of the Thousand",
+  "summary": "Garibaldi's volunteer force of about 1,000 \"redshirts\" conquered Sicily and southern Italy from Bourbon rule; crucial military campaign in Italian unification.",
+  "date_start": "5 May 1860",
+  "date_end": "26 October 1860",
+  "picture": "uh_expedition-of-the-thousand.jpg",
+  "picture_alt": "Painting of Garibaldi and his volunteers leaving the coast at Quarto",
+  "notes": "Departed Genoa May 5, landed Marsala May 11, 1860. Conquered Sicily in three months through battles at Calatafimi (May 15) and Palermo (June 6). Crossed to mainland August 20, entered Naples September 7. Garibaldi relinquished dictatorship to Victor Emmanuel October 26. Led to Kingdom of Italy proclamation March 1861.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Partenza_da_Quarto.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "SSRMXVRMfnM8fA",
+      "description": "King who received Garibaldi's conquests on October 26, 1860.",
+      "important": true
+    },
+    {
+      "target": "Y2ktflBONnpuWQ",
+      "description": "Earlier war that set the stage for Garibaldi's expedition.",
+      "important": true
+    },
+    {
+      "target": "a2ozKiEyN1BbTA",
+      "description": "Sardinian Prime Minister who worked with Garibaldi's achievement toward unification.",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "Contemporary period.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "dFozZShzT3dJWg",
+      "description": "This expedition was the decisive military campaign that made unification possible.",
+      "important": true
+    },
+    {
+      "target": "dTIrMCxYLnhaXQ",
+      "description": "Led the expedition and conquered the Kingdom of the Two Sicilies.",
+      "important": true
+    }
+  ]
+}

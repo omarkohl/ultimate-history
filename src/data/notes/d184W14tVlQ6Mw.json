@@ -1,0 +1,51 @@
+{
+  "type": "person",
+  "name": "Ferdinand II, Holy Roman Emperor",
+  "known_for": "Habsburg emperor whose effort to make his lands Catholic again set off the Thirty Years' War",
+  "date_start": "9 July 1578",
+  "date_end": "15 February 1637",
+  "picture": "uh_ferdinand-ii-holy-roman-emperor.jpg",
+  "picture_alt": "Painting of Ferdinand in decorated armor with a large ruff and a hand on a helmet",
+  "notes": "He was educated by the Jesuits. The Bohemians removed him as their king in 1619 but lost the Battle of White Mountain near Prague in 1620.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Portrait_of_Ferdinand_II,_Holy_Roman_Emperor_(Kunsthistorisches_Museum,_Wien).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QVlrTiglREohSg",
+      "description": "act of the Bohemian Protestants against his policy, which he had begun as their king",
+      "important": true
+    },
+    {
+      "target": "T2ZFaiRyaittOw",
+      "description": "Swedish king who landed in Germany in 1630 and destroyed his superior position",
+      "important": true
+    },
+    {
+      "target": "YioqISE9YGQ5Yw",
+      "description": "commander who saved him two times and whom he then declared a traitor",
+      "important": true
+    },
+    {
+      "target": "bD1AWyMhLW87JA",
+      "description": "war that he extended by the order to return church property to the Catholics in 1629",
+      "important": true
+    },
+    {
+      "target": "cTtkY0s9cSxLSw",
+      "description": "astronomer who had to leave Graz because of his Catholic policy but later stayed his imperial mathematician",
+      "important": true
+    },
+    {
+      "target": "ent1PTM_VkpCWA",
+      "description": "father-in-law of his rival for Bohemia, who tried to negotiate and did not fight",
+      "important": true
+    }
+  ]
+}

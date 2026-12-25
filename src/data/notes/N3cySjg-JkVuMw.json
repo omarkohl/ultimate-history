@@ -1,0 +1,39 @@
+{
+  "type": "event",
+  "name": "Bosnian Crisis",
+  "summary": "Crisis triggered by Austria-Hungary's annexation of Bosnia that humiliated Russia and Serbia, poisoning Balkan relations",
+  "date_start": "5 October 1908",
+  "date_end": "March 1909",
+  "picture": "uh_bosnian-crisis.jpg",
+  "picture_alt": "French magazine cover: Austria-Hungary and Bulgaria pull pieces of cloth away from the Ottoman sultan",
+  "notes": "On October 5, 1908, Austria-Hungary announced the annexation of Bosnia and Herzegovina, which it had administered since 1878. Serbia, with close ethnic ties to Bosnia's Serbs, was outraged and mobilized its army. Russia supported Serbia but was forced to back down when Germany issued an ultimatum in March 1909. The crisis was a major humiliation for Russia and Serbia, fueling pan-Slavic nationalism and resentment toward Austria-Hungary. It directly contributed to the tensions that would explode in 1914.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Le_Petit_Journal_Balkan_Crisis_(1908).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "war for which the crisis helped to lay the grounds by damaging the relations of Austria-Hungary with Serbia and Russia",
+      "important": true
+    },
+    {
+      "target": "an5zXlc2XWsyRA",
+      "description": "wars that followed three years later, after the annexation had frustrated Serbia in the north",
+      "important": true
+    },
+    {
+      "target": "c1NQQUZeSW08bQ",
+      "description": "emperor who approved and announced the annexation",
+      "important": true
+    },
+    {
+      "target": "cShYN2daXUMoJg",
+      "description": "created deep tensions and humiliation for Russia and Serbia that made them determined not to back down in 1914, directly contributing to the outbreak of war",
+      "important": true
+    }
+  ]
+}

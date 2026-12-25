@@ -1,0 +1,48 @@
+{
+  "type": "event",
+  "name": "Molotov–Ribbentrop Pact",
+  "summary": "Non-aggression treaty between Germany and the Soviet Union, with a secret protocol that divided Eastern Europe",
+  "date_start": "23 August 1939",
+  "picture": "uh_molotovribbentrop-pact.jpg",
+  "picture_alt": "Photograph of Stalin and Ribbentrop shaking hands",
+  "notes": "Named after the two foreign ministers who signed it in Moscow. The Soviet Union admitted only in 1989 that the secret protocol existed.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-H27337,_Moskau,_Stalin_und_Ribbentrop_im_Kreml.jpg\">Wikimedia Commons</a> by Helmut Laux, Bundesarchiv (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en\">CC BY-SA 3.0 de</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "opened the way for the war, which began nine days later",
+      "important": true
+    },
+    {
+      "target": "RWVSKktnanQ4JA",
+      "description": "broken by the German attack on 22 June 1941",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "dictator who gained time and territory in Eastern Europe",
+      "important": true
+    },
+    {
+      "target": "XVg-XXpCPSUrUw",
+      "description": "earlier treaty that had taken from Russia much of the land that Stalin now regained",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "dictator who wanted to attack Poland without a war on two fronts",
+      "important": true
+    },
+    {
+      "target": "eW9MX0gkb210Uw",
+      "description": "agreement that had increased Stalin's distrust of the Western powers",
+      "important": true
+    }
+  ]
+}

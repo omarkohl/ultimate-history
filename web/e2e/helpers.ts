@@ -1,13 +1,20 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type APIRequestContext, type Page } from "@playwright/test";
 
 export const PERIOD = "UH::Period::19th_Century";
 export const REGION = "UH::Region::Europe";
 
-export function dataFile(name: string): string {
-  const repo = process.env.E2E_REPO ?? "";
-  return readFileSync(join(repo, "src", "data", name), "utf8");
+/** The file of the note with this name, "" if there is none. */
+export function noteFile(name: string): string {
+  const notes = join(process.env.E2E_REPO ?? "", "src", "data", "notes");
+  const marker = `"name": ${JSON.stringify(name)}`;
+  return (
+    readdirSync(notes)
+      .filter((file) => file.endsWith(".json"))
+      .map((file) => readFileSync(join(notes, file), "utf8"))
+      .find((text) => text.includes(marker)) ?? ""
+  );
 }
 
 export interface Seeded {

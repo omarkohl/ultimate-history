@@ -1,0 +1,76 @@
+{
+  "type": "event",
+  "name": "Unification of Italy (Risorgimento)",
+  "summary": "Series of political and military efforts to unify the Italian peninsula.",
+  "date_start": "1848",
+  "date_end": "1871",
+  "picture": "uh_unification-of-italy-risorgimento.jpg",
+  "picture_alt": "Painting of armed citizens during the Five Days of Milan in 1848",
+  "notes": "Completed with Rome becoming the capital. Italian: Risorgimento [risordʒiˈmento] means \"resurgence\" or \"revival.\"",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Episodio_delle_cinque_giornate_(Baldassare_Verazzi).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RHR5WnE1VTlScQ",
+      "description": "Italian uprisings in 1848 were key stages of the Risorgimento.",
+      "important": true
+    },
+    {
+      "target": "S3d4PUFMYDliJA",
+      "description": "composer whose operas provided the soundtrack of the movement and shaped public sentiment"
+    },
+    {
+      "target": "SSRMXVRMfnM8fA",
+      "description": "monarch who brought the unification to completion"
+    },
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "British monarch whose government often backed Italian national aspirations.",
+      "important": true
+    },
+    {
+      "target": "Y2ktflBONnpuWQ",
+      "description": "war that was a key stage in the unification process",
+      "important": true
+    },
+    {
+      "target": "YlpnWEh1cCRWdA",
+      "description": "Both processes reflected 19th-century nationalist movements.",
+      "important": true
+    },
+    {
+      "target": "ZzY2d1FjUzU4ZA",
+      "description": "decisive military campaign that made unification possible",
+      "important": true
+    },
+    {
+      "target": "a2ozKiEyN1BbTA",
+      "description": "prime minister of Sardinia who led the unification through diplomacy and a French alliance",
+      "important": true
+    },
+    {
+      "target": "bkVsLUJPeDRLOA",
+      "description": "Prominent Italian nationalist whose ideas inspired the Risorgimento.",
+      "important": true
+    },
+    {
+      "target": "cC5pTD0jNlJoLw",
+      "description": "Supported and then constrained Italian unification efforts through diplomacy and war.",
+      "important": true
+    },
+    {
+      "target": "dTIrMCxYLnhaXQ",
+      "description": "commander whose volunteers conquered Sicily and southern Italy for the new kingdom",
+      "important": true
+    },
+    {
+      "target": "eEMzam1zTjhrbA",
+      "description": "Participation by Piedmont-Sardinia won allies useful for unification.",
+      "important": true
+    }
+  ]
+}

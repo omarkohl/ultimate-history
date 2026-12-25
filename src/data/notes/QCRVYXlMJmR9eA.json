@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "Mustafa Kemal Atatürk",
+  "known_for": "Turkish military leader and hero of Gallipoli who founded and became first president of the Republic of Turkey",
+  "date_start": "c. 1881",
+  "date_end": "10 November 1938",
+  "picture": "uh_mustafa-kemal-atatürk.jpg",
+  "notes": "Born c. 1881 in Salonika (now Thessaloniki, Greece), then part of the Ottoman Empire. Given the name 'Kemal' ('perfection') by a mathematics teacher. Distinguished himself at the Gallipoli Campaign (1915), becoming a national hero as the 'Saviour of Istanbul.' Promoted to colonel after a piece of shrapnel was stopped by the watch in his breast pocket. Led the Turkish War of Independence (1919–1923) against the partitioning of Anatolia. Proclaimed the Republic of Turkey on October 29, 1923, and became its first president. Implemented sweeping secularizing and westernizing reforms: abolished the sultanate and caliphate, introduced Latin alphabet, granted women equal rights, separated religion from state. The Turkish Parliament granted him the surname 'Atatürk' (Father of the Turks) in 1934. Died November 10, 1938, at Dolmabahçe Palace, Istanbul. Turkish: [mustaˈfa ceˈmal ataˈtyɾc]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Ataturk1930s.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::West",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "N3Vdakt7Kk9RSg",
+      "description": "emerged as a hero defending Ottoman positions at Anzac Cove and other crucial points, launching his military and political career",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "fought as an Ottoman officer at Gallipoli and other fronts, gaining military experience and reputation that enabled his later leadership",
+      "important": true
+    },
+    {
+      "target": "RWVkKT4oWzlEQQ",
+      "description": "treaty that gave his new state international recognition",
+      "important": true
+    },
+    {
+      "target": "a1FXJGtXK1R2MA",
+      "description": "war in which he led the national movement to victory and which made him the founder of modern Turkey",
+      "important": true
+    }
+  ]
+}

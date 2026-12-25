@@ -1,0 +1,51 @@
+{
+  "type": "event",
+  "name": "Assassination of Julius Caesar",
+  "summary": "Murder of a Roman dictator by a group of senators who wanted to save the Republic",
+  "date_start": "15 March 44 BCE",
+  "picture": "uh_assassination-of-julius-caesar.jpg",
+  "picture_alt": "Painting of senators with daggers around Julius Caesar",
+  "notes": "The day was the Ides of March. The leaders were Marcus Junius Brutus and Gaius Cassius Longinus. About 60 men took part, and the victim was stabbed 23 times. The meeting took place in a hall at the Theatre of Pompey.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Vincenzo_Camuccini_-_La_morte_di_Cesare_(cropped_3-2).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::1st_Century_BCE",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RkRXdyNxLVBScA",
+      "description": "murder at the foot of the statue of the rival whom Caesar had defeated",
+      "important": true
+    },
+    {
+      "target": "TV5aZWl7P3Bkfg",
+      "description": "murder after which Antony turned public opinion against the conspirators",
+      "important": true
+    },
+    {
+      "target": "ZTdKI3oxOT5xZg",
+      "description": "dictator who was killed because the senators feared that he wanted to be king",
+      "important": true
+    },
+    {
+      "target": "c0VSWGFPZDt-cg",
+      "description": "murder that brought the young heir Octavian into politics",
+      "important": true
+    },
+    {
+      "target": "d0J0QV1bOmE1Vg",
+      "description": "murder welcomed by the orator, who hoped for a return of the Republic",
+      "important": true
+    },
+    {
+      "target": "dkB0WzNfdn5BRg",
+      "description": "event that most people know in the form of his play"
+    },
+    {
+      "target": "dkpObjgjZEZZYA",
+      "description": "left Caesar without military rivals and led to the conspiracy",
+      "important": true
+    }
+  ]
+}

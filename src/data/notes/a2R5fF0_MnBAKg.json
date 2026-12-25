@@ -1,0 +1,44 @@
+{
+  "type": "event",
+  "name": "Great Purge",
+  "summary": "Campaign of mass arrests, show trials and executions in the Soviet Union",
+  "date_start": "1936",
+  "date_end": "1938",
+  "picture": "uh_great-purge.jpg",
+  "picture_alt": "Photograph of Stalin with Nikolai Yezhov, the head of the secret police, who was later executed and removed from the picture",
+  "notes": "About 700,000 people were executed in 1937 and 1938 according to Soviet records. The secret police (NKVD) carried it out, for most of the time under Nikolai Yezhov, who was later executed himself.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Nikolai_Yezhov_with_Stalin_and_Molotov_along_the_Volga%E2%80%93Don_Canal,_original.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::Central",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "K0VrU1syJn1MZQ",
+      "description": "revolution many of whose surviving leaders were now executed",
+      "important": true
+    },
+    {
+      "target": "MXpMd1t9fWYpNQ",
+      "description": "exiled rival with whom the accused at the show trials were said to have conspired",
+      "important": true
+    },
+    {
+      "target": "RWVSKktnanQ4JA",
+      "description": "weakened the Red Army only a few years before the German attack",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "dictator who ordered the campaign to remove all possible opponents",
+      "important": true
+    },
+    {
+      "target": "ZCZGfDVkcWBrcg",
+      "description": "state whose party, army and society the terror struck",
+      "important": true
+    }
+  ]
+}

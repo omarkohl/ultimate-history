@@ -1,0 +1,45 @@
+{
+  "type": "event",
+  "name": "Caesar's Civil War",
+  "summary": "War between Julius Caesar and the supporters of the Senate that destroyed the power of the Roman Republic",
+  "date_start": "49 BCE",
+  "date_end": "45 BCE",
+  "picture": "uh_caesars-civil-war.jpg",
+  "picture_alt": "Engraving of Pompey fleeing on horseback from the battlefield of Pharsalus",
+  "notes": "It began in January 49 BCE, when Caesar led a legion over the river Rubicon into Italy (\"the die is cast\"). He won the decisive battle at Pharsalus in Greece in 48 BCE and the last battle at Munda in Spain in 45 BCE.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Flight_of_Pompey_from_the_battlefield_of_Pharsalus_(Cassell%27s_Illustrated_Universal_History,_vol._3,_1882).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::1st_Century_BCE",
+    "UH::Region::Africa::North",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RkRXdyNxLVBScA",
+      "description": "general who led the armies of the Senate until his defeat at Pharsalus",
+      "important": true
+    },
+    {
+      "target": "RnxOR2hHfSRTcw",
+      "description": "gave Caesar the experienced legions with which he marched into Italy",
+      "important": true
+    },
+    {
+      "target": "TXszaWB3IVZ0aw",
+      "description": "war that brought Caesar to Egypt, where he decided her struggle for the throne",
+      "important": true
+    },
+    {
+      "target": "ZTdKI3oxOT5xZg",
+      "description": "commander who started the war by crossing the Rubicon and won it",
+      "important": true
+    },
+    {
+      "target": "bSFeeD1OeDFNSA",
+      "description": "murder one year after the end of the war",
+      "important": true
+    }
+  ]
+}

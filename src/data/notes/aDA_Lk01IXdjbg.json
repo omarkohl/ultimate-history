@@ -1,0 +1,33 @@
+{
+  "type": "event",
+  "name": "Third Punic War",
+  "summary": "War in which Rome destroyed the city of Carthage and enslaved its surviving people",
+  "date_start": "149 BCE",
+  "date_end": "146 BCE",
+  "picture": "uh_third-punic-war.jpg",
+  "picture_alt": "Painting of Roman soldiers with a catapult at the siege of Carthage",
+  "notes": "The senator Cato the Elder had demanded this destruction for years; he is said to have ended every speech with it. The story that the Romans put salt on the ground is a modern invention. The area became the Roman province of Africa.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Catapulta_by_Edward_Poynter.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::2nd_Century_BCE",
+    "UH::Region::Africa::North",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "UHBiPk49MEh4KA",
+      "description": "commanded at the end by Scipio Aemilianus, the adoptive grandson of the victor of Zama",
+      "important": true
+    },
+    {
+      "target": "dyRRLiR4cm5Qeg",
+      "description": "the fear that his campaigns had left in Rome was one reason for the destruction of Carthage",
+      "important": true
+    },
+    {
+      "target": "eXk-TT5gbi5pcw",
+      "description": "earlier war that had left Carthage without a fleet and without allies",
+      "important": true
+    }
+  ]
+}

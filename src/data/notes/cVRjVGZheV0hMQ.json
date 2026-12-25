@@ -1,0 +1,50 @@
+{
+  "type": "event",
+  "name": "Seven Years' War",
+  "summary": "Worldwide war between two European alliances that made Britain the leading colonial power and Prussia a great power",
+  "date_start": "1756",
+  "date_end": "15 February 1763",
+  "picture": "uh_seven-years-war.jpg",
+  "picture_alt": "Painting of the death of General Wolfe at Quebec",
+  "notes": "Britain and Prussia fought against France, Austria, Russia and others in Europe, North America and India. The North American part, the French and Indian War, had begun in 1754. In the peace treaties of 1763 France lost Canada, and Prussia kept Silesia.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:The_Death_of_General_Wolfe_B.West,1770.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Americas::North",
+    "UH::Region::Europe::Central",
+    "UH::Region::Global",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RHVmY3hdIXwlOw",
+      "description": "earlier war that had begun the rise of Britain as a sea and colonial power",
+      "important": true
+    },
+    {
+      "target": "Ri87UXFQLklxXw",
+      "description": "king of Prussia who fought against three great powers at the same time",
+      "important": true
+    },
+    {
+      "target": "S2hzN1IpLzxOJA",
+      "description": "ruler whose wish to win back Silesia was one of its causes",
+      "important": true
+    },
+    {
+      "target": "SEFRL11QX2kwJA",
+      "description": "war against Prussia that Russia did not resume after her coup",
+      "important": true
+    },
+    {
+      "target": "b0UyI1A0Q2VaSg",
+      "description": "war whose first shots in North America were fired in 1754 by troops under the young Washington",
+      "important": true
+    },
+    {
+      "target": "byR0SHg6MllzUQ",
+      "description": "led to the British taxes that made the American colonists rebel",
+      "important": true
+    }
+  ]
+}

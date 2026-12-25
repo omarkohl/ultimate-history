@@ -1,0 +1,21 @@
+{
+  "type": "qa",
+  "question": "Why was the February Revolution in March and the October Revolution in November?",
+  "answer": "Russia still used the Julian calendar, which was 13 days behind the Gregorian calendar.",
+  "notes": "Russia changed to the Gregorian calendar in 1918.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Old_Style_and_New_Style_dates\">Old Style and New Style dates</a>",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Eastern"
+  ],
+  "relations": [
+    {
+      "target": "K0VrU1syJn1MZQ",
+      "important": true
+    },
+    {
+      "target": "cXE0JDNWKHlEVA",
+      "important": true
+    }
+  ]
+}

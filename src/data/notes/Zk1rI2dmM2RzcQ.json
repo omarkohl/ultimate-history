@@ -1,0 +1,49 @@
+{
+  "type": "event",
+  "name": "Great Depression",
+  "summary": "Worldwide economic crisis that began with the Wall Street Crash and caused mass unemployment",
+  "date_start": "1929",
+  "date_end": "1939",
+  "picture": "uh_great-depression.jpg",
+  "picture_alt": "Photograph of unemployed men standing in line in front of a soup kitchen in Chicago",
+  "notes": "The New York stock market crashed in October 1929; the worst days were Black Thursday (24 October) and Black Tuesday (29 October). Unemployment reached about 25% in the United States and about 30% in Germany.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Unemployed_men_queued_outside_a_depression_soup_kitchen_opened_in_Chicago_by_Al_Capone,_02-1931_-_NARA_-_541927.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Global",
+    "UH::Theme::Economy",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "ended in many countries only with the rearmament for the war",
+      "important": true
+    },
+    {
+      "target": "SkxjL3IoKCosYA",
+      "description": "rise of the Nazis to power, for which the crisis had prepared the ground",
+      "important": true
+    },
+    {
+      "target": "ZWkmclJIaS55ag",
+      "description": "American answer to the crisis",
+      "important": true
+    },
+    {
+      "target": "cn4hNzRhRCxUeQ",
+      "description": "conquest that Japanese officers saw as a way out of the economic crisis at home",
+      "important": true
+    },
+    {
+      "target": "djVdTkxmWUBtJg",
+      "description": "president who was elected in 1932 because of the crisis and fought it with public programs",
+      "important": true
+    },
+    {
+      "target": "ejpEalt7MUs7dw",
+      "description": "German democracy that lost its stability through mass unemployment",
+      "important": true
+    }
+  ]
+}

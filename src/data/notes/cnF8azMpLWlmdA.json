@@ -1,0 +1,63 @@
+{
+  "type": "event",
+  "name": "Austro-Hungarian Compromise",
+  "summary": "Agreement establishing the Dual Monarchy of Austria-Hungary, granting Hungary full internal autonomy while maintaining single state for war and foreign affairs.",
+  "date_start": "1867",
+  "picture": "uh_austro-hungarian-compromise.jpg",
+  "picture_alt": "Painting of the coronation of Franz Joseph as king of Hungary in Buda in 1867",
+  "notes": "Concluded February 8, 1867. Created dual monarchy where Austria and Hungary were equal partners under one monarch. Hungary gained full internal autonomy with responsible ministry. Franz Joseph crowned King of Hungary June 8, 1867. According to Franz Joseph: \"There were three of us who made the agreement: Deák, Andrássy and myself.\"",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Ferenc_J%C3%B3zsef_koron%C3%A1z%C3%A1sa_Bud%C3%A1n.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QUdjMityRy9GNQ",
+      "description": "empress who became Queen of Hungary through the settlement, a role she embraced",
+      "important": true
+    },
+    {
+      "target": "RzJzKXZ3Onw8Tw",
+      "description": "Hungarian political leader who helped negotiate and became first Prime Minister of Hungary under the Dual Monarchy.",
+      "important": true
+    },
+    {
+      "target": "YihRV1N9MEwtPw",
+      "description": "killing of the heir to the dual monarchy that the compromise had established",
+      "important": true
+    },
+    {
+      "target": "ZUdPXmFDUCkoeQ",
+      "description": "heir to the throne who planned to reform the arrangement if he became emperor",
+      "important": true
+    },
+    {
+      "target": "bDhSfTNrZDpkbA",
+      "description": "Hungarian statesman who negotiated the compromise.",
+      "important": true
+    },
+    {
+      "target": "c1NQQUZeSW08bQ",
+      "description": "Emperor who agreed to the compromise and was crowned King of Hungary on June 8, 1867.",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "Contemporary period.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "dy9YNmIpYzZGaA",
+      "description": "The compromise ended absolutist rule imposed after this failed revolution.",
+      "important": true
+    },
+    {
+      "target": "eko0JXwxS1JONA",
+      "description": "Austria's defeat weakened its position and made compromise with Hungary necessary.",
+      "important": true
+    }
+  ]
+}

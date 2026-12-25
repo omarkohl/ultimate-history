@@ -1,0 +1,32 @@
+{
+  "type": "person",
+  "name": "Gavrilo Princip",
+  "known_for": "Bosnian Serb nationalist who assassinated Archduke Franz Ferdinand, triggering WWI",
+  "date_start": "25 July 1894",
+  "date_end": "28 April 1918",
+  "picture": "uh_gavrilo-princip.jpg",
+  "notes": "Born July 25, 1894, in western Bosnia to a poor Serb family. One of nine children, six of whom died in infancy. Suffered from tuberculosis from an early age. Joined Young Bosnia in 1911, a secret society aiming to free Bosnia from Austrian rule and unify the South Slavs. Recruited by the Black Hand, a Serbian nationalist organization led by Dragutin Dimitrijević. On June 28, 1914, in Sarajevo, he assassinated Archduke Franz Ferdinand and his wife Sophie after a series of failed attempts by other conspirators. When the Archduke's driver made a wrong turn and stopped to reverse, Princip seized the opportunity and fired at point-blank range. Too young for the death penalty under Austro-Hungarian law (under 20), he was sentenced to 20 years in prison. Died April 28, 1918, of tuberculosis worsened by harsh prison conditions; weighed only 40 kg (88 lb) at death, and his right arm had been amputated. His legacy is contested: a hero to many Serbs, a terrorist to many Bosniaks and Croats. Serbo-Croatian: [ɡǎʋrilo prǐntsip]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Gavrilo_Princip,_cell,_headshot,_bw_(cropped).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "his assassination of Archduke Franz Ferdinand triggered the July Crisis that led to the outbreak of World War I within one month",
+      "important": true
+    },
+    {
+      "target": "YihRV1N9MEwtPw",
+      "description": "assassinated the Archduke and his wife Sophie in Sarajevo on June 28, 1914, firing at point-blank range when their driver made a wrong turn",
+      "important": true
+    },
+    {
+      "target": "cShYN2daXUMoJg",
+      "description": "assassinated Archduke Franz Ferdinand on June 28, 1914, triggering the diplomatic crisis that led to WWI within one month",
+      "important": true
+    }
+  ]
+}

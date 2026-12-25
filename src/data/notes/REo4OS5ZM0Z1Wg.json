@@ -1,0 +1,54 @@
+{
+  "type": "person",
+  "name": "Harry S. Truman",
+  "known_for": "US President who decided to use the atomic bomb and led his country into the Cold War",
+  "date_start": "8 May 1884",
+  "date_end": "26 December 1972",
+  "picture": "uh_harry-s-truman.jpg",
+  "picture_alt": "Color photograph of Truman with glasses, in a dark suit",
+  "notes": "Vice president for only 82 days before he became president in April 1945. The S is not an abbreviation of a name. The Truman Doctrine, the Marshall Plan and NATO date from his time in office.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:TRUMAN_58-766-06_(cropped).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war that he led to its end after only four months in office",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "war in which he served as an artillery captain in France",
+      "important": true
+    },
+    {
+      "target": "SmN2USVbLDF5Ng",
+      "description": "successor as president, whom he had once encouraged to go into politics",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "former ally with whom he met at Potsdam and who became his opponent in the Cold War",
+      "important": true
+    },
+    {
+      "target": "ZW80eyVtb3wtTA",
+      "description": "decision that is the most debated of his presidency",
+      "important": true
+    },
+    {
+      "target": "ZWkmclJIaS55ag",
+      "description": "reform program that he supported as a senator and wanted to continue with his Fair Deal",
+      "important": true
+    },
+    {
+      "target": "djVdTkxmWUBtJg",
+      "description": "president who died and left him the office in the last months of the war",
+      "important": true
+    }
+  ]
+}

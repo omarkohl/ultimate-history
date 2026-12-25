@@ -1,0 +1,129 @@
+{
+  "type": "person",
+  "name": "Adolf Hitler",
+  "known_for": "Nazi dictator of Germany who started World War II in Europe and was responsible for the Holocaust",
+  "date_start": "20 April 1889",
+  "date_end": "30 April 1945",
+  "picture": "uh_adolf-hitler.jpg",
+  "picture_alt": "Black-and-white photograph of Hitler in a double-breasted uniform jacket, with a small mustache",
+  "notes": "Born in Braunau am Inn in Austria-Hungary; he became a German citizen only in 1932. In prison in 1924 he wrote the first part of Mein Kampf. He killed himself in his bunker in Berlin. German: [ˈaːdɔlf ˈhɪtlɐ]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Hitler_portrait_crop_(cropped)(2).jpg\">Wikimedia Commons</a> by Heinrich Hoffmann, Bundesarchiv (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en\">CC BY-SA 3.0 de</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "I3NUckJ6KEpbVw",
+      "description": "president who appointed him Chancellor in 1933; after Hindenburg's death he took over the powers of the president too",
+      "important": true
+    },
+    {
+      "target": "MHpKTjYmKHoldg",
+      "description": "treaty that he condemned in his speeches and broke step by step after 1933"
+    },
+    {
+      "target": "Q098LzBpLihQeg",
+      "description": "victory that made him master of western Europe"
+    },
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war that he started and that ended in Europe a few days after his suicide",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "war in which he served as a soldier in a Bavarian regiment; the defeat shaped his politics"
+    },
+    {
+      "target": "R1deN1VWTCtLRg",
+      "description": "dictator whose promises he trusted in 1938",
+      "important": true
+    },
+    {
+      "target": "RShgSmdBWTgqRQ",
+      "description": "annexation of his native country"
+    },
+    {
+      "target": "RWVSKktnanQ4JA",
+      "description": "invasion that he regarded as his most important war aim and that led to his defeat",
+      "important": true
+    },
+    {
+      "target": "SClySGE5fSVNZQ",
+      "description": "genocide for which he was the main person responsible",
+      "important": true
+    },
+    {
+      "target": "SXlkRT8_dmlKKg",
+      "description": "pogrom that he approved and that made the persecution of the Jews openly violent"
+    },
+    {
+      "target": "SkxjL3IoKCosYA",
+      "description": "appointment that he turned into a dictatorship within months",
+      "important": true
+    },
+    {
+      "target": "TTg7NE5VdFBbaA",
+      "description": "air campaign that he failed to win, so that he had to postpone the invasion of Britain"
+    },
+    {
+      "target": "Tj54c1kxPSF3QA",
+      "description": "Fascist dictator who was first his model and then his closest ally in Europe",
+      "important": true
+    },
+    {
+      "target": "UFtiOShGKkQqRQ",
+      "description": "World War I general who was his ally in the coup attempt of 1923"
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "partner in the pact of 1939 and, from 1941, the enemy who defeated him",
+      "important": true
+    },
+    {
+      "target": "UXk2XjprSEg4Pg",
+      "description": "failed coup after which he decided to take power by legal means",
+      "important": true
+    },
+    {
+      "target": "YzIjO2VIWkY6Wg",
+      "description": "battle in which he sacrificed an army because he prohibited a retreat"
+    },
+    {
+      "target": "a25fbE4ubV1-Sg",
+      "description": "opponent who refused every peace offer in 1940",
+      "important": true
+    },
+    {
+      "target": "azlIM2ZVJENPOw",
+      "description": "attack after which he declared war on the United States"
+    },
+    {
+      "target": "bTZbYElsbjN4Pg",
+      "description": "treaty that freed him to attack Poland; he broke it less than two years later"
+    },
+    {
+      "target": "biVtSjN0SSpmQA",
+      "description": "dictator whom he helped to victory but could not persuade to join the war at Hendaye in 1940"
+    },
+    {
+      "target": "cU1KOj5sbSgkMQ",
+      "description": "agreements that he broke when he sent troops into the Rhineland in March 1936"
+    },
+    {
+      "target": "ckdpNWVWK1FwTw",
+      "description": "war in which he helped Franco and tested his new air force"
+    },
+    {
+      "target": "eW9MX0gkb210Uw",
+      "description": "agreement that gave him the Sudetenland without a war"
+    },
+    {
+      "target": "ejpEalt7MUs7dw",
+      "description": "democracy that he first attacked with a coup and then abolished as Chancellor in 1933"
+    }
+  ]
+}

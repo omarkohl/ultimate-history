@@ -1,0 +1,58 @@
+{
+  "type": "event",
+  "name": "Publication of <i>On the Origin of Species</i>",
+  "summary": "Darwin's groundbreaking work presenting the theory of evolution by natural selection; foundation of modern evolutionary biology.",
+  "date_start": "24 November 1859",
+  "picture": "uh_publication-of-on-the-origin-of-species.jpg",
+  "picture_alt": "Title page of the first edition of 1859",
+  "notes": "Sold out immediately upon publication. Generated major scientific and religious controversy but was quickly embraced by the scientific community.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Origin_of_Species_title_page.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "R0orREI5OHUjKw",
+      "description": "Author who presented the theory of evolution by natural selection.",
+      "important": true
+    },
+    {
+      "target": "SkNgNmFfMC9SXw",
+      "description": "Darwin's voyage provided crucial observations for the theory.",
+      "important": true
+    },
+    {
+      "target": "TGxlaVc3OS9YVQ",
+      "description": "Prominent biologist who became Darwin's most vocal defender.",
+      "important": true
+    },
+    {
+      "target": "YjxmMD1TQFBAcA",
+      "description": "botanist who was the first to publicly support Darwin's work, in <i>Flora Tasmaniae</i>",
+      "important": true
+    },
+    {
+      "target": "a0Zac1NCfTlVMQ",
+      "description": "Co-discoverer of natural selection who independently conceived similar ideas.",
+      "important": true
+    },
+    {
+      "target": "cDFLRz1mUDlUWQ",
+      "description": "Part of broader scientific revolution of the 19th century.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "cTFOI1Q0UyFRVg",
+      "description": "geologist who supported the book despite his initial doubts about evolution",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "Published during Victoria's reign, major scientific achievement of the era.",
+      "important": true
+    }
+  ]
+}

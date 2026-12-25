@@ -1,0 +1,43 @@
+{
+  "type": "person",
+  "name": "Mikhail Bakunin",
+  "known_for": "Russian revolutionary anarchist; rival of Marx in First International; advocate of revolutionary collectivism.",
+  "date_start": "30 May 1814",
+  "date_end": "1 July 1876",
+  "picture": "uh_mikhail-bakunin.jpg",
+  "picture_alt": "Head shot of Bakunin",
+  "notes": "Advocated revolutionary anarchism and the abolition of the state. Participated in 1848 Dresden uprising and was imprisoned for six years before exile to Siberia. Escaped and joined the First International, where his libertarian socialism clashed with Marx's centralist approach. Expelled from the International in 1872. His ideas profoundly influenced anarchist movements worldwide. Born 18 May 1814 in the Old Style calendar.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Mikhail_Bakunin#/media/File:Bakunin.png\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RHR5WnE1VTlScQ",
+      "description": "wave of uprisings in which Bakunin participated, leading to his arrest and eventual exile",
+      "important": true
+    },
+    {
+      "target": "Rm5YPXB4MypiLg",
+      "description": "ideological rival whose authoritarian socialism Bakunin opposed within the First International",
+      "important": true
+    },
+    {
+      "target": "Z2dOKHR5Kjx0dg",
+      "description": "socialist organization where Bakunin and Marx clashed over strategy and philosophy, leading to the International's split",
+      "important": true
+    },
+    {
+      "target": "b2s3c2RubyEuMw",
+      "description": "Marx's collaborator who joined in expelling Bakunin from the International",
+      "important": true
+    },
+    {
+      "target": "bn1dbUE-VjxvIQ",
+      "description": "tsar whose regime Bakunin sought to overthrow through revolutionary action",
+      "important": true
+    }
+  ]
+}

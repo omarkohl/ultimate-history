@@ -1,0 +1,71 @@
+{
+  "type": "person",
+  "name": "Benito Mussolini",
+  "known_for": "Founder of Fascism and dictator of Italy, called Il Duce",
+  "date_start": "29 July 1883",
+  "date_end": "28 April 1945",
+  "picture": "uh_benito-mussolini.jpg",
+  "picture_alt": "Black-and-white photograph of a bald Mussolini in uniform with his arms crossed",
+  "notes": "A socialist journalist before World War I; the Socialist Party expelled him because he wanted Italy to join the war. The Fascist Grand Council voted against him and the king dismissed him in July 1943. Italian partisans shot him in April 1945. Italian: [beˈniːto mussoˈliːni]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Mussolini_mezzobusto.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Q098LzBpLihQeg",
+      "description": "campaign that he joined at the last moment to get a share of the victory"
+    },
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war that he joined in 1940 and that cost him his power and his life",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "war for which he called as a journalist and in which he served until he was wounded in 1917",
+      "important": true
+    },
+    {
+      "target": "R1MseUExN1lxYQ",
+      "description": "war with which he wanted to create a new Roman Empire",
+      "important": true
+    },
+    {
+      "target": "RShgSmdBWTgqRQ",
+      "description": "annexation that he accepted, although he had prevented such a step in 1934"
+    },
+    {
+      "target": "Y0JWWV16PGZDVA",
+      "description": "emperor whose country he conquered",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "German dictator who first admired him, became his ally and had him freed from arrest in 1943",
+      "important": true
+    },
+    {
+      "target": "bVNiIUZza3VIew",
+      "description": "demonstration that made him prime minister at the age of 39",
+      "important": true
+    },
+    {
+      "target": "biVtSjN0SSpmQA",
+      "description": "Spanish general whom he helped to win the civil war",
+      "important": true
+    },
+    {
+      "target": "ckdpNWVWK1FwTw",
+      "description": "war in which he supported Franco with troops and aircraft",
+      "important": true
+    },
+    {
+      "target": "eW9MX0gkb210Uw",
+      "description": "conference at which he appeared as mediator but presented a German plan"
+    }
+  ]
+}

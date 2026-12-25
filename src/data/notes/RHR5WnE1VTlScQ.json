@@ -1,0 +1,96 @@
+{
+  "type": "event",
+  "name": "Revolutions of 1848",
+  "summary": "A wave of liberal, nationalist, and democratic uprisings across Europe, often called the “Springtime of Nations.”",
+  "date_start": "January 1848",
+  "date_end": "October 1849",
+  "picture": "uh_revolutions-of-1848.jpg",
+  "picture_alt": "Painting of fighting at a barricade in Paris in June 1848",
+  "notes": "Although most uprisings failed, they left lasting legacies: constitutional reforms, abolition of serfdom in the Habsburg Empire, and political momentum for later national unifications.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Horace_Vernet-Barricade_rue_Soufflot.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QzZgZ201dz88Lw",
+      "description": "leading figure in France's part of the upheaval",
+      "important": true
+    },
+    {
+      "target": "R30zJUw5PXdGNg",
+      "description": "French socialist whose ideas influenced the Parisian uprising of 1848.",
+      "important": true
+    },
+    {
+      "target": "RGg9JWl3PT4qUg",
+      "description": "diplomatic system whose original form the revolutions ended",
+      "important": true
+    },
+    {
+      "target": "Rm5YPXB4MypiLg",
+      "description": "Observed the revolutions and developed his revolutionary critique of capitalism around this period.",
+      "important": true
+    },
+    {
+      "target": "SDRRWkQmMFY-eA",
+      "description": "Established in France as a direct result of the 1848 uprising.",
+      "important": true
+    },
+    {
+      "target": "YlpnWEh1cCRWdA",
+      "description": "Nationalist sentiments from 1848 later culminated in unification.",
+      "important": true
+    },
+    {
+      "target": "Z2dOKHR5Kjx0dg",
+      "description": "later workers' organization, influenced by the revolutionary wave"
+    },
+    {
+      "target": "b2s3c2RubyEuMw",
+      "description": "participant, with Marx, whose political analysis the upheavals shaped"
+    },
+    {
+      "target": "bkVsLUJPeDRLOA",
+      "description": "nationalist whose republican aims aligned with the uprisings",
+      "important": true
+    },
+    {
+      "target": "cWhYfSRuUjNiJA",
+      "description": "participant who was arrested and eventually exiled"
+    },
+    {
+      "target": "cnhmL1NeaiNJUg",
+      "description": "writer who emerged as a major political voice during the upheaval"
+    },
+    {
+      "target": "d01HKm4laDlUUw",
+      "description": "tsar who helped to suppress the uprisings and earned the title 'Gendarme of Europe'"
+    },
+    {
+      "target": "dEg1KjthY2Zsbw",
+      "description": "Led the Hungarian revolution, one of the major uprisings of 1848.",
+      "important": true
+    },
+    {
+      "target": "dFozZShzT3dJWg",
+      "description": "Italian uprisings in 1848 became part of the broader unification struggle.",
+      "important": true
+    },
+    {
+      "target": "dGhLNjNbWlcuVA",
+      "description": "leading figure in France's uprising"
+    },
+    {
+      "target": "dVNvWDA7JDZXXQ",
+      "description": "novelist who supported the revolution and unsuccessfully ran for the National Assembly"
+    },
+    {
+      "target": "dy9YNmIpYzZGaA",
+      "description": "Hungarian part of the wider wave of revolutions",
+      "important": true
+    }
+  ]
+}

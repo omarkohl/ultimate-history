@@ -1,0 +1,61 @@
+{
+  "type": "person",
+  "name": "Erich Ludendorff",
+  "known_for": "German general who partnered with Hindenburg and masterminded the 1918 Spring Offensive",
+  "date_start": "9 April 1865",
+  "date_end": "20 December 1937",
+  "picture": "uh_erich-ludendorff.jpg",
+  "notes": "Born April 9, 1865, in Kruszewnia, near Posen. Gained fame for capturing the Belgian fortress of Liège in August 1914. Partnered with Hindenburg on the Eastern Front, achieving major victories including Tannenberg. Became Quartermaster General in 1916, effectively second-in-command of the German Army. The Hindenburg-Ludendorff duo wielded enormous political power during the war's latter half. Demanded an armistice on September 29, 1918, when defeat became inevitable. Fled to Sweden after Germany's defeat. Participated in the Kapp Putsch (1920) and Hitler's Beer Hall Putsch (1923). Later broke with Hitler and became involved in mystical movements. Died December 20, 1937, in Tutzing, Bavaria. German: [ˈeːʁɪç ˈluːdn̩dɔʁf]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Erich_Ludendorff_1924_Portrait_(3x4_cropped)(2).jpg\">Wikipedia</a> (CC BY-SA 4.0)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "I316anI9e2JIdA",
+      "description": "masterminded Germany's final attempt to win the war before American strength became decisive, using innovative stormtrooper tactics",
+      "important": true
+    },
+    {
+      "target": "I3NUckJ6KEpbVw",
+      "description": "inseparable partner who provided prestige and leadership while Ludendorff handled strategy and tactics",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "as Quartermaster General alongside Hindenburg from 1916, effectively directed Germany's military strategy until demanding an armistice in September 1918",
+      "important": true
+    },
+    {
+      "target": "UXk2XjprSEg4Pg",
+      "description": "coup attempt in which he marched beside Hitler; the court acquitted him"
+    },
+    {
+      "target": "WD05SXdjPFczag",
+      "description": "demanded an immediate armistice on September 29, 1918, after the German Spring Offensive failed and Allied advances threatened German collapse",
+      "important": true
+    },
+    {
+      "target": "ZDwyTGl9XV4xSw",
+      "description": "co-commanded with Hindenburg as chief tactician, exploiting Russian unencrypted radio communications to achieve encirclement",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "Nazi leader with whom he attempted a coup in 1923 and with whom he later broke",
+      "important": true
+    },
+    {
+      "target": "b0xUZFElJEEqKw",
+      "description": "battle whose strategy of attrition Ludendorff opposed, contributing to Falkenhayn's dismissal",
+      "important": true
+    },
+    {
+      "target": "ejpEalt7MUs7dw",
+      "description": "republic that he tried to overthrow in the Kapp Putsch and the Beer Hall Putsch"
+    }
+  ]
+}

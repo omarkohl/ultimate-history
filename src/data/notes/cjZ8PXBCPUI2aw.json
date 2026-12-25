@@ -1,0 +1,20 @@
+{
+  "type": "period",
+  "name": "Hadean",
+  "summary": "First eon of the Earth: the planet and the Moon formed, and no reliable fossils of life are known from it",
+  "date_start": "c. 4,567,000,000 BCE",
+  "date_end": "c. 4,031,000,000 BCE",
+  "picture": "uh_hadean.jpg",
+  "picture_alt": "Artist's concept of a collision of two bodies in space, similar to the one that formed the Moon",
+  "source_license": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf<br>https://en.wikipedia.org/wiki/Hadean<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Artist%27s_concept_of_collision_at_HD_172555.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Global"
+  ],
+  "relations": [
+    {
+      "target": "UH5eWndTTWgw",
+      "description": "came after it, when life first appeared",
+      "important": true
+    }
+  ]
+}

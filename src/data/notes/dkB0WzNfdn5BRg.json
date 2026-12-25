@@ -1,0 +1,54 @@
+{
+  "type": "person",
+  "name": "William Shakespeare",
+  "known_for": "English playwright and poet, author of Hamlet, Macbeth and Romeo and Juliet",
+  "date_start": "April 1564",
+  "date_end": "23 April 1616",
+  "picture": "uh_william-shakespeare.jpg",
+  "picture_alt": "Painting of Shakespeare with long hair, a beard, a white collar and an earring",
+  "notes": "He was baptized in Stratford-upon-Avon on 26 April 1564; his birthday is traditionally celebrated on 23 April. He was part-owner of the Globe Theatre in London. About 39 plays and 154 sonnets are known. The date of his death is in the Old Style calendar.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:William_Shakespeare_by_John_Taylor,_edited.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Culture"
+  ],
+  "relations": [
+    {
+      "target": "TV5aZWl7P3Bkfg",
+      "description": "character to whom he gave the speech \"Friends, Romans, countrymen, lend me your ears\"",
+      "important": true
+    },
+    {
+      "target": "TXszaWB3IVZ0aw",
+      "description": "queen of Egypt and heroine of his tragedy Antony and Cleopatra",
+      "important": true
+    },
+    {
+      "target": "ZTdKI3oxOT5xZg",
+      "description": "subject of one of his tragedies, with the line \"Et tu, Brute?\"",
+      "important": true
+    },
+    {
+      "target": "aWR-a1dFeEBeLQ",
+      "description": "event of his time that probably influenced Macbeth, a play about the murder of a Scottish king",
+      "important": true
+    },
+    {
+      "target": "bSFeeD1OeDFNSA",
+      "description": "murder that is the turning point of his play Julius Caesar",
+      "important": true
+    },
+    {
+      "target": "eksxRCk0Siw5JA",
+      "description": "German writer who admired him as a genius of nature",
+      "important": true
+    },
+    {
+      "target": "ent1PTM_VkpCWA",
+      "description": "king who became the patron of his theatre company, the King's Men",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "type": "event",
+  "name": "Assassination of Alexander II",
+  "summary": "Revolutionary terrorists from Narodnaya Volya assassinated Tsar Alexander II with bombs in St. Petersburg; marked the high point of Russian revolutionary terrorism and end of reform era.",
+  "date_start": "13 March 1881",
+  "picture": "uh_assassination-of-alexander-ii.jpg",
+  "picture_alt": "Painting of Alexander II on his deathbed",
+  "notes": "Occurred March 13, 1881 in St. Petersburg. First bomb by Nikolai Rysakov damaged imperial carriage. When Alexander exited to check wounded, Ignacy Hryniewiecki threw second bomb at his feet, fatally wounding both himself and the Tsar. Six conspirators including organizer Sophia Perovskaya were executed April 15, 1881. Assassination planned by Narodnaya Volya (People's Will) revolutionary group hoping to spark revolution.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Konstantin_Makovsky_Alexander_II_na_smertnom_odre_1881.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "Tj0hR0tVbGNqKg",
+      "description": "brought to power and shaped his reactionary policies",
+      "important": true
+    },
+    {
+      "target": "bE1YLUB7VThYSw",
+      "description": "His major reform that failed to satisfy revolutionaries.",
+      "important": true
+    },
+    {
+      "target": "bn1dbUE-VjxvIQ",
+      "description": "Tsar killed by second bomb after exiting damaged carriage.",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "Contemporary period.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "dmlRTnRxPFVYXg",
+      "description": "conservative adviser whose influence rose after the assassination, which marked a turn toward reaction",
+      "important": true
+    },
+    {
+      "target": "eD5EXV95PWZeVw",
+      "description": "Recent conflict he led.",
+      "important": true,
+      "one_way": true
+    }
+  ]
+}

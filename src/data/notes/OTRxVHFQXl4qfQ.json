@@ -1,0 +1,34 @@
+{
+  "type": "event",
+  "name": "Antonine Plague",
+  "summary": "Devastating pandemic (likely smallpox) brought back by soldiers from Parthia; killed 5-10 million in the Roman Empire",
+  "date_start": "165",
+  "date_end": "180",
+  "tags": [
+    "UH::Period::2nd_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "K11MclVtIypsQw",
+      "description": "emperor during the plague, which severely weakened Rome's military and economy",
+      "important": true
+    },
+    {
+      "target": "ZVM-RChFJSMkSA",
+      "description": "co-emperor whose soldiers brought the plague back from the Parthian War",
+      "important": true
+    },
+    {
+      "target": "cERmVmctIW4sOw",
+      "description": "early blow to an empire that suffered another great plague in the third century",
+      "important": true
+    },
+    {
+      "target": "fXE8Z1dTKSZebw",
+      "description": "wars on the Danube that Rome had to fight while the plague weakened the Empire",
+      "important": true
+    }
+  ]
+}

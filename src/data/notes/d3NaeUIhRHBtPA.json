@@ -1,0 +1,37 @@
+{
+  "type": "event",
+  "name": "First Council of Nicaea",
+  "summary": "First meeting of bishops from the whole Christian world, called by a Roman emperor to end a dispute about the nature of Christ",
+  "date_start": "325",
+  "picture": "uh_first-council-of-nicaea.jpg",
+  "picture_alt": "Icon of the emperor and the bishops at the council",
+  "notes": "It met from May to July 325 in what is now İznik in Turkey. The council rejected the teaching of Arius that the Son was created by the Father. It also agreed on a common date for Easter.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:%CE%9C%CE%B9%CF%87%CE%B1%CE%AE%CE%BB_%CE%94%CE%B1%CE%BC%CE%B1%CF%83%CE%BA%CE%B7%CE%BD%CF%8C%CF%82_-_%CE%91%CE%84_%CE%9F%CE%B9%CE%BA%CE%BF%CF%85%CE%BC%CE%B5%CE%BD%CE%B9%CE%BA%CE%AE_%CE%A3%CF%8D%CE%BD%CE%BF%CE%B4%CE%BF%CF%82_7741.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::4th_Century",
+    "UH::Region::Asia::West",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "RH1DWG8yZS5Naw",
+      "description": "person whose divine nature was the main question of the council",
+      "important": true
+    },
+    {
+      "target": "RiNqTjk0QTY8cg",
+      "description": "emperor who made the faith of this council obligatory and called a second council in 381",
+      "important": true
+    },
+    {
+      "target": "SUkmJkNld3JmPA",
+      "description": "emperor who called the bishops together because he wanted unity in the empire",
+      "important": true
+    },
+    {
+      "target": "YDBxM1FoQGpN",
+      "description": "agreement twelve years earlier that had made such an open meeting possible",
+      "important": true
+    }
+  ]
+}

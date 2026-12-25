@@ -1,0 +1,16 @@
+{
+  "type": "qa",
+  "question": "What was the main goal of the Congress of Vienna?",
+  "answer": "To restore political stability in Europe after the Napoleonic Wars by reestablishing a balance of power and reinstating traditional monarchies.",
+  "notes": "The major negotiators—Metternich (Austria), Castlereagh (Britain), Talleyrand (France), Hardenberg (Prussia), and Nesselrode (Russia)—helped shape Europe’s borders for decades. The congress system that followed tried to prevent revolutions and maintain conservative order.",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe"
+  ],
+  "relations": [
+    {
+      "target": "ZEVRejNlODx-TQ",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "type": "event",
+  "name": "First Battle of the Marne",
+  "summary": "Allied victory that halted the German advance on Paris, ended hopes of quick German victory, and led to trench warfare",
+  "date_start": "5 September 1914",
+  "date_end": "12 September 1914",
+  "picture": "uh_first-battle-of-the-marne.jpg",
+  "picture_alt": "Photograph of German soldiers with rifles lying in a field",
+  "notes": "Fought September 5–12, 1914, along the Marne River east of Paris. The German armies, following a modified Schlieffen Plan, had advanced rapidly through Belgium and into France. The French and British counterattacked, exploiting a gap between two German armies. Famously, Paris taxi cabs ferried troops to the front. The German retreat ended hopes of a quick victory through the Schlieffen Plan. Both sides dug trenches, beginning four years of trench warfare on the Western Front. The failure led to Moltke the Younger's replacement as Chief of Staff.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:German_soldiers_Battle_of_Marne_WWI.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "ended German hopes of quick victory through the Schlieffen Plan, leading to four years of static trench warfare on the Western Front",
+      "important": true
+    },
+    {
+      "target": "b0xUZFElJEEqKw",
+      "description": "later battle of attrition, planned to break the French will after the German failure at the Marne",
+      "important": true
+    },
+    {
+      "target": "e291bnVaKE9FOA",
+      "description": "German commander whose modified Schlieffen Plan failed at the Marne and who was then replaced",
+      "important": true
+    }
+  ]
+}

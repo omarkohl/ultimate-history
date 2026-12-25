@@ -1,0 +1,28 @@
+{
+  "type": "event",
+  "name": "Battle of Sekigahara",
+  "summary": "Battle that decided the struggle for power in Japan and opened the way for more than 250 years of peace under the shoguns",
+  "date_start": "21 October 1600",
+  "picture": "uh_battle-of-sekigahara.jpg",
+  "picture_alt": "Japanese folding screen with many small figures of fighting soldiers",
+  "notes": "The defeated side was led by Ishida Mitsunari for the young heir Toyotomi Hideyori. Several of its lords changed sides during the battle.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Sekigaharascreen.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "bWJkdF0qbE5YeQ",
+      "description": "overthrow of the shoguns, in which lords from Satsuma and Chōshū took a leading part, two domains that had stood on the losing side here",
+      "important": true
+    },
+    {
+      "target": "bXkja1E3eFhlbg",
+      "description": "commander who won and became shogun three years later",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "period",
+  "name": "Bronze Age (Near East)",
+  "summary": "Age in which people in the Near East made tools and weapons of bronze; the first writing systems came into use in Mesopotamia and Egypt",
+  "date_start": "c. 3300 BCE",
+  "date_end": "c. 1200 BCE",
+  "picture": "uh_bronze-age-near-east.jpg",
+  "picture_alt": "Standard of Ur, a Sumerian mosaic with chariots and soldiers",
+  "notes": "Other regions have other dates.",
+  "source_license": "https://en.wikipedia.org/wiki/Bronze_Age<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Standard_of_Ur_-_War.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Asia::West"
+  ],
+  "relations": [
+    {
+      "target": "QihfeWQuamhPbA",
+      "description": "came earlier, when farming and settlements began",
+      "important": true
+    },
+    {
+      "target": "YmVDIWZpVzhBTw",
+      "description": "came after it, when many of its states had collapsed",
+      "important": true
+    }
+  ]
+}

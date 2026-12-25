@@ -1,0 +1,43 @@
+{
+  "type": "event",
+  "name": "Meiji Restoration",
+  "summary": "Change of power in Japan that ended the rule of the shoguns and started rapid modernization",
+  "date_start": "3 January 1868",
+  "picture": "uh_meiji-restoration.jpg",
+  "picture_alt": "Photograph of samurai around a map during the Boshin War",
+  "notes": "The last shogun, Tokugawa Yoshinobu, had already offered his resignation in November 1867; his supporters lost the Boshin War (1868-1869). The capital Edo was renamed Tokyo (\"eastern capital\") in 1868. Meiji means \"enlightened rule\".",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Satsuma-samurai-during-boshin-war-period.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "RSFoR3hvd0lJRw",
+      "description": "battle that had made two domains, Satsuma and Chōshū, old opponents of the shoguns whom they later overthrew",
+      "important": true
+    },
+    {
+      "target": "V3ZLOHNEKkVrTw",
+      "description": "war that showed the world the military strength of the modernized country",
+      "important": true
+    },
+    {
+      "target": "bXkja1E3eFhlbg",
+      "description": "removed from power the dynasty that he had founded",
+      "important": true
+    },
+    {
+      "target": "cDFLRz1mUDlUWQ",
+      "description": "worldwide industrial growth that the new government joined by the import of technology and experts",
+      "important": true
+    },
+    {
+      "target": "dTtxZ0E0Ql5qOQ",
+      "description": "young emperor in whose name the new government ruled",
+      "important": true
+    }
+  ]
+}

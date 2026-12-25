@@ -1,0 +1,60 @@
+{
+  "type": "person",
+  "name": "René Descartes",
+  "known_for": "French philosopher and mathematician, founder of modern philosophy (\"I think, therefore I am\") and of analytic geometry",
+  "date_start": "31 March 1596",
+  "date_end": "11 February 1650",
+  "picture": "uh_rené-descartes.jpg",
+  "picture_alt": "Portrait of Descartes with shoulder-length dark hair, a moustache and a white collar",
+  "notes": "Lived most of his adult life in the Dutch Republic. Died in Stockholm, where he had gone to teach Queen Christina of Sweden. French: [ʁəne dekaʁt]",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/René_Descartes#/media/File:Frans_Hals_-_Portret_van_René_Descartes.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Culture",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "RSxjfSY8Zkh9Og",
+      "description": "critic who, as a materialist, rejected his separation of mind and body",
+      "important": true
+    },
+    {
+      "target": "RkNIZSEseCYyZQ",
+      "description": "astronomer whose ideas Descartes learned about from Isaac Beeckman in 1628",
+      "important": true
+    },
+    {
+      "target": "Zll2azJqNmdIMg",
+      "description": "earlier rationalist, whose laws of motion and separation of mind and body he corrected",
+      "important": true
+    },
+    {
+      "target": "bD1AWyMhLW87JA",
+      "description": "war in which Descartes served Duke Maximilian of Bavaria; he was present at the Battle of the White Mountain in 1620",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "bDpFNjBfNGgodQ",
+      "description": "empiricist who later argued against Descartes's theory of innate knowledge",
+      "important": true
+    },
+    {
+      "target": "bGNTXTBTJGBHZg",
+      "description": "condemnation that made Descartes abandon the publication of his Treatise on the World",
+      "important": true
+    },
+    {
+      "target": "cCplLy1FeTBbeA",
+      "description": "movement for which Descartes's idea of an autonomous human reason became a basis",
+      "important": true
+    },
+    {
+      "target": "ektoeD0zZFhjXQ",
+      "description": "church father who had used a similar argument about doubt and existence",
+      "important": true
+    }
+  ]
+}

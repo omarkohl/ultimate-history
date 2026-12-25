@@ -1,0 +1,51 @@
+{
+  "type": "event",
+  "name": "Great Exhibition",
+  "summary": "First world's fair showcasing industrial and cultural achievements; held in the Crystal Palace and attracted 6 million visitors.",
+  "date_start": "1 May 1851",
+  "date_end": "15 October 1851",
+  "picture": "uh_great-exhibition.jpg",
+  "picture_alt": "Print of the Crystal Palace in Hyde Park with visitors in front",
+  "notes": "Generated £186,000 surplus used to found the V&amp;A Museum, Science Museum, and Natural History Museum.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:The_Crystal_Palace_in_Hyde_Park_for_Grand_International_Exhibition_of_1851.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Culture",
+    "UH::Theme::Economy",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "Opened the exhibition and was heavily involved in its planning.",
+      "important": true
+    },
+    {
+      "target": "ZjFybTRILHFxbw",
+      "description": "Principal organizer and driving force behind the Great Exhibition.",
+      "important": true
+    },
+    {
+      "target": "cDFLRz1mUDlUWQ",
+      "description": "Led into further technological advancement.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "The Great Exhibition was the defining cultural event of the era.",
+      "important": true
+    },
+    {
+      "target": "d1hpWSh4dGNWVg",
+      "description": "Showcased the achievements of industrialization.",
+      "important": true
+    },
+    {
+      "target": "dGc4LFMyREpRKw",
+      "description": "writer who reported on the exhibition in his journalism",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "person",
+  "name": "Franz Schubert",
+  "known_for": "Austrian composer who bridged Classical and Romantic periods, master of art song (Lieder)",
+  "date_start": "31 January 1797",
+  "date_end": "19 November 1828",
+  "picture": "uh_franz-schubert.jpg",
+  "notes": "Born in Vienna, Schubert composed over 600 Lieder (art songs), including 'Erlkönig' and song cycles 'Die schöne Müllerin' and 'Winterreise.' Despite dying at 31, he produced an enormous body of work including symphonies (notably the 'Unfinished' Symphony No. 8), chamber music, and piano works. German: [fʁants ˈʃuːbɐt]",
+  "source_license": "Claude Opus 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Franz_Schubert#/media/File:Franz_Schubert_by_Wilhelm_August_Rieder_1875.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Culture"
+  ],
+  "relations": [
+    {
+      "target": "ZXBMNltBQUl2aw",
+      "description": "deeply admired Beethoven and served as torchbearer at his funeral in 1827",
+      "important": true
+    },
+    {
+      "target": "ZjVzNG1laTp4eQ",
+      "description": "late Classical composer whose Lieder and instrumental works transitioned toward Romanticism",
+      "important": true
+    }
+  ]
+}

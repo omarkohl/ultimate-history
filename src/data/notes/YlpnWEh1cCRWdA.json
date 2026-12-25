@@ -1,0 +1,63 @@
+{
+  "type": "event",
+  "name": "Unification of Germany",
+  "summary": "The process, driven largely by Prussia, that united numerous German states into the German Empire.",
+  "date_start": "18 August 1866",
+  "date_end": "18 January 1871",
+  "picture": "uh_unification-of-germany.jpg",
+  "picture_alt": "Painting of the proclamation of Wilhelm I as German emperor in the Hall of Mirrors at Versailles",
+  "notes": "The empire was proclaimed in the Hall of Mirrors at Versailles, symbolically asserting German dominance after defeating France. This unification shifted Europe’s power balance for decades.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:A_v_Werner_-_Kaiserproklamation_am_18_Januar_1871_(3._Fassung_1885).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RHR5WnE1VTlScQ",
+      "description": "Earlier, failed attempts at German unity influenced later strategies.",
+      "important": true
+    },
+    {
+      "target": "RXRkKn1tLy4xJA",
+      "description": "Final conflict that rallied German states and produced the empire.",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "description": "Orchestrated political and military moves that unified the German states.",
+      "important": true
+    },
+    {
+      "target": "akhxYkwkajtqLA",
+      "description": "socialist who organized opposition in the political context of the unification",
+      "important": true
+    },
+    {
+      "target": "aytUfW9HfTBIPA",
+      "description": "first of Bismarck's three wars leading to unification",
+      "important": true
+    },
+    {
+      "target": "dFozZShzT3dJWg",
+      "description": "parallel nationalist unification in the 19th century",
+      "important": true
+    },
+    {
+      "target": "eDIwfj5rUX1keA",
+      "description": "Became the first German Emperor after unification.",
+      "important": true
+    },
+    {
+      "target": "eixlNCRWRzpGVw",
+      "description": "Directed Prussian military campaigns crucial to unification.",
+      "important": true
+    },
+    {
+      "target": "eko0JXwxS1JONA",
+      "description": "Prussian victory weakened Austria and advanced unification.",
+      "important": true
+    }
+  ]
+}

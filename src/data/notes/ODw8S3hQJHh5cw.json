@@ -1,0 +1,43 @@
+{
+  "type": "person",
+  "name": "Georges Clemenceau",
+  "known_for": "French Prime Minister who led France to victory in WWI and was key architect of the Treaty of Versailles",
+  "date_start": "28 September 1841",
+  "date_end": "24 November 1929",
+  "picture": "uh_georges-clemenceau.jpg",
+  "notes": "Born September 28, 1841, in Mouilleron-en-Pareds. A physician turned journalist and politician, he earned the nickname 'Le Tigre' (The Tiger) for his fierce debating style. Prime Minister 1906–1909 and again 1917–1920. Took office in 1917 at a critical moment when French morale was low. Rallied France and pushed for total victory over Germany. Chaired the Paris Peace Conference (1919) and was a major framer of the Treaty of Versailles. Demanded harsh terms for Germany including reparations and return of Alsace-Lorraine. Earned the title 'Le Père la Victoire' (Father of Victory). Lost the 1920 election due to criticism that he hadn't secured enough from Germany. Predicted 1940 would bring France's gravest danger from Germany. Died November 24, 1929. French: [ʒɔʁʒ klemɑ̃so]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Georges_Clemenceau_par_Nadar.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "MHpKTjYmKHoldg",
+      "description": "major architect who insisted on German war guilt, massive reparations, territorial losses, and return of Alsace-Lorraine to France",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "served as French Prime Minister from November 1917 to 1920, rallying France through the war's final year and leading France to victory",
+      "important": true
+    },
+    {
+      "target": "S2l0UGNLJE5RQw",
+      "description": "chaired the conference as French Prime Minister, demanding harsh terms to ensure Germany could never threaten France again",
+      "important": true
+    },
+    {
+      "target": "TitYWWRXeytdQg",
+      "description": "clashed over the severity of peace terms at Paris; Clemenceau sought harsh punishment of Germany while Wilson advocated for a more lenient, idealistic settlement",
+      "important": true
+    },
+    {
+      "target": "d2w-OW96XWdCRQ",
+      "description": "co-architects of the Treaty of Versailles who worked together at the Paris Peace Conference, with Lloyd George attempting to moderate Clemenceau's demands",
+      "important": true
+    }
+  ]
+}

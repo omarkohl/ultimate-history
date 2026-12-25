@@ -1,0 +1,47 @@
+{
+  "type": "person",
+  "name": "Alexander III of Russia",
+  "known_for": "Conservative Russian tsar who reversed his father's liberal reforms; strengthened autocracy and pursued Russification policies; maintained peace in Europe through the Franco-Russian Alliance",
+  "date_start": "10 March 1845",
+  "date_end": "1 November 1894",
+  "picture": "uh_alexander-iii-of-russia.jpg",
+  "notes": "Strengthened autocracy and pursued nationalist policies; set stage for later revolutionary tensions.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image:&nbsp;https://en.wikipedia.org/wiki/Alexander_III_of_Russia#/media/File:Tsar_Alexander_III_c._1885.jpg<br>Public domain",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RyxJZztYQWd7QA",
+      "description": "sultan against whose army Alexander, still heir to the throne, commanded the left wing of the Russian forces in the Russo-Turkish War",
+      "important": true
+    },
+    {
+      "target": "SV5RIUQhNzdLSg",
+      "description": "son and successor whose reign would end in revolution",
+      "important": true
+    },
+    {
+      "target": "bn1dbUE-VjxvIQ",
+      "description": "father whose assassination brought Alexander III to power and shaped his reactionary policies",
+      "important": true
+    },
+    {
+      "target": "cDFLRz1mUDlUWQ",
+      "description": "promoted Russian industrialization through protective tariffs and initiated the Trans-Siberian Railway in 1891",
+      "important": true
+    },
+    {
+      "target": "dmlRTnRxPFVYXg",
+      "description": "conservative advisor who guided Alexander III's autocratic governance",
+      "important": true
+    },
+    {
+      "target": "ejttfj0uYyozaQ",
+      "description": "event that traumatized Alexander III and led him to abandon reformist policies",
+      "important": true
+    }
+  ]
+}

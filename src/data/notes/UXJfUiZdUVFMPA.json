@@ -1,0 +1,27 @@
+{
+  "type": "event",
+  "name": "Great Fire of Rome",
+  "summary": "Fire that destroyed a large part of the capital of the Roman Empire in about nine days",
+  "date_start": "July 64",
+  "picture": "uh_great-fire-of-rome.jpg",
+  "picture_alt": "Painting of the fire seen through the arch of a bridge",
+  "notes": "It began in the night of 18 to 19 July at the Circus Maximus. According to Tacitus only four of the 14 districts were not damaged. The emperor cannot have played the fiddle: the instrument did not exist, and Tacitus says that he was in Antium when the fire started.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Robert,_Hubert_-_Incendie_%C3%A0_Rome_-.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::1st_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "RH1DWG8yZS5Naw",
+      "description": "was blamed on his followers, the Christians",
+      "important": true
+    },
+    {
+      "target": "c0wsd3NEe05EYw",
+      "description": "emperor who was suspected of the fire and blamed the Christians for it",
+      "important": true
+    }
+  ]
+}

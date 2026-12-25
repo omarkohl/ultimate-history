@@ -1,0 +1,53 @@
+{
+  "type": "event",
+  "name": "Japanese Invasion of Manchuria",
+  "summary": "Japanese conquest of northeastern China after a staged railway explosion, followed by the puppet state of Manchukuo",
+  "date_start": "18 September 1931",
+  "date_end": "February 1932",
+  "picture": "uh_japanese-invasion-of-manchuria.jpg",
+  "picture_alt": "Photograph of Japanese soldiers marching through the gate of Tsitsihar",
+  "notes": "Japanese officers set off the explosion near Mukden (today Shenyang) themselves and blamed China; this is the Mukden Incident. Puyi, the last emperor of China, became the nominal ruler of Manchukuo.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Japanese_troops_entering_Tsitsihar.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QjdXQF4-RypsMw",
+      "description": "conquest that was followed in 1937 by open war between Japan and China",
+      "important": true
+    },
+    {
+      "target": "V3ZLOHNEKkVrTw",
+      "description": "earlier war that had given Japan its foothold and railway in southern Manchuria",
+      "important": true
+    },
+    {
+      "target": "Z21daUE9OCkzag",
+      "description": "ended the reign of Puyi, whom Japan used in 1932 as nominal ruler of Manchukuo",
+      "important": true
+    },
+    {
+      "target": "ZUt3RFQwdyh1Lg",
+      "description": "emperor in whose name the army acted, although it had started the invasion without orders from Tokyo",
+      "important": true
+    },
+    {
+      "target": "Zk1rI2dmM2RzcQ",
+      "description": "crisis that hit Japan's exports and strengthened the supporters of expansion",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "leader of the Chinese government, who appealed to the League of Nations instead of fighting",
+      "important": true
+    },
+    {
+      "target": "dj4yMVl5LTRhaQ",
+      "description": "organization that condemned the invasion but could not stop it",
+      "important": true
+    }
+  ]
+}

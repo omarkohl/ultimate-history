@@ -1,0 +1,38 @@
+{
+  "type": "event",
+  "name": "Xinhai Revolution",
+  "summary": "Revolution that ended the Qing dynasty and more than 2,000 years of imperial rule in China",
+  "date_start": "10 October 1911",
+  "date_end": "12 February 1912",
+  "picture": "uh_xinhai-revolution.jpg",
+  "picture_alt": "Photograph of Nanjing Road in Shanghai with the flags of the revolution",
+  "notes": "Named after the year Xinhai in the traditional Chinese calendar. It began with an army mutiny in Wuchang. The last emperor, Puyi, was six years old at his abdication. General Yuan Shikai became president a short time later.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Xinhai_Revolution_in_Shanghai.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "TlhaNihDQV4hRQ",
+      "description": "revolutionary leader who returned from exile and became provisional president",
+      "important": true
+    },
+    {
+      "target": "V3ZLOHNEKkVrTw",
+      "description": "war on Chinese soil that had shown the weakness of the Qing and the success of a modernized Asian state",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "young officer who returned from Japan to take part",
+      "important": true
+    },
+    {
+      "target": "cn4hNzRhRCxUeQ",
+      "description": "later invasion after which Japan made the deposed emperor Puyi the ruler of a puppet state",
+      "important": true
+    }
+  ]
+}

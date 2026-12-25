@@ -1,0 +1,33 @@
+{
+  "type": "person",
+  "name": "Alfred von Tirpitz",
+  "known_for": "German Grand Admiral who built the Imperial Navy and initiated the naval arms race with Britain",
+  "date_start": "19 March 1849",
+  "date_end": "6 March 1930",
+  "picture": "uh_alfred-von-tirpitz.jpg",
+  "notes": "Born March 19, 1849, in Küstrin, Prussia. Joined the navy in 1865 and rose rapidly. Appointed State Secretary of the Imperial Naval Office in 1897. Transformed the modest Imperial Navy into a world-class force that could threaten Britain's Royal Navy. Introduced the First Fleet Act (1898) beginning naval expansion. The Second Navy Bill (1900) initiated the naval race that poisoned Anglo-German relations and ensured British membership in the Entente. Despite massive investment, the German High Seas Fleet failed to break British naval supremacy—the Battle of Jutland (1916) was a tactical victory but strategic failure. Lost influence during the war and resigned in March 1916. Co-founded the German Fatherland Party (1917). Served as a nationalist deputy in the Reichstag (1924–1928). Died March 6, 1930. German: [ˈʔalfʁeːt fɔn ˈtɪʁpɪts]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Bundesarchiv_Bild_134-C1743,_Alfred_von_Tirpitz.jpg\">Wikipedia</a> (CC BY-SA 3.0 DE)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "KSZzc2gwKTBeNg",
+      "description": "Wilhelm II's dismissal of Bismarck enabled Tirpitz to pursue his aggressive naval expansion policy, replacing Bismarck's cautious continental strategy",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "built the Imperial German Navy that challenged British naval supremacy, triggering an arms race that poisoned Anglo-German relations and ensured British entry into the war",
+      "important": true
+    },
+    {
+      "target": "bVNSaHRZXUdHZA",
+      "description": "emperor who appointed Tirpitz to build the Imperial Navy and supported its massive expansion",
+      "important": true
+    }
+  ]
+}

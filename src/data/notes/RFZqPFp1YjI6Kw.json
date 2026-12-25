@@ -1,0 +1,54 @@
+{
+  "type": "person",
+  "name": "Cardinal Richelieu",
+  "known_for": "French cardinal and chief minister of Louis XIII who centralized royal power and steered France through the Thirty Years' War",
+  "date_start": "9 September 1585",
+  "date_end": "4 December 1642",
+  "picture": "uh_cardinal-richelieu.jpg",
+  "picture_alt": "Cardinal Richelieu in profile, wearing a red cap and red robes with a white collar",
+  "notes": "Founded the Académie française in 1635. French: [ʁiʃəljø]",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Cardinal_Richelieu#/media/File:Champaigne_portrait_richelieu_eb.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "R01jLkZGJT13Iw",
+      "description": "edict of which he kept the religious part but removed the military part in 1629",
+      "important": true
+    },
+    {
+      "target": "RSNnLWNXXzVgVA",
+      "description": "French king whose absolutism built on the royal power that Richelieu had centralized",
+      "important": true
+    },
+    {
+      "target": "T2ZFaiRyaittOw",
+      "description": "financed Sweden's entry into the Thirty Years' War to weaken the Habsburgs without sending French troops",
+      "important": true
+    },
+    {
+      "target": "Y3p1bVdmUkZoLw",
+      "description": "king whose trust was the base of his power",
+      "important": true
+    },
+    {
+      "target": "aHRbMExtWmxXSA",
+      "description": "follower whom he prepared as his successor",
+      "important": true
+    },
+    {
+      "target": "bD1AWyMhLW87JA",
+      "description": "directed France's entry into the war in 1635 to weaken the Habsburgs",
+      "important": true
+    },
+    {
+      "target": "bz1QajNgWXdPaw",
+      "description": "peace whose first negotiations Richelieu blocked in 1636, because he wanted all his allies to be included; it was signed after his death",
+      "important": true
+    }
+  ]
+}

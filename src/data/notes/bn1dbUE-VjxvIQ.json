@@ -1,0 +1,76 @@
+{
+  "type": "person",
+  "name": "Alexander II of Russia",
+  "known_for": "Tsar who emancipated the serfs",
+  "date_start": "29 April 1818",
+  "date_end": "13 March 1881",
+  "picture": "uh_alexander-ii-of-russia.jpg",
+  "picture_alt": "Black-and-white photograph of Alexander in his 60s",
+  "notes": "Reformer known as the 'Tsar Liberator'; assassinated by radicals.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Alexander_II_of_Russia#/media/File:Zar_Alexander_II_(cropped).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "TUE2NHQuWHwvWA",
+      "description": "congress that reduced Alexander's gains from the Russo-Turkish War",
+      "important": true
+    },
+    {
+      "target": "Tj0hR0tVbGNqKg",
+      "description": "son and successor whose more conservative reign reacted against Alexander II’s reforms",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "description": "Prussian statesman with whom Alexander II navigated shifting alliances in European diplomacy",
+      "important": true
+    },
+    {
+      "target": "aGpGJEBJSzJ9OA",
+      "description": "reform-minded statesman who helped design Alexander II’s landmark emancipation measures",
+      "important": true
+    },
+    {
+      "target": "bE1YLUB7VThYSw",
+      "description": "transformative reform initiated by Alexander II to modernize Russia’s social structure",
+      "important": true
+    },
+    {
+      "target": "cDFLRz1mUDlUWQ",
+      "description": "period of industrial growth and modernization that Alexander encouraged in the Russian Empire"
+    },
+    {
+      "target": "cWhYfSRuUjNiJA",
+      "description": "revolutionary who sought to overthrow Alexander's regime",
+      "important": true
+    },
+    {
+      "target": "d01HKm4laDlUUw",
+      "description": "father who shaped his early conservative views",
+      "important": true
+    },
+    {
+      "target": "dmlRTnRxPFVYXg",
+      "description": "conservative whose belief in strong autocratic rule was reinforced by Alexander's assassination"
+    },
+    {
+      "target": "eD5EXV95PWZeVw",
+      "description": "major conflict waged under Alexander II that expanded Russian influence in the Balkans",
+      "important": true
+    },
+    {
+      "target": "eEMzam1zTjhrbA",
+      "description": "conflict that Alexander inherited, with its consequences for Russian reform",
+      "important": true
+    },
+    {
+      "target": "ejttfj0uYyozaQ",
+      "description": "bomb attack in which Alexander was killed after he left his damaged carriage",
+      "important": true
+    }
+  ]
+}

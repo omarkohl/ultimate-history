@@ -1,0 +1,43 @@
+{
+  "type": "event",
+  "name": "Battle of Britain",
+  "summary": "First major campaign fought only in the air, in which the Royal Air Force stopped the German Luftwaffe",
+  "date_start": "10 July 1940",
+  "date_end": "31 October 1940",
+  "picture": "uh_battle-of-britain.jpg",
+  "picture_alt": "Photograph of a Spitfire and a German Heinkel He 111 bomber in the air",
+  "notes": "Radar and a central control system helped the British fighters. The heavy night raids on British cities, called the Blitz, continued until May 1941. The dates are the British ones; German historians use other dates.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Spitfire_and_He_111_during_Battle_of_Britain_1940.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Q098LzBpLihQeg",
+      "description": "campaign before it, after which Britain stood alone in Europe against Germany",
+      "important": true
+    },
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war in which it was the first major German defeat",
+      "important": true
+    },
+    {
+      "target": "RWVSKktnanQ4JA",
+      "description": "left Britain undefeated when Germany attacked in the east",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "dictator who had to postpone the planned invasion of Britain",
+      "important": true
+    },
+    {
+      "target": "a25fbE4ubV1-Sg",
+      "description": "prime minister who honored the pilots with the words \"Never was so much owed by so many to so few\"",
+      "important": true
+    }
+  ]
+}

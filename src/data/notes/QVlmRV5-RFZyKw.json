@@ -1,0 +1,45 @@
+{
+  "type": "period",
+  "name": "Pleistocene",
+  "summary": "Geological epoch of repeated ice ages, just before the current epoch",
+  "date_start": "c. 2,580,000 BCE",
+  "date_end": "c. 9700 BCE",
+  "picture": "uh_pleistocene.jpg",
+  "picture_alt": "Painting of mammoths, a woolly rhinoceros, lions and horses in Spain in the last ice age",
+  "source_license": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf<br>https://en.wikipedia.org/wiki/Pleistocene<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Ice_age_fauna_of_northern_Spain_-_Mauricio_Ant%C3%B3n.jpg\">Wikimedia Commons</a> by Mauricio Antón (<a href=\"https://creativecommons.org/licenses/by/2.5\">CC BY 2.5</a>)",
+  "tags": [
+    "UH::Region::Global"
+  ],
+  "relations": [
+    {
+      "target": "RiNUcmQwLipxOw",
+      "description": "era to which this epoch belongs",
+      "important": true
+    },
+    {
+      "target": "T1tJQD5sRXV2PA",
+      "description": "age of tools of flaked stone, which covers this whole epoch",
+      "important": true
+    },
+    {
+      "target": "aEhQNTd6L21jTQ",
+      "description": "early human species of this epoch",
+      "important": true
+    },
+    {
+      "target": "cSV1cHcpJCE5Rg",
+      "description": "nearly complete skeleton of an early human from this epoch",
+      "important": true
+    },
+    {
+      "target": "cm43IyY8XTtseA",
+      "description": "came after it, when the last ice age had ended",
+      "important": true
+    },
+    {
+      "target": "d0g7e1ZhLDheTg",
+      "description": "hominin with very large teeth from this epoch",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "type": "event",
+  "name": "Treaty of Lausanne",
+  "summary": "Peace treaty that replaced the Treaty of Sèvres and recognized the borders of modern Turkey",
+  "date_start": "24 July 1923",
+  "picture": "uh_treaty-of-lausanne.jpg",
+  "picture_alt": "Map of the borders of Turkey after the treaty",
+  "notes": "The Treaty of Sèvres (1920) had divided Ottoman lands among the Allies but was never ratified. A separate convention, signed in January 1923, made a compulsory population exchange between Greece and Turkey.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Turkey-Greece-Bulgaria_on_Treaty_of_Lausanne.png\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::West",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QCRVYXlMJmR9eA",
+      "description": "leader whose victory made the new treaty possible and who proclaimed the republic three months later",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "war that the treaty formally ended between the Allies and Turkey",
+      "important": true
+    },
+    {
+      "target": "S2l0UGNLJE5RQw",
+      "description": "conference whose planned division of the Ottoman Empire the treaty replaced",
+      "important": true
+    },
+    {
+      "target": "a1FXJGtXK1R2MA",
+      "description": "peace treaty made necessary by the Turkish victory",
+      "important": true
+    }
+  ]
+}

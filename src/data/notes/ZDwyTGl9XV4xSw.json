@@ -1,0 +1,34 @@
+{
+  "type": "event",
+  "name": "Battle of Tannenberg",
+  "summary": "Decisive German victory over Russia in East Prussia that established Hindenburg as a national hero and destroyed the Russian Second Army",
+  "date_start": "26 August 1914",
+  "date_end": "30 August 1914",
+  "picture": "uh_battle-of-tannenberg.jpg",
+  "picture_alt": "Photograph of Russian prisoners and captured guns",
+  "notes": "Fought August 26–30, 1914, in East Prussia (now Poland). The Russian Second Army under General Aleksandr Samsonov invaded East Prussia but was encircled by the German Eighth Army under Hindenburg and Ludendorff. Key to German success was Russian carelessness in sending orders unencrypted by radio, allowing the Germans to read Russian plans. Over 30,000 Russians were killed and 92,000 captured; Germans lost 13,000. Samsonov committed suicide. Hindenburg named the battle after Tannenberg to avenge the 1410 defeat of the Teutonic Order at nearby Grunwald.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Russian_prisoners_tannenberg.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "I3NUckJ6KEpbVw",
+      "description": "commander of the German forces, who became a national hero through the victory",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "early German victory on the Eastern Front that established Hindenburg and Ludendorff's reputations, though it couldn't prevent Russia's eventual mobilization",
+      "important": true
+    },
+    {
+      "target": "UFtiOShGKkQqRQ",
+      "description": "co-commander and chief tactician who used unencrypted Russian radio messages to achieve the encirclement",
+      "important": true
+    }
+  ]
+}

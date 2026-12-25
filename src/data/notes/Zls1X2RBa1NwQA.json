@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "Johann Sebastian Bach",
+  "known_for": "German Baroque composer of the Brandenburg Concertos, the St Matthew Passion and the Well-Tempered Clavier",
+  "date_start": "31 March 1685",
+  "date_end": "28 July 1750",
+  "picture": "uh_johann-sebastian-bach.jpg",
+  "picture_alt": "Painting of Bach with a white wig and a dark coat, with a sheet of music in his hand",
+  "notes": "From 1723 he was cantor of the Thomas Church in Leipzig. He had 20 children, of whom ten reached adulthood and several became composers. The wider public discovered him again when Felix Mendelssohn performed the St Matthew Passion in 1829. Born 21 March 1685 in the Old Style calendar. German: [ˈjoːhan zeˈbasti̯an ˈbax]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Culture",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "JUcodyleJn5PNw",
+      "description": "composer who studied his fugues in Vienna and arranged some of them",
+      "important": true
+    },
+    {
+      "target": "Ri87UXFQLklxXw",
+      "description": "king who gave him a theme for improvisation at Potsdam, from which he made The Musical Offering",
+      "important": true
+    },
+    {
+      "target": "ZXBMNltBQUl2aw",
+      "description": "composer who learned the Well-Tempered Clavier as a boy",
+      "important": true
+    },
+    {
+      "target": "ZjVzNG1laTp4eQ",
+      "description": "style that replaced the Baroque; his sons were among its pioneers",
+      "important": true
+    }
+  ]
+}

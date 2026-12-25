@@ -1,0 +1,45 @@
+{
+  "type": "person",
+  "name": "Claudius",
+  "known_for": "Roman emperor who was thought unfit because of a disability but conquered southern Britain and ruled with success",
+  "date_start": "1 August 10 BCE",
+  "date_end": "13 October 54",
+  "picture": "uh_claudius.jpg",
+  "picture_alt": "Marble bust of Claudius with a crown of oak leaves",
+  "notes": "Soldiers of the Praetorian Guard made him emperor after the murder of Caligula in 41. He was a historian and the first emperor born outside Italy, in what is now Lyon. Ancient writers say that his wife Agrippina poisoned him.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Claudius_crop.jpg\">Wikimedia Commons</a> by Marie-Lan Nguyen (<a href=\"https://creativecommons.org/licenses/by/2.5\">CC BY 2.5</a>)",
+  "tags": [
+    "UH::Period::1st_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "SG1RW1tUfVdzNA",
+      "description": "philosopher whom he sent into exile on Corsica and who made fun of him after his death",
+      "important": true
+    },
+    {
+      "target": "Si94RndLXj1vYw",
+      "description": "officer who commanded a legion in his conquest of Britain",
+      "important": true
+    },
+    {
+      "target": "ZFVacDlMTyRhaA",
+      "description": "uncle who refused him a political career",
+      "important": true
+    },
+    {
+      "target": "c0VSWGFPZDt-cg",
+      "description": "step-grandfather and founder of the dynasty, whose family found him embarrassing",
+      "important": true
+    },
+    {
+      "target": "c0wsd3NEe05EYw",
+      "description": "adopted son and successor, whom he preferred to his own son Britannicus",
+      "important": true
+    }
+  ]
+}

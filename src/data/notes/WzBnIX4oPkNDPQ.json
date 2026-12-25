@@ -1,0 +1,53 @@
+{
+  "type": "person",
+  "name": "Ferdinand Foch",
+  "known_for": "French Marshal and Supreme Commander of Allied Forces who led the final offensive to victory in WWI",
+  "date_start": "2 October 1851",
+  "date_end": "20 March 1929",
+  "picture": "uh_ferdinand-foch.jpg",
+  "notes": "Born October 2, 1851, in Tarbes, France. Became a professor and commandant of the École Supérieure de Guerre, developing influential military theories. Commanded the XX Corps at the outbreak of WWI and played a crucial role in the First Battle of the Marne (1914). Appointed Supreme Commander of Allied Forces on the Western Front in March 1918 during the German Spring Offensive—the first unified Allied command. Coordinated the final Allied offensive that led to Germany's defeat. Promoted to Marshal of France in August 1918; also made a Field Marshal of Great Britain and Marshal of Poland. Represented France at the Armistice negotiations. Critical of the Treaty of Versailles, famously stating: 'This is not a peace. It is an armistice for twenty years.' Died March 20, 1929, in Paris. Buried at Les Invalides alongside Napoleon. French: [fɛʁdinɑ̃ fɔʃ]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Maarschalk_Ferdinand_Foch_(1851-1929),_Bestanddeelnr_158-1095_(cropped).jpg\">Wikipedia</a> (CC0 1.0)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "I316anI9e2JIdA",
+      "description": "appointed Supreme Allied Commander during the crisis to coordinate the Allied response to Germany's last major offensive",
+      "important": true
+    },
+    {
+      "target": "OS9nRGYlKTFDcg",
+      "description": "French military colleagues who both became commanders during WWI; Foch became Supreme Allied Commander while Pétain commanded French forces",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "appointed Supreme Allied Commander in March 1918 during the German Spring Offensive, coordinating the final Allied offensives that won the war",
+      "important": true
+    },
+    {
+      "target": "WD05SXdjPFczag",
+      "description": "accepted the German surrender as Supreme Allied Commander, presiding over the armistice negotiations at Compiègne",
+      "important": true
+    },
+    {
+      "target": "YThIM1Zte2J0ZA",
+      "description": "coordinated Allied operations as Supreme Commander, overseeing Haig's British forces in the final offensives of 1918",
+      "important": true
+    },
+    {
+      "target": "aVZycX1FKjdbeA",
+      "description": "oversaw American forces as Supreme Allied Commander, though Pershing successfully maintained independent US command structure",
+      "important": true
+    },
+    {
+      "target": "b0xUZFElJEEqKw",
+      "description": "battle that Foch's offensive on the Somme in 1916 helped to relieve",
+      "important": true
+    }
+  ]
+}

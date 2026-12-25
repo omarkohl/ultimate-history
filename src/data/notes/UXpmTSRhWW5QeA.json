@@ -1,0 +1,38 @@
+{
+  "type": "person",
+  "name": "Horatio Nelson, 1st Viscount Nelson",
+  "known_for": "British naval commander; defeated French fleet at Trafalgar",
+  "date_start": "29 September 1758",
+  "date_end": "21 October 1805",
+  "picture": "uh_horatio-nelson-1st-viscount-nelson.jpg",
+  "notes": "Lost his right arm and sight in one eye in earlier battles; died at moment of greatest victory at Trafalgar.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:HoratioNelson1.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "SFg_c29DTyU-fQ",
+      "description": "expedition that Nelson stranded by destroying the French fleet at the Battle of the Nile",
+      "important": true
+    },
+    {
+      "target": "aElQYC87Lkphdw",
+      "description": "climactic naval battle in which Nelson's fleet crushed the Franco-Spanish navy but cost him his life",
+      "important": true
+    },
+    {
+      "target": "eW9LY15JaEpWbg",
+      "description": "fellow British military hero whose land victories complemented Nelson's naval dominance",
+      "important": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "primary adversary whose naval ambitions Nelson repeatedly thwarted",
+      "important": true
+    }
+  ]
+}

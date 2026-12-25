@@ -1,0 +1,49 @@
+{
+  "type": "person",
+  "name": "Charles de Gaulle",
+  "known_for": "Leader of Free France in World War II and founder of the French Fifth Republic",
+  "date_start": "22 November 1890",
+  "date_end": "9 November 1970",
+  "picture": "uh_charles-de-gaulle.jpg",
+  "picture_alt": "Black-and-white photograph of de Gaulle in uniform and officer's cap, with his arms crossed",
+  "notes": "On 18 June 1940 he called on the French in a BBC broadcast from London to continue the fight. He was president from 1959 to 1969. In World War I he was wounded and captured at Verdun. French: [ʃaʁl də ɡol]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:De_Gaulle-OWI_(cropped)_(c)(2).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "OS9nRGYlKTFDcg",
+      "description": "former commander and patron whose armistice with Germany he refused to accept",
+      "important": true
+    },
+    {
+      "target": "Q098LzBpLihQeg",
+      "description": "defeat that he refused to accept",
+      "important": true
+    },
+    {
+      "target": "Ty9NVFhXR2VBUg",
+      "description": "landing about which the Allies told him only shortly before; he entered Paris in August 1944",
+      "important": true
+    },
+    {
+      "target": "a25fbE4ubV1-Sg",
+      "description": "ally who gave him a base and a radio microphone in London, although they often quarreled",
+      "important": true
+    },
+    {
+      "target": "b0xUZFElJEEqKw",
+      "description": "battle in which he was wounded and captured as a young captain",
+      "important": true
+    },
+    {
+      "target": "djVdTkxmWUBtJg",
+      "description": "US president who distrusted him and long refused to recognize him as leader of France",
+      "important": true
+    }
+  ]
+}

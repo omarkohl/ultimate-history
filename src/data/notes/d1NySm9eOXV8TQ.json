@@ -1,0 +1,23 @@
+{
+  "type": "qa",
+  "question": "How did a war between Austria-Hungary and Serbia become a European war within a week in 1914?",
+  "answer": "Russia mobilized to help Serbia. Germany declared war on Russia and France. The German invasion of Belgium brought Britain into the war.",
+  "notes": "28 July: Austria-Hungary declares war on Serbia. 4 August: Britain enters the war.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/July_Crisis\">July Crisis</a>",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "important": true
+    },
+    {
+      "target": "cShYN2daXUMoJg",
+      "important": true
+    }
+  ]
+}

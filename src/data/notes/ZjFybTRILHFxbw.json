@@ -1,0 +1,48 @@
+{
+  "type": "person",
+  "name": "Prince Albert of Saxe-Coburg and Gotha",
+  "known_for": "Consort of Queen Victoria; promoter of science, industry, and education",
+  "date_start": "26 August 1819",
+  "date_end": "14 December 1861",
+  "picture": "uh_prince-albert-of-saxe-coburg-and-gotha.png",
+  "notes": "Engineered the Great Exhibition of 1851 and influenced British modernization.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Prince_Albert_of_Saxe-Coburg_and_Gotha#/media/File:Albert,_Prince_Consort_by_Franz_Xaver_Winterhalter.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "R0orREI5OHUjKw",
+      "description": "scientist whose work Albert supported indirectly through his patronage of scientific institutions",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "SXlTSH1zTnsxSA",
+      "description": "international showcase that Albert organized and championed, symbolizing Britain’s industrial strength",
+      "important": true
+    },
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "wife and monarch with whom Albert formed a powerful political and cultural partnership",
+      "important": true
+    },
+    {
+      "target": "cVA7Sy5CJGpyeg",
+      "description": "Victoria’s early mentor whose influence Albert gradually supplanted as he assumed a larger advisory role",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "era that was profoundly affected by Albert's death in 1861",
+      "important": true
+    },
+    {
+      "target": "eEMzam1zTjhrbA",
+      "description": "conflict during which Albert advised Victoria and contributed to administrative military reforms",
+      "important": true
+    }
+  ]
+}

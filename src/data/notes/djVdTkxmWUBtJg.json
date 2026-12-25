@@ -1,0 +1,77 @@
+{
+  "type": "person",
+  "name": "Franklin D. Roosevelt",
+  "known_for": "US President during the Great Depression and World War II; the only one elected four times",
+  "date_start": "30 January 1882",
+  "date_end": "12 April 1945",
+  "picture": "uh_franklin-d-roosevelt.jpg",
+  "picture_alt": "Color photograph of an older Roosevelt in a dark suit and tie",
+  "notes": "Paralyzed in the legs by an illness in 1921, usually described as polio. A distant cousin of President Theodore Roosevelt. He spoke to the public in radio \"fireside chats\". The 22nd Amendment (1951) later limited presidents to two elections.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:FDR-1944-Campaign-Portrait_(3x4_retouched,_cropped).jpg\">Wikimedia Commons</a> by Leon Perskie (<a href=\"https://creativecommons.org/licenses/by/2.0\">CC BY 2.0</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war in which he led the United States until his death a few weeks before the victory in Europe",
+      "important": true
+    },
+    {
+      "target": "REo4OS5ZM0Z1Wg",
+      "description": "vice president, whom he told almost nothing about the war plans or the atomic bomb",
+      "important": true
+    },
+    {
+      "target": "SmN2USVbLDF5Ng",
+      "description": "general whom he chose in December 1943 to command the invasion of France",
+      "important": true
+    },
+    {
+      "target": "TU5nN3l1Zm9jZQ",
+      "description": "last meeting with his allies, at which he was already seriously ill",
+      "important": true
+    },
+    {
+      "target": "TitYWWRXeytdQg",
+      "description": "president under whom he served as Assistant Secretary of the Navy",
+      "important": true
+    },
+    {
+      "target": "UExfSj4kVWBfdQ",
+      "description": "French leader whom he regarded as undemocratic and kept away from Allied decisions",
+      "important": true
+    },
+    {
+      "target": "ZW80eyVtb3wtTA",
+      "description": "weapon whose development he had approved"
+    },
+    {
+      "target": "ZWkmclJIaS55ag",
+      "description": "program with which he expanded the role of the federal government in the economy",
+      "important": true
+    },
+    {
+      "target": "Zk1rI2dmM2RzcQ",
+      "description": "crisis that brought him to the presidency and shaped his first two terms",
+      "important": true
+    },
+    {
+      "target": "a25fbE4ubV1-Sg",
+      "description": "British ally with whom he directed the war and wrote the Atlantic Charter",
+      "important": true
+    },
+    {
+      "target": "azlIM2ZVJENPOw",
+      "description": "attack that ended American neutrality and made him a war president",
+      "important": true
+    },
+    {
+      "target": "b0UyI1A0Q2VaSg",
+      "description": "first president, whose custom of only two terms Roosevelt broke in 1940"
+    }
+  ]
+}

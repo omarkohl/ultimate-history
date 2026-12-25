@@ -1,0 +1,58 @@
+{
+  "type": "event",
+  "name": "July Crisis",
+  "summary": "Diplomatic crisis following Franz Ferdinand's assassination that led to WWI outbreak within one month",
+  "date_start": "1914",
+  "picture": "uh_july-crisis.jpg",
+  "picture_alt": "Photograph of a crowd in Berlin listening to the order for mobilization on 1 August 1914",
+  "notes": "Following the assassination of Archduke Franz Ferdinand on June 28, 1914, Austria-Hungary presented Serbia with an ultimatum on July 23, designed to be unacceptable. Germany provided a 'blank check' of support. Serbia accepted most demands but Austria-Hungary declared war on July 28. Russia mobilized in defense of Serbia. Germany declared war on Russia (August 1) and France (August 3), then invaded Belgium. Britain declared war on Germany (August 4) when Belgian neutrality was violated. Within weeks, Europe's alliance system had transformed a Balkan assassination into a world war.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Mobilization_order_is_read_out_in_Berlin,_1_August_1914.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "KSZzc2gwKTBeNg",
+      "description": "end of Bismarck's alliance system, which allowed the rigid blocs that turned the crisis into a world war",
+      "important": true
+    },
+    {
+      "target": "MkJRNEYhXkorKQ",
+      "description": "German Chancellor who issued the 'blank check' of unconditional support for Austria-Hungary",
+      "important": true
+    },
+    {
+      "target": "N3cySjg-JkVuMw",
+      "description": "earlier crisis that humiliated Russia and Serbia and made them determined not to back down in 1914",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "alliance obligations transformed the assassination of Franz Ferdinand into a continental war as Russia mobilized for Serbia, Germany for Austria, and France for Russia",
+      "important": true
+    },
+    {
+      "target": "Rk1dS2xvXjl3WA",
+      "description": "assassin of Archduke Franz Ferdinand, whose act triggered the crisis",
+      "important": true
+    },
+    {
+      "target": "YihRV1N9MEwtPw",
+      "description": "the diplomatic crisis directly triggered by the assassination as Austria-Hungary sought to punish Serbia",
+      "important": true
+    },
+    {
+      "target": "an5zXlc2XWsyRA",
+      "description": "earlier wars that set the stage for the crisis, with rising tension between Serbia and Austria-Hungary",
+      "important": true
+    },
+    {
+      "target": "bVNSaHRZXUdHZA",
+      "description": "German emperor who assured Austria-Hungary of support through the 'blank check'",
+      "important": true
+    }
+  ]
+}

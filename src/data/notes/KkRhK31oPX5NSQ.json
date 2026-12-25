@@ -1,0 +1,48 @@
+{
+  "type": "event",
+  "name": "Entente Cordiale",
+  "summary": "Anglo-French agreement settling colonial disputes and establishing diplomatic cooperation",
+  "date_start": "8 April 1904",
+  "picture": "uh_entente-cordiale.jpg",
+  "picture_alt": "Postcard of two dancing women in the colors of the British and the French flag",
+  "notes": "Signed April 8, 1904. Resolved long-standing colonial conflicts: Britain recognized French control of Morocco while France accepted British control of Egypt. Also settled disputes over Newfoundland fisheries, West Africa, Madagascar, and Siam. More a diplomatic understanding than a formal alliance, it ended centuries of Anglo-French rivalry. Combined with the Franco-Russian Alliance (1894) and later the Anglo-Russian Entente (1907), it formed the Triple Entente that opposed the Triple Alliance in WWI. Edward VII's state visits helped foster the diplomatic climate. French: [ɑ̃tɑ̃t kɔʁdjal]",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Entente_Cordiale_dancing.png\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Africa::North",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "NUNZOXBsJHJ5dQ",
+      "description": "established the Anglo-French cooperation that would be complemented by the Anglo-Russian Entente to complete the Triple Entente",
+      "important": true
+    },
+    {
+      "target": "OSYwRU4qPnlAWQ",
+      "description": "crisis in which British support for France made the agreement stronger",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "the diplomatic alignment it established helped determine the alliance structure when war broke out in 1914",
+      "important": true
+    },
+    {
+      "target": "dTZ4TX5KQHApNA",
+      "description": "Britain's agreement with France complemented France's existing alliance with Russia, creating a broader anti-German alignment",
+      "important": true
+    },
+    {
+      "target": "dV44cyRVJExRfQ",
+      "description": "British king whose state visits to Paris helped create the diplomatic atmosphere enabling the agreement",
+      "important": true
+    },
+    {
+      "target": "fUFePlg8fUhyTw",
+      "description": "crisis one year later that showed the strength of the agreement, because Britain defended France",
+      "important": true
+    }
+  ]
+}

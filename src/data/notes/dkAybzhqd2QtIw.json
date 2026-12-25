@@ -1,0 +1,44 @@
+{
+  "type": "person",
+  "name": "Marc Isambard Brunel",
+  "known_for": "French-British engineer; constructed the Thames Tunnel, the world's first tunnel under a navigable river; invented the tunnelling shield.",
+  "date_start": "25 April 1769",
+  "date_end": "12 December 1849",
+  "picture": "uh_marc-isambard-brunel.jpg",
+  "notes": "Born in France, Brunel fled to the United States during the French Revolution. In 1796, he was appointed Chief Engineer of New York City. He moved to London in 1799, where he married Sophia Kingdom. In addition to the construction of the Thames Tunnel, his work as a mechanical engineer included the design of machinery to automate the production of pulley blocks for the Royal Navy.<br>Brunel preferred the given name Isambard, but is generally known to history as Marc to avoid confusion with his more famous son. In 1841, Marc was knighted by the young Queen Victoria in anticipation of his successful completion of the Thames Tunnel.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Marc_Isambard_Brunel#/media/File:Marc_Isambard_Brunel,_by_Samuel_Drummond.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "Qi8pcmdaNzdvWg",
+      "description": "only son and engineering collaborator who worked closely with Marc on the Thames Tunnel project",
+      "important": true
+    },
+    {
+      "target": "S2UtTE5EOFA5dQ",
+      "description": "George's son, friend and rival of Isambard, connecting the two engineering families",
+      "important": true
+    },
+    {
+      "target": "SzkuM2JNWEtURw",
+      "description": "contemporary engineer and father of Robert, part of the other famous father-son engineering duo",
+      "important": true
+    },
+    {
+      "target": "d1hpWSh4dGNWVg",
+      "description": "transformation to which Marc's tunnelling innovations contributed",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "Marc was born in France but fled to the United States during the French Revolution.",
+      "important": true,
+      "one_way": true
+    }
+  ]
+}

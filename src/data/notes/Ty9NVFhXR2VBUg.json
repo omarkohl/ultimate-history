@@ -1,0 +1,47 @@
+{
+  "type": "event",
+  "name": "Normandy Landings",
+  "summary": "Allied landing in northern France, called D-Day, which opened the Western Front against Germany",
+  "date_start": "6 June 1944",
+  "picture": "uh_normandy-landings.jpg",
+  "picture_alt": "Photograph from a landing craft of soldiers wading to Omaha Beach",
+  "notes": "The largest seaborne invasion in history. American, British and Canadian troops landed on five beaches with the code names Utah, Omaha, Gold, Juno and Sword. The landing itself was Operation Neptune, a part of Operation Overlord.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Q098LzBpLihQeg",
+      "description": "defeat four years earlier, whose result the landing began to reverse",
+      "important": true
+    },
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war in which it opened the second front in Europe",
+      "important": true
+    },
+    {
+      "target": "SmN2USVbLDF5Ng",
+      "description": "Supreme Commander who gave the order to land in spite of uncertain weather",
+      "important": true
+    },
+    {
+      "target": "UExfSj4kVWBfdQ",
+      "description": "leader of Free France, who was informed only shortly before the landing",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "ally who had demanded a second front in the west since 1941",
+      "important": true
+    },
+    {
+      "target": "a25fbE4ubV1-Sg",
+      "description": "prime minister who worried about heavy losses but supported the plan",
+      "important": true
+    }
+  ]
+}

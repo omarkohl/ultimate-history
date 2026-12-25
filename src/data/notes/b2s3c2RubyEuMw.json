@@ -1,0 +1,49 @@
+{
+  "type": "person",
+  "name": "Friedrich Engels",
+  "known_for": "Co-author of foundational socialist works with Karl Marx",
+  "date_start": "28 November 1820",
+  "date_end": "5 August 1895",
+  "picture": "uh_friedrich-engels.jpg",
+  "picture_alt": "Head shot of Engels facing right",
+  "notes": "Financed Marx for years; wrote extensively on class and industrial labor. German: [ˈfʁiːdʁɪç ˈɛŋəls]",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Friedrich_Engels#/media/File:Friedrich_Engels_portrait_(cropped).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RHR5WnE1VTlScQ",
+      "description": "upheavals in which Engels and Marx participated and which shaped their political analysis",
+      "important": true
+    },
+    {
+      "target": "Rm5YPXB4MypiLg",
+      "description": "closest collaborator and intellectual partner with whom Engels co-developed Marxist theory",
+      "important": true
+    },
+    {
+      "target": "Z2dOKHR5Kjx0dg",
+      "description": "organization Engels helped guide, especially after Marx’s declining health",
+      "important": true
+    },
+    {
+      "target": "akhxYkwkajtqLA",
+      "description": "socialist ally who worked with Engels to spread Marxist ideas in Germany",
+      "important": true
+    },
+    {
+      "target": "cWhYfSRuUjNiJA",
+      "description": "anarchist whom Engels and Marx expelled from the International",
+      "important": true
+    },
+    {
+      "target": "d1hpWSh4dGNWVg",
+      "description": "economic context Engels analyzed in detail, particularly the conditions of the working class",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "type": "event",
+  "name": "French Revolution",
+  "summary": "Political and social upheaval that ended the French monarchy and reshaped Europe.",
+  "date_start": "1789",
+  "date_end": "9 November 1799",
+  "picture": "uh_french-revolution.jpg",
+  "picture_alt": "Painting of the deputies who swear the Tennis Court Oath, with raised arms",
+  "notes": "Introduced radical reforms and inspired revolutionary movements worldwide.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Serment_du_Jeu_de_Paume_-_Jacques-Louis_David.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "MCpueW81PWIxQA",
+      "description": "leading figure in the early revolutionary government"
+    },
+    {
+      "target": "Nz10JjBxXS9GTA",
+      "description": "leader of the radical Jacobin faction who orchestrated the Reign of Terror",
+      "important": true
+    },
+    {
+      "target": "QCEmKGJ1KU0pQA",
+      "description": "radical phase of the revolution",
+      "important": true
+    },
+    {
+      "target": "R30zJUw5PXdGNg",
+      "description": "Later interpreted and wrote about the Revolution in the context of social justice.",
+      "important": true
+    },
+    {
+      "target": "RChWKGF2SDoqNA",
+      "description": "revolution whose abolition of slavery in 1794 won Louverture and his troops for France"
+    },
+    {
+      "target": "RkhlXW9IJmdOJQ",
+      "description": "radical voice who called for purges of counter-revolutionaries"
+    },
+    {
+      "target": "Rm5YPXB4MypiLg",
+      "description": "Analyzed the Revolution as a key example of class struggle.",
+      "important": true
+    },
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "Revolutionary France’s conflicts evolved into the Napoleonic Wars.",
+      "important": true
+    },
+    {
+      "target": "T2wrK2MhdXY_Og",
+      "description": "the last Queen of France before the fall of the monarchy during the French Revolution. She was executed.",
+      "important": true
+    },
+    {
+      "target": "UHlETl9USEkmZg",
+      "description": "final defeat of Napoleon in the wars that grew out of revolutionary France"
+    },
+    {
+      "target": "Y0lMUCpVRioxXw",
+      "description": "early leader who commanded the National Guard but lost influence to the radicals"
+    },
+    {
+      "target": "Y1ZQR10-REhMRA",
+      "description": "philosopher whose Social Contract inspired many revolutionaries"
+    },
+    {
+      "target": "YWowTntkI0ZucA",
+      "description": "symbolic beginning of the revolution",
+      "important": true
+    },
+    {
+      "target": "ZEVRejNlODx-TQ",
+      "description": "Aimed to restore order after the revolutionary and Napoleonic era.",
+      "important": true
+    },
+    {
+      "target": "ZGdpeUorQ2Q-eg",
+      "description": "Later radical movements in Paris drew on revolutionary traditions.",
+      "important": true
+    },
+    {
+      "target": "b206aXQmPUc-VQ",
+      "description": "American model for the French Declaration of the Rights of Man and of the Citizen"
+    },
+    {
+      "target": "bFdiQ01qJktFQg",
+      "description": "moderate phase of the revolution after the Terror"
+    },
+    {
+      "target": "byR0SHg6MllzUQ",
+      "description": "earlier war of independence that inspired reformers and left the French state with huge debts"
+    },
+    {
+      "target": "byk0cn4lbW5LQg",
+      "description": "revolution in the most valuable French colony, which forced the question whether human rights were valid for slaves too"
+    },
+    {
+      "target": "cCplLy1FeTBbeA",
+      "description": "intellectual movement whose philosophy about rights and reason inspired the revolutionary ideals",
+      "important": true
+    },
+    {
+      "target": "diNwPkg2c2B6QQ",
+      "description": "age that historians let begin with this revolution",
+      "important": true
+    },
+    {
+      "target": "dzZ1cX1xJWV3UQ",
+      "description": "king who was deposed and executed during the revolution"
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "Rose to prominence as a military leader in the revolutionary wars.",
+      "important": true
+    }
+  ]
+}

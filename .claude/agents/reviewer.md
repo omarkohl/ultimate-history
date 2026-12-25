@@ -20,7 +20,7 @@ implementer's summary.
      over the plan.
    - **Correctness**: bugs, edge cases (empty values, BOM and CRLF, names with parentheses),
      atomic writes, errors collected and not lost.
-   - **Data**: CSV only written through the codec in the canonical format. Real data in
+   - **Data**: the files in `src/data/` only written through the codec in the canonical format. Real data in
      `src/data/` untouched unless the step says so.
    - **Architecture**: layer rules of the design doc §4; the architecture test lists new modules.
    - **Security**: Host and Origin checks, path handling for uploads and media, SQL read-only

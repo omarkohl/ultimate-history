@@ -11,7 +11,7 @@ from urllib.parse import parse_qs, urlparse
 import pytest
 from fastapi.testclient import TestClient
 
-from tests.factories import PERIOD, REGION, make_repo
+from tests.factories import PERIOD, REGION, make_repo, note_file
 from uh import auth, health
 from uh.api import build_api
 from uh.app import create_store, hosted_config
@@ -252,7 +252,7 @@ def test_each_edit_is_a_commit_by_its_editor_on_the_branch(remote: Path) -> None
         ]
         * 2
     )
-    assert "two" in git(remote, "show", "web-edits:src/data/person.csv")
+    assert "two" in git(remote, "show", "web-edits:src/data/notes/cDE.json")
 
 
 def test_the_commit_subject_of_an_edit_is_short(remote: Path) -> None:
@@ -272,7 +272,7 @@ def test_changes_of_main_arrive_and_keep_the_edits(remote: Path) -> None:
     client = hosted_client(p)
     edit(client, "from the web")
     work = remote.parent / "work"
-    event = work / "src" / "data" / "event.csv"
+    event = note_file(work, "e1")
     event.write_text(event.read_text().replace("sum Test Event A", "better"))
     git(work, "commit", "-qam", "main moves")
     git(work, "push", "-q", "origin", "main")
@@ -280,7 +280,7 @@ def test_changes_of_main_arrive_and_keep_the_edits(remote: Path) -> None:
     found = client.get("/api/notes?q=Test Event A").json()[0]["id"]
     assert client.get(f"/api/notes/{found}").json()["summary"] == "better"
     assert client.get(P1).json()["notes"] == "from the web"
-    assert "better" in git(remote, "show", "web-edits:src/data/event.csv")
+    assert "better" in git(remote, "show", "web-edits:src/data/notes/ZTE.json")
 
 
 @pytest.mark.parametrize("theirs", ["conflict", "broken"])
@@ -290,10 +290,11 @@ def test_a_merge_that_does_not_work_changes_nothing(remote: Path, theirs: str) -
     edit(client, "mine")
     work = remote.parent / "work"
     if theirs == "conflict":
-        file = work / "src" / "data" / "person.csv"
-        file.write_text(file.read_text().replace('"","","UH', '"theirs","","UH'))
+        file = note_file(work, "p1")
+        text = file.read_text()
+        file.write_text(text.replace('  "tags"', '  "notes": "theirs",\n  "tags"'))
     else:
-        (work / "src" / "data" / "tags.csv").write_text("broken\n")
+        (work / "src" / "data" / "tags.json").write_text("broken\n")
     git(work, "commit", "-qam", "bad for the merge")
     git(work, "push", "-q", "origin", "main")
     p.cycle()

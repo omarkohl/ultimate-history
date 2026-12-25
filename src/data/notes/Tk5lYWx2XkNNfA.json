@@ -1,0 +1,66 @@
+{
+  "type": "event",
+  "name": "Scramble for Africa",
+  "summary": "Rapid European colonization and partition of Africa.",
+  "date_start": "1881",
+  "date_end": "1914",
+  "picture": "uh_scramble-for-africa.jpg",
+  "picture_alt": "Cartoon of Cecil Rhodes as a giant standing over Africa from Cairo to Cape Town",
+  "notes": "Driven by industrial demand, nationalism, and imperial competition.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Punch_Rhodes_Colossus.png\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Africa",
+    "UH::Region::Europe",
+    "UH::Theme::Economy",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QnZEOituPjU1ag",
+      "description": "prime minister who pursued British territorial interests in the competition",
+      "important": true
+    },
+    {
+      "target": "R1MseUExN1lxYQ",
+      "description": "partition that Ethiopia survived; Italy conquered it only in 1936",
+      "important": true
+    },
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "Symbol of British imperial expansion into Africa.",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "description": "Hosted the Berlin Conference that formalized colonial partition.",
+      "important": true
+    },
+    {
+      "target": "bipUcUtFNTpWMA",
+      "description": "Rail technology enabled deeper penetration and control of territories.",
+      "important": true
+    },
+    {
+      "target": "cDFLRz1mUDlUWQ",
+      "description": "Industrial powers sought raw materials and markets in Africa.",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "era of which British imperial expansion was a defining feature",
+      "important": true
+    },
+    {
+      "target": "eDIwfj5rUX1keA",
+      "description": "German emperor during the early phase of German colonial acquisition.",
+      "important": true
+    },
+    {
+      "target": "eEMzam1zTjhrbA",
+      "description": "Earlier power rivalries evolved into overseas competition.",
+      "important": true
+    }
+  ]
+}

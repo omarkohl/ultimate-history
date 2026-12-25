@@ -1,0 +1,148 @@
+{
+  "type": "event",
+  "name": "World War II",
+  "summary": "Deadliest war in history, between the Allies and the Axis powers led by Germany, Italy and Japan",
+  "date_start": "1 September 1939",
+  "date_end": "2 September 1945",
+  "picture": "uh_world-war-ii.jpg",
+  "picture_alt": "Photograph of German dive bombers in the air",
+  "notes": "It began in Europe with the German attack on Poland; in Asia, Japan and China had been at war since 1937. Germany surrendered on 8 May 1945 and Japan signed its surrender on 2 September 1945. Estimates of the dead range from about 60 to 75 million, most of them civilians.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-646-5188-17,_Flugzeuge_Junkers_Ju_87.jpg\">Wikimedia Commons</a> by Richard Opitz, Bundesarchiv (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en\">CC BY-SA 3.0 de</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Global",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "MHpKTjYmKHoldg",
+      "description": "treaty whose terms Germany wanted to overturn"
+    },
+    {
+      "target": "OS9nRGYlKTFDcg",
+      "description": "marshal who asked for the armistice in 1940 and led the Vichy regime"
+    },
+    {
+      "target": "Q098LzBpLihQeg",
+      "description": "German victory that brought most of western Europe under Nazi control"
+    },
+    {
+      "target": "QjdXQF4-RypsMw",
+      "description": "war in Asia that became a part of the world war"
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "earlier world war, whose unsolved problems were among the causes",
+      "important": true
+    },
+    {
+      "target": "R1deN1VWTCtLRg",
+      "description": "British Prime Minister who declared war on Germany on 3 September 1939"
+    },
+    {
+      "target": "REo4OS5ZM0Z1Wg",
+      "description": "war that ended under Truman, who took over in April 1945"
+    },
+    {
+      "target": "RWVSKktnanQ4JA",
+      "description": "invasion that opened the Eastern Front, where most German soldiers died",
+      "important": true
+    },
+    {
+      "target": "SClySGE5fSVNZQ",
+      "description": "war during which Germany murdered the Jews of the countries it occupied",
+      "important": true
+    },
+    {
+      "target": "SmN2USVbLDF5Ng",
+      "description": "war in which he commanded the Western Allies on the way to Germany"
+    },
+    {
+      "target": "TTg7NE5VdFBbaA",
+      "description": "air campaign that was the first major failure of Germany in the war"
+    },
+    {
+      "target": "TU5nN3l1Zm9jZQ",
+      "description": "conference in the last months of the war that prepared the order after it"
+    },
+    {
+      "target": "Tj54c1kxPSF3QA",
+      "description": "Italian dictator who joined the war in June 1940 on the German side",
+      "important": true
+    },
+    {
+      "target": "TlEqI3tiSEtEUw",
+      "description": "war in which he commanded at Moscow and Berlin"
+    },
+    {
+      "target": "Ty9NVFhXR2VBUg",
+      "description": "landing that began the liberation of western Europe",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "Soviet dictator who first made a pact with Hitler and then led the country that carried the main burden of the land war",
+      "important": true
+    },
+    {
+      "target": "Y0JWWV16PGZDVA",
+      "description": "emperor who returned to Ethiopia in 1941 with British help"
+    },
+    {
+      "target": "YzIjO2VIWkY6Wg",
+      "description": "battle after which Germany was mostly on the defensive in the east"
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "German dictator who started the war in Europe with the attack on Poland",
+      "important": true
+    },
+    {
+      "target": "ZUt3RFQwdyh1Lg",
+      "description": "Japanese emperor who announced his country's surrender in August 1945"
+    },
+    {
+      "target": "ZW80eyVtb3wtTA",
+      "description": "ended with the surrender of Japan a few days after the bombs"
+    },
+    {
+      "target": "Zk1rI2dmM2RzcQ",
+      "description": "economic crisis that helped the enemies of democracy to power before the war"
+    },
+    {
+      "target": "a25fbE4ubV1-Sg",
+      "description": "British Prime Minister who kept his country in the war in 1940",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "leader of China, one of the main Allied powers"
+    },
+    {
+      "target": "azlIM2ZVJENPOw",
+      "description": "attack that made the European and Asian wars one global war",
+      "important": true
+    },
+    {
+      "target": "bTZbYElsbjN4Pg",
+      "description": "agreement that made the German attack on Poland possible"
+    },
+    {
+      "target": "biVtSjN0SSpmQA",
+      "description": "Spanish dictator who favored the Axis but did not enter the war"
+    },
+    {
+      "target": "dj4yMVl5LTRhaQ",
+      "description": "organization that failed to prevent the war and was replaced by the United Nations"
+    },
+    {
+      "target": "djVdTkxmWUBtJg",
+      "description": "US President who supported the Allies with Lend-Lease and led his country in the war from 1941",
+      "important": true
+    },
+    {
+      "target": "eW9MX0gkb210Uw",
+      "description": "agreement of the year before that had failed to satisfy Hitler"
+    }
+  ]
+}

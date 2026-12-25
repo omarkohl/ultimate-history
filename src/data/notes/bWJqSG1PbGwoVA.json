@@ -1,0 +1,38 @@
+{
+  "type": "person",
+  "name": "Bahadur Shah Zafar",
+  "known_for": "Last Mughal emperor; nominal leader during Indian Rebellion of 1857; exiled to Burma after defeat.",
+  "date_start": "24 October 1775",
+  "date_end": "7 November 1862",
+  "picture": "uh_bahadur-shah-zafar.jpg",
+  "notes": "Also known as Bahadur Shah II. Became emperor in 1837 at age 61 with little real power. Reluctantly accepted leadership of the 1857 rebellion when mutineers arrived in Delhi. After British recaptured Delhi, he was tried for treason and exiled to Rangoon, Burma, where he died in 1862. His defeat marked the formal end of the Mughal Empire and the beginning of direct British Crown rule. Urdu: [bəˈhɑːdʊr ʃɑː zəˈfər]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Bahadur_Shah_Zafar#/media/File:Bahadur_Shah_II.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Asia::South",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "British monarch who assumed direct rule over India after Bahadur Shah's defeat and exile",
+      "important": true
+    },
+    {
+      "target": "bjBPeG0vJlldUw",
+      "description": "major uprising against British East India Company rule in which Bahadur Shah was proclaimed leader by the rebels",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "period during which the Mughal Empire finally ended and British rule was consolidated",
+      "important": true
+    },
+    {
+      "target": "eW45TGJPclIpPA",
+      "description": "fellow rebel leader who fought against British rule during the 1857 uprising",
+      "important": true
+    }
+  ]
+}

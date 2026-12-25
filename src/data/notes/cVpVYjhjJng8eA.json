@@ -1,0 +1,34 @@
+{
+  "type": "event",
+  "name": "Voyage of the Mayflower",
+  "summary": "Voyage of the Pilgrims, English religious separatists, who founded the Plymouth Colony in North America",
+  "date_start": "1620",
+  "picture": "uh_voyage-of-the-mayflower.jpg",
+  "picture_alt": "Postcard with a painting of the ship at sea at night",
+  "notes": "The ship left Plymouth in September with 102 passengers and reached Cape Cod in November. About half of the people died in the first winter. On board, the men signed the Mayflower Compact, an agreement to govern themselves.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Copyrighted_and_Published_by_A_S_Burbank,_The_Mayflower_at_Sea_(NBY_21340).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Americas::North",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Religion",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "aEBPTXg8RnN5Rw",
+      "description": "next king, whose religious policy drove thousands more Puritans to New England",
+      "important": true
+    },
+    {
+      "target": "byR0SHg6MllzUQ",
+      "description": "war of independence by the colonies that had grown out of such settlements",
+      "important": true
+    },
+    {
+      "target": "ent1PTM_VkpCWA",
+      "description": "king whose pressure on religious separatists was a reason for the emigration",
+      "important": true
+    }
+  ]
+}

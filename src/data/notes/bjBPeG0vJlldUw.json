@@ -1,0 +1,50 @@
+{
+  "type": "event",
+  "name": "Indian Rebellion",
+  "summary": "Major uprising by Indian soldiers and civilians against British East India Company rule; led to direct British Crown control of India.",
+  "date_start": "10 May 1857",
+  "date_end": "1858",
+  "picture": "uh_indian-rebellion.jpg",
+  "picture_alt": "Painting of the British generals meeting after the relief of Lucknow",
+  "notes": "Also known as the Sepoy Mutiny. Led to the dissolution of the East India Company and establishment of the British Raj under the Crown.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:The_Relief_of_Lucknow,_1857_by_Thomas_Jones_Barker.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Asia::South",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "Became Empress of India following the rebellion's suppression.",
+      "important": true
+    },
+    {
+      "target": "Tk5lYWx2XkNNfA",
+      "description": "Part of broader 19th century imperial expansion.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "bWJqSG1PbGwoVA",
+      "description": "Last Mughal emperor, nominally restored to power by rebels in Delhi.",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "Occurred during Victoria's reign, led to major changes in British India policy.",
+      "important": true
+    },
+    {
+      "target": "eEMzam1zTjhrbA",
+      "description": "British military context of the period, shortly before the rebellion.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "eW45TGJPclIpPA",
+      "description": "Queen of Jhansi who led one of the most famous resistance campaigns against the British.",
+      "important": true
+    }
+  ]
+}

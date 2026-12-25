@@ -1,0 +1,64 @@
+{
+  "type": "period",
+  "name": "Pax Romana",
+  "summary": "Roughly 200-year period of relative peace, stability, and prosperity in the Roman Empire",
+  "date_start": "27 BCE",
+  "date_end": "180",
+  "picture": "uh_pax-romana.jpg",
+  "picture_alt": "Photograph of the Ara Pacis, the altar of peace of Augustus in Rome",
+  "source_license": "https://en.wikipedia.org/wiki/Pax_Romana<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Ara_Pacis_Rom.jpg\">Wikimedia Commons</a> by Manfred Heyde (<a href=\"https://creativecommons.org/licenses/by-sa/3.0\">CC BY-SA 3.0</a>)",
+  "tags": [
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "K11MclVtIypsQw",
+      "description": "emperor whose death in 180 marks the era's conventional end",
+      "important": true
+    },
+    {
+      "target": "Q35NZzBKQE51ew",
+      "description": "emperor whose peaceful 23-year reign epitomized the stability of the era",
+      "important": true
+    },
+    {
+      "target": "QTxNWXBacGJMYA",
+      "description": "state whose first two centuries it covers",
+      "important": true
+    },
+    {
+      "target": "Si8_ekBrX1JtVw",
+      "description": "strengthened by his policy of defense in place of conquest"
+    },
+    {
+      "target": "U09EITBXQEBAKg",
+      "description": "emperor whose erratic and tyrannical rule is considered to have ended the era",
+      "important": true
+    },
+    {
+      "target": "ZFVacDlMTyRhaA",
+      "description": "continued under the second emperor, who avoided expansion"
+    },
+    {
+      "target": "ZTg2PUhhSHE_eA",
+      "description": "ended a century of civil wars and made the period of peace possible",
+      "important": true
+    },
+    {
+      "target": "c0VSWGFPZDt-cg",
+      "description": "period that began with the rule of the first emperor",
+      "important": true
+    },
+    {
+      "target": "cERmVmctIW4sOw",
+      "description": "long peace that ended with Commodus and was followed by growing instability",
+      "important": true
+    },
+    {
+      "target": "emB4cFdOQ3QwVQ",
+      "description": "included his reign, when the empire was at its largest",
+      "important": true
+    }
+  ]
+}

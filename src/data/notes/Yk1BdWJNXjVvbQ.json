@@ -1,0 +1,43 @@
+{
+  "type": "person",
+  "name": "Frederick Douglass",
+  "known_for": "American abolitionist, writer, and orator; escaped slavery to become leading voice for abolition and civil rights.",
+  "date_start": "c. February 1818",
+  "date_end": "20 February 1895",
+  "picture": "uh_frederick-douglass.jpg",
+  "notes": "Born Frederick Augustus Washington Bailey. Born into slavery; escaped in 1838. Published influential autobiography <i>Narrative of the Life of Frederick Douglass</i> (1845). Founded abolitionist newspaper <i>The North Star</i>. Powerful orator whose speeches galvanized anti-slavery movement. After Civil War, continued advocating for civil rights and women's suffrage until his death.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Frederick_Douglass#/media/File:Frederick_Douglass_(circa_1879)_(cropped).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "S3I9QVBfZGp1UA",
+      "description": "president whom Douglass pressured to make emancipation a war aim and to allow Black soldiers in Union army",
+      "important": true
+    },
+    {
+      "target": "aThxW2BUJHlNOw",
+      "description": "constitutional abolition of slavery that fulfilled Douglass's life work",
+      "important": true
+    },
+    {
+      "target": "aWBHKX5TSkg2PA",
+      "description": "Secretary of State and fellow abolitionist with whom Douglass worked on anti-slavery efforts",
+      "important": true
+    },
+    {
+      "target": "bFBRLTNtbDQkNw",
+      "description": "decree Douglass had long advocated for and celebrated as a crucial step toward freedom",
+      "important": true
+    },
+    {
+      "target": "dUQpM1ooXWc0",
+      "description": "conflict during which Douglass recruited Black troops and advocated for emancipation",
+      "important": true
+    }
+  ]
+}

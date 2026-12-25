@@ -1,0 +1,47 @@
+{
+  "type": "person",
+  "name": "Victor Hugo",
+  "known_for": "French novelist and poet; leader of French Romanticism",
+  "date_start": "26 February 1802",
+  "date_end": "22 May 1885",
+  "picture": "uh_victor-hugo.jpg",
+  "notes": "Author of <i>Les Misérables</i> and <i>The Hunchback of Notre-Dame</i>; political exile for years.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Victor_Hugo#/media/File:Victor_Hugo_by_Étienne_Carjat_1876_-_full.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Culture"
+  ],
+  "relations": [
+    {
+      "target": "RHR5WnE1VTlScQ",
+      "description": "upheaval during which Hugo emerged as a major political voice",
+      "important": true
+    },
+    {
+      "target": "SDRRWkQmMFY-eA",
+      "description": "republic in whose politics Hugo participated and whose struggles he later chronicled",
+      "important": true
+    },
+    {
+      "target": "ZGdpeUorQ2Q-eg",
+      "description": "revolutionary episode Hugo sympathized with to an extent, defending the Communards’ rights after its suppression",
+      "important": true
+    },
+    {
+      "target": "bUZDVH19ay41bQ",
+      "description": "regime Hugo criticized vehemently, prompting his exile to the Channel Islands",
+      "important": true
+    },
+    {
+      "target": "cC5pTD0jNlJoLw",
+      "description": "ruler whose authoritarian regime Hugo opposed, leading to his long exile",
+      "important": true
+    },
+    {
+      "target": "dVNvWDA7JDZXXQ",
+      "description": "fellow French literary giant who shared Hugo’s prominence in Romanticism",
+      "important": true
+    }
+  ]
+}

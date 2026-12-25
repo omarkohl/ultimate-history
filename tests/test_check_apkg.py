@@ -1,4 +1,5 @@
 import json
+import shutil
 import subprocess
 import sys
 from collections.abc import Callable
@@ -112,8 +113,11 @@ def without_notes(deck: dict[str, Any]) -> None:
 
 
 def write_source(repo: Path, ds: Dataset) -> None:
+    data = repo / "src" / "data"
+    shutil.rmtree(data / "notes")
+    (data / "notes").mkdir()
     for name, content in encode(ds).items():
-        (repo / "src" / "data" / name).write_bytes(content)
+        (data / name).write_bytes(content)
 
 
 OLD_NOTES = (

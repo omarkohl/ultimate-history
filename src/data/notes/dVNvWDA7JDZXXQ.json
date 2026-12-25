@@ -1,0 +1,44 @@
+{
+  "type": "person",
+  "name": "Alexandre Dumas",
+  "known_for": "French novelist and playwright; author of <i>The Three Musketeers</i> and <i>The Count of Monte Cristo</i>; leading figure of French Romanticism.",
+  "date_start": "24 July 1802",
+  "date_end": "5 December 1870",
+  "picture": "uh_alexandre-dumas.jpg",
+  "picture_alt": "Dumas in 1855",
+  "notes": "One of the most prolific and popular French authors; his works helped shape the modern adventure genre. In 2002, his ashes were re-interred at the Panthéon by President Chirac in recognition of his literary legacy. French: [alɛksɑ̃dʁ dyma]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Alexandre_Dumas#/media/File:Alexander_Dumas_père_par_Nadar_-_Google_Art_Project.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Culture"
+  ],
+  "relations": [
+    {
+      "target": "RHR5WnE1VTlScQ",
+      "description": "supported the revolution and unsuccessfully ran for the National Assembly, reflecting his political engagement alongside his literary career",
+      "important": true
+    },
+    {
+      "target": "SDRRWkQmMFY-eA",
+      "description": "politically active during this period, having supported the revolution that established it and attempted to enter politics",
+      "important": true
+    },
+    {
+      "target": "cnhmL1NeaiNJUg",
+      "description": "contemporary and fellow leader of French Romanticism who shared literary circles with Dumas",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "upheaval that shaped the political context and themes of Dumas's historical novels",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "military leader whose era influenced Dumas's historical novels; Dumas's father served as general under Napoleon",
+      "important": true
+    }
+  ]
+}

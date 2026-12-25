@@ -1,0 +1,38 @@
+{
+  "type": "person",
+  "name": "Empress Elisabeth of Austria",
+  "known_for": "Empress of Austria and Queen of Hungary; unconventional royal known for beauty, restlessness, and tragic life.",
+  "date_start": "24 December 1837",
+  "date_end": "10 September 1898",
+  "picture": "uh_empress-elisabeth-of-austria.jpg",
+  "notes": "Nicknamed Sisi. Married Franz Joseph at age 16. Clashed with Habsburg court traditions and her domineering mother-in-law. Developed deep affection for Hungary and its people. Increasingly withdrew from public life, traveling obsessively. Assassinated in Geneva in 1898 by Italian anarchist Luigi Lucheni. Her tragic life and death made her a romantic legend. German: [eˈliːzabɛt], nicknamed Sisi [ˈsɪsiː]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Empress_Elisabeth_of_Austria#/media/File:Isabel_da_Áustria_1867.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "ZUdPXmFDUCkoeQ",
+      "description": "nephew by marriage whose future role contrasted with Sisi's withdrawal from court",
+      "important": true
+    },
+    {
+      "target": "c1NQQUZeSW08bQ",
+      "description": "husband whose rigid court life Sisi found suffocating; their marriage was troubled",
+      "important": true
+    },
+    {
+      "target": "cnF8azMpLWlmdA",
+      "description": "constitutional settlement that made Sisi Queen of Hungary, a role she embraced more than Empress of Austria",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "period during which Sisi's unconventional behavior defied royal expectations",
+      "important": true,
+      "one_way": true
+    }
+  ]
+}

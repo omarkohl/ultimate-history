@@ -1,0 +1,47 @@
+{
+  "type": "person",
+  "name": "William H. Seward",
+  "known_for": "American statesman; Secretary of State under Lincoln and Johnson; negotiated the Alaska Purchase; prevented foreign intervention in Civil War.",
+  "date_start": "16 May 1801",
+  "date_end": "10 October 1872",
+  "picture": "uh_william-h-seward.jpg",
+  "notes": "Lincoln's closest and most influential adviser. Target of 1865 assassination plot; seriously wounded by Lewis Powell on the night Lincoln was killed. Negotiated the Alaska Purchase from Russia for $7.2 million in 1867, called 'Seward's Folly' at the time but later considered his greatest achievement.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/William_H._Seward#/media/File:William_H._Seward_-_1851.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "S3I9QVBfZGp1UA",
+      "description": "president who appointed Seward as Secretary of State; developed an extraordinary partnership with him during the Civil War",
+      "important": true
+    },
+    {
+      "target": "Yk1BdWJNXjVvbQ",
+      "description": "fellow abolitionist with whom Seward worked on anti-slavery efforts",
+      "important": true
+    },
+    {
+      "target": "YlpbUVVQOyohTg",
+      "description": "president under whom Seward continued serving as Secretary of State and whom he supported during impeachment",
+      "important": true
+    },
+    {
+      "target": "aThxW2BUJHlNOw",
+      "description": "amendment that Seward proclaimed as Secretary of State on December 18, 1865",
+      "important": true
+    },
+    {
+      "target": "dUQpM1ooXWc0",
+      "description": "conflict during which Seward managed international affairs and prevented UK and France from recognizing the Confederacy",
+      "important": true
+    },
+    {
+      "target": "eSVNNlIqYnVvYw",
+      "description": "general with whom Seward worked on post-war Reconstruction policies",
+      "important": true
+    }
+  ]
+}

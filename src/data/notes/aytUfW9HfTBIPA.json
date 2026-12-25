@@ -1,0 +1,44 @@
+{
+  "type": "event",
+  "name": "Second Schleswig War",
+  "summary": "War between Denmark and Prussia-Austria over Schleswig-Holstein; Denmark's defeat led to major territorial losses and strengthened Prussia.",
+  "date_start": "1 February 1864",
+  "date_end": "30 October 1864",
+  "picture": "uh_second-schleswig-war.jpg",
+  "picture_alt": "Painting of Prussian soldiers storming the island of Als",
+  "notes": "Denmark lost 40% of its territory and about one million people. The war demonstrated Prussian military strength and Bismarck's diplomatic cunning.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:1866_Camphausen_Crossing_to_Alsen_anagoria.JPG\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Northern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Q2JhTkI_US9gIQ",
+      "description": "King whose signing of the November Constitution triggered the conflict.",
+      "important": true
+    },
+    {
+      "target": "RXRkKn1tLy4xJA",
+      "description": "The final war in Bismarck's unification strategy.",
+      "important": true
+    },
+    {
+      "target": "YlpnWEh1cCRWdA",
+      "description": "This war was the first of Bismarck's three wars leading to unification.",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "description": "Prussian Minister-President who provoked the war to advance German unification.",
+      "important": true
+    },
+    {
+      "target": "eko0JXwxS1JONA",
+      "description": "Prussia and Austria fought over control of the duchies gained in this war.",
+      "important": true
+    }
+  ]
+}

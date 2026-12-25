@@ -1,0 +1,60 @@
+{
+  "type": "person",
+  "name": "John Locke",
+  "known_for": "English philosopher of natural rights, government by consent and toleration, whose ideas shaped liberal political thought",
+  "date_start": "29 August 1632",
+  "date_end": "28 October 1704",
+  "picture": "uh_john-locke.jpg",
+  "picture_alt": "Portrait of an elderly John Locke with long white hair, in a brown robe",
+  "notes": "His main works, Two Treatises of Government and An Essay Concerning Human Understanding, appeared in 1689-1690.",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/John_Locke#/media/File:Godfrey_Kneller_-_Portrait_of_John_Locke_(Hermitage).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Culture",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RSxjfSY8Zkh9Og",
+      "description": "earlier contract theorist, against whose idea of absolute power he argued for limits",
+      "important": true
+    },
+    {
+      "target": "SVVUTW9iST5ESQ",
+      "description": "revolution that let Locke return from exile in 1689; the preface of his Two Treatises of Government defends it",
+      "important": true
+    },
+    {
+      "target": "ZTZYQSlmbD40UA",
+      "description": "admirer who made Locke's ideas known in France",
+      "important": true
+    },
+    {
+      "target": "Zll2azJqNmdIMg",
+      "description": "critic who defended inborn ideas against his theory that the mind begins as a blank page",
+      "important": true
+    },
+    {
+      "target": "aU84RmsuLi1pMg",
+      "description": "Dutch prince whose accession to the English throne let Locke return after five years of exile in the Dutch Republic",
+      "important": true
+    },
+    {
+      "target": "b206aXQmPUc-VQ",
+      "description": "document that used his idea that a people may remove a government that violates its rights",
+      "important": true
+    },
+    {
+      "target": "c0w7KFtnPXV-cQ",
+      "description": "philosopher whose works Locke read with more interest than the classical curriculum of his studies, although he later rejected innate ideas",
+      "important": true
+    },
+    {
+      "target": "cCplLy1FeTBbeA",
+      "description": "movement of which Locke was one of the most influential thinkers; his writings influenced Voltaire and Rousseau",
+      "important": true
+    }
+  ]
+}

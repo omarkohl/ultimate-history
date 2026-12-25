@@ -1,0 +1,42 @@
+{
+  "type": "event",
+  "name": "Declaration of Independence of the United States",
+  "summary": "Document in which thirteen colonies left the British Empire and declared that all men are created equal",
+  "date_start": "4 July 1776",
+  "picture": "uh_declaration-of-independence-of-the-united-states.jpg",
+  "picture_alt": "The handwritten document with the signatures at the bottom",
+  "notes": "Thomas Jefferson was the main author. Congress voted for independence on 2 July and adopted the text on 4 July 1776; most delegates signed it on 2 August. It names \"Life, Liberty and the pursuit of Happiness\" as rights of all people.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:United_States_Declaration_of_Independence.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "S3I9QVBfZGp1UA",
+      "description": "president who built his Gettysburg Address on the sentence that all men are created equal",
+      "important": true
+    },
+    {
+      "target": "bDpFNjBfNGgodQ",
+      "description": "philosopher whose theory of natural rights influenced the text",
+      "important": true
+    },
+    {
+      "target": "byR0SHg6MllzUQ",
+      "description": "adopted in the second year of the war",
+      "important": true
+    },
+    {
+      "target": "cCplLy1FeTBbeA",
+      "description": "movement whose ideas of natural rights and government by consent the text expresses",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "revolution whose Declaration of the Rights of Man followed this example thirteen years later",
+      "important": true
+    }
+  ]
+}

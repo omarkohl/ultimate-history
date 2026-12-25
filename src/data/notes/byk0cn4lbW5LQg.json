@@ -1,0 +1,46 @@
+{
+  "type": "event",
+  "name": "Haitian Revolution",
+  "summary": "Successful uprising of enslaved people that ended French rule and created the first independent state in Latin America",
+  "date_start": "August 1791",
+  "date_end": "1 January 1804",
+  "picture": "uh_haitian-revolution.jpg",
+  "picture_alt": "Painting of a battle between Polish soldiers in French service and Haitian fighters on a hill with palm trees",
+  "notes": "The French colony of Saint-Domingue was the richest in the Caribbean, based on sugar, coffee and slavery. Jean-Jacques Dessalines declared the independence of Haiti on 1 January 1804.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Battle_for_Palm_Tree_Hill.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::Caribbean",
+    "UH::Theme::Politics",
+    "UH::Theme::Society",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RChWKGF2SDoqNA",
+      "description": "leader who made an army out of the uprising and ruled the colony until 1802",
+      "important": true
+    },
+    {
+      "target": "aWVXXURjQGh-LQ",
+      "description": "earlier uprising of slaves, which failed; that of Haiti is regarded as the first to found a state",
+      "important": true
+    },
+    {
+      "target": "by9vVDdqbjJ3Vw",
+      "description": "South American leader who received weapons and shelter from Haiti in 1816 and promised to free the slaves",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "revolution whose promise of equality encouraged the uprising and whose Convention abolished slavery in 1794",
+      "important": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "ruler who sent an army in 1802 to regain control and allowed slavery again in the colonies",
+      "important": true
+    }
+  ]
+}

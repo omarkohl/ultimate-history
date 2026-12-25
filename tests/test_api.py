@@ -16,7 +16,15 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
-from tests.factories import PERIOD, REGION, dataset, event, make_repo, person
+from tests.factories import (
+    PERIOD,
+    REGION,
+    dataset,
+    event,
+    make_repo,
+    note_file,
+    person,
+)
 from uh.api import event_stream
 from uh.app import ServeConfig, create_app, create_store, parse_serve_args
 from uh.changeset import Changeset, Op
@@ -92,9 +100,7 @@ def test_a_period_is_created_and_edited_like_other_notes(tmp_path: Path) -> None
         n for n in client.get("/api/snapshot").json()["notes"] if n["type"] == "period"
     ]
     assert (era["name"], era["date_end"]) == ("Test Era", "")
-    assert '"Test Era","a test","1700"' in (repo / "src/data/period.csv").read_text(
-        encoding="utf-8"
-    )
+    assert '"name": "Test Era"' in note_file(repo, era["guid"]).read_text()
     hits = client.get("/api/notes", params={"type": "period"}).json()
     assert [h["title"] for h in hits] == ["Test Era"]
 
@@ -131,7 +137,7 @@ def test_create_patch_delete_through_crud_endpoints(
     created = client.post("/api/notes", json={**create_body(), "ref": "n"})
     assert created.status_code == 200
     guid = created.json()["created"]["n"]
-    assert "Test Person N" in (tmp_path / "src" / "data" / "person.csv").read_text()
+    assert "Test Person N" in note_file(tmp_path, guid).read_text()
 
     version = version_of(client, guid)
     missing = client.patch(f"/api/notes/{nid(guid)}", json={"fields": {"notes": "x"}})
@@ -262,7 +268,7 @@ def test_uploads_pictures_and_media(client: TestClient, tmp_path: Path) -> None:
         "Alt text",
     )
     assert client.get("/media/uh_test-person-a.jpg").content == b"jpeg"
-    assert client.get("/media/..%2Fdata%2Fperson.csv").status_code == 404
+    assert client.get("/media/..%2Fdata%2Ftags.json").status_code == 404
     assert client.get("/media/missing.png").status_code == 404
 
     assert client.delete(f"/api/notes/{nid('p1')}/picture").status_code == 200
@@ -325,11 +331,11 @@ def test_validate_lists_period_tags_that_do_not_fit_the_dates(tmp_path: Path) ->
 def test_invalid_files_block_writes_and_show_in_status(tmp_path: Path) -> None:
     repo = make_repo(tmp_path)
     client = client_for(repo)
-    path = repo / "src" / "data" / "qa.csv"
+    path = note_file(repo, "q1")
     path.write_bytes(path.read_bytes().replace(b'"answer"', b'"answr"'))
     status = client.get("/api/status").json()
     assert status["files_valid"] is False
-    assert {e["code"] for e in status["errors"]} >= {"unknown_column"}
+    assert {e["code"] for e in status["errors"]} == {"unknown_field"}
     refused = client.post("/api/notes", json=create_body())
     assert (refused.status_code, error_codes(refused)) == (409, ["files_invalid"])
     assert client.get("/api/snapshot").status_code == 200
@@ -342,7 +348,7 @@ def test_external_edits_are_visible_on_the_next_request(tmp_path: Path) -> None:
         client.get(f"/api/notes/{nid('p1')}").json()["known_for"]
         == "known Test Person A"
     )
-    path = repo / "src" / "data" / "person.csv"
+    path = note_file(repo, "p1")
     path.write_bytes(path.read_bytes().replace(b"known Test Person A", b"external"))
     assert client.get(f"/api/notes/{nid('p1')}").json()["known_for"] == "external"
 

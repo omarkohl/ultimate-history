@@ -1,0 +1,94 @@
+{
+  "type": "event",
+  "name": "Industrial Revolution",
+  "summary": "Transition to mechanized production, steam power, and factories; massive changes in work, population, and technology.",
+  "date_start": "c. 1760",
+  "date_end": "c. 1840",
+  "picture": "uh_industrial-revolution.jpg",
+  "picture_alt": "Engraving of workers at power looms in a cotton mill",
+  "notes": "Child labor laws, public health reforms, and modern labor movements all emerged as direct responses to industrial society’s problems.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Powerloom_weaving_in_1835.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Europe",
+    "UH::Theme::Economy",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "Qi8pcmdaNzdvWg",
+      "description": "Engineered railways and bridges that became icons of industrial engineering.",
+      "important": true
+    },
+    {
+      "target": "RHQ6cmFNbCw0Yw",
+      "description": "scientist whose latent heat theory influenced steam engine development"
+    },
+    {
+      "target": "Rm5YPXB4MypiLg",
+      "description": "philosopher who critiqued the conditions created by the economic and social transformation"
+    },
+    {
+      "target": "S2UtTE5EOFA5dQ",
+      "description": "engineer whose railways and bridges helped to drive the transformation"
+    },
+    {
+      "target": "SXlTSH1zTnsxSA",
+      "description": "exhibition that showcased the achievements of industrialization",
+      "important": true
+    },
+    {
+      "target": "SzkuM2JNWEtURw",
+      "description": "Pioneered steam locomotives, making rail transport a hallmark of industrial change.",
+      "important": true
+    },
+    {
+      "target": "TEh0eWRFKX03bg",
+      "description": "Improved the steam engine, helping to trigger the shift to mechanized industry.",
+      "important": true
+    },
+    {
+      "target": "b2s3c2RubyEuMw",
+      "description": "social critic who analyzed the conditions of the industrial working class in detail",
+      "important": true
+    },
+    {
+      "target": "bipUcUtFNTpWMA",
+      "description": "Railway construction was a major outcome and driver of industrialization.",
+      "important": true
+    },
+    {
+      "target": "cDFLRz1mUDlUWQ",
+      "description": "Built upon earlier industrial changes with new technologies and industries.",
+      "important": true
+    },
+    {
+      "target": "cFdIclNLKlFr",
+      "description": "manufacturer whose Boulton & Watt steam engine freed industry from geographical constraints",
+      "important": true
+    },
+    {
+      "target": "cHEoZklhVltbUw",
+      "description": "industrialist who contributed innovations in chemistry and iron and backed Watt's engine"
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "era that saw the culmination and continuation of industrialization",
+      "important": true
+    },
+    {
+      "target": "dGc4LFMyREpRKw",
+      "description": "novelist who depicted the urban hardships of industrialization"
+    },
+    {
+      "target": "dUQpM1ooXWc0",
+      "description": "Industrial capacity, especially in the North, shaped the course of the conflict.",
+      "important": true
+    },
+    {
+      "target": "dkAybzhqd2QtIw",
+      "description": "engineer who contributed tunnelling innovations"
+    }
+  ]
+}

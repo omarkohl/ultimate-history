@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from uh.codec import encode
+from uh.codec import encode, path_of
 from uh.model import Dataset, Note, Relation, Tag
 
 REGION = "UH::Region::Europe"
@@ -55,8 +55,12 @@ def make_repo(tmp_path: Path, ds: Dataset | None = None) -> Path:
         relations=(Relation("p1", "p2", "x", True),),
     )
     data = tmp_path / "src" / "data"
-    data.mkdir(parents=True)
+    (data / "notes").mkdir(parents=True)
     (tmp_path / "src" / "media").mkdir()
     for name, content in encode(ds).items():
         (data / name).write_bytes(content)
     return tmp_path
+
+
+def note_file(repo: Path, guid: str) -> Path:
+    return repo / "src" / "data" / path_of(guid)

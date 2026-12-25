@@ -6,11 +6,11 @@ allowed-tools: Bash, Read, Grep, Glob
 
 # Entity Manager Skill
 
-Manage historical entities (persons, events, QA, cloze) through the HTTP API of the local app (design: `docs/design/webapp.md` section 6). Every change is validated and written to the CSV files in `src/data/` at once.
+Manage historical entities (persons, events, QA, cloze) through the HTTP API of the local app (design: `docs/design/webapp.md` section 6). Every change is validated and written to the JSON files in `src/data/` at once.
 
 **Accuracy is fundamental.** Never invent facts, dates or relations. If in doubt, check Wikipedia or ask the user. Leave a field empty rather than guess. Cross-check everything you write.
 
-**NEVER read the `.env` file.** Do not read or edit the CSV files in `src/data/` directly: read through the API, write through changesets.
+**NEVER read the `.env` file.** Do not read or edit the files in `src/data/` directly: read through the API, write through changesets.
 
 ## Start the server
 
@@ -114,7 +114,7 @@ Important relations (max 5 persons + 5 events + 5 periods per note) are shown on
 
 ## Review
 
-The server writes the CSV files. Show the user the result with `jj diff`. Do not commit: the user decides. To undo, send the `inverse` ops of the changeset result.
+The server writes the data files. Show the user the result with `jj diff`. Do not commit: the user decides. To undo, send the `inverse` ops of the changeset result.
 
 ## Tagging System
 

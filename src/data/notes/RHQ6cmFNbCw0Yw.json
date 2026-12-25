@@ -1,0 +1,37 @@
+{
+  "type": "person",
+  "name": "Joseph Black",
+  "known_for": "Scottish chemist and physicist; discovered carbon dioxide, latent heat, and specific heat; influenced development of the steam engine.",
+  "date_start": "16 April 1728",
+  "date_end": "1799",
+  "picture": "uh_joseph-black.jpg",
+  "notes": "Discovery of carbon dioxide (\"fixed air\") marked a new era of research on respiratory gases by Priestley, Scheele, Lavoisier, and Cavendish. His theory of latent heat was the beginning of thermodynamics.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Joseph_Black#/media/File:Joseph_Black_b1728.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "TEh0eWRFKX03bg",
+      "description": "friend whose steam engine development was influenced by Black's theory of latent heat",
+      "important": true
+    },
+    {
+      "target": "cCplLy1FeTBbeA",
+      "description": "intellectual movement during which Black worked within the Scottish Enlightenment alongside David Hume, Adam Smith, and James Hutton",
+      "important": true
+    },
+    {
+      "target": "cFdIclNLKlFr",
+      "description": "manufacturer whom Black connected with Watt to facilitate proper funding for the steam engine",
+      "important": true
+    },
+    {
+      "target": "d1hpWSh4dGNWVg",
+      "description": "transformation that Black's latent heat theory helped enable through its influence on steam engine development",
+      "important": true
+    }
+  ]
+}

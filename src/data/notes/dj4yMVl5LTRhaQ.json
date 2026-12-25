@@ -1,0 +1,75 @@
+{
+  "type": "event",
+  "name": "League of Nations",
+  "summary": "First worldwide organization of states for keeping the peace; forerunner of the United Nations",
+  "date_start": "10 January 1920",
+  "date_end": "April 1946",
+  "picture": "uh_league-of-nations.jpg",
+  "picture_alt": "Photograph of the full assembly hall of the League in Geneva",
+  "notes": "Its seat was in Geneva. The United States never joined, and the League had no army of its own. Japan and Germany left in 1933 and Italy in 1937. The Soviet Union was a member from 1934 until its expulsion in 1939 for the attack on Finland.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-09042,_Genf,_V%C3%B6lkerbund,_Sitzungssaal.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Global",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "MHpKTjYmKHoldg",
+      "description": "treaty whose first part was the Covenant of the League",
+      "important": true
+    },
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "failed in its main task when the war began; the United Nations took its place",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "war whose horrors led to the wish for an organization to keep the peace"
+    },
+    {
+      "target": "R1MseUExN1lxYQ",
+      "description": "lost its remaining authority when its sanctions did not stop Italy",
+      "important": true
+    },
+    {
+      "target": "REEybTFGZ1BfQQ",
+      "description": "organization that admitted Germany in 1926 through his policy",
+      "important": true
+    },
+    {
+      "target": "S2l0UGNLJE5RQw",
+      "description": "conference that adopted the Covenant of the League",
+      "important": true
+    },
+    {
+      "target": "TU5nN3l1Zm9jZQ",
+      "description": "replaced by the United Nations, for which the three powers settled important details"
+    },
+    {
+      "target": "TitYWWRXeytdQg",
+      "description": "US president who proposed the League in his Fourteen Points but failed to bring his own country into it",
+      "important": true
+    },
+    {
+      "target": "Y0JWWV16PGZDVA",
+      "description": "heard his appeal for help in 1936 but did not act",
+      "important": true
+    },
+    {
+      "target": "cU1KOj5sbSgkMQ",
+      "description": "gained Germany as a member in 1926 through the agreements"
+    },
+    {
+      "target": "cn4hNzRhRCxUeQ",
+      "description": "failed its first great test when Japan answered its criticism by leaving in 1933",
+      "important": true
+    },
+    {
+      "target": "d2w-OW96XWdCRQ",
+      "description": "British Prime Minister who helped to negotiate the Covenant",
+      "important": true
+    }
+  ]
+}

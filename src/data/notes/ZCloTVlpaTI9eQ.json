@@ -1,0 +1,50 @@
+{
+  "type": "person",
+  "name": "Diocletian",
+  "known_for": "Roman emperor who stabilized the empire, divided its rule among four men and ordered the last great persecution of Christians",
+  "date_start": "c. 244",
+  "date_end": "c. 312",
+  "picture": "uh_diocletian.jpg",
+  "picture_alt": "Marble head of Diocletian with a short beard and a large wreath",
+  "notes": "He came from a humble family in Dalmatia. In 305 he became the first emperor to give up power of his own free will. The center of the city of Split in Croatia grew inside the walls of his retirement palace. The years of his birth and death are not certain.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Istanbul_Archaeology_Museum_Bust_of_Diocletian,_from_Nikomedia,_Izmit,_end_3rd_century_AD_1536.jpg\">Wikimedia Commons</a> by Dosseman (<a href=\"https://creativecommons.org/licenses/by-sa/4.0\">CC BY-SA 4.0</a>)",
+  "tags": [
+    "UH::Period::3rd_Century",
+    "UH::Period::4th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "RH1DWG8yZS5Naw",
+      "description": "founder of the religion that he tried to suppress",
+      "important": true
+    },
+    {
+      "target": "SUkmJkNld3JmPA",
+      "description": "son of one of his co-rulers, who destroyed his system of four rulers and became sole emperor",
+      "important": true
+    },
+    {
+      "target": "YDBxM1FoQGpN",
+      "description": "agreement that ended the policy of persecution that he had started in 303",
+      "important": true
+    },
+    {
+      "target": "ZkFfPlU3LUUwMw",
+      "description": "battle between Constantine and Maxentius, both sons of his former co-rulers",
+      "important": true
+    },
+    {
+      "target": "c0VSWGFPZDt-cg",
+      "description": "first emperor, whose fiction of a restored republic he replaced by open monarchy",
+      "important": true
+    },
+    {
+      "target": "cERmVmctIW4sOw",
+      "description": "period of chaos that he ended with a new system of rule",
+      "important": true
+    }
+  ]
+}

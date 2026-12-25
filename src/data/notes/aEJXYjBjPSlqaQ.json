@@ -1,0 +1,42 @@
+{
+  "type": "person",
+  "name": "Jefferson Davis",
+  "known_for": "President of the Confederate States; led the South during the Civil War.",
+  "date_start": "3 June 1808",
+  "date_end": "6 December 1889",
+  "picture": "uh_jefferson-davis.jpg",
+  "notes": "Former U.S. Senator and Secretary of War under Franklin Pierce. Elected Confederate president in February 1861. Struggled with internal Confederate politics and state governors who resisted central authority. Captured in Georgia in May 1865 and imprisoned for two years but never tried for treason.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Jefferson_Davis#/media/File:President-Jefferson-Davis.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "S3I9QVBfZGp1UA",
+      "description": "opposing president whose Union government Davis's Confederacy fought against",
+      "important": true
+    },
+    {
+      "target": "Z3x8ZClrXngtcA",
+      "description": "commanding general of Confederate armies whose military leadership Davis depended upon",
+      "important": true
+    },
+    {
+      "target": "aDZAckVfTj95Tg",
+      "description": "former Senate colleague with whom Davis debated slavery and states' rights",
+      "important": true
+    },
+    {
+      "target": "cnUxXWdHaE5RcA",
+      "description": "general on whose battlefield successes Davis's military hopes depended heavily",
+      "important": true
+    },
+    {
+      "target": "dUQpM1ooXWc0",
+      "description": "conflict in which Davis served as president of the Confederate States from 1861 to 1865",
+      "important": true
+    }
+  ]
+}

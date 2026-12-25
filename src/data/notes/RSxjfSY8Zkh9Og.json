@@ -1,0 +1,49 @@
+{
+  "type": "person",
+  "name": "Thomas Hobbes",
+  "known_for": "English philosopher who argued in Leviathan (1651) that people need a strong state to escape a war of all against all",
+  "date_start": "5 April 1588",
+  "date_end": "4 December 1679",
+  "picture": "uh_thomas-hobbes.jpg",
+  "picture_alt": "Painting of the elderly Hobbes with white hair, black clothes and a white collar",
+  "notes": "In his words, life without a state is \"solitary, poor, nasty, brutish, and short\". He joked that fear was his twin, because his mother gave birth to him when she heard about the Spanish Armada. Dates are in the Old Style calendar.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Thomas_Hobbes_by_John_Michael_Wright_(colour)_(3x4_cropped).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Culture",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RkNIZSEseCYyZQ",
+      "description": "scientist whom he visited in Italy and whose physics of motion influenced his philosophy",
+      "important": true
+    },
+    {
+      "target": "Y1ZQR10-REhMRA",
+      "description": "philosopher who rejected his dark picture of human nature",
+      "important": true
+    },
+    {
+      "target": "Z0VfRkhqJUouQg",
+      "description": "prince to whom he taught mathematics in exile in Paris and who later gave him a pension",
+      "important": true
+    },
+    {
+      "target": "bDpFNjBfNGgodQ",
+      "description": "philosopher who also started from a social contract but concluded that government must be limited",
+      "important": true
+    },
+    {
+      "target": "c0w7KFtnPXV-cQ",
+      "description": "philosopher against whose Meditations he wrote objections",
+      "important": true
+    },
+    {
+      "target": "ckQzTCRhLn5nUw",
+      "description": "war whose chaos confirmed his belief in a strong state",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "type": "event",
+  "name": "Gallic Wars",
+  "summary": "Roman conquest of the area of present-day France and Belgium, described by the commander himself in a famous book",
+  "date_start": "58 BCE",
+  "date_end": "50 BCE",
+  "picture": "uh_gallic-wars.jpg",
+  "picture_alt": "Painting of Vercingetorix on horseback before Julius Caesar, with his weapons on the ground",
+  "notes": "The Gauls united under Vercingetorix but were defeated at Alesia in 52 BCE. The book, Commentarii de Bello Gallico, is still a standard text in Latin lessons. The main fighting ended in 51 BCE.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Lionel_Royer_-_Vercingetorix_Throwing_down_His_Weapons_at_the_feet_of_Julius_Caesar.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::1st_Century_BCE",
+    "UH::Region::Europe::Western",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "ZTdKI3oxOT5xZg",
+      "description": "commander who conquered Gaul in eight years and used the victory for his political career",
+      "important": true
+    },
+    {
+      "target": "bWoxPUd5TXgyYA",
+      "description": "had moved the Roman border to the Rhine, beyond which Rome failed 60 years later",
+      "important": true
+    },
+    {
+      "target": "dkpObjgjZEZZYA",
+      "description": "civil war that began because the Senate ordered the victorious commander to give up his army",
+      "important": true
+    }
+  ]
+}

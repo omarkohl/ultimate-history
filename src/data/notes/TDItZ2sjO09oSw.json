@@ -1,0 +1,75 @@
+{
+  "type": "period",
+  "name": "Interwar period",
+  "summary": "Years between World War I and World War II: the League of Nations, the Great Depression and the rise of fascism",
+  "date_start": "1918",
+  "date_end": "1939",
+  "picture": "uh_interwar-period.jpg",
+  "picture_alt": "Map of the states of Europe in 1923",
+  "source_license": "https://en.wikipedia.org/wiki/Interwar_period<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Europe_in_1923.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Global"
+  ],
+  "relations": [
+    {
+      "target": "MHpKTjYmKHoldg",
+      "description": "peace treaty at its start, whose terms many Germans rejected",
+      "important": true
+    },
+    {
+      "target": "REEybTFGZ1BfQQ",
+      "description": "German foreign minister who worked for reconciliation with France",
+      "important": true
+    },
+    {
+      "target": "SkxjL3IoKCosYA",
+      "description": "step that ended democracy in Germany",
+      "important": true
+    },
+    {
+      "target": "Tj54c1kxPSF3QA",
+      "description": "leader of the first fascist government",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "ruler of the Soviet Union who forced industrialization and collective farming",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "dictator who came to power in Germany and prepared a new war",
+      "important": true
+    },
+    {
+      "target": "Zk1rI2dmM2RzcQ",
+      "description": "worldwide economic crisis that brought mass unemployment and helped extremists",
+      "important": true
+    },
+    {
+      "target": "ZzkhQ19qYmxtVg",
+      "description": "came later, after World War II",
+      "important": true
+    },
+    {
+      "target": "bVNiIUZza3VIew",
+      "description": "Brought Mussolini to power",
+      "important": true
+    },
+    {
+      "target": "diNwPkg2c2B6QQ",
+      "description": "came earlier and ended with the outbreak of World War I",
+      "important": true
+    },
+    {
+      "target": "dj4yMVl5LTRhaQ",
+      "description": "organization that was founded to keep the peace, but failed to stop aggression",
+      "important": true
+    },
+    {
+      "target": "djVdTkxmWUBtJg",
+      "description": "US president who fought the economic crisis with the New Deal",
+      "important": true
+    }
+  ]
+}

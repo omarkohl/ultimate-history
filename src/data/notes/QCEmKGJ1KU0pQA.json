@@ -1,0 +1,47 @@
+{
+  "type": "event",
+  "name": "Reign of Terror",
+  "summary": "Period of mass executions (1793-1794) led by the Committee of Public Safety; approximately 17,000 officially executed",
+  "date_start": "c. September 1793",
+  "date_end": "28 July 1794",
+  "picture": "uh_reign-of-terror.jpg",
+  "picture_alt": "Painting of the execution of Marie Antoinette by guillotine in October 1793",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Ex%C3%A9cution_de_Marie_Antoinette_le_16_octobre_1793.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "MCpueW81PWIxQA",
+      "description": "early supporter who later opposed the Terror and was executed as a moderate",
+      "important": true
+    },
+    {
+      "target": "Nz10JjBxXS9GTA",
+      "description": "dominant member of the Committee of Public Safety, who led the Terror",
+      "important": true
+    },
+    {
+      "target": "T2wrK2MhdXY_Og",
+      "description": "queen tried and executed during the Terror",
+      "important": true
+    },
+    {
+      "target": "bFdiQ01qJktFQg",
+      "description": "reaction that ended the Terror",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "revolution of which the Terror was the most radical phase",
+      "important": true
+    },
+    {
+      "target": "dzZ1cX1xJWV3UQ",
+      "description": "king executed months before the Terror formally began",
+      "important": true
+    }
+  ]
+}

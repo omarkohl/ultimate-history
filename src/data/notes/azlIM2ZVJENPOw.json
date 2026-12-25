@@ -1,0 +1,53 @@
+{
+  "type": "event",
+  "name": "Attack on Pearl Harbor",
+  "summary": "Japanese surprise attack on the US Pacific Fleet in Hawaii that brought the United States into World War II",
+  "date_start": "7 December 1941",
+  "picture": "uh_attack-on-pearl-harbor.jpg",
+  "picture_alt": "Photograph from a Japanese plane of the attack on the ships at Ford Island",
+  "notes": "More than 2,400 Americans died. The three US aircraft carriers of the Pacific Fleet were not in the harbor. President Roosevelt called it \"a date which will live in infamy\".",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Attack_on_Pearl_Harbor_Japanese_planes_view.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Americas::North",
+    "UH::Region::Oceania::Pacific",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QjdXQF4-RypsMw",
+      "description": "war in China over which the United States had stopped its oil exports to Japan",
+      "important": true
+    },
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war that it extended to the Pacific and to the United States",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "dictator who declared war on the United States four days later",
+      "important": true
+    },
+    {
+      "target": "ZUt3RFQwdyh1Lg",
+      "description": "emperor who had approved the war against the United States a few days before",
+      "important": true
+    },
+    {
+      "target": "ZW80eyVtb3wtTA",
+      "description": "began the war that ended with the atomic bombs in 1945",
+      "important": true
+    },
+    {
+      "target": "a25fbE4ubV1-Sg",
+      "description": "prime minister who was relieved, because he now expected victory with American help",
+      "important": true
+    },
+    {
+      "target": "djVdTkxmWUBtJg",
+      "description": "president who asked Congress for a declaration of war the next day",
+      "important": true
+    }
+  ]
+}

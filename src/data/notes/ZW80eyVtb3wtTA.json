@@ -1,0 +1,44 @@
+{
+  "type": "event",
+  "name": "Atomic Bombings of Hiroshima and Nagasaki",
+  "summary": "First and only use of nuclear weapons in a war",
+  "date_start": "6 August 1945",
+  "date_end": "9 August 1945",
+  "picture": "uh_atomic-bombings-of-hiroshima-and-nagasaki.jpg",
+  "picture_alt": "Two photographs of the mushroom clouds over Hiroshima and Nagasaki",
+  "notes": "The bombs, called Little Boy and Fat Man, were developed in the Manhattan Project. Between 150,000 and 246,000 people died, most of them civilians. Whether the bombings were necessary to end the war is still debated.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Atomic_bombing_of_Japan.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Science",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war that ended with the Japanese surrender a few days later",
+      "important": true
+    },
+    {
+      "target": "REo4OS5ZM0Z1Wg",
+      "description": "president who approved the use of the bombs",
+      "important": true
+    },
+    {
+      "target": "ZUt3RFQwdyh1Lg",
+      "description": "emperor who decided for surrender after the bombs and the Soviet declaration of war",
+      "important": true
+    },
+    {
+      "target": "azlIM2ZVJENPOw",
+      "description": "attack with which the war between the two countries had begun",
+      "important": true
+    },
+    {
+      "target": "djVdTkxmWUBtJg",
+      "description": "president who had started the project to build the bomb",
+      "important": true
+    }
+  ]
+}

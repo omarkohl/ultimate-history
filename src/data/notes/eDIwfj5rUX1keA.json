@@ -1,0 +1,58 @@
+{
+  "type": "person",
+  "name": "Wilhelm I",
+  "known_for": "King of Prussia and first German Emperor",
+  "date_start": "22 March 1797",
+  "date_end": "9 March 1888",
+  "picture": "uh_wilhelm-i.jpg",
+  "picture_alt": "Black-and-white photograph of an elderly Wilhelm, a bald man with side whiskers",
+  "notes": "His cooperation with Bismarck enabled rapid German unification.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Wilhelm_I#/media/File:Kaiser_Wilhelm_I._in_Generals-Uniform_mit_Ordensband_des_Schwarzen_Adlerordens.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "Q2JhTkI_US9gIQ",
+      "description": "rival monarch during the crisis over Schleswig-Holstein",
+      "important": true
+    },
+    {
+      "target": "RXRkKn1tLy4xJA",
+      "description": "decisive war that resulted in German unification and Wilhelm’s imperial coronation",
+      "important": true
+    },
+    {
+      "target": "Tk5lYWx2XkNNfA",
+      "description": "partition of Africa in which German colonial acquisition began under Wilhelm",
+      "important": true
+    },
+    {
+      "target": "YlpnWEh1cCRWdA",
+      "description": "unification that made Wilhelm the first German Emperor",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "description": "his chief minister and architect of the political strategy that led to German unification",
+      "important": true
+    },
+    {
+      "target": "cC5pTD0jNlJoLw",
+      "description": "French emperor whose defeat enabled Wilhelm’s proclamation as German Emperor",
+      "important": true
+    },
+    {
+      "target": "eixlNCRWRzpGVw",
+      "description": "Prussian general whose military successes strengthened Wilhelm’s reign",
+      "important": true
+    },
+    {
+      "target": "eko0JXwxS1JONA",
+      "description": "conflict that elevated Prussia’s dominance under Wilhelm’s rule",
+      "important": true
+    }
+  ]
+}

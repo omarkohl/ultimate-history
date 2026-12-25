@@ -1,0 +1,52 @@
+{
+  "type": "person",
+  "name": "Gyula Andrássy",
+  "known_for": "Hungarian statesman; key architect of Austro-Hungarian Compromise; first Prime Minister of Hungary under dual monarchy.",
+  "date_start": "8 March 1823",
+  "date_end": "18 February 1890",
+  "picture": "uh_gyula-andrássy.jpg",
+  "notes": "Participated in 1848 Hungarian revolution; fled into exile after its failure. Returned after amnesty and became leader of moderate Hungarian nationalists. Negotiated the 1867 Compromise as Hungarian prime minister. Later served as Austro-Hungarian foreign minister (1871–1879). Successfully balanced Hungarian autonomy with loyalty to the Habsburg crown. Hungarian: [ˈɟulɒ ˈɒndraːʃi]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Gyula_Andrássy#/media/File:Andrássy_Gyula_foto.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "TUE2NHQuWHwvWA",
+      "description": "diplomatic conference where Andrássy represented Austria-Hungary and secured control of Bosnia-Herzegovina",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "description": "German chancellor with whom Andrássy cooperated at the Congress of Berlin",
+      "important": true
+    },
+    {
+      "target": "bDhSfTNrZDpkbA",
+      "description": "statesman whom Andrássy supported in the negotiations leading to the compromise",
+      "important": true
+    },
+    {
+      "target": "c1NQQUZeSW08bQ",
+      "description": "emperor with whom Andrássy negotiated the Compromise that created Austria-Hungary",
+      "important": true
+    },
+    {
+      "target": "cnF8azMpLWlmdA",
+      "description": "constitutional settlement Andrássy helped negotiate, establishing the dual monarchy",
+      "important": true
+    },
+    {
+      "target": "dEg1KjthY2Zsbw",
+      "description": "revolutionary leader whose failed 1848 uprising Andrássy participated in before later pursuing accommodation with Austria",
+      "important": true
+    },
+    {
+      "target": "dy9YNmIpYzZGaA",
+      "description": "failed uprising in which Andrássy fought; was sentenced to death in absentia but later pardoned",
+      "important": true
+    }
+  ]
+}

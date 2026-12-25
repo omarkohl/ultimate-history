@@ -1,0 +1,42 @@
+{
+  "type": "person",
+  "name": "Antoninus Pius",
+  "known_for": "Roman emperor (138-161); adoptive father of Marcus Aurelius; one of the Five Good Emperors",
+  "date_start": "19 September 86",
+  "date_end": "7 March 161",
+  "picture": "uh_antoninus-pius.jpg",
+  "notes": "His reign was remarkably peaceful—he never left Italy as emperor and spent no time on military campaigns. He was nicknamed 'Pius' for his devotion to his adoptive father Hadrian. He insisted on adopting both Marcus Aurelius and Lucius Verus as a condition of his own adoption by Hadrian.",
+  "source_license": "Image: <a href=\"https://en.wikipedia.org/wiki/File:Antoninus_Pius_Glyptothek_Munich_337_cropped.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::2nd_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "K11MclVtIypsQw",
+      "description": "adopted as heir at Hadrian's insistence, grooming him to become emperor",
+      "important": true
+    },
+    {
+      "target": "MSQwOTJyKThBMg",
+      "description": "his peaceful 23-year reign epitomized the stability of the era; he never left Italy as emperor",
+      "important": true
+    },
+    {
+      "target": "Si8_ekBrX1JtVw",
+      "description": "predecessor who adopted him and whom he persuaded the Senate to honor as a god",
+      "important": true
+    },
+    {
+      "target": "ZGlrPCVLfTI4UQ",
+      "description": "daughter who married his successor Marcus Aurelius and became empress",
+      "important": true
+    },
+    {
+      "target": "ZVM-RChFJSMkSA",
+      "description": "adopted son who succeeded him in 161 as co-emperor with Marcus Aurelius",
+      "important": true
+    }
+  ]
+}

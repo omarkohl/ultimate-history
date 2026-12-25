@@ -1,0 +1,32 @@
+{
+  "type": "event",
+  "name": "March on Rome",
+  "summary": "Mass demonstration of Fascist Blackshirts after which the Italian king made Mussolini prime minister",
+  "date_start": "28 October 1922",
+  "picture": "uh_march-on-rome.jpg",
+  "picture_alt": "Photograph of Mussolini and other fascist leaders in black shirts",
+  "notes": "Prime Minister Luigi Facta wanted to declare a state of siege, but King Victor Emmanuel III refused to sign it. Mussolini was appointed on 30 October 1922.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Naples_Fascist_rally_on_24_October_1922_(2).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "war whose costs and disappointing gains created the unrest in Italy that the Fascists used",
+      "important": true
+    },
+    {
+      "target": "Tj54c1kxPSF3QA",
+      "description": "Fascist leader who came to power through the march but himself arrived in Rome by train",
+      "important": true
+    },
+    {
+      "target": "UXk2XjprSEg4Pg",
+      "description": "coup attempt in Munich one year later that took the march as its model",
+      "important": true
+    }
+  ]
+}

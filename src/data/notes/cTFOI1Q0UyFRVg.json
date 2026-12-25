@@ -1,0 +1,37 @@
+{
+  "type": "person",
+  "name": "Charles Lyell",
+  "known_for": "Geologist; pioneered uniformitarianism; profoundly influenced Darwin's evolutionary theory",
+  "date_start": "14 November 1797",
+  "date_end": "22 February 1875",
+  "picture": "uh_charles-lyell.jpg",
+  "notes": "Author of <i>Principles of Geology</i>; argued that Earth was shaped by slow processes over vast time. This gradualist framework became essential to Darwin's theory of natural selection.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Charles_Lyell#/media/File:Lyell_1840.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "R0orREI5OHUjKw",
+      "description": "naturalist whose evolutionary thinking was shaped by Lyell's geological principles",
+      "important": true
+    },
+    {
+      "target": "SkNgNmFfMC9SXw",
+      "description": "expedition during which Darwin read and absorbed Lyell's <i>Principles of Geology</i>",
+      "important": true
+    },
+    {
+      "target": "a0Zac1NCfTlVMQ",
+      "description": "naturalist whose parallel discovery Lyell helped bring to Darwin's attention",
+      "important": true
+    },
+    {
+      "target": "bUE_OX41Z15gag",
+      "description": "scientific milestone Lyell supported despite his initial doubts about evolution",
+      "important": true
+    }
+  ]
+}

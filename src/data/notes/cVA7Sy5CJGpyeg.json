@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "William Lamb, 2nd Viscount Melbourne",
+  "known_for": "British Prime Minister; political mentor to the young Queen Victoria",
+  "date_start": "15 March 1779",
+  "date_end": "24 November 1848",
+  "picture": "uh_william-lamb-2nd-viscount-melbourne.jpg",
+  "notes": "Melbourne became Prime Minister twice and was particularly influential in guiding Queen Victoria through the early years of her reign. Their close working relationship helped establish the young queen's confidence in her royal role.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/William_Lamb,_2nd_Viscount_Melbourne#/media/File:Lord_Melbourne.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "monarch whom Melbourne served as first Prime Minister and chief political advisor",
+      "important": true
+    },
+    {
+      "target": "ZjFybTRILHFxbw",
+      "description": "prince consort who gradually supplanted Melbourne's influence as adviser to Victoria",
+      "important": true
+    },
+    {
+      "target": "ckElXXw-UGJEZw",
+      "description": "earlier British statesman whose era shaped Melbourne's political career",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "period inaugurated under Melbourne's guidance as Victoria's first Prime Minister",
+      "important": true
+    }
+  ]
+}

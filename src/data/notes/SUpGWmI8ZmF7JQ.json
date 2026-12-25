@@ -1,0 +1,33 @@
+{
+  "type": "person",
+  "name": "Angela Burdett-Coutts",
+  "known_for": "Victorian philanthropist; one of the wealthiest women in England; pioneered social housing and co-founded what became the NSPCC.",
+  "date_start": "21 April 1814",
+  "date_end": "30 December 1906",
+  "picture": "uh_angela-burdett-coutts.jpg",
+  "notes": "Became one of the wealthiest women in England after inheriting £1.8 million in 1837. First woman to receive a peerage for her accomplishments. Edward VII called her \"after my mother, the most remarkable woman in the kingdom.\"",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Angela_Burdett-Coutts,_1st_Baroness_Burdett-Coutts#/media/File:Angela_Georgina_Burdett-Coutts,_Baroness_Burdett-Coutts_from_NPG.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "monarch who awarded Burdett-Coutts a baroness title in 1871, recognizing her extraordinary philanthropic contributions",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "period during which Burdett-Coutts became one of England's greatest philanthropists",
+      "important": true
+    },
+    {
+      "target": "dGc4LFMyREpRKw",
+      "description": "close collaborator with whom she co-founded Urania Cottage, a rehabilitation home for women",
+      "important": true
+    }
+  ]
+}

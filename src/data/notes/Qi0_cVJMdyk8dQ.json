@@ -1,0 +1,24 @@
+{
+  "type": "qa",
+  "question": "How did the Seven Years' War help to cause the American Revolution?",
+  "answer": "It left Britain with high debts. To pay for its troops in America, Britain taxed the colonies without their consent.",
+  "notes": "An example is the Stamp Act of 1765.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Stamp_Act_1765\">Stamp Act 1765</a>",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Americas::North",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Economy",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "byR0SHg6MllzUQ",
+      "important": true
+    },
+    {
+      "target": "cVRjVGZheV0hMQ",
+      "important": true
+    }
+  ]
+}

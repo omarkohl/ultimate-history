@@ -6,17 +6,15 @@ Note that this guide refers exclusively to modifying the content of the cards, f
 
 ## Two Ways to Contribute
 
-### Option 1: Edit CSV Files
+### Option 1: Edit the Files on GitHub
 
-1. **Fork and clone** this repository ([GitHub guide](https://docs.github.com/en/get-started/quickstart/fork-a-repo))
-2. **Edit CSV files** (for example using _Microsoft Excel_) in `src/data/`:
-   - `person.csv` - Historical figures
-   - `event.csv` - Historical events
-   - `qa.csv` - Question & answer cards
-   - `cloze.csv` - Cloze deletion cards
-   - `period.csv` - Periods of history
-3. **Ignore the GUID column** - it will be auto-generated later by the project maintainers
-4. **Submit a pull request** ([GitHub guide](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request))
+Each note is one JSON file in [`src/data/notes/`](src/data/notes). To correct a note:
+
+1. **Search** this repository for the name of the note and open its file
+2. **Edit** the text with the pencil button. Do not change `type`, `target` or the file name
+3. **Submit a pull request**: GitHub creates the fork for you
+
+For a new person or event, use the app on your computer (see the [development guide](docs/development.md)), Anki (below), or open an [issue](https://github.com/omarkohl/ultimate-history/issues).
 
 ### Option 2: Edit in Anki
 
@@ -30,7 +28,7 @@ Note that this guide refers exclusively to modifying the content of the cards, f
 
 - Ensure facts are accurate and sourced
 - Keep descriptions concise but informative
-- Use these date formats: `1815`, `June 1815`, `18 June 1815`, `44 BCE`. Put `c. ` before an estimate: `c. 1760`, `c. June 1815`, `c. 18 June 1815`. If sources give two dates, use the better supported one and put the other one in the notes. Excel changes exact dates (`28 June 1914` becomes `28-Jun-14`): format the date columns as text before you import the file
+- Use these date formats: `1815`, `June 1815`, `18 June 1815`, `44 BCE`. Put `c. ` before an estimate: `c. 1760`, `c. June 1815`, `c. 18 June 1815`. If sources give two dates, use the better supported one and put the other one in the notes.
 - Link related people, events and periods
 - Do not use copyrighted content
 
@@ -47,7 +45,7 @@ Tags allow users to filter the deck for specific topics they want to study. All 
 
 ### Region Tags (Hierarchical)
 
-Regions use a 2-level hierarchy (`UH::Region::<Continent>::<Part>`, for example `Europe::Western`). Always use the most specific level that applies. `UH::Region::Global` has no sub-regions. All allowed tags are listed in [`src/data/tags.csv`](src/data/tags.csv).
+Regions use a 2-level hierarchy (`UH::Region::<Continent>::<Part>`, for example `Europe::Western`). Always use the most specific level that applies. `UH::Region::Global` has no sub-regions. All allowed tags are listed in [`src/data/tags.json`](src/data/tags.json).
 
 **Examples:**
 - French Revolution → `UH::Region::Europe::Western`
@@ -75,7 +73,7 @@ Periods are centuries (`UH::Period::19th_Century`, `UH::Period::5th_Century_BCE`
 
 ### Theme Tags (Curated List)
 
-Themes categorize content by subject matter. Use only the approved themes, listed with their descriptions in [`src/data/tags.csv`](src/data/tags.csv).
+Themes categorize content by subject matter. Use only the approved themes, listed with their descriptions in [`src/data/tags.json`](src/data/tags.json).
 
 **Guidelines:**
 - Most cards should have 1-2 themes; avoid over-tagging

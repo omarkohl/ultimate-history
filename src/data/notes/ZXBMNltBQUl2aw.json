@@ -1,0 +1,66 @@
+{
+  "type": "person",
+  "name": "Ludwig van Beethoven",
+  "known_for": "German composer who bridged Classical and Romantic music; composed nine symphonies, piano sonatas, and string quartets; continued composing masterworks after becoming deaf",
+  "date_start": "c. 16 December 1770",
+  "date_end": "26 March 1827",
+  "picture": "uh_ludwig-van-beethoven.jpg",
+  "picture_alt": "portrait",
+  "notes": "Went deaf during his most productive years yet composed groundbreaking works. Baptized on 17 December 1770; the date of birth is not recorded.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Ludwig_van_Beethoven#/media/File:Beethoven.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Culture"
+  ],
+  "relations": [
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "conflicts that shaped Europe’s political climate and influenced Beethoven’s shifting view of Napoleon",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "UHUxS2psQzhUPA",
+      "description": "teacher and mentor who influenced Beethoven’s early compositional development",
+      "important": true
+    },
+    {
+      "target": "ZjVzNG1laTp4eQ",
+      "description": "musical period that Beethoven bridged to the Romantic period",
+      "important": true
+    },
+    {
+      "target": "Zls1X2RBa1NwQA",
+      "description": "composer whose Well-Tempered Clavier was part of his education",
+      "important": true
+    },
+    {
+      "target": "aSM_KklGXSM9eQ",
+      "description": "anti-Napoleonic struggle to which Beethoven reacted in works like “Wellington’s Victory”",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "political upheaval that inspired Beethoven’s republican ideals",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "eksxRCk0Siw5JA",
+      "description": "cultural contemporary with whom Beethoven interacted and whose works he admired",
+      "important": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "early revolutionary hero whom Beethoven admired before repudiating him after his imperial turn",
+      "important": true
+    },
+    {
+      "target": "fTAxKTM0W2ZtTw",
+      "description": "admirer who served as torchbearer at Beethoven's funeral in 1827",
+      "important": true
+    }
+  ]
+}

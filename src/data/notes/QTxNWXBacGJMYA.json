@@ -1,0 +1,81 @@
+{
+  "type": "period",
+  "name": "Roman Empire",
+  "summary": "Time when emperors ruled the Roman state, from Augustus to the fall of the western half",
+  "date_start": "27 BCE",
+  "date_end": "476",
+  "picture": "uh_roman-empire.jpg",
+  "picture_alt": "Map of the Roman Empire at its largest extent in 117",
+  "notes": "The end is that of the western half. The eastern half lasted until 1453.",
+  "source_license": "https://en.wikipedia.org/wiki/Roman_Empire<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Roman_Empire_Trajan_117AD.png\">Wikimedia Commons</a> by Tataryn (<a href=\"https://creativecommons.org/licenses/by-sa/3.0\">CC BY-SA 3.0</a>)",
+  "tags": [
+    "UH::Region::Europe"
+  ],
+  "relations": [
+    {
+      "target": "MSQwOTJyKThBMg",
+      "description": "About two centuries of relative peace",
+      "important": true
+    },
+    {
+      "target": "RiNqTjk0QTY8cg",
+      "description": "last emperor who ruled both halves",
+      "important": true
+    },
+    {
+      "target": "SUkmJkNld3JmPA",
+      "description": "first emperor who turned to Christianity; he founded Constantinople",
+      "important": true
+    },
+    {
+      "target": "TUd1Nz45YzRAWA",
+      "description": "End of the western half",
+      "important": true
+    },
+    {
+      "target": "YDBxM1FoQGpN",
+      "description": "agreement that gave Christians toleration",
+      "important": true
+    },
+    {
+      "target": "ZCloTVlpaTI9eQ",
+      "description": "emperor who ended a long crisis and divided the rule among four men",
+      "important": true
+    },
+    {
+      "target": "a2Z7fS5sKHBqfQ",
+      "description": "came before it, when elected consuls and the Senate governed",
+      "important": true
+    },
+    {
+      "target": "bWoxPUd5TXgyYA",
+      "description": "defeat after which Rome gave up the plan to conquer Germania",
+      "important": true
+    },
+    {
+      "target": "c0VSWGFPZDt-cg",
+      "description": "First emperor",
+      "important": true
+    },
+    {
+      "target": "cERmVmctIW4sOw",
+      "description": "decades of civil wars and invasions that almost destroyed it",
+      "important": true
+    },
+    {
+      "target": "dUR4PHhYb2xMWw",
+      "description": "first capture of Rome by a foreign enemy in almost 800 years",
+      "important": true
+    },
+    {
+      "target": "eUY6b21YMGJ8Ng",
+      "description": "age of the Greek and Roman world that ended with its western half",
+      "important": true
+    },
+    {
+      "target": "emB4cFdOQ3QwVQ",
+      "description": "emperor under whom it was at its largest",
+      "important": true
+    }
+  ]
+}

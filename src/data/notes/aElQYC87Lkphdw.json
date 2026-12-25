@@ -1,0 +1,44 @@
+{
+  "type": "event",
+  "name": "Battle of Trafalgar",
+  "summary": "Decisive British naval victory over combined French-Spanish fleet; established British naval supremacy for over a century but resulted in Admiral Nelson's death.",
+  "date_start": "21 October 1805",
+  "picture": "uh_battle-of-trafalgar.jpg",
+  "picture_alt": "Painting of damaged sailing ships in the sea battle",
+  "notes": "Fought October 21, 1805 off Cape Trafalgar, Spain. British fleet of 27 ships defeated Franco-Spanish fleet of 33 ships. Nelson's innovative tactics broke enemy line at right angles. Nelson killed by French musketeer during battle. Franco-Spanish lost 19-20 ships and 14,000 men; British lost no ships, 1,500 casualties. Ended Napoleon's invasion plans and secured British naval supremacy.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:The_Battle_of_Trafalgar_by_William_Clarkson_Stanfield.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "Trafalgar was a decisive naval battle of the wars.",
+      "important": true
+    },
+    {
+      "target": "UCFnJl8laSpHJg",
+      "description": "Napoleon's later major campaign.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "UXpmTSRhWW5QeA",
+      "description": "British admiral who commanded the Royal Navy fleet and died during the battle.",
+      "important": true
+    },
+    {
+      "target": "ZEVRejNlODx-TQ",
+      "description": "Post-Napoleonic settlement.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "French emperor whose planned invasion of Britain depended on winning naval control.",
+      "important": true
+    }
+  ]
+}

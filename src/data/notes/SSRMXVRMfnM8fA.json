@@ -1,0 +1,52 @@
+{
+  "type": "person",
+  "name": "Victor Emmanuel II",
+  "known_for": "First king of unified Italy; led the Risorgimento to success",
+  "date_start": "14 March 1820",
+  "date_end": "9 January 1878",
+  "picture": "uh_victor-emmanuel-ii.jpg",
+  "notes": "Became first king of unified Italy in 1861; pragmatic monarch who balanced nationalist and monarchical ambitions. Italian: [ˈvittor emaˈnwɛːle]",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Victor_Emmanuel_II#/media/File:Victor_Emmanuel_II.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "S3d4PUFMYDliJA",
+      "description": "composer whose name was used to praise the king secretly in 'Viva Verdi' (Viva Vittorio Emanuele Re D'Italia)",
+      "important": true
+    },
+    {
+      "target": "Y2ktflBONnpuWQ",
+      "description": "conflict in which Victor Emmanuel's alliance with France defeated Austria",
+      "important": true
+    },
+    {
+      "target": "ZzY2d1FjUzU4ZA",
+      "description": "Garibaldi's campaign that Victor Emmanuel absorbed to expand his kingdom",
+      "important": true
+    },
+    {
+      "target": "a2ozKiEyN1BbTA",
+      "description": "prime minister whose diplomatic strategy enabled Victor Emmanuel's unification project",
+      "important": true
+    },
+    {
+      "target": "cC5pTD0jNlJoLw",
+      "description": "French ally whose military support helped Victor Emmanuel defeat Austria",
+      "important": true
+    },
+    {
+      "target": "dFozZShzT3dJWg",
+      "description": "nationalist movement that Victor Emmanuel brought to completion as monarch",
+      "important": true
+    },
+    {
+      "target": "dTIrMCxYLnhaXQ",
+      "description": "nationalist military leader whose conquests Victor Emmanuel incorporated into the Italian kingdom",
+      "important": true
+    }
+  ]
+}

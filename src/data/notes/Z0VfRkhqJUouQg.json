@@ -1,0 +1,54 @@
+{
+  "type": "person",
+  "name": "Charles II of England",
+  "known_for": "King called the \"Merry Monarch\", who returned from exile and brought theatre and pleasure back to the court",
+  "date_start": "29 May 1630",
+  "date_end": "6 February 1685",
+  "picture": "uh_charles-ii-of-england.jpg",
+  "picture_alt": "Painting of Charles seated in red and blue robes, with long dark hair and a thin mustache",
+  "notes": "After a defeat at Worcester in 1651 he hid in an oak tree; many pubs are named Royal Oak for this reason. He had many children, but none with his wife. Dates are in the Old Style calendar.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:King_Charles_II_by_John_Michael_Wright_or_studio.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Culture",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "Q2MsKF5dfE1KQw",
+      "description": "event that brought him back to the throne without a battle",
+      "important": true
+    },
+    {
+      "target": "RSNnLWNXXzVgVA",
+      "description": "cousin with whom he made a secret treaty in 1670 and who paid him money",
+      "important": true
+    },
+    {
+      "target": "RSxjfSY8Zkh9Og",
+      "description": "former teacher whom he protected against his critics in the Church",
+      "important": true
+    },
+    {
+      "target": "Rn1CKm8pOXN4JQ",
+      "description": "brother and successor, whom he defended against efforts to exclude him as a Catholic",
+      "important": true
+    },
+    {
+      "target": "aEBPTXg8RnN5Rw",
+      "description": "father whose execution he later avenged on the men responsible",
+      "important": true
+    },
+    {
+      "target": "aU84RmsuLi1pMg",
+      "description": "nephew against whose Dutch Republic he went to war in 1672",
+      "important": true
+    },
+    {
+      "target": "eVUvX1BVW1QpQg",
+      "description": "disaster during which he helped to fight the fire in person",
+      "important": true
+    }
+  ]
+}

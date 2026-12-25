@@ -1,0 +1,42 @@
+{
+  "type": "person",
+  "name": "Ferenc Deák",
+  "known_for": "Hungarian statesman known as the 'Wise Man of the Nation'; intellectual force behind the Austro-Hungarian Compromise of 1867.",
+  "date_start": "17 October 1803",
+  "date_end": "28 January 1876",
+  "picture": "uh_ferenc-deák.jpg",
+  "notes": "Reform leader in the Diets of 1833, 1839, and 1841, advocating for emancipation of serfs and modern legal framework. Franz Joseph I said: 'There were three of us who made the agreement: Deák, Andrássy and myself.' Hungarian: [ˈfɛrɛnt͡s ˈdɛaːk]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Ferenc_Deák_(politician)#/media/File:Portrait_of_Ferenc_Deák.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RzJzKXZ3Onw8Tw",
+      "description": "ally who supported Deák in negotiations leading to the compromise; first Prime Minister after 1867",
+      "important": true
+    },
+    {
+      "target": "c1NQQUZeSW08bQ",
+      "description": "emperor with whom Deák negotiated the 1867 Compromise that established the dual monarchy",
+      "important": true
+    },
+    {
+      "target": "cnF8azMpLWlmdA",
+      "description": "constitutional settlement that Deák masterminded, establishing the dual monarchy and restoring Hungarian self-governance",
+      "important": true
+    },
+    {
+      "target": "dEg1KjthY2Zsbw",
+      "description": "revolutionary rival from 1848 who opposed Deák's compromise approach and condemned it in an open letter",
+      "important": true
+    },
+    {
+      "target": "dy9YNmIpYzZGaA",
+      "description": "uprising in which Deák played a key role as member of the first Hungarian responsible ministry",
+      "important": true
+    }
+  ]
+}

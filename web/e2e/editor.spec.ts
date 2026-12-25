@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 import {
-  dataFile,
   PERIOD,
   REGION,
+  noteFile,
   openApp,
   openThroughPalette,
   seedPerson,
@@ -26,7 +26,7 @@ test("open a note through the palette, edit a field, see it in the file", async 
     }),
   ).toBeVisible();
   await expect
-    .poll(() => dataFile("person.csv"))
+    .poll(() => noteFile("E2E Palette Person"))
     .toContain("Edited in the browser");
 });
 
@@ -93,8 +93,8 @@ test("a field shows its HTML and is edited as text or as raw HTML", async ({
     "https://example.org/a_(b).jpg",
   );
   await expect
-    .poll(() => dataFile("person.csv"))
-    .toContain('First line<br><a href=""https://example.org/a_(b).jpg"">');
+    .poll(() => noteFile("E2E Markup Person"))
+    .toContain('First line<br><a href=\\"https://example.org/a_(b).jpg\\">');
   await expect(source).toHaveCount(0);
 
   await page.keyboard.press("Enter");
@@ -126,8 +126,8 @@ test("a click outside closes a field and keeps the change", async ({
   await expect(known).toHaveCount(0);
   await heading.click();
   await expect
-    .poll(() => dataFile("person.csv"))
-    .toMatch(/Saved by a click.*Saved after it/);
+    .poll(() => noteFile("E2E Outside Person"))
+    .toMatch(/Saved by a click[^]*Saved after it/);
 
   await page.getByRole("button", { name: /^Edit Birth/ }).click();
   await page.getByRole("textbox", { name: "Birth" }).fill("long ago");
@@ -163,8 +163,8 @@ test("a picture has a description that can be edited later", async ({
     1,
   );
   await expect
-    .poll(() => dataFile("person.csv"))
-    .toContain("A &quot;test&quot; &lt;face&gt;");
+    .poll(() => noteFile("E2E Picture Person"))
+    .toContain('A \\"test\\" <face>');
 });
 
 test("two quick tag adds keep both tags", async ({ page, request }) => {
@@ -182,8 +182,8 @@ test("two quick tag adds keep both tags", async ({ page, request }) => {
   await expect(tags.getByText(first)).toBeVisible();
   await expect(tags.getByText(second)).toBeVisible();
   await expect
-    .poll(() => dataFile("person.csv"))
-    .toMatch(new RegExp(`E2E Tag Person[^\\n]*${first}[^\\n]*${second}`));
+    .poll(() => noteFile("E2E Tag Person"))
+    .toMatch(new RegExp(`"${first}"[^]*"${second}"`));
 });
 
 test("the delete dialog traps Tab, ignores global keys and the list gets focus", async ({
@@ -218,9 +218,7 @@ test("the delete dialog traps Tab, ignores global keys and the list gets focus",
   await expect(
     page.getByRole("list", { name: "Notes" }).getByRole("link").first(),
   ).toBeFocused();
-  await expect
-    .poll(() => dataFile("person.csv"))
-    .not.toContain("E2E Delete Person");
+  await expect.poll(() => noteFile("E2E Delete Person")).toBe("");
 });
 
 test("u undoes the last change", async ({ page, request }) => {
@@ -229,13 +227,13 @@ test("u undoes the last change", async ({ page, request }) => {
   await page.getByRole("button", { name: /^Edit Known for:/ }).click();
   await page.getByLabel("Known for").fill("Undo me");
   await page.keyboard.press("Control+Enter");
-  await expect.poll(() => dataFile("person.csv")).toContain("Undo me");
+  await expect.poll(() => noteFile("E2E Undo Person")).toContain("Undo me");
 
   await expect(page.getByLabel("Known for", { exact: true })).toHaveCount(0);
   await page.keyboard.press("u");
 
   await expect(page.getByText("Undone", { exact: true })).toBeVisible();
-  await expect.poll(() => dataFile("person.csv")).not.toContain("Undo me");
+  await expect.poll(() => noteFile("E2E Undo Person")).not.toContain("Undo me");
 });
 
 test("a question made on the page of a note is related to it", async ({
@@ -321,7 +319,7 @@ test("a picture dropped on an event is saved and shown", async ({
       buffer: Buffer.from("89504e470d0a1a0a", "hex"),
     });
   await expect
-    .poll(() => dataFile("event.csv"))
+    .poll(() => noteFile("E2E Picture Event"))
     .toContain("uh_e2e-picture-event.png");
   await expect(
     page.getByRole("button", { name: /^Edit Picture description/ }),

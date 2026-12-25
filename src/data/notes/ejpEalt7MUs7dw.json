@@ -1,0 +1,76 @@
+{
+  "type": "event",
+  "name": "Weimar Republic",
+  "summary": "Democratic German state between the fall of the monarchy and the Nazi dictatorship",
+  "date_start": "9 November 1918",
+  "date_end": "1933",
+  "picture": "uh_weimar-republic.jpg",
+  "picture_alt": "Photograph of one-million-mark notes used as a notepad during the hyperinflation",
+  "notes": "Named after the city of Weimar, where the national assembly met in 1919 to write the constitution. The official name stayed Deutsches Reich. Its end is usually dated to 1933, when the Reichstag Fire Decree and the Enabling Act removed basic rights and the power of parliament. German: [ˈvaɪmaʁ]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-00193,_Inflation,_Ein-Millionen-Markschein.jpg\">Wikimedia Commons</a> by unknown author, Bundesarchiv (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en\">CC BY-SA 3.0 de</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "I3NUckJ6KEpbVw",
+      "description": "field marshal who was elected as its second president in 1925 and appointed Hitler as Chancellor in 1933",
+      "important": true
+    },
+    {
+      "target": "MHpKTjYmKHoldg",
+      "description": "peace terms that the new republic had to accept, which its enemies used against it",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "lost war that brought down the monarchy and burdened the republic with its consequences"
+    },
+    {
+      "target": "REEybTFGZ1BfQQ",
+      "description": "republic whose most successful foreign minister he was",
+      "important": true
+    },
+    {
+      "target": "SkxjL3IoKCosYA",
+      "description": "event that led to the end of the republic",
+      "important": true
+    },
+    {
+      "target": "UFtiOShGKkQqRQ",
+      "description": "general who took part in two attempts to overthrow the republic, in 1920 and 1923",
+      "important": true
+    },
+    {
+      "target": "UXk2XjprSEg4Pg",
+      "description": "failed attempt of Hitler and Ludendorff to overthrow the republic",
+      "important": true
+    },
+    {
+      "target": "WD05SXdjPFczag",
+      "description": "armistice signed two days after the republic was proclaimed; nationalists later blamed the democrats for it",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "leader of the Nazi Party, who destroyed the democracy from within after he became Chancellor",
+      "important": true
+    },
+    {
+      "target": "Zk1rI2dmM2RzcQ",
+      "description": "crisis that made voters turn to the extremes and helped to destroy the republic",
+      "important": true
+    },
+    {
+      "target": "bVNSaHRZXUdHZA",
+      "description": "emperor whose abdication was announced on the day the republic was proclaimed",
+      "important": true
+    },
+    {
+      "target": "cU1KOj5sbSgkMQ",
+      "description": "agreements through which the republic became an equal partner in Europe again"
+    }
+  ]
+}

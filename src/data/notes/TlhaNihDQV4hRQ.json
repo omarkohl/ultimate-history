@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "Sun Yat-sen",
+  "known_for": "Chinese revolutionary who became the first provisional president of the Republic of China and founded the Kuomintang",
+  "date_start": "12 November 1866",
+  "date_end": "12 March 1925",
+  "picture": "uh_sun-yat-sen.jpg",
+  "picture_alt": "Black-and-white photograph of Sun with short hair and a mustache, in a high-collared jacket",
+  "notes": "A physician by profession. He lived in exile for many years and was in the United States when the revolution began. His Three Principles of the People are nationalism, democracy and the people's livelihood. Both the People's Republic of China and Taiwan honor him. In Mandarin he is known as Sun Zhongshan.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:%E5%AD%99%E4%B8%AD%E5%B1%B1%E8%82%96%E5%83%8F.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "S3I9QVBfZGp1UA",
+      "description": "president whose words \"of the people, by the people, for the people\" he connected with his Three Principles",
+      "important": true
+    },
+    {
+      "target": "Z21daUE9OCkzag",
+      "description": "revolution that ended the dynasty he had fought for years and made him provisional president",
+      "important": true
+    },
+    {
+      "target": "ZCZGfDVkcWBrcg",
+      "description": "state that supported his party with money and advisers from 1923",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "follower who became head of his military academy and took over the leadership of the party after his death",
+      "important": true
+    }
+  ]
+}

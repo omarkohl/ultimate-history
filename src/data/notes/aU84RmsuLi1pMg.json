@@ -1,0 +1,55 @@
+{
+  "type": "person",
+  "name": "William III of Orange",
+  "known_for": "Dutch stadtholder who led the opposition to Louis XIV and became king of England in the Glorious Revolution of 1688",
+  "date_start": "14 November 1650",
+  "date_end": "19 March 1702",
+  "picture": "uh_william-iii-of-orange.jpg",
+  "picture_alt": "William III with long dark curly hair, in armour with a red cloak, holding a baton",
+  "notes": "Ruled England jointly with his wife Mary II from 1689 until her death in 1694. Stadtholder of Holland, Zeeland and Utrecht from 1672. Old Style dates: born 4 November 1650, died 8 March 1702.",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/William_III_of_England#/media/File:King_William_III_of_England,_(1650-1702).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RHVmY3hdIXwlOw",
+      "description": "war against France that he prepared but did not live to lead",
+      "important": true
+    },
+    {
+      "target": "RSNnLWNXXzVgVA",
+      "description": "king whose invasion of the Dutch Republic in 1672 made him William's lifelong opponent",
+      "important": true
+    },
+    {
+      "target": "Rn1CKm8pOXN4JQ",
+      "description": "father-in-law and uncle, whom he removed from the throne",
+      "important": true
+    },
+    {
+      "target": "SVVUTW9iST5ESQ",
+      "description": "led the invasion that deposed James II and became king",
+      "important": true
+    },
+    {
+      "target": "Z0VfRkhqJUouQg",
+      "description": "uncle who attacked his country together with France in 1672",
+      "important": true
+    },
+    {
+      "target": "bDpFNjBfNGgodQ",
+      "description": "philosopher who returned from exile in the Dutch Republic after William's accession and defended the revolution behind it",
+      "important": true
+    },
+    {
+      "target": "cCNtbzpBe0ZzKg",
+      "description": "tsar whom he received and to whom he gave a modern ship",
+      "important": true
+    }
+  ]
+}

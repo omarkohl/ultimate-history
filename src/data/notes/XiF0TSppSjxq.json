@@ -1,0 +1,25 @@
+{
+  "type": "cloze",
+  "text": "Order these finds of early hominins, the oldest first:<br>{{c1::Toumaï}} (c. 7 million years ago) → {{c2::Lucy}} (c. 3.2 million) → {{c3::Turkana Boy}} (c. 1.5 million)",
+  "notes": "Three different species: Sahelanthropus tchadensis, Australopithecus afarensis and Homo erectus.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/List_of_human_evolution_fossils\">List of human evolution fossils</a>",
+  "tags": [
+    "UH::Period::Prehistory",
+    "UH::Region::Africa",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "ZjxaYWUjcWFzQQ",
+      "important": true
+    },
+    {
+      "target": "cSV1cHcpJCE5Rg",
+      "important": true
+    },
+    {
+      "target": "eGE1PCVxdXhuNQ",
+      "important": true
+    }
+  ]
+}

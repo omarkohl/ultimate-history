@@ -1,0 +1,33 @@
+{
+  "type": "event",
+  "name": "Eruption of Mount Vesuvius",
+  "summary": "Volcanic disaster that buried the Roman towns of Pompeii and Herculaneum",
+  "date_start": "79",
+  "picture": "uh_eruption-of-mount-vesuvius.jpg",
+  "picture_alt": "Painting of the red eruption over the Bay of Naples, with fleeing people in front",
+  "notes": "Pliny the Younger described it as an eyewitness; his uncle Pliny the Elder died in it. The traditional date is 24 August, but finds such as an inscription indicate October. Excavations at Pompeii began in 1748.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Destruction_of_Pompeii_and_Herculaneum.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::1st_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Science",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "Si94RndLXj1vYw",
+      "description": "emperor who had died shortly before and left the disaster to his son Titus",
+      "important": true
+    },
+    {
+      "target": "eksxRCk0Siw5JA",
+      "description": "writer who climbed the volcano and visited the excavated town of Pompeii in 1787",
+      "important": true
+    },
+    {
+      "target": "emB4cFdOQ3QwVQ",
+      "description": "emperor to whom Pliny the Younger, the eyewitness of the disaster, later wrote letters as a governor",
+      "important": true
+    }
+  ]
+}

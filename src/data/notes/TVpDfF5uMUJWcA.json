@@ -1,0 +1,38 @@
+{
+  "type": "event",
+  "name": "Revocation of the Edict of Nantes",
+  "summary": "Louis XIV ended legal toleration of Protestants in France, causing many Huguenots to flee abroad",
+  "date_start": "18 October 1685",
+  "picture": "uh_revocation-of-the-edict-of-nantes.jpg",
+  "picture_alt": "The handwritten Edict of Fontainebleau with its seal",
+  "notes": "Issued as the Edict of Fontainebleau on 18 October 1685. It reversed the Edict of Nantes of 1598, issued by Henry IV.",
+  "source_license": "Claude Sonnet 5.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Revocation_of_the_Edict_of_Nantes.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "R01jLkZGJT13Iw",
+      "description": "earlier order that was cancelled",
+      "important": true
+    },
+    {
+      "target": "RSNnLWNXXzVgVA",
+      "description": "decided by the king, who sought religious unity in France",
+      "important": true
+    },
+    {
+      "target": "SVVUTW9iST5ESQ",
+      "description": "revolution three years later against James II, whose demand for tolerance of Catholics was badly timed after the revocation",
+      "important": true
+    },
+    {
+      "target": "ZF9aYSgvYlNkYA",
+      "description": "ended the toleration granted by this king 87 years earlier",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "person",
+  "name": "Toumaï",
+  "known_for": "Early hominin fossil; possible common ancestor of humans and chimpanzees",
+  "date_start": "c. 7,000,000 BCE",
+  "picture": "uh_toumaï.jpg",
+  "notes": "Sahelanthropus tchadensis. Found in northern Chad. Some experts believe Toumaï was from a species of primates that was a common ancestor to both humans and chimpanzees. Molecular evidence suggests Toumaï lived close to the gorilla/chimpanzee-human divergence.<br><br>Toumaï means 'hope of life' in the local Daza language. It is unknown whether he/she was bipedal.",
+  "source_license": "An African History of Africa by Zeinab Badawi (Penguin Random House UK, 2025)<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Sahelanthropus#/media/File:Sahelanthropus_tchadensis_-_TM_266-01-060-1.jpg\">Wikipedia</a> (Creative Commons Attribution-Share Alike 4.0 International)",
+  "tags": [
+    "UH::Period::Prehistory",
+    "UH::Region::Africa::Central",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "eGE1PCVxdXhuNQ",
+      "description": "later hominin species in human evolutionary timeline",
+      "important": true
+    }
+  ]
+}

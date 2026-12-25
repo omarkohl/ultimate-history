@@ -1,0 +1,32 @@
+{
+  "type": "event",
+  "name": "Storming of the Bastille",
+  "summary": "Parisian mob stormed the Bastille fortress on July 14, 1789, marking the start of the French Revolution",
+  "date_start": "14 July 1789",
+  "picture": "uh_storming-of-the-bastille.jpg",
+  "picture_alt": "Painting of the attack on the fortress with smoke and soldiers",
+  "notes": "The Bastille was a royal fortress and prison that symbolized royal tyranny. Its fall became the defining moment of the Revolution. French: Bastille [bastij]",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Anonymous_-_Prise_de_la_Bastille.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "Y0lMUCpVRioxXw",
+      "description": "event after which Lafayette became commander of the National Guard",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "revolution of which the storming became the symbolic beginning",
+      "important": true
+    },
+    {
+      "target": "dzZ1cX1xJWV3UQ",
+      "description": "king whose dismissal of the minister Necker on July 11, 1789 came three days before the storming",
+      "important": true
+    }
+  ]
+}

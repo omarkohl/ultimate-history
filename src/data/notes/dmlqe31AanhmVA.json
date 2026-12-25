@@ -1,0 +1,44 @@
+{
+  "type": "event",
+  "name": "Vicksburg campaign",
+  "summary": "Union campaign culminating in the siege and capture of Vicksburg, giving the Union control of the Mississippi River; Grant's forces won five battles in three weeks before besieging the city for 40 days until Confederate surrender on July 4, 1863.",
+  "date_start": "December 1862",
+  "date_end": "4 July 1863",
+  "picture": "uh_vicksburg-campaign.jpg",
+  "picture_alt": "Print of Union steamships passing the Confederate guns at Vicksburg at night",
+  "notes": "Campaign began in 1862. Grant crossed Mississippi River at Bruinsburg, won battles at Port Gibson, Raymond, and Jackson (captured May 14, 1863). Siege began May 25, 1863 after failed assaults May 19 and 22. Confederate General John C. Pemberton surrendered July 4, 1863, giving Union control of the Mississippi River. Historian James McPherson called it \"the most brilliant and innovative campaign of the Civil War.\"",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Vicksburg_h76557k.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "SGo-K0JsWGQyeQ",
+      "description": "Commanded Union Army of the Tennessee in the campaign called \"the most brilliant and innovative campaign of the Civil War\".",
+      "important": true
+    },
+    {
+      "target": "bFBRLTNtbDQkNw",
+      "description": "Occurred during the same period.",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "cTFgJWwjfEdIIw",
+      "description": "Grant's later campaign that ended the war.",
+      "important": true
+    },
+    {
+      "target": "dUQpM1ooXWc0",
+      "description": "The campaign was a decisive turning point in the war.",
+      "important": true
+    },
+    {
+      "target": "eSVNNlIqYnVvYw",
+      "description": "general under Grant whose corps played a crucial role in the campaign",
+      "important": true
+    }
+  ]
+}

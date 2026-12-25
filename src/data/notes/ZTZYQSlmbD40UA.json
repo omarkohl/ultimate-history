@@ -1,0 +1,53 @@
+{
+  "type": "person",
+  "name": "Voltaire",
+  "known_for": "French Enlightenment writer who fought with wit against the Church, intolerance and injustice",
+  "date_start": "21 November 1694",
+  "date_end": "30 May 1778",
+  "picture": "uh_voltaire.jpg",
+  "picture_alt": "Painting of the young Voltaire with a long wig and a slight smile",
+  "notes": "Voltaire is the pen name of François-Marie Arouet. His best-known story is Candide (1759). The famous sentence \"I disapprove of what you say, but I will defend to the death your right to say it\" is not his; his biographer Evelyn Beatrice Hall wrote it in 1906. French: [vɔltɛːʁ]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Nicolas_de_Largilli%C3%A8re_-_Portrait_de_Voltaire_(1694-1778)_en_1718_-_P208_-_mus%C3%A9e_Carnavalet_-_5_(cropped).jpg\">Wikimedia Commons</a> (CC0)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Culture",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "Ri87UXFQLklxXw",
+      "description": "king who admired him, wrote to him for decades and invited him to Potsdam, where they quarreled",
+      "important": true
+    },
+    {
+      "target": "SEFRL11QX2kwJA",
+      "description": "empress with whom he exchanged letters and whom he praised as an enlightened ruler",
+      "important": true
+    },
+    {
+      "target": "Y1ZQR10-REhMRA",
+      "description": "philosopher whose praise of nature he mocked; the two became bitter opponents",
+      "important": true
+    },
+    {
+      "target": "Zll2azJqNmdIMg",
+      "description": "philosopher whose optimism he mocked in Candide after the earthquake of Lisbon"
+    },
+    {
+      "target": "bDpFNjBfNGgodQ",
+      "description": "philosopher whom he praised in his Letters on the English",
+      "important": true
+    },
+    {
+      "target": "cCplLy1FeTBbeA",
+      "description": "movement whose most famous writer he was",
+      "important": true
+    },
+    {
+      "target": "cTg_fHo7dihAeA",
+      "description": "physicist whose ideas he made known in France; he was in London when Newton was buried in 1727",
+      "important": true
+    }
+  ]
+}

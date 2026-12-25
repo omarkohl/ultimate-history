@@ -1,0 +1,27 @@
+{
+  "type": "qa",
+  "question": "How did the dismissal of Bismarck help to bring Russia and France together?",
+  "answer": "Germany did not renew its treaty with Russia (Reinsurance Treaty, 1890). Russia looked for a new partner and allied itself with France.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Reinsurance_Treaty\">Reinsurance Treaty</a>, <a href=\"https://en.wikipedia.org/wiki/Franco-Russian_Alliance\">Franco-Russian Alliance</a>",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Eastern",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "KSZzc2gwKTBeNg",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "important": true
+    },
+    {
+      "target": "dTZ4TX5KQHApNA",
+      "important": true
+    }
+  ]
+}

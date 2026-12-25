@@ -4,7 +4,14 @@ from typing import Any
 
 import pytest
 
-from tests.factories import PERIOD, REGION, dataset, make_repo, period
+from tests.factories import (
+    PERIOD,
+    REGION,
+    dataset,
+    make_repo,
+    note_file,
+    period,
+)
 from uh.app import create_store
 from uh.changeset import Changeset, Errors, Result
 from uh.store import MAX_UPLOAD_BYTES, FilesInvalidError, Store
@@ -42,30 +49,60 @@ def snapshot(repo: Path) -> dict[str, bytes]:
     }
 
 
-def person_csv(repo: Path) -> Path:
-    return repo / "src" / "data" / "person.csv"
-
-
 def test_write_appears_in_the_file_and_untouched_files_keep_their_bytes(
     tmp_path: Path,
 ) -> None:
     repo = make_repo(tmp_path)
-    qa_file = repo / "src" / "data" / "qa.csv"
-    qa_file.write_bytes(qa_file.read_bytes().replace(b'"', b"", 2))
-    before = {p.name: p.read_bytes() for p in (repo / "src" / "data").iterdir()}
+    question = note_file(repo, "q1")
+    question.write_bytes(question.read_bytes().replace(b"  ", b" "))
+    before = snapshot(repo)
     store = make_store(repo)
     write_ok(store, update(store, "p1", known_for="Changed fact"))
-    after = {p.name: p.read_bytes() for p in (repo / "src" / "data").iterdir()}
-    assert b"Changed fact" in after["person.csv"]
-    assert {k for k in after if after[k] != before[k]} == {"person.csv"}
+    after = snapshot(repo)
+    path = str(note_file(repo, "p1").relative_to(repo))
+    assert b"Changed fact" in after[path]
+    assert {k for k in after if after[k] != before[k]} == {path}
     assert store.revision == 1
+
+
+def test_a_note_has_its_file_as_long_as_it_exists(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    before = snapshot(repo / "src")
+    deleted = write_ok(
+        store,
+        {
+            "op": "delete_note",
+            "note": {"guid": "p2"},
+            "version": store.dataset.version("p2"),
+            "force": True,
+        },
+    )
+    assert not note_file(repo, "p2").exists()
+    assert store.refresh() is False
+    assert make_store(repo).dataset.note("p2") is None
+
+    assert isinstance(store.write(deleted.inverse), Result)
+    assert snapshot(repo / "src") == before
+    assert store.refresh() is False
+
+
+def test_a_file_that_somebody_adds_or_removes_is_noticed(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    store = make_store(repo)
+    note_file(repo, "q2").write_bytes(note_file(repo, "q1").read_bytes())
+    assert store.refresh() is True
+    assert store.dataset.note("q2") is not None
+    note_file(repo, "q2").unlink()
+    assert store.refresh() is True
+    assert store.dataset.note("q2") is None
 
 
 def test_external_edit_is_reloaded(tmp_path: Path) -> None:
     repo = make_repo(tmp_path)
     store = make_store(repo)
     assert store.refresh() is False
-    path = person_csv(repo)
+    path = note_file(repo, "p1")
     path.write_bytes(path.read_bytes().replace(b"known Test Person A", b"external"))
     assert store.refresh() is True
     note = store.dataset.note("p1")
@@ -77,11 +114,11 @@ def test_external_edit_is_reloaded(tmp_path: Path) -> None:
 def test_invalid_file_blocks_writes_and_recovers(tmp_path: Path) -> None:
     repo = make_repo(tmp_path)
     store = make_store(repo)
-    path = person_csv(repo)
+    path = note_file(repo, "p1")
     good = path.read_bytes()
-    path.write_bytes(good.replace(b'"known for"', b'"known four"'))
+    path.write_bytes(good.replace(b'"known_for"', b'"known_four"'))
     store.refresh()
-    assert {e.code for e in store.file_errors} == {"unknown_column", "missing_column"}
+    assert {e.code for e in store.file_errors} == {"unknown_field"}
     assert store.dataset.note("p1") is not None
     with pytest.raises(FilesInvalidError):
         store.write(
@@ -268,7 +305,7 @@ def test_write_uses_files_changed_outside_since_the_last_refresh(
 ) -> None:
     repo = make_repo(tmp_path)
     store = make_store(repo)
-    path = person_csv(repo)
+    path = note_file(repo, "p2")
     path.write_bytes(path.read_bytes().replace(b"Test Person B", b"Test Person C"))
     stat = path.stat()
     os.utime(path, ns=(stat.st_atime_ns, stat.st_mtime_ns + 10**9))
@@ -333,7 +370,7 @@ def test_failure_while_writing_leaves_no_temp_files_and_keeps_the_upload(
     before = snapshot(repo)
 
     def failing_replace(src: Any, dst: Any) -> None:
-        if str(dst).endswith(".csv"):
+        if str(dst).endswith(".json"):
             raise OSError("disk full")
         real_replace(src, dst)
 
@@ -354,7 +391,7 @@ def test_external_edit_during_a_write_is_still_noticed(
 ) -> None:
     repo = make_repo(tmp_path)
     store = make_store(repo)
-    qa_file = repo / "src" / "data" / "qa.csv"
+    qa_file = note_file(repo, "q1")
     original_commit = Store._commit
 
     def racing_commit(self: Store, result: Result) -> None:
@@ -396,7 +433,7 @@ def test_index_follows_loads_and_writes(tmp_path: Path) -> None:
     assert store.index.query(names).rows == [("Test Person A",)]
     write_ok(store, update(store, "p1", name="Renamed"))
     assert store.index.query(names).rows == [("Renamed",)]
-    path = person_csv(repo)
+    path = note_file(repo, "p1")
     path.write_bytes(path.read_bytes().replace(b"Renamed", b"External"))
     store.refresh()
     assert store.index.query(names).rows == [("External",)]
@@ -436,9 +473,9 @@ def test_picture_errors_alt_and_versions(tmp_path: Path) -> None:
         },
     )
     assert result.versions["p1"] != before
-    assert (
-        b'alt=""Say &quot;hi&quot; &amp; &lt;go&gt;""' in person_csv(repo).read_bytes()
-    )
+    note = make_store(repo).dataset.note("p1")
+    assert note is not None
+    assert note.picture_alt == 'Say "hi" & <go>'
     stale = store.write(
         changeset(
             {

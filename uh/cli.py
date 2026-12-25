@@ -1,6 +1,5 @@
 import argparse
 import json
-import os
 import re
 import subprocess
 from pathlib import Path
@@ -8,7 +7,7 @@ from pathlib import Path
 from uh.anki_edits import DeckNote, Edit, Question, find_edits, read_deck
 from uh.changeset import Changeset, Errors
 from uh.crowdanki import DECK_FOLDER
-from uh.store import DATA_FILES, FilesInvalidError, Store
+from uh.store import FilesInvalidError, Store, read_data_files, write_data_file
 from uh.sync import SyncError, sync
 from uh.validation import Error, FixResult, autofix, check_files
 
@@ -28,11 +27,7 @@ def validate_command(argv: list[str], default_repo: Path) -> int:
     media_dir = args.repo / "src" / "media"
 
     def load() -> tuple[dict[str, bytes], list[str]]:
-        files = {
-            n: (data_dir / n).read_bytes()
-            for n in DATA_FILES
-            if (data_dir / n).exists()
-        }
+        files = read_data_files(data_dir)
         media = sorted(p.name for p in media_dir.iterdir() if p.is_file())
         return files, media
 
@@ -42,9 +37,7 @@ def validate_command(argv: list[str], default_repo: Path) -> int:
         if isinstance(fixed, FixResult):
             for name, content in fixed.files.items():
                 if files.get(name) != content:
-                    temp = data_dir / f".{name}.tmp"
-                    temp.write_bytes(content)
-                    os.replace(temp, data_dir / name)
+                    write_data_file(data_dir, name, content)
             for old, new in fixed.renames:
                 (media_dir / old).rename(media_dir / new)
             files, media = load()

@@ -1,0 +1,49 @@
+{
+  "type": "event",
+  "name": "Treaty of Brest-Litovsk",
+  "summary": "Peace treaty where Soviet Russia surrendered vast territories to the Central Powers to exit WWI",
+  "date_start": "3 March 1918",
+  "picture": "uh_treaty-of-brest-litovsk.jpg",
+  "picture_alt": "First page of the treaty in five languages",
+  "notes": "Signed March 3, 1918. Lenin, facing a collapsing army and the imperative to consolidate Bolshevik power, accepted harsh German terms. Russia lost approximately one-third of its European population, one-third of its agricultural land, half its industrial capacity, and nearly all its coal and iron deposits. Finland, the Baltic states, Poland, Belarus, and Ukraine were separated from Russia. Trotsky initially tried to delay ('no war, no peace'), but German advances forced acceptance. The treaty freed German forces for the 1918 Spring Offensive but caused resentment and was voided by the Armistice. It demonstrated the ruthlessness of German war aims and influenced the harshness of the Versailles Treaty.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:Traktat_brzeski_1918.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "I316anI9e2JIdA",
+      "description": "freed German divisions from the Eastern Front, enabling Ludendorff's final offensive attempt on the Western Front",
+      "important": true
+    },
+    {
+      "target": "K0VrU1syJn1MZQ",
+      "description": "Bolshevik seizure of power, after which Lenin accepted the harsh terms to consolidate power and end the war",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "ended Russia's participation in the war on harsh German terms, allowing Germany to concentrate forces on the Western Front",
+      "important": true
+    },
+    {
+      "target": "TT03aS85W3k1Tw",
+      "description": "Bolshevik leader who accepted the harsh German terms to consolidate power",
+      "important": true
+    },
+    {
+      "target": "bTZbYElsbjN4Pg",
+      "description": "treaty of 1918 whose losses the Soviet Union partly reversed with the secret protocol of 1939",
+      "important": true
+    },
+    {
+      "target": "ez5VQF1DJitAaA",
+      "description": "war that prevented Russia from reclaiming all lost territories after the treaty was nullified",
+      "important": true
+    }
+  ]
+}

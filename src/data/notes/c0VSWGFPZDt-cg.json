@@ -1,0 +1,90 @@
+{
+  "type": "person",
+  "name": "Augustus",
+  "known_for": "First Roman emperor, who ended the civil wars and ruled for about 40 years while he claimed to restore the Republic",
+  "date_start": "23 September 63 BCE",
+  "date_end": "19 August 14",
+  "picture": "uh_augustus.jpg",
+  "picture_alt": "Marble statue of Augustus in armor with his right arm raised",
+  "notes": "Born Gaius Octavius and usually called Octavian for the time before 27 BCE, when the Senate gave him the name Augustus (\"the revered one\"). The month of August is named after him.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Augustus_of_Prima_Porta.jpg\">Wikimedia Commons</a> by Justin Benttinen (<a href=\"https://creativecommons.org/licenses/by-sa/4.0\">CC BY-SA 4.0</a>)",
+  "tags": [
+    "UH::Period::1st_Century",
+    "UH::Period::1st_Century_BCE",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "MSQwOTJyKThBMg",
+      "description": "period of peace that began with his rule",
+      "important": true
+    },
+    {
+      "target": "RH1DWG8yZS5Naw",
+      "description": "founder of Christianity, who was born in his reign"
+    },
+    {
+      "target": "TUd1Nz45YzRAWA",
+      "description": "founder of the imperial rule that ended in the west after five centuries",
+      "important": true
+    },
+    {
+      "target": "TV5aZWl7P3Bkfg",
+      "description": "partner in power and brother-in-law who became his last rival",
+      "important": true
+    },
+    {
+      "target": "TXszaWB3IVZ0aw",
+      "description": "queen against whom he officially declared the war and whose country he made a Roman province",
+      "important": true
+    },
+    {
+      "target": "ZCloTVlpaTI9eQ",
+      "description": "founder of the older form of rule, which he replaced by a more open monarchy"
+    },
+    {
+      "target": "ZFVacDlMTyRhaA",
+      "description": "stepson and successor who continued his system",
+      "important": true
+    },
+    {
+      "target": "ZTdKI3oxOT5xZg",
+      "description": "great-uncle whose adoption in his will gave him his name, money and the loyalty of soldiers",
+      "important": true
+    },
+    {
+      "target": "ZTg2PUhhSHE_eA",
+      "description": "victory that left him without a rival",
+      "important": true
+    },
+    {
+      "target": "bSFeeD1OeDFNSA",
+      "description": "murder of his adoptive father, which brought him into politics at the age of 18",
+      "important": true
+    },
+    {
+      "target": "bWoxPUd5TXgyYA",
+      "description": "defeat that ended his plan to extend the empire to the Elbe",
+      "important": true
+    },
+    {
+      "target": "bkxQMWVSfmtlPQ",
+      "description": "grandson of his wife Livia, whom he kept out of public view"
+    },
+    {
+      "target": "c0wsd3NEe05EYw",
+      "description": "great-great-grandson with whom his dynasty ended"
+    },
+    {
+      "target": "d0J0QV1bOmE1Vg",
+      "description": "orator who supported him as a young man and whom he then allowed to be killed",
+      "important": true
+    },
+    {
+      "target": "emB4cFdOQ3QwVQ",
+      "description": "later emperor who, against his advice, extended the empire to its largest size"
+    }
+  ]
+}

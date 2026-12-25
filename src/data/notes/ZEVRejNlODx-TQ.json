@@ -1,0 +1,76 @@
+{
+  "type": "event",
+  "name": "Congress of Vienna",
+  "summary": "Diplomatic conference to restore European order after the Napoleonic Wars.",
+  "date_start": "September 1814",
+  "date_end": "9 June 1815",
+  "picture": "uh_congress-of-vienna.jpg",
+  "picture_alt": "Engraving of the delegates of the congress around a table",
+  "notes": "Established a balance-of-power system that shaped Europe for decades.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Congress_of_Vienna.PNG\">Wikimedia Commons</a> by unknown author, after Jean-Baptiste Isabey (<a href=\"https://creativecommons.org/licenses/by-sa/3.0\">CC BY-SA 3.0</a>)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RGg9JWl3PT4qUg",
+      "description": "established the diplomatic framework that became the Concert of Europe, a system of great-power consultation to preserve peace",
+      "important": true
+    },
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "convened to redraw the map of Europe and restore monarchical order after Napoleon's defeat",
+      "important": true
+    },
+    {
+      "target": "TmEhO216Z1d8Lg",
+      "description": "influenced by the Russian tsar who championed the Holy Alliance and sought to position Russia as arbiter of European affairs",
+      "important": true
+    },
+    {
+      "target": "UCFnJl8laSpHJg",
+      "description": "failed invasion that eventually led to the peace negotiations",
+      "important": true
+    },
+    {
+      "target": "UHlETl9USEkmZg",
+      "description": "battle fought while the settlement was still in progress",
+      "important": true
+    },
+    {
+      "target": "ckElXXw-UGJEZw",
+      "description": "shaped by Britain's foreign secretary who secured British maritime supremacy and continental balance of power",
+      "important": true
+    },
+    {
+      "target": "d01HKm4laDlUUw",
+      "description": "tsar who inherited the settlement and worked to preserve it throughout his reign",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "revolutionary era after which the congress aimed to restore order",
+      "important": true
+    },
+    {
+      "target": "dFIxXzRZPnF6cg",
+      "description": "orchestrated by the Austrian foreign minister who designed the conservative balance-of-power system that would dominate European diplomacy for decades",
+      "important": true
+    },
+    {
+      "target": "dy9YNmIpYzZGaA",
+      "description": "uprising that sought to overthrow the Habsburg dominance over Hungary established at Vienna"
+    },
+    {
+      "target": "eEMzam1zTjhrbA",
+      "description": "war that tested the balance-of-power system established at Vienna"
+    },
+    {
+      "target": "eW9LY15JaEpWbg",
+      "description": "attended by Wellington who represented Britain alongside Castlereagh and later replaced him as chief negotiator",
+      "important": true
+    }
+  ]
+}

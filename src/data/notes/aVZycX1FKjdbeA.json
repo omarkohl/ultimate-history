@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "John J. Pershing",
+  "known_for": "Commander of the American Expeditionary Forces in WWI who insisted on unified US command",
+  "date_start": "13 September 1860",
+  "date_end": "15 July 1948",
+  "picture": "uh_john-j-pershing.jpg",
+  "notes": "Born September 13, 1860, near Laclede, Missouri. Graduated from West Point in 1886 as First Captain. Served in the Indian Wars, Spanish-American War, and the Philippines. Roosevelt promoted him from captain to brigadier general in 1906, jumping 862 senior officers. Led the Punitive Expedition into Mexico (1916–1917) pursuing Pancho Villa. Appointed commander of the American Expeditionary Force (AEF) in May 1917. Resisted British and French demands that American forces be integrated as replacement units, insisting the AEF operate as a unified force under his command. Led successful offensives at Saint-Mihiel and the Meuse-Argonne (September–November 1918). Mentored a generation of WWII generals including Marshall, Eisenhower, Bradley, Patton, and MacArthur. Chief of Staff of the US Army (1921–1924). His memoirs, My Experiences in the World War, won the Pulitzer Prize (1932). Died July 15, 1948; buried at Arlington National Cemetery.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:General_John_Joseph_Pershing_head_on_shoulders.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Americas::North",
+    "UH::Region::Europe::Western",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "commanded the American Expeditionary Forces, successfully resisting Allied pressure to integrate US troops as replacement units and maintaining unified American command",
+      "important": true
+    },
+    {
+      "target": "SmN2USVbLDF5Ng",
+      "description": "former commander for whom the young officer Eisenhower worked in the 1920s",
+      "important": true
+    },
+    {
+      "target": "TitYWWRXeytdQg",
+      "description": "appointed by Wilson to command the American Expeditionary Forces, implementing Wilson's policy of maintaining independent American command",
+      "important": true
+    },
+    {
+      "target": "WzBnIX4oPkNDPQ",
+      "description": "Supreme Allied Commander who oversaw American forces, though Pershing kept an independent US command",
+      "important": true
+    }
+  ]
+}

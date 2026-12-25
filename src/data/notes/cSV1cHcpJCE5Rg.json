@@ -1,0 +1,21 @@
+{
+  "type": "person",
+  "name": "Turkana Boy",
+  "known_for": "Nearly complete Homo erectus skeleton of a youth from Kenya; the most complete early human skeleton found",
+  "date_start": "c. 1,500,000 BCE",
+  "picture": "uh_turkana-boy.jpg",
+  "notes": "Homo erectus. Found in northern Kenya. Latin for 'upright man'. Unlike other lines like Homo habilis that died out, Homo erectus survived and evolved. Most experts believe Homo erectus acquired the knowledge of how to start a fire by rubbing together flintstones. At around the same time language developed. Around 400,000 years ago this hominin became the archaic Homo sapiens. 200,000 years later, Homo erectus had fully developed into Homo sapiens, anatomically the same as us. Homo sapiens sapiens, the modern humans, was fully formed genetically about 100,000 years ago.<br><br>Turkana Boy was prepubescent, probably about 12 years old. He stood a metre and a half tall.",
+  "source_license": "An African History of Africa by Zeinab Badawi (Penguin Random House UK, 2025)<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Turkana_Boy#/media/File:Turkana_Boy.jpg\">Wikipedia</a> (Creative Commons Attribution-Share Alike 3.0 Unported)",
+  "tags": [
+    "UH::Period::Prehistory",
+    "UH::Region::Africa::East",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "aEhQNTd6L21jTQ",
+      "description": "earlier Homo species that died out while Homo erectus survived",
+      "important": true
+    }
+  ]
+}

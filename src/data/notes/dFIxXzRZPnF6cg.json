@@ -1,0 +1,58 @@
+{
+  "type": "person",
+  "name": "Klemens von Metternich",
+  "known_for": "Austrian statesman; architect of the post-Napoleonic European order and conservative diplomacy",
+  "date_start": "15 May 1773",
+  "date_end": "11 June 1859",
+  "picture": "uh_klemens-von-metternich.jpeg",
+  "notes": "Dominated European diplomacy for decades; upheld conservative principles against revolutionary movements. German: [ˈkleːmɛns fɔn ˈmɛtɐnɪç]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Klemens_von_Metternich#/media/File:Prince_Metternich_by_Lawrence.jpeg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RGg9JWl3PT4qUg",
+      "description": "system of great-power cooperation Metternich helped design to maintain stability and suppress revolutions",
+      "important": true
+    },
+    {
+      "target": "T1RmRnJVXj93Vg",
+      "description": "conflicts during which Metternich navigated Austrian survival and eventual victory",
+      "important": true
+    },
+    {
+      "target": "TmEhO216Z1d8Lg",
+      "description": "Russian emperor with whom Metternich coordinated coalition diplomacy against Napoleon",
+      "important": true
+    },
+    {
+      "target": "ZEVRejNlODx-TQ",
+      "description": "diplomatic summit orchestrated by Metternich that established the post-Napoleonic balance of power",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "description": "later statesman whose diplomatic approach drew on methods Metternich pioneered",
+      "important": true
+    },
+    {
+      "target": "ckElXXw-UGJEZw",
+      "description": "British counterpart with whom Metternich shaped the post-Napoleonic settlement",
+      "important": true
+    },
+    {
+      "target": "d01HKm4laDlUUw",
+      "description": "tsar who cooperated with Metternich to suppress liberal movements",
+      "important": true
+    },
+    {
+      "target": "enAhWWYkb2xRaQ",
+      "description": "adversary whose defeat enabled Metternich to reshape European politics",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "type": "person",
+  "name": "Giuseppe Garibaldi",
+  "known_for": "Italian nationalist military leader; unified southern Italy through military campaigns",
+  "date_start": "4 July 1807",
+  "date_end": "2 June 1882",
+  "picture": "uh_giuseppe-garibaldi.jpg",
+  "notes": "Charismatic guerrilla leader and international revolutionary icon; fought for liberation movements in South America and Europe. Italian: [dʒuˈzɛppe ɡariˈbaldi]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Giuseppe_Garibaldi#/media/File:Giuseppe_Garibaldi_1861.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "SSRMXVRMfnM8fA",
+      "description": "monarch to whom Garibaldi ceded his conquests to complete Italian unification",
+      "important": true
+    },
+    {
+      "target": "ZzY2d1FjUzU4ZA",
+      "description": "legendary campaign in which Garibaldi conquered Sicily and southern Italy with a volunteer force",
+      "important": true
+    },
+    {
+      "target": "a2ozKiEyN1BbTA",
+      "description": "pragmatic statesman who maneuvered to incorporate Garibaldi's gains into the Italian kingdom",
+      "important": true
+    },
+    {
+      "target": "bkVsLUJPeDRLOA",
+      "description": "republican ideologue whose vision inspired Garibaldi's nationalist fervor",
+      "important": true
+    },
+    {
+      "target": "dFozZShzT3dJWg",
+      "description": "nationalist movement in which Garibaldi provided crucial military successes",
+      "important": true
+    }
+  ]
+}

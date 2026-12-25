@@ -1,0 +1,43 @@
+{
+  "type": "person",
+  "name": "Erich von Falkenhayn",
+  "known_for": "German Chief of Staff who planned Battle of Verdun with strategy to 'bleed France white'",
+  "date_start": "11 September 1861",
+  "date_end": "8 April 1922",
+  "picture": "uh_erich-von-falkenhayn.jpg",
+  "notes": "Succeeded Helmuth von Moltke the Younger as Chief of the General Staff in September 1914 after the failure at the Marne. Devised the strategy for Verdun in late 1915, believing he could force France into a battle of attrition it couldn't win. The strategy failed to achieve its aims and cost Germany nearly as many casualties as France. Replaced by Hindenburg and Ludendorff in August 1916. Later commanded forces in Romania and the Middle East. German: [ˈeːʁɪç fɔn ˈfalkənhaɪn]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Erich_von_Falkenhayn-retouched.jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "I3NUckJ6KEpbVw",
+      "description": "replaced by Hindenburg as Chief of Staff in August 1916 after the Verdun strategy failed to achieve decisive results",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "served as German Chief of Staff (1914-1916), orchestrating major operations including Verdun before being replaced by Hindenburg and Ludendorff",
+      "important": true
+    },
+    {
+      "target": "b0xUZFElJEEqKw",
+      "description": "devised the infamous strategy to 'bleed France white' through a battle of attrition at a position France would defend at all costs",
+      "important": true
+    },
+    {
+      "target": "bVNSaHRZXUdHZA",
+      "description": "served as Chief of Staff under the emperor, implementing strategy that Wilhelm approved despite its immense human cost",
+      "important": true
+    },
+    {
+      "target": "e291bnVaKE9FOA",
+      "description": "succeeded as Chief of the General Staff in September 1914 after Moltke's failure at the Marne",
+      "important": true
+    }
+  ]
+}

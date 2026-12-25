@@ -1,0 +1,49 @@
+{
+  "type": "person",
+  "name": "Cicero",
+  "known_for": "Greatest orator of Rome, who defended the Republic in speeches and wrote works that shaped Latin prose",
+  "date_start": "3 January 106 BCE",
+  "date_end": "7 December 43 BCE",
+  "picture": "uh_cicero.jpg",
+  "picture_alt": "Marble bust of the elderly Cicero with a high forehead and thin hair",
+  "notes": "As consul in 63 BCE he uncovered the conspiracy of Catiline. More than 800 of his letters survive and show the last years of the Republic from the inside.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Bust_of_Cicero_(1st-cent._BC)_-_Palazzo_Nuovo_-_Musei_Capitolini_-_Rome_2016.jpg\">Wikimedia Commons</a> by José Luiz (<a href=\"https://creativecommons.org/licenses/by-sa/4.0\">CC BY-SA 4.0</a>)",
+  "tags": [
+    "UH::Period::1st_Century_BCE",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Culture",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RkRXdyNxLVBScA",
+      "description": "general whose side he joined in the civil war after long hesitation",
+      "important": true
+    },
+    {
+      "target": "TV5aZWl7P3Bkfg",
+      "description": "enemy whom he attacked in the speeches called Philippics",
+      "important": true
+    },
+    {
+      "target": "ZTdKI3oxOT5xZg",
+      "description": "dictator whose power he regarded as the end of the free Republic",
+      "important": true
+    },
+    {
+      "target": "bSFeeD1OeDFNSA",
+      "description": "murder that he welcomed, although the conspirators had not told him about the plan",
+      "important": true
+    },
+    {
+      "target": "c0VSWGFPZDt-cg",
+      "description": "young heir whom he supported against Antony and who abandoned him",
+      "important": true
+    },
+    {
+      "target": "ektoeD0zZFhjXQ",
+      "description": "Roman author whose works were his model for Latin style and first led him to philosophy",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "type": "person",
+  "name": "Wilhelm II",
+  "known_for": "Last German Kaiser who dismissed Bismarck, pursued Weltpolitik, and led Germany into WWI",
+  "date_start": "27 January 1859",
+  "date_end": "4 June 1941",
+  "picture": "uh_wilhelm-ii.jpg",
+  "notes": "Born January 27, 1859, in Berlin. Eldest grandchild of Britain's Queen Victoria. Born with a withered left arm, which affected him psychologically. Became Kaiser in 1888 (the 'Year of Three Emperors'). Dismissed Bismarck in 1890 and pursued Weltpolitik ('world policy'), seeking to transform Germany into a global power. Oversaw massive naval expansion under Tirpitz, triggering an arms race with Britain. His erratic personality and diplomatic blunders contributed to pre-war tensions. Abdicated November 9, 1918, and fled to the Netherlands, where he lived in exile until his death. The Dutch refused to extradite him for war crimes trials. German: [ˈvɪlhɛlm]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Kaiser_Wilhelm_II_of_Germany_-_1902_(cropped).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "I316anI9e2JIdA",
+      "description": "offensive whose failure sealed Germany's defeat and led to Wilhelm's abdication",
+      "important": true
+    },
+    {
+      "target": "I3NUckJ6KEpbVw",
+      "description": "relied on Hindenburg and Ludendorff to run Germany's war effort from 1916, effectively sidelining himself from military decision-making",
+      "important": true
+    },
+    {
+      "target": "KSZzc2gwKTBeNg",
+      "description": "dismissed Bismarck in 1890, fundamentally changing German foreign policy from careful alliance diplomacy to aggressive Weltpolitik",
+      "important": true
+    },
+    {
+      "target": "MkJRNEYhXkorKQ",
+      "description": "appointed him Chancellor in 1909 to replace Bülow; Bethmann Hollweg served until 1917, implementing the Kaiser's policies during the July Crisis",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "led Germany into the war as Kaiser, bearing responsibility for its conduct through his erratic diplomacy and support for Austria-Hungary's ultimatum to Serbia",
+      "important": true
+    },
+    {
+      "target": "ZUx1MS5oTEVIZA",
+      "description": "dismissed him in 1890, ending Bismarck's careful alliance diplomacy and ushering in the aggressive Weltpolitik that contributed to war tensions",
+      "important": true
+    },
+    {
+      "target": "ZXZ9QXRpQGF1Uw",
+      "description": "appointed Tirpitz to build the Imperial Navy, supporting the massive naval expansion that triggered the arms race with Britain",
+      "important": true
+    },
+    {
+      "target": "c1ZPNjBxKkgxSg",
+      "description": "Chief of Staff whose strategy Wilhelm approved despite its immense human cost"
+    },
+    {
+      "target": "cShYN2daXUMoJg",
+      "description": "issued the 'blank check' through Chancellor Bethmann Hollweg, assuring Austria-Hungary of German support and making war nearly inevitable",
+      "important": true
+    },
+    {
+      "target": "dV44cyRVJExRfQ",
+      "description": "nephew of Edward VII; Wilhelm's mother Victoria was Edward's sister; their strained relationship reflected growing Anglo-German rivalry",
+      "important": true
+    },
+    {
+      "target": "ejpEalt7MUs7dw",
+      "description": "republic that replaced his monarchy on 9 November 1918"
+    },
+    {
+      "target": "fUFePlg8fUhyTw",
+      "description": "crisis that Wilhelm's visit to Tangier started; the outcome humiliated Germany and angered him",
+      "important": true
+    }
+  ]
+}

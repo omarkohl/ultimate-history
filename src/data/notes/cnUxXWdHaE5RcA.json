@@ -1,0 +1,32 @@
+{
+  "type": "person",
+  "name": "Stonewall Jackson",
+  "known_for": "Confederate general; Robert E. Lee's most trusted commander; famous for Valley Campaign and aggressive tactics.",
+  "date_start": "21 January 1824",
+  "date_end": "10 May 1863",
+  "picture": "uh_stonewall-jackson.jpg",
+  "notes": "Earned nickname 'Stonewall' at First Bull Run (1861) for his brigade's steadfast defense. Led brilliant Shenandoah Valley Campaign (1862), tying down Union forces. Played crucial role at Second Bull Run and Chancellorsville, where he was accidentally shot by his own men and died eight days later. His death was a devastating blow to Confederate military leadership.",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Stonewall_Jackson#/media/File:Stonewall_Jackson_by_Routzahn,_1862.png\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Z3x8ZClrXngtcA",
+      "description": "commanding general who relied on Jackson as his most effective corps commander",
+      "important": true
+    },
+    {
+      "target": "aEJXYjBjPSlqaQ",
+      "description": "Confederate president whose military hopes depended heavily on Jackson's battlefield successes",
+      "important": true
+    },
+    {
+      "target": "dUQpM1ooXWc0",
+      "description": "conflict in which Jackson became the Confederacy's most celebrated general before his accidental death",
+      "important": true
+    }
+  ]
+}

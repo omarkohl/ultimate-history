@@ -1,0 +1,35 @@
+{
+  "type": "event",
+  "name": "New Deal",
+  "summary": "Reform and public works programs that fought the economic crisis in the United States",
+  "date_start": "1933",
+  "date_end": "c. 1939",
+  "picture": "uh_new-deal.jpg",
+  "picture_alt": "Mural of workers building a dam",
+  "notes": "Its goals are often summarized as relief, recovery and reform. Lasting results include Social Security (1935) and the insurance of bank deposits (FDIC).",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:William_Gropper_-_Construction_of_a_Dam_1939.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Americas::North",
+    "UH::Theme::Economy",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "REo4OS5ZM0Z1Wg",
+      "description": "president whose Fair Deal continued its social reforms",
+      "important": true
+    },
+    {
+      "target": "Zk1rI2dmM2RzcQ",
+      "description": "answered the mass unemployment and the bank failures of the crisis",
+      "important": true
+    },
+    {
+      "target": "djVdTkxmWUBtJg",
+      "description": "president who promised it in his election campaign and carried it out",
+      "important": true
+    }
+  ]
+}

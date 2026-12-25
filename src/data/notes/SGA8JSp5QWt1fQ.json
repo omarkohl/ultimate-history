@@ -1,0 +1,23 @@
+{
+  "type": "qa",
+  "question": "Why did Germany start a great offensive in the west in the spring of 1918?",
+  "answer": "The peace with Russia had freed many divisions, and Germany wanted to win before the American troops arrived in large numbers.",
+  "notes": "The peace is the Treaty of Brest-Litovsk.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/German_spring_offensive\">German spring offensive</a>",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Region::Europe::Western",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "I316anI9e2JIdA",
+      "important": true
+    },
+    {
+      "target": "XVg-XXpCPSUrUw",
+      "important": true
+    }
+  ]
+}

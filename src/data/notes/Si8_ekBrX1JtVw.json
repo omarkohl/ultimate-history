@@ -1,0 +1,51 @@
+{
+  "type": "person",
+  "name": "Hadrian",
+  "known_for": "Roman emperor who stopped the expansion of the empire, secured its borders and traveled through most provinces",
+  "date_start": "24 January 76",
+  "date_end": "10 July 138",
+  "picture": "uh_hadrian.jpg",
+  "picture_alt": "Marble head of Hadrian with curly hair and a short beard",
+  "notes": "The wall in northern England that bears his name was begun in 122. He admired Greek culture and rebuilt the Pantheon in Rome. A second great Jewish uprising, led by Bar Kokhba, happened in his reign (132-136).",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:M%C3%BCnchen_SMAEK_2019-03-23n.jpg\">Wikimedia Commons</a> by Djehouty (<a href=\"https://creativecommons.org/licenses/by-sa/4.0\">CC BY-SA 4.0</a>)",
+  "tags": [
+    "UH::Period::1st_Century",
+    "UH::Period::2nd_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Culture",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "K11MclVtIypsQw",
+      "description": "boy whose talent he recognized and whom he made second in line for the throne",
+      "important": true
+    },
+    {
+      "target": "MSQwOTJyKThBMg",
+      "description": "period of stability that he strengthened with fixed borders",
+      "important": true
+    },
+    {
+      "target": "Q35NZzBKQE51ew",
+      "description": "successor whom he adopted in the last year of his life",
+      "important": true
+    },
+    {
+      "target": "cEdld1ZVK3hUJg",
+      "description": "earlier war that had left Jerusalem in ruins",
+      "important": true
+    },
+    {
+      "target": "cjB0Nn5PMHEucA",
+      "description": "earlier emperor whose wall in Britain he had repaired",
+      "important": true
+    },
+    {
+      "target": "emB4cFdOQ3QwVQ",
+      "description": "predecessor and guardian whose last conquests he gave up",
+      "important": true
+    }
+  ]
+}

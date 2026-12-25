@@ -1,0 +1,52 @@
+{
+  "type": "person",
+  "name": "Commodus",
+  "known_for": "Roman emperor (180-192); son of Marcus Aurelius; his misrule marked the end of the Pax Romana",
+  "date_start": "31 August 161",
+  "date_end": "31 December 192",
+  "picture": "uh_commodus.jpg",
+  "notes": "Commodus was obsessed with gladiatorial combat, fighting in the arena himself (scandalizing Roman society). He renamed Rome 'Colonia Commodiana' and the months of the year after his own titles. His erratic rule ended when he was strangled by his wrestling partner Narcissus in a conspiracy involving his concubine Marcia.",
+  "source_license": "Image: <a href=\"https://en.wikipedia.org/wiki/File:Commodo_vestito_da_Ercole_ai_Musei_Capitolini.jpg\">Wikipedia</a> (CC BY-SA 4.0)",
+  "tags": [
+    "UH::Period::2nd_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "K11MclVtIypsQw",
+      "description": "father who broke with the tradition of adoptive succession by naming Commodus as heir",
+      "important": true
+    },
+    {
+      "target": "MSQwOTJyKThBMg",
+      "description": "his erratic and tyrannical rule (180-192) is considered to have ended this era of Roman peace and prosperity",
+      "important": true
+    },
+    {
+      "target": "RzJQWzwlJWlweQ",
+      "description": "married c. 178; later accused her of adultery, exiled her to Capri, and had her executed",
+      "important": true
+    },
+    {
+      "target": "VF5BKkhQPiMpXg",
+      "description": "elder sister whom he had executed after she led a failed assassination conspiracy against him in 182",
+      "important": true
+    },
+    {
+      "target": "ZGlrPCVLfTI4UQ",
+      "description": "mother; Commodus was one of only two of her sons to survive to adulthood",
+      "important": true
+    },
+    {
+      "target": "cjB0Nn5PMHEucA",
+      "description": "successor after a short civil war, who had him declared a god",
+      "important": true
+    },
+    {
+      "target": "fXE8Z1dTKSZebw",
+      "description": "wars that Commodus ended by negotiating peace after his father's death in 180",
+      "important": true
+    }
+  ]
+}

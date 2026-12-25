@@ -1,0 +1,48 @@
+{
+  "type": "event",
+  "name": "Beer Hall Putsch",
+  "summary": "Failed Nazi coup in Munich that sent Hitler to prison and made him known in all of Germany",
+  "date_start": "8 November 1923",
+  "date_end": "9 November 1923",
+  "picture": "uh_beer-hall-putsch.jpg",
+  "picture_alt": "Photograph of a crowd on the Marienplatz in Munich during the putsch",
+  "notes": "Also called the Munich Putsch. It ended when police fired on the marchers near the Feldherrnhalle. Hitler was sentenced to five years for treason but was released in December 1924.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_119-1486,_Hitler-Putsch,_M%C3%BCnchen,_Marienplatz.jpg\">Wikimedia Commons</a> by unknown author, Bundesarchiv (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/de/deed.en\">CC BY-SA 3.0 de</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "REEybTFGZ1BfQQ",
+      "description": "coup attempt directed against the government of Chancellor Stresemann",
+      "important": true
+    },
+    {
+      "target": "SXlkRT8_dmlKKg",
+      "description": "failed coup whose commemoration on 9 November 1938 was the setting in which the pogrom was started",
+      "important": true
+    },
+    {
+      "target": "UFtiOShGKkQqRQ",
+      "description": "war hero who marched beside Hitler and was acquitted at the trial",
+      "important": true
+    },
+    {
+      "target": "ZFkyKmxAaTNLTA",
+      "description": "leader of the coup, who used his trial for propaganda",
+      "important": true
+    },
+    {
+      "target": "bVNiIUZza3VIew",
+      "description": "Fascist success of the year before, which Hitler tried to imitate",
+      "important": true
+    },
+    {
+      "target": "ejpEalt7MUs7dw",
+      "description": "aimed to overthrow the government of the republic in Berlin",
+      "important": true
+    }
+  ]
+}

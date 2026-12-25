@@ -1,0 +1,43 @@
+{
+  "type": "person",
+  "name": "Benjamin Disraeli",
+  "known_for": "British Prime Minister; expanded the British Empire and strengthened the monarchy",
+  "date_start": "21 December 1804",
+  "date_end": "19 April 1881",
+  "picture": "uh_benjamin-disraeli.jpg",
+  "picture_alt": "Disraeli in old age, wearing a double-breasted suit, bow tie and hat",
+  "notes": "Novelist turned statesman; made Victoria Empress of India and returned from the Congress of Berlin claiming \"peace with honour.\"",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/File:Benjamin_Disraeli,_Earl_of_Beaconsfield_(3x4_cropped).jpg\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QnZEOituPjU1ag",
+      "description": "Conservative colleague who succeeded Disraeli as party leader",
+      "important": true
+    },
+    {
+      "target": "SjwlUS0pU19DLg",
+      "description": "monarch with whom Disraeli cultivated a close personal and political relationship",
+      "important": true
+    },
+    {
+      "target": "TUE2NHQuWHwvWA",
+      "description": "diplomatic summit where Disraeli secured favorable terms for Britain and Ottoman integrity",
+      "important": true
+    },
+    {
+      "target": "UWBoNUw5Pzk6Xw",
+      "description": "longtime Liberal rival whose policies and politics Disraeli opposed throughout his career",
+      "important": true
+    },
+    {
+      "target": "czo3L2NtPH1jcQ",
+      "description": "era of the queen with whom Disraeli had an exceptionally close relationship and whom he made Empress of India",
+      "important": true
+    }
+  ]
+}

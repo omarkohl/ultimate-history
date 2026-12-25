@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { dataFile, openThroughPalette, seedPerson } from "./helpers";
+import { noteFile, openThroughPalette, seedPerson } from "./helpers";
 
 test("the graph shows neighbors; keys and clicks navigate", async ({
   page,
@@ -97,16 +97,16 @@ test("a relation can be one-way on purpose", async ({ page, request }) => {
   await expect(keep).toHaveCount(0);
   await expect(create).toHaveCount(0);
   await expect
-    .poll(() => dataFile("relation_one_way.csv"))
-    .toContain("E2E Oneway Source");
+    .poll(() => noteFile("E2E Oneway Source"))
+    .toContain('"one_way": true');
 
   await page
     .getByRole("button", { name: "Remove the one-way mark: E2E Oneway Source" })
     .click();
   await expect(create).toBeVisible();
   await expect
-    .poll(() => dataFile("relation_one_way.csv"))
-    .not.toContain("E2E Oneway Source");
+    .poll(() => noteFile("E2E Oneway Source"))
+    .not.toContain('"one_way": true');
 });
 
 test("a relation without a reverse offers the same from both notes", async ({
@@ -129,16 +129,16 @@ test("a relation without a reverse offers the same from both notes", async ({
     .getByRole("button", { name: "Keep one-way: E2E Backlink Target" })
     .click();
   await expect
-    .poll(() => dataFile("relation_one_way.csv"))
-    .toContain("E2E Backlink Source");
+    .poll(() => noteFile("E2E Backlink Source"))
+    .toContain('"one_way": true');
   await relations
     .getByRole("button", {
       name: "Remove the one-way mark: E2E Backlink Target",
     })
     .click();
   await expect
-    .poll(() => dataFile("relation_one_way.csv"))
-    .not.toContain("E2E Backlink Source");
+    .poll(() => noteFile("E2E Backlink Source"))
+    .not.toContain('"one_way": true');
   await expect(oneWayTitle).toHaveCount(0);
 
   await openThroughPalette(page, "E2E Backlink Target");
@@ -178,7 +178,7 @@ test("a relation without a reverse offers the same from both notes", async ({
   await page.keyboard.press("Enter");
   await expect(back).toHaveText("was their pupil in 1820");
   await expect
-    .poll(() => dataFile("relation_extra.csv") + dataFile("person.csv"))
+    .poll(() => noteFile("E2E Backlink Target"))
     .toContain("was their pupil in 1820");
 
   await openThroughPalette(page, "E2E Backlink Target");

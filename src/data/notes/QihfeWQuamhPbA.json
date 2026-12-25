@@ -1,0 +1,26 @@
+{
+  "type": "period",
+  "name": "Neolithic",
+  "summary": "New Stone Age: people changed from hunting and gathering to farming, kept animals and lived in settlements",
+  "date_start": "c. 10,000 BCE",
+  "date_end": "c. 2000 BCE",
+  "picture": "uh_neolithic.jpg",
+  "picture_alt": "Photograph of reconstructed mud-brick houses at Aşıklı Höyük in Turkey",
+  "notes": "Start and end differ much by region.",
+  "source_license": "https://en.wikipedia.org/wiki/Neolithic<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Asikli_Hoyuk_sarah_c_murray_6176.jpg\">Wikimedia Commons</a> by Sarah Murray (<a href=\"https://creativecommons.org/licenses/by-sa/2.0\">CC BY-SA 2.0</a>)",
+  "tags": [
+    "UH::Region::Global"
+  ],
+  "relations": [
+    {
+      "target": "RnVIQyx0dyN-QA",
+      "description": "came later in the Near East, with a Copper Age in between",
+      "important": true
+    },
+    {
+      "target": "T1tJQD5sRXV2PA",
+      "description": "came earlier, when people lived as hunters and gatherers",
+      "important": true
+    }
+  ]
+}

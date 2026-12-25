@@ -1,0 +1,53 @@
+{
+  "type": "event",
+  "name": "Paris Commune",
+  "summary": "Radical socialist government that briefly ruled Paris.",
+  "date_start": "18 March 1871",
+  "date_end": "28 May 1871",
+  "picture": "uh_paris-commune.jpg",
+  "picture_alt": "Photograph of a barricade in Paris in March 1871",
+  "notes": "Regarded as an early precursor to later socialist and revolutionary movements.",
+  "source_license": "ChatGPT 5.1<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Barricade18March1871_(cropped).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "R30zJUw5PXdGNg",
+      "description": "Long-time advocate of social republicanism whose ideas resonated with Communards.",
+      "important": true
+    },
+    {
+      "target": "RXRkKn1tLy4xJA",
+      "description": "The defeat of France and siege of Paris set the stage for the Commune.",
+      "important": true
+    },
+    {
+      "target": "Rm5YPXB4MypiLg",
+      "description": "Celebrated the Commune as a prototype of proletarian government.",
+      "important": true
+    },
+    {
+      "target": "SDRRWkQmMFY-eA",
+      "description": "Its collapse and the failure of moderate republicanism helped radicalize Parisian politics.",
+      "important": true
+    },
+    {
+      "target": "Z2dOKHR5Kjx0dg",
+      "description": "international workers' organization that existed at the time of the Commune",
+      "important": true
+    },
+    {
+      "target": "cnhmL1NeaiNJUg",
+      "description": "Reflected on Parisian upheavals in his political and literary work.",
+      "important": true
+    },
+    {
+      "target": "d3U4STx3Q2YkWA",
+      "description": "Communards drew inspiration from earlier revolutionary traditions.",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "type": "event",
+  "name": "Dismissal of Bismarck",
+  "summary": "Kaiser Wilhelm II forced Chancellor Bismarck to resign, ending his alliance system and initiating Weltpolitik",
+  "date_start": "18 March 1890",
+  "picture": "uh_dismissal-of-bismarck.jpg",
+  "picture_alt": "Cartoon \"Dropping the Pilot\": Bismarck leaves a ship while Wilhelm II watches from the deck",
+  "notes": "On March 18, 1890, Wilhelm II compelled Bismarck to resign after conflicts over domestic and foreign policy. Bismarck had maintained European peace through a complex alliance system, including the secret Reinsurance Treaty with Russia. Wilhelm's government allowed the treaty to lapse, pushing Russia toward France. The new 'Weltpolitik' sought to make Germany a world power through colonial expansion and naval buildup, leading to conflicts with Britain and contributing to the alliance system that would lead to WWI.",
+  "source_license": "Image: <a href=\"https://commons.wikimedia.org/wiki/File:1890_Bismarcks_Ruecktritt.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "ended the alliance system that had preserved European peace, allowing the Reinsurance Treaty with Russia to lapse and contributing to the alliance tensions that led to war",
+      "important": true
+    },
+    {
+      "target": "ZXZ9QXRpQGF1Uw",
+      "description": "admiral whose aggressive naval expansion replaced Bismarck's cautious continental strategy after the dismissal",
+      "important": true
+    },
+    {
+      "target": "bVNSaHRZXUdHZA",
+      "description": "emperor who dismissed Bismarck and turned from careful alliance diplomacy to aggressive Weltpolitik",
+      "important": true
+    },
+    {
+      "target": "cShYN2daXUMoJg",
+      "description": "ended Bismarck's alliance system two decades earlier, allowing the rigid alliance blocs that made the July Crisis spiral into world war",
+      "important": true
+    }
+  ]
+}

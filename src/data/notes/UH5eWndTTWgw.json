@@ -1,0 +1,25 @@
+{
+  "type": "period",
+  "name": "Archean",
+  "summary": "Second eon of the Earth, when life first appeared: only simple single-celled organisms without a nucleus",
+  "date_start": "c. 4,031,000,000 BCE",
+  "date_end": "c. 2,500,000,000 BCE",
+  "picture": "uh_archean.jpg",
+  "picture_alt": "Artist's impression of a coast with stromatolites, a volcano and a large Moon",
+  "source_license": "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf<br>https://en.wikipedia.org/wiki/Archean<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Archean.png\">Wikimedia Commons</a> by Tim Bertelink (<a href=\"https://creativecommons.org/licenses/by-sa/4.0\">CC BY-SA 4.0</a>)",
+  "tags": [
+    "UH::Region::Global"
+  ],
+  "relations": [
+    {
+      "target": "RGFmSXBuMl8uLg",
+      "description": "came after it, when oxygen built up in the atmosphere",
+      "important": true
+    },
+    {
+      "target": "cjZ8PXBCPUI2aw",
+      "description": "came before it, when the Earth and the Moon formed",
+      "important": true
+    }
+  ]
+}

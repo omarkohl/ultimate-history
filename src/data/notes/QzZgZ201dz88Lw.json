@@ -1,0 +1,43 @@
+{
+  "type": "person",
+  "name": "Alphonse de Lamartine",
+  "known_for": "French Romantic poet and statesman; leading figure in the 1848 Revolution; head of provisional government; defended the tricolor flag.",
+  "date_start": "21 October 1790",
+  "date_end": "28 February 1869",
+  "picture": "uh_alphonse-de-lamartine.png",
+  "notes": "Established as leading Romantic poet with <i>Méditations poétiques</i> (1820). Led efforts resulting in abolition of slavery and of the death penalty for political crimes, and universal male suffrage. Famously defended tricolor against those wanting the red flag. Received fewer than 19,000 votes in 1848 presidential election. French: [alfɔ̃s də lamaʁtin]",
+  "source_license": "Claude Sonnet 4.5<br><br>Image: <a href=\"https://en.wikipedia.org/wiki/Alphonse_de_Lamartine#/media/File:Lamartine_par_Ary_Scheffer.png\">Wikipedia</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Culture",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "R30zJUw5PXdGNg",
+      "description": "socialist member of provisional government who advocated for workers' rights and government employment programs",
+      "important": true
+    },
+    {
+      "target": "RHR5WnE1VTlScQ",
+      "description": "wave of revolutionary upheaval in which Lamartine was a leading figure in France",
+      "important": true
+    },
+    {
+      "target": "SDRRWkQmMFY-eA",
+      "description": "regime in which Lamartine served as head of provisional government and Foreign Minister",
+      "important": true
+    },
+    {
+      "target": "cC5pTD0jNlJoLw",
+      "description": "Louis Napoleon Bonaparte who defeated Lamartine in the 1848 presidential election",
+      "important": true
+    },
+    {
+      "target": "dGhLNjNbWlcuVA",
+      "description": "fellow member of provisional government and radical republican who competed with Lamartine for influence",
+      "important": true
+    }
+  ]
+}
