@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
@@ -148,7 +149,7 @@ def test_old_feedback_is_deleted_after_a_year(site: Site) -> None:
 def test_the_address_is_not_in_the_database(site: Site) -> None:
     site.send(ip="203.0.113.77")
     assert b"203.0.113" not in site.db.read_bytes()
-    with sqlite3.connect(site.db) as db:
+    with closing(sqlite3.connect(site.db)) as db:
         columns = [row[1] for row in db.execute("PRAGMA table_info(feedback)")]
     assert columns == ["id", "at", "note", "text"]
 

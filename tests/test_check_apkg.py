@@ -103,6 +103,8 @@ def as_it_is(deck: dict[str, Any]) -> None:
 def without_ids(deck: dict[str, Any]) -> None:
     for model in deck["note_models"]:
         model["flds"].pop()
+        for card in model["tmpls"]:
+            card["afmt"] = card["afmt"].replace("{{ID}}", "")
     for note in deck["notes"]:
         note["fields"].pop()
 

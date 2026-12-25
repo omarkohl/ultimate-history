@@ -93,7 +93,7 @@ export function CardPreview({ note, onClose }: Props) {
             <iframe
               title="Card"
               sandbox="allow-same-origin"
-              srcDoc={`<!doctype html><style>body{margin:1rem}${deck.css}</style><body class="card">${card[side]}`}
+              srcDoc={`<!doctype html><style>body{margin:1rem}a{pointer-events:none}${deck.css}</style><body class="card">${card[side]}`}
             />
           </>
         )}

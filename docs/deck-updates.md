@@ -34,8 +34,8 @@ only if the note type has the same fields and card templates as before: same nam
 ## Upgrade from 0.4.0 to 0.5.0
 
 0.5.0 adds fields to all four old note types, so a normal import is not enough. The last new field,
-`ID`, has the ID of the note in the app. No card shows it yet: a later release can add a link such as
-`https://app.ultimatehistory.org/#/note/{{ID}}`, which is only a template change.
+`ID`, has the ID of the note in the app. Each answer has a link with it to
+`https://app.ultimatehistory.org/#/note/{{ID}}`, where people can report a mistake.
 
 Users follow the steps in [installation.md](installation.md#update-from-040-to-050-one-time-only).
 [ankiweb-description.md](ankiweb-description.md) has a copy; remove it when few people still have 0.4.0.

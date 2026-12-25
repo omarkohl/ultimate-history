@@ -88,7 +88,9 @@ def test_a_cloze_has_one_card_for_each_number(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize("guid", ["p1", "e1", "q1", "c1", "t1"])
-def test_all_templates_are_filled_in(tmp_path: Path, guid: str) -> None:
+def test_all_templates_are_filled_in_and_the_answer_links_to_the_app(
+    tmp_path: Path, guid: str
+) -> None:
     others = [person("p2", "B"), event("e2", "B"), period("t2", "B")]
     sources = [
         person("p1", "A", picture="a.jpg"),
@@ -103,6 +105,9 @@ def test_all_templates_are_filled_in(tmp_path: Path, guid: str) -> None:
     assert cards
     for card in cards:
         assert "{{" not in card["question"] + card["answer"]
+        link = f'href="https://app.ultimatehistory.org/#/note/{note_id(guid)}"'
+        assert link in card["answer"]
+        assert link not in card["question"]
 
 
 def test_a_changed_template_shows_without_a_restart(tmp_path: Path) -> None:
