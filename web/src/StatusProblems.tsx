@@ -45,13 +45,3 @@ export function StatusProblems() {
     </>
   );
 }
-
-export function StatusBar() {
-  const status = useStore(statusStore, (s) => s.status);
-  const running = useStore(statusStore, (s) => s.running);
-  return (
-    <footer aria-label="Status">
-      <p role="status">{summarize(status, running)}</p>
-    </footer>
-  );
-}

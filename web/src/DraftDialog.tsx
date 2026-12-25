@@ -5,6 +5,7 @@ import { Dialog } from "./Dialog";
 import { Errors } from "./Errors";
 import type { DraftChange } from "./lib/api";
 import { draftStore } from "./lib/draft";
+import { statusStore, summarize } from "./lib/status";
 import { snapshotStore } from "./lib/store";
 
 export function DraftButton({ onOpen }: { onOpen: () => void }) {
@@ -40,6 +41,7 @@ interface Props {
 
 export function DraftDialog({ canPublish, onClose }: Props) {
   const { draft, error, busy, act } = useStore(draftStore);
+  const status = useStore(statusStore, (s) => s.status);
   const [message, setMessage] = useState("");
   const [done, setDone] = useState(false);
   useEffect(() => {
@@ -125,6 +127,7 @@ export function DraftDialog({ canPublish, onClose }: Props) {
           <Changes changes={changes} onOpen={onClose} actions={actions} />
         </>
       )}
+      {canPublish && <p className="hint">{summarize(status, false)}</p>}
       {conflicts > 0 && !sent && (
         <p className="conflict" role="status">
           Somebody else changed the same. Decide each conflict first.

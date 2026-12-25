@@ -34,7 +34,7 @@ import { NoteList } from "./NoteList";
 import { PanelToggle } from "./PanelToggle";
 import { Palette } from "./Palette";
 import { Splitter } from "./Splitter";
-import { StatusBar, StatusProblems } from "./StatusBar";
+import { StatusProblems } from "./StatusProblems";
 import type { Note, NoteType, Relation } from "./lib/api";
 import { actionNoteType, isAction, type Action } from "./lib/keymap";
 import {
@@ -494,7 +494,6 @@ export function App() {
               {!closed.includes("list") && (
                 <NoteList notes={visible} currentId={routeId} />
               )}
-              {phone && canPublish && <StatusBar />}
             </section>
             {closed.includes("list") ? (
               <div />
@@ -625,7 +624,6 @@ export function App() {
           />
         )}
       </div>
-      {!phone && canPublish && <StatusBar />}
     </>
   );
 }

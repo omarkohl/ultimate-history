@@ -369,7 +369,7 @@ header > span:not(:empty) ~ .account {
 .about-button {
   margin-left: auto;
 }
-.account ~ .about-button {
+header > :is(.account, span:not(:empty)) ~ .about-button {
   margin-left: 0;
 }
 main {
@@ -1225,17 +1225,6 @@ div.errors,
   color: var(--text-muted);
 }
 
-/* Footer, below the screen: the page scrolls to it */
-footer {
-  padding: var(--space-2) var(--space-4);
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  font-size: var(--fs-sm);
-  color: var(--text-muted);
-}
-footer p {
-  margin: 0;
-}
 .data-errors {
   flex-shrink: 0;
   max-height: 6rem;
@@ -1406,6 +1395,9 @@ button.link {
   width: min(28rem, 100%);
 }
 
+.note-actions {
+  margin-top: var(--space-4);
+}
 .note-actions,
 .card-preview-steps {
   display: flex;
@@ -1760,7 +1752,7 @@ main > .timeline {
   min-height: 0;
   overflow: auto;
   background: var(--bg);
-  overscroll-behavior: contain auto;
+  overscroll-behavior: contain;
   scroll-padding: 70px 24px 24px;
 }
 .tl:focus-visible {
@@ -2085,7 +2077,6 @@ main > .timeline {
   }
   :where(
       header,
-      footer,
       article,
       form,
       .filter-bar,
@@ -2307,10 +2298,6 @@ main > .timeline {
   .list-head {
     height: 3rem;
     padding-inline: var(--space-3);
-  }
-  footer {
-    padding: var(--space-3);
-    text-align: center;
   }
   .note-list .list-group {
     top: 3rem;

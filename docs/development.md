@@ -167,8 +167,8 @@ relation or picture. A refused inverse (conflict, validation) is dropped and its
 
 Sync (`Ctrl+S`, the header button or the palette) runs through
 `lib/status.ts` (`POST /api/sync`). `AnkiActions.tsx` has the button
-and shows the errors of a run below them until closed. `StatusBar.tsx` shows the file errors of `/api/status` (20 at
-most) and the result of the last sync; it refreshes with every revision.
+and shows the errors of a run below them until closed. Its tooltip is the result of the last sync.
+`StatusProblems.tsx` shows the file errors of `/api/status` (20 at most); it refreshes with every revision.
 
 In `web/`: `npm run check` (prettier, eslint `strictTypeChecked` with zero warnings, tsc,
 dependency-cruiser, vitest with 90 % coverage on `src/lib/**`), `npm run fix`. Dependency

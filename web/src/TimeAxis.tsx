@@ -756,14 +756,8 @@ export function TimeAxis({
   const wanted = useRef<string | null>(null);
   const stepped = useRef(false);
   const center = (guid: string) => {
-    const el = scroller.current;
-    const bar = el && barOf(el, guid);
-    if (bar) {
-      // Not scrollIntoView: it also scrolls the page, to the footer.
-      const [a, b] = [bar.getBoundingClientRect(), el.getBoundingClientRect()];
-      el.scrollLeft += a.left + a.width / 2 - b.left - b.width / 2;
-      el.scrollTop += a.top + a.height / 2 - b.top - b.height / 2;
-    }
+    const bar = scroller.current && barOf(scroller.current, guid);
+    bar?.scrollIntoView({ block: "center", inline: "center" });
     if (!stepped.current) {
       bar?.focus({ preventScroll: true });
     }

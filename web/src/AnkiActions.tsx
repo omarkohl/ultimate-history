@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useStore } from "zustand";
 import type { ApiErrorItem } from "./lib/api";
-import { statusStore } from "./lib/status";
+import { statusStore, summarize } from "./lib/status";
 
 const SHOWN_ERRORS = 20;
 
@@ -47,17 +47,19 @@ export function AnkiErrors() {
 }
 
 export function AnkiActions({ children }: { children?: ReactNode }) {
+  const status = useStore(statusStore, (s) => s.status);
   const running = useStore(statusStore, (s) => s.running);
   return (
     <div className="anki-actions" role="group" aria-label="Anki">
       <button
         type="button"
         aria-disabled={running}
+        title={summarize(status, running)}
         onClick={() => {
           void statusStore.getState().run();
         }}
       >
-        Sync
+        {running ? "Syncing..." : "Sync"}
       </button>
       {children}
     </div>

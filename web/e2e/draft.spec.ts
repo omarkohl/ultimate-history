@@ -56,6 +56,7 @@ test("an editor collects edits in a draft and publishes them together", async ({
   await dialog.getByRole("textbox").fill("a better description");
   await dialog.getByRole("button", { name: "Publish" }).click();
   await expect(dialog).toContainText("Everybody can see your changes now");
+  await expect(dialog).toContainText("review branch");
   await expect(draft).toHaveText("Draft");
 
   await page.reload();
