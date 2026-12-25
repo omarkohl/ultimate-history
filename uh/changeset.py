@@ -325,7 +325,7 @@ class _Run:
         if op.guid is not None and op.guid in self.notes:
             self.fail("guid", "duplicate_guid", f"guid {op.guid!r} exists")
             return
-        if not self.valid_fields(op.type, op.fields, _fields_of(op.type)):
+        if not self.valid_fields(op.type, op.fields, fields_of(op.type)):
             return
         guid = op.guid or self.new_guid()
         self.notes[guid] = Note(
@@ -340,7 +340,7 @@ class _Run:
         if guid is None or not self.check_version(op.note, guid, op.version):
             return
         note = self.notes[guid]
-        if not self.valid_fields(note.type, op.fields, tuple(_editable(note))):
+        if not self.valid_fields(note.type, op.fields, tuple(editable(note))):
             return
         if op.tags is not None:
             note = replace(note, tags=tuple(op.tags))
@@ -553,7 +553,7 @@ def apply(
         relations=tuple(final_rel(final, s, t) for s, t in run.set_results),
         versions={g: final.version(g) for g in run.touched if final.note(g)},
         media=media,
-        inverse=_inverse(dataset, final, kept, set(run.uploads)),
+        inverse=steps_between(final, dataset, kept, set(run.uploads)),
         dry_run=changeset.dry_run,
     )
 
@@ -562,21 +562,22 @@ def final_rel(final: Dataset, source: str, target: str) -> Relation:
     return next(r for r in final.relations if (r.source, r.target) == (source, target))
 
 
-def _fields_of(kind: NoteType) -> tuple[str, ...]:
+def fields_of(kind: NoteType) -> tuple[str, ...]:
     return (*FIELDS[kind], *COMMON_FIELDS)
 
 
-def _editable(note: Note) -> dict[str, str]:
+def editable(note: Note) -> dict[str, str]:
     """The description of a picture is editable only while there is a picture."""
     picture = ("picture_alt",) if note.picture else ()
-    return {f: getattr(note, f) for f in (*_fields_of(note.type), *picture)}
+    return {f: getattr(note, f) for f in (*fields_of(note.type), *picture)}
 
 
-def _inverse(
-    before: Dataset, after: Dataset, kept: dict[str, str], uploaded: set[str]
+def steps_between(
+    start: Dataset, goal: Dataset, uploads: dict[str, str], no_picture: set[str]
 ) -> Changeset:
-    old_rels = {(r.source, r.target): r for r in before.relations}
-    new_rels = {(r.source, r.target): r for r in after.relations}
+    """`uploads` are the pictures to set, `no_picture` the notes to take one from."""
+    old_rels = {(r.source, r.target): r for r in goal.relations}
+    new_rels = {(r.source, r.target): r for r in start.relations}
     ops: list[Any] = []
     for s, t in new_rels.keys() - old_rels.keys():
         ops.append(
@@ -584,55 +585,55 @@ def _inverse(
                 op="delete_relation", source=NoteRef(guid=s), target=NoteRef(guid=t)
             )
         )
-    for note in after.notes:
-        if before.note(note.guid) is None:
+    for note in start.notes:
+        if goal.note(note.guid) is None:
             ops.append(
                 DeleteNote(
                     op="delete_note",
                     note=NoteRef(guid=note.guid),
-                    version=after.version(note.guid),
+                    version=start.version(note.guid),
                     force=True,
                 )
             )
-    for note in before.notes:
-        if after.note(note.guid) is None:
+    for note in goal.notes:
+        if start.note(note.guid) is None:
             ops.append(
                 CreateNote(
                     op="create_note",
                     guid=note.guid,
                     type=note.type,
-                    fields={f: getattr(note, f) for f in _fields_of(note.type)},
+                    fields={f: getattr(note, f) for f in fields_of(note.type)},
                     tags=list(note.tags),
                 )
             )
-    for note in before.notes:
-        current = after.note(note.guid)
+    for note in goal.notes:
+        current = start.note(note.guid)
         if current is None:
             continue
-        now = _editable(current)
-        fields = {k: v for k, v in _editable(note).items() if k in now and now[k] != v}
+        now = editable(current)
+        fields = {k: v for k, v in editable(note).items() if k in now and now[k] != v}
         tags = list(note.tags) if note.tags != current.tags else None
         if fields or tags is not None:
             ops.append(
                 UpdateNote(
                     op="update_note",
                     note=NoteRef(guid=note.guid),
-                    version=after.version(note.guid),
+                    version=start.version(note.guid),
                     fields=fields,
                     tags=tags,
                 )
             )
-    for note in before.notes:
-        if note.guid in kept:
+    for note in goal.notes:
+        if note.guid in uploads:
             ops.append(
                 SetPicture(
                     op="set_picture",
                     note=NoteRef(guid=note.guid),
-                    upload_id=kept[note.guid],
+                    upload_id=uploads[note.guid],
                     alt=note.picture_alt,
                 )
             )
-        elif note.guid in uploaded and after.note(note.guid) is not None:
+        elif note.guid in no_picture and start.note(note.guid) is not None:
             ops.append(RemovePicture(op="remove_picture", note=NoteRef(guid=note.guid)))
     restore = [r for k, r in old_rels.items() if new_rels.get(k) != r]
     restore.sort(key=lambda r: r.important)

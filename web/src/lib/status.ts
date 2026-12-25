@@ -46,8 +46,8 @@ export function summarize(status: Status | null, running: boolean): string {
   if (status.unpublished != null) {
     const waiting =
       status.unpublished === 0
-        ? "All edits are in the review branch"
-        : `Saved; ${plural(status.unpublished, "edit")} on the way to the review branch`;
+        ? "All published edits are in the review branch"
+        : `Published; ${plural(status.unpublished, "edit")} on the way to the review branch`;
     return status.merge_failed
       ? `${waiting}. The latest main version could not be merged: see the server log`
       : waiting;

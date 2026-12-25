@@ -162,10 +162,10 @@ describe("summarize", () => {
 
   it("tells editors of a server where their edits are", () => {
     expect(summarize(status({ unpublished: 0 }), false)).toBe(
-      "All edits are in the review branch",
+      "All published edits are in the review branch",
     );
     expect(summarize(status({ unpublished: 2 }), false)).toBe(
-      "Saved; 2 edits on the way to the review branch",
+      "Published; 2 edits on the way to the review branch",
     );
     expect(
       summarize(status({ unpublished: 0, merge_failed: true }), false),

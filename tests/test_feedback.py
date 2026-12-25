@@ -7,9 +7,10 @@ import pytest
 from fastapi.testclient import TestClient
 
 from tests.factories import make_repo
-from tests.test_hosted import ENV, URL, codes, hosting, login
+from tests.test_hosted import ENV, URL, client_for, codes, hosting, login
 from uh.api import build_api
 from uh.app import create_store, hosted_config
+from uh.drafts import Drafts
 from uh.feedback import Feedback
 from uh.model import note_id
 
@@ -32,9 +33,11 @@ class Site:
         self.start()
 
     def start(self) -> None:
+        store = create_store(self.repo)
         app = build_api(
-            create_store(self.repo),
+            store,
             8765,
+            drafts=Drafts(self.db, store),
             hosting=hosting(operator="Test Operator", contact="mail@example.org"),
             feedback=Feedback(self.db, self.clock),
         )
@@ -82,6 +85,7 @@ def test_feedback_on_a_note_that_is_gone_stays(site: Site) -> None:
     version = site.editor.get(f"/api/notes/{note_id('q1')}").json()["version"]
     path = f"/api/notes/{note_id('q1')}?version={version}"
     assert site.editor.delete(path).status_code == 200
+    assert site.editor.post("/api/draft/publish", json={}).status_code == 200
     (item,) = site.editor.get("/api/feedback").json()
     assert (item["text"], item["note_id"], item["note_title"]) == ("about it", None, "")
 
@@ -160,18 +164,17 @@ def test_the_page_knows_whom_the_privacy_notice_names(site: Site) -> None:
 
 
 def test_without_a_privacy_notice_there_is_no_feedback(tmp_path: Path) -> None:
-    app = build_api(create_store(make_repo(tmp_path)), 8765, hosting=hosting())
-    client = TestClient(app, base_url=URL, follow_redirects=False)
+    client = client_for(make_repo(tmp_path))
     assert client.get("/api/session").json()["privacy"] is None
     assert codes(client.post("/api/feedback", json={"text": "x"})) == ["not_found"]
 
 
 def test_feedback_needs_the_name_and_the_contact(tmp_path: Path) -> None:
     clone = {**ENV, "UH_CLONE_DIR": str(tmp_path / "repo")}
-    assert hosted_config(clone).feedback_db is None
+    assert hosted_config(clone).hosting.operator == ""
     named = {**clone, "UH_PRIVACY_NAME": "Test Operator"}
     with pytest.raises(SystemExit, match="UH_PRIVACY_CONTACT"):
         hosted_config(named)
     config = hosted_config({**named, "UH_PRIVACY_CONTACT": "mail@example.org"})
-    assert config.feedback_db == tmp_path / "feedback.sqlite"
+    assert config.database == tmp_path / "feedback.sqlite"
     assert config.hosting.contact == "mail@example.org"

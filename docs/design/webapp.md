@@ -111,7 +111,7 @@ Rejected:
   | Layer | Modules | May import |
   |---|---|---|
   | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset`, `cards`, `anki_edits` | domain, stdlib without I/O, `pydantic` |
-  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `crowdanki` (writes the deck), `sync` and `publish` (git) and `feedback` (SQLite file), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
+  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `crowdanki` (writes the deck), `sync` and `publish` (git), `feedback` and `drafts` (one SQLite file), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
   | composition root | `app` | everything |
 
   The domain does no I/O and reads no clock, randomness or environment. The codec
@@ -478,24 +478,33 @@ and two columns by date read better than a circle, so it is own code too (`hoodL
 ## 9. Hosted version
 
 Decision and alternatives: [ADR 003](../adr/003-hosted-version.md). Operation:
-[hosting.md](../hosting.md). `main.py serve-hosted` is the same app with three additions:
+[hosting.md](../hosting.md). `main.py serve-hosted` is the same app with these additions:
 
 - **`auth`:** GitHub login (`/auth/login`, `/auth/callback`, `/auth/logout`), a signed session
   cookie, and `AccessMiddleware`, which decides before a body is read:
 
   | Who | May |
   |---|---|
-  | visitor | all reads except `/api/validate`, `/api/events` and `/api/feedback`; `POST /api/feedback` |
+  | visitor | all reads except `/api/validate`, `/api/events`, `/api/feedback`, `/api/draft` and `/api/uploads/*`; `POST /api/feedback` |
   | editor (`UH_EDITORS`) | also these and all writes |
   | nobody | `/api/query`, `/api/sync` (local app only) |
 
   A new write route is closed for visitors by default. It also sets the security headers.
+- **`drafts`:** a write of a signed-in person never goes to the store. It changes the draft of this person
+  (`/api/draft`, in the SQLite file of `feedback`). The rules are in the domain module `draft`:
+  - A draft is a list of changes: note, field (or relation, picture, whole note), old and new value. The old
+    value is what was published at the first edit of this field.
+  - Each reader with a draft gets the published notes with these changes on top. The revision is the revision
+    of the store plus the number of edits of the draft, so both kinds of change reach the page.
+  - "Publish" makes one changeset from the draft and gives it to the store: same checks, one commit.
+  - It is a conflict if the published value is neither the old nor the new value. The person keeps or discards
+    the own value. Other fields of the same note are no conflict.
+  - New pictures stay in the uploads folder of the clone until then. Unused ones go after 7 days, at a start.
 - **`publish`:** the store calls it after each write; it commits, pushes and merges `main`. A git
   error never fails an edit: the files are written, the next cycle tries again.
 - **`GET /api/session`:** `{hosted, can_edit, can_login, user, privacy}`. The UI shows visitors a read view
   without edit controls and data gaps, and starts on the time axis. `allows()` filters keys, help and
   palette.
-
 - **`feedback`:** messages of visitors in one SQLite file, until an editor closes them. No name, address or
   account is stored. It is off without an operator for the privacy notice, and in the local app.
 

@@ -1000,6 +1000,191 @@
         }
       }
     },
+    "/api/draft": {
+      "get": {
+        "summary": "Get Draft",
+        "operationId": "get_draft_api_draft_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DraftOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/draft/discard": {
+      "post": {
+        "summary": "Discard Changes",
+        "operationId": "discard_changes_api_draft_discard_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeysIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/draft/keep": {
+      "post": {
+        "summary": "Keep Changes",
+        "operationId": "keep_changes_api_draft_keep_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeysIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/draft/publish": {
+      "post": {
+        "summary": "Publish Draft",
+        "operationId": "publish_draft_api_draft_publish_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorsOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/uploads/{file}": {
+      "get": {
+        "summary": "Get Upload",
+        "operationId": "get_upload_api_uploads__file__get",
+        "parameters": [
+          {
+            "name": "file",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "File"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/events": {
       "get": {
         "summary": "Events",
@@ -1134,6 +1319,104 @@
           "cards"
         ],
         "title": "CardsOut"
+      },
+      "ChangeOut": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "note_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Id"
+          },
+          "note_title": {
+            "type": "string",
+            "title": "Note Title"
+          },
+          "note_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "person",
+                  "event",
+                  "qa",
+                  "cloze",
+                  "period"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Type"
+          },
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "target_title": {
+            "type": "string",
+            "title": "Target Title"
+          },
+          "old": {
+            "type": "string",
+            "title": "Old"
+          },
+          "new": {
+            "type": "string",
+            "title": "New"
+          },
+          "image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image"
+          },
+          "conflict": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conflict"
+          },
+          "can_keep": {
+            "type": "boolean",
+            "title": "Can Keep"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "note_id",
+          "note_title",
+          "note_type",
+          "field",
+          "target_title",
+          "old",
+          "new",
+          "image",
+          "conflict",
+          "can_keep"
+        ],
+        "title": "ChangeOut"
       },
       "Changeset": {
         "properties": {
@@ -1414,6 +1697,22 @@
           }
         ]
       },
+      "DraftOut": {
+        "properties": {
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/ChangeOut"
+            },
+            "type": "array",
+            "title": "Changes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "changes"
+        ],
+        "title": "DraftOut"
+      },
       "ErrorOut": {
         "properties": {
           "op": {
@@ -1587,6 +1886,22 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "KeysIn": {
+        "properties": {
+          "keys": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Keys"
+          }
+        },
+        "type": "object",
+        "required": [
+          "keys"
+        ],
+        "title": "KeysIn"
       },
       "LastSyncOut": {
         "properties": {
@@ -2055,6 +2370,18 @@
           "contact"
         ],
         "title": "PrivacyOut"
+      },
+      "PublishIn": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Message",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "PublishIn"
       },
       "QueryIn": {
         "properties": {

@@ -23,6 +23,7 @@ from uh.auth import (
     LoginError,
     github_fetcher,
 )
+from uh.drafts import Drafts
 from uh.model import note_id
 from uh.publish import Publisher, author_of
 
@@ -60,7 +61,9 @@ def hosting(**over: Any) -> Hosting:
 
 
 def client_for(repo: Path, **over: Any) -> TestClient:
-    app = build_api(create_store(repo), 8765, hosting=hosting(**over))
+    store = create_store(repo)
+    drafts = Drafts(repo / "drafts.sqlite", store)
+    app = build_api(store, 8765, hosting=hosting(**over), drafts=drafts)
     return TestClient(app, base_url=URL, follow_redirects=False)
 
 
@@ -101,7 +104,7 @@ def test_no_write_route_accepts_a_visitor_or_a_guest(site: TestClient) -> None:
         and path not in LOCAL_ONLY
         and (method.upper(), path) not in OPEN_WRITES
     ]
-    assert len(writes) == 10
+    assert len(writes) == 13
     for method, path in writes:
         assert codes(site.request(method, path, json={})) == ["login_required"], path
     login(site, "guest")
@@ -201,7 +204,7 @@ def test_the_local_app_has_no_login(tmp_path: Path) -> None:
     assert local.get("/auth/login").status_code == 404
 
 
-# Publishing: every edit becomes a commit on a branch of the remote.
+# Publishing: every published draft becomes a commit on a branch of the remote.
 
 
 @pytest.fixture(autouse=True)
@@ -230,23 +233,26 @@ def publisher(remote: Path, name: str = "clone") -> Publisher:
     return Publisher(remote.parent / name, str(remote), "web-edits", "main", "")
 
 
-def edit(client: TestClient, notes: str) -> None:
+def edit(client: TestClient, notes: str, message: str = "") -> None:
     version = client.get(P1).json()["version"]
     body = {"version": version, "fields": {"notes": notes}}
     assert client.patch(P1, json=body).status_code == 200
+    published = client.post("/api/draft/publish", json={"message": message})
+    assert published.status_code == 200, published.text
 
 
 def hosted_client(p: Publisher) -> TestClient:
     p.prepare()
     store = create_store(p.repo_dir)
     p.attach(store)
-    app = build_api(store, 8765, hosting=hosting(), publisher=p)
+    drafts = Drafts(p.repo_dir.with_suffix(".sqlite"), store)
+    app = build_api(store, 8765, hosting=hosting(), publisher=p, drafts=drafts)
     client = TestClient(app, base_url=URL, follow_redirects=False)
     login(client)
     return client
 
 
-def test_each_edit_is_a_commit_by_its_editor_on_the_branch(remote: Path) -> None:
+def test_each_published_draft_is_a_commit_by_its_editor(remote: Path) -> None:
     p = publisher(remote)
     client = hosted_client(p)
     edit(client, "one")
@@ -273,9 +279,17 @@ def test_the_commit_subject_of_an_edit_is_short(remote: Path) -> None:
         "fields": {"name": "Long " * 30 + "Name"},
     }
     assert client.patch(P1, json=body).status_code == 200
+    assert client.post("/api/draft/publish", json={}).status_code == 200
     subject = git(remote.parent / "clone", "log", "-1", "--format=%s")
     assert subject.startswith("data: edit Long Long")
     assert len(subject) <= 72
+
+
+def test_the_editor_can_write_the_commit_message(remote: Path) -> None:
+    client = hosted_client(publisher(remote))
+    edit(client, "x", "better  notes\n\nSigned-off-by: somebody else")
+    message = git(remote.parent / "clone", "log", "-1", "--format=%B")
+    assert message == "data: better notes Signed-off-by: somebody else"
 
 
 def test_changes_of_main_arrive_and_keep_the_edits(remote: Path) -> None:

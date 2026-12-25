@@ -9,6 +9,7 @@ import {
 import { useStore } from "zustand";
 import { AboutDialog, AboutFooter } from "./About";
 import { AnkiErrors } from "./AnkiActions";
+import { DraftDialog } from "./DraftDialog";
 import { FeedbackForm } from "./FeedbackForm";
 import { FilterBar } from "./FilterBar";
 import { Graph } from "./Graph";
@@ -109,7 +110,14 @@ export function App() {
     about: Note | null;
   } | null>(null);
   const [overlay, setOverlay] = useState<
-    "palette" | "help" | "about" | "privacy" | "feedback" | "inbox" | null
+    | "palette"
+    | "help"
+    | "about"
+    | "privacy"
+    | "feedback"
+    | "inbox"
+    | "draft"
+    | null
   >(null);
   const [notice, setNotice] = useState({ text: "", n: 0 });
   const focusListNext = useRef(false);
@@ -395,6 +403,13 @@ export function App() {
           }}
           onAbout={openAbout}
           onInbox={canEdit ? open("inbox") : null}
+          onDraft={
+            canEdit && session.hosted
+              ? () => {
+                  setOverlay("draft");
+                }
+              : null
+          }
           onUndo={() => {
             run("undo");
           }}
@@ -595,6 +610,7 @@ export function App() {
             onClose={closeOverlay}
           />
         )}
+        {overlay === "draft" && <DraftDialog onClose={closeOverlay} />}
         {overlay === "inbox" && <InboxDialog onClose={closeOverlay} />}
         {overlay === "help" && (
           <Help

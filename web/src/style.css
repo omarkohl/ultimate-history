@@ -1315,6 +1315,48 @@ button.link {
   font: inherit;
   text-decoration: underline;
 }
+.changes,
+.changes ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dialog .changes li {
+  display: block;
+  padding: var(--space-2) 0;
+  border-radius: 0;
+  cursor: auto;
+}
+.dialog .changes li:hover {
+  background: none;
+}
+.dialog .changes ul > li {
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--border);
+}
+.changes h3,
+.changes h4,
+.change-text {
+  margin: 0 0 var(--space-1);
+}
+.change-text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.change-text del {
+  background: var(--danger-soft);
+}
+.change-text ins {
+  background: var(--ok-soft);
+  text-decoration: none;
+}
+.changes img {
+  max-height: 160px;
+  max-width: 100%;
+}
+.conflict {
+  color: var(--danger);
+}
 .inbox {
   margin: 0 0 var(--space-4);
   padding: 0;

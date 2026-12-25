@@ -20,6 +20,7 @@ from fastapi import FastAPI
 
 from uh.api import build_api
 from uh.auth import Hosting, github_fetcher
+from uh.drafts import Drafts
 from uh.feedback import Feedback
 from uh.publish import Publisher
 from uh.store import Store
@@ -162,7 +163,7 @@ class HostedConfig:
     token: str = field(repr=False)
     bind: str
     port: int
-    feedback_db: Path | None = None
+    database: Path
 
 
 def hosted_config(env: Mapping[str, str]) -> HostedConfig:
@@ -207,7 +208,7 @@ def hosted_config(env: Mapping[str, str]) -> HostedConfig:
         token=env.get("UH_GIT_TOKEN", ""),
         bind=env.get("UH_BIND") or "0.0.0.0",
         port=int(env.get("UH_PORT") or DEFAULT_PORT),
-        feedback_db=clone.parent / "feedback.sqlite" if operator else None,
+        database=clone.parent / "feedback.sqlite",
     )
 
 
@@ -220,8 +221,11 @@ def serve_hosted() -> None:
     store = create_store(config.clone)
     publisher.attach(store)
     ui_dir = REPO_DIR / "web" / "dist"
-    feedback = Feedback(config.feedback_db) if config.feedback_db else None
-    app = build_api(store, config.port, ui_dir, config.hosting, publisher, feedback)
+    feedback = Feedback(config.database) if config.hosting.operator else None
+    drafts = Drafts(config.database, store)
+    app = build_api(
+        store, config.port, ui_dir, config.hosting, publisher, feedback, drafts
+    )
     worker = threading.Thread(
         target=publisher.run, args=(UPSTREAM_CHECK_SECONDS,), daemon=True
     )

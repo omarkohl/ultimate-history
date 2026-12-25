@@ -1,5 +1,6 @@
 import { Account } from "./Account";
 import { AnkiActions, AnkiErrors } from "./AnkiActions";
+import { DraftButton } from "./DraftDialog";
 import { InboxButton } from "./Inbox";
 import { Menu } from "./Menu";
 import type { Session } from "./lib/api";
@@ -26,6 +27,8 @@ interface Props {
   onUndo: () => void;
   /** Null for visitors, and where the site has no feedback. */
   onInbox: (() => void) | null;
+  /** Null where edits are not in a draft: in the local app. */
+  onDraft: (() => void) | null;
 }
 
 export function Header({
@@ -43,6 +46,7 @@ export function Header({
   onAbout,
   onUndo,
   onInbox,
+  onDraft,
 }: Props) {
   const visiting = session !== null && !session.can_edit;
   const phoneMenu = (
@@ -52,6 +56,7 @@ export function Header({
       onAbout={onAbout}
       onUndo={onUndo}
       onInbox={onInbox}
+      onDraft={onDraft}
     />
   );
   const mainTitle = (
@@ -116,6 +121,7 @@ export function Header({
               <AnkiErrors />
             </AnkiActions>
           )}
+          {onDraft && <DraftButton onOpen={onDraft} />}
           {onInbox && <InboxButton onOpen={onInbox} />}
           {session?.hosted && <Account session={session} />}
           {visiting && (
@@ -138,7 +144,11 @@ function PhoneMenu({
   onAbout,
   onUndo,
   onInbox,
-}: Pick<Props, "session" | "allowed" | "onAbout" | "onUndo" | "onInbox">) {
+  onDraft,
+}: Pick<
+  Props,
+  "session" | "allowed" | "onAbout" | "onUndo" | "onInbox" | "onDraft"
+>) {
   const account =
     session?.hosted === true && (session.user !== null || session.can_login);
   if (session === null) {
@@ -153,6 +163,7 @@ function PhoneMenu({
               Undo last change
             </button>
           )}
+          {onDraft && <DraftButton onOpen={onDraft} />}
           {onInbox && <InboxButton onOpen={onInbox} />}
           {allowed("sync") && <AnkiActions />}
           {account && <Account session={session} />}

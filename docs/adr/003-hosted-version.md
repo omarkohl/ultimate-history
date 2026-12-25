@@ -13,11 +13,11 @@ contributions through git must keep working.
 
 ## Decision
 
-- **Git stays canonical.** The server has a clone. One changeset is one commit, with the editor as
+- **Git stays canonical.** The server has a clone. One changeset (since ADR 005: one published draft) is one commit, with the editor as
   author, on a review branch (`web-edits`). It is pushed in the background, never with force and
   never to `main`. `main` is merged in every 5 minutes. A merge that conflicts or makes the data
   invalid is undone.
-- **Edits are live before the review**, because the site serves the clone. Editors are trusted; the
+- **Published edits are live before the review**, because the site serves the clone. Editors are trusted; the
   review protects the deck.
 - **Login with GitHub, permission by a list of logins.** No passwords, user table or roles. The login
   is in a signed cookie; the list is checked for every request.

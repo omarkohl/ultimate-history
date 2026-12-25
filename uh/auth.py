@@ -21,7 +21,7 @@ USER_URL = "https://api.github.com/user"
 TIMEOUT_SECONDS = 10
 
 LOCAL_ONLY = {"/api/sync", "/api/query"}
-EDITOR_READS = {"/api/validate", "/api/events", "/api/feedback"}
+EDITOR_READS = ("/api/validate", "/api/events", "/api/feedback", "/api/draft")
 OPEN_WRITES = {("POST", "/api/feedback"), ("POST", "/auth/logout")}
 CSP = "; ".join(
     (
@@ -34,6 +34,10 @@ CSP = "; ".join(
         "frame-ancestors 'none'",
     )
 )
+
+
+def needs_sign_in(path: str) -> bool:
+    return path in EDITOR_READS or path.startswith("/api/uploads/")
 
 
 class LoginError(Exception):
@@ -178,7 +182,9 @@ class AccessMiddleware:
             if message["type"] == "http.response.start":
                 headers = MutableHeaders(scope=message)
                 headers.update(self.headers)
-                if path.startswith("/assets/"):
+                if "Cache-Control" in headers:
+                    pass
+                elif path.startswith("/assets/"):
                     headers["Cache-Control"] = "public, max-age=31536000, immutable"
                 elif path.startswith("/media/"):
                     headers["Cache-Control"] = "public, max-age=3600"
@@ -192,7 +198,7 @@ class AccessMiddleware:
             return JSONResponse(
                 error_body("local_only", "only available in the local app"), 403
             )
-        read = scope["method"] in SAFE_METHODS and path not in EDITOR_READS
+        read = scope["method"] in SAFE_METHODS and not needs_sign_in(path)
         if read or (scope["method"], path) in OPEN_WRITES:
             return None
         user = user_of(scope)

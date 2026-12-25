@@ -144,6 +144,32 @@ export async function deleteFeedback(
   }
 }
 
+export type Draft = components["schemas"]["DraftOut"];
+export type DraftChange = components["schemas"]["ChangeOut"];
+
+export async function getDraft(fetchFn: typeof fetch = fetch): Promise<Draft> {
+  const response = await fetchFn("/api/draft");
+  if (!response.ok) {
+    throw await failure(response);
+  }
+  return (await response.json()) as Draft;
+}
+
+export async function postDraft(
+  action: "discard" | "keep" | "publish",
+  body: { keys: string[] } | { message: string },
+  fetchFn: typeof fetch = fetch,
+): Promise<void> {
+  const response = await fetchFn(`/api/draft/${action}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!response.ok) {
+    throw await failure(response);
+  }
+}
+
 export async function postPicture(
   id: string,
   file: File,

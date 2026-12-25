@@ -73,7 +73,7 @@ class Store:
         self.index = Index(self.dataset)
         self.file_errors: tuple[Error, ...] = ()
         self.revision = 0
-        self.on_write: Callable[[Result, str], None] | None = None
+        self.on_write: Callable[[Result, str, str], None] | None = None
         self._lock = threading.RLock()
         self._signature: dict[str, tuple[int, int]] = {}
         self._load()
@@ -126,38 +126,44 @@ class Store:
         os.replace(temp, self.uploads_dir / upload_id)
         return upload_id
 
-    def write(self, changeset: Changeset, actor: str = "local") -> Result | Errors:
+    def write(
+        self, changeset: Changeset, actor: str = "local", message: str = ""
+    ) -> Result | Errors:
         with self._lock:
             self.refresh()
-            if self.file_errors:
-                raise FilesInvalidError(self.file_errors)
-            missing = [
-                ChangeError(
-                    i, "upload_id", "unknown_upload", f"no upload {op.upload_id!r}"
-                )
-                for i, op in enumerate(changeset.ops)
-                if isinstance(op, SetPicture) and not self._has_upload(op.upload_id)
-            ]
-            result = apply(self.dataset, changeset, self.new_guid)
-            found = result.errors if isinstance(result, Errors) else ()
-            if isinstance(result, Result):
-                found = self._rename_conflicts(result.media)
-            if missing or found:
-                return Errors(tuple(sorted((*missing, *found), key=lambda e: e.op)))
-            assert isinstance(result, Result)
+            result = self.check(self.dataset, changeset)
+            if isinstance(result, Errors):
+                return result
+            if conflicts := self._rename_conflicts(result.media):
+                return Errors(conflicts)
             if not result.dry_run:
                 self._commit(result)
                 if self.on_write:
-                    self.on_write(result, actor)
+                    self.on_write(result, actor, message)
             return result
 
-    def _upload(self, upload_id: str) -> Path | None:
+    def check(self, dataset: Dataset, changeset: Changeset) -> Result | Errors:
+        """Applies the changes to these notes, without a write."""
+        if self.file_errors:
+            raise FilesInvalidError(self.file_errors)
+        missing = [
+            ChangeError(i, "upload_id", "unknown_upload", f"no upload {op.upload_id!r}")
+            for i, op in enumerate(changeset.ops)
+            if isinstance(op, SetPicture) and not self._has_upload(op.upload_id)
+        ]
+        result = apply(dataset, changeset, self.new_guid)
+        found = result.errors if isinstance(result, Errors) else ()
+        if missing or found:
+            return Errors(tuple(sorted((*missing, *found), key=lambda e: e.op)))
+        return result
+
+    def upload(self, upload_id: str) -> Path | None:
         if upload_id in ("", ".", "..") or Path(upload_id).name != upload_id:
             return None
         return self.uploads_dir / upload_id
 
     def _has_upload(self, upload_id: str) -> bool:
-        path = self._upload(upload_id)
+        path = self.upload(upload_id)
         return path is not None and path.is_file()
 
     def _rename_conflicts(
@@ -233,7 +239,7 @@ class Store:
         self.uploads_dir.mkdir(parents=True, exist_ok=True)
         for i, m in enumerate(actions):
             path = self.media_dir / m.name
-            keep = self._upload(m.keep_as)
+            keep = self.upload(m.keep_as)
             if keep is not None and path.exists():
                 shutil.copy2(path, keep)
             if m.kind == "delete":
@@ -246,7 +252,7 @@ class Store:
                 if m.name not in targets:
                     cleanups.append(partial(path.unlink, missing_ok=True))
             else:
-                upload = self._upload(m.upload_id)
+                upload = self.upload(m.upload_id)
                 assert upload is not None
                 temp = self.media_dir / f".{i}.write.tmp"
                 temps.append(temp)
@@ -257,4 +263,4 @@ class Store:
 
 def _finish_write(temp: Path, dest: Path, upload: Path) -> None:
     os.replace(temp, dest)
-    upload.unlink()
+    upload.unlink(missing_ok=True)

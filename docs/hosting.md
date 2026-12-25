@@ -1,7 +1,8 @@
 # Hosting the Site
 
-Everybody can browse the data. GitHub users on a list can edit. Each edit is live at once and is
-also a commit on a review branch. Reasons: [ADR 003](adr/003-hosted-version.md).
+Everybody can browse the data. GitHub users on a list can edit. Their edits are in a
+draft that only they see. "Publish" makes the draft live and also a commit on a review branch. Reasons:
+[ADR 003](adr/003-hosted-version.md), [ADR 005](adr/005-json-files-drafts-and-feedback.md).
 
 ## Try it
 
@@ -90,7 +91,11 @@ Add who runs your server, and any log or statistics that you add.
 - Limits: 2,000 characters, 5 messages per hour for each address (one IPv6 network counts as one), 100 per hour
   for all. The addresses are in memory only. The server reads the last address in `X-Forwarded-For`, so it must
   be behind a proxy that sets this header, like the Caddy of the Compose file.
-- The messages are in `/data/feedback.sqlite`, not in git. **Backup:** once a day, from the computer that keeps it:
+
+## Backup
+
+- The messages and the drafts are in `/data/feedback.sqlite`, not in git. New pictures of drafts are in
+  `/data/repo/.cache/uploads` and are not in this backup. **Backup:** once a day, from the computer that keeps it:
 
   ```bash
   ssh <server> 'cd ultimate-history && docker compose --env-file hosted.env exec -T app python -c "import sqlite3; print(chr(10).join(sqlite3.connect(\"/data/feedback.sqlite\").iterdump()))"' \
@@ -98,7 +103,8 @@ Add who runs your server, and any log or statistics that you add.
   find . -name 'feedback-*.sql' -mtime +29 -delete   # the notice promises 30 days
   ```
 
-  To restore: `sqlite3 feedback.sqlite < feedback-<date>.sql`. A lost file loses only open messages, never a note.
+  To restore: `sqlite3 feedback.sqlite < feedback-<date>.sql`. A lost file loses only open messages and
+  drafts, never a published note.
 
 ## Operation
 

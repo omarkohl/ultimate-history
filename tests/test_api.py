@@ -445,7 +445,7 @@ def test_event_stream_announces_new_revisions(tmp_path: Path) -> None:
     store = create_store(make_repo(tmp_path))
 
     async def scenario() -> list[str]:
-        stream = event_stream(store, threading.Event(), poll=0.01)
+        stream = event_stream(lambda: store.revision, threading.Event(), poll=0.01)
         seen = [await anext(stream)]
         store.write(
             Changeset.model_validate(

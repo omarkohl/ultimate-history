@@ -130,9 +130,9 @@ class Publisher:
         self._store = store
         store.on_write = self._record
 
-    def _record(self, result: Result, actor: str) -> None:
+    def _record(self, result: Result, actor: str, message: str) -> None:
         try:
-            self._commit(message_of(result), author_of(actor))
+            self._commit(message or message_of(result), author_of(actor))
         except GitError as e:
             log.error("the edit is saved but not committed: %s", e)
         self._wake.set()
