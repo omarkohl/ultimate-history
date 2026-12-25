@@ -6,17 +6,34 @@ The aim of this project is collaborating in the creation of high quality, free a
 
 The underlying idea of this project is to view history as a **graph of events and people** who are connected. The Anki cards not only query you about individual events and people but also about the **relationships** between them.
 
-<a href="docs/imgs/history-as-graph.png"><img src="docs/imgs/history-as-graph.png" width="100%" alt="History as a graph"></a>
+<a href="https://app.ultimatehistory.org/#/note/enAhWWYkb2xRaQ">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/graph-dark.png">
+    <img src="docs/imgs/graph-light.png" width="100%" alt="The web app: Napoleon Bonaparte in the middle of a graph of related people and events, with his relation to Beethoven selected">
+  </picture>
+</a>
 
 Project site: [ultimatehistory.org](https://ultimatehistory.org) ([user guide](https://ultimatehistory.org/docs/))
 
 ## Screenshots
 
 <div class="grid" markdown>
-    <img src="docs/imgs/person-picture-to-name-01-question.png" width="400" alt="Person card example">
-    <img src="docs/imgs/event-name-to-summary-01-question.png" width="400" alt="Event card example">
-    <img src="docs/imgs/qa-01-question.png" width="400" alt="Q&A card example">
-    <img src="docs/imgs/person-related-event-01-question.png" width="400" alt="Person to related event example">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/person-picture-to-name-01-question-dark.png">
+      <img src="docs/imgs/person-picture-to-name-01-question.png" width="400" alt="Person card example">
+    </picture>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/event-name-to-summary-01-question-dark.png">
+      <img src="docs/imgs/event-name-to-summary-01-question.png" width="400" alt="Event card example">
+    </picture>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/qa-01-question-dark.png">
+      <img src="docs/imgs/qa-01-question.png" width="400" alt="Q&A card example">
+    </picture>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/person-related-event-01-question-dark.png">
+      <img src="docs/imgs/person-related-event-01-question.png" width="400" alt="Person to related event example">
+    </picture>
 </div>
 
 [View all card types](https://ultimatehistory.org/docs/cards/)

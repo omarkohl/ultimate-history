@@ -188,7 +188,7 @@ npm run --prefix site dev      # http://localhost:4321
 uv run main.py site            # all checks: format, types, tests, build, browser tests
 ```
 
-Take the pictures of the app again after a visible change:
+Take the pictures of the app again after a visible change (also the graph in the README):
 `npm run --prefix site screenshots -- http://127.0.0.1:8765` (address of a [read-only copy](hosting.md#try-it)).
 
 **User guide** (`/docs/`): how to install, update and study. The pages are in `site/src/content/docs/docs/`, the
@@ -197,7 +197,8 @@ The search works in a build only, not in `dev`: `npm run --prefix site build`, t
 --root site`. Links between the pages are tested. Update the guide in the same commit as the behavior it describes.
 
 After a change of the card templates, take the pictures of the cards again:
-`npm run --prefix site cards -- http://127.0.0.1:8765` (address of the local app). The pictures of Anki itself
+`npm run --prefix site cards -- http://127.0.0.1:8765` (address of the local app). This also makes the cards in
+`docs/imgs/` for the home page, the README and AnkiWeb. Install the font Noto Sans first. The pictures of Anki itself
 (`site/src/assets/docs/anki/`) are made by hand, one for the light and one for the dark theme.
 
 **Publish:** a push to `main` publishes the site if it changes a file that the site uses (`site/`, the deck in

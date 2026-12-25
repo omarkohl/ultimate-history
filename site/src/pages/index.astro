@@ -12,11 +12,17 @@ import bismarck from "../../../src/media/uh_otto-von-bismarck.jpg";
 import wilhelm from "../../../src/media/uh_wilhelm-ii.jpg";
 import offensive from "../../../src/media/uh_german-spring-offensive-kaiserschlacht.jpg";
 import pictureQuestion from "../../../docs/imgs/person-picture-to-name-01-question.png";
+import pictureQuestionDark from "../../../docs/imgs/person-picture-to-name-01-question-dark.png";
 import pictureAnswer from "../../../docs/imgs/person-picture-to-name-02-answer.png";
+import pictureAnswerDark from "../../../docs/imgs/person-picture-to-name-02-answer-dark.png";
 import relatedQuestion from "../../../docs/imgs/person-related-event-01-question.png";
+import relatedQuestionDark from "../../../docs/imgs/person-related-event-01-question-dark.png";
 import relatedAnswer from "../../../docs/imgs/person-related-event-02-answer.png";
+import relatedAnswerDark from "../../../docs/imgs/person-related-event-02-answer-dark.png";
 import qaQuestion from "../../../docs/imgs/qa-01-question.png";
+import qaQuestionDark from "../../../docs/imgs/qa-01-question-dark.png";
 import qaAnswer from "../../../docs/imgs/qa-02-answer.png";
+import qaAnswerDark from "../../../docs/imgs/qa-02-answer-dark.png";
 import timelineLight from "../assets/timeline-light.png";
 import timelineDark from "../assets/timeline-dark.png";
 import phoneLight from "../assets/phone-light.png";
@@ -135,22 +141,22 @@ const description = `A free Anki deck of ${deck.persons.length} people, ${deck.e
         <div class="cards">
           <Card
             title="Who is this?"
-            question={pictureQuestion}
-            answer={pictureAnswer}
+            question={{ light: pictureQuestion, dark: pictureQuestionDark }}
+            answer={{ light: pictureAnswer, dark: pictureAnswerDark }}
             questionAlt="Anki card with a portrait and a question mark"
             answerAlt="The answer: Abraham Lincoln, what he is known for, his dates and related people"
           />
           <Card
             title="Name one related event"
-            question={relatedQuestion}
-            answer={relatedAnswer}
+            question={{ light: relatedQuestion, dark: relatedQuestionDark }}
+            answer={{ light: relatedAnswer, dark: relatedAnswerDark }}
             questionAlt="Anki card that asks for one event related to Charles Dickens"
-            answerAlt="The answer: Victorian Era, Industrial Revolution or Great Exhibition, each with a reason"
+            answerAlt="The answer: a list of related events that starts with the Great Exhibition, each with a reason"
           />
           <Card
             title="What was it for?"
-            question={qaQuestion}
-            answer={qaAnswer}
+            question={{ light: qaQuestion, dark: qaQuestionDark }}
+            answer={{ light: qaAnswer, dark: qaAnswerDark }}
             questionAlt="Anki card: What was the main goal of the Congress of Vienna?"
             answerAlt="The answer: to restore political stability in Europe after the Napoleonic Wars"
           />

@@ -1,24 +1,60 @@
 ---
-import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
+
+interface Themes {
+  light: ImageMetadata;
+  dark: ImageMetadata;
+}
 
 interface Props {
   title: string;
-  question: ImageMetadata;
-  answer: ImageMetadata;
+  question: Themes;
+  answer: Themes;
   questionAlt: string;
   answerAlt: string;
 }
 
 const { title, question, answer, questionAlt, answerAlt } = Astro.props;
-const size = { widths: [292, 584], sizes: "292px" };
+const optimize = (src: ImageMetadata) =>
+  getImage({ src, widths: [292, 584], format: "webp" });
+const sides = await Promise.all(
+  [
+    { side: "question", source: question, alt: questionAlt },
+    { side: "answer", source: answer, alt: answerAlt },
+  ].map(async ({ side, source, alt }) => ({
+    side,
+    alt,
+    width: source.light.width / 2,
+    height: source.light.height / 2,
+    light: await optimize(source.light),
+    dark: await optimize(source.dark),
+  })),
+);
 ---
 
 <figure data-card>
   <figcaption>{title}</figcaption>
   <div class="sides">
-    <Image src={question} alt={questionAlt} {...size} data-side="question" />
-    <Image src={answer} alt={answerAlt} {...size} data-side="answer" />
+    {sides.map(({ side, alt, width, height, light, dark }) => (
+      <picture data-side={side}>
+        <source
+          media="(prefers-color-scheme: dark)"
+          srcset={dark.srcSet.attribute}
+          sizes="292px"
+        />
+        <img
+          src={light.src}
+          srcset={light.srcSet.attribute}
+          sizes="292px"
+          alt={alt}
+          width={width}
+          height={height}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+    ))}
   </div>
   <button type="button" hidden>
     Show answer
@@ -46,13 +82,12 @@ const size = { widths: [292, 584], sizes: "292px" };
     width: 100%;
     max-width: 18.25rem;
     height: auto;
-    border-radius: 0.6rem;
   }
-  .turns img {
+  .turns picture {
     grid-area: 1 / 1;
     transition: opacity 0.2s;
   }
-  .turns img[aria-hidden="true"] {
+  .turns picture[aria-hidden="true"] {
     opacity: 0;
   }
 </style>
