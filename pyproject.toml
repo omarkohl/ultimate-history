@@ -25,6 +25,10 @@ dev = [
     "ruff>=0.14.7",
 ]
 
+[tool.uv]
+# orjson has security holes and no fixed release; anki then uses json
+exclude-dependencies = ["orjson"]
+
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PT", "N", "TID"]
 # the data uses en dashes on purpose
