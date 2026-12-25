@@ -12,26 +12,14 @@ const Rights = () => (
   </>
 );
 
-export function AboutFooter({
-  short,
-  onOpen,
-}: {
-  short: boolean;
-  onOpen: () => void;
-}) {
+export function AboutFooter({ onOpen }: { onOpen: () => void }) {
   return (
     <footer aria-label="About">
       <p>
         <button type="button" onClick={onOpen}>
           What is this site?
         </button>{" "}
-        {short ? (
-          <>
-            <a href={REPOSITORY}>GitHub</a> <a href={LICENSE}>CC BY-SA 4.0</a>
-          </>
-        ) : (
-          <Rights />
-        )}
+        <Rights />
       </p>
     </footer>
   );

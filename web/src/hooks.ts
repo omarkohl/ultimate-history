@@ -62,6 +62,7 @@ export function useScrollPlace(
 ): void {
   useLayoutEffect(() => {
     ref.current?.scrollTo(0, savedTop());
+    window.scrollTo(0, 0);
   }, [ref, page]);
 }
 

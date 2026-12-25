@@ -29,7 +29,7 @@ import { NoteList } from "./NoteList";
 import { PanelToggle } from "./PanelToggle";
 import { Palette } from "./Palette";
 import { Splitter } from "./Splitter";
-import { StatusBar } from "./StatusBar";
+import { StatusBar, StatusProblems } from "./StatusBar";
 import type { Note, NoteType, Relation } from "./lib/api";
 import { actionNoteType, isAction, type Action } from "./lib/keymap";
 import {
@@ -117,6 +117,19 @@ export function App() {
   useEffect(
     () => (canEdit ? snapshotStore.getState().startLive() : undefined),
     [canEdit],
+  );
+  useEffect(
+    () =>
+      statusStore.subscribe(({ outcome }, before) => {
+        if (outcome?.errors.length === 0 && outcome !== before.outcome) {
+          const done = outcome.kind === "sync" ? "Sync" : "Import";
+          setNotice((old) => ({
+            text: `${done} done: no validation errors`,
+            n: old.n + 1,
+          }));
+        }
+      }),
+    [],
   );
   const visiting = session !== null && !canEdit;
   useEffect(() => {
@@ -340,228 +353,233 @@ export function App() {
     }
   };
 
+  const openAbout = () => {
+    setOverlay("about");
+  };
+
   return (
-    <div className="app">
-      <Header
-        phone={phone}
-        onTimeline={onTimeline}
-        noteId={routeId}
-        noteScreen={
-          screen === "list" || onTimeline || creating !== null ? null : screen
-        }
-        onNoteScreen={(next) => {
-          setGraphShown(next === "graph");
-        }}
-        onList={() => {
-          setCreating(null);
-        }}
-        session={session}
-        revision={snapshot && canEdit ? snapshot.revision : null}
-        allowed={allowed}
-        onHelp={() => {
-          setOverlay("help");
-        }}
-        onUndo={() => {
-          run("undo");
-        }}
-      />
-      {phone && allowed("sync") && <AnkiErrors />}
-      {error !== null && (
-        <p role="alert">
-          {error}{" "}
-          <button
-            type="button"
-            onClick={() => {
-              void snapshotStore.getState().load();
-            }}
-          >
-            Retry
-          </button>
-        </p>
-      )}
-      {!ready && status !== "error" && <p>Loading...</p>}
-      {ready && (
-        <FilterBar
-          notes={notes}
-          context={context}
-          periods={periods}
-          filter={filter}
-          shown={visible.length}
-          curating={canEdit}
-          hidden={phone && !onTimeline && screen !== "list"}
-          onChange={setFilter}
+    <>
+      <div className="app">
+        <Header
+          phone={phone}
+          onTimeline={onTimeline}
+          noteId={routeId}
+          noteScreen={
+            screen === "list" || onTimeline || creating !== null ? null : screen
+          }
+          onNoteScreen={(next) => {
+            setGraphShown(next === "graph");
+          }}
+          onList={() => {
+            setCreating(null);
+          }}
+          session={session}
+          revision={snapshot && canEdit ? snapshot.revision : null}
+          allowed={allowed}
+          onHelp={() => {
+            setOverlay("help");
+          }}
+          onAbout={openAbout}
+          onUndo={() => {
+            run("undo");
+          }}
         />
-      )}
-      {ready && onTimeline && (
-        <main className="timeline-main">
-          <Timeline
+        {canEdit && <StatusProblems />}
+        {phone && allowed("sync") && <AnkiErrors />}
+        {error !== null && (
+          <p role="alert">
+            {error}{" "}
+            <button
+              type="button"
+              onClick={() => {
+                void snapshotStore.getState().load();
+              }}
+            >
+              Retry
+            </button>
+          </p>
+        )}
+        {!ready && status !== "error" && <p>Loading...</p>}
+        {ready && (
+          <FilterBar
             notes={notes}
-            relations={relations}
             context={context}
             periods={periods}
             filter={filter}
-            selected={current}
+            shown={visible.length}
             curating={canEdit}
+            hidden={phone && !onTimeline && screen !== "list"}
+            onChange={setFilter}
           />
-        </main>
-      )}
-      {ready && !onTimeline && (
-        <main
-          data-screen={screen}
-          style={
-            {
-              "--list": closed.includes("list")
-                ? CLOSED_WIDTH
-                : `min(${String(listWidth)}px, 30vw)`,
-              "--graph": closed.includes("graph")
-                ? CLOSED_WIDTH
-                : `min(${String(graphWidth)}px, 55vw)`,
-            } as CSSProperties
-          }
-        >
-          <section
-            aria-label="List"
-            className={closed.includes("list") ? "is-closed" : undefined}
+        )}
+        {ready && onTimeline && (
+          <main className="timeline-main">
+            <Timeline
+              notes={notes}
+              relations={relations}
+              context={context}
+              periods={periods}
+              filter={filter}
+              selected={current}
+              curating={canEdit}
+            />
+          </main>
+        )}
+        {ready && !onTimeline && (
+          <main
+            data-screen={screen}
+            style={
+              {
+                "--list": closed.includes("list")
+                  ? CLOSED_WIDTH
+                  : `min(${String(listWidth)}px, 30vw)`,
+                "--graph": closed.includes("graph")
+                  ? CLOSED_WIDTH
+                  : `min(${String(graphWidth)}px, 55vw)`,
+              } as CSSProperties
+            }
           >
-            <div className="list-head">
-              {!phone && <PanelToggle panel="list" label="List" />}
+            <section
+              aria-label="List"
+              className={closed.includes("list") ? "is-closed" : undefined}
+            >
+              <div className="list-head">
+                {!phone && <PanelToggle panel="list" label="List" />}
+                {!closed.includes("list") && (
+                  <>
+                    <span>{visible.length} notes</span>
+                    {allowed("new-note") && (
+                      <button
+                        type="button"
+                        title="New note (n)"
+                        onClick={newNote}
+                      >
+                        + New
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
               {!closed.includes("list") && (
-                <>
-                  <span>{visible.length} notes</span>
-                  {allowed("new-note") && (
-                    <button
-                      type="button"
-                      title="New note (n)"
-                      onClick={newNote}
-                    >
-                      + New
-                    </button>
-                  )}
-                </>
+                <NoteList notes={visible} currentId={routeId} />
               )}
-            </div>
-            {!closed.includes("list") && (
-              <NoteList notes={visible} currentId={routeId} />
-            )}
-          </section>
-          {closed.includes("list") ? (
-            <div />
-          ) : (
-            <Splitter panel="list" label="Resize the list" side="left" />
-          )}
-          <section
-            aria-label="Detail"
-            ref={detail}
-            onScrollEnd={saveScrollPlace}
-          >
-            {!canEdit ? (
-              <NoteView note={current} relations={relations} byGuid={byGuid} />
-            ) : creating !== null ? (
-              <NewNote
-                key={creating.type}
-                type={creating.type}
-                about={creating.about}
-                onType={(type) => {
-                  setCreating({ ...creating, type });
-                }}
-                vocabulary={snapshot?.tags ?? []}
-                onCreated={(guid) => {
-                  setCreating(null);
-                  const created = snapshotStore.getState().byGuid.get(guid);
-                  if (created && creating.about === null) {
-                    go(created.id);
-                  }
-                }}
-                onCancel={() => {
-                  setCreating(null);
-                }}
-              />
+            </section>
+            {closed.includes("list") ? (
+              <div />
             ) : (
-              <NoteDetail
-                key={current?.id}
-                note={current}
-                vocabulary={snapshot?.tags ?? []}
-                incoming={
-                  relations.filter((r) => r.target_guid === current?.guid)
-                    .length
-                }
-                notes={notes}
-                relations={relations}
-                byGuid={byGuid}
-                onNewCard={(type) => {
-                  setCreating({ type, about: current });
-                }}
-                onLost={(text) => {
-                  setNotice((old) => ({ text, n: old.n + 1 }));
-                }}
-                onDeleted={() => {
-                  window.location.hash = "#/";
-                  requestAnimationFrame(() => {
-                    document
-                      .querySelector<HTMLElement>(".note-list a")
-                      ?.focus();
-                  });
-                }}
-              />
+              <Splitter panel="list" label="Resize the list" side="left" />
             )}
-          </section>
-          {closed.includes("graph") ? (
-            <div />
-          ) : (
-            <Splitter panel="graph" label="Resize the graph" side="right" />
-          )}
-          <aside
-            aria-label="Graph"
-            className={closed.includes("graph") ? "is-closed" : undefined}
-          >
-            {!phone && <PanelToggle panel="graph" label="Relations" />}
-            {!closed.includes("graph") &&
-              current !== null &&
-              creating === null && (
-                <Graph key={current.guid} guid={current.guid} graph={graph} />
+            <section
+              aria-label="Detail"
+              ref={detail}
+              onScrollEnd={saveScrollPlace}
+            >
+              {!canEdit ? (
+                <NoteView
+                  note={current}
+                  relations={relations}
+                  byGuid={byGuid}
+                />
+              ) : creating !== null ? (
+                <NewNote
+                  key={creating.type}
+                  type={creating.type}
+                  about={creating.about}
+                  onType={(type) => {
+                    setCreating({ ...creating, type });
+                  }}
+                  vocabulary={snapshot?.tags ?? []}
+                  onCreated={(guid) => {
+                    setCreating(null);
+                    const created = snapshotStore.getState().byGuid.get(guid);
+                    if (created && creating.about === null) {
+                      go(created.id);
+                    }
+                  }}
+                  onCancel={() => {
+                    setCreating(null);
+                  }}
+                />
+              ) : (
+                <NoteDetail
+                  key={current?.id}
+                  note={current}
+                  vocabulary={snapshot?.tags ?? []}
+                  incoming={
+                    relations.filter((r) => r.target_guid === current?.guid)
+                      .length
+                  }
+                  notes={notes}
+                  relations={relations}
+                  byGuid={byGuid}
+                  onNewCard={(type) => {
+                    setCreating({ type, about: current });
+                  }}
+                  onLost={(text) => {
+                    setNotice((old) => ({ text, n: old.n + 1 }));
+                  }}
+                  onDeleted={() => {
+                    window.location.hash = "#/";
+                    requestAnimationFrame(() => {
+                      document
+                        .querySelector<HTMLElement>(".note-list a")
+                        ?.focus();
+                    });
+                  }}
+                />
               )}
-          </aside>
-        </main>
-      )}
-      {notice.text !== "" && (
-        <p key={notice.n} role="status">
-          {notice.text}
-        </p>
-      )}
+            </section>
+            {closed.includes("graph") ? (
+              <div />
+            ) : (
+              <Splitter panel="graph" label="Resize the graph" side="right" />
+            )}
+            <aside
+              aria-label="Graph"
+              className={closed.includes("graph") ? "is-closed" : undefined}
+            >
+              {!phone && <PanelToggle panel="graph" label="Relations" />}
+              {!closed.includes("graph") &&
+                current !== null &&
+                creating === null && (
+                  <Graph key={current.guid} guid={current.guid} graph={graph} />
+                )}
+            </aside>
+          </main>
+        )}
+        {notice.text !== "" && (
+          <p key={notice.n} role="status">
+            {notice.text}
+          </p>
+        )}
+        {overlay === "palette" && (
+          <Palette
+            notes={notes}
+            actions={PALETTE_ACTIONS.filter((a) => allowed(a.id))}
+            onPick={pick}
+            onClose={() => {
+              setOverlay(null);
+            }}
+          />
+        )}
+        {overlay === "about" && (
+          <AboutDialog
+            onClose={() => {
+              setOverlay(null);
+            }}
+          />
+        )}
+        {overlay === "help" && (
+          <Help
+            allowed={allowed}
+            onClose={() => {
+              setOverlay(null);
+            }}
+          />
+        )}
+      </div>
       {canEdit && <StatusBar />}
-      {visiting && (!phone || onTimeline || screen === "list") && (
-        <AboutFooter
-          short={phone}
-          onOpen={() => {
-            setOverlay("about");
-          }}
-        />
-      )}
-      {overlay === "palette" && (
-        <Palette
-          notes={notes}
-          actions={PALETTE_ACTIONS.filter((a) => allowed(a.id))}
-          onPick={pick}
-          onClose={() => {
-            setOverlay(null);
-          }}
-        />
-      )}
-      {overlay === "about" && (
-        <AboutDialog
-          onClose={() => {
-            setOverlay(null);
-          }}
-        />
-      )}
-      {overlay === "help" && (
-        <Help
-          allowed={allowed}
-          onClose={() => {
-            setOverlay(null);
-          }}
-        />
-      )}
-    </div>
+      {visiting && <AboutFooter onOpen={openAbout} />}
+    </>
   );
 }

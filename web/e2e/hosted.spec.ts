@@ -91,6 +91,31 @@ test("a visitor from a random link can read what the site is", async ({
   await expect(dialog).toHaveCount(0);
 });
 
+test("the footer is below the content and takes no space from it", async ({
+  page,
+}) => {
+  await page.goto(process.env.E2E_HOSTED_URL ?? "");
+  const about = page.getByRole("contentinfo", { name: "About" });
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(page.getByRole("region", { name: "Timeline" })).toBeVisible();
+    await expect(about).not.toBeInViewport();
+    await page.mouse.move(width / 2, 500);
+    await expect(async () => {
+      await page.mouse.wheel(0, 20000);
+      await expect(about).toBeInViewport({ ratio: 0.9, timeout: 500 });
+    }).toPass();
+    await page.evaluate(() => {
+      window.scrollTo(0, 0);
+    });
+  }
+  await page.getByRole("button", { name: "Menu" }).click();
+  await page.getByRole("button", { name: "About", exact: true }).click();
+  await expect(
+    page.getByRole("dialog", { name: "About Ultimate History" }),
+  ).toBeVisible();
+});
+
 test("the browser tab has an icon", async ({ page }) => {
   await page.goto(process.env.E2E_HOSTED_URL ?? "");
   const width = await page.evaluate(async () => {

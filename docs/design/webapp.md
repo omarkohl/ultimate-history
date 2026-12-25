@@ -394,8 +394,9 @@ v1 features:
   An event picture is only on the backs of the Anki cards: on the front it could give the answer away.
   The description of the current picture (alt text) is a field like the others. The editor reminds the user to fill `source & license`.
 - Neighborhood graph: click a node to navigate. The side panels are resizable and can be closed.
-- Actions: Sync, Import Anki edits. Status bar shows file errors and the last validation
-  result.
+- Actions: Sync, Import Anki edits. A notice shows the result, file errors stay below the header.
+- Footer (last sync; for visitors license and source code): below the screen, the page scrolls to it. Visitors
+  also open "About" in the header.
 - Errors are shown where they are caused (field, relation row, tags, picture, Sync button), never only at the
   top or bottom of the page, and scroll into view.
 

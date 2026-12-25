@@ -75,7 +75,7 @@ The server pushes to `web-edits` some seconds after an edit. Open a pull request
 of the same row can conflict.) The branch can stay; the next edits use it again.
 
 The server fetches every 5 minutes and merges `main` into its data. If that fails, the site keeps
-its data, editors see it in the status bar, and the log has the reason. To repair it, merge `main`
+its data, editors see it below the header, and the log has the reason. To repair it, merge `main`
 into `web-edits` on your computer, resolve the conflict and push `web-edits`.
 
 ## Operation

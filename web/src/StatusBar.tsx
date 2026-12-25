@@ -10,7 +10,6 @@ export function StatusBar() {
   const revision = useStore(snapshotStore, (s) => s.snapshot?.revision);
   const status = useStore(statusStore, (s) => s.status);
   const running = useStore(statusStore, (s) => s.running);
-  const readFailure = useStore(statusStore, (s) => s.readFailure);
 
   useEffect(() => {
     void statusStore.getState().refresh();
@@ -32,8 +31,26 @@ export function StatusBar() {
   return (
     <footer aria-label="Status">
       <p role="status">{summarize(status, running)}</p>
-      {readFailure !== null && <p role="alert">{readFailure}</p>}
-      {status?.files_valid === false && <ApiErrorList errors={status.errors} />}
     </footer>
+  );
+}
+
+/** Not in the footer: nobody would see them there. */
+export function StatusProblems() {
+  const status = useStore(statusStore, (s) => s.status);
+  const readFailure = useStore(statusStore, (s) => s.readFailure);
+  return (
+    <>
+      {readFailure !== null && <p role="alert">{readFailure}</p>}
+      {status?.merge_failed === true && (
+        <p role="alert">{summarize(status, null)}</p>
+      )}
+      {status?.files_valid === false && (
+        <div className="data-errors" role="alert">
+          <p>{summarize(status, null)}</p>
+          <ApiErrorList errors={status.errors} />
+        </div>
+      )}
+    </>
   );
 }

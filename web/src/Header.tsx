@@ -19,6 +19,7 @@ interface Props {
   revision: number | null;
   allowed: (action: string) => boolean;
   onHelp: () => void;
+  onAbout: () => void;
   onUndo: () => void;
 }
 
@@ -33,9 +34,18 @@ export function Header({
   revision,
   allowed,
   onHelp,
+  onAbout,
   onUndo,
 }: Props) {
   const visiting = session !== null && !session.can_edit;
+  const phoneMenu = (
+    <PhoneMenu
+      session={session}
+      allowed={allowed}
+      onAbout={onAbout}
+      onUndo={onUndo}
+    />
+  );
   if (phone && noteScreen !== null) {
     return (
       <header>
@@ -58,7 +68,7 @@ export function Header({
           ))}
           <a href={viewHash(true, noteId)}>Timeline</a>
         </nav>
-        <PhoneMenu session={session} allowed={allowed} onUndo={onUndo} />
+        {phoneMenu}
       </header>
     );
   }
@@ -82,7 +92,7 @@ export function Header({
         ))}
       </nav>
       {phone ? (
-        <PhoneMenu session={session} allowed={allowed} onUndo={onUndo} />
+        phoneMenu
       ) : (
         <>
           <span>{revision === null ? "" : `Revision ${String(revision)}`}</span>
@@ -92,6 +102,11 @@ export function Header({
             </AnkiActions>
           )}
           {session?.hosted && <Account session={session} />}
+          {visiting && (
+            <button type="button" className="about-button" onClick={onAbout}>
+              About
+            </button>
+          )}
           <button type="button" onClick={onHelp}>
             ?
           </button>
@@ -104,11 +119,12 @@ export function Header({
 function PhoneMenu({
   session,
   allowed,
+  onAbout,
   onUndo,
-}: Pick<Props, "session" | "allowed" | "onUndo">) {
+}: Pick<Props, "session" | "allowed" | "onAbout" | "onUndo">) {
   const account =
     session?.hosted === true && (session.user !== null || session.can_login);
-  if (!account && !allowed("undo") && !allowed("sync")) {
+  if (session === null) {
     return null;
   }
   return (
@@ -122,6 +138,11 @@ function PhoneMenu({
           )}
           {allowed("sync") && <AnkiActions />}
           {account && <Account session={session} />}
+          {!session.can_edit && (
+            <button type="button" onClick={onAbout}>
+              About
+            </button>
+          )}
         </div>
       )}
     </Menu>
