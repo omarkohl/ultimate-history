@@ -1,5 +1,10 @@
 import type { ReactNode } from "react";
-import { GROUP_TITLES, type RelationGroup } from "./lib/relations";
+import { Hint } from "./Hint";
+import {
+  GROUP_TITLES,
+  MAX_IMPORTANT,
+  type RelationGroup,
+} from "./lib/relations";
 
 interface Props {
   group: RelationGroup;
@@ -7,6 +12,22 @@ interface Props {
   incoming?: boolean;
   children: ReactNode;
 }
+
+export const RelationsTitle = () => (
+  <div className="relations-title">
+    <h3>Relations</h3>
+    <Hint label="About relations">
+      <p>
+        Relations with a ★ are on the Anki card: at most {String(MAX_IMPORTANT)}{" "}
+        persons, events and periods each.
+      </p>
+      <p>
+        → goes from this note to the other one, ← is the relation back. They can
+        have different texts.
+      </p>
+    </Hint>
+  </div>
+);
 
 export function RelationList({ group, note, incoming, children }: Props) {
   const title = GROUP_TITLES[group.type];

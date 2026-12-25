@@ -11,6 +11,17 @@ interface Props {
   children: (close: () => void) => ReactNode;
 }
 
+/** A popup wider than the rest of the window; its focused input scrolls the page. */
+function keepInWindow(popup: HTMLDivElement | null) {
+  if (popup) {
+    window.scrollTo({ left: 0 });
+    const over =
+      popup.getBoundingClientRect().right -
+      document.documentElement.clientWidth;
+    popup.style.translate = `${String(-Math.max(0, Math.ceil(over)))}px`;
+  }
+}
+
 /** A button that opens the choices of one filter criterion. */
 export function Menu({ label, chosen, title, icon, children }: Props) {
   const id = useId();
@@ -51,6 +62,7 @@ export function Menu({ label, chosen, title, icon, children }: Props) {
       {open && (
         <div
           id={id}
+          ref={keepInWindow}
           className="popup"
           role="dialog"
           aria-label={title}

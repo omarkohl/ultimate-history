@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { Errors } from "./Errors";
-import { RelationList } from "./RelationList";
+import { RelationList, RelationsTitle } from "./RelationList";
 import { useClickOutside } from "./hooks";
 import type { Note, NoteType, Relation } from "./lib/api";
 import { noteHash } from "./lib/route";
@@ -199,7 +199,7 @@ export function Relations({
 
   return (
     <section aria-label="Relations" className="relations">
-      <h3>Relations</h3>
+      <RelationsTitle />
       <Errors messages={withoutRow} />
       {groups.outgoing.map((g) => (
         <RelationList

@@ -7,6 +7,7 @@ import {
   type NoteGraph,
 } from "./lib/graph";
 import { noteHash } from "./lib/route";
+import { Hint } from "./Hint";
 import { Arrow } from "./Way";
 
 const IMPORTANT = "Important: on the Anki card";
@@ -210,13 +211,14 @@ export function Graph({ guid, graph }: Props) {
             )}
           </>
         ) : (
-          <p>
-            {neighbors.length === 0
-              ? "No relations yet."
-              : "Point at a note or tap it to read its relation. ★ is important. An arrow in a circle is a one-way relation."}
-          </p>
+          neighbors.length === 0 && <p>No relations yet.</p>
         )}
       </div>
+      <Hint label="About the graph">
+        <p>Point at a note or tap it to read its relation.</p>
+        <p>★ is an important relation: it is on the Anki card.</p>
+        <p>An arrow in a circle is a one-way relation.</p>
+      </Hint>
     </div>
   );
 }

@@ -7,7 +7,7 @@ import {
   reverseOf,
   type RelationGroup,
 } from "./lib/relations";
-import { RelationList } from "./RelationList";
+import { RelationList, RelationsTitle } from "./RelationList";
 import { Way } from "./Way";
 import { noteHash } from "./lib/route";
 import { plainText, titleOf, withoutCloze } from "./lib/text";
@@ -88,7 +88,7 @@ export function NoteView({ note, relations, byGuid }: Props) {
         </ul>
       </div>
       <section aria-label="Relations" className="relations">
-        <h3>Relations</h3>
+        <RelationsTitle />
         {groups.outgoing.map((g) => (
           <RelationList key={g.type} group={g}>
             {g.relations.map((r) => (

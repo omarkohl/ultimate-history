@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from "react";
+import { Hint } from "./Hint";
 import { TOUCH, useMedia } from "./hooks";
 import { moved, optionId, Options } from "./Options";
 import { formatYear, type Period } from "./lib/axis";
@@ -100,10 +101,13 @@ export function TimeChooser({
       <button type="submit" disabled={!valid}>
         Show
       </button>
-      <p className="popup-hint">
-        1815, 44 BCE or 7 million BCE. On the timeline you can also{" "}
-        {touch ? "tap" : "drag over"} the bar with the years.
-      </p>
+      <Hint label="About the years">
+        <p>Write 1815, 44 BCE or 7 million BCE.</p>
+        <p>
+          On the timeline you can also {touch ? "tap" : "drag over"} the bar
+          with the years.
+        </p>
+      </Hint>
       <Options
         id={list}
         label="Periods of history"

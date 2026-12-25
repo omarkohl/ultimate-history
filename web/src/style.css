@@ -1111,6 +1111,66 @@ textarea.raw {
   border-radius: var(--radius);
 }
 
+/* Help behind a "?" */
+.hint-button {
+  width: 1.4rem;
+  height: 1.4rem;
+  min-height: 0;
+  padding: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-muted);
+  background: transparent;
+  border-radius: 50%;
+  box-shadow: none;
+}
+.hint-text {
+  inset: 0 auto auto 0;
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 1rem));
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.hint-text p {
+  margin: 0;
+}
+.hint-text p + p {
+  margin-top: var(--space-1);
+}
+.relations-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+.with-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.with-hint > input {
+  flex: 1;
+}
+.years > .hint-box {
+  margin-bottom: 0.4rem;
+}
+.graph > .hint-box {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+}
+.timeline-zoom > .hint-box {
+  align-self: center;
+  margin-left: var(--space-1);
+}
+
 /* Notices */
 .errors,
 [role="alert"] {
@@ -1280,6 +1340,7 @@ footer p {
 
 /* Graph and Timeline */
 .graph {
+  position: relative;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -1397,9 +1458,12 @@ footer p {
 .graph-selection {
   height: 9.5rem;
   overflow: auto;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2) 2.75rem var(--space-2) var(--space-3);
   font-size: var(--fs-sm);
   border-top: 1px solid var(--border);
+}
+.graph-selection:empty {
+  border-color: transparent;
 }
 .graph-selection p {
   margin: var(--space-1) 0 0;
@@ -1885,6 +1949,16 @@ main > .timeline {
   display: none;
 }
 @media (hover: none) {
+  .hint-button {
+    position: relative;
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .hint-button::after {
+    content: "";
+    position: absolute;
+    inset: -0.4rem;
+  }
   button.touch-only,
   a.touch-only {
     display: inline-block;

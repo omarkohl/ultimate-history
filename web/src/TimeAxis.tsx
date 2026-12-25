@@ -11,6 +11,7 @@ import {
   type CSSProperties,
   type Ref,
 } from "react";
+import { Hint } from "./Hint";
 import { Overview, showView } from "./Overview";
 import {
   axisSize,
@@ -1172,6 +1173,18 @@ export function TimeAxis({
         >
           +
         </button>
+        <Hint label="About the timeline">
+          <p>
+            The strip at the top shows all time. Click or drag in it to move the
+            timeline.
+          </p>
+          <p>
+            Click a year in the bar below the strip, or drag over several, to
+            see only that period.
+          </p>
+          <p>Ctrl and the mouse wheel, or two fingers, change the zoom.</p>
+          <p>?2 on a note: there are 2 questions about it.</p>
+        </Hint>
       </div>
     </>
   );

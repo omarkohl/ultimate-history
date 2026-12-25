@@ -141,3 +141,15 @@ test("a named period is a time filter", async ({ page }) => {
     page.getByRole("link", { name: "Tokugawa Ieyasu" }),
   ).toBeVisible();
 });
+
+test("the filter menus stay inside the window", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openApp(page);
+  for (const name of ["Time", "Tags", "To do"]) {
+    await page.getByRole("button", { name }).click();
+    const box = await page.getByRole("dialog").boundingBox();
+    expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(1280);
+    expect(await page.evaluate(() => window.scrollX)).toBe(0);
+    await page.keyboard.press("Escape");
+  }
+});
