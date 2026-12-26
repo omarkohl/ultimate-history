@@ -17,7 +17,8 @@
   "relations": [
     {
       "target": "R30zJUw5PXdGNg",
-      "description": "reformist socialist whose ideas Marx criticized and debated"
+      "description": "reformist socialist whose ideas Marx criticized and debated",
+      "important": true
     },
     {
       "target": "RHR5WnE1VTlScQ",
