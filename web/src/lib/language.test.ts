@@ -2,6 +2,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import { formatYear } from "./axis";
 import {
   chooseLanguage,
+  contentOf,
   firstLanguage,
   languageStore,
   LANGUAGES,
@@ -13,7 +14,7 @@ import { parsePeriod, parseYear } from "./years";
 const storage = (saved: string | null) => ({ getItem: () => saved });
 
 afterEach(() => {
-  languageStore.setState({ ui: "en" });
+  languageStore.setState({ ui: "en", content: null });
 });
 
 test("the first language is that of the link, the last choice or the browser", () => {
@@ -24,20 +25,32 @@ test("the first language is that of the link, the last choice or the browser", (
   expect(firstLanguage("?lang=xx", storage("yy"), ["fr"]).ui).toBe("en");
 });
 
+test("the notes have their own language, but not after a link of a deck", () => {
+  expect(firstLanguage("", storage("es"), []).content).toBe("es");
+  expect(firstLanguage("", storage(""), ["de"]).content).toBeNull();
+  expect(firstLanguage("?lang=de", storage("es"), []).content).toBeNull();
+});
+
 test("a blocked storage does not stop the app", () => {
   const blocked = () => {
     throw new Error("blocked");
   };
   expect(firstLanguage("", { getItem: blocked }, ["de"]).ui).toBe("de");
-  chooseLanguage("es", { setItem: blocked });
+  chooseLanguage({ ui: "es" }, { setItem: blocked });
   expect(messages().save).toBe("Guardar");
 });
 
 test("a choice is remembered", () => {
   const setItem = vi.fn();
-  chooseLanguage("de", { setItem });
+  chooseLanguage({ ui: "de" }, { setItem });
   expect(setItem).toHaveBeenCalledWith("uh-language", "de");
   expect(messages().save).toBe("Speichern");
+  expect(contentOf(languageStore.getState())).toBe("de");
+
+  chooseLanguage({ content: "es" }, { setItem });
+  expect(setItem).toHaveBeenLastCalledWith("uh-content-language", "es");
+  expect(messages().save).toBe("Speichern");
+  expect(contentOf(languageStore.getState())).toBe("es");
 });
 
 const markup = (text: string) =>

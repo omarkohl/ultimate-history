@@ -1,3 +1,4 @@
+import type { Language } from "./language";
 import type { components } from "./api-types";
 import { localized } from "./messages";
 
@@ -81,13 +82,28 @@ export async function getSnapshot(
 
 export async function getCards(
   id: string,
+  language: Language,
   fetchFn: typeof fetch = fetch,
 ): Promise<AnkiCards> {
-  const response = await fetchFn(`/api/notes/${id}/cards`);
+  const query = language === "en" ? "" : `?language=${language}`;
+  const response = await fetchFn(`/api/notes/${id}/cards${query}`);
   if (!response.ok) {
     throw await failure(response);
   }
   return (await response.json()) as AnkiCards;
+}
+
+export type TranslationReport = components["schemas"]["TranslationsOut"];
+
+export async function getTranslations(
+  language: string,
+  fetchFn: typeof fetch = fetch,
+): Promise<TranslationReport> {
+  const response = await fetchFn(`/api/translations/${language}`);
+  if (!response.ok) {
+    throw await failure(response);
+  }
+  return (await response.json()) as TranslationReport;
 }
 
 export async function postChangeset(

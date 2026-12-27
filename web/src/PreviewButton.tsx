@@ -3,7 +3,7 @@ import { CardPreview } from "./CardPreview";
 import type { Note } from "./lib/api";
 import { messages } from "./lib/messages";
 
-export function PreviewButton({ note }: { note: Note }) {
+export function PreviewButton({ note, title }: { note: Note; title: string }) {
   const [previewing, setPreviewing] = useState(false);
   return (
     <>
@@ -18,6 +18,7 @@ export function PreviewButton({ note }: { note: Note }) {
       {previewing && (
         <CardPreview
           note={note}
+          title={title}
           onClose={() => {
             setPreviewing(false);
           }}

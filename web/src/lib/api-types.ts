@@ -1356,6 +1356,10 @@ export interface components {
             name: string;
             /** Description */
             description: string;
+            /** Names */
+            names: {
+                [key: string]: string;
+            };
         };
         /** TagUsageOut */
         TagUsageOut: {
@@ -1363,6 +1367,10 @@ export interface components {
             name: string;
             /** Description */
             description: string;
+            /** Names */
+            names: {
+                [key: string]: string;
+            };
             /** Count */
             count: number;
         };
@@ -1727,7 +1735,9 @@ export interface operations {
     };
     get_cards_api_notes__id__cards_get: {
         parameters: {
-            query?: never;
+            query?: {
+                language?: ("de" | "es") | null;
+            };
             header?: never;
             path: {
                 id: string;

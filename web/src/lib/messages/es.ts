@@ -408,6 +408,8 @@ export const es: Messages = {
     "no-relations": "Sin relaciones",
     "missing-reverse": "Falta la relación inversa",
     "free-slots": "Espacio en la tarjeta",
+    "missing-translation": "Falta la traducción",
+    "old-translation": "Traducción antigua",
   },
   gapHints: {
     "no-relations": "Notas sin ninguna relación",
@@ -415,6 +417,20 @@ export const es: Messages = {
       "Otra nota tiene una relación con estas notas, pero no hay ninguna de vuelta y no está marcada como unilateral",
     "free-slots":
       "Una tarjeta de Anki muestra como máximo 5 personas, 5 acontecimientos y 5 épocas importantes. Estas notas tienen espacio libre y relaciones guardadas que podrían ocuparlo: márcalas con una estrella.",
+    "missing-translation":
+      "Notas con un texto sin traducción al idioma de las notas",
+    "old-translation": "El texto inglés cambió después de su traducción",
+  },
+
+  translation: {
+    newNote: "Escribe la nota nueva en inglés. Después puedes traducirla.",
+    english: "Inglés",
+    missing: "sin traducir",
+    old: "el texto inglés ha cambiado",
+    stillCorrect: "Sigue siendo correcta",
+    stillCorrectTitle:
+      "La traducción también es correcta para el nuevo texto inglés",
+    label: (field, language) => `${field} (${language})`,
   },
 
   tagEditor: {

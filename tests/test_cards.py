@@ -1,4 +1,5 @@
 import shutil
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -140,3 +141,25 @@ def test_a_template_that_is_not_understood_is_an_error(tmp_path: Path) -> None:
 def test_an_unknown_note_has_no_cards(tmp_path: Path) -> None:
     client = client_for(tmp_path, dataset(qa("q1")))
     assert client.get(f"/api/notes/{note_id('nope')}/cards").status_code == 404
+
+
+def test_the_cards_of_a_translated_deck(tmp_path: Path) -> None:
+    german = {"name": "Testperson A", "known_for": "etwas"}
+    note = person("p1", "Test Person A")
+    translation = replace(note.translations["de"], texts=german)
+    note = replace(note, translations={**note.translations, "de": translation})
+    client = client_for(tmp_path, dataset(note, qa("q1")))
+    shutil.copytree(MODELS.parent / "languages", tmp_path / "src" / "languages")
+
+    url = f"/api/notes/{note_id('p1')}/cards"
+    card = client.get(url, params={"language": "de"}).json()["cards"][-1]
+    assert card["name"] == "Name → Bekannt für"
+    assert "Testperson A" in card["question"]
+    assert "Bekannt für:" in card["answer"]
+    assert "UH::Region::Europa" in card["answer"]
+    assert "?lang=de#" in card["answer"]
+    assert client.get(url, params={"language": "xx"}).status_code == 422
+
+    tags = client.get("/api/snapshot").json()["tags"]
+    names = {t["name"]: t["names"] for t in tags}
+    assert names["UH::Region::Europe"]["de"] == "UH::Region::Europa"

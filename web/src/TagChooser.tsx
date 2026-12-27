@@ -2,7 +2,7 @@ import { useId, useMemo, useState } from "react";
 import { Hint } from "./Hint";
 import { TOUCH, useMedia } from "./hooks";
 import { moved, optionId, Options } from "./Options";
-import { categoryOf, findTags, type TagGroup } from "./lib/tags";
+import { findTags, type TagGroup } from "./lib/tags";
 import { messages } from "./lib/messages";
 
 interface Props {
@@ -22,7 +22,6 @@ export function TagChooser({ groups, chosen, onToggle }: Props) {
       findTags(groups, query).map((t) => ({
         ...t,
         id: t.tag,
-        group: categoryOf(t.tag),
       })),
     [groups, query],
   );

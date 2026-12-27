@@ -348,10 +348,6 @@ header nav a[aria-current="page"] {
   box-shadow: var(--shadow-sm);
   border-color: var(--border);
 }
-select.language {
-  width: auto;
-  max-width: 100%;
-}
 header > span {
   margin-left: auto;
   color: var(--text-muted);
@@ -1000,6 +996,30 @@ textarea.raw {
 .relations li > .quiet:hover {
   color: var(--danger);
   background: var(--danger-soft);
+}
+.translation {
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--accent);
+}
+.way + .translation {
+  margin: 0.15rem 0 0 0.6rem;
+}
+.badge {
+  margin-left: var(--space-2);
+  padding: 0 var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  background: var(--surface-2);
+  border-radius: 999px;
+}
+.badge.is-old {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+.language-choice {
+  display: grid;
+  gap: var(--space-2);
 }
 .chip {
   display: inline-flex;

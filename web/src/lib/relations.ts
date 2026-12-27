@@ -132,7 +132,13 @@ export function setRelationChangeset(
   source: string,
   target: string,
   description: string,
-  options: { important?: boolean; oneWay?: boolean; reverse?: string },
+  options: {
+    important?: boolean;
+    oneWay?: boolean;
+    reverse?: string;
+    translations?: Record<string, string>;
+    checked?: Record<string, boolean>;
+  },
 ): Changeset {
   return changeset([
     {
@@ -147,6 +153,8 @@ export function setRelationChangeset(
       ...(options.reverse === undefined
         ? {}
         : { reverse_description: options.reverse }),
+      ...(options.translations && { translations: options.translations }),
+      ...(options.checked && { checked: options.checked }),
     },
   ]);
 }

@@ -29,7 +29,10 @@ import type { createEditActions } from "./lib/edit-actions";
 import type { ApplyOutcome } from "./lib/store";
 import { plainText, titleOf } from "./lib/text";
 import { Way } from "./Way";
+import { OldMark, type Translating } from "./FieldPair";
+import { inLanguage, type Translated } from "./lib/content";
 import { messages } from "./lib/messages";
+import { placeKey } from "./lib/translations";
 
 type Actions = ReturnType<typeof createEditActions>;
 
@@ -39,6 +42,7 @@ interface Props {
   relations: Relation[];
   byGuid: Map<string, Note>;
   actions: Actions;
+  translating: Translating | null;
   onNewCard: (type: NoteType) => void;
 }
 
@@ -48,6 +52,7 @@ export function Relations({
   relations,
   byGuid,
   actions,
+  translating,
   onNewCard,
 }: Props) {
   const [errors, setErrors] = useState<ErrorsByKey>({});
@@ -92,6 +97,38 @@ export function Relations({
               actions.setRelation(r.source_guid, r.target_guid, text, {}),
             )
           ).ok
+        }
+        translation={
+          translating && r.description !== ""
+            ? {
+                language: translating.language,
+                value: r.translations[translating.language] ?? "",
+                isOld: translating.old.has(
+                  placeKey(r.source_guid, "relation", r.target_guid),
+                ),
+                onSave: async (text) =>
+                  (
+                    await report(
+                      key,
+                      actions.translateRelation(
+                        r.source_guid,
+                        r.target_guid,
+                        translating.language,
+                        text,
+                      ),
+                    )
+                  ).ok,
+                onKeep: () =>
+                  void report(
+                    key,
+                    actions.keepRelationTranslation(
+                      r.source_guid,
+                      r.target_guid,
+                      translating.language,
+                    ),
+                  ),
+              }
+            : null
         }
       />
     );
@@ -396,6 +433,13 @@ interface DescriptionProps {
   direction: "to" | "from";
   value: string;
   onSave: (description: string) => Promise<boolean>;
+  translation: {
+    language: Translated;
+    value: string;
+    isOld: boolean;
+    onSave: (description: string) => Promise<boolean>;
+    onKeep: () => void;
+  } | null;
 }
 
 function Description({
@@ -404,34 +448,71 @@ function Description({
   direction,
   value,
   onSave,
+  translation,
 }: DescriptionProps) {
-  const [editing, setEditing] = useState(false);
-  const m = messages().relation;
+  const m = messages();
+  const label = m.relation.descriptionOf[direction](other);
+  const edit = m.relation.editDescription[direction](other);
   return (
-    <Way here={here} other={other} direction={direction}>
-      {editing ? (
-        <DescriptionInput
-          label={m.descriptionOf[direction](other)}
-          initial={value}
-          onSave={async (text) => text === value || (await onSave(text))}
-          onClose={() => {
-            setEditing(false);
-          }}
+    <>
+      <Way here={here} other={other} direction={direction}>
+        <DescriptionText
+          label={label}
+          edit={edit}
+          value={value}
+          empty={m.noDescription}
+          onSave={onSave}
         />
-      ) : (
-        <button
-          type="button"
-          className="field-value inline"
-          data-edit="description"
-          aria-label={m.editDescription[direction](other)}
-          onClick={() => {
-            setEditing(true);
-          }}
-        >
-          {value || messages().noDescription}
-        </button>
+      </Way>
+      {translation && (
+        <div className="translation" lang={translation.language}>
+          <DescriptionText
+            label={inLanguage(label, translation.language)}
+            edit={inLanguage(edit, translation.language)}
+            value={translation.value}
+            empty={`(${m.translation.missing})`}
+            onSave={translation.onSave}
+          />
+          {translation.isOld && translation.value !== "" && (
+            <OldMark onKeep={translation.onKeep} />
+          )}
+        </div>
       )}
-    </Way>
+    </>
+  );
+}
+
+interface TextProps {
+  label: string;
+  edit: string;
+  value: string;
+  empty: string;
+  onSave: (description: string) => Promise<boolean>;
+}
+
+function DescriptionText({ label, edit, value, empty, onSave }: TextProps) {
+  const [editing, setEditing] = useState(false);
+  return editing ? (
+    <DescriptionInput
+      label={label}
+      initial={value}
+      onSave={async (text) => text === value || (await onSave(text))}
+      onClose={() => {
+        setEditing(false);
+      }}
+    />
+  ) : (
+    <button
+      type="button"
+      className="field-value inline"
+      data-edit="description"
+      aria-label={edit}
+      onClick={() => {
+        setEditing(true);
+      }}
+    >
+      {value || empty}
+    </button>
   );
 }
 

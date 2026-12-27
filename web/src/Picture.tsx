@@ -6,7 +6,8 @@ import {
   type ComponentProps,
 } from "react";
 import { Errors } from "./Errors";
-import { Field } from "./Field";
+import type { Field } from "./Field";
+import { FieldPair, type Translating } from "./FieldPair";
 import { TOUCH, useMedia } from "./hooks";
 import type { ApiErrorItem } from "./lib/api";
 import {
@@ -24,9 +25,17 @@ const actions = createPictureActions(snapshotStore);
 
 type Props = Pick<ComponentProps<typeof Field>, "note" | "onLost"> & {
   onSaveField: ComponentProps<typeof Field>["onSave"];
+  translating: Translating | null;
+  onKeep: ComponentProps<typeof FieldPair>["onKeep"];
 };
 
-export function Picture({ note, onSaveField, onLost }: Props) {
+export function Picture({
+  note,
+  onSaveField,
+  onLost,
+  translating,
+  onKeep,
+}: Props) {
   const m = messages().pictures;
   const [errors, setErrors] = useState<ApiErrorItem[]>([]);
   const [busy, setBusy] = useState(false);
@@ -150,15 +159,15 @@ export function Picture({ note, onSaveField, onLost }: Props) {
       <Errors messages={errors.map((e) => e.message)} />
       {note.picture && (
         <dl>
-          <div>
-            <Field
-              onComment={null}
-              note={note}
-              field="picture_alt"
-              onSave={onSaveField}
-              onLost={onLost}
-            />
-          </div>
+          <FieldPair
+            translating={translating}
+            onKeep={onKeep}
+            onComment={null}
+            note={note}
+            field="picture_alt"
+            onSave={onSaveField}
+            onLost={onLost}
+          />
         </dl>
       )}
       {needsSource(note) && (

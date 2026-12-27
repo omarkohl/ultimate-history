@@ -16,12 +16,13 @@ import {
   type FilterContext,
   type NoteFilter,
 } from "./lib/filter";
-import { countGaps } from "./lib/gaps";
+import { countGaps, type GapKind } from "./lib/gaps";
 import type { NamedPeriod } from "./lib/periods";
-import { tagGroups } from "./lib/tags";
+import { tagGroups, type TagNames } from "./lib/tags";
 import { messages } from "./lib/messages";
 
-const GAP_KINDS = ["no-relations", "missing-reverse", "free-slots"] as const;
+const GAP_KINDS: GapKind[] = ["no-relations", "missing-reverse", "free-slots"];
+const TRANSLATION_KINDS: GapKind[] = ["missing-translation", "old-translation"];
 
 interface Props {
   notes: Note[];
@@ -30,6 +31,9 @@ interface Props {
   filter: NoteFilter;
   shown: number;
   curating: boolean;
+  tagNames: TagNames;
+  /** The notes are shown in another language than English. */
+  translated: boolean;
   /** Hidden, not removed: it keeps what is open. */
   hidden: boolean;
   onChange: (filter: NoteFilter) => void;
@@ -45,6 +49,8 @@ export function FilterBar({
   filter,
   shown,
   curating,
+  tagNames,
+  translated,
   hidden,
   onChange,
   children,
@@ -65,8 +71,9 @@ export function FilterBar({
     () =>
       tagGroups(
         filterNotes(notes, { ...NO_FILTER, types, period, gap }, context),
+        tagNames,
       ),
-    [notes, types, period, gap, context],
+    [notes, types, period, gap, context, tagNames],
   );
   const gaps = useMemo(() => countGaps(context.gaps), [context]);
   const filtered = isFiltered(filter);
@@ -165,7 +172,10 @@ export function FilterBar({
               >
                 {(close) => (
                   <ul className="gap-options">
-                    {GAP_KINDS.map((kind) => (
+                    {[
+                      ...GAP_KINDS,
+                      ...(translated ? TRANSLATION_KINDS : []),
+                    ].map((kind) => (
                       <li key={kind}>
                         <button
                           type="button"
@@ -197,6 +207,7 @@ export function FilterBar({
           filter={filter}
           shown={shown}
           total={notes.length}
+          tagNames={tagNames}
           onChange={onChange}
         />
       )}

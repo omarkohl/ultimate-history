@@ -1,7 +1,7 @@
 import { PHONE, useMedia } from "./hooks";
 import { NO_FILTER, toggled, type NoteFilter } from "./lib/filter";
 import { periodLabel } from "./lib/periods";
-import { tagLabel } from "./lib/tags";
+import { tagLabel, type TagNames } from "./lib/tags";
 import { messages } from "./lib/messages";
 
 interface Chip {
@@ -9,7 +9,7 @@ interface Chip {
   without: NoteFilter;
 }
 
-function chipsOf(filter: NoteFilter): Chip[] {
+function chipsOf(filter: NoteFilter, names: TagNames): Chip[] {
   const text = filter.text.trim();
   return [
     ...(text === ""
@@ -28,7 +28,7 @@ function chipsOf(filter: NoteFilter): Chip[] {
           },
         ]),
     ...filter.tags.map((tag) => ({
-      label: tagLabel(tag),
+      label: tagLabel(tag, names),
       without: { ...filter, tags: toggled(filter.tags, tag) },
     })),
     ...(filter.gap === null
@@ -46,11 +46,18 @@ interface Props {
   filter: NoteFilter;
   shown: number;
   total: number;
+  tagNames: TagNames;
   onChange: (filter: NoteFilter) => void;
 }
 
 /** Always visible while a filter hides notes. */
-export function FilterStatus({ filter, shown, total, onChange }: Props) {
+export function FilterStatus({
+  filter,
+  shown,
+  total,
+  tagNames,
+  onChange,
+}: Props) {
   const m = messages().filter;
   const phone = useMedia(PHONE);
   return (
@@ -59,7 +66,7 @@ export function FilterStatus({ filter, shown, total, onChange }: Props) {
         {phone ? m.of(shown, total) : m.status(shown, total)}
       </strong>
       <ul aria-label={m.active}>
-        {chipsOf(filter).map((c) => (
+        {chipsOf(filter, tagNames).map((c) => (
           <li key={c.label}>
             {c.label}
             <button

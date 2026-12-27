@@ -1,7 +1,13 @@
 import type { StoreApi } from "zustand/vanilla";
 import type { Changeset, Relation } from "./api";
 import type { ApplyOutcome, SnapshotState } from "./store";
-import { draftOf, updateChangeset } from "./editor";
+import {
+  draftOf,
+  fieldValue,
+  translationChangeset,
+  updateChangeset,
+} from "./editor";
+import { parseTranslationField, type Translated } from "./content";
 import {
   deleteRelationChangeset,
   setRelationChangeset,
@@ -67,9 +73,17 @@ export function createEditActions(store: StoreApi<SnapshotState>) {
       if (!note) {
         return failure("unknown_note", messages().relation.noteGone);
       }
+      const base = currentVersion(opened, note.version);
+      const translated = parseTranslationField(field);
+      if (translated) {
+        return value.trim() === fieldValue(note, field)
+          ? null
+          : send(translationChangeset(note, translated, value, base), {
+              early: true,
+            });
+      }
       const draft = draftOf(note);
       draft.fields[field] = value;
-      const base = currentVersion(opened, note.version);
       const changeset = updateChangeset(note, draft, base);
       return changeset ? send(changeset, { early: true }) : null;
     });
@@ -125,6 +139,48 @@ export function createEditActions(store: StoreApi<SnapshotState>) {
       setRelationChangeset(source, target, r.description, { oneWay }),
     );
 
+  const translateRelation = (
+    source: string,
+    target: string,
+    language: Translated,
+    text: string,
+  ) =>
+    change(source, target, (r) =>
+      setRelationChangeset(source, target, r.description, {
+        translations: { [language]: text.trim() },
+      }),
+    );
+
+  /** The English text changed, but the translation is still correct. */
+  const keepTranslation = (
+    guid: string,
+    language: Translated,
+    field: string,
+  ): Promise<ApplyOutcome> =>
+    enqueue(async () => {
+      const note = store.getState().byGuid.get(guid);
+      return note
+        ? send(
+            translationChangeset(
+              note,
+              { part: "checked", language, field },
+              "",
+            ),
+          )
+        : failure("unknown_note", messages().relation.noteGone);
+    });
+
+  const keepRelationTranslation = (
+    source: string,
+    target: string,
+    language: Translated,
+  ) =>
+    change(source, target, (r) =>
+      setRelationChangeset(source, target, r.description, {
+        checked: { [language]: true },
+      }),
+    );
+
   function removeRelation(
     source: string,
     target: string,
@@ -138,6 +194,9 @@ export function createEditActions(store: StoreApi<SnapshotState>) {
     setRelation,
     toggleAnki,
     markOneWay,
+    translateRelation,
+    keepTranslation,
+    keepRelationTranslation,
     removeRelation,
   };
 }

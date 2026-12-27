@@ -406,6 +406,8 @@ export const en = {
     "no-relations": "No relations",
     "missing-reverse": "Missing reverse relation",
     "free-slots": "Room on the card",
+    "missing-translation": "Missing translation",
+    "old-translation": "Old translation",
   } satisfies Record<GapKind, string> as Record<GapKind, string>,
   gapHints: {
     "no-relations": "Notes without any relation",
@@ -413,7 +415,20 @@ export const en = {
       "Another note has a relation to these notes, but there is none back, and it is not marked as one-way",
     "free-slots":
       "An Anki card shows at most 5 important persons, events and periods each. These notes have free places and stored relations that could fill them: mark those with a star.",
+    "missing-translation":
+      "Notes with a text that has no translation into the language of the notes",
+    "old-translation": "The English text changed after its translation",
   } satisfies Record<GapKind, string> as Record<GapKind, string>,
+
+  translation: {
+    newNote: "Write the new note in English. Then you can translate it.",
+    english: "English",
+    missing: "not translated",
+    old: "English text changed",
+    stillCorrect: "Still correct",
+    stillCorrectTitle: "The translation is right for the new English text",
+    label: (field: string, language: string) => `${field} (${language})`,
+  },
 
   tagEditor: {
     add: "Add tag",

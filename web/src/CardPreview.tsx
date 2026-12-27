@@ -1,19 +1,22 @@
 import { useEffect, useState } from "react";
+import { useStore } from "zustand";
 import { Errors } from "./Errors";
 import { useDialogFocus } from "./hooks";
 import { ApiError, getCards, type AnkiCards, type Note } from "./lib/api";
+import { contentOf, languageStore } from "./lib/language";
 import { cycleIndex } from "./lib/focus";
-import { titleOf } from "./lib/text";
 import { messages } from "./lib/messages";
 
 interface Props {
   note: Note;
+  title: string;
   onClose: () => void;
 }
 
 /** One step is one side: question 1, answer 1, question 2, ... */
-export function CardPreview({ note, onClose }: Props) {
+export function CardPreview({ note, title, onClose }: Props) {
   const m = messages().cards;
+  const language = useStore(languageStore, contentOf);
   const dialog = useDialogFocus();
   const [deck, setDeck] = useState<AnkiCards | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
@@ -21,7 +24,7 @@ export function CardPreview({ note, onClose }: Props) {
 
   useEffect(() => {
     let open = true;
-    getCards(note.id).then(
+    getCards(note.id, language).then(
       (cards) => {
         if (open) {
           setDeck(cards);
@@ -41,7 +44,7 @@ export function CardPreview({ note, onClose }: Props) {
     return () => {
       open = false;
     };
-  }, [note.id]);
+  }, [note.id, language]);
 
   const last = (deck?.cards.length ?? 0) * 2 - 1;
   const go = (to: number) => {
@@ -60,7 +63,7 @@ export function CardPreview({ note, onClose }: Props) {
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-label={m.title(titleOf(note))}
+        aria-label={m.title(title)}
         onClick={(e) => {
           e.stopPropagation();
         }}

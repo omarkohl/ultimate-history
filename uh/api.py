@@ -4,6 +4,7 @@ import re
 import threading
 import uuid
 from collections.abc import AsyncGenerator, Callable
+from dataclasses import replace
 from datetime import UTC, datetime
 from html import unescape
 from pathlib import Path
@@ -28,7 +29,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
 from uh.auth import AccessMiddleware, Hosting, auth_router, user_of
-from uh.cards import TemplateError, cards_of
+from uh.cards import cards_of
 from uh.changeset import Changeset, Errors, Marks, Result, Texts, fields_of
 from uh.dates import year_of
 from uh.draft import PICTURE, Key
@@ -36,6 +37,8 @@ from uh.drafts import DraftError, Drafts, Pending, Person
 from uh.feedback import MAX_CONTACT, MAX_TEXT, Feedback, TooManyError
 from uh.history import History
 from uh.index import QueryError
+from uh.languages import read_wording, tag_names
+from uh.localize import localize
 from uh.mail import Mailer
 from uh.middleware import SecurityMiddleware, error_body
 from uh.model import (
@@ -131,6 +134,7 @@ class TranslationsOut(BaseModel):
 class TagOut(BaseModel):
     name: str
     description: str
+    names: dict[Language, str]
 
 
 class TagUsageOut(TagOut):
@@ -823,6 +827,13 @@ def build_api(
             inverse=result.inverse,
         )
 
+    def names_of_tags() -> dict[str, dict[Language, str]]:
+        names: dict[str, dict[Language, str]] = {}
+        for language in LANGUAGES:
+            for tag, name in tag_names(store.repo_dir, language).items():
+                names.setdefault(tag, {})[language] = name
+        return names
+
     @api.get("/snapshot", responses={200: {"model": SnapshotOut}})
     def snapshot(request: Request, person: Someone, view: View) -> Response:
         revision, ds = view
@@ -834,12 +845,20 @@ def build_api(
             return Response(status_code=304, headers={"ETag": etag})
         body = snapshots.get(etag)
         if body is None:
+            names = names_of_tags()
             body = SnapshotOut(
                 boot=boot,
                 revision=revision,
                 notes=[note_out(ds, n) for n in ds.notes],
                 relations=[relation_out(ds, r) for r in ds.relations],
-                tags=[TagOut(name=t.name, description=t.description) for t in ds.tags],
+                tags=[
+                    TagOut(
+                        name=t.name,
+                        description=t.description,
+                        names=names.get(t.name, {}),
+                    )
+                    for t in ds.tags
+                ],
             ).model_dump_json()
             snapshots.clear()
             snapshots[etag] = body
@@ -885,15 +904,19 @@ def build_api(
         "/notes/{id}/cards",
         responses={404: {"model": ErrorsOut}, 409: {"model": ErrorsOut}},
     )
-    def get_cards(id: str, view: View) -> CardsOut:
-        ds = view[1]
+    def get_cards(id: str, view: View, language: Language | None = None) -> CardsOut:
+        ds = localize(view[1], language)
         guid = guid_param(id, ds)
         note = ds.note(guid)
         assert note is not None
         try:
             model = read_note_model(store.repo_dir, note.type)
-            cards = cards_of(note, ds, model)
-        except (TemplateError, OSError) as e:
+            if language:
+                wording = read_wording(store.repo_dir, language)
+                model = wording.note_model(model)
+                note = replace(note, tags=tuple(map(wording.tag, note.tags)))
+            cards = cards_of(note, ds, model, language)
+        except (ValueError, OSError) as e:
             message = f"the Anki templates cannot be used: {e}"
             raise ApiError(409, "bad_template", message) from e
         return CardsOut(
@@ -1067,10 +1090,12 @@ def build_api(
     @api.get("/tags")
     def tags(view: View) -> list[TagUsageOut]:
         ds = view[1]
+        names = names_of_tags()
         return [
             TagUsageOut(
                 name=t.name,
                 description=t.description,
+                names=names.get(t.name, {}),
                 count=sum(1 for n in ds.notes if t.name in n.tags),
             )
             for t in ds.tags

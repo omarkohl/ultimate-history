@@ -42,6 +42,10 @@ export function changeLabel(change: DraftChange): string {
     case "picture":
       return messages().picture;
     default:
+      if (change.field.startsWith("checked.")) {
+        const label = fieldLabel(change.field, change.note_type ?? undefined);
+        return `${label}: ${messages().translation.stillCorrect}`;
+      }
       return fieldLabel(change.field, change.note_type ?? undefined);
   }
 }

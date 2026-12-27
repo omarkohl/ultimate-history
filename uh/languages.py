@@ -1,13 +1,14 @@
 """Reads what a deck in another language calls its tags, fields and cards."""
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 from ruamel.yaml import YAML
 
+from uh.cards import NoteModel, Template
 from uh.model import Language, NoteType
 
 _PART = re.compile(r"(<[^>]*>|\{\{[^}]*\}\})")
@@ -45,6 +46,16 @@ class Wording:
 
         return _FIELD.sub(rename, html)
 
+    def note_model(self, model: NoteModel) -> NoteModel:
+        """The model with the texts of this language, for the English field names."""
+        templates = tuple(
+            Template(
+                self.card(t.name), self.template(t.question), self.template(t.answer)
+            )
+            for t in model.templates
+        )
+        return replace(model, templates=templates)
+
     def field(self, name: str) -> str:
         return _get(self.fields, name, "field")
 
@@ -70,6 +81,14 @@ def _get(known: dict[str, str], name: str, what: str) -> str:
 def read_wording(repo_dir: Path, language: Language) -> Wording:
     file = repo_dir / "src" / "languages" / f"{language}.yaml"
     return _read(file, file.stat().st_mtime_ns, language)
+
+
+def tag_names(repo_dir: Path, language: Language) -> dict[str, str]:
+    """Empty when the repository has no names in this language."""
+    try:
+        return read_wording(repo_dir, language).tags
+    except FileNotFoundError:
+        return {}
 
 
 @lru_cache(maxsize=8)

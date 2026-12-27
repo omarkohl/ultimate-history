@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CommentButton } from "./CommentButton";
 import { FieldEditor } from "./FieldEditor";
 import { Html } from "./Html";
@@ -21,9 +21,11 @@ interface Props {
   onLost: (message: string) => void;
   /** Null where the site has no feedback. */
   onComment: (() => void) | null;
+  /** Stands next to the label. */
+  mark?: ReactNode;
 }
 
-export function Field({ note, field, onSave, onLost, onComment }: Props) {
+export function Field({ note, field, onSave, onLost, onComment, mark }: Props) {
   const m = messages();
   const [draft, setDraft] = useState<{ value: string; opened: string } | null>(
     null,
@@ -105,6 +107,7 @@ export function Field({ note, field, onSave, onLost, onComment }: Props) {
       <dt>
         {label}
         {onComment && <CommentButton label={label} onClick={onComment} />}
+        {mark}
       </dt>
       <dd
         className="field-value"
@@ -118,7 +121,7 @@ export function Field({ note, field, onSave, onLost, onComment }: Props) {
       >
         {value === "" ? (
           <span className="hint">{m.empty}</span>
-        ) : field === "picture_alt" ? (
+        ) : field.endsWith("picture_alt") ? (
           value
         ) : (
           <Html html={value} />

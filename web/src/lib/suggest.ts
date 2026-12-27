@@ -1,7 +1,7 @@
 import { NOTE_TYPES, type NoteFilter } from "./filter";
 import { messages } from "./messages";
 import { findPeriods, periodLabel, type NamedPeriod } from "./periods";
-import { categoryOf, findTags, type TagGroup } from "./tags";
+import { findTags, type TagGroup } from "./tags";
 import { parsePeriod } from "./years";
 
 export interface Suggestion {
@@ -68,7 +68,7 @@ export function suggest(
       .filter((t) => !filter.tags.includes(t.tag))
       .map((t) => ({
         id: t.tag,
-        group: categoryOf(t.tag),
+        group: t.group,
         label: t.label,
         count: t.count,
         apply: (f: NoteFilter) => ({

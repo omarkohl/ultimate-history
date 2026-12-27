@@ -54,6 +54,8 @@ export function countGaps(gaps: Gaps): Record<GapKind, number> {
     "no-relations": 0,
     "missing-reverse": 0,
     "free-slots": 0,
+    "missing-translation": 0,
+    "old-translation": 0,
   };
   for (const kinds of gaps.values()) {
     for (const kind of kinds) {

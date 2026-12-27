@@ -161,8 +161,8 @@ describe("errorsByField", () => {
 
 describe("availableTags", () => {
   const vocab = [
-    { name: "UH::Region::Europe", description: "" },
-    { name: "UH::Region::Asia", description: "" },
+    { name: "UH::Region::Europe", description: "", names: {} },
+    { name: "UH::Region::Asia", description: "", names: {} },
   ];
   it("leaves out chosen tags", () => {
     expect(availableTags(vocab, ["UH::Region::Asia"])).toEqual([

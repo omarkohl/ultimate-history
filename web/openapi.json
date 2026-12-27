@@ -393,6 +393,26 @@
               "type": "string",
               "title": "Id"
             }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "de",
+                    "es"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Language"
+            }
           }
         ],
         "responses": {
@@ -3542,12 +3562,26 @@
           "description": {
             "type": "string",
             "title": "Description"
+          },
+          "names": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "enum": [
+                "de",
+                "es"
+              ]
+            },
+            "type": "object",
+            "title": "Names"
           }
         },
         "type": "object",
         "required": [
           "name",
-          "description"
+          "description",
+          "names"
         ],
         "title": "TagOut"
       },
@@ -3561,6 +3595,19 @@
             "type": "string",
             "title": "Description"
           },
+          "names": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "enum": [
+                "de",
+                "es"
+              ]
+            },
+            "type": "object",
+            "title": "Names"
+          },
           "count": {
             "type": "integer",
             "title": "Count"
@@ -3570,6 +3617,7 @@
         "required": [
           "name",
           "description",
+          "names",
           "count"
         ],
         "title": "TagUsageOut"

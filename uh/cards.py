@@ -50,8 +50,10 @@ def anki_fields(
     return {**row_of(note, dataset, language), "id": note_id(note.guid)}
 
 
-def cards_of(note: Note, dataset: Dataset, model: NoteModel) -> list[Card]:
-    row = anki_fields(note, dataset)
+def cards_of(
+    note: Note, dataset: Dataset, model: NoteModel, language: Language | None = None
+) -> list[Card]:
+    row = anki_fields(note, dataset, language)
     fields = {k: "" if _BLANK.fullmatch(v) else v for k, v in row.items()}
     fields["tags"] = " ".join(sorted(note.tags))
     if model.is_cloze:

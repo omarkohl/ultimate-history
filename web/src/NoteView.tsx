@@ -13,17 +13,25 @@ import { RelationList, RelationsTitle } from "./RelationList";
 import { Way } from "./Way";
 import { noteHash } from "./lib/route";
 import { plainText, titleOf, withoutCloze } from "./lib/text";
+import type { TagNames } from "./lib/tags";
 import { messages } from "./lib/messages";
 
 interface Props {
   note: Note | null;
   relations: Relation[];
+  tagNames: TagNames;
   byGuid: Map<string, Note>;
   onFeedback: ((part: string | null) => void) | null;
 }
 
 /** The note for visitors: only what is filled in, and nothing to click by mistake. */
-export function NoteView({ note, relations, byGuid, onFeedback }: Props) {
+export function NoteView({
+  note,
+  relations,
+  tagNames,
+  byGuid,
+  onFeedback,
+}: Props) {
   const m = messages();
   if (note === null) {
     return <p>{m.selectNote}</p>;
@@ -97,7 +105,11 @@ export function NoteView({ note, relations, byGuid, onFeedback }: Props) {
         <ul>
           {note.tags.map((t) => (
             <li key={t}>
-              {t.split("::").slice(1).join(" ").replaceAll("_", " ")}
+              {(tagNames.get(t) ?? t)
+                .split("::")
+                .slice(1)
+                .join(" ")
+                .replaceAll("_", " ")}
             </li>
           ))}
         </ul>
@@ -140,7 +152,7 @@ export function NoteView({ note, relations, byGuid, onFeedback }: Props) {
             {m.reportMistake}
           </button>
         )}
-        <PreviewButton note={note} />
+        <PreviewButton note={note} title={titleOf(note)} />
       </div>
     </article>
   );

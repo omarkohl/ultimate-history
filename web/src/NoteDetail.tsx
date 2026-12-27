@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PreviewButton } from "./PreviewButton";
 import { ConfirmDelete } from "./ConfirmDelete";
-import { Field } from "./Field";
+import { FieldPair, type Translating } from "./FieldPair";
 import { Picture } from "./Picture";
 import { Relations } from "./Relations";
 import { TagEditor } from "./TagEditor";
@@ -10,7 +10,7 @@ import { deleteChangeset, editFields } from "./lib/editor";
 import { isCard } from "./lib/filter";
 import { createEditActions } from "./lib/edit-actions";
 import { snapshotStore, type ApplyOutcome } from "./lib/store";
-import { titleOf } from "./lib/text";
+import type { TagNames } from "./lib/tags";
 import { messages } from "./lib/messages";
 
 const edits = createEditActions(snapshotStore);
@@ -19,7 +19,11 @@ const messagesOf = (outcome: ApplyOutcome) =>
   outcome.ok ? [] : outcome.errors.map((e) => e.message);
 
 interface Props {
+  /** The English texts; `title` and all other notes are in the language of the notes. */
   note: Note | null;
+  title: string;
+  tagNames: TagNames;
+  translating: Translating | null;
   vocabulary: Snapshot["tags"];
   incoming: number;
   notes: Note[];
@@ -33,6 +37,9 @@ interface Props {
 
 export function NoteDetail({
   note,
+  title,
+  tagNames,
+  translating,
   vocabulary,
   incoming,
   notes,
@@ -50,10 +57,13 @@ export function NoteDetail({
   if (note === null) {
     return <p>{messages().selectNote}</p>;
   }
-  const title = titleOf(note);
-
   const saveField = (field: string, value: string, opened: string) =>
     edits.saveField(note.guid, field, value, opened);
+
+  const keepField = (n: Note, field: string) =>
+    translating
+      ? edits.keepTranslation(n.guid, translating.language, field)
+      : Promise.reject(new Error("no language"));
 
   const saveTags = async (tags: string[]) => {
     const outcome = await edits.saveTags(note.guid, tags);
@@ -78,29 +88,37 @@ export function NoteDetail({
     <article>
       <h2>{title}</h2>
       {!isCard(note.type) && (
-        <Picture note={note} onSaveField={saveField} onLost={onLost} />
+        <Picture
+          note={note}
+          onSaveField={saveField}
+          onLost={onLost}
+          translating={translating}
+          onKeep={keepField}
+        />
       )}
       <dl>
         {editFields(note.type).map((field) => (
-          <div key={field}>
-            <Field
-              note={note}
-              field={field}
-              onSave={saveField}
-              onLost={onLost}
-              onComment={
-                onFeedback &&
-                (() => {
-                  onFeedback(field);
-                })
-              }
-            />
-          </div>
+          <FieldPair
+            key={field}
+            translating={translating}
+            onKeep={keepField}
+            note={note}
+            field={field}
+            onSave={saveField}
+            onLost={onLost}
+            onComment={
+              onFeedback &&
+              (() => {
+                onFeedback(field);
+              })
+            }
+          />
         ))}
       </dl>
       <TagEditor
         tags={note.tags}
         vocabulary={vocabulary}
+        names={tagNames}
         errors={tagErrors}
         onChange={(tags) => void saveTags(tags)}
       />
@@ -110,6 +128,7 @@ export function NoteDetail({
         relations={relations}
         byGuid={byGuid}
         actions={edits}
+        translating={translating}
         onNewCard={onNewCard}
       />
       <div className="note-actions">
@@ -123,7 +142,7 @@ export function NoteDetail({
             {messages().reportMistake}
           </button>
         )}
-        <PreviewButton note={note} />
+        <PreviewButton note={note} title={title} />
         <button
           type="button"
           onClick={() => {

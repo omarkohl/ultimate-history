@@ -70,6 +70,8 @@ describe("findGaps", () => {
       "no-relations": 1,
       "missing-reverse": 1,
       "free-slots": 0,
+      "missing-translation": 0,
+      "old-translation": 0,
     });
   });
 });

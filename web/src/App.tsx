@@ -53,6 +53,10 @@ import { titleOf } from "./lib/text";
 import { setFilter, viewStore } from "./lib/view";
 import { panelStore } from "./panel-store";
 import { messages } from "./lib/messages";
+import { localizeNotes, localizeRelations } from "./lib/content";
+import { contentOf, languageStore } from "./lib/language";
+import { tagNames } from "./lib/tags";
+import { translationStore, withTranslationGaps } from "./lib/translations";
 
 function paletteActions(): PaletteAction[] {
   const { palette, types } = messages();
@@ -104,12 +108,14 @@ export function App() {
   const status = useStore(snapshotStore, (s) => s.status);
   const error = useStore(snapshotStore, (s) => s.error);
   const snapshot = useStore(snapshotStore, (s) => s.snapshot);
-  const byId = useStore(snapshotStore, (s) => s.byId);
-  const byGuid = useStore(snapshotStore, (s) => s.byGuid);
+  const englishByGuid = useStore(snapshotStore, (s) => s.byGuid);
   const byType = useStore(snapshotStore, (s) => s.byType);
   const session = useStore(sessionStore, (s) => s.session);
   const canEdit = session?.can_edit === true;
   const canPublish = session?.can_publish === true;
+  const language = useStore(languageStore, contentOf);
+  const translated = language === "en" ? null : language;
+  const report = useStore(translationStore);
   const { onTimeline, noteId: routeId } = useRoute();
   const listWidth = useStore(panelStore, (s) => s.list);
   const graphWidth = useStore(panelStore, (s) => s.graph);
@@ -171,15 +177,48 @@ export function App() {
   );
 
   const notes = useMemo(
-    () => NOTE_TYPES.flatMap((type) => byType[type]),
-    [byType],
+    () =>
+      localizeNotes(
+        NOTE_TYPES.flatMap((type) => byType[type]),
+        language,
+      ),
+    [byType, language],
   );
-  const relations = snapshot?.relations ?? NO_RELATIONS;
-  const context = useMemo(
-    () => filterContext(notes, relations),
-    [notes, relations],
+  const byGuid = useMemo(() => new Map(notes.map((n) => [n.guid, n])), [notes]);
+  const byId = useMemo(() => new Map(notes.map((n) => [n.id, n])), [notes]);
+  const original = snapshot?.relations ?? NO_RELATIONS;
+  const relations = useMemo(
+    () => localizeRelations(original, byGuid, language),
+    [original, byGuid, language],
   );
-  const periods = useMemo(() => namedPeriods(notes, THIS_YEAR), [notes]);
+  /** Names in the language of the notes, descriptions in English. */
+  const editable = useMemo(
+    () => localizeRelations(original, byGuid, language, false),
+    [original, byGuid, language],
+  );
+  const names = useMemo(
+    () => tagNames(snapshot?.tags ?? [], language),
+    [snapshot?.tags, language],
+  );
+  const reportFor = canEdit ? translated : null;
+  const revision = snapshot?.revision;
+  useEffect(() => {
+    if (revision !== undefined) {
+      void translationStore.getState().load(reportFor);
+    }
+  }, [reportFor, revision]);
+  const { missing, old } = report;
+  const context = useMemo(() => {
+    const found = filterContext(notes, relations);
+    return {
+      ...found,
+      gaps: withTranslationGaps(found.gaps, { missing, old }),
+    };
+  }, [notes, relations, missing, old]);
+  const periods = useMemo(
+    () => namedPeriods(notes, THIS_YEAR, names),
+    [notes, names],
+  );
   const visible = useMemo(
     () => filterNotes(notes, filter, context),
     [notes, filter, context],
@@ -462,6 +501,8 @@ export function App() {
             filter={filter}
             shown={visible.length}
             curating={canEdit}
+            tagNames={names}
+            translated={translated !== null}
             hidden={phone && !tablet && !onTimeline && screen !== "list"}
             onChange={setFilter}
           >
@@ -537,6 +578,7 @@ export function App() {
                 <NoteView
                   note={current}
                   relations={relations}
+                  tagNames={names}
                   byGuid={byGuid}
                   onFeedback={sendFeedback}
                 />
@@ -549,6 +591,8 @@ export function App() {
                     setCreating({ ...creating, type });
                   }}
                   vocabulary={snapshot?.tags ?? []}
+                  names={names}
+                  translated={translated !== null}
                   onCreated={(guid) => {
                     setCreating(null);
                     const created = snapshotStore.getState().byGuid.get(guid);
@@ -563,14 +607,17 @@ export function App() {
               ) : (
                 <NoteDetail
                   key={current?.id}
-                  note={current}
+                  note={current && (englishByGuid.get(current.guid) ?? current)}
+                  title={current ? titleOf(current) : ""}
+                  tagNames={names}
+                  translating={translated && { language: translated, old }}
                   vocabulary={snapshot?.tags ?? []}
                   incoming={
                     relations.filter((r) => r.target_guid === current?.guid)
                       .length
                   }
                   notes={notes}
-                  relations={relations}
+                  relations={editable}
                   byGuid={byGuid}
                   onFeedback={sendFeedback}
                   onNewCard={(type) => {

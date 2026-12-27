@@ -1,6 +1,6 @@
 import type { Note } from "./api";
 import { formatPeriod, yearOf, type Period } from "./axis";
-import { tagLabel } from "./tags";
+import { tagLabel, type TagNames } from "./tags";
 import { plainText } from "./text";
 
 export interface NamedPeriod extends Period {
@@ -12,7 +12,11 @@ export interface NamedPeriod extends Period {
 }
 
 /** The periods by time; one without an end lasts until this year. */
-export function namedPeriods(notes: Note[], thisYear: number): NamedPeriod[] {
+export function namedPeriods(
+  notes: Note[],
+  thisYear: number,
+  names?: TagNames,
+): NamedPeriod[] {
   return notes
     .filter((n) => n.type === "period")
     .flatMap((n) => {
@@ -28,7 +32,7 @@ export function namedPeriods(notes: Note[], thisYear: number): NamedPeriod[] {
               name: plainText(n.name),
               from: Math.floor(from),
               to: Math.floor(last) + 1,
-              region: region === undefined ? "" : tagLabel(region),
+              region: region === undefined ? "" : tagLabel(region, names),
               summary: plainText(n.summary),
             },
           ];

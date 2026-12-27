@@ -411,6 +411,8 @@ export const de: Messages = {
     "no-relations": "Keine Beziehungen",
     "missing-reverse": "Rückbeziehung fehlt",
     "free-slots": "Platz auf der Karte",
+    "missing-translation": "Übersetzung fehlt",
+    "old-translation": "Übersetzung veraltet",
   },
   gapHints: {
     "no-relations": "Notizen ohne jede Beziehung",
@@ -418,6 +420,20 @@ export const de: Messages = {
       "Eine andere Notiz hat eine Beziehung zu diesen Notizen, aber es gibt keine zurück, und sie ist nicht als einseitig markiert",
     "free-slots":
       "Eine Anki-Karte zeigt höchstens je 5 wichtige Personen, Ereignisse und Epochen. Diese Notizen haben freie Plätze und gespeicherte Beziehungen, die sie füllen könnten: Markiere diese mit einem Stern.",
+    "missing-translation":
+      "Notizen mit einem Text ohne Übersetzung in die Sprache der Notizen",
+    "old-translation": "Der englische Text wurde nach der Übersetzung geändert",
+  },
+
+  translation: {
+    newNote:
+      "Schreibe die neue Notiz auf Englisch. Danach kannst du sie übersetzen.",
+    english: "Englisch",
+    missing: "nicht übersetzt",
+    old: "englischer Text geändert",
+    stillCorrect: "Stimmt noch",
+    stillCorrectTitle: "Die Übersetzung passt auch zum neuen englischen Text",
+    label: (field, language) => `${field} (${language})`,
   },
 
   tagEditor: {
