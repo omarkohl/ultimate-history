@@ -7,8 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Fixed
-- The cards have a font without serifs also on devices that do not have Verdana
+### Changed
+- The cards use the normal font of each system instead of Verdana
+
+### Removed
+- The font file `_GentiumPlus-Regular.ttf` (0.9 MB): no card used it
 
 ## [0.5.0] - 2026-12-25
 

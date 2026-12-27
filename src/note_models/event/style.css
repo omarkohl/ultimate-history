@@ -2,7 +2,7 @@
   padding: 0.2em 0;
   background-color: white;
   color: black;
-  font-family: Verdana, "DejaVu Sans", sans-serif;
+  font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   font-size: 16px;
   text-align: left;
 }
@@ -105,14 +105,4 @@
 
 hr {
   margin: 1.5em 0;
-}
-
-@font-face {
-  font-family: Gentium;
-  src: url("_GentiumPlus-Regular.ttf");
-}
-
-pre {
-  text-align: center;
-  font-family: Gentium, "Times New Roman", Arial;
 }
