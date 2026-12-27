@@ -1,0 +1,80 @@
+---
+title: Consejos de estudio
+description: Ajustes de Anki para el mazo Ultimate History, cómo calificar tus respuestas y qué tarjetas aprender primero.
+---
+
+import CardSides from "../../../../components/CardSides.astro";
+import Shot from "../../../../components/Shot.astro";
+
+## Ajustes
+
+Haz clic en el engranaje junto al mazo y después en **Opciones**. Las imágenes muestran Anki en inglés.
+
+### Enterrar: actívalo
+
+Cada persona o acontecimiento tiene varias tarjetas. Si no las entierras, las ves el mismo día y una tarjeta revela la siguiente. El comienzo es entonces demasiado fácil, y unas semanas después fallas las tarjetas. Recomendamos mucho activar las tres opciones de **Enterrar**:
+
+<Shot
+  name="anki/burying"
+  alt="Opciones del mazo en inglés, Burying: las tres opciones están activadas"
+  width={480}
+/>
+
+### Orden de visualización: aleatorio
+
+Un orden aleatorio hace que recuerdes el dato y no su lugar entre otras tarjetas. Por ejemplo:
+
+- **Nuevo orden de recolección de tarjetas:** Mazo, luego notas aleatorias
+- **Nuevo orden de clasificación de tarjetas:** Aleatorio
+- **Revisar orden de clasificación:** Mazo, luego fecha de revisión
+
+<Shot
+  name="anki/display-order"
+  alt="Opciones del mazo en inglés, Display Order, con los tres valores de la lista"
+  width={480}
+/>
+
+## Calificar tus respuestas
+
+### Solo cuenta la pregunta
+
+Cada tarjeta pide una sola cosa. La respuesta muestra más, para ayudarte a ver el contexto. Califica una tarjeta como incorrecta solo si no sabías **lo que pedía**.
+
+Esta tarjeta pregunta por qué es conocido Beethoven. No importa si olvidaste cuándo murió.
+
+<CardSides
+  name="person-name-to-known-for"
+  question="Tarjeta con el nombre y el retrato de Ludwig van Beethoven. Pregunta por qué es conocido."
+  answer="La respuesta: compositor alemán que tendió un puente entre el Clasicismo y el Romanticismo, y más contexto"
+/>
+
+### Basta con una persona, un acontecimiento o una época
+
+Si una tarjeta pide algo relacionado, nombra **un** ejemplo correcto. No tienes que aprender la lista.
+
+<CardSides
+  name="event-name-to-related-person"
+  question="Tarjeta con el nombre Revolución francesa. Pide una persona relacionada."
+  answer="La respuesta: una lista de personas relacionadas, cada una con un motivo"
+/>
+
+### Elige la exactitud de tus fechas
+
+Las fechas son tan exactas como permiten las fuentes: `18 de junio de 1815`, `junio de 1815`, `1815`, o `c. 1760` para una estimación. Decide **antes** de empezar lo exacta que debe ser tu respuesta, y mantenlo:
+
+| Exactitud    | Ejemplo                 |
+| ------------ | ----------------------- |
+| Fecha exacta | 4 de julio de 1776      |
+| **Año**      | 1776                    |
+| Década       | década de 1770          |
+| Medio siglo  | finales del siglo XVIII |
+
+El año es una buena opción para la mayoría. En una estimación (`c.`), una respuesta cercana es correcta, porque nadie conoce la fecha real.
+
+## Aprende primero un tema y después mezcla
+
+Las tarjetas nuevas son más fáciles si tienen relación entre sí. [Elige una región y un siglo](/es/docs/topics/) y aprende primero sus tarjetas nuevas. Cuando las sepas, repasa todas las tarjetas juntas.
+
+## No cambies las notas
+
+La próxima [actualización](/es/docs/update/) sobrescribe tus cambios. Si algo está mal, [avísanos](/es/docs/corrections/). Siempre puedes añadir tus propias notas, también en el mismo mazo y con los mismos tipos de nota.

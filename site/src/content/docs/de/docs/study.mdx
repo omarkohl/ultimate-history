@@ -1,0 +1,80 @@
+---
+title: Lerntipps
+description: Einstellungen in Anki für das Ultimate-History-Deck, wie du deine Antworten bewertest und welche Karten du zuerst lernst.
+---
+
+import CardSides from "../../../../components/CardSides.astro";
+import Shot from "../../../../components/Shot.astro";
+
+## Einstellungen
+
+Klicke auf das Zahnrad neben dem Deck und dann auf **Einstellungen**. Die Bilder zeigen Anki auf Englisch.
+
+### Aufschieben: einschalten
+
+Zu jeder Person und jedem Ereignis gibt es mehrere Karten. Ohne das Aufschieben siehst du sie am selben Tag, und eine Karte verrät die nächste. Der Anfang ist dann zu leicht, und einige Wochen später weißt du die Antworten nicht mehr. Wir empfehlen dringend, unter **Aufschieben** alle drei Schalter einzuschalten:
+
+<Shot
+  name="anki/burying"
+  alt="Einstellungen des Decks auf Englisch, Burying: Alle drei Schalter sind an"
+  width={480}
+/>
+
+### Anzeigereihenfolge: zufällig
+
+Eine zufällige Reihenfolge sorgt dafür, dass du dir die Tatsache merkst und nicht ihren Platz zwischen anderen Karten. Zum Beispiel:
+
+- **Einsammelreihenfolge für neue Karten:** Zuerst Stapel, dann zufällige Notizen
+- **Sortierreihenfolge für neue Karten:** Zufällig
+- **Sortierreihenfolge für Wiederholungskarten:** Stapel, dann Fälligkeitsdatum
+
+<Shot
+  name="anki/display-order"
+  alt="Einstellungen des Decks auf Englisch, Display Order, mit den drei Werten aus der Liste"
+  width={480}
+/>
+
+## Antworten bewerten
+
+### Nur die Frage zählt
+
+Jede Karte fragt nach einer Sache. Die Antwort zeigt mehr, damit du den Zusammenhang siehst. Bewerte eine Karte nur dann als falsch, wenn du **das Gefragte** nicht wusstest.
+
+Diese Karte fragt, wofür Beethoven bekannt ist. Es macht nichts, wenn du vergessen hast, wann er gestorben ist.
+
+<CardSides
+  name="person-name-to-known-for"
+  question="Karte mit Name und Porträt von Ludwig van Beethoven. Sie fragt, wofür er bekannt ist."
+  answer="Die Antwort: deutscher Komponist zwischen Klassik und Romantik, und mehr Zusammenhang"
+/>
+
+### Eine Person, ein Ereignis oder eine Epoche genügt
+
+Wenn eine Karte nach etwas mit Bezug fragt, nenne **ein** richtiges Beispiel. Du musst die Liste nicht auswendig lernen.
+
+<CardSides
+  name="event-name-to-related-person"
+  question="Karte mit dem Namen Französische Revolution. Sie fragt nach einer Person mit Bezug dazu."
+  answer="Die Antwort: eine Liste von Personen, jeweils mit einem Grund"
+/>
+
+### Entscheide, wie genau deine Daten sind
+
+Die Daten sind so genau, wie die Quellen es erlauben: `18. Juni 1815`, `Juni 1815`, `1815` oder `ca. 1760` für eine Schätzung. Entscheide **vor** dem Start, wie genau deine Antwort sein muss, und bleib dabei:
+
+| Genauigkeit        | Beispiel               |
+| ------------------ | ---------------------- |
+| Genaues Datum      | 4. Juli 1776           |
+| **Jahr**           | 1776                   |
+| Jahrzehnt          | 1770er-Jahre           |
+| Halbes Jahrhundert | spätes 18. Jahrhundert |
+
+Für die meisten ist das Jahr eine gute Wahl. Bei einer Schätzung (`ca.`) ist eine ungefähre Antwort richtig, weil niemand das wirkliche Datum kennt.
+
+## Lerne zuerst ein Thema, dann alles gemischt
+
+Neue Karten sind leichter, wenn sie zusammengehören. [Wähle eine Region und ein Jahrhundert](/de/docs/topics/) und lerne zuerst die neuen Karten dazu. Wenn du sie kannst, wiederhole alle Karten zusammen.
+
+## Ändere die Notizen nicht
+
+Die nächste [Aktualisierung](/de/docs/update/) überschreibt deine Änderungen. Wenn etwas falsch ist, [sag uns Bescheid](/de/docs/corrections/). Eigene Notizen kannst du immer hinzufügen, auch im selben Deck und mit denselben Notiztypen.

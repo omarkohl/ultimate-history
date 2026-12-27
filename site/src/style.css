@@ -116,14 +116,15 @@ button:hover {
 .hero header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
   padding-top: 1.25rem;
 }
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  margin-right: auto;
   font-weight: 600;
 }
 .hero header a {
@@ -139,6 +140,20 @@ button:hover {
 }
 .hero nav a:hover {
   text-decoration: underline;
+}
+.hero .languages {
+  gap: 1rem;
+  font-size: 0.9375rem;
+}
+.languages [aria-current] {
+  font-weight: 600;
+}
+@media (max-width: 44rem) {
+  .hero .languages {
+    order: -1;
+    width: 100%;
+    justify-content: flex-end;
+  }
 }
 .intro {
   padding-top: clamp(2.5rem, 6vw, 4.5rem);

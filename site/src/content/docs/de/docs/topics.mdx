@@ -1,0 +1,46 @@
+---
+title: Ein Thema wählen
+description: Lerne mit einem Auswahlstapel in Anki eine Region, ein Jahrhundert oder ein Thema des Ultimate-History-Decks. Mit einer Liste aller Tags.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import TagList from "../../../../components/TagList.astro";
+
+Jede Notiz hat Tags für ihre Region, ihr Jahrhundert und oft ihr Thema. Mit einem **Auswahlstapel** lernst du nur die Karten mit den Tags, die du möchtest.
+
+<Steps>
+
+1. Wähle in Anki **Extras > Auswahlstapel erstellen**.
+
+2. Gib einen Namen und eine Suche ein. Diese Suche findet die neuen Karten über Europa im 19. Jahrhundert:
+
+   ```text
+   tag:UH::Zeit::19._Jahrhundert tag:UH::Region::Europa is:new
+   ```
+
+3. Klicke auf **Erstellen**.
+
+   <Shot
+     name="anki/filtered-deck"
+     alt="Fenster zum Erstellen eines Auswahlstapels in Anki auf Englisch, mit einem Namen und der Suche für das englische Deck"
+     width={520}
+   />
+
+</Steps>
+
+Wenn du die Karten gelernt hast, gehen sie in das Deck zurück. Mehr dazu steht im [Anki-Handbuch](https://docs.ankiweb.net/filtered-decks.html) (auf Englisch).
+
+## Weitere Suchen
+
+| Du möchtest lernen                 | Suche                                                                     |
+| ---------------------------------- | ------------------------------------------------------------------------- |
+| Neue Karten über Wissenschaft      | `tag:UH::Thema::Wissenschaft is:new`                                      |
+| Neue Karten über ganz Asien        | `tag:UH::Region::Asien is:new`                                            |
+| Neue Karten über zwei Jahrhunderte | `(tag:UH::Zeit::17._Jahrhundert or tag:UH::Zeit::18._Jahrhundert) is:new` |
+
+## Alle Tags
+
+Die Zahl sagt, wie viele Notizen das Tag haben. Eine Region enthält auch ihre Teile.
+
+<TagList />

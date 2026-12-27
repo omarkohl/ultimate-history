@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { countTags } from "./tags";
+import { countTags, tagNames } from "./tags";
 
 test("a region counts the notes of its parts once", () => {
   const notes = [
@@ -34,5 +34,18 @@ test("the periods are in the order of time", () => {
     "1st_Century_BCE",
     "2nd_Century",
     "10th_Century",
+  ]);
+});
+
+test("the names of the tags, without their descriptions", () => {
+  const yaml = [
+    "tags:",
+    '  "UH::Theme::Science": "UH::Tema::Ciencia"',
+    "tag_descriptions:",
+    '  "UH::Theme::Science": "Inventos"',
+  ].join("\n");
+
+  expect([...tagNames(yaml)]).toEqual([
+    ["UH::Theme::Science", "UH::Tema::Ciencia"],
   ]);
 });

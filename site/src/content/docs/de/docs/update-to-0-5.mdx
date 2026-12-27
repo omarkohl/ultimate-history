@@ -1,0 +1,49 @@
+---
+title: Von 0.4.0 auf 0.5.0
+description: Die besonderen, einmaligen Schritte, um das englische Ultimate-History-Deck von Version 0.4.0 oder älter auf 0.5.0 zu aktualisieren.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+:::note
+Diese Seite ist nur für das **englische** Deck. Das deutsche Deck ist neuer und braucht diese Schritte nicht.
+:::
+
+Version 0.5.0 hat neue Felder. Ein normaler Import fügt deshalb die neuen Notizen hinzu, **aktualisiert aber deine alten Notizen nicht**. Mach diese Schritte ein einziges Mal. Du behältst deinen Lernfortschritt.
+
+:::caution
+Der Import überschreibt deine eigenen Änderungen in den Notizen, auch in den eigenen Feldern. Um die eigenen Felder zu behalten, [aktualisiere stattdessen mit CrowdAnki](/de/docs/crowdanki/#aktualisieren).
+:::
+
+<Steps>
+
+1. Synchronisiere alle deine Geräte. Verwende dann Anki 23.10 oder neuer **auf einem Computer**.
+
+2. Lade die neue Datei [von AnkiWeb](https://ankiweb.net/shared/info/1816180599) oder [von GitHub](https://github.com/omarkohl/ultimate-history/releases/latest) herunter.
+
+3. Wähle in Anki **Datei > Importieren** und dann die Datei.
+
+4. Klicke auf **Vorgehen bei Aktualisierungen**, um die Optionen darunter zu öffnen. Schalte **Notiztypen zusammenführen** ein und stelle **Notizinhalt aktualisieren** auf **Immer**.
+
+   <Shot
+     name="anki/import-options"
+     alt="Importoptionen in Anki auf Englisch: Updates ist geöffnet, Merge note types ist eingeschaltet, Update notes steht auf Always"
+     width={560}
+   />
+
+5. Klicke auf **Importieren**.
+
+6. Synchronisiere. Wenn Anki fragt, wähle **Zu AnkiWeb hochladen**.
+
+7. Wähle **Extras > Leere Karten löschen** und lösche die leeren Karten. Einige alte Karten sind jetzt leer, weil aus vier Ereignissen Epochen geworden sind.
+
+</Steps>
+
+## Hast du schon normal importiert?
+
+Mach jetzt die Schritte oben. Sie reparieren das Deck.
+
+## Die nächsten Aktualisierungen
+
+Danach reicht wieder ein [normaler Import](/de/docs/update/).

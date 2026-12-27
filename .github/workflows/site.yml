@@ -7,6 +7,8 @@ on:
     paths:
       - site/**
       - build/*/deck.json
+      - src/data/translations/**
+      - src/languages/**
       - src/media/**
       - docs/imgs/**
       - .github/workflows/site.yml

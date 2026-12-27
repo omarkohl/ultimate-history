@@ -1,0 +1,49 @@
+---
+title: Lernen mit Ultimate History
+description: So installierst, aktualisierst und lernst du das deutsche Ultimate-History-Deck für Anki.
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+import CardSides from "../../../../components/CardSides.astro";
+
+Ultimate History ist ein kostenloses Deck für [Anki](https://apps.ankiweb.net/), ein Karteikartenprogramm, das dir jede Karte wieder zeigt, kurz bevor du sie vergisst. Das Deck sieht Geschichte als Netz: Die Karten fragen nach Personen, Ereignissen und Epochen und auch nach den Verbindungen zwischen ihnen.
+
+<CardGrid>
+  <LinkCard
+    title="Das Deck installieren"
+    description="Für alle, die neu anfangen."
+    href="/de/docs/install/"
+  />
+  <LinkCard
+    title="Das Deck aktualisieren"
+    description="Hol dir die neueste Version und behalte deinen Fortschritt."
+    href="/de/docs/update/"
+  />
+  <LinkCard
+    title="Lerntipps"
+    description="Einstellungen, die helfen, und wie du deine Antworten bewertest."
+    href="/de/docs/study/"
+  />
+  <LinkCard
+    title="Ein Thema wählen"
+    description="Lerne zuerst eine Region oder ein Jahrhundert."
+    href="/de/docs/topics/"
+  />
+  <LinkCard
+    title="Eine Änderung vorschlagen"
+    description="Korrigiere eine Karte oder füge eine Person oder ein Ereignis hinzu."
+    href="/de/docs/contribute/"
+  />
+</CardGrid>
+
+## So sieht eine Karte aus
+
+Diese Karte fragt nach einem Ereignis, das mit Beethoven zu tun hat. Die Antwort nennt mehrere, jeweils mit dem Grund. Du musst nur eines nennen.
+
+<CardSides
+  name="person-name-to-related-event"
+  question="Karte mit Name und Porträt von Ludwig van Beethoven. Sie fragt nach einem Ereignis mit Bezug zu ihm."
+  answer="Die Antwort: eine Liste von Ereignissen, zum Beispiel die Französische Revolution, jeweils mit einem Grund"
+/>
+
+Sieh dir [alle Kartentypen](/de/docs/cards/) an oder lies jede Notiz ohne Anki in der [Web-App](https://app.ultimatehistory.org/?lang=de).

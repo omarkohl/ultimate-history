@@ -42,6 +42,10 @@ for (const width of [320, 390, 820, 1440]) {
     "/docs/update-to-0-5/",
     "/docs/topics/",
     "/docs/contribute/",
+    "/de/",
+    "/de/docs/study/",
+    "/es/",
+    "/es/docs/topics/",
   ]) {
     test(`${path} fits a screen of ${String(width)} px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
@@ -107,9 +111,102 @@ test("all links between the pages of the site work", async ({ page }) => {
   expect([...seen.keys()].filter((p) => p.startsWith("/docs/"))).toHaveLength(
     11,
   );
+  for (const language of ["de", "es"]) {
+    expect(
+      [...seen.keys()].filter((p) => p.startsWith(`/${language}/docs/`)),
+    ).toHaveLength(11);
+  }
 });
 
-for (const path of ["/", "/docs/", "/docs/study/"]) {
+const HOMES = [
+  { path: "/", lang: "en", title: "Learn history by its connections" },
+  { path: "/de/", lang: "de", title: "Lerne Geschichte in Zusammenhängen" },
+  {
+    path: "/es/",
+    lang: "es",
+    title: "Aprende historia a través de sus conexiones",
+  },
+];
+
+test("the language is chosen on the start page", async ({ page }) => {
+  await page.goto("/");
+  for (const name of ["Deutsch", "Español", "English"]) {
+    await page.getByRole("link", { name, exact: true }).click();
+    const home = HOMES.find(
+      ({ lang }) =>
+        ({ de: "Deutsch", es: "Español", en: "English" })[lang] === name,
+    );
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      home?.title ?? "",
+    );
+    await expect(page.locator("html")).toHaveAttribute(
+      "lang",
+      home?.lang ?? "",
+    );
+  }
+});
+
+test("a language leads to its own guide, deck and app", async ({ page }) => {
+  await page.goto("/es/");
+  await expect(
+    page.getByRole("link", { name: "Abrir la app" }),
+  ).toHaveAttribute("href", "https://app.ultimatehistory.org/?lang=es");
+  await expect(
+    page.getByRole("link", { name: /^Napoleón Bonaparte/ }),
+  ).toHaveAttribute("href", /\/\?lang=es#\/note\//);
+
+  await page.getByRole("link", { name: "Conseguir el mazo" }).click();
+  await expect(page.getByRole("main")).toContainText(
+    "Ultimate_History_ES.apkg",
+  );
+  await page
+    .getByRole("combobox", { name: "Seleccionar idioma" })
+    .selectOption("Deutsch");
+  await expect(page).toHaveURL(/\/de\/docs\/install\//);
+  await expect(page.getByRole("main")).toContainText(
+    "Ultimate_History_DE.apkg",
+  );
+});
+
+for (const path of ["/", "/es/", "/de/docs/study/"]) {
+  test(`${path} names its other languages for search engines`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const found = await page
+      .locator('link[rel="alternate"][hreflang]')
+      .evaluateAll((links) =>
+        links.map((l) => [l.getAttribute("hreflang"), l.getAttribute("href")]),
+      );
+    const rest = path.replace(/^\/(de|es)\//, "/");
+    const site = "https://ultimatehistory.org";
+    expect(Object.fromEntries(found)).toMatchObject({
+      en: site + rest,
+      de: `${site}/de${rest}`,
+      es: `${site}/es${rest}`,
+    });
+  });
+}
+
+test("a translated page does not lead back to English pages", async ({
+  page,
+}) => {
+  await page.goto("/de/docs/");
+  const pages = await page
+    .locator("nav a[href^='/de/docs/']")
+    .evaluateAll((links) => links.map((l) => l.getAttribute("href") ?? ""));
+  for (const german of new Set(pages)) {
+    for (const path of [german, german.replace("/de/", "/es/")]) {
+      await page.goto(path);
+      const wrong = await page
+        .locator("main a[href^='/docs/']:not([href='/docs/install/'])")
+        .count();
+      expect(wrong, path).toBe(0);
+    }
+  }
+});
+
+for (const path of ["/", "/docs/", "/docs/study/", "/de/", "/es/docs/"]) {
   test(`${path} has a title, a text and a picture to share`, async ({
     page,
   }) => {

@@ -1,0 +1,49 @@
+---
+title: De 0.4.0 a 0.5.0
+description: Los pasos especiales, una sola vez, para actualizar el mazo Ultimate History en inglés de la versión 0.4.0 o anterior a la 0.5.0.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+:::note
+Esta página es solo para el mazo **en inglés**. El mazo en español es más nuevo y no necesita estos pasos.
+:::
+
+La versión 0.5.0 tiene campos nuevos. Por eso, una importación normal añade las notas nuevas, pero **no actualiza tus notas antiguas**. Sigue estos pasos una sola vez. Conservas tu progreso.
+
+:::caution
+La importación sobrescribe tus propios cambios en las notas, también en los campos propios. Para conservar los campos propios, [actualiza con CrowdAnki](/es/docs/crowdanki/#actualizar).
+:::
+
+<Steps>
+
+1. Sincroniza todos tus dispositivos. Después usa Anki 23.10 o posterior **en un ordenador**.
+
+2. Descarga el nuevo archivo [de AnkiWeb](https://ankiweb.net/shared/info/1816180599) o [de GitHub](https://github.com/omarkohl/ultimate-history/releases/latest).
+
+3. En Anki, selecciona **Archivo > Importar** y elige el archivo.
+
+4. Haz clic en **Actualizaciones** para abrir las opciones de debajo. Activa **Combinar tipos de nota** y pon **Actualizar notas** en **Siempre**.
+
+   <Shot
+     name="anki/import-options"
+     alt="Opciones de importación de Anki en inglés: Updates está abierto, Merge note types está activado, Update notes está en Always"
+     width={560}
+   />
+
+5. Haz clic en **Importar**.
+
+6. Sincroniza. Cuando Anki pregunte, selecciona **Subir a AnkiWeb**.
+
+7. Selecciona **Herramientas > Tarjetas vacías** y elimina las tarjetas vacías. Algunas tarjetas antiguas están vacías ahora porque cuatro acontecimientos se convirtieron en épocas.
+
+</Steps>
+
+## ¿Ya hiciste una importación normal?
+
+Sigue ahora los pasos de arriba. Reparan el mazo.
+
+## Las próximas actualizaciones
+
+Después de esto, vuelve a bastar una [importación normal](/es/docs/update/).

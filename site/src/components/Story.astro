@@ -1,11 +1,10 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import { findEntry, linkBetween, type Deck } from "../lib/deck";
-import { APP } from "../links";
+import type { Stop } from "../lib/deck";
+import { appIn, type Language } from "../lib/language";
 
-export interface Step {
-  name: string;
+export interface Look {
   picture: ImageMetadata;
   /** Where the face is, and how much to enlarge it. */
   focus?: string;
@@ -14,37 +13,33 @@ export interface Step {
 }
 
 interface Props {
-  deck: Deck;
-  steps: Step[];
+  language: Language;
+  steps: (Stop & Look)[];
 }
 
-const { deck, steps } = Astro.props;
+const { language, steps } = Astro.props;
 ---
 
 <ol>
-  {steps.map((step, i) => {
-    const entry = findEntry(deck, step.name);
-    const before = steps[i - 1];
-    return (
-      <li class:list={{ event: step.event }}>
-        <a href={`${APP}/#/note/${entry.id}`}>
-          <span class="picture">
-            <Image
-              src={step.picture}
-              alt=""
-              style={`object-position:${step.focus ?? "50% 20%"};transform-origin:${step.focus ?? "50% 20%"};scale:${step.zoom ?? 1}`}
-            />
+  {steps.map((step) => (
+    <li class:list={{ event: step.event }}>
+      <a href={appIn(language, `#/note/${step.id}`)}>
+        <span class="picture">
+          <Image
+            src={step.picture}
+            alt=""
+            style={`object-position:${step.focus ?? "50% 20%"};transform-origin:${step.focus ?? "50% 20%"};scale:${step.zoom ?? 1}`}
+          />
+        </span>
+        <span class="text">
+          <span class="title">
+            <strong>{step.name}</strong> <small>{step.dates}</small>
           </span>
-          <span class="text">
-            <span class="title">
-              <strong>{entry.name}</strong> <small>{entry.dates}</small>
-            </span>
-            {before && <q>{linkBetween(deck, before.name, step.name)}</q>}
-          </span>
-        </a>
-      </li>
-    );
-  })}
+          {step.link && <q>{step.link}</q>}
+        </span>
+      </a>
+    </li>
+  ))}
 </ol>
 
 <style>

@@ -194,6 +194,12 @@ AnkiWeb and to the app. The numbers, the chart and the sentences come from `buil
 build time; if a link of the story is no longer in the deck, the build fails. The credits of the pictures come from
 "Source & License".
 
+The site is in English (`/`), German (`/de/`) and Spanish (`/es/`), the home page and the guide. The texts of the home
+page are in `site/src/home/<language>.ts`, the guide is in `site/src/content/docs/<language>/docs/`. Change a page in
+all languages in the same commit. The names of menus and buttons of Anki come from
+[its own translations](https://github.com/ankitects/anki-core-i18n). The German and the Spanish deck are not on AnkiWeb
+yet, so their pages link to the GitHub release; change `deck` in `site/src/home/` and `install.mdx` when they are.
+
 ```bash
 npm ci --prefix site
 npm run --prefix site dev      # http://localhost:4321
@@ -202,6 +208,7 @@ uv run main.py site            # all checks: format, types, tests, build, browse
 
 Take the pictures of the app again after a visible change (also the timeline in the README):
 `npm run --prefix site screenshots -- http://127.0.0.1:8765` (address of a [read-only copy](hosting.md#try-it)).
+Add `de` or `es` after the address for the pictures of that language. This also works for `cards` and `contribute`.
 
 `npm run --prefix site previews` makes the pictures that show when somebody shares a link to the site or the app
 (`site/public/preview*.png`). The app takes its picture from the site, so publish the site before the app.
@@ -226,7 +233,7 @@ the cards as an Android phone does: 412 px wide, with Roboto. The pictures of An
 (`site/src/assets/docs/anki/`) are made by hand, one for the light and one for the dark theme.
 
 **Publish:** a push to `main` publishes the site if it changes a file that the site uses (`site/`, the deck in
-`build/`, `src/media/`, `docs/imgs/`). The numbers can thus be newer than the deck on AnkiWeb. To publish by hand:
+`build/`, the translations, `src/media/`, `docs/imgs/`). The numbers can thus be newer than the deck on AnkiWeb. To publish by hand:
 `gh workflow run site.yml`. Set up, one time only:
 
 1. GitHub, "Settings", "Pages": Source "GitHub Actions", Custom domain `ultimatehistory.org`.
