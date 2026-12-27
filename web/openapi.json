@@ -2688,12 +2688,17 @@
           "contact": {
             "type": "string",
             "title": "Contact"
+          },
+          "mail": {
+            "type": "boolean",
+            "title": "Mail"
           }
         },
         "type": "object",
         "required": [
           "operator",
-          "contact"
+          "contact",
+          "mail"
         ],
         "title": "PrivacyOut"
       },

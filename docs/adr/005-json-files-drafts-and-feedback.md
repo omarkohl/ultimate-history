@@ -40,7 +40,8 @@ other people must be able to help without much work for either side.
   editor sees the old and the new text and accepts or rejects each field. The contributor is the author
   of the commit.
 - **Feedback and drafts for review are one list in the app,** for editors only. The app shows the number
-  of open items; it sends no e-mail.
+  of open items. (Later: it can also tell the editors by
+  [e-mail](../hosting.md#e-mail-to-the-editors).)
 - **Only a short list of HTML tags is allowed in the fields,** before other people can send edits. Anki
   runs scripts in cards.
 

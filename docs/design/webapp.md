@@ -111,7 +111,7 @@ Rejected:
   | Layer | Modules | May import |
   |---|---|---|
   | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset`, `cards`, `anki_edits` | domain, stdlib without I/O, `pydantic` |
-  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `crowdanki` (writes the deck), `sync` and `publish` (git), `feedback` and `drafts` (one SQLite file), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
+  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `crowdanki` (writes the deck), `sync` and `publish` (git), `feedback` and `drafts` (one SQLite file), `mail` (SMTP), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
   | composition root | `app` | everything |
 
   The domain does no I/O and reads no clock, randomness or environment. The codec
@@ -524,6 +524,8 @@ Decision and alternatives: [ADR 003](../adr/003-hosted-version.md). Operation:
 - **`feedback`:** messages of visitors in one SQLite file, until an editor closes them. A message is about the
   site, a note or one part of a note. The contact is optional; the browser keeps it for the next message. No IP
   address or account is stored. It is off without an operator for the privacy notice, and in the local app.
+- **`mail`:** tells the editors by SMTP about new feedback and drafts for review, in a thread of its own. An error is
+  only logged: the list in the app is what counts.
 
 ## 10. Phases
 

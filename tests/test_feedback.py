@@ -208,7 +208,11 @@ def test_messages_from_before_the_contact_stay(site: Site) -> None:
 
 def test_the_page_knows_whom_the_privacy_notice_names(site: Site) -> None:
     privacy = site.visitor.get("/api/session").json()["privacy"]
-    assert privacy == {"operator": "Test Operator", "contact": "mail@example.org"}
+    assert privacy == {
+        "operator": "Test Operator",
+        "contact": "mail@example.org",
+        "mail": False,
+    }
 
 
 def test_without_a_privacy_notice_there_is_no_feedback(tmp_path: Path) -> None:

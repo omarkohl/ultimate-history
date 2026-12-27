@@ -1006,6 +1006,8 @@ export interface components {
             operator: string;
             /** Contact */
             contact: string;
+            /** Mail */
+            mail: boolean;
         };
         /** PublishIn */
         PublishIn: {

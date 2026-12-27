@@ -22,6 +22,7 @@ from uh.api import build_api
 from uh.auth import Hosting, github_fetcher
 from uh.drafts import Drafts
 from uh.feedback import Feedback
+from uh.mail import PORTS, Mailer, MailSettings
 from uh.publish import Publisher
 from uh.store import Store
 
@@ -164,6 +165,33 @@ class HostedConfig:
     bind: str
     port: int
     database: Path
+    mail: MailSettings | None = None
+
+
+def mail_settings(env: Mapping[str, str]) -> MailSettings | None:
+    host = env.get("UH_SMTP_HOST", "")
+    if not host:
+        return None
+
+    def need(name: str) -> str:
+        return env.get(name) or sys.exit(f"{name} is not set: UH_SMTP_HOST needs it")
+
+    security = env.get("UH_SMTP_SECURITY") or "starttls"
+    if security not in PORTS:
+        sys.exit(f"UH_SMTP_SECURITY must be one of: {', '.join(PORTS)}")
+    user = env.get("UH_SMTP_USER", "")
+    if user and security == "none":
+        sys.exit("UH_SMTP_USER: a password is never sent without encryption")
+    to = (a.strip() for a in need("UH_MAIL_TO").split(","))
+    return MailSettings(
+        host=host,
+        port=int(env.get("UH_SMTP_PORT") or PORTS[security]),
+        security=security,
+        sender=need("UH_MAIL_FROM"),
+        to=tuple(a for a in to if a),
+        user=user,
+        password=need("UH_SMTP_PASSWORD") if user else "",
+    )
 
 
 def hosted_config(env: Mapping[str, str]) -> HostedConfig:
@@ -209,6 +237,7 @@ def hosted_config(env: Mapping[str, str]) -> HostedConfig:
         bind=env.get("UH_BIND") or "0.0.0.0",
         port=int(env.get("UH_PORT") or DEFAULT_PORT),
         database=clone.parent / "feedback.sqlite",
+        mail=mail_settings(env),
     )
 
 
@@ -223,8 +252,9 @@ def serve_hosted() -> None:
     ui_dir = REPO_DIR / "web" / "dist"
     feedback = Feedback(config.database) if config.hosting.operator else None
     drafts = Drafts(config.database, store)
+    mailer = Mailer(config.mail) if config.mail else None
     app = build_api(
-        store, config.port, ui_dir, config.hosting, publisher, feedback, drafts
+        store, config.port, ui_dir, config.hosting, publisher, feedback, drafts, mailer
     )
     worker = threading.Thread(
         target=publisher.run, args=(UPSTREAM_CHECK_SECONDS,), daemon=True

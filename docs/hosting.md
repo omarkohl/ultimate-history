@@ -69,6 +69,9 @@ Caddy gets the TLS certificate by itself. Without the GitHub values the site is 
 | `UH_SESSION_SECRET` | signs the login cookies; a new value signs everybody out |
 | `UH_EDITORS` | GitHub logins, comma-separated; they publish and review. Not `*`: then every GitHub user can publish |
 | `UH_PRIVACY_NAME`, `UH_PRIVACY_CONTACT` | your name and an e-mail address (or a web page) for the privacy notice; both turn on feedback and suggestions |
+| `UH_SMTP_HOST`, `UH_SMTP_PORT`, `UH_SMTP_USER`, `UH_SMTP_PASSWORD` | mail server for the [notifications](#e-mail-to-the-editors); without a host the app sends no e-mail |
+| `UH_SMTP_SECURITY` | `starttls` (default, port 587), `tls` (port 465) or `none` (port 25, without a password) |
+| `UH_MAIL_FROM`, `UH_MAIL_TO` | sender, and one or more receivers, comma-separated |
 | `UH_GIT_BRANCH`, `UH_GIT_UPSTREAM` | review branch (`web-edits`) and source branch (`main`) |
 
 ## Review the edits
@@ -94,6 +97,16 @@ Add who runs your server, and any log or statistics that you add.
 - Limits: 2,000 characters, 5 messages per hour for each address (one IPv6 network counts as one), 100 per hour
   for all. The addresses are in memory only. The server reads the last address in `X-Forwarded-For`, so it must
   be behind a proxy that sets this header, like the Caddy of the Compose file.
+
+### E-mail to the editors
+
+With `UH_SMTP_HOST`, `UH_MAIL_FROM` and `UH_MAIL_TO`, the app sends an e-mail when somebody sends feedback or a draft
+for review. It has the text, the contact and a link to the note; "Reply" goes to the contact if that is an e-mail
+address. The list in the app stays complete: a mail that fails is only in the log, and after 30 mails in an hour the app
+sends no more.
+
+The privacy notice then says that the editors get the message by e-mail and delete it there too. **So delete the mail
+when you click "Done".**
 
 ## Backup
 

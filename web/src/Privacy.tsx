@@ -44,9 +44,11 @@ export function PrivacyDialog({
         it only to answer you. The server does not store your IP address. The
         address stays in memory for about an hour, to limit the number of
         messages. Only the editors of this site read your message. They delete
-        it when they are done with it, at the latest after 12 months. Backups
-        can keep it for 30 more days. Please write no personal data that is not
-        necessary.
+        it when they are done with it, at the latest after 12 months.{" "}
+        {privacy.mail &&
+          "They also get it by e-mail, and delete that copy at the same time. "}{" "}
+        Backups can keep it for 30 more days. Please write no personal data that
+        is not necessary.
       </p>
       <h3>When you sign in to suggest or edit</h3>
       <p>
@@ -54,9 +56,12 @@ export function PrivacyDialog({
         your browser for 30 days, or until you sign out. Your changes are in a
         draft on the server, with your GitHub name and number, until they are
         published, rejected or discarded. The editors read a draft only after
-        you send it for review. A draft that you do not touch for 12 months is
-        deleted. Published changes are public in the history of the project on
-        GitHub, with your GitHub name. They stay there.
+        you send it for review.{" "}
+        {privacy.mail &&
+          "They then get an e-mail with your GitHub name and your message. "}{" "}
+        A draft that you do not touch for 12 months is deleted. Published
+        changes are public in the history of the project on GitHub, with your
+        GitHub name. They stay there.
       </p>
       <h3>Why, and your rights</h3>
       <p>
