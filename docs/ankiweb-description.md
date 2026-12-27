@@ -8,9 +8,9 @@ Learn about human history.
 
 The underlying idea of this project is to view history as a **graph of events and people** who are connected. The Anki cards not only query you about individual events and people but also about the **relationships** between them.
 
-## Update from 0.4.0 to 0.5.0, One Time Only
+## Update from 0.4.0 or Older, One Time Only
 
-New users can ignore this. 0.5.0 has new fields, so a normal import does not update your old notes. Do this instead:
+New users and users of 0.5.0 can ignore this: a normal import is enough. Since 0.5.0 the notes have new fields, so a normal import does not update the notes of older versions. Do this instead:
 
 1. Sync all your devices. Then use Anki 23.10 or later on a computer.
 2. File > Import: select the new file.
@@ -22,15 +22,12 @@ The [guide](https://ultimatehistory.org/docs/update-to-0-5/) shows these steps w
 
 You keep your learning progress. The import overwrites your own changes, also in the personal fields; [CrowdAnki](https://ultimatehistory.org/docs/crowdanki/) can keep them. If you already did a normal import, do these steps now; they repair the deck.
 
-## What's New in 0.5.0
+## What's New in 0.6.0
 
-The deck grows from 211 to 400 notes:
-- **New topics**: the Roman Republic and Empire, the 17th and 18th centuries, modern East Asia, the years between the wars, and World War II
-- **Periods**: 28 periods of history and prehistory, from the Hadean to the Cold War, with their own cards
-- **Connections**: more relations between persons, events and periods, and new questions about causes and differences
-- **Pictures** for almost all events and periods
-- **Exact dates** for 200 persons and events, and many corrected facts
-- **A link on each card** to its note on [app.ultimatehistory.org](https://app.ultimatehistory.org), where you can see all its relations and correct it
+The deck grows from 400 to 451 notes:
+- **The 16th century**: 24 persons, 19 events, 3 periods and 5 questions, from Martin Luther to the fall of the Aztecs and the unification of Japan
+- **Three more languages**: there is also a German, a Portuguese and a Spanish deck, on the [release page](https://github.com/omarkohl/ultimate-history/releases/latest). They can be next to this one in your collection
+- **Corrections**: some relations described the wrong person, and links are readable in night mode
 
 See the [changelog](https://github.com/omarkohl/ultimate-history/blob/main/CHANGELOG.md) for full details.
 
@@ -49,4 +46,4 @@ Read the [guide](https://ultimatehistory.org/docs/): study tips, how to choose a
 
 [View all card types](https://ultimatehistory.org/docs/cards/)
 
-**Version: 0.5.0** (see the [changelog](https://github.com/omarkohl/ultimate-history/blob/main/CHANGELOG.md) for all changes)
+**Version: 0.6.0** (see the [changelog](https://github.com/omarkohl/ultimate-history/blob/main/CHANGELOG.md) for all changes)

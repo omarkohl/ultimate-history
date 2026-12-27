@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-27
+
+A normal import updates the notes of 0.5.0. From 0.4.0 or older, follow the
+[steps for this update](https://ultimatehistory.org/docs/update-to-0-5/), one time only.
+
 ### Added
 - A German, a Portuguese and a Spanish deck. They can be next to the English one in a collection
 - The 16th century: 24 persons, 19 events, 3 periods and 5 questions, from Martin Luther to the fall of the Aztecs and the
@@ -141,7 +146,8 @@ one time only. You keep your learning progress.
 ### Added
 - Initial release
 
-[Unreleased]: https://github.com/omarkohl/ultimate-history/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/omarkohl/ultimate-history/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/omarkohl/ultimate-history/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/omarkohl/ultimate-history/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/omarkohl/ultimate-history/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/omarkohl/ultimate-history/compare/v0.2.1...v0.3.0
