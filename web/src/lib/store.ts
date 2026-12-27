@@ -11,6 +11,7 @@ import {
   type NoteType,
   type Snapshot,
 } from "./api";
+import { messages } from "./messages";
 import { predict } from "./optimistic";
 
 export interface Client {
@@ -50,8 +51,6 @@ export interface SnapshotState {
   undo: () => Promise<ApplyOutcome | null>;
   startLive: () => () => void;
 }
-
-const LOST = "Lost connection to the server; retrying.";
 
 const NOTE_TYPES: NoteType[] = ["person", "event", "qa", "cloze", "period"];
 
@@ -128,7 +127,7 @@ export function createSnapshotStore(
         }
       } catch (e) {
         set({
-          error: `Could not load data: ${describe(e)}`,
+          error: messages().app.loadFailed(describe(e)),
           status: server ? "ready" : "error",
         });
       }
@@ -163,7 +162,7 @@ export function createSnapshotStore(
         set({ live: true });
         void load();
       } else {
-        set({ live: false, error: LOST });
+        set({ live: false, error: messages().app.lost });
       }
     }
 

@@ -11,6 +11,7 @@ import { isCard } from "./lib/filter";
 import { createEditActions } from "./lib/edit-actions";
 import { snapshotStore, type ApplyOutcome } from "./lib/store";
 import { titleOf } from "./lib/text";
+import { messages } from "./lib/messages";
 
 const edits = createEditActions(snapshotStore);
 
@@ -47,7 +48,7 @@ export function NoteDetail({
   const [confirming, setConfirming] = useState(false);
 
   if (note === null) {
-    return <p>Select a note.</p>;
+    return <p>{messages().selectNote}</p>;
   }
   const title = titleOf(note);
 
@@ -119,7 +120,7 @@ export function NoteDetail({
               onFeedback(null);
             }}
           >
-            Report a mistake
+            {messages().reportMistake}
           </button>
         )}
         <PreviewButton note={note} />
@@ -130,7 +131,7 @@ export function NoteDetail({
             setConfirming(true);
           }}
         >
-          Delete note
+          {messages().confirmDelete.deleteNote}
         </button>
       </div>
       {confirming && (

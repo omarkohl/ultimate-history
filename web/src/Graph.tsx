@@ -9,8 +9,7 @@ import {
 import { noteHash } from "./lib/route";
 import { Hint } from "./Hint";
 import { Arrow } from "./Way";
-
-const IMPORTANT = "Important: on the Anki card";
+import { messages } from "./lib/messages";
 
 interface Props {
   guid: string;
@@ -18,7 +17,7 @@ interface Props {
 }
 
 const Star = () => (
-  <span className="star" title={IMPORTANT}>
+  <span className="star" title={messages().important}>
     ★{" "}
   </span>
 );
@@ -54,6 +53,8 @@ export function Graph({ guid, graph }: Props) {
   if (hood === null) {
     return null;
   }
+  const m = messages();
+  const g = m.graphView;
   const { center, left, right } = hood;
   const layout = hoodLayout(left.length, right.length, box);
   const neighbors = [...left, ...right];
@@ -67,7 +68,7 @@ export function Graph({ guid, graph }: Props) {
       data-graph
       tabIndex={0}
       role="group"
-      aria-label="Neighborhood graph"
+      aria-label={g.title}
       onKeyDown={(e) => {
         const guids = (list: Neighbor[]) => list.map((n) => n.guid);
         const next = moveSelection(
@@ -131,9 +132,9 @@ export function Graph({ guid, graph }: Props) {
               aria-label={[
                 n.label,
                 n.dates,
-                n.type,
-                n.important ? "important" : "",
-                n.to === null || n.from === null ? "one-way" : "",
+                m.type[n.type],
+                n.important ? g.important : "",
+                n.to === null || n.from === null ? g.oneWay : "",
               ]
                 .filter((part) => part !== "")
                 .join(", ")}
@@ -165,19 +166,19 @@ export function Graph({ guid, graph }: Props) {
             >
               <span>{n.label}</span>
               {n.important && (
-                <span className="star" title={IMPORTANT}>
+                <span className="star" title={messages().important}>
                   ★
                 </span>
               )}
               {n.from === null && (
                 <Arrow
-                  title={`One-way: ${center.label} → ${n.label}`}
+                  title={g.oneWayTitle(center.label, n.label)}
                   left={i < left.length}
                 />
               )}
               {n.to === null && (
                 <Arrow
-                  title={`One-way: ${n.label} → ${center.label}`}
+                  title={g.oneWayTitle(n.label, center.label)}
                   left={i >= left.length}
                 />
               )}
@@ -189,35 +190,33 @@ export function Graph({ guid, graph }: Props) {
         {shown ? (
           <>
             <a className="button touch-only" href={noteHash(shown.id)}>
-              Open
+              {m.open}
             </a>
             <strong>{shown.label}</strong> <small>{shown.dates}</small>
             {shown.to !== null && (
               <p>
-                <span title={`${center.label} to ${shown.label}`}>→</span>{" "}
+                <span title={g.way(center.label, shown.label)}>→</span>{" "}
                 {shown.important && <Star />}
-                {shown.to || "(no description)"}
+                {shown.to || m.noDescription}
               </p>
             )}
             {shown.from !== null && (
               <p>
-                <span title={`${shown.label} to ${center.label}`}>←</span>{" "}
+                <span title={g.way(shown.label, center.label)}>←</span>{" "}
                 {shown.importantBack && <Star />}
-                {shown.from || "(no description)"}
+                {shown.from || m.noDescription}
               </p>
             )}
-            {(shown.to === null || shown.from === null) && (
-              <p>One-way: there is no relation back.</p>
-            )}
+            {(shown.to === null || shown.from === null) && <p>{g.noBack}</p>}
           </>
         ) : (
-          neighbors.length === 0 && <p>No relations yet.</p>
+          neighbors.length === 0 && <p>{g.none}</p>
         )}
       </div>
-      <Hint label="About the graph">
-        <p>Point at a note or tap it to read its relation.</p>
-        <p>★ is an important relation: it is on the Anki card.</p>
-        <p>An arrow in a circle is a one-way relation.</p>
+      <Hint label={g.about}>
+        <p>{g.hint1}</p>
+        <p>{g.hint2}</p>
+        <p>{g.hint3}</p>
       </Hint>
     </div>
   );

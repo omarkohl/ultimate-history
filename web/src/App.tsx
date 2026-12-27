@@ -39,13 +39,7 @@ import { Splitter } from "./Splitter";
 import { StatusProblems } from "./StatusProblems";
 import type { Note, NoteType, Relation } from "./lib/api";
 import { actionNoteType, isAction, type Action } from "./lib/keymap";
-import {
-  filterContext,
-  filterNotes,
-  NOTE_TYPES,
-  toggled,
-  TYPE_LABELS,
-} from "./lib/filter";
+import { filterContext, filterNotes, NOTE_TYPES, toggled } from "./lib/filter";
 import { buildGraph } from "./lib/graph";
 import { stepId } from "./lib/list";
 import type { Panel } from "./lib/panels";
@@ -58,16 +52,20 @@ import { snapshotStore } from "./lib/store";
 import { titleOf } from "./lib/text";
 import { setFilter, viewStore } from "./lib/view";
 import { panelStore } from "./panel-store";
+import { messages } from "./lib/messages";
 
-const PALETTE_ACTIONS: PaletteAction[] = [
-  { id: "help", label: "Show keyboard help" },
-  { id: "timeline", label: "Switch between the timeline and the list (v)" },
-  { id: "sync", label: "Sync with Anki (Ctrl+S)" },
-  ...NOTE_TYPES.map((t) => ({
-    id: `type-${t}`,
-    label: `Show only ${TYPE_LABELS[t]}, or all again`,
-  })),
-];
+function paletteActions(): PaletteAction[] {
+  const { palette, types } = messages();
+  return [
+    { id: "help", label: palette.help },
+    { id: "timeline", label: palette.timeline },
+    { id: "sync", label: palette.sync },
+    ...NOTE_TYPES.map((t) => ({
+      id: `type-${t}`,
+      label: palette.onlyType(types[t]),
+    })),
+  ];
+}
 
 const TIMELINE_ACTIONS = new Set<Action>([
   "palette",
@@ -88,7 +86,21 @@ const NONE_CLOSED: Panel[] = [];
 const NO_RELATIONS: Relation[] = [];
 const THIS_YEAR = new Date().getFullYear();
 
+function placeOf(
+  onTimeline: boolean,
+  creating: NoteType | null,
+  current: Note | null,
+): string | null {
+  const m = messages();
+  return onTimeline
+    ? m.timeline
+    : creating !== null
+      ? m.newNote[creating]
+      : current && titleOf(current);
+}
+
 export function App() {
+  const m = messages();
   const status = useStore(snapshotStore, (s) => s.status);
   const error = useStore(snapshotStore, (s) => s.error);
   const snapshot = useStore(snapshotStore, (s) => s.snapshot);
@@ -140,7 +152,7 @@ export function App() {
       statusStore.subscribe(({ outcome }, before) => {
         if (outcome?.errors.length === 0 && outcome !== before.outcome) {
           setNotice((old) => ({
-            text: "Sync done: no validation errors",
+            text: messages().app.syncDone,
             n: old.n + 1,
           }));
         }
@@ -173,11 +185,7 @@ export function App() {
     [notes, filter, context],
   );
   const current = routeId === null ? null : (byId.get(routeId) ?? null);
-  const place = onTimeline
-    ? "Timeline"
-    : creating !== null
-      ? `New ${creating.type}`
-      : current && titleOf(current);
+  const place = placeOf(onTimeline, creating?.type ?? null, current);
   useEffect(() => {
     document.title = place ? `${place} – Ultimate History` : "Ultimate History";
   }, [place]);
@@ -283,10 +291,12 @@ export function App() {
           .then((outcome) => {
             const text =
               outcome === null
-                ? "Nothing to undo"
+                ? messages().app.nothingToUndo
                 : outcome.ok
-                  ? "Undone"
-                  : `Undo refused: ${outcome.errors.map((e) => e.message).join("; ")}`;
+                  ? messages().app.undone
+                  : messages().app.undoRefused(
+                      outcome.errors.map((e) => e.message).join("; "),
+                    );
             setNotice((old) => ({ text, n: old.n + 1 }));
           });
       } else if (action === "filter") {
@@ -438,11 +448,11 @@ export function App() {
                 void snapshotStore.getState().load();
               }}
             >
-              Retry
+              {m.retry}
             </button>
           </p>
         )}
-        {!ready && status !== "error" && <p>Loading...</p>}
+        {!ready && status !== "error" && <p>{m.loading}</p>}
         {ready && onTimeline && <div className="time-bar" ref={setTimeBar} />}
         {ready && (
           <FilterBar
@@ -487,21 +497,22 @@ export function App() {
             }
           >
             <section
-              aria-label="List"
+              aria-label={m.list}
+              data-panel="list"
               className={closed.includes("list") ? "is-closed" : undefined}
             >
               <div className="list-head">
-                {!phone && <PanelToggle panel="list" label="List" />}
+                {!phone && <PanelToggle panel="list" label={m.list} />}
                 {!closed.includes("list") && (
                   <>
-                    <span>{visible.length} notes</span>
+                    <span>{m.app.notes(visible.length)}</span>
                     {allowed("new-note") && (
                       <button
                         type="button"
-                        title="New note (n)"
+                        title={m.app.newTitle}
                         onClick={newNote}
                       >
-                        + New
+                        {m.app.newButton}
                       </button>
                     )}
                   </>
@@ -514,10 +525,11 @@ export function App() {
             {closed.includes("list") ? (
               <div />
             ) : (
-              <Splitter panel="list" label="Resize the list" side="left" />
+              <Splitter panel="list" label={m.app.resizeList} side="left" />
             )}
             <section
-              aria-label="Detail"
+              aria-label={m.app.detail}
+              data-panel="detail"
               ref={detail}
               onScrollEnd={saveScrollPlace}
             >
@@ -581,13 +593,14 @@ export function App() {
             {closed.includes("graph") ? (
               <div />
             ) : (
-              <Splitter panel="graph" label="Resize the graph" side="right" />
+              <Splitter panel="graph" label={m.app.resizeGraph} side="right" />
             )}
             <aside
-              aria-label="Graph"
+              aria-label={m.graph}
+              data-panel="graph"
               className={closed.includes("graph") ? "is-closed" : undefined}
             >
-              {!phone && <PanelToggle panel="graph" label="Relations" />}
+              {!phone && <PanelToggle panel="graph" label={m.relations} />}
               {!closed.includes("graph") &&
                 current !== null &&
                 creating === null && (
@@ -604,7 +617,7 @@ export function App() {
         {overlay === "palette" && (
           <Palette
             notes={notes}
-            actions={PALETTE_ACTIONS.filter((a) => allowed(a.id))}
+            actions={paletteActions().filter((a) => allowed(a.id))}
             onPick={pick}
             onClose={() => {
               setOverlay(null);

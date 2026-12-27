@@ -28,14 +28,6 @@ export const NOTE_TYPES: NoteType[] = [
   "period",
 ];
 
-export const TYPE_LABELS: Record<NoteType, string> = {
-  person: "Persons",
-  event: "Events",
-  qa: "QA",
-  cloze: "Cloze",
-  period: "Periods",
-};
-
 export const isFiltered = (f: NoteFilter) =>
   f.text.trim() !== "" ||
   f.types.length > 0 ||

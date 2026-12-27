@@ -18,6 +18,7 @@ import {
 } from "./lib/picture";
 import { createPictureActions } from "./lib/picture-actions";
 import { snapshotStore } from "./lib/store";
+import { messages } from "./lib/messages";
 
 const actions = createPictureActions(snapshotStore);
 
@@ -26,6 +27,7 @@ type Props = Pick<ComponentProps<typeof Field>, "note" | "onLost"> & {
 };
 
 export function Picture({ note, onSaveField, onLost }: Props) {
+  const m = messages().pictures;
   const [errors, setErrors] = useState<ApiErrorItem[]>([]);
   const [busy, setBusy] = useState(false);
   const [over, setOver] = useState(false);
@@ -90,7 +92,7 @@ export function Picture({ note, onSaveField, onLost }: Props) {
   return (
     <section
       className={over ? "picture drop-over" : "picture"}
-      aria-label="Picture"
+      aria-label={messages().picture}
       onDragOver={(e) => {
         e.preventDefault();
         setOver(true);
@@ -113,11 +115,7 @@ export function Picture({ note, onSaveField, onLost }: Props) {
           alt={note.picture_alt}
         />
       ) : (
-        <p>
-          {touch
-            ? "No picture."
-            : "No picture. Drop an image here, choose a file or paste with Ctrl+V."}
-        </p>
+        <p>{touch ? m.none : m.drop}</p>
       )}
       <p>
         <input
@@ -125,7 +123,7 @@ export function Picture({ note, onSaveField, onLost }: Props) {
           type="file"
           accept={ACCEPT}
           hidden
-          aria-label="Picture file"
+          aria-label={m.file}
           onChange={(e) => {
             const file = e.target.files?.[0];
             e.target.value = "";
@@ -140,15 +138,15 @@ export function Picture({ note, onSaveField, onLost }: Props) {
           disabled={busy}
           onClick={() => chooser.current?.click()}
         >
-          {note.picture ? "Replace picture" : "Choose picture"}
+          {note.picture ? m.replace : m.choose}
         </button>{" "}
         {note.picture && (
           <button type="button" disabled={busy} onClick={() => void remove()}>
-            Remove picture
+            {m.remove}
           </button>
         )}
       </p>
-      {busy && <p role="status">Uploading…</p>}
+      {busy && <p role="status">{m.uploading}</p>}
       <Errors messages={errors.map((e) => e.message)} />
       {note.picture && (
         <dl>
@@ -165,7 +163,7 @@ export function Picture({ note, onSaveField, onLost }: Props) {
       )}
       {needsSource(note) && (
         <p role="status" className="reminder">
-          Fill in Source &amp; license for this picture.
+          {m.needsSource}
         </p>
       )}
     </section>

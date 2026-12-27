@@ -1,3 +1,5 @@
+import { messages } from "./messages";
+
 const PART = /^c([1-9]\d*)(:{0,2})([\s\S]*)$/;
 
 export interface Selected {
@@ -38,13 +40,13 @@ function partProblem(part: string): string | null {
   const shown = `{{${part}}}`;
   const [, , colons, content = ""] = PART.exec(part) ?? [];
   if (colons === undefined) {
-    return `${shown} needs a number: {{c1::answer}}`;
+    return messages().cloze.needsNumber(shown);
   }
   if (colons !== "::") {
-    return `${shown} needs two colons after the number: {{c1::answer}}`;
+    return messages().cloze.needsColons(shown);
   }
   return content.split("::")[0]?.trim() === ""
-    ? `${shown} is empty: write the answer after the two colons`
+    ? messages().cloze.isEmpty(shown)
     : null;
 }
 
@@ -55,13 +57,11 @@ export function clozeProblem(text: string): string | null {
     if (mark === "{{") {
       if (open !== null) {
         const closed = text.slice(open).includes("}}");
-        return closed
-          ? "A hidden part cannot be inside another one: close the first with }}"
-          : "A hidden part is not closed with }}";
+        return closed ? messages().cloze.nested : messages().cloze.notClosed;
       }
       open = index;
     } else if (open === null) {
-      return "There is a }} with no {{ before it";
+      return messages().cloze.notOpened;
     } else {
       const problem = partProblem(text.slice(open + 2, index));
       if (problem !== null) {
@@ -72,9 +72,7 @@ export function clozeProblem(text: string): string | null {
     }
   }
   if (open !== null) {
-    return "A hidden part is not closed with }}";
+    return messages().cloze.notClosed;
   }
-  return parts === 0
-    ? "Hide at least one part: select it and click “New cloze”"
-    : null;
+  return parts === 0 ? messages().cloze.none : null;
 }

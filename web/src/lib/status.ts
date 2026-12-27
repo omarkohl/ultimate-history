@@ -6,6 +6,7 @@ import {
   type ApiErrorItem,
   type Status,
 } from "./api";
+import { formatTime, messages } from "./messages";
 
 export interface StatusClient {
   getStatus: () => Promise<Status>;
@@ -29,44 +30,34 @@ export interface StatusState {
   dismiss: () => void;
 }
 
-function plural(n: number, word: string): string {
-  return `${String(n)} ${word}${n === 1 ? "" : "s"}`;
-}
-
 export function summarize(status: Status | null, running: boolean): string {
+  const m = messages().sync;
   if (running) {
-    return "Syncing...";
+    return m.syncing;
   }
   if (status === null) {
     return "";
   }
   if (!status.files_valid) {
-    return `Data files are invalid (${plural(status.errors.length, "error")}); writes are refused`;
+    return m.invalid(status.errors.length);
   }
   if (status.unpublished != null) {
     const waiting =
       status.unpublished === 0
-        ? "All published edits are in the review branch"
-        : `Published; ${plural(status.unpublished, "edit")} on the way to the review branch`;
-    return status.merge_failed
-      ? `${waiting}. The latest main version could not be merged: see the server log`
-      : waiting;
+        ? m.allPublished
+        : m.onTheWay(status.unpublished);
+    return status.merge_failed ? `${waiting}. ${m.mergeFailed}` : waiting;
   }
   const last = status.last_sync;
   if (last === null) {
-    return "No sync yet";
+    return m.never;
   }
-  const time = new Date(last.at).toLocaleTimeString([], {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  });
   const result = last.ok
-    ? "no validation errors"
+    ? m.noErrors
     : last.error_count > 0
-      ? plural(last.error_count, "validation error")
+      ? m.errors(last.error_count)
       : last.message;
-  return `Last sync ${time}: ${result}`;
+  return m.last(formatTime(last.at), result);
 }
 
 function describe(e: unknown): string {
@@ -89,7 +80,7 @@ export function createStatusStore(
       try {
         set({ status: await client.getStatus(), readFailure: null });
       } catch (e) {
-        set({ readFailure: `Could not read the status: ${describe(e)}` });
+        set({ readFailure: messages().sync.statusFailed(describe(e)) });
       }
     },
     run: async () => {
@@ -102,11 +93,11 @@ export function createStatusStore(
         set({ outcome: { errors } });
       } catch (e) {
         set({
-          failure: `Sync failed: ${
+          failure: messages().sync.failed(
             e instanceof ApiError && e.errors[0]
               ? e.errors[0].message
-              : describe(e)
-          }`,
+              : describe(e),
+          ),
         });
       }
       set({ running: false });

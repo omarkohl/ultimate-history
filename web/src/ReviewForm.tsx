@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Changes } from "./Changes";
 import type { DraftChange, Review } from "./lib/api";
 import { feedbackStore } from "./lib/feedback";
+import { formatDay, messages } from "./lib/messages";
+import { Rich } from "./Rich";
 
 interface Props {
   review: Review;
@@ -11,6 +13,7 @@ interface Props {
 
 /** Each change needs a decision, so that nobody accepts one by accident. */
 export function ReviewForm({ review, onOpen }: Props) {
+  const m = messages().inbox;
   const [accepted, setAccepted] = useState<Record<string, boolean>>({});
   const [comment, setComment] = useState("");
   const [busy, setBusy] = useState(false);
@@ -41,20 +44,18 @@ export function ReviewForm({ review, onOpen }: Props) {
             setAccepted((old) => ({ ...old, [change.key]: accept }));
           }}
         >
-          {accept ? "Accept" : "Reject"}
+          {accept ? m.accept : m.reject}
         </button>
       ))}
     </div>
   );
 
   return (
-    <section className="review" aria-label={`Suggestion of ${review.login}`}>
+    <section className="review" aria-label={m.suggestionOf(review.login)}>
       <p>
-        <strong>Suggestion</strong> of{" "}
+        <Rich text={m.suggestion} />{" "}
         <a href={`https://github.com/${review.login}`}>{review.login}</a>,{" "}
-        <time dateTime={review.sent_at}>
-          {new Date(review.sent_at).toLocaleDateString()}
-        </time>
+        <time dateTime={review.sent_at}>{formatDay(review.sent_at)}</time>
       </p>
       {review.message !== "" && (
         <blockquote className="inbox-text">{review.message}</blockquote>
@@ -68,7 +69,7 @@ export function ReviewForm({ review, onOpen }: Props) {
         }}
       >
         <label>
-          Answer to {review.login} (optional)
+          {m.answerTo(review.login)}
           <textarea
             rows={2}
             maxLength={2000}
@@ -80,9 +81,7 @@ export function ReviewForm({ review, onOpen }: Props) {
         </label>
         <div className="dialog-actions">
           <button type="submit" disabled={busy || open > 0}>
-            {open > 0
-              ? `Decide ${String(open)} more`
-              : `Publish ${String(yes.length)}, reject ${String(no)}`}
+            {open > 0 ? m.decideMore(open) : m.decide(yes.length, no)}
           </button>
         </div>
       </form>

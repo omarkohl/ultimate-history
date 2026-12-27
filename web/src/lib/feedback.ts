@@ -12,6 +12,7 @@ import {
 } from "./api";
 import { editFields } from "./editor";
 import { isCard } from "./filter";
+import { messages } from "./messages";
 
 const CONTACT_KEY = "uh-contact";
 
@@ -72,7 +73,7 @@ export interface FeedbackState {
 export function reasonOf(e: unknown): string {
   return e instanceof ApiError && e.errors.length > 0
     ? e.errors.map((x) => x.message).join("; ")
-    : "The server does not answer. Try again later.";
+    : messages().feedback.noAnswer;
 }
 
 export function createFeedbackStore(

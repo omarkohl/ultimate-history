@@ -1,4 +1,5 @@
 import type { components } from "./api-types";
+import { localized } from "./messages";
 
 export type Status = components["schemas"]["StatusOut"];
 export type Session = components["schemas"]["SessionOut"];
@@ -35,7 +36,7 @@ async function failure(response: Response): Promise<ApiError> {
     const body = (await response.json()) as Partial<
       components["schemas"]["ErrorsOut"]
     >;
-    return new ApiError(response.status, body.errors ?? []);
+    return new ApiError(response.status, localized(body.errors ?? []));
   } catch {
     return new ApiError(response.status);
   }

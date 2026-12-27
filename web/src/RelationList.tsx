@@ -1,10 +1,7 @@
 import type { ReactNode } from "react";
 import { Hint } from "./Hint";
-import {
-  GROUP_TITLES,
-  MAX_IMPORTANT,
-  type RelationGroup,
-} from "./lib/relations";
+import { MAX_IMPORTANT, type RelationGroup } from "./lib/relations";
+import { messages } from "./lib/messages";
 
 interface Props {
   group: RelationGroup;
@@ -13,39 +10,33 @@ interface Props {
   children: ReactNode;
 }
 
-export const RelationsTitle = () => (
-  <div className="relations-title">
-    <h3>Relations</h3>
-    <Hint label="About relations">
-      <p>
-        Relations with a ★ are on the Anki card: at most {String(MAX_IMPORTANT)}{" "}
-        persons, events and periods each.
-      </p>
-      <p>
-        → goes from this note to the other one, ← is the relation back. They can
-        have different texts.
-      </p>
-    </Hint>
-  </div>
-);
+export function RelationsTitle() {
+  const m = messages().relation;
+  return (
+    <div className="relations-title">
+      <h3>{messages().relations}</h3>
+      <Hint label={m.about}>
+        <p>{m.aboutStar(MAX_IMPORTANT)}</p>
+        <p>{m.aboutArrows}</p>
+      </Hint>
+    </div>
+  );
+}
 
 export function RelationList({ group, note, incoming, children }: Props) {
-  const title = GROUP_TITLES[group.type];
+  const m = messages().relation;
+  const title = m.groups[group.type];
   return (
     <div className={`relation-group is-${group.type}`}>
       <h4>
         {title} <span className="count">{group.relations.length}</span>
         {note !== undefined && group.type !== "card" && (
-          <small title="Important ones; the Anki card has room for this many">
-            {note}
-          </small>
+          <small title={m.room}>{note}</small>
         )}
       </h4>
       <ul
         aria-label={
-          incoming && group.type !== "card"
-            ? `${title} that relate to this note`
-            : title
+          incoming && group.type !== "card" ? m.incoming(title) : title
         }
       >
         {children}

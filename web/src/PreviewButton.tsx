@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CardPreview } from "./CardPreview";
 import type { Note } from "./lib/api";
+import { messages } from "./lib/messages";
 
 export function PreviewButton({ note }: { note: Note }) {
   const [previewing, setPreviewing] = useState(false);
@@ -12,7 +13,7 @@ export function PreviewButton({ note }: { note: Note }) {
           setPreviewing(true);
         }}
       >
-        Preview Anki cards
+        {messages().previewCards}
       </button>
       {previewing && (
         <CardPreview

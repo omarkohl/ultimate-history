@@ -13,15 +13,15 @@ import {
   NO_FILTER,
   NOTE_TYPES,
   toggled,
-  TYPE_LABELS,
   type FilterContext,
   type NoteFilter,
 } from "./lib/filter";
-import { countGaps, GAP_HINTS, GAP_LABELS, type GapKind } from "./lib/gaps";
+import { countGaps } from "./lib/gaps";
 import type { NamedPeriod } from "./lib/periods";
 import { tagGroups } from "./lib/tags";
+import { messages } from "./lib/messages";
 
-const GAP_KINDS = Object.keys(GAP_LABELS) as GapKind[];
+const GAP_KINDS = ["no-relations", "missing-reverse", "free-slots"] as const;
 
 interface Props {
   notes: Note[];
@@ -49,6 +49,7 @@ export function FilterBar({
   onChange,
   children,
 }: Props) {
+  const m = messages();
   const phone = useMedia(PHONE);
   const [open, setOpen] = useState(false);
   const all = useMemo(
@@ -73,7 +74,7 @@ export function FilterBar({
     types.length + filter.tags.length + (period ? 1 : 0) + (gap ? 1 : 0);
 
   return (
-    <search className="filter-bar" aria-label="Filters" hidden={hidden}>
+    <search className="filter-bar" aria-label={m.filter.title} hidden={hidden}>
       <div className="filter-row">
         <SearchBox
           filter={filter}
@@ -90,36 +91,41 @@ export function FilterBar({
               setOpen(!open);
             }}
           >
-            Filters {chosen > 0 && <span className="count">{chosen}</span>}{" "}
+            {m.filter.title}{" "}
+            {chosen > 0 && <span className="count">{chosen}</span>}{" "}
             {open ? "▴" : "▾"}
           </button>
         )}
         {phone && children}
         {(!phone || open) && (
           <>
-            <div role="group" aria-label="Note types" className="type-buttons">
+            <div
+              role="group"
+              aria-label={m.filter.noteTypes}
+              className="type-buttons"
+            >
               {NOTE_TYPES.map((t, i) => (
                 <button
                   key={t}
                   type="button"
                   aria-pressed={types.includes(t)}
-                  title={`Show only ${TYPE_LABELS[t]}; several types can be on (${String(i + 1)})`}
+                  title={m.filter.onlyType(m.types[t], i + 1)}
                   onClick={() => {
                     onChange({ ...filter, types: toggled(types, t) });
                   }}
                 >
                   {phone ? "" : `${String(i + 1)} `}
-                  {TYPE_LABELS[t]} (
+                  {m.types[t]} (
                   {filtered && matching[t] !== all[t]
-                    ? `${String(matching[t])} of ${String(all[t])}`
+                    ? m.filter.of(matching[t], all[t])
                     : all[t]}
                   )
                 </button>
               ))}
             </div>
             <Menu
-              label="Time"
-              title="Choose years or a period"
+              label={m.filter.time}
+              title={m.filter.timeTitle}
               chosen={period ? 1 : 0}
             >
               {(close) => (
@@ -136,7 +142,11 @@ export function FilterBar({
                 />
               )}
             </Menu>
-            <Menu label="Tags" title="Choose tags" chosen={filter.tags.length}>
+            <Menu
+              label={m.tags}
+              title={m.filter.tagsTitle}
+              chosen={filter.tags.length}
+            >
               {() => (
                 <TagChooser
                   groups={tags}
@@ -148,7 +158,11 @@ export function FilterBar({
               )}
             </Menu>
             {curating && (
-              <Menu label="To do" title="Choose data gaps" chosen={gap ? 1 : 0}>
+              <Menu
+                label={m.filter.todo}
+                title={m.filter.todoTitle}
+                chosen={gap ? 1 : 0}
+              >
                 {(close) => (
                   <ul className="gap-options">
                     {GAP_KINDS.map((kind) => (
@@ -164,10 +178,10 @@ export function FilterBar({
                             close();
                           }}
                         >
-                          {GAP_LABELS[kind]}{" "}
+                          {m.gaps[kind]}{" "}
                           <span className="count">{gaps[kind]}</span>
                         </button>
-                        <p className="popup-hint">{GAP_HINTS[kind]}</p>
+                        <p className="popup-hint">{m.gapHints[kind]}</p>
                       </li>
                     ))}
                   </ul>

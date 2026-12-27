@@ -7,8 +7,10 @@ import { feedbackStore } from "./lib/feedback";
 import { noteHash } from "./lib/route";
 import { MailAddress } from "./Privacy";
 import { ReviewForm } from "./ReviewForm";
+import { formatDay, messages } from "./lib/messages";
 
 export function InboxButton({ onOpen }: { onOpen: () => void }) {
+  const { button } = messages().inbox;
   const count = useStore(
     feedbackStore,
     (s) => s.messages.length + s.reviews.length,
@@ -18,21 +20,22 @@ export function InboxButton({ onOpen }: { onOpen: () => void }) {
   }, []);
   return (
     <button type="button" onClick={onOpen}>
-      Feedback {count > 0 && <strong>{count}</strong>}
+      {button} {count > 0 && <strong>{count}</strong>}
     </button>
   );
 }
 
 export function InboxDialog({ onClose }: { onClose: () => void }) {
-  const { messages, reviews, error } = useStore(feedbackStore);
+  const texts = messages().inbox;
+  const { messages: open, reviews, error } = useStore(feedbackStore);
   useEffect(() => {
     void feedbackStore.getState().load();
   }, []);
   return (
-    <Dialog title="Feedback and suggestions" onClose={onClose}>
+    <Dialog title={texts.title} onClose={onClose}>
       <Errors messages={error === null ? [] : [error]} />
-      {messages.length + reviews.length === 0 && error === null && (
-        <p>Nothing is open.</p>
+      {open.length + reviews.length === 0 && error === null && (
+        <p>{texts.none}</p>
       )}
       {reviews.map((review) => (
         <ReviewForm
@@ -41,11 +44,11 @@ export function InboxDialog({ onClose }: { onClose: () => void }) {
           onOpen={onClose}
         />
       ))}
-      <ol className="inbox" aria-label="Open messages">
-        {messages.map((m) => (
+      <ol className="inbox" aria-label={texts.open}>
+        {open.map((m) => (
           <li key={m.id}>
             <p>
-              <time dateTime={m.at}>{new Date(m.at).toLocaleDateString()}</time>
+              <time dateTime={m.at}>{formatDay(m.at)}</time>
               {m.note_id !== null && (
                 <>
                   {" · "}
@@ -61,23 +64,23 @@ export function InboxDialog({ onClose }: { onClose: () => void }) {
             <p className="inbox-text">{m.text}</p>
             {m.contact !== "" && (
               <p>
-                Contact: <MailAddress address={m.contact} />
+                {texts.contact} <MailAddress address={m.contact} />
               </p>
             )}
             <button
               type="button"
-              title="Deletes this message"
+              title={texts.doneTitle}
               onClick={() => {
                 void feedbackStore.getState().close(m.id);
               }}
             >
-              Done
+              {texts.done}
             </button>
           </li>
         ))}
       </ol>
       <button type="button" onClick={onClose}>
-        Close
+        {messages().close}
       </button>
     </Dialog>
   );

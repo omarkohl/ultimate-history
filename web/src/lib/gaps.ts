@@ -1,21 +1,9 @@
 import type { Note, NoteType, Relation } from "./api";
+import type { GapKind } from "./kinds";
 import { MAX_IMPORTANT, canHaveReverse, needsReverse } from "./relations";
 
-export type GapKind = "no-relations" | "missing-reverse" | "free-slots";
+export type { GapKind };
 export type Gaps = Map<string, Set<GapKind>>;
-
-export const GAP_LABELS: Record<GapKind, string> = {
-  "no-relations": "No relations",
-  "missing-reverse": "Missing reverse relation",
-  "free-slots": "Room on the card",
-};
-
-export const GAP_HINTS: Record<GapKind, string> = {
-  "no-relations": "Notes without any relation",
-  "missing-reverse":
-    "Another note has a relation to these notes, but there is none back, and it is not marked as one-way",
-  "free-slots": `An Anki card shows at most ${String(MAX_IMPORTANT)} important persons, events and periods each. These notes have free places and stored relations that could fill them: mark those with a star.`,
-};
 
 /** What a curator can still add to each note. */
 export function findGaps(notes: Note[], relations: Relation[]): Gaps {
@@ -62,7 +50,11 @@ export function findGaps(notes: Note[], relations: Relation[]): Gaps {
 }
 
 export function countGaps(gaps: Gaps): Record<GapKind, number> {
-  const counts = { "no-relations": 0, "missing-reverse": 0, "free-slots": 0 };
+  const counts: Record<GapKind, number> = {
+    "no-relations": 0,
+    "missing-reverse": 0,
+    "free-slots": 0,
+  };
   for (const kinds of gaps.values()) {
     for (const kind of kinds) {
       counts[kind] += 1;

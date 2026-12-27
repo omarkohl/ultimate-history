@@ -5,6 +5,7 @@ import { moved, optionId, Options } from "./Options";
 import { formatYear, type Period } from "./lib/axis";
 import { periodLabel, type NamedPeriod } from "./lib/periods";
 import { parseYear, yearsToPeriod } from "./lib/years";
+import { messages } from "./lib/messages";
 
 interface Props {
   period: Period | null;
@@ -22,6 +23,7 @@ export function TimeChooser({
   onChange,
   onDone,
 }: Props) {
+  const m = messages().filter;
   const list = useId();
   const touch = useMedia(TOUCH);
   const [active, setActive] = useState(-1);
@@ -61,7 +63,7 @@ export function TimeChooser({
       }}
     >
       <label>
-        From
+        {m.from}
         <input
           autoFocus={!touch}
           aria-controls={list}
@@ -78,7 +80,7 @@ export function TimeChooser({
               pick(active);
             }
           }}
-          placeholder="500 BCE"
+          placeholder={m.yearExample}
           value={from}
           aria-invalid={from.trim() !== "" && first === null}
           onChange={(e) => {
@@ -88,7 +90,7 @@ export function TimeChooser({
         />
       </label>
       <label>
-        To
+        {m.to}
         <input
           placeholder="1815"
           value={to}
@@ -99,14 +101,14 @@ export function TimeChooser({
         />
       </label>
       <button type="submit" disabled={!valid}>
-        Show
+        {m.show}
       </button>
-      <Hint label="About the years">
-        <p>Write 1815, 44 BCE or 7 million BCE, or choose a period below.</p>
+      <Hint label={m.yearsHint}>
+        <p>{m.yearsHintText}</p>
       </Hint>
       <Options
         id={list}
-        label="Periods of history"
+        label={m.periods}
         options={options}
         chosen={period?.name === undefined ? [] : [period.name]}
         active={active}

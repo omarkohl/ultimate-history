@@ -134,6 +134,10 @@ Rejected:
 
 - Backend: Python 3.13, FastAPI, Pydantic, uvicorn, stdlib `sqlite3` (no ORM).
   FastAPI gives an OpenAPI schema for free: typed frontend client and agent-readable docs.
+- Texts of the app: one catalog for each language in `web/src/lib/messages/`. `en.ts` sets the keys, so
+  `tsc` fails if another language misses one. Components call `messages()`; a change of the language renders the app
+  again. Errors of the server are translated by their `code`. The first language is that of `?lang=` (the
+  decks link with it), the last choice, or that of the browser.
 - Frontend (`web/`): React + TypeScript + Vite, npm. `openapi-typescript` for API types,
   zustand for state, fuse.js for fuzzy search, own SVG/HTML for the graph views
   (§7.1). No component library in v1.

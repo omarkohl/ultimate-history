@@ -373,7 +373,7 @@ test("the strip shows where the notes are that match the filters", async ({
   await page.getByRole("link", { name: "Timeline" }).click();
   const places = page.getByRole("group", { name: "All time" }).locator("i");
   await expect.poll(() => places.count()).toBeGreaterThan(10);
-  await page.getByRole("combobox").fill("Toumaï");
+  await page.getByLabel("Search and filter").fill("Toumaï");
   await expect.poll(() => places.count()).toBeLessThan(5);
   expect(await places.count()).toBeGreaterThan(0);
 });

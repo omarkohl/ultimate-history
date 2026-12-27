@@ -1,6 +1,7 @@
 import { useStore } from "zustand";
 import type { Panel } from "./lib/panels";
 import { panelStore } from "./panel-store";
+import { messages } from "./lib/messages";
 
 const KEYS: Record<Panel, string> = { list: "l", graph: "h" };
 
@@ -12,7 +13,12 @@ interface Props {
 
 export function PanelToggle({ panel, label }: Props) {
   const closed = useStore(panelStore, (s) => s.closed.includes(panel));
-  const name = `${closed ? "Show" : "Hide"} the ${panel}`;
+  const m = messages().app;
+  const names = {
+    list: closed ? m.showList : m.hideList,
+    graph: closed ? m.showGraph : m.hideGraph,
+  };
+  const name = names[panel];
   return (
     <button
       type="button"

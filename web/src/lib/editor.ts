@@ -1,4 +1,6 @@
 import { clozeProblem } from "./cloze";
+import { messages } from "./messages";
+import type { Messages } from "./messages/en";
 import type { ApiErrorItem, Changeset, Note, NoteType, Snapshot } from "./api";
 
 export interface Draft {
@@ -16,31 +18,21 @@ const TYPE_FIELDS: Record<NoteType, string[]> = {
 
 const COMMON_FIELDS = ["notes", "source_license"];
 
-const LABELS: Record<string, string> = {
-  known_for: "Known for",
-  date_start: "Start date",
-  date_end: "End date",
-  source_license: "Source & license",
-  picture_alt: "Picture description",
-};
-
 const SINGLE_LINE = new Set(["name", "date_start", "date_end", "picture_alt"]);
 
 export function editFields(type: NoteType): string[] {
   return [...TYPE_FIELDS[type], ...COMMON_FIELDS];
 }
 
-const PERSON_LABELS: Record<string, string> = {
-  date_start: "Birth",
-  date_end: "Death",
+const PERSON_LABELS: Record<string, keyof Messages["fields"]> = {
+  date_start: "birth",
+  date_end: "death",
 };
 
 export function fieldLabel(field: string, type?: NoteType): string {
-  const label =
-    (type === "person" ? PERSON_LABELS[field] : undefined) ??
-    LABELS[field] ??
-    field;
-  return label.charAt(0).toUpperCase() + label.slice(1);
+  const labels: Record<string, string> = messages().fields;
+  const own = type === "person" ? PERSON_LABELS[field] : undefined;
+  return labels[own ?? field] ?? field;
 }
 
 export function isSingleLine(field: string): boolean {
@@ -52,11 +44,9 @@ export const isCloze = (field: string) => field === "text";
 
 export function fieldHint(field: string): string | null {
   if (field === "picture_alt") {
-    return "What the picture shows, for people who cannot see it (alt text)";
+    return messages().altHint;
   }
-  return field.startsWith("date_")
-    ? "1815, June 1815, 18 June 1815 or 44 BCE; c. before an estimate: c. June 1815"
-    : null;
+  return field.startsWith("date_") ? messages().dateHint : null;
 }
 
 /** What the server would refuse in a field, known before it is saved. */

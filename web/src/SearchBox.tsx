@@ -5,6 +5,7 @@ import type { NoteFilter } from "./lib/filter";
 import type { NamedPeriod } from "./lib/periods";
 import { suggest } from "./lib/suggest";
 import type { TagGroup } from "./lib/tags";
+import { messages } from "./lib/messages";
 
 const SUGGESTIONS = 8;
 /** Leaves room for the notes above the keyboard of the phone. */
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export function SearchBox({ filter, tags, periods, shown, onChange }: Props) {
+  const m = messages().filter;
   const list = useId();
   const phone = useMedia(PHONE);
   const touch = useMedia(TOUCH);
@@ -49,17 +51,13 @@ export function SearchBox({ filter, tags, periods, shown, onChange }: Props) {
         type="text"
         role="combobox"
         data-filter
-        aria-label="Search and filter"
+        aria-label={m.search}
         aria-expanded={expanded}
         aria-controls={list}
         aria-activedescendant={
           expanded && current >= 0 ? optionId(list, current) : undefined
         }
-        placeholder={
-          phone
-            ? "Name, tag, period or years"
-            : "Name, tag, period or years: 1789-1815 (/)"
-        }
+        placeholder={phone ? m.placeholder : m.placeholderKeys}
         enterKeyHint="search"
         autoCapitalize="none"
         autoCorrect="off"
@@ -98,7 +96,7 @@ export function SearchBox({ filter, tags, periods, shown, onChange }: Props) {
         <button
           type="button"
           className="clear"
-          aria-label="Clear the search text"
+          aria-label={m.clearText}
           onClick={() => {
             onChange({ ...filter, text: "" });
           }}
@@ -109,11 +107,12 @@ export function SearchBox({ filter, tags, periods, shown, onChange }: Props) {
       {expanded && (
         <div className="popup">
           <p className="popup-hint">
-            Filter by this instead{touch ? "" : " (↓ Enter)"}
+            {m.instead}
+            {touch ? "" : " (↓ Enter)"}
           </p>
           <Options
             id={list}
-            label="Matching filters"
+            label={m.matching}
             options={options}
             chosen={[]}
             active={current}

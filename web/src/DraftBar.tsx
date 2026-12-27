@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useStore } from "zustand";
 import { draftStore } from "./lib/draft";
 import { snapshotStore } from "./lib/store";
+import { messages } from "./lib/messages";
 
 interface Props {
   /** Editors know what a draft is and see its number in the header. */
@@ -23,15 +24,12 @@ export function DraftBar({ canPublish, onOpen }: Props) {
   if (count === 0 && draft.outcome === null) {
     return null;
   }
+  const m = messages().draft;
   return (
-    <section className="draft-bar" aria-label="Your changes">
-      <span role="status">
-        {count === 0
-          ? "The editors looked at your changes."
-          : `You have ${String(count)} ${count === 1 ? "change" : "changes"} that only you can see.`}
-      </span>
+    <section className="draft-bar" aria-label={m.bar}>
+      <span role="status">{count === 0 ? m.decided : m.unsent(count)}</span>
       <button type="button" className="primary" onClick={onOpen}>
-        {count === 0 ? "See the decision" : "Review and send"}
+        {count === 0 ? m.seeDecision : m.reviewAndSend}
       </button>
     </section>
   );

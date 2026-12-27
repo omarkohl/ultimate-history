@@ -227,18 +227,18 @@ button[aria-pressed="true"]:hover {
   filter: brightness(1.08);
   background: var(--accent);
 }
-[aria-label^="Important"][aria-pressed] {
+.star-button[aria-pressed] {
   padding: 0 0.4rem;
   background: transparent;
   border-color: transparent;
   box-shadow: none;
   color: var(--text-muted);
 }
-[aria-label^="Important"][aria-pressed="true"] {
+.star-button[aria-pressed="true"] {
   color: var(--star);
   background: transparent;
 }
-[aria-label^="Important"][aria-pressed]:hover {
+.star-button[aria-pressed]:hover {
   background: var(--surface-2);
 }
 button:disabled,
@@ -251,17 +251,16 @@ button:disabled:active,
 button[aria-disabled="true"]:active {
   transform: none;
 }
-button[aria-label^="Remove"],
-button[aria-label^="Delete"],
+button.removes,
 [role="alertdialog"] button:first-of-type {
   color: var(--danger);
   border-color: color-mix(in srgb, var(--danger) 45%, var(--border-strong));
 }
-button[aria-label^="Remove"]:hover,
+button.removes:hover,
 [role="alertdialog"] button:first-of-type:hover {
   background: var(--danger-soft);
 }
-.tag-editor button[aria-label^="Remove tag"] {
+.tag-editor button.removes {
   padding: 0 0.35rem;
   line-height: 1.2;
   border-color: transparent;
@@ -349,6 +348,10 @@ header nav a[aria-current="page"] {
   box-shadow: var(--shadow-sm);
   border-color: var(--border);
 }
+select.language {
+  width: auto;
+  max-width: 100%;
+}
 header > span {
   margin-left: auto;
   color: var(--text-muted);
@@ -385,12 +388,12 @@ main > * {
   background: var(--surface);
   border-right: 1px solid var(--border);
 }
-main > [aria-label="Detail"] {
+main > [data-panel="detail"] {
   background: var(--bg);
   padding-top: var(--space-2);
   scroll-padding-top: 3.5rem;
 }
-main > [aria-label="Detail"] h2 {
+main > [data-panel="detail"] h2 {
   position: sticky;
   top: calc(-1 * var(--space-2));
   z-index: 1;
@@ -398,7 +401,7 @@ main > [aria-label="Detail"] h2 {
   padding: var(--space-2) var(--space-1);
   background: var(--bg);
 }
-main > [aria-label="List"] {
+main > [data-panel="list"] {
   padding: 0;
 }
 .list-head {
@@ -2141,7 +2144,7 @@ main > .timeline {
     button {
     min-height: 2.5rem;
   }
-  main > [aria-label="Detail"] {
+  main > [data-panel="detail"] {
     scroll-padding-bottom: 8rem;
   }
   .way:has(> .field-value) .arrow {
@@ -2344,9 +2347,9 @@ main > .timeline {
     display: none;
   }
   /* Not "display", because the list must keep its scroll position. */
-  main[data-screen="list"] > :not([aria-label="List"]),
-  main[data-screen="note"] > :not([aria-label="Detail"]),
-  main[data-screen="graph"] > :not([aria-label="Graph"]) {
+  main[data-screen="list"] > :not([data-panel="list"]),
+  main[data-screen="note"] > :not([data-panel="detail"]),
+  main[data-screen="graph"] > :not([data-panel="graph"]) {
     visibility: hidden;
   }
   .list-head {
@@ -2526,12 +2529,12 @@ main > .timeline {
   main:not(.timeline-main) > * {
     grid-column: 2;
   }
-  main > [aria-label="List"] {
+  main > [data-panel="list"] {
     grid-column: 1;
     border-right: 1px solid var(--border);
   }
-  main[data-screen] > [aria-label="List"],
-  main[data-screen="list"] > [aria-label="Detail"] {
+  main[data-screen] > [data-panel="list"],
+  main[data-screen="list"] > [data-panel="detail"] {
     visibility: visible;
   }
 }

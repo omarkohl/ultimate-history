@@ -1,5 +1,6 @@
 import { useId, useRef, useState, type ReactNode } from "react";
 import { PHONE, useClickOutside, useMedia } from "./hooks";
+import { messages } from "./lib/messages";
 
 interface Props {
   label: string;
@@ -77,7 +78,11 @@ export function Menu({ label, chosen, title, icon, children }: Props) {
           {phone && (
             <div className="sheet-head">
               <strong>{title}</strong>
-              <button type="button" aria-label="Close" onClick={close}>
+              <button
+                type="button"
+                aria-label={messages().close}
+                onClick={close}
+              >
                 ✕
               </button>
             </div>

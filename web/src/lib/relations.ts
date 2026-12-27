@@ -1,17 +1,11 @@
 import type { ApiErrorItem, Changeset, Note, NoteType, Relation } from "./api";
+import type { GroupType } from "./kinds";
+import { messages } from "./messages";
 import type { ApplyOutcome } from "./store";
+import { showDate } from "./dates";
 
 export const MAX_IMPORTANT = 5;
 const TARGET_TYPES: NoteType[] = ["person", "event", "period"];
-
-type GroupType = "person" | "event" | "period" | "card";
-
-export const GROUP_TITLES: Record<GroupType, string> = {
-  person: "Persons",
-  event: "Events",
-  period: "Periods",
-  card: "Questions about this note",
-};
 
 /** Relations that need none back: a card has no place for it, a period has the dates. */
 export const isAbout = (g: RelationGroup) =>
@@ -78,15 +72,14 @@ export function relationGroups(
       ),
       (r) => r.source_guid,
     ),
-    hint:
-      room > 0
-        ? `The card has room: ${String(room)} more relation${room === 1 ? "" : "s"} can be important.`
-        : null,
+    hint: room > 0 ? messages().relation.hasRoom(room) : null,
   };
 }
 
 export function targetLabel(note: Note): string {
-  const dates = [note.date_start, note.date_end].filter((d) => d !== "");
+  const dates = [note.date_start, note.date_end]
+    .filter((d) => d !== "")
+    .map(showDate);
   return dates.length > 0 ? `${note.name} (${dates.join("-")})` : note.name;
 }
 
@@ -112,7 +105,10 @@ export function targetChoices(
   return options.map((note) => {
     const label = targetLabel(note);
     return {
-      label: (counts.get(label) ?? 0) > 1 ? `${label} [${note.type}]` : label,
+      label:
+        (counts.get(label) ?? 0) > 1
+          ? `${label} [${messages().type[note.type]}]`
+          : label,
       note,
     };
   });
@@ -197,12 +193,12 @@ export function choiceProblem(
     (n) => TARGET_TYPES.includes(n.type) && targetLabel(n) === label,
   );
   if (match?.guid === guid) {
-    return "A note cannot relate to itself";
+    return messages().relation.self;
   }
   if (match && outgoing.some((r) => r.target_guid === match.guid)) {
-    return `"${label}" is already related`;
+    return messages().relation.already(label);
   }
-  return "Choose a person, an event or a period from the list";
+  return messages().relation.choose;
 }
 
 export function addNotice(
@@ -211,7 +207,7 @@ export function addNotice(
 ): string | null {
   const added = relations.find((r) => r.target_guid === target);
   return added && !added.important
-    ? `Added, but not as important: the card already has ${String(MAX_IMPORTANT)} of this type.`
+    ? messages().relation.notImportant(MAX_IMPORTANT)
     : null;
 }
 

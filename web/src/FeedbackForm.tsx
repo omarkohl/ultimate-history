@@ -6,6 +6,7 @@ import { fieldLabel } from "./lib/editor";
 import { partsOf, readContact, reasonOf, saveContact } from "./lib/feedback";
 import { titleOf } from "./lib/text";
 import { PrivacyDialog, type Operator } from "./Privacy";
+import { messages } from "./lib/messages";
 
 const MAX_TEXT = 2000;
 const MAX_CONTACT = 200;
@@ -19,6 +20,7 @@ interface Props {
 }
 
 export function FeedbackForm({ about, initialPart, privacy, onClose }: Props) {
+  const m = messages().feedback;
   const [text, setText] = useState("");
   const [part, setPart] = useState(about === null ? null : initialPart);
   const [contact, setContact] = useState(() =>
@@ -48,12 +50,12 @@ export function FeedbackForm({ about, initialPart, privacy, onClose }: Props) {
 
   return (
     <>
-      <Dialog title="Send feedback" onClose={onClose}>
+      <Dialog title={m.title} onClose={onClose}>
         {state === "sent" ? (
           <>
-            <p role="status">Thank you! An editor will read your message.</p>
+            <p role="status">{m.thanks}</p>
             <button type="button" onClick={onClose}>
-              Close
+              {messages().close}
             </button>
           </>
         ) : (
@@ -68,14 +70,14 @@ export function FeedbackForm({ about, initialPart, privacy, onClose }: Props) {
           >
             {about !== null && (
               <label>
-                About
+                {m.about}
                 <select
                   value={part ?? ""}
                   onChange={(e) => {
                     setPart(e.target.value === "" ? null : e.target.value);
                   }}
                 >
-                  <option value="">The whole note</option>
+                  <option value="">{m.whole}</option>
                   {partsOf(about.type).map((p) => (
                     <option key={p} value={p}>
                       {fieldLabel(p, about.type)}
@@ -85,14 +87,7 @@ export function FeedbackForm({ about, initialPart, privacy, onClose }: Props) {
               </label>
             )}
             <label>
-              {about === null ? (
-                "Your message"
-              ) : (
-                <>
-                  What is wrong or missing in “{titleOf(about)}”? A source
-                  helps.
-                </>
-              )}
+              {about === null ? m.message : m.wrong(titleOf(about))}
               <textarea
                 rows={6}
                 maxLength={MAX_TEXT}
@@ -103,11 +98,11 @@ export function FeedbackForm({ about, initialPart, privacy, onClose }: Props) {
               />
             </label>
             <label>
-              How can we reach you? (optional)
+              {m.contact}
               <input
                 type="text"
                 autoComplete="email"
-                placeholder="E-mail address or GitHub name"
+                placeholder={m.contactHint}
                 maxLength={MAX_CONTACT}
                 value={contact}
                 onChange={(e) => {
@@ -117,8 +112,7 @@ export function FeedbackForm({ about, initialPart, privacy, onClose }: Props) {
             </label>
             <p>
               <small>
-                Only the editors see this. Your browser keeps the contact for
-                your next message.{" "}
+                {m.only}{" "}
                 <button
                   type="button"
                   className="link"
@@ -126,17 +120,17 @@ export function FeedbackForm({ about, initialPart, privacy, onClose }: Props) {
                     setReading(true);
                   }}
                 >
-                  Privacy
+                  {messages().privacy}
                 </button>
               </small>
             </p>
             <Errors messages={errors} />
             <div className="dialog-actions">
               <button type="submit" aria-disabled={state === "sending"}>
-                Send
+                {m.send}
               </button>
               <button type="button" onClick={onClose}>
-                Cancel
+                {messages().cancel}
               </button>
             </div>
           </form>

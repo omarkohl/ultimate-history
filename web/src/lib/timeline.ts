@@ -11,6 +11,8 @@ import {
 } from "./axis";
 import { isCard } from "./filter";
 import type { NamedPeriod } from "./periods";
+import { dateRange, showDate } from "./dates";
+import { messages } from "./messages";
 
 const ROW_GAP_PX = 6;
 /** Before this year, Period tags say only "Prehistory". */
@@ -138,9 +140,10 @@ function cardsByNote(
 
 function datesOf(n: Note): string {
   if (n.date_start === "") {
-    return `${n.type === "person" ? "died" : "until"} ${n.date_end}`;
+    const { died, until } = messages().time;
+    return (n.type === "person" ? died : until)(showDate(n.date_end));
   }
-  return n.date_end === "" ? n.date_start : `${n.date_start}–${n.date_end}`;
+  return dateRange(n);
 }
 
 export function buildTimeline(notes: Note[], relations: Relation[]): Timeline {

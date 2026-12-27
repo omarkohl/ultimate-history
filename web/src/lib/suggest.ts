@@ -1,4 +1,5 @@
-import { NOTE_TYPES, TYPE_LABELS, type NoteFilter } from "./filter";
+import { NOTE_TYPES, type NoteFilter } from "./filter";
+import { messages } from "./messages";
 import { findPeriods, periodLabel, type NamedPeriod } from "./periods";
 import { categoryOf, findTags, type TagGroup } from "./tags";
 import { parsePeriod } from "./years";
@@ -23,10 +24,10 @@ export function suggest(
   if (query === "") {
     return [];
   }
+  const m = messages();
   const types = NOTE_TYPES.filter(
     (t) =>
-      !filter.types.includes(t) &&
-      TYPE_LABELS[t].toLowerCase().startsWith(query),
+      !filter.types.includes(t) && m.types[t].toLowerCase().startsWith(query),
   );
   const period = parsePeriod(query);
   const sameTime =
@@ -34,8 +35,8 @@ export function suggest(
   return [
     ...types.map((type) => ({
       id: type,
-      group: "Type",
-      label: TYPE_LABELS[type],
+      group: m.filter.type,
+      label: m.types[type],
       count: null,
       apply: (f: NoteFilter) => ({
         ...f,
@@ -48,7 +49,7 @@ export function suggest(
       : [
           {
             id: "years",
-            group: "Time",
+            group: m.filter.time,
             label: periodLabel(period),
             count: null,
             apply: (f: NoteFilter) => ({ ...f, text: "", period }),
@@ -58,7 +59,7 @@ export function suggest(
       .filter((p) => p.name !== filter.period?.name)
       .map((p) => ({
         id: `period ${p.name}`,
-        group: "Time",
+        group: m.filter.time,
         label: periodLabel(p),
         count: null,
         apply: (f: NoteFilter) => ({ ...f, text: "", period: p }),

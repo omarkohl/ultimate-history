@@ -7,6 +7,7 @@ import type { Note } from "./lib/api";
 import { fieldLabel, fieldProblem, fieldValue, shorten } from "./lib/editor";
 import type { ApplyOutcome } from "./lib/store";
 import { plainText } from "./lib/text";
+import { messages } from "./lib/messages";
 
 interface Props {
   note: Note;
@@ -23,6 +24,7 @@ interface Props {
 }
 
 export function Field({ note, field, onSave, onLost, onComment }: Props) {
+  const m = messages();
   const [draft, setDraft] = useState<{ value: string; opened: string } | null>(
     null,
   );
@@ -63,11 +65,11 @@ export function Field({ note, field, onSave, onLost, onComment }: Props) {
       close();
       return;
     }
-    const messages = outcome.errors.map((e) => e.message);
+    const reasons = outcome.errors.map((e) => e.message);
     if (box.current === null) {
-      onLost(`${label} was not saved: ${messages.join("; ")}`);
+      onLost(m.notSaved(label, reasons.join("; ")));
     } else {
-      setErrors(messages);
+      setErrors(reasons);
     }
   };
   useClickOutside(box, draft !== null, () => void save());
@@ -89,10 +91,10 @@ export function Field({ note, field, onSave, onLost, onComment }: Props) {
         />
         <p className="field-actions touch-only">
           <button type="button" className="primary" onClick={() => void save()}>
-            Save
+            {m.save}
           </button>
           <button type="button" onClick={close}>
-            Cancel
+            {m.cancel}
           </button>
         </p>
       </div>
@@ -115,7 +117,7 @@ export function Field({ note, field, onSave, onLost, onComment }: Props) {
         }}
       >
         {value === "" ? (
-          <span className="hint">(empty)</span>
+          <span className="hint">{m.empty}</span>
         ) : field === "picture_alt" ? (
           value
         ) : (
@@ -126,8 +128,8 @@ export function Field({ note, field, onSave, onLost, onComment }: Props) {
           type="button"
           className="edit-button"
           data-field={field}
-          aria-label={`Edit ${label}: ${shorten(plainText(value), 40)}`}
-          title={`Edit ${label}`}
+          aria-label={`${m.editField(label)}: ${shorten(plainText(value), 40)}`}
+          title={m.editField(label)}
           onClick={open}
         >
           ✎
