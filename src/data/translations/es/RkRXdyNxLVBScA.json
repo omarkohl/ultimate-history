@@ -1,3 +1,15 @@
 {
-  "guid": "P/%;bDR7iv"
+  "guid": "P/%;bDR7iv",
+  "name": "Pompeyo",
+  "known_for": "general romano, llamado «el Grande», que perdió la lucha por el poder frente a Julio César",
+  "picture_alt": "Cabeza de mármol de Pompeyo, de rostro ancho y con un mechón levantado sobre la frente",
+  "notes": "Limpió de piratas el Mediterráneo en 67 a. C. y reorganizó el Oriente romano, incluidas Siria y Judea. Fue asesinado al desembarcar en Egipto, un día antes de cumplir 58 años.",
+  "relations": {
+    "ZTdKI3oxOT5xZg": "aliado y suegro que más tarde lo derrotó en la guerra civil",
+    "aWVXXURjQGh-LQ": "guerra de esclavos cuyo final se atribuyó, para enfado de Craso",
+    "bSFeeD1OeDFNSA": "asesinato que ocurrió en su teatro, cerca de su propia estatua",
+    "cEdld1ZVK3hUJg": "llevó a la pérdida del Templo en el que él había entrado como conquistador en 63 a. C.",
+    "d0J0QV1bOmE1Vg": "estadista al que ayudó a volver del exilio y que se unió a su bando en la guerra civil",
+    "dkpObjgjZEZZYA": "guerra en la que encabezó el bando del Senado y fue derrotado en Farsalia"
+  }
 }

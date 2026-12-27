@@ -1,3 +1,16 @@
 {
-  "guid": "B)Z4s>rlWQ"
+  "guid": "B)Z4s>rlWQ",
+  "name": "Jesus von Nazaret",
+  "known_for": "jüdischer Prediger aus Galiläa, dessen Anhänger das Christentum begründeten und ihn für den Sohn Gottes halten",
+  "picture_alt": "Ikone des bärtigen Jesus mit Heiligenschein, der mit einer Hand segnet und in der anderen ein Buch hält",
+  "notes": "Fast alle Historiker sind sich einig, dass er lebte und in Jerusalem unter dem römischen Statthalter Pontius Pilatus gekreuzigt wurde. Geburt: meist zwischen 6 und 4 v. Chr. datiert; die Zählung der Jahre „vor Christus“ beruht auf einem Fehler von einigen Jahren. Tod: 30 oder 33. „Christus“ ist das griechische Wort für Messias, „der Gesalbte“.",
+  "relations": {
+    "SUkmJkNld3JmPA": "Kaiser, der seine Anhänger drei Jahrhunderte später zu einer begünstigten Religionsgemeinschaft machte",
+    "UXJfUiZdUVFMPA": "Katastrophe, für die seine Anhänger in Rom bestraft wurden",
+    "ZCloTVlpaTI9eQ": "Mittelpunkt des Glaubens, dessen Anhänger er verfolgte",
+    "ZFVacDlMTyRhaA": "Kaiser, unter dessen Herrschaft er predigte und gekreuzigt wurde",
+    "c0VSWGFPZDt-cg": "Kaiser zur Zeit seiner Geburt, dessen Volkszählung das Lukasevangelium erwähnt",
+    "d3NaeUIhRHBtPA": "Konzil, das den Glauben festlegte, dass er eines Wesens mit Gott dem Vater ist",
+    "ektoeD0zZFhjXQ": "Mittelpunkt seiner Gnadenlehre"
+  }
 }

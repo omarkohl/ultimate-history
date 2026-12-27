@@ -1,3 +1,19 @@
 {
-  "guid": "iHRZ>dy*%H"
+  "guid": "iHRZ>dy*%H",
+  "name": "Deutsch-Französischer Krieg",
+  "summary": "Krieg zwischen Frankreich und Preußen, der zur deutschen Einigung führte",
+  "picture_alt": "Gemälde von Napoleon III. und Bismarck, die nach der Schlacht bei Sedan nebeneinandersitzen",
+  "notes": "Beendete das französische Kaiserreich und ermöglichte die Ausrufung des Deutschen Kaiserreichs.",
+  "relations": {
+    "SDRRWkQmMFY-eA": "der Sturz des Zweiten Kaiserreichs führte zu einem weiteren republikanischen Versuch in Frankreich",
+    "YlpnWEh1cCRWdA": "sein Ausgang brachte unmittelbar das Deutsche Kaiserreich hervor",
+    "ZGdpeUorQ2Q-eg": "Belagerung und Niederlage von Paris trugen zum Ausbruch der Kommune bei",
+    "ZUx1MS5oTEVIZA": "nutzte den Krieg, um die deutschen Staaten zu sammeln und die Einigung zu vollenden",
+    "aytUfW9HfTBIPA": "erster Krieg in Bismarcks Einigungsstrategie, die der Krieg gegen Frankreich vollendete",
+    "bUZDVH19ay41bQ": "französisches Regime, das der Krieg beendete",
+    "cC5pTD0jNlJoLw": "französischer Kaiser, geboren als Louis-Napoléon Bonaparte, der in dem Konflikt besiegt und abgesetzt wurde",
+    "eDIwfj5rUX1keA": "preußischer König, der infolge des Krieges deutscher Kaiser wurde",
+    "eixlNCRWRzpGVw": "führte die deutschen Truppen zum Sieg über Frankreich",
+    "eko0JXwxS1JONA": "früherer Krieg, nach dem der Konflikt mit Frankreich die Einigung abschloss"
+  }
 }

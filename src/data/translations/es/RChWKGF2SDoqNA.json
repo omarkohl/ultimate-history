@@ -1,3 +1,13 @@
 {
-  "guid": "ig,:hZJ-&q"
+  "guid": "ig,:hZJ-&q",
+  "name": "Toussaint Louverture",
+  "known_for": "líder de la Revolución haitiana, nacido en la esclavitud, que llegó a ser gobernador de Saint-Domingue",
+  "picture_alt": "Pintura de Louverture con uniforme azul, charreteras doradas y un gran sombrero con plumas",
+  "notes": "Era un hombre libre años antes del levantamiento. Los franceses lo detuvieron en 1802, y murió preso en el Fort de Joux, en el Jura. Su fecha exacta de nacimiento no es segura. Francés: [tusɛ̃ luvɛʁtyʁ]",
+  "relations": {
+    "UEpFUSMlLEJsVQ": "líder de esclavos de la Antigüedad con quien se le comparó como el «Espartaco negro»",
+    "byk0cn4lbW5LQg": "revolución que llevó de la esclavitud al autogobierno, pero cuya victoria final no vio",
+    "d3U4STx3Q2YkWA": "revolución de cuyo lado luchó como general después de que aboliera la esclavitud en 1794",
+    "enAhWWYkb2xRaQ": "gobernante que lo hizo detener y deportar a Francia"
+  }
 }

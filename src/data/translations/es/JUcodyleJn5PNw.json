@@ -1,3 +1,12 @@
 {
-  "guid": "QTvfwS=}YF"
+  "guid": "QTvfwS=}YF",
+  "name": "Wolfgang Amadeus Mozart",
+  "known_for": "compositor austriaco y niño prodigio que dominó todas las formas musicales de su época",
+  "notes": "Nacido en Salzburgo, Mozart compuso más de 600 obras, entre ellas sinfonías, óperas (Las bodas de Fígaro, Don Giovanni, La flauta mágica), conciertos y música de cámara. Su nombre completo de bautismo era Joannes Chrysostomus Wolfgangus Theophilus Mozart. Murió a los 35 años en circunstancias misteriosas. Alemán: [ˈvɔlfɡaŋ amaˈdeːʊs ˈmoːtsaʁt]",
+  "relations": {
+    "S2hzN1IpLzxOJA": "emperatriz para la que tocó a los seis años",
+    "UHUxS2psQzhUPA": "amigo íntimo con quien compartía una admiración mutua; cada uno influyó en las composiciones del otro",
+    "ZjVzNG1laTp4eQ": "figura central cuyas óperas, sinfonías y conciertos encarnan los ideales clásicos de equilibrio y expresión",
+    "Zls1X2RBa1NwQA": "compositor cuyas fugas descubrió en la década de 1780 y a cuyo hijo menor había conocido de niño en Londres"
+  }
 }

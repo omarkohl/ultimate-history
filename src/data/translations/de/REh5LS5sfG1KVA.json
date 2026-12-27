@@ -1,3 +1,12 @@
 {
-  "guid": "n@dKcRl0+D"
+  "guid": "n@dKcRl0+D",
+  "name": "José de San Martín",
+  "known_for": "südamerikanischer Revolutionsführer; befreite Argentinien, Chile und Peru von der spanischen Herrschaft",
+  "picture_alt": "Porträt José de San Martíns, der die argentinische Flagge hält",
+  "notes": "Führte die Andenarmee über das Gebirge, um Chile zu befreien (1817–1818). Rief 1821 die Unabhängigkeit Perus aus und wurde „Protektor von Peru“. Nach der rätselhaften Konferenz von Guayaquil mit Bolívar (1822) zog er sich aus der Öffentlichkeit zurück und ging schließlich ins selbst gewählte Exil nach Europa, wo er starb.",
+  "relations": {
+    "US5GeTVnJlMyWQ": "Feldzug, in dem San Martín in Peru landete und dessen Unabhängigkeit erklärte, bevor er Bolívar das Kommando überließ",
+    "Zmt-YlJ-S0Mhbg": "Bolívars General, der die von San Martín begonnenen Befreiungsfeldzüge vollendete",
+    "by9vVDdqbjJ3Vw": "ebenfalls Befreier, mit dem San Martín in Guayaquil zusammentraf, um die Unabhängigkeit Südamerikas abzustimmen"
+  }
 }

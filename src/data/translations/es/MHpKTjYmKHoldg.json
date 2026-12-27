@@ -1,3 +1,20 @@
 {
-  "guid": "M>{Z-,fc>S"
+  "guid": "M>{Z-,fc>S",
+  "name": "Tratado de Versalles",
+  "summary": "tratado de paz que puso fin a la Primera Guerra Mundial e impuso a Alemania duras condiciones: culpa de la guerra, reparaciones, pérdidas territoriales y restricciones militares",
+  "picture_alt": "Pintura de la firma en el Salón de los Espejos de Versalles",
+  "notes": "Firmado el 28 de junio de 1919 en el Salón de los Espejos del palacio de Versalles, exactamente cinco años después del asesinato de Francisco Fernando. Condiciones principales: el artículo 231 (la «cláusula de culpabilidad de la guerra») hizo a Alemania única responsable de la guerra; Alemania perdió el 13 % de su territorio y el 10 % de su población (Alsacia-Lorena para Francia, Prusia Occidental y Posen para Polonia, y todas las colonias); se desmilitarizó Renania; el ejército alemán se limitó a 100 000 hombres sin servicio militar obligatorio, tanques ni fuerza aérea; la marina, a 15 000 hombres sin submarinos; las reparaciones se fijaron en 1921 en 132 000 millones de marcos oro (6600 millones de libras, equivalentes a unos 284 000 millones de libras en 2021); se prohibió la unión con Austria (Anschluss); se creó la Sociedad de Naciones. Los alemanes vieron el tratado como un «Diktat» (paz impuesta) y una humillación nacional. Su dureza y el hecho de que no se aplicara de forma coherente contribuyeron al ascenso de Hitler y a la Segunda Guerra Mundial. Se atribuye a Foch la frase: «Esto no es una paz. Es un armisticio de veinte años»; la Primera Guerra Mundial terminó en 1918 y la Segunda empezó en 1939.",
+  "relations": {
+    "ODw8S3hQJHh5cw": "gran artífice que insistió en la culpa alemana de la guerra, en cuantiosas reparaciones y en la devolución de Alsacia-Lorena",
+    "QklhUS8uay48MA": "no logró asegurar una paz duradera",
+    "QnFLYUg4fSlwRg": "puso fin formalmente a la guerra con Alemania con duras condiciones que marcaron la Europa de entreguerras y contribuyeron a la inestabilidad futura",
+    "RShgSmdBWTgqRQ": "prohibió la unión que Alemania llevó a cabo en 1938",
+    "S2l0UGNLJE5RQw": "conferencia de la que salió el tratado",
+    "TitYWWRXeytdQg": "presidente de EE. UU. que defendió la Sociedad de Naciones, aunque el Senado estadounidense se negó a ratificar el tratado",
+    "ZFkyKmxAaTNLTA": "tratado cuya impopularidad en Alemania aprovechó Hitler para su ascenso",
+    "cU1KOj5sbSgkMQ": "tratado cuyas fronteras occidentales confirmó Alemania voluntariamente seis años después",
+    "d2w-OW96XWdCRQ": "negociador británico que buscó un punto medio entre el idealismo de Wilson y la severidad de Clemenceau",
+    "dj4yMVl5LTRhaQ": "tratado que contenía el Pacto; la Sociedad comenzó su labor cuando el tratado entró en vigor",
+    "ejpEalt7MUs7dw": "tratado que lastró a la joven democracia alemana, cuyos políticos tuvieron que firmarlo"
+  }
 }

@@ -1,3 +1,13 @@
 {
-  "guid": "I$mrC@kQ0F"
+  "guid": "I$mrC@kQ0F",
+  "name": "Alphonse de Lamartine",
+  "known_for": "poeta romántico y estadista francés; figura destacada de la Revolución de 1848; jefe del Gobierno provisional; defendió la bandera tricolor",
+  "notes": "Se consagró como gran poeta romántico con <i>Méditations poétiques</i> (1820). Encabezó los esfuerzos que llevaron a la abolición de la esclavitud y de la pena de muerte por delitos políticos, y al sufragio universal masculino. Es célebre su defensa de la bandera tricolor frente a los partidarios de la bandera roja. Obtuvo menos de 19 000 votos en las elecciones presidenciales de 1848. Francés: [alfɔ̃s də lamaʁtin]",
+  "relations": {
+    "R30zJUw5PXdGNg": "miembro socialista del Gobierno provisional que defendió los derechos de los trabajadores y los programas estatales de empleo",
+    "RHR5WnE1VTlScQ": "ola de agitación revolucionaria en la que Lamartine fue una figura destacada en Francia",
+    "SDRRWkQmMFY-eA": "régimen en el que Lamartine fue jefe del Gobierno provisional y ministro de Asuntos Exteriores",
+    "cC5pTD0jNlJoLw": "Luis Napoleón Bonaparte, que derrotó a Lamartine en las elecciones presidenciales de 1848",
+    "dGhLNjNbWlcuVA": "también miembro del Gobierno provisional y republicano radical, que compitió con Lamartine por la influencia"
+  }
 }

@@ -1,3 +1,15 @@
 {
-  "guid": "Kg,<`+0t^_"
+  "guid": "Kg,<`+0t^_",
+  "name": "Philippe Pétain",
+  "known_for": "mariscal francés y héroe de Verdún en la Primera Guerra Mundial que más tarde dirigió la Francia de Vichy y colaboró con la Alemania nazi",
+  "notes": "Nació el 24 de abril de 1856 en Cauchy-à-la-Tour. Se hizo famoso como comandante de las fuerzas francesas en la batalla de Verdún (1916), una de las más largas y sangrientas de la historia. La consigna «Ils ne passeront pas» («No pasarán») se le atribuye a menudo, pero es de su sucesor en Verdún, Robert Nivelle. Ayudó a mantener la moral del ejército francés durante los motines de 1917. Nombrado mariscal de Francia en 1918 y celebrado como héroe nacional. Su carrera posterior fue desastrosa: a los 84 años pasó a dirigir el régimen de Vichy (1940-1944), que colaboró con la Alemania nazi. Tras la Segunda Guerra Mundial fue juzgado por traición y condenado a muerte, pena que De Gaulle conmutó por cadena perpetua por su edad y su servicio en la Primera Guerra Mundial. Murió preso en la isla de Yeu el 23 de julio de 1951. Su legado sigue siendo muy controvertido en Francia. Francés: [filip petɛ̃]",
+  "relations": {
+    "Q098LzBpLihQeg": "derrota que lo llevó al poder como el hombre que puso fin a los combates",
+    "QklhUS8uay48MA": "guerra en la que dirigió el régimen de Vichy, por lo que fue condenado por traición",
+    "QnFLYUg4fSlwRg": "defendió Verdún en 1916 y se convirtió en héroe nacional francés; más tarde fue comandante en jefe y sofocó los motines de 1917 con reformas",
+    "UExfSj4kVWBfdQ": "antiguo subordinado que se opuso a su régimen desde Londres y más tarde conmutó su pena de muerte por cadena perpetua",
+    "WzBnIX4oPkNDPQ": "colega francés que llegó a ser comandante supremo aliado mientras Pétain mandaba las fuerzas francesas",
+    "YThIM1Zte2J0ZA": "comandante británico con el que Pétain coordinó las operaciones en el frente occidental",
+    "b0xUZFElJEEqKw": "organizó la defensa francesa desde febrero de 1916 y mantuvo la moral y el abastecimiento, lo que lo convirtió en héroe nacional"
+  }
 }

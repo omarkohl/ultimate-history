@@ -1,3 +1,11 @@
 {
-  "guid": "PH_zXHJ2o."
+  "guid": "PH_zXHJ2o.",
+  "name": "Edad del Bronce (Oriente Próximo)",
+  "summary": "época en la que los pueblos de Oriente Próximo fabricaron herramientas y armas de bronce; en Mesopotamia y Egipto empezaron a usarse los primeros sistemas de escritura",
+  "picture_alt": "Estandarte de Ur, un mosaico sumerio con carros y soldados",
+  "notes": "Otras regiones tienen otras fechas.",
+  "relations": {
+    "QihfeWQuamhPbA": "fue anterior, cuando comenzaron la agricultura y los poblados",
+    "YmVDIWZpVzhBTw": "vino después, cuando muchos de sus Estados se habían derrumbado"
+  }
 }

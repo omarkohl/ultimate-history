@@ -1,3 +1,16 @@
 {
-  "guid": "NJqV%fv0XO"
+  "guid": "NJqV%fv0XO",
+  "name": "Kardinal Richelieu",
+  "known_for": "französischer Kardinal und leitender Minister Ludwigs XIII., der die königliche Macht zentralisierte und Frankreich durch den Dreißigjährigen Krieg lenkte",
+  "picture_alt": "Kardinal Richelieu im Profil mit roter Kappe und roter Robe mit weißem Kragen",
+  "notes": "Gründete 1635 die Académie française. Französisch: [ʁiʃəljø]",
+  "relations": {
+    "R01jLkZGJT13Iw": "Edikt, dessen religiösen Teil er beibehielt, dessen militärischen Teil er aber 1629 aufhob",
+    "RSNnLWNXXzVgVA": "französischer König, dessen Absolutismus auf der von Richelieu zentralisierten Königsmacht aufbaute",
+    "T2ZFaiRyaittOw": "finanzierte Schwedens Eintritt in den Dreißigjährigen Krieg, um die Habsburger ohne den Einsatz französischer Truppen zu schwächen",
+    "Y3p1bVdmUkZoLw": "König, dessen Vertrauen die Grundlage seiner Macht war",
+    "aHRbMExtWmxXSA": "Gefolgsmann, den er als seinen Nachfolger aufbaute",
+    "bD1AWyMhLW87JA": "lenkte 1635 Frankreichs Eintritt in den Krieg, um die Habsburger zu schwächen",
+    "bz1QajNgWXdPaw": "Frieden, dessen erste Verhandlungen Richelieu 1636 blockierte, weil er alle seine Verbündeten einbeziehen wollte; er wurde nach seinem Tod geschlossen"
+  }
 }

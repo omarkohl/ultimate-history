@@ -1,3 +1,13 @@
 {
-  "guid": "e6@)C@rEIf"
+  "guid": "e6@)C@rEIf",
+  "name": "Entlassung Bismarcks",
+  "summary": "Kaiser Wilhelm II. zwang Reichskanzler Bismarck zum Rücktritt; das beendete dessen Bündnissystem und leitete die Weltpolitik ein",
+  "picture_alt": "Karikatur „Der Lotse geht von Bord“: Bismarck verlässt ein Schiff, während Wilhelm II. vom Deck aus zusieht",
+  "notes": "Am 18. März 1890 zwang Wilhelm II. Bismarck nach Konflikten über Innen- und Außenpolitik zum Rücktritt. Bismarck hatte den Frieden in Europa durch ein kompliziertes Bündnissystem bewahrt, zu dem auch der geheime Rückversicherungsvertrag mit Russland gehörte. Wilhelms Regierung ließ den Vertrag auslaufen und trieb Russland damit Frankreich in die Arme. Die neue „Weltpolitik“ sollte Deutschland durch koloniale Expansion und Flottenbau zur Weltmacht machen; das führte zu Konflikten mit Großbritannien und trug zu dem Bündnissystem bei, das in den Ersten Weltkrieg mündete.",
+  "relations": {
+    "QnFLYUg4fSlwRg": "beendete das Bündnissystem, das den Frieden in Europa bewahrt hatte; der Rückversicherungsvertrag mit Russland lief aus, was zu den Spannungen zwischen den Bündnissen beitrug, die in den Krieg führten",
+    "ZXZ9QXRpQGF1Uw": "Admiral, dessen aggressiver Flottenbau nach der Entlassung Bismarcks vorsichtige Kontinentalpolitik ablöste",
+    "bVNSaHRZXUdHZA": "Kaiser, der Bismarck entließ und von vorsichtiger Bündnisdiplomatie zu aggressiver Weltpolitik überging",
+    "cShYN2daXUMoJg": "beendete zwei Jahrzehnte zuvor Bismarcks Bündnissystem und ermöglichte die starren Bündnisblöcke, durch die sich die Julikrise zum Weltkrieg ausweitete"
+  }
 }

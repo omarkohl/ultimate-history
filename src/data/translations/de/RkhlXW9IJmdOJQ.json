@@ -1,3 +1,11 @@
 {
-  "guid": "IQdk@y&>X5"
+  "guid": "IQdk@y&>X5",
+  "name": "Jean-Paul Marat",
+  "known_for": "radikaler Journalist und Politiker; Herausgeber von L’Ami du peuple; von Charlotte Corday ermordet",
+  "notes": "Litt an einer schmerzhaften Hautkrankheit, die ihn zwang, in einem Heilbad sitzend zu arbeiten. Am 13. Juli 1793 von Charlotte Corday in seiner Badewanne ermordet. Sein Tod wurde durch Davids Gemälde „Der Tod des Marat“ unsterblich. Französisch: [ʒɑ̃ pɔl maʁa]",
+  "relations": {
+    "MCpueW81PWIxQA": "ebenfalls Revolutionsführer in der frühen radikalen Phase",
+    "Nz10JjBxXS9GTA": "ebenfalls radikaler Jakobiner",
+    "d3U4STx3Q2YkWA": "radikale Stimme, die zur Säuberung von Konterrevolutionären aufrief"
+  }
 }

@@ -1,3 +1,12 @@
 {
-  "guid": "in.uX/u4}O"
+  "guid": "in.uX/u4}O",
+  "name": "Schlacht von Gallipoli",
+  "summary": "gescheiterter Versuch der Alliierten, durch die Dardanellen vorzustoßen und Konstantinopel einzunehmen; osmanischer Sieg, mit dem Mustafa Kemals Aufstieg begann",
+  "picture_alt": "Gemälde von Booten und Soldaten bei der Landung am Strand der Anzac-Bucht",
+  "notes": "Der Feldzug begann am 19. Februar 1915 mit einem Seeangriff und am 25. April 1915 mit Landungen. Die Alliierten (vor allem Großbritannien, Frankreich, Australien und Neuseeland) wollten das Osmanische Reich aus dem Krieg drängen und einen Nachschubweg nach Russland öffnen. Der Feldzug war eine Katastrophe: Die alliierten Truppen saßen an den Stränden vor entschlossenen osmanischen Verteidigern fest. Mustafa Kemal (später Atatürk) wurde zum Helden; er half, die Landungen in der Anzac-Bucht abzuwehren, und befehligte später an entscheidenden Stellen. Die Verluste der Alliierten überstiegen 250.000, die osmanischen waren ähnlich hoch. Am 9. Januar 1916 war die Räumung abgeschlossen, ironischerweise der erfolgreichste Teil des Unternehmens. Der 25. April wird in Australien und Neuseeland als Anzac Day begangen.",
+  "relations": {
+    "QCRVYXlMJmR9eA": "osmanischer Offizier, der durch seine Verteidigung der Anzac-Bucht zum Helden wurde; damit begann sein Aufstieg",
+    "QnFLYUg4fSlwRg": "gescheiterter Versuch der Alliierten, einen südlichen Weg nach Russland zu öffnen und das Osmanische Reich aus dem Krieg zu drängen; endete nach verlustreichem Stillstand mit der Räumung",
+    "a25fbE4ubV1-Sg": "von Churchill vorangetriebener Feldzug, der ihn sein Amt in der Admiralität kostete"
+  }
 }

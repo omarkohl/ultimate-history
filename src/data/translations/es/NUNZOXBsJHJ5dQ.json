@@ -1,3 +1,14 @@
 {
-  "guid": "gPBWy[>Lkn"
+  "guid": "gPBWy[>Lkn",
+  "name": "Entente anglo-rusa",
+  "summary": "acuerdo entre Gran Bretaña y Rusia que resolvió disputas coloniales y completó la Triple Entente con Francia",
+  "notes": "Firmada el 31 de agosto de 1907. Resolvió viejas rivalidades coloniales sobre Persia (dividida en esferas de influencia), Afganistán (reconocido como esfera británica) y el Tíbet (ambos respetarían la soberanía china). Junto con la alianza franco-rusa (1894) y la Entente Cordiale (1904), completó la Triple Entente, que alineó a Gran Bretaña, Francia y Rusia frente a la Triple Alianza de Alemania, Austria-Hungría e Italia. El acuerdo reflejaba la preocupación común por el poder alemán.",
+  "relations": {
+    "KkRhK31oPX5NSQ": "completó el alineamiento de la Triple Entente, iniciado con la Entente Cordiale entre Gran Bretaña y Francia",
+    "QnFLYUg4fSlwRg": "el alineamiento de la Triple Entente que completó ayudó a determinar la estructura de alianzas cuando estalló la guerra en 1914",
+    "SV5RIUQhNzdLSg": "firmada por Rusia durante su reinado; completó, junto con Francia y Gran Bretaña, el cerco diplomático de Alemania",
+    "dTZ4TX5KQHApNA": "alianza anterior que precedió y facilitó la entente, con la que se completó la Triple Entente",
+    "dV44cyRVJExRfQ": "rey británico durante cuyo reinado se firmó el acuerdo, que culminó sus esfuerzos diplomáticos por acercar Gran Bretaña a Francia y Rusia",
+    "fUFePlg8fUhyTw": "crisis con Alemania que puede verse como una de las razones del acuerdo"
+  }
 }

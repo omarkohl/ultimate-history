@@ -1,3 +1,15 @@
 {
-  "guid": "nCWol#mtd]"
+  "guid": "nCWol#mtd]",
+  "name": "Louis Blanc",
+  "known_for": "político socialista, periodista e historiador francés. Pidió la creación de cooperativas para garantizar el empleo a los pobres de las ciudades.&nbsp;Tras la Revolución de 1848 fue miembro del Gobierno provisional.",
+  "notes": "Defendió asociaciones obreras con financiación pública como alternativa al capitalismo.",
+  "relations": {
+    "QzZgZ201dz88Lw": "colega político y rival en el Gobierno provisional francés de 1848",
+    "RHR5WnE1VTlScQ": "levantamiento en el que Blanc ejerció por poco tiempo autoridad de gobierno y promovió los talleres sociales",
+    "Rm5YPXB4MypiLg": "contemporáneo que criticó y debatió las ideas socialistas reformistas de Blanc",
+    "SDRRWkQmMFY-eA": "época política en la que la influencia de Blanc subió y cayó entre luchas de facciones",
+    "ZGdpeUorQ2Q-eg": "levantamiento cuyos comuneros compartían las ideas de Blanc sobre una república social",
+    "d3U4STx3Q2YkWA": "revolución que Blanc interpretó y sobre la que escribió desde la óptica de la justicia social",
+    "dGhLNjNbWlcuVA": "también republicano radical, que colaboró con Blanc en las reformas de principios de 1848"
+  }
 }

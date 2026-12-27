@@ -1,3 +1,21 @@
 {
-  "guid": "p&{=SVBWAX"
+  "guid": "p&{=SVBWAX",
+  "name": "Revolución de Octubre",
+  "summary": "toma del poder por los bolcheviques en Rusia, que estableció el primer Estado comunista del mundo bajo Lenin",
+  "picture_alt": "Fotografía de soldados y civiles ante el Palacio de Invierno tras su captura",
+  "notes": "Tuvo lugar el 25 y 26 de octubre de 1917 (7 y 8 de noviembre del nuevo calendario) en Petrogrado. Lenin y los bolcheviques se preparaban desde septiembre, cuando obtuvieron la mayoría en el Sóviet de Petrogrado (Trotski pasó a presidirlo). El Comité Militar Revolucionario organizó la toma de los puntos clave. Guardias Rojos y soldados y marineros revolucionarios ocuparon edificios gubernamentales, la central de telégrafos, puentes y estaciones en un golpe casi incruento. Aquella noche fue asaltado el Palacio de Invierno y se detuvo a los ministros del Gobierno Provisional (Kérenski escapó). El poder pasó a los sóviets, con Lenin como presidente del nuevo Gobierno. La revolución condujo a la guerra civil rusa (1917-1922), a la creación de la Unión Soviética, a la salida de la Primera Guerra Mundial mediante el Tratado de Brest-Litovsk y a décadas de régimen comunista.",
+  "relations": {
+    "KTl0OCRefSFQMQ": "derrocó su Gobierno Provisional cuando su decisión de continuar en la Primera Guerra Mundial resultó fatalmente impopular",
+    "MXpMd1t9fWYpNQ": "presidente del Sóviet de Petrogrado que planeó y ejecutó la toma del poder",
+    "QnFLYUg4fSlwRg": "sacó a Rusia de la guerra mediante el Tratado de Brest-Litovsk, lo que permitió a Alemania trasladar fuerzas al oeste para la ofensiva de primavera",
+    "TT03aS85W3k1Tw": "líder de la toma del poder por los bolcheviques en Petrogrado",
+    "UUVGald9P2Y0PA": "revolución entre cuyos participantes estuvo el futuro dictador Stalin",
+    "XVg-XXpCPSUrUw": "la necesidad bolchevique de consolidar el poder y acabar la guerra llevó a Lenin a aceptar las duras condiciones alemanas y ceder vastos territorios",
+    "ZCZGfDVkcWBrcg": "condujo cinco años después a la creación de una unión de repúblicas soviéticas",
+    "a2R5fF0_MnBAKg": "revolución a cuyos líderes supervivientes Stalin hizo ejecutar veinte años después",
+    "aUYmRnFoXjBBQA": "los bolcheviques aplicaron las lecciones de 1905 sobre el poder de los sóviets y la insurrección armada",
+    "cXE0JDNWKHlEVA": "aprovechó la inestabilidad y la dualidad de poderes creadas por la Revolución de Febrero para tomar el control ocho meses después",
+    "eF17eE1iPl54ZQ": "ejecución con la que terminó el control bolchevique, cada vez más severo, sobre la familia imperial",
+    "ez5VQF1DJitAaA": "desencadenó la lucha entre las fuerzas rojas bolcheviques y las fuerzas blancas antibolcheviques, apoyadas por la intervención extranjera"
+  }
 }

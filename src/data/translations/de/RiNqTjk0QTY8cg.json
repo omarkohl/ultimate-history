@@ -1,3 +1,14 @@
 {
-  "guid": "A6lvlcTtO$"
+  "guid": "A6lvlcTtO$",
+  "name": "Theodosius I.",
+  "known_for": "letzter Kaiser, der beide Hälften des Römischen Reiches beherrschte und das nizänische Christentum zur Staatsreligion machte",
+  "picture_alt": "Marmorkopf eines jungen Kaisers mit kurzem Haar und Stirnband, als Theodosius gedeutet",
+  "notes": "In Spanien geboren. Nach einem Massaker in Thessaloniki im Jahr 390 ließ Bischof Ambrosius von Mailand den Kaiser öffentlich Buße tun.",
+  "relations": {
+    "SUkmJkNld3JmPA": "früherer Kaiser, dessen Förderung des Christentums er vollendete",
+    "TUd1Nz45YzRAWA": "Ende der westlichen Hälfte, die nach seinem Tod nie wieder mit dem Osten vereint wurde",
+    "d3NaeUIhRHBtPA": "Konzil, dessen Bekenntnis er zum offiziellen Glauben des Reiches machte",
+    "dUR4PHhYb2xMWw": "Katastrophe fünfzehn Jahre nach seinem Tod durch die Goten, mit denen er Frieden geschlossen hatte",
+    "ektoeD0zZFhjXQ": "Kirchenvater, der ihn als Vorbild eines christlichen Kaisers pries"
+  }
 }

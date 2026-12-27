@@ -1,3 +1,14 @@
 {
-  "guid": "JUizokqL/"
+  "guid": "JUizokqL/",
+  "name": "Terrorherrschaft",
+  "summary": "Zeit der Massenhinrichtungen (1793–1794) unter Führung des Wohlfahrtsausschusses; etwa 17.000 Menschen wurden offiziell hingerichtet",
+  "picture_alt": "Gemälde der Hinrichtung Marie-Antoinettes durch die Guillotine im Oktober 1793",
+  "relations": {
+    "MCpueW81PWIxQA": "früher Befürworter, der sich später gegen den Terror stellte und als Gemäßigter hingerichtet wurde",
+    "Nz10JjBxXS9GTA": "beherrschendes Mitglied des Wohlfahrtsausschusses, der den Terror anführte",
+    "T2wrK2MhdXY_Og": "Königin, die während des Terrors verurteilt und hingerichtet wurde",
+    "bFdiQ01qJktFQg": "Umsturz, der den Terror beendete",
+    "d3U4STx3Q2YkWA": "Revolution, deren radikalste Phase der Terror war",
+    "dzZ1cX1xJWV3UQ": "König, der Monate vor dem offiziellen Beginn des Terrors hingerichtet wurde"
+  }
 }

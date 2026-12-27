@@ -1,3 +1,15 @@
 {
-  "guid": "O<wD:dM,}a"
+  "guid": "O<wD:dM,}a",
+  "name": "Spanischer Erbfolgekrieg",
+  "summary": "europäischer Krieg um die Frage, ob ein französischer Prinz den Thron und das Reich Spaniens erben durfte",
+  "picture_alt": "Gemälde: Ludwig XIV. stellt seinen Enkel Philipp als König von Spanien vor",
+  "notes": "Der letzte spanische Habsburger war 1700 kinderlos gestorben. Der französische Prinz blieb König von Spanien, aber die Kronen Frankreichs und Spaniens mussten getrennt bleiben. Großbritannien erhielt im Frieden von Utrecht (1713) Gibraltar.",
+  "relations": {
+    "RSNnLWNXXzVgVA": "König, dessen Enkel die spanische Krone erhielt und der Frankreich im Krieg beinahe ruinierte",
+    "Rn1CKm8pOXN4JQ": "König im Exil, dessen Sohn Ludwig XIV. als König von England anerkannte, was zum Kriegseintritt Englands beitrug",
+    "S2hzN1IpLzxOJA": "Krieg, in dem ihr Vater um die spanische Krone kämpfte; bei ihr wurde das Fehlen eines männlichen Erben erneut zum Problem",
+    "ZCpnck04TW9OSQ": "gleichzeitiger Krieg im Norden und Osten Europas",
+    "aU84RmsuLi1pMg": "Organisator des Bündnisses gegen Frankreich, der vor Beginn der Hauptkämpfe starb",
+    "cVRjVGZheV0hMQ": "späterer Krieg, mit dem Großbritannien seinen Aufstieg über Frankreich vollendete"
+  }
 }

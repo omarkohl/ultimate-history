@@ -1,3 +1,14 @@
 {
-  "guid": "B}NSLl+B#k"
+  "guid": "B}NSLl+B#k",
+  "name": "Georges Danton",
+  "known_for": "französischer Revolutionsführer; erster Vorsitzender des Wohlfahrtsausschusses; während der Terrorherrschaft hingerichtet",
+  "notes": "Bekannt für seine Redekunst und seine wuchtige Erscheinung. Berühmtes Zitat: „Kühnheit, noch einmal Kühnheit, immer Kühnheit!“ Zunächst mit Robespierre verbündet, trat er später für ein Ende des Terrors ein und wurde am 5. April 1794 wegen seiner „Mäßigung“ hingerichtet. Französisch: [ʒɔʁʒ dɑ̃tɔ̃]",
+  "relations": {
+    "Nz10JjBxXS9GTA": "früher Verbündeter, der sich gegen Danton wandte und ihn 1794 verhaften und hinrichten ließ",
+    "QCEmKGJ1KU0pQA": "Zeit, die er erst unterstützte und dann beenden wollte, weshalb er als Gemäßigter hingerichtet wurde",
+    "RkhlXW9IJmdOJQ": "ebenfalls Revolutionsführer in der frühen radikalen Phase",
+    "bFdiQ01qJktFQg": "Umsturz weniger als vier Monate nach seiner Hinrichtung, die den Widerstand gegen Robespierre gestärkt hatte",
+    "d3U4STx3Q2YkWA": "Revolution, in deren erster republikanischer Regierung er 1792 als Justizminister eine führende Rolle spielte",
+    "dzZ1cX1xJWV3UQ": "König, für dessen Hinrichtung Danton im Januar 1793 stimmte"
+  }
 }

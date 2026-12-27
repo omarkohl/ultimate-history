@@ -1,3 +1,13 @@
 {
-  "guid": "+|&DnZ#&Z"
+  "guid": "+|&DnZ#&Z",
+  "name": "Segunda crisis marroquí",
+  "summary": "crisis desatada cuando Alemania envió el cañonero Panther a Agadir; se resolvió con Marruecos para Francia y territorios del Congo para Alemania",
+  "picture_alt": "Fotografía del cañonero alemán Panther",
+  "notes": "En abril de 1911 Francia envió tropas a Marruecos, en violación del acuerdo de Algeciras de 1906. Alemania respondió con el envío del cañonero SMS Panther a Agadir el 1 de julio de 1911, en teoría para proteger intereses alemanes. La crisis despertó temores de guerra; Gran Bretaña se preparó para un posible conflicto. El convenio del 4 de noviembre de 1911 resolvió la crisis: Francia obtuvo un protectorado sobre Marruecos y Alemania recibió territorios en el Congo francés. La crisis endureció aún más el sistema de alianzas y aumentó la sensación de que una guerra europea general era inevitable.",
+  "relations": {
+    "KkRhK31oPX5NSQ": "acuerdo anglo-francés que salió reforzado porque Gran Bretaña apoyó a Francia en la crisis",
+    "QnFLYUg4fSlwRg": "guerra que llegó tres años después, cuando la crisis ya había aumentado el distanciamiento entre Gran Bretaña y Alemania",
+    "d2w-OW96XWdCRQ": "ministro de Hacienda británico cuyo discurso de Mansion House advirtió a Alemania durante la crisis",
+    "fUFePlg8fUhyTw": "crisis anterior que humilló a Alemania e hizo que Guillermo II se decidiera a no volver a ceder"
+  }
 }

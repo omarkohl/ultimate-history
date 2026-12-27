@@ -1,3 +1,13 @@
 {
-  "guid": "zFSD?(}<T}"
+  "guid": "zFSD?(}<T}",
+  "name": "Antoninus Pius",
+  "known_for": "römischer Kaiser (138–161); Adoptivvater Mark Aurels; einer der fünf guten Kaiser",
+  "notes": "Seine Herrschaft war bemerkenswert friedlich: Als Kaiser verließ er Italien nie und zog nicht selbst in den Krieg. Den Beinamen „Pius“ erhielt er wegen seiner Ergebenheit gegenüber seinem Adoptivvater Hadrian. Er bestand darauf, Mark Aurel und Lucius Verus zu adoptieren, als Bedingung seiner eigenen Adoption durch Hadrian.",
+  "relations": {
+    "K11MclVtIypsQw": "adoptierte ihn auf Hadrians Drängen als Erben und bereitete ihn auf das Kaiseramt vor",
+    "MSQwOTJyKThBMg": "seine friedliche 23-jährige Herrschaft verkörperte die Stabilität der Epoche; als Kaiser verließ er Italien nie",
+    "Si8_ekBrX1JtVw": "Vorgänger, der ihn adoptierte und für den er beim Senat die Verehrung als Gott durchsetzte",
+    "ZGlrPCVLfTI4UQ": "Tochter, die seinen Nachfolger Mark Aurel heiratete und Kaiserin wurde",
+    "ZVM-RChFJSMkSA": "Adoptivsohn, der ihm 161 gemeinsam mit Mark Aurel als Mitkaiser nachfolgte"
+  }
 }

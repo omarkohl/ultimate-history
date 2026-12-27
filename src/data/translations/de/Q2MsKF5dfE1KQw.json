@@ -1,3 +1,14 @@
 {
-  "guid": "n=(L`Cen9G"
+  "guid": "n=(L`Cen9G",
+  "name": "Stuart-Restauration",
+  "summary": "Rückkehr der Monarchie in England, Schottland und Irland nach elf Jahren ohne König",
+  "picture_alt": "Gemälde Karls II. im Krönungsornat mit Krone, Reichsapfel und Zepter",
+  "notes": "General George Monck war von Schottland nach London marschiert und hatte Neuwahlen ermöglicht. Die von den Puritanern geschlossenen Theater öffneten wieder, und Frauen traten auf der englischen Bühne als Berufsschauspielerinnen auf.",
+  "relations": {
+    "SVVUTW9iST5ESQ": "zweiter Königswechsel innerhalb von 30 Jahren, der den Konflikt zugunsten des Parlaments entschied",
+    "Z0VfRkhqJUouQg": "König, der aus dem Exil zurückkehrte und an seinem dreißigsten Geburtstag in London einzog",
+    "bXZmTHNnUmItSg": "Herrscher, dessen Tod 1658 eine Lücke hinterließ, die niemand füllen konnte",
+    "cVZpbTZbTFowbA": "Tat, deren überlebende Richter nun bestraft wurden",
+    "ckQzTCRhLn5nUw": "Krieg, dessen Ergebnis teilweise rückgängig gemacht wurde"
+  }
 }

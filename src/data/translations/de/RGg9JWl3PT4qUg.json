@@ -1,3 +1,16 @@
 {
-  "guid": "c&$m^ot&0"
+  "guid": "c&$m^ot&0",
+  "name": "Europäisches Konzert",
+  "summary": "diplomatisches System des Machtgleichgewichts der europäischen Großmächte, nach den Napoleonischen Kriegen eingerichtet, um Stabilität zu wahren und große Konflikte zu verhindern",
+  "picture_alt": "Karte der Staaten Europas 1815 nach dem Wiener Kongress",
+  "notes": "System regelmäßiger Konferenzen der fünf Großmächte (Großbritannien, Russland, Österreich, Preußen, Frankreich), um das Machtgleichgewicht zu wahren und revolutionäre Bewegungen zu unterdrücken. Infrage gestellt durch die Revolutionen von 1830 und vor allem 1848, die nationale und liberale Ideen gegen die konservative Ordnung verbanden.",
+  "relations": {
+    "RHR5WnE1VTlScQ": "stellten das System des Europäischen Konzerts infrage und beendeten seine ursprüngliche Form",
+    "T1RmRnJVXj93Vg": "das Europäische Konzert sollte die Wiederholung solcher Konflikte verhindern",
+    "TUE2NHQuWHwvWA": "Kongress, der die Tradition der Gleichgewichtsdiplomatie fortsetzte",
+    "TmEhO216Z1d8Lg": "russischer Kaiser und eine der führenden Persönlichkeiten, die das System trugen",
+    "ZEVRejNlODx-TQ": "begründete das System des Europäischen Konzerts",
+    "ckElXXw-UGJEZw": "britischer Außenminister, der maßgeblich zur Entstehung des Europäischen Konzerts beitrug",
+    "dFIxXzRZPnF6cg": "österreichischer Staatskanzler, der den Wiener Kongress leitete und das Europäische Konzert maßgeblich gestaltete"
+  }
 }

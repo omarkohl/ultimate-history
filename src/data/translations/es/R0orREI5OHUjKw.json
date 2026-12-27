@@ -1,3 +1,16 @@
 {
-  "guid": "va`>RW9ceB"
+  "guid": "va`>RW9ceB",
+  "name": "Charles Darwin",
+  "known_for": "teoría de la evolución por selección natural; autor de <em>El origen de las especies</em> (1859)",
+  "picture_alt": "Fotografía de estudio de tres cuartos que muestra la característica frente amplia de Darwin, cejas pobladas sobre ojos hundidos, nariz chata y boca con gesto decidido. Es calvo en la coronilla, con pelo oscuro y largas patillas, pero sin barba ni bigote. Lleva una chaqueta oscura de solapas muy anchas y pantalones de cuadros claros. La camisa tiene cuello alto de pajarita, y el corbatín va metido en el chaleco, claro y de cuadros finos.",
+  "notes": "Darwin estudió primero Medicina y luego Teología; estuvo a punto de abandonar la ciencia hasta que el viaje del <em>Beagle</em> le cambió la vida. Retrasó décadas la publicación de su teoría por temor a la polémica.",
+  "relations": {
+    "SkNgNmFfMC9SXw": "expedición en la que Darwin reunió observaciones fundamentales para su teoría de la evolución",
+    "TGxlaVc3OS9YVQ": "firme defensor de la teoría de Darwin que divulgó y promovió la ciencia de la evolución",
+    "YjxmMD1TQFBAcA": "su mejor amigo, a quien Darwin confió su teoría quince años antes de publicarla; intercambiaron 1400 cartas",
+    "a0Zac1NCfTlVMQ": "naturalista cuya formulación independiente de la selección natural empujó a Darwin a publicar",
+    "ayN2O3otI0BMIQ": "fósil que respaldó la teoría de Darwin",
+    "bUE_OX41Z15gag": "hito científico que dio a conocer al mundo la selección natural",
+    "cTFOI1Q0UyFRVg": "geólogo cuyos principios del uniformismo influyeron en las ideas de Darwin sobre el cambio gradual"
+  }
 }

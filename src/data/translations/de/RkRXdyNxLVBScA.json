@@ -1,3 +1,15 @@
 {
-  "guid": "P,iw1i-dNP"
+  "guid": "P,iw1i-dNP",
+  "name": "Pompeius",
+  "known_for": "römischer Feldherr, genannt „der Große“, der den Machtkampf gegen Julius Caesar verlor",
+  "picture_alt": "Marmorkopf des Pompeius mit breitem Gesicht und einer aufstehenden Haarlocke über der Stirn",
+  "notes": "Er befreite 67 v. Chr. das Mittelmeer von Piraten und ordnete den römischen Osten neu, einschließlich Syrien und Judäa. Bei seiner Landung in Ägypten wurde er einen Tag vor seinem 58. Geburtstag ermordet.",
+  "relations": {
+    "ZTdKI3oxOT5xZg": "Verbündeter und Schwiegervater, der ihn später im Bürgerkrieg besiegte",
+    "aWVXXURjQGh-LQ": "Sklavenkrieg, dessen Beendigung er zum Ärger des Crassus für sich beanspruchte",
+    "bSFeeD1OeDFNSA": "Mord, der in seinem Theater geschah, nahe seiner eigenen Statue",
+    "cEdld1ZVK3hUJg": "führte zum Verlust des Tempels, den er 63 v. Chr. als Eroberer betreten hatte",
+    "d0J0QV1bOmE1Vg": "Staatsmann, dessen Rückkehr aus dem Exil er unterstützte und der sich im Bürgerkrieg auf seine Seite stellte",
+    "dkpObjgjZEZZYA": "Krieg, in dem er die Seite des Senats führte und bei Pharsalos besiegt wurde"
+  }
 }

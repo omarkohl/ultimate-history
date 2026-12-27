@@ -1,3 +1,13 @@
 {
-  "guid": "fP(bUAO}@t"
+  "guid": "fP(bUAO}@t",
+  "name": "Neville Chamberlain",
+  "known_for": "primer ministro británico conocido por la política de apaciguamiento hacia Hitler",
+  "picture_alt": "Fotografía en blanco y negro de Chamberlain con traje oscuro, cuello de pajarita y bigote",
+  "notes": "A su regreso de Múnich habló de «paz para nuestro tiempo». Era hijo del político Joseph Chamberlain y medio hermano de Austen Chamberlain, que había negociado los Tratados de Locarno.",
+  "relations": {
+    "QklhUS8uay48MA": "guerra que demostró el fracaso de su política y llevó a su dimisión en mayo de 1940",
+    "ZFkyKmxAaTNLTA": "dictador cuyas exigencias intentó satisfacer con concesiones",
+    "a25fbE4ubV1-Sg": "sucesor, que había sido el crítico más duro de los Acuerdos de Múnich",
+    "eW9MX0gkb210Uw": "acuerdo que lo hizo popular por poco tiempo y que después se convirtió en el símbolo del apaciguamiento fallido"
+  }
 }

@@ -1,3 +1,16 @@
 {
-  "guid": "pmx/[Xe%8K"
+  "guid": "pmx/[Xe%8K",
+  "name": "Ofensiva de primavera alemana (Kaiserschlacht)",
+  "summary": "Última gran ofensiva de Alemania en la Primera Guerra Mundial en el frente occidental; éxitos iniciales, pero su fracaso final condujo al armisticio",
+  "picture_alt": "Mapa de los avances alemanes en el frente occidental en 1918",
+  "notes": "Serie de ataques alemanes del 21 de marzo al 18 de julio de 1918. Con Rusia fuera de la guerra (Tratado de Brest-Litovsk) y la llegada de las tropas estadounidenses, Ludendorff lanzó un último intento de vencer antes de que la fuerza de Estados Unidos fuera decisiva. Con las nuevas tácticas de tropas de asalto, los alemanes lograron sus mayores avances territoriales desde 1914, de unos 65 kilómetros en algunos puntos. París fue bombardeada con artillería de largo alcance. Pero Alemania carecía de reservas para aprovechar las rupturas, y cada ofensiva debilitaba a su agotado ejército. La crisis llevó al nombramiento de Foch como comandante supremo aliado. En julio la ofensiva había fracasado con un coste enorme, y con la Ofensiva de los Cien Días comenzó el avance aliado hacia la victoria. El 29 de septiembre de 1918 Ludendorff exigió un armisticio.",
+  "relations": {
+    "I3NUckJ6KEpbVw": "como jefe nominal del Estado Mayor, prestó su prestigio a la última apuesta de Ludendorff por ganar la guerra antes de que la fuerza estadounidense fuera decisiva",
+    "QnFLYUg4fSlwRg": "última gran ofensiva de Alemania, con tropas liberadas del frente oriental; acabó fracasando y condujo a la Ofensiva de los Cien Días aliada y a la derrota alemana",
+    "UFtiOShGKkQqRQ": "cerebro de la ofensiva, que empleó novedosas tácticas de tropas de asalto",
+    "WD05SXdjPFczag": "su fracaso agotó las reservas alemanas e hizo inevitable la derrota, lo que llevó a Ludendorff a exigir un armisticio el 29 de septiembre de 1918",
+    "WzBnIX4oPkNDPQ": "comandante supremo aliado nombrado durante la crisis para coordinar la respuesta aliada",
+    "XVg-XXpCPSUrUw": "tratado que liberó divisiones alemanas del frente oriental para la ofensiva",
+    "bVNSaHRZXUdHZA": "emperador cuyo régimen dependía del éxito de la ofensiva; su fracaso selló la derrota de Alemania y llevó a su abdicación"
+  }
 }

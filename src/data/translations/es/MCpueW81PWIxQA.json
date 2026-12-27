@@ -1,3 +1,14 @@
 {
-  "guid": "lMbB%IrK59"
+  "guid": "lMbB%IrK59",
+  "name": "Georges Danton",
+  "known_for": "líder revolucionario francés; primer presidente del Comité de Salvación Pública; ejecutado durante el Terror",
+  "notes": "Conocido por su poderosa oratoria y su imponente presencia física. Cita célebre: «¡Audacia, más audacia, siempre audacia!». Aliado al principio de Robespierre, más tarde defendió poner fin al Terror y fue ejecutado por su «moderación» el 5 de abril de 1794. Francés: [ʒɔʁʒ dɑ̃tɔ̃]",
+  "relations": {
+    "Nz10JjBxXS9GTA": "aliado de los primeros tiempos que se volvió contra Danton y lo hizo detener y ejecutar en 1794",
+    "QCEmKGJ1KU0pQA": "período que primero apoyó y luego quiso terminar, por lo que fue ejecutado como moderado",
+    "RkhlXW9IJmdOJQ": "también líder revolucionario en la primera fase radical",
+    "bFdiQ01qJktFQg": "golpe menos de cuatro meses después de su ejecución, que había reforzado la oposición a Robespierre",
+    "d3U4STx3Q2YkWA": "revolución en cuyo primer Gobierno republicano fue una figura destacada, como ministro de Justicia en 1792",
+    "dzZ1cX1xJWV3UQ": "rey por cuya ejecución votó Danton en enero de 1793"
+  }
 }

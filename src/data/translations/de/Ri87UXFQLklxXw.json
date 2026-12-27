@@ -1,3 +1,16 @@
 {
-  "guid": "nfn_*19?V:"
+  "guid": "nfn_*19?V:",
+  "name": "Friedrich der Große",
+  "known_for": "König von Preußen, der seinen Staat zur Großmacht machte und als aufgeklärter Absolutist regierte",
+  "picture_alt": "Gemälde Friedrichs in blauem Rock mit Ordensstern, einen Kommandostab und eine Karte in den Händen",
+  "notes": "Er nannte sich den ersten Diener des Staates, spielte Flöte und komponierte für sie, und baute Schloss Sanssouci in Potsdam. Als Kronprinz versuchte er, vor seinem strengen Vater zu fliehen, der dafür seinen Freund Katte hinrichten ließ.",
+  "relations": {
+    "S2hzN1IpLzxOJA": "Gegnerin, die er in den ersten Monaten ihrer Herrschaft angriff und der er Schlesien nahm",
+    "SEFRL11QX2kwJA": "Kaiserin, die 1762 aus dem Krieg gegen ihn ausschied und mit der er 1772 polnisches Gebiet aufteilte",
+    "ZTZYQSlmbD40UA": "Philosoph, mit dem er jahrzehntelang Briefe wechselte und der von 1750 bis 1753 an seinem Hof lebte",
+    "Zls1X2RBa1NwQA": "Komponist, der ihn 1747 besuchte und ihm ein Werk widmete",
+    "cCplLy1FeTBbeA": "Bewegung, deren Ideen er mit religiöser Toleranz und der weitgehenden Abschaffung der Folter unterstützte",
+    "cVRjVGZheV0hMQ": "Krieg, den er mit dem Einmarsch in Sachsen begann und nur knapp überstand",
+    "enAhWWYkb2xRaQ": "späterer Eroberer, der 1806 nach der Niederlage Preußens sein Grab in Potsdam besuchte"
+  }
 }

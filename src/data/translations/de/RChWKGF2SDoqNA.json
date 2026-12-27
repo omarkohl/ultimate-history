@@ -1,3 +1,13 @@
 {
-  "guid": "KNE}$t~i]B"
+  "guid": "KNE}$t~i]B",
+  "name": "Toussaint Louverture",
+  "known_for": "Anführer der Haitianischen Revolution, der als Sklave geboren wurde und Gouverneur von Saint-Domingue wurde",
+  "picture_alt": "Gemälde Louvertures in blauer Uniform mit goldenen Epauletten und einem großen Federhut",
+  "notes": "Er war schon Jahre vor dem Aufstand ein freier Mann. Die Franzosen verhafteten ihn 1802, und er starb in Haft im Fort de Joux im Jura. Sein genaues Geburtsdatum ist nicht gesichert. Französisch: [tusɛ̃ luvɛʁtyʁ]",
+  "relations": {
+    "UEpFUSMlLEJsVQ": "antiker Sklavenführer, mit dem er als „Schwarzer Spartacus“ verglichen wurde",
+    "byk0cn4lbW5LQg": "Revolution, die er von der Sklaverei zur Selbstverwaltung führte, deren endgültigen Sieg er aber nicht erlebte",
+    "d3U4STx3Q2YkWA": "Revolution, auf deren Seite er als General kämpfte, nachdem sie 1794 die Sklaverei abgeschafft hatte",
+    "enAhWWYkb2xRaQ": "Herrscher, der ihn verhaften und nach Frankreich deportieren ließ"
+  }
 }

@@ -1,3 +1,13 @@
 {
-  "guid": "wpj2UgsnkM"
+  "guid": "wpj2UgsnkM",
+  "name": "Edikt von Nantes",
+  "summary": "königlicher Erlass, der den Protestanten Frankreichs begrenzte Religionsfreiheit und gleiche bürgerliche Rechte gewährte",
+  "picture_alt": "Das handgeschriebene Edikt mit seinem Siegel",
+  "notes": "Die französischen Protestanten heißen Hugenotten. Das Edikt gab ihnen auch befestigte Städte zu ihrer Sicherheit. Als Tag nennen die Quellen den 13. oder den 30. April.",
+  "relations": {
+    "RFZqPFp1YjI6Kw": "Minister, der den Protestanten nach der Belagerung von La Rochelle die militärischen Rechte nahm, ihnen aber die Religionsfreiheit ließ",
+    "RSNnLWNXXzVgVA": "König, der es erst einschränkte und dann aufhob",
+    "TVpDfF5uMUJWcA": "Entscheidung von 1685, die es beendete",
+    "ZF9aYSgvYlNkYA": "König, der es erließ, selbst ein ehemaliger Protestant"
+  }
 }

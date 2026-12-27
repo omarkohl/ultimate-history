@@ -1,3 +1,21 @@
 {
-  "guid": "BNI.k){pfV"
+  "guid": "BNI.k){pfV",
+  "name": "Luis XIV",
+  "known_for": "rey francés, el «Rey Sol», que encarnó la monarquía absoluta e hizo de Francia la potencia dominante de Europa",
+  "picture_alt": "Luis XIV con vestiduras de coronación, larga peluca oscura y corbata de encaje",
+  "notes": "Reinó de 1643 a 1715, el reinado verificado más largo de un monarca soberano. Francés: [lwi katɔʁz]",
+  "relations": {
+    "R01jLkZGJT13Iw": "edicto de su abuelo que él anuló",
+    "RCljdShTcWEtbw": "batalla para la que Luis se negó a ayudar a su rival Habsburgo contra los otomanos",
+    "RFZqPFp1YjI6Kw": "heredó el fuerte Estado centralizado que Richelieu había construido para su padre",
+    "RHVmY3hdIXwlOw": "la última y más costosa de sus guerras, librada por los derechos de su nieto",
+    "Rn1CKm8pOXN4JQ": "primo al que acogió en el exilio y apoyó con tropas para Irlanda",
+    "TVpDfF5uMUJWcA": "puso fin a la tolerancia de los protestantes para imponer una sola religión en su reino",
+    "Y3p1bVdmUkZoLw": "padre a quien sucedió en el trono a los cuatro años",
+    "Z0VfRkhqJUouQg": "primo al que pagó en secreto por su apoyo contra los neerlandeses",
+    "ZF9aYSgvYlNkYA": "abuelo y fundador de la línea borbónica, a cuyo edicto de tolerancia puso fin",
+    "aHRbMExtWmxXSA": "primer ministro de su juventud, tras cuya muerte gobernó sin primer ministro",
+    "aU84RmsuLi1pMg": "principal enemigo, que dirigió la resistencia neerlandesa a la invasión de 1672 y formó coaliciones contra él",
+    "cEl8MG44VTVDNA": "rey polaco que abandonó la alianza con Francia y ayudó a los Habsburgo en Viena"
+  }
 }

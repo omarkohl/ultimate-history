@@ -1,3 +1,16 @@
 {
-  "guid": "CB`G:n?SwG"
+  "guid": "CB`G:n?SwG",
+  "name": "Concierto europeo",
+  "summary": "sistema diplomático de equilibrio de poder entre las grandes potencias europeas, establecido tras las guerras napoleónicas para mantener la estabilidad y evitar grandes conflictos",
+  "picture_alt": "Mapa de los Estados de Europa en 1815, tras el Congreso de Viena",
+  "notes": "Sistema de conferencias periódicas entre cinco grandes potencias (Gran Bretaña, Rusia, Austria, Prusia y Francia) para mantener el equilibrio de poder y reprimir los movimientos revolucionarios. Desafiado por las revoluciones de 1830 y, sobre todo, de 1848, que unieron ideas nacionalistas y liberales contra el orden conservador.",
+  "relations": {
+    "RHR5WnE1VTlScQ": "desafiaron el sistema del Concierto y marcaron el fin de su forma original",
+    "T1RmRnJVXj93Vg": "el Concierto se creó para evitar que se repitieran conflictos así",
+    "TUE2NHQuWHwvWA": "congreso que continuó la tradición de la diplomacia del equilibrio de poder",
+    "TmEhO216Z1d8Lg": "emperador ruso y una de las principales personalidades que sostuvieron el sistema",
+    "ZEVRejNlODx-TQ": "estableció el sistema del Concierto europeo",
+    "ckElXXw-UGJEZw": "ministro de Asuntos Exteriores británico que fue decisivo para establecer el Concierto",
+    "dFIxXzRZPnF6cg": "canciller austriaco que presidió el Congreso de Viena y fue uno de los principales artífices del sistema del Concierto"
+  }
 }

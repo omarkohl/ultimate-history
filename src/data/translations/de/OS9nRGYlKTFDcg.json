@@ -1,3 +1,15 @@
 {
-  "guid": "CHts%HcKuU"
+  "guid": "CHts%HcKuU",
+  "name": "Philippe Pétain",
+  "known_for": "französischer Marschall und Held von Verdun im Ersten Weltkrieg, der später das Vichy-Regime führte und mit dem nationalsozialistischen Deutschland kollaborierte",
+  "notes": "Geboren am 24. April 1856 in Cauchy-à-la-Tour. Wurde als Befehlshaber der französischen Truppen in der Schlacht um Verdun (1916) bekannt, einer der längsten und blutigsten Schlachten der Geschichte. Die Parole „Ils ne passeront pas“ („Sie werden nicht durchkommen“) wird oft ihm zugeschrieben, stammt aber von seinem Nachfolger in Verdun, Robert Nivelle. Half während der Meutereien von 1917, die Moral des französischen Heeres zu erhalten. 1918 zum Marschall von Frankreich ernannt und als Nationalheld gefeiert. Seine spätere Laufbahn war verhängnisvoll: Mit 84 Jahren wurde er Staatschef des Vichy-Regimes (1940–1944) und kollaborierte mit dem nationalsozialistischen Deutschland. Nach dem Zweiten Weltkrieg wegen Hochverrats zum Tode verurteilt; de Gaulle wandelte das Urteil wegen seines Alters und seiner Verdienste im Ersten Weltkrieg in lebenslange Haft um. Am 23. Juli 1951 in Haft auf der Île d’Yeu gestorben. Sein Erbe ist in Frankreich bis heute höchst umstritten. Französisch: [filip petɛ̃]",
+  "relations": {
+    "Q098LzBpLihQeg": "Niederlage, die ihn als denjenigen an die Macht brachte, der die Kämpfe beendete",
+    "QklhUS8uay48MA": "Krieg, in dem er das Vichy-Regime führte, wofür er wegen Hochverrats verurteilt wurde",
+    "QnFLYUg4fSlwRg": "verteidigte 1916 Verdun und wurde zum französischen Nationalhelden; später Oberbefehlshaber, der die Meutereien von 1917 mit Reformen eindämmte",
+    "UExfSj4kVWBfdQ": "früherer Untergebener, der sein Regime von London aus bekämpfte und später sein Todesurteil in lebenslange Haft umwandelte",
+    "WzBnIX4oPkNDPQ": "französischer Kollege, der Oberbefehlshaber der Alliierten wurde, während Pétain die französischen Truppen befehligte",
+    "YThIM1Zte2J0ZA": "britischer Befehlshaber, mit dem Pétain die Operationen an der Westfront abstimmte",
+    "b0xUZFElJEEqKw": "organisierte ab Februar 1916 die französische Verteidigung und erhielt Moral und Nachschub aufrecht, was ihn zum Nationalhelden machte"
+  }
 }

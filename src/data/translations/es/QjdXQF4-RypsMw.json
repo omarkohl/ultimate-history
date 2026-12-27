@@ -1,3 +1,14 @@
 {
-  "guid": "Hq4>f&(K[i"
+  "guid": "Hq4>f&(K[i",
+  "name": "Segunda guerra sino-japonesa",
+  "summary": "invasión japonesa de China, que se convirtió en la parte asiática de la Segunda Guerra Mundial",
+  "picture_alt": "Fotografía de soldados japoneses con máscaras antigás en las ruinas de Shanghái",
+  "notes": "Empezó con un enfrentamiento en el puente de Marco Polo, cerca de Pekín. En la masacre de Nankín, que comenzó en diciembre de 1937, las tropas japonesas asesinaron a un número muy elevado de civiles y prisioneros; las estimaciones van de decenas de miles a 300 000.",
+  "relations": {
+    "QklhUS8uay48MA": "se fundió con la guerra mundial tras el ataque a Pearl Harbor",
+    "ZUt3RFQwdyh1Lg": "emperador de Japón durante la guerra",
+    "akM5JE1tfEBoSg": "líder que dirigió la resistencia china desde la capital de guerra, Chongqing",
+    "azlIM2ZVJENPOw": "llevó al embargo petrolero estadounidense y, con ello, al ataque",
+    "cn4hNzRhRCxUeQ": "conquista anterior desde la que Japón continuó su expansión hacia China"
+  }
 }

@@ -1,3 +1,14 @@
 {
-  "guid": "gC/xi-c^H_"
+  "guid": "gC/xi-c^H_",
+  "name": "Restauración de los Estuardo",
+  "summary": "regreso de la monarquía a Inglaterra, Escocia e Irlanda tras once años sin rey",
+  "picture_alt": "Pintura de Carlos II con las vestiduras de la coronación, corona, orbe y cetro",
+  "notes": "El general George Monck había marchado de Escocia a Londres y había hecho posibles nuevas elecciones. Los teatros, cerrados por los puritanos, reabrieron, y las mujeres aparecieron en los escenarios ingleses como actrices profesionales.",
+  "relations": {
+    "SVVUTW9iST5ESQ": "segundo cambio de rey en 30 años, que decidió el conflicto a favor del Parlamento",
+    "Z0VfRkhqJUouQg": "rey que volvió del exilio y entró en Londres el día en que cumplía treinta años",
+    "bXZmTHNnUmItSg": "gobernante cuya muerte en 1658 dejó un vacío que nadie pudo llenar",
+    "cVZpbTZbTFowbA": "acto cuyos jueces supervivientes fueron ahora castigados",
+    "ckQzTCRhLn5nUw": "guerra cuyo resultado se revirtió en parte"
+  }
 }

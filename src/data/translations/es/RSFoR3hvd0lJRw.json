@@ -1,3 +1,11 @@
 {
-  "guid": "MDT4RBsNwk"
+  "guid": "MDT4RBsNwk",
+  "name": "Batalla de Sekigahara",
+  "summary": "batalla que decidió la lucha por el poder en Japón y abrió el camino a más de 250 años de paz bajo los sogunes",
+  "picture_alt": "Biombo japonés con muchas figuras pequeñas de soldados que combaten",
+  "notes": "El bando derrotado estaba dirigido por Ishida Mitsunari en nombre del joven heredero Toyotomi Hideyori. Varios de sus señores cambiaron de bando durante la batalla.",
+  "relations": {
+    "bWJkdF0qbE5YeQ": "derrocamiento de los sogunes, en el que tuvieron un papel destacado señores de Satsuma y Chōshū, dos dominios que aquí habían estado en el bando perdedor",
+    "bXkja1E3eFhlbg": "comandante que venció y fue sogún tres años después"
+  }
 }

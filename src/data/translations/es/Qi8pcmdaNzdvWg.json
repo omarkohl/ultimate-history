@@ -1,3 +1,14 @@
 {
-  "guid": "xsN+Yo=Wm#"
+  "guid": "xsN+Yo=Wm#",
+  "name": "Isambard Kingdom Brunel",
+  "known_for": "ingeniero civil y mecánico inglés.&nbsp;Una de las grandes figuras de la Revolución Industrial.&nbsp;Construyó astilleros, el Great Western Railway (GWR), una serie de barcos de vapor, entre ellos el primero diseñado expresamente para cruzar el Atlántico, y numerosos puentes y túneles importantes. Sus diseños revolucionaron el transporte público y la ingeniería moderna.",
+  "picture_alt": "Un hombre del siglo XIX con chaqueta, pantalones y chaleco, las manos en los bolsillos, un puro en la boca y un sombrero de copa muy alto, de pie ante gigantescas cadenas de hierro enrolladas en un tambor.",
+  "notes": "En 2002 Brunel quedó segundo en una encuesta pública de la BBC para elegir a los «100 Greatest Britons» (los 100 británicos más grandes).<br><br>A lo largo de su carrera Brunel logró muchos hitos de la ingeniería: ayudó a su padre a construir el primer túnel bajo un río navegable (el Támesis) y desarrolló el SS&nbsp;Great Britain, el primer barco de hierro transoceánico propulsado por hélice, que en su botadura en 1843 era el mayor jamás construido.",
+  "relations": {
+    "S2UtTE5EOFA5dQ": "amigo y rival profesional, también gran ingeniero de la época victoriana",
+    "SzkuM2JNWEtURw": "ingeniero pionero del ferrocarril cuyo trabajo, contemporáneo, corre paralelo a los logros de Brunel",
+    "bipUcUtFNTpWMA": "difusión del transporte ferroviario, cuyo potencial demostraron las grandes líneas de Brunel",
+    "d1hpWSh4dGNWVg": "transformación económica de la que los ferrocarriles y puentes de Brunel se convirtieron en símbolos",
+    "dkAybzhqd2QtIw": "padre y mentor en la ingeniería cuyas innovaciones marcaron la formación temprana de Brunel"
+  }
 }

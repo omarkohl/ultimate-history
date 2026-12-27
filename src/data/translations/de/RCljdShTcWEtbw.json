@@ -1,3 +1,11 @@
 {
-  "guid": "m>P0.&N^vi"
+  "guid": "m>P0.&N^vi",
+  "name": "Schlacht am Kahlenberg",
+  "summary": "ein Entsatzheer unter dem polnischen König Johann III. Sobieski durchbrach die osmanische Belagerung Wiens und beendete die osmanische Expansion nach Mitteleuropa",
+  "picture_alt": "Gemälde der Schlacht zwischen dem Entsatzheer und den Osmanen vor Wien",
+  "notes": "Die osmanische Belagerung begann im Juli 1683. Die Schlacht fand am 12. September 1683 statt.",
+  "relations": {
+    "RSNnLWNXXzVgVA": "französischer König, der es ablehnte, seinem Habsburger Rivalen gegen die Osmanen zu helfen",
+    "cEl8MG44VTVDNA": "Befehlshaber des Entsatzheeres, der einen gewaltigen Reiterangriff von den Hügeln herab führte"
+  }
 }

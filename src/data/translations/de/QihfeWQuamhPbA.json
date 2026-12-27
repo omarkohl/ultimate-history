@@ -1,3 +1,11 @@
 {
-  "guid": "DP!:cm`/P2"
+  "guid": "DP!:cm`/P2",
+  "name": "Jungsteinzeit",
+  "summary": "Neolithikum: Die Menschen gingen vom Jagen und Sammeln zum Ackerbau über, hielten Tiere und lebten in Siedlungen",
+  "picture_alt": "Fotografie rekonstruierter Lehmziegelhäuser in Aşıklı Höyük in der Türkei",
+  "notes": "Beginn und Ende unterscheiden sich stark je nach Region.",
+  "relations": {
+    "RnVIQyx0dyN-QA": "folgte im Nahen Osten später, mit einer Kupferzeit dazwischen",
+    "T1tJQD5sRXV2PA": "lag früher, als die Menschen als Jäger und Sammler lebten"
+  }
 }

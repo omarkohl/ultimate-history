@@ -1,3 +1,16 @@
 {
-  "guid": "Qv1F-xy6]O"
+  "guid": "Qv1F-xy6]O",
+  "name": "Maximilien Robespierre",
+  "known_for": "líder revolucionario francés; artífice del Reinado del Terror",
+  "notes": "Conocido como «el Incorruptible» por su vida austera. Abogado de formación, se opuso a la pena de muerte antes de la Revolución, pero luego fue su principal defensor. Detenido el 9 de termidor, fue guillotinado al día siguiente sin juicio, junto con 21 partidarios. Francés: [maksimiljɛ̃ ʁɔbɛspjɛʁ]",
+  "relations": {
+    "MCpueW81PWIxQA": "antiguo aliado cuya detención y ejecución apoyó en 1794",
+    "QCEmKGJ1KU0pQA": "período de ejecuciones masivas que dirigió como miembro dominante del Comité de Salvación Pública",
+    "RkhlXW9IJmdOJQ": "también jacobino radical, asesinado dos semanas antes de que Robespierre entrara en el Comité de Salvación Pública",
+    "T2wrK2MhdXY_Og": "reina que fue juzgada y ejecutada mientras él dirigía el Comité de Salvación Pública",
+    "Y1ZQR10-REhMRA": "filósofo al que admiraba más que a ningún otro",
+    "bFdiQ01qJktFQg": "golpe que lo derrocó el 27 de julio de 1794; fue guillotinado al día siguiente",
+    "d3U4STx3Q2YkWA": "encabezó la facción jacobina radical y dirigió el Reinado del Terror",
+    "dzZ1cX1xJWV3UQ": "rey depuesto cuya ejecución exigió en la Convención Nacional"
+  }
 }

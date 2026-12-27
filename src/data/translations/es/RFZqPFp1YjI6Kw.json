@@ -1,3 +1,16 @@
 {
-  "guid": "u>PF1/!$?!"
+  "guid": "u>PF1/!$?!",
+  "name": "Cardenal Richelieu",
+  "known_for": "cardenal francés y primer ministro de Luis XIII que centralizó el poder real y guio a Francia durante la guerra de los Treinta Años",
+  "picture_alt": "El cardenal Richelieu de perfil, con birrete rojo y vestiduras rojas de cuello blanco",
+  "notes": "Fundó la Académie française (Academia Francesa) en 1635. Francés: [ʁiʃəljø]",
+  "relations": {
+    "R01jLkZGJT13Iw": "edicto cuya parte religiosa mantuvo, pero cuya parte militar suprimió en 1629",
+    "RSNnLWNXXzVgVA": "rey francés cuyo absolutismo se apoyó en el poder real que Richelieu había centralizado",
+    "T2ZFaiRyaittOw": "financió la entrada de Suecia en la guerra de los Treinta Años para debilitar a los Habsburgo sin enviar tropas francesas",
+    "Y3p1bVdmUkZoLw": "rey cuya confianza era la base de su poder",
+    "aHRbMExtWmxXSA": "seguidor al que preparó como sucesor",
+    "bD1AWyMhLW87JA": "dirigió la entrada de Francia en la guerra en 1635 para debilitar a los Habsburgo",
+    "bz1QajNgWXdPaw": "paz cuyas primeras negociaciones bloqueó Richelieu en 1636, porque quería incluir a todos sus aliados; se firmó después de su muerte"
+  }
 }

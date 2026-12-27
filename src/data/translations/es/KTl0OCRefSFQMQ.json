@@ -1,3 +1,13 @@
 {
-  "guid": "PmPw+=Fn%="
+  "guid": "PmPw+=Fn%=",
+  "name": "Aleksandr Kérenski",
+  "known_for": "dirigió el Gobierno Provisional ruso entre las revoluciones de Febrero y de Octubre; su decisión de continuar en la Primera Guerra Mundial resultó fatal",
+  "notes": "Abogado socialista que fue ministro de Guerra y, en julio de 1917, primer ministro del Gobierno Provisional. Su fatídica decisión de mantener a Rusia en la Primera Guerra Mundial, pese a las deserciones masivas y la oposición popular, socavó fatalmente su Gobierno. Intentó reprimir a los bolcheviques, pero carecía de apoyo militar. Huyó de Rusia tras la Revolución de Octubre, pasó décadas en el exilio y murió en Nueva York en 1970. Ruso: [ɐlʲɪˈksandr ˈkʲerʲɪnskʲɪj] Nació el 22 de abril de 1881 según el calendario juliano.",
+  "relations": {
+    "K0VrU1syJn1MZQ": "derrocado cuando los bolcheviques tomaron el poder; huyó de Rusia mientras Lenin consolidaba el control",
+    "QnFLYUg4fSlwRg": "su decisión fatal de mantener la participación de Rusia pese a las deserciones masivas socavó su Gobierno y permitió la toma del poder por los bolcheviques",
+    "SV5RIUQhNzdLSg": "le sucedió como jefe del Gobierno tras la abdicación del zar, al frente del Gobierno Provisional, que no atendió las demandas populares",
+    "TT03aS85W3k1Tw": "adversario político que lo superó con la promesa de «paz, tierra y pan», mientras Kérenski insistía en continuar la guerra",
+    "cXE0JDNWKHlEVA": "ascendió como ministro del Gobierno Provisional formado tras la abdicación de Nicolás II"
+  }
 }

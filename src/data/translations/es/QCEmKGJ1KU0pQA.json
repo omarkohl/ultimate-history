@@ -1,3 +1,14 @@
 {
-  "guid": "os9AW!]CV<"
+  "guid": "os9AW!]CV<",
+  "name": "Reinado del Terror",
+  "summary": "período de ejecuciones masivas (1793-1794) dirigido por el Comité de Salvación Pública; unas 17 000 personas ejecutadas oficialmente",
+  "picture_alt": "Pintura de la ejecución de María Antonieta en la guillotina en octubre de 1793",
+  "relations": {
+    "MCpueW81PWIxQA": "partidario inicial que más tarde se opuso al Terror y fue ejecutado por moderado",
+    "Nz10JjBxXS9GTA": "miembro dominante del Comité de Salvación Pública que dirigió el Terror",
+    "T2wrK2MhdXY_Og": "reina juzgada y ejecutada durante el Terror",
+    "bFdiQ01qJktFQg": "reacción que puso fin al Terror",
+    "d3U4STx3Q2YkWA": "revolución de la que el Terror fue la fase más radical",
+    "dzZ1cX1xJWV3UQ": "rey ejecutado meses antes de que empezara formalmente el Terror"
+  }
 }

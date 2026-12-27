@@ -1,3 +1,15 @@
 {
-  "guid": "y=[wlkFF3"
+  "guid": "y=[wlkFF3",
+  "name": "Louis Blanc",
+  "known_for": "französischer sozialistischer Politiker, Journalist und Historiker. Forderte die Gründung von Genossenschaften, um den Armen in den Städten Arbeit zu sichern.&nbsp;Wurde nach der Revolution von 1848 Mitglied der provisorischen Regierung.",
+  "notes": "Trat für öffentlich finanzierte Arbeiterassoziationen als Alternative zum Kapitalismus ein.",
+  "relations": {
+    "QzZgZ201dz88Lw": "politischer Kollege und Rivale in der französischen provisorischen Regierung von 1848",
+    "RHR5WnE1VTlScQ": "Aufstand, in dem Blanc kurze Zeit Regierungsmacht besaß und für soziale Werkstätten eintrat",
+    "Rm5YPXB4MypiLg": "ideologischer Zeitgenosse, der Blancs reformsozialistische Ideen kritisierte und diskutierte",
+    "SDRRWkQmMFY-eA": "politische Epoche, in der Blancs Einfluss unter den Flügelkämpfen wuchs und schwand",
+    "ZGdpeUorQ2Q-eg": "Aufstand, dessen Kommunarden Blancs Ideen einer sozialen Republik teilten",
+    "d3U4STx3Q2YkWA": "Revolution, die Blanc im Licht der sozialen Gerechtigkeit deutete und beschrieb",
+    "dGhLNjNbWlcuVA": "ebenfalls radikaler Republikaner, der bei den Reformen Anfang 1848 mit Blanc zusammenarbeitete"
+  }
 }

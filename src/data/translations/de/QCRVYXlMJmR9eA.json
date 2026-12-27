@@ -1,3 +1,12 @@
 {
-  "guid": "lVy,5o:HM2"
+  "guid": "lVy,5o:HM2",
+  "name": "Mustafa Kemal Atatürk",
+  "known_for": "türkischer Heerführer und Held von Gallipoli, der die Republik Türkei gründete und ihr erster Präsident wurde",
+  "notes": "Geboren um 1881 in Saloniki (heute Thessaloniki, Griechenland), damals Teil des Osmanischen Reiches. Den Namen „Kemal“ („Vollkommenheit“) gab ihm ein Mathematiklehrer. Zeichnete sich auf Gallipoli (1915) aus und wurde als „Retter von Istanbul“ zum Nationalhelden. Zum Oberst befördert, nachdem die Uhr in seiner Brusttasche einen Granatsplitter aufgehalten hatte. Führte den Türkischen Befreiungskrieg (1919–1923) gegen die Aufteilung Anatoliens. Rief am 29. Oktober 1923 die Republik Türkei aus und wurde ihr erster Präsident. Setzte tiefgreifende Reformen zur Säkularisierung und Verwestlichung durch: schaffte Sultanat und Kalifat ab, führte das lateinische Alphabet ein, gab Frauen gleiche Rechte, trennte Religion und Staat. Das türkische Parlament verlieh ihm 1934 den Nachnamen „Atatürk“ (Vater der Türken). Gestorben am 10. November 1938 im Dolmabahçe-Palast in Istanbul. Türkisch: [mustaˈfa ceˈmal ataˈtyɾc]",
+  "relations": {
+    "N3Vdakt7Kk9RSg": "wurde als Verteidiger der osmanischen Stellungen in der Anzac-Bucht und an anderen entscheidenden Punkten zum Helden; damit begann seine militärische und politische Laufbahn",
+    "QnFLYUg4fSlwRg": "kämpfte als osmanischer Offizier auf Gallipoli und an anderen Fronten und erwarb die Erfahrung und den Ruf, auf denen seine spätere Führungsrolle beruhte",
+    "RWVkKT4oWzlEQQ": "Vertrag, der seinem neuen Staat internationale Anerkennung brachte",
+    "a1FXJGtXK1R2MA": "Krieg, in dem er die Nationalbewegung zum Sieg führte und der ihn zum Gründer der modernen Türkei machte"
+  }
 }

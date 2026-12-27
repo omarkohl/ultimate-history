@@ -1,3 +1,10 @@
 {
-  "guid": "n68/KM[4V("
+  "guid": "n68/KM[4V(",
+  "name": "Proterozoikum",
+  "summary": "Äon, in dem sich Sauerstoff in der Atmosphäre anreicherte und die ersten Zellen mit Zellkern sowie das erste mehrzellige Leben auftraten",
+  "picture_alt": "Fotografie eines Fossils von Dickinsonia, einem frühen Tier",
+  "relations": {
+    "UH5eWndTTWgw": "ging ihm voraus, als es nur einfaches einzelliges Leben gab",
+    "dUI7Vl10M0E4UA": "folgte darauf und begann mit der Kambrischen Explosion des tierischen Lebens"
+  }
 }

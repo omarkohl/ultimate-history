@@ -1,3 +1,12 @@
 {
-  "guid": "q+$ao*l/^g"
+  "guid": "q+$ao*l/^g",
+  "name": "Primera batalla del Marne",
+  "summary": "victoria aliada que detuvo el avance alemán sobre París, acabó con la esperanza de una victoria alemana rápida y condujo a la guerra de trincheras",
+  "picture_alt": "Fotografía de soldados alemanes con fusiles tumbados en un campo",
+  "notes": "Librada del 5 al 12 de septiembre de 1914 a lo largo del río Marne, al este de París. Los ejércitos alemanes, según un Plan Schlieffen modificado, habían avanzado rápidamente por Bélgica hacia Francia. Franceses y británicos contraatacaron aprovechando una brecha entre dos ejércitos alemanes. Son famosos los taxis de París que llevaron tropas al frente. La retirada alemana acabó con la esperanza de una victoria rápida mediante el Plan Schlieffen. Ambos bandos cavaron trincheras, con lo que empezaron cuatro años de guerra de trincheras en el frente occidental. El fracaso llevó al relevo de Moltke el Joven como jefe del Estado Mayor.",
+  "relations": {
+    "QnFLYUg4fSlwRg": "acabó con la esperanza alemana de una victoria rápida mediante el Plan Schlieffen y dio paso a cuatro años de guerra de trincheras en el frente occidental",
+    "b0xUZFElJEEqKw": "posterior batalla de desgaste, planeada para quebrar la voluntad francesa tras el fracaso alemán en el Marne",
+    "e291bnVaKE9FOA": "comandante alemán cuyo Plan Schlieffen modificado fracasó en el Marne y que fue relevado a continuación"
+  }
 }

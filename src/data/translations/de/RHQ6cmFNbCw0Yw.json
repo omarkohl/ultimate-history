@@ -1,3 +1,12 @@
 {
-  "guid": "L9?$ZBH1<J"
+  "guid": "L9?$ZBH1<J",
+  "name": "Joseph Black",
+  "known_for": "schottischer Chemiker und Physiker; entdeckte Kohlendioxid, latente Wärme und spezifische Wärme; beeinflusste die Entwicklung der Dampfmaschine",
+  "notes": "Die Entdeckung des Kohlendioxids („fixe Luft“) eröffnete eine neue Ära der Erforschung der Atemgase durch Priestley, Scheele, Lavoisier und Cavendish. Seine Theorie der latenten Wärme war der Beginn der Thermodynamik.",
+  "relations": {
+    "TEh0eWRFKX03bg": "Freund, dessen Entwicklung der Dampfmaschine von Blacks Theorie der latenten Wärme beeinflusst wurde",
+    "cCplLy1FeTBbeA": "geistige Bewegung, in der Black neben David Hume, Adam Smith und James Hutton in der schottischen Aufklärung wirkte",
+    "cFdIclNLKlFr": "Fabrikant, den Black mit Watt zusammenbrachte, um die Finanzierung der Dampfmaschine zu ermöglichen",
+    "d1hpWSh4dGNWVg": "Umbruch, zu dem Blacks Theorie der latenten Wärme durch ihren Einfluss auf die Dampfmaschine beitrug"
+  }
 }

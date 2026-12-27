@@ -1,3 +1,13 @@
 {
-  "guid": "qpAU+vs3rl"
+  "guid": "qpAU+vs3rl",
+  "name": "Cristián IX",
+  "known_for": "rey de Dinamarca; conocido como el «suegro de Europa» por los matrimonios estratégicos de sus hijos con familias reales europeas",
+  "notes": "Fue rey en 1863 a los 44 años. Sus hijos se casaron con miembros de las familias reales británica, rusa, griega y otras, por lo que es antepasado de muchos monarcas europeos del siglo XX. La cuestión de Schleswig-Holstein dominó los primeros años de su reinado y acabó en pérdidas territoriales ante Prusia. Pese a este revés, mantuvo hábilmente la posición de Dinamarca mediante lazos dinásticos.",
+  "relations": {
+    "SV5RIUQhNzdLSg": "nieto a través de su hija Dagmar (María Fiódorovna), que se casó con Alejandro III",
+    "SjwlUS0pU19DLg": "monarca cuyo hijo Eduardo VII se casó con Alejandra, hija de Cristián",
+    "aytUfW9HfTBIPA": "conflicto en el que Dinamarca perdió Schleswig y Holstein ante Prusia y Austria, una grave crisis al comienzo del reinado de Cristián",
+    "czo3L2NtPH1jcQ": "época en la que los hijos de Cristián se casaron con miembros de las grandes casas reales europeas",
+    "eDIwfj5rUX1keA": "monarca rival durante la crisis de Schleswig-Holstein"
+  }
 }

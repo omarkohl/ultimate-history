@@ -1,3 +1,15 @@
 {
-  "guid": "D<}i/z/yk("
+  "guid": "D<}i/z/yk(",
+  "name": "Guerra de sucesión española",
+  "summary": "guerra europea sobre si un príncipe francés podía heredar el trono y el imperio de España",
+  "picture_alt": "Pintura de Luis XIV presentando a su nieto Felipe como rey de España",
+  "notes": "El último Habsburgo español había muerto sin hijos en 1700. El príncipe francés siguió siendo rey de España, pero las coronas de Francia y España debían permanecer separadas. Gran Bretaña recibió Gibraltar en la Paz de Utrecht (1713).",
+  "relations": {
+    "RSNnLWNXXzVgVA": "rey cuyo nieto recibió la corona española y que casi arruinó a Francia en la guerra",
+    "Rn1CKm8pOXN4JQ": "rey exiliado a cuyo hijo Luis XIV reconoció como rey de Inglaterra, lo que contribuyó a que Inglaterra entrara en la guerra",
+    "S2hzN1IpLzxOJA": "guerra en la que su padre luchó por la corona española; con ella, la falta de un heredero varón volvió a ser un problema",
+    "ZCpnck04TW9OSQ": "guerra simultánea en el norte y el este de Europa",
+    "aU84RmsuLi1pMg": "organizador de la alianza contra Francia, que murió antes de que empezaran los principales combates",
+    "cVRjVGZheV0hMQ": "guerra posterior con la que Gran Bretaña completó su ascenso sobre Francia"
+  }
 }

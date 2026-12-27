@@ -1,3 +1,16 @@
 {
-  "guid": "Ao_^88kanz"
+  "guid": "Ao_^88kanz",
+  "name": "Jesús de Nazaret",
+  "known_for": "predicador judío de Galilea cuyos seguidores fundaron el cristianismo y creen que es el Hijo de Dios",
+  "picture_alt": "Icono de Jesús con aureola y barba, que bendice con una mano y sostiene un libro en la otra",
+  "notes": "Casi todos los historiadores coinciden en que vivió y en que fue crucificado en Jerusalén bajo el gobernador romano Poncio Pilato. Nacimiento: suele fecharse entre los años 6 y 4 a. C.; el cómputo de los años «antes de Cristo» se basa en un error de unos años. Muerte: 30 o 33. «Cristo» es la palabra griega para Mesías, «el ungido».",
+  "relations": {
+    "SUkmJkNld3JmPA": "emperador que tres siglos después convirtió a sus seguidores en una comunidad religiosa favorecida",
+    "UXJfUiZdUVFMPA": "desastre por el que se castigó a sus seguidores en Roma",
+    "ZCloTVlpaTI9eQ": "centro de la fe a cuyos seguidores persiguió",
+    "ZFVacDlMTyRhaA": "emperador en cuyo reinado predicó y fue crucificado",
+    "c0VSWGFPZDt-cg": "emperador en la época de su nacimiento, cuyo censo menciona el Evangelio de Lucas",
+    "d3NaeUIhRHBtPA": "concilio que definió la creencia de que es de la misma sustancia que Dios Padre",
+    "ektoeD0zZFhjXQ": "centro de su teología de la gracia"
+  }
 }

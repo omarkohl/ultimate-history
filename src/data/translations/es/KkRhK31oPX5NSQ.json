@@ -1,3 +1,15 @@
 {
-  "guid": "EQ#.lN_|PT"
+  "guid": "EQ#.lN_|PT",
+  "name": "Entente Cordiale",
+  "summary": "acuerdo anglo-francés que resolvió disputas coloniales y estableció la cooperación diplomática",
+  "picture_alt": "Postal de dos mujeres que bailan con los colores de las banderas británica y francesa",
+  "notes": "Firmada el 8 de abril de 1904. Resolvió viejos conflictos coloniales: Gran Bretaña reconoció el control francés de Marruecos y Francia aceptó el control británico de Egipto. También zanjó disputas sobre las pesquerías de Terranova, África Occidental, Madagascar y Siam. Más un entendimiento diplomático que una alianza formal, puso fin a siglos de rivalidad anglo-francesa. Junto con la alianza franco-rusa (1894) y más tarde la Entente anglo-rusa (1907), formó la Triple Entente, que se enfrentó a la Triple Alianza en la Primera Guerra Mundial. Las visitas de Estado de Eduardo VII ayudaron a crear el clima diplomático. Francés: [ɑ̃tɑ̃t kɔʁdjal]",
+  "relations": {
+    "NUNZOXBsJHJ5dQ": "estableció la cooperación anglo-francesa que la Entente anglo-rusa complementaría para formar la Triple Entente",
+    "OSYwRU4qPnlAWQ": "crisis en la que el apoyo británico a Francia reforzó el acuerdo",
+    "QnFLYUg4fSlwRg": "el alineamiento diplomático que estableció ayudó a determinar la estructura de alianzas cuando estalló la guerra en 1914",
+    "dTZ4TX5KQHApNA": "el acuerdo de Gran Bretaña con Francia complementó la alianza ya existente entre Francia y Rusia y creó un alineamiento antialemán más amplio",
+    "dV44cyRVJExRfQ": "rey británico cuyas visitas de Estado a París ayudaron a crear el ambiente diplomático que hizo posible el acuerdo",
+    "fUFePlg8fUhyTw": "crisis un año posterior que mostró la fuerza del acuerdo, porque Gran Bretaña defendió a Francia"
+  }
 }

@@ -1,3 +1,13 @@
 {
-  "guid": "JjgGp33@MY"
+  "guid": "JjgGp33@MY",
+  "name": "Crisis bosnia",
+  "summary": "crisis provocada por la anexión de Bosnia por Austria-Hungría, que humilló a Rusia y Serbia y envenenó las relaciones en los Balcanes",
+  "picture_alt": "Portada de una revista francesa: Austria-Hungría y Bulgaria arrancan trozos de tela al sultán otomano",
+  "notes": "El 5 de octubre de 1908 Austria-Hungría anunció la anexión de Bosnia y Herzegovina, que administraba desde 1878. Serbia, con estrechos lazos étnicos con los serbios de Bosnia, se indignó y movilizó su ejército. Rusia apoyó a Serbia, pero tuvo que ceder cuando Alemania lanzó un ultimátum en marzo de 1909. La crisis fue una gran humillación para Rusia y Serbia, y alimentó el nacionalismo paneslavo y el resentimiento contra Austria-Hungría. Contribuyó directamente a las tensiones que estallarían en 1914.",
+  "relations": {
+    "QnFLYUg4fSlwRg": "guerra para la que la crisis ayudó a preparar el terreno al dañar las relaciones de Austria-Hungría con Serbia y Rusia",
+    "an5zXlc2XWsyRA": "guerras que siguieron tres años después, cuando la anexión había frustrado a Serbia en el norte",
+    "c1NQQUZeSW08bQ": "emperador que aprobó y anunció la anexión",
+    "cShYN2daXUMoJg": "creó profundas tensiones y una humillación que hizo que Rusia y Serbia estuvieran decididas a no ceder en 1914, lo que contribuyó directamente al estallido de la guerra"
+  }
 }

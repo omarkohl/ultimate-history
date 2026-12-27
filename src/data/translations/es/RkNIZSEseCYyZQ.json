@@ -1,3 +1,14 @@
 {
-  "guid": "KxSsOnGWkn"
+  "guid": "KxSsOnGWkn",
+  "name": "Galileo Galilei",
+  "known_for": "astrónomo y físico italiano que usó el telescopio para respaldar el modelo heliocéntrico y fue condenado por la Inquisición",
+  "picture_alt": "Retrato de Galileo anciano y barbudo, con ropa negra y cuello blanco, que sostiene un rollo",
+  "notes": "La Inquisición romana lo condenó en 1633. Pasó sus últimos años en arresto domiciliario. Italiano: [ɡaliˈlɛːo ɡaliˈlɛi]",
+  "relations": {
+    "RSxjfSY8Zkh9Og": "admirador que llevó sus ideas sobre el movimiento a la teoría del hombre y del Estado",
+    "bGNTXTBTJGBHZg": "fue juzgado en 1633 por la Inquisición romana y obligado a retractarse",
+    "c0w7KFtnPXV-cQ": "filósofo que conoció las ideas de Galileo a través de Isaac Beeckman y abandonó su propio Tratado del mundo tras la condena",
+    "cTg_fHo7dihAeA": "físico posterior cuyas leyes del movimiento se basaron en los trabajos de Galileo sobre el movimiento y la inercia",
+    "cTtkY0s9cSxLSw": "astrónomo copernicano que respaldó públicamente sus descubrimientos de 1610 con el telescopio"
+  }
 }

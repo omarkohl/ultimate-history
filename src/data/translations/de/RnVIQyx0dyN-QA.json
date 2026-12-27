@@ -1,3 +1,11 @@
 {
-  "guid": "zZ}8/-XP98"
+  "guid": "zZ}8/-XP98",
+  "name": "Bronzezeit (Naher Osten)",
+  "summary": "Zeitalter, in dem die Menschen im Nahen Osten Werkzeuge und Waffen aus Bronze herstellten; in Mesopotamien und Ägypten kamen die ersten Schriftsysteme in Gebrauch",
+  "picture_alt": "Standarte von Ur, ein sumerisches Mosaik mit Streitwagen und Soldaten",
+  "notes": "In anderen Regionen gelten andere Daten.",
+  "relations": {
+    "QihfeWQuamhPbA": "lag früher, als Ackerbau und Siedlungen begannen",
+    "YmVDIWZpVzhBTw": "folgte darauf, als viele ihrer Staaten untergegangen waren"
+  }
 }

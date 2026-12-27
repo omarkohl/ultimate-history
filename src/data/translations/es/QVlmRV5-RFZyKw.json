@@ -1,3 +1,14 @@
 {
-  "guid": "CW)[!lY|hz"
+  "guid": "CW)[!lY|hz",
+  "name": "Pleistoceno",
+  "summary": "época geológica de repetidas glaciaciones, justo antes de la época actual",
+  "picture_alt": "Pintura de mamuts, un rinoceronte lanudo, leones y caballos en España durante la última glaciación",
+  "relations": {
+    "RiNUcmQwLipxOw": "era a la que pertenece esta época",
+    "T1tJQD5sRXV2PA": "edad de las herramientas de piedra tallada, que abarca toda esta época",
+    "aEhQNTd6L21jTQ": "especie humana temprana de esta época",
+    "cSV1cHcpJCE5Rg": "esqueleto casi completo de un humano primitivo de esta época",
+    "cm43IyY8XTtseA": "vino después, cuando había terminado la última glaciación",
+    "d0g7e1ZhLDheTg": "hominino de dientes muy grandes de esta época"
+  }
 }

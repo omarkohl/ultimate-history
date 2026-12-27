@@ -1,3 +1,10 @@
 {
-  "guid": "B|XO`Z4QH_"
+  "guid": "B|XO`Z4QH_",
+  "name": "Proterozoico",
+  "summary": "eón en el que se acumuló oxígeno en la atmósfera y aparecieron las primeras células con núcleo y la primera vida pluricelular",
+  "picture_alt": "Fotografía de un fósil de Dickinsonia, un animal primitivo",
+  "relations": {
+    "UH5eWndTTWgw": "lo precedió, cuando solo existía vida unicelular simple",
+    "dUI7Vl10M0E4UA": "vino después y comenzó con la explosión cámbrica de la vida animal"
+  }
 }

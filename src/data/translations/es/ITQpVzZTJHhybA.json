@@ -1,3 +1,11 @@
 {
-  "guid": "O]q(?%(wGC"
+  "guid": "O]q(?%(wGC",
+  "name": "Epicteto",
+  "known_for": "filósofo estoico griego; nacido esclavo; sus enseñanzas en las Disertaciones influyeron mucho en Marco Aurelio",
+  "notes": "Nacido esclavo en Hierápolis (actual Turquía), Epicteto era cojo, posiblemente por malos tratos de su amo. Tras obtener la libertad enseñó filosofía en Roma hasta que Domiciano desterró a todos los filósofos. Su discípulo Arriano recogió sus enseñanzas en las Disertaciones y en el manual Enquiridión, que Marco Aurelio estudió a fondo.",
+  "relations": {
+    "K11MclVtIypsQw": "profundamente influido por sus enseñanzas estoicas, recogidas en las Disertaciones y el Enquiridión",
+    "SG1RW1tUfVdzNA": "estoico anterior y consejero imperial, del extremo opuesto de la sociedad romana",
+    "c0wsd3NEe05EYw": "emperador cuyo rico liberto Epafrodito fue su amo"
+  }
 }

@@ -1,3 +1,13 @@
 {
-  "guid": "ev[WDTYoBk"
+  "guid": "ev[WDTYoBk",
+  "name": "Känozoikum",
+  "summary": "gegenwärtige geologische Ära, die mit dem Aussterben der Dinosaurier außer den Vögeln begann; Säugetiere und Vögel wurden viel vielfältiger",
+  "picture_alt": "Zeichnung eines Palaeotherium, eines frühen Huftiers",
+  "relations": {
+    "QVlmRV5-RFZyKw": "Teil davon mit wiederholten Eiszeiten",
+    "ZjxaYWUjcWFzQQ": "sehr früher Hominine aus dieser Ära",
+    "bldCZFh7JFQrYg": "ging ihm als Zeitalter der Dinosaurier voraus",
+    "cm43IyY8XTtseA": "seine gegenwärtige Epoche, die die gesamte geschriebene Geschichte umfasst",
+    "eGE1PCVxdXhuNQ": "frühe Hominine aus dieser Ära, die aufrecht ging"
+  }
 }

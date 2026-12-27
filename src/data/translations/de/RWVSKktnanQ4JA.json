@@ -1,3 +1,19 @@
 {
-  "guid": "l{ob^pszb*"
+  "guid": "l{ob^pszb*",
+  "name": "Unternehmen Barbarossa",
+  "summary": "deutscher Überfall auf die Sowjetunion, die größte Landoffensive der Geschichte",
+  "picture_alt": "Fotografie deutscher Soldaten, die mit einem Geschütz die sowjetische Grenze überqueren",
+  "notes": "Benannt nach dem mittelalterlichen Kaiser Friedrich Barbarossa. Mehr als 3 Millionen Soldaten der Achsenmächte griffen auf einer etwa 2.900 km langen Front an. Der Vormarsch kam im Dezember 1941 vor Moskau zum Stehen.",
+  "relations": {
+    "QklhUS8uay48MA": "Krieg, dessen größte Front es eröffnete",
+    "SClySGE5fSVNZQ": "Überfall, mit dem der systematische Massenmord an den Juden begann",
+    "TTg7NE5VdFBbaA": "Luftkrieg, den Deutschland nicht gewonnen hatte, bevor es sich nach Osten wandte",
+    "TlEqI3tiSEtEUw": "Vormarsch, der unter seinem Kommando vor Moskau gestoppt wurde",
+    "UCFnJl8laSpHJg": "früherer Einmarsch, der ebenfalls im Juni begann und ebenfalls nach einem Vormarsch bis Moskau scheiterte",
+    "UUVGald9P2Y0PA": "Diktator, der viele Warnungen vor dem Angriff missachtet hatte",
+    "YzIjO2VIWkY6Wg": "1942 folgte eine neue Offensive, die mit der Niederlage an der Wolga endete",
+    "ZFkyKmxAaTNLTA": "Diktator, der Land im Osten und die Vernichtung der Sowjetunion wollte",
+    "a2R5fF0_MnBAKg": "Terror, der die Rote Armee vor dem Angriff vieler erfahrener Offiziere beraubt hatte",
+    "bTZbYElsbjN4Pg": "Nichtangriffspakt, den Deutschland mit dem Angriff brach"
+  }
 }

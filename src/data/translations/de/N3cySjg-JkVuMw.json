@@ -1,3 +1,13 @@
 {
-  "guid": "bKc)^12I@C"
+  "guid": "bKc)^12I@C",
+  "name": "Bosnische Annexionskrise",
+  "summary": "durch die Annexion Bosniens durch Österreich-Ungarn ausgelöste Krise, die Russland und Serbien demütigte und die Beziehungen auf dem Balkan vergiftete",
+  "picture_alt": "Titelseite einer französischen Zeitschrift: Österreich-Ungarn und Bulgarien reißen dem osmanischen Sultan Stoffstücke weg",
+  "notes": "Am 5. Oktober 1908 verkündete Österreich-Ungarn die Annexion von Bosnien und Herzegowina, das es seit 1878 verwaltet hatte. Serbien, das den bosnischen Serben ethnisch eng verbunden war, war empört und machte sein Heer mobil. Russland unterstützte Serbien, musste aber nachgeben, als Deutschland im März 1909 ein Ultimatum stellte. Die Krise war für Russland und Serbien eine schwere Demütigung und schürte den panslawischen Nationalismus und den Groll gegen Österreich-Ungarn. Sie trug unmittelbar zu den Spannungen bei, die sich 1914 entluden.",
+  "relations": {
+    "QnFLYUg4fSlwRg": "Krieg, zu dessen Vorgeschichte die Krise gehört, weil sie die Beziehungen Österreich-Ungarns zu Serbien und Russland beschädigte",
+    "an5zXlc2XWsyRA": "Kriege, die drei Jahre später folgten, nachdem die Annexion Serbien den Weg nach Norden versperrt hatte",
+    "c1NQQUZeSW08bQ": "Kaiser, der die Annexion billigte und verkündete",
+    "cShYN2daXUMoJg": "schuf tiefe Spannungen und demütigte Russland und Serbien, die deshalb 1914 entschlossen waren, nicht nachzugeben; trug so unmittelbar zum Kriegsausbruch bei"
+  }
 }

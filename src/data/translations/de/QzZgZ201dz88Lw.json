@@ -1,3 +1,13 @@
 {
-  "guid": "e-+KH[[^|W"
+  "guid": "e-+KH[[^|W",
+  "name": "Alphonse de Lamartine",
+  "known_for": "französischer Dichter der Romantik und Staatsmann; führende Gestalt der Revolution von 1848; Chef der provisorischen Regierung; verteidigte die Trikolore",
+  "notes": "Wurde mit den <i>Méditations poétiques</i> (1820) zum führenden Dichter der Romantik. Leitete Bemühungen, die zur Abschaffung der Sklaverei und der Todesstrafe für politische Vergehen sowie zum allgemeinen Männerwahlrecht führten. Berühmt ist seine Verteidigung der Trikolore gegen die Anhänger der roten Fahne. Erhielt bei der Präsidentschaftswahl 1848 weniger als 19.000 Stimmen. Französisch: [alfɔ̃s də lamaʁtin]",
+  "relations": {
+    "R30zJUw5PXdGNg": "sozialistisches Mitglied der provisorischen Regierung, das für Arbeiterrechte und staatliche Beschäftigungsprogramme eintrat",
+    "RHR5WnE1VTlScQ": "Welle revolutionärer Umwälzungen, in der Lamartine eine führende Gestalt in Frankreich war",
+    "SDRRWkQmMFY-eA": "Staatsform, in der Lamartine als Chef der provisorischen Regierung und Außenminister wirkte",
+    "cC5pTD0jNlJoLw": "Louis Napoléon Bonaparte, der Lamartine bei der Präsidentschaftswahl 1848 besiegte",
+    "dGhLNjNbWlcuVA": "ebenfalls Mitglied der provisorischen Regierung und radikaler Republikaner, der mit Lamartine um Einfluss rang"
+  }
 }

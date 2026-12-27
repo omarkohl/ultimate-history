@@ -1,3 +1,19 @@
 {
-  "guid": "G9Q?W$4bOp"
+  "guid": "G9Q?W$4bOp",
+  "name": "Guerra franco-prusiana",
+  "summary": "guerra entre Francia y Prusia que llevó a la unificación alemana",
+  "picture_alt": "Pintura de Napoleón III y Bismarck sentados uno junto al otro tras la batalla de Sedán",
+  "notes": "Acabó con el Imperio francés y permitió la proclamación del Imperio alemán.",
+  "relations": {
+    "SDRRWkQmMFY-eA": "la caída del Segundo Imperio llevó a un nuevo experimento republicano francés",
+    "YlpnWEh1cCRWdA": "su resultado produjo directamente el Imperio alemán",
+    "ZGdpeUorQ2Q-eg": "el sitio y la derrota de París ayudaron a desencadenar la Comuna",
+    "ZUx1MS5oTEVIZA": "aprovechó la guerra para aglutinar a los Estados alemanes y completar la unificación",
+    "aytUfW9HfTBIPA": "primera guerra de la estrategia unificadora de Bismarck, que la guerra con Francia completó",
+    "bUZDVH19ay41bQ": "régimen francés al que la guerra puso fin",
+    "cC5pTD0jNlJoLw": "emperador francés, nacido Luis Napoleón Bonaparte, derrotado y depuesto en el conflicto",
+    "eDIwfj5rUX1keA": "rey prusiano que fue proclamado emperador alemán como resultado de la guerra",
+    "eixlNCRWRzpGVw": "condujo a las fuerzas alemanas a la victoria sobre Francia",
+    "eko0JXwxS1JONA": "guerra anterior, tras la que el conflicto con Francia culminó la unificación"
+  }
 }

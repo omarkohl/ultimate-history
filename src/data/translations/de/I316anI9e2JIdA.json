@@ -1,3 +1,16 @@
 {
-  "guid": "wGx{yu:3VX"
+  "guid": "wGx{yu:3VX",
+  "name": "Deutsche Frühjahrsoffensive (Kaiserschlacht)",
+  "summary": "Letzte große Offensive Deutschlands im Ersten Weltkrieg an der Westfront; nach Anfangserfolgen führte ihr Scheitern zum Waffenstillstand",
+  "picture_alt": "Karte der deutschen Vorstöße an der Westfront 1918",
+  "notes": "Reihe deutscher Angriffe vom 21. März bis zum 18. Juli 1918. Da Russland aus dem Krieg ausgeschieden war (Friedensvertrag von Brest-Litowsk) und amerikanische Truppen eintrafen, unternahm Ludendorff einen letzten Versuch, zu siegen, bevor die Stärke der USA den Ausschlag gab. Mit der neuen Stoßtrupptaktik erzielten die Deutschen ihre größten Geländegewinne seit 1914 und rückten stellenweise rund 65 Kilometer vor. Paris wurde mit Ferngeschützen beschossen. Doch Deutschland fehlten die Reserven, um die Durchbrüche auszunutzen, und jede Offensive schwächte das erschöpfte Heer weiter. Die Krise führte zur Ernennung Fochs zum Oberbefehlshaber der Alliierten. Im Juli war die Offensive unter enormen Verlusten gescheitert, und mit der Hunderttageoffensive begann der Vormarsch der Alliierten zum Sieg. Am 29. September 1918 forderte Ludendorff einen Waffenstillstand.",
+  "relations": {
+    "I3NUckJ6KEpbVw": "lieh als nomineller Chef des Generalstabs sein Ansehen Ludendorffs letztem Versuch, den Krieg zu gewinnen, bevor die Stärke der USA den Ausschlag gab",
+    "QnFLYUg4fSlwRg": "letzte große Offensive Deutschlands mit an der Ostfront frei gewordenen Truppen; sie scheiterte schließlich und führte zur Hunderttageoffensive der Alliierten und zur deutschen Niederlage",
+    "UFtiOShGKkQqRQ": "Kopf der Offensive, der die neuartige Stoßtrupptaktik einsetzte",
+    "WD05SXdjPFczag": "ihr Scheitern erschöpfte die deutschen Reserven und machte die Niederlage unvermeidlich; Ludendorff forderte deshalb am 29. September 1918 einen Waffenstillstand",
+    "WzBnIX4oPkNDPQ": "Oberbefehlshaber der Alliierten, der während der Krise ernannt wurde, um die gemeinsame Abwehr zu koordinieren",
+    "XVg-XXpCPSUrUw": "Vertrag, der deutsche Divisionen an der Ostfront für die Offensive freimachte",
+    "bVNSaHRZXUdHZA": "Kaiser, dessen Herrschaft vom Erfolg der Offensive abhing; ihr Scheitern besiegelte die deutsche Niederlage und führte zu seiner Abdankung"
+  }
 }

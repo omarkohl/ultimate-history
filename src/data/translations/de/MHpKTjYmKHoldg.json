@@ -1,3 +1,20 @@
 {
-  "guid": "nRO2hBq982"
+  "guid": "nRO2hBq982",
+  "name": "Friedensvertrag von Versailles",
+  "summary": "Friedensvertrag zur Beendigung des Ersten Weltkriegs, der Deutschland harte Bedingungen auferlegte: Kriegsschuld, Reparationen, Gebietsverluste und militärische Beschränkungen",
+  "picture_alt": "Gemälde der Unterzeichnung im Spiegelsaal von Versailles",
+  "notes": "Unterzeichnet am 28. Juni 1919 im Spiegelsaal des Schlosses Versailles, genau fünf Jahre nach der Ermordung Franz Ferdinands. Wichtigste Bestimmungen: Artikel 231 (der „Kriegsschuldartikel“) machte Deutschland allein für den Krieg verantwortlich; Deutschland verlor 13 % seines Gebiets und 10 % seiner Bevölkerung (Elsass-Lothringen an Frankreich, Westpreußen und Posen an Polen, alle Kolonien); das Rheinland wurde entmilitarisiert; das deutsche Heer wurde auf 100.000 Mann ohne Wehrpflicht, Panzer und Luftstreitkräfte beschränkt, die Marine auf 15.000 Mann ohne U-Boote; die Reparationen wurden 1921 auf 132 Milliarden Goldmark festgesetzt (6,6 Milliarden Pfund, 2021 etwa 284 Milliarden Pfund); der Anschluss Österreichs wurde verboten; der Völkerbund wurde gegründet. Die Deutschen empfanden den Vertrag als „Diktat“ und nationale Demütigung. Seine Härte und seine uneinheitliche Durchsetzung trugen zum Aufstieg Hitlers und zum Zweiten Weltkrieg bei. Foch soll gesagt haben: „Das ist kein Frieden. Das ist ein Waffenstillstand auf zwanzig Jahre“ – der Erste Weltkrieg endete 1918, der Zweite begann 1939.",
+  "relations": {
+    "ODw8S3hQJHh5cw": "maßgeblicher Gestalter, der auf der deutschen Kriegsschuld, hohen Reparationen und der Rückgabe Elsass-Lothringens bestand",
+    "QklhUS8uay48MA": "konnte keinen dauerhaften Frieden sichern",
+    "QnFLYUg4fSlwRg": "beendete formell den Krieg mit Deutschland zu harten Bedingungen, die Europa zwischen den Kriegen prägten und zur späteren Instabilität beitrugen",
+    "RShgSmdBWTgqRQ": "verbot die Vereinigung, die Deutschland 1938 vollzog",
+    "S2l0UGNLJE5RQw": "Konferenz, aus der der Vertrag hervorging",
+    "TitYWWRXeytdQg": "US-Präsident, der für den Völkerbund eintrat, obwohl der US-Senat die Ratifizierung des Vertrags verweigerte",
+    "ZFkyKmxAaTNLTA": "Vertrag, dessen Unbeliebtheit in Deutschland Hitler für seinen Aufstieg nutzte",
+    "cU1KOj5sbSgkMQ": "Vertrag, dessen Westgrenzen Deutschland sechs Jahre später freiwillig bestätigte",
+    "d2w-OW96XWdCRQ": "britischer Verhandlungsführer, der einen Mittelweg zwischen Wilsons Idealismus und Clemenceaus Strenge suchte",
+    "dj4yMVl5LTRhaQ": "Vertrag, der die Satzung enthielt; der Völkerbund nahm mit dem Inkrafttreten des Vertrags seine Arbeit auf",
+    "ejpEalt7MUs7dw": "Vertrag, der die junge deutsche Demokratie belastete, deren Politiker ihn unterzeichnen mussten"
+  }
 }

@@ -1,3 +1,13 @@
 {
-  "guid": "s}qhyDZ748"
+  "guid": "s}qhyDZ748",
+  "name": "Abdul Hamid II",
+  "known_for": "sultán otomano; gobernó 33 años; conocido por su autoritarismo y por perder territorios en la guerra ruso-turca",
+  "notes": "Fue sultán desde 1876. Al principio prometió reformas constitucionales, pero suspendió el Parlamento en 1878 y gobernó de forma autocrática durante 30 años. Perdió importantes territorios en los Balcanes ante Rusia y los nuevos Estados independientes. Se mantuvo pese al declive otomano enfrentando entre sí a las potencias europeas. Fue depuesto en 1909 por la revolución de los Jóvenes Turcos. Turco: [abˈdylhaˈmit]",
+  "relations": {
+    "SjwlUS0pU19DLg": "monarca británica cuyo Gobierno intervino en el Congreso de Berlín para limitar las pérdidas otomanas",
+    "TUE2NHQuWHwvWA": "conferencia diplomática en la que las potencias europeas redibujaron las fronteras otomanas tras la victoria rusa",
+    "Tj0hR0tVbGNqKg": "futuro zar que, todavía como heredero al trono, mandó el ala izquierda del ejército ruso contra las fuerzas de Abdul Hamid",
+    "ZUx1MS5oTEVIZA": "canciller alemán que medió en el Congreso de Berlín tras la derrota otomana",
+    "eD5EXV95PWZeVw": "conflicto devastador en el que los otomanos perdieron territorio y prestigio internacional"
+  }
 }
