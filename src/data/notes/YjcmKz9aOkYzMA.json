@@ -1,0 +1,38 @@
+{
+  "type": "event",
+  "name": "Peace of Augsburg",
+  "summary": "Treaty that let each German prince choose Lutheran or Catholic faith for his land",
+  "date_start": "25 September 1555",
+  "picture": "uh_peace-of-augsburg.jpg",
+  "picture_alt": "Printed title page of the treaty with large ornate letters",
+  "notes": "The rule was later called \"cuius regio, eius religio\". People of the other faith could emigrate. Calvinists were not included.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Druck_Augsburger_Reichsfrieden.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "amdGVmVXJFVHNA",
+      "description": "emperor who gave up the fight for one faith and let his brother negotiate it",
+      "important": true
+    },
+    {
+      "target": "bD1AWyMhLW87JA",
+      "description": "war that broke out when the religious peace failed",
+      "important": true
+    },
+    {
+      "target": "bz1QajNgWXdPaw",
+      "description": "later treaty that confirmed it and included the Calvinists",
+      "important": true
+    },
+    {
+      "target": "eSQuZSRdZkdecQ",
+      "description": "movement whose split it accepted in law for the first time",
+      "important": true
+    }
+  ]
+}

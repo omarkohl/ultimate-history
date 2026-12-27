@@ -1,0 +1,50 @@
+{
+  "type": "person",
+  "name": "Elizabeth I",
+  "known_for": "Last Tudor ruler of England, who never married, made the country Protestant for good and held off Spain",
+  "date_start": "7 September 1533",
+  "date_end": "24 March 1603",
+  "picture": "uh_elizabeth-i.jpg",
+  "picture_alt": "Portrait of Elizabeth with red hair, a lace ruff and a dress of white and gold",
+  "notes": "Her mother, Anne Boleyn, was executed when Elizabeth was two years old. Under her Catholic half-sister Mary I she was a prisoner for nearly a year. Her time is called the Elizabethan era.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Darnley_stage_3.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Culture",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "SldJTjQ3JGdC",
+      "description": "Catholic relative with a claim to her throne, whom she kept prisoner and had executed",
+      "important": true
+    },
+    {
+      "target": "Y3hePE9jd1h5QQ",
+      "description": "father, who had her mother beheaded",
+      "important": true
+    },
+    {
+      "target": "Yy56Zmc7N3VUXw",
+      "description": "Protestant revolt against Spain that she supported with troops",
+      "important": true
+    },
+    {
+      "target": "dGQpfHk4Wz58SA",
+      "description": "Catholic king who once offered to marry her and later sent a fleet against her",
+      "important": true
+    },
+    {
+      "target": "eF41bWRqMFI-ZQ",
+      "description": "Spanish fleet whose defeat was her most famous victory",
+      "important": true
+    },
+    {
+      "target": "ent1PTM_VkpCWA",
+      "description": "king of Scotland who inherited her throne and joined the two crowns",
+      "important": true
+    }
+  ]
+}

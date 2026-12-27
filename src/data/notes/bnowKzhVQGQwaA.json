@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "Nicolaus Copernicus",
+  "known_for": "Astronomer who put the Sun instead of the Earth at the center of the universe",
+  "date_start": "19 February 1473",
+  "date_end": "24 May 1543",
+  "picture": "uh_nicolaus-copernicus.jpg",
+  "picture_alt": "Portrait of Copernicus with dark, chin-length hair and red clothes",
+  "notes": "He lived in Royal Prussia, a province of the Kingdom of Poland where several languages were spoken, and worked as a canon of a cathedral and as a physician. He also wrote about money.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Nikolaus_Kopernikus_MOT.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::15th_Century",
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "RkNIZSEseCYyZQ",
+      "description": "astronomer who was tried by the Inquisition for his defense of the moving Earth",
+      "important": true
+    },
+    {
+      "target": "Zm8tZGF-VjNGQA",
+      "description": "his main work, printed only in the year of his death",
+      "important": true
+    },
+    {
+      "target": "cTtkY0s9cSxLSw",
+      "description": "astronomer who improved his system with elliptical orbits",
+      "important": true
+    },
+    {
+      "target": "dD1qNHlUWClHKw",
+      "description": "later astronomer who admired him but kept the Earth at rest in the center",
+      "important": true
+    }
+  ]
+}

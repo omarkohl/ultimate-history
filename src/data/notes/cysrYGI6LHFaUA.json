@@ -1,0 +1,30 @@
+{
+  "type": "person",
+  "name": "Niccolò Machiavelli",
+  "known_for": "Diplomat from Florence who wrote in The Prince how a ruler really wins and keeps power, without regard for morality",
+  "date_start": "3 May 1469",
+  "date_end": "21 June 1527",
+  "picture": "uh_niccolò-machiavelli.jpg",
+  "picture_alt": "Painting of Machiavelli with short hair and a thin smile, in a black robe with red sleeves",
+  "notes": "He wrote the book around 1513, after the Medici had returned to power, dismissed him and had him tortured. It was printed in 1532, after his death. Italian: [nikkoˈlɔ mmakjaˈvɛlli]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Portrait_of_Niccol%C3%B2_Machiavelli_by_Santi_di_Tito.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::15th_Century",
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Culture",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "UD1dMX5DaTtGTA",
+      "description": "daughter of the Medici ruler to whom he dedicated The Prince",
+      "important": true
+    },
+    {
+      "target": "ZURrSkpXY0RlTA",
+      "description": "cultural movement whose interest in ancient Rome he shared",
+      "important": true
+    }
+  ]
+}

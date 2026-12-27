@@ -1,0 +1,24 @@
+{
+  "type": "person",
+  "name": "Ivan the Terrible",
+  "known_for": "First ruler of Russia with the title of tsar, who conquered the Volga region and terrorized his own nobles",
+  "date_start": "25 August 1530",
+  "date_end": "28 March 1584",
+  "picture": "uh_ivan-the-terrible.jpg",
+  "picture_alt": "Portrait of Ivan with a fur-trimmed crown in an oval frame of colorful flowers",
+  "notes": "He became tsar in 1547 at the age of 16. His Russian epithet \"grozny\" means \"inspiring fear\", not \"bad\". St. Basil's Cathedral in Moscow celebrates his conquest of Kazan. 18 March 1584 in the Julian calendar.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Ivan_grozny_frame.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "cCNtbzpBe0ZzKg",
+      "description": "later tsar, who won the lasting access to the Baltic Sea that he had fought for in vain",
+      "important": true
+    }
+  ]
+}

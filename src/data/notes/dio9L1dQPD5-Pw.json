@@ -1,0 +1,34 @@
+{
+  "type": "person",
+  "name": "Oda Nobunaga",
+  "known_for": "Japanese warlord who began the unification of Japan and drove out the last Ashikaga shogun",
+  "date_start": "23 June 1534",
+  "date_end": "21 June 1582",
+  "picture": "uh_oda-nobunaga.jpg",
+  "picture_alt": "Painting of Nobunaga sitting in a green vest over white robes with a fan in his hand",
+  "notes": "He used firearms, which the Portuguese had brought to Japan in 1543, in large numbers. His own general Akechi Mitsuhide attacked him in the temple Honnō-ji in Kyoto, and he killed himself.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Odanobunaga.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "T0BwR1h-PnhNdg",
+      "description": "general of low birth, who avenged him and finished his work",
+      "important": true
+    },
+    {
+      "target": "aXYoXiRZbnJnOw",
+      "description": "time of civil wars into which he was born",
+      "important": true
+    },
+    {
+      "target": "bXkja1E3eFhlbg",
+      "description": "ally who later founded the last shogunate",
+      "important": true
+    }
+  ]
+}

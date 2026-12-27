@@ -1,0 +1,25 @@
+{
+  "type": "event",
+  "name": "Introduction of the Gregorian calendar",
+  "summary": "Papal reform that skipped ten days and changed the rule for leap years, still used today",
+  "date_start": "15 October 1582",
+  "picture": "uh_introduction-of-the-gregorian-calendar.jpg",
+  "picture_alt": "First page of the printed papal document about the new calendar, in Latin",
+  "notes": "4 October was followed by 15 October. The old Julian year was about 11 minutes too long. Protestant and Orthodox countries followed much later: Britain in 1752, Greece in 1923.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Inter-grav.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Eastern",
+    "UH::Region::Europe::Southern",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Religion",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "TFdeQDtqVSlTRg",
+      "description": "council that had authorized the pope to correct the calendar",
+      "important": true
+    }
+  ]
+}

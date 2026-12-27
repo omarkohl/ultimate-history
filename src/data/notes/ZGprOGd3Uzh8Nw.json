@@ -1,0 +1,54 @@
+{
+  "type": "person",
+  "name": "Martin Luther",
+  "known_for": "German monk and professor whose attack on the sale of indulgences started the Protestant Reformation",
+  "date_start": "10 November 1483",
+  "date_end": "18 February 1546",
+  "picture": "uh_martin-luther.jpg",
+  "picture_alt": "Portrait of Luther in black clothes and a black cap in front of a blue-green background",
+  "notes": "While he hid in Wartburg Castle he translated the New Testament into German; it was printed in 1522, the whole Bible in 1534. The pope excommunicated him in January 1521. German: [ˈmaʁtiːn ˈlʊtɐ]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._-_Martin_Luther,_1528_(Veste_Coburg).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Culture",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "QTZzbEFBJXNzaA",
+      "description": "his statements against the sale of indulgences, which made him famous",
+      "important": true
+    },
+    {
+      "target": "QjRScig_TWwrOQ",
+      "description": "assembly where he refused to take back his writings and became an outlaw",
+      "important": true
+    },
+    {
+      "target": "RkJqPj5zb0tEaQ",
+      "description": "French reformer of the next generation, whose teaching spread from Geneva",
+      "important": true
+    },
+    {
+      "target": "Tk95UWhQVistcw",
+      "description": "revolt that he condemned in harsh words",
+      "important": true
+    },
+    {
+      "target": "Y3hePE9jd1h5QQ",
+      "description": "king who wrote a book against him, years before he himself broke with the pope",
+      "important": true
+    },
+    {
+      "target": "amdGVmVXJFVHNA",
+      "description": "emperor who declared him an outlaw at the Diet of Worms",
+      "important": true
+    },
+    {
+      "target": "eSQuZSRdZkdecQ",
+      "description": "split of Western Christianity that he started",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "guid": "DFwC+%~0v>",
+  "name": "Dieta de Worms",
+  "summary": "asamblea del Sacro Imperio en la que un monje condenado se negó a retractarse de sus escritos y fue proscrito",
+  "picture_alt": "Cuadro de Lutero con hábito negro hablando ante el emperador y los príncipes",
+  "notes": "Una dieta era una asamblea de los príncipes y las ciudades del Imperio. Las famosas palabras «Aquí estoy, no puedo hacer otra cosa» probablemente no son originales.",
+  "relations": {
+    "QTZzbEFBJXNzaA": "proposiciones que habían iniciado la disputa con la Iglesia",
+    "ZGprOGd3Uzh8Nw": "monje que allí se negó a retractarse de sus escritos",
+    "amdGVmVXJFVHNA": "joven emperador que la presidió"
+  }
+}

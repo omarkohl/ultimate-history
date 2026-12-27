@@ -1,0 +1,30 @@
+{
+  "type": "cloze",
+  "text": "Three men united Japan: {{c1::Oda Nobunaga}} began the work, {{c2::Toyotomi Hideyoshi}} completed it, and {{c3::Tokugawa Ieyasu}} founded a shogunate that lasted more than 250 years.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Sengoku_period\">Sengoku period</a>",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Period::17th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "T0BwR1h-PnhNdg",
+      "important": true
+    },
+    {
+      "target": "aXYoXiRZbnJnOw",
+      "important": true
+    },
+    {
+      "target": "bXkja1E3eFhlbg",
+      "important": true
+    },
+    {
+      "target": "dio9L1dQPD5-Pw",
+      "important": true
+    }
+  ]
+}

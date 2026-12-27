@@ -1,0 +1,42 @@
+{
+  "type": "event",
+  "name": "Spanish Armada",
+  "summary": "Great fleet sent to invade England, which failed because of the English navy, fire ships and storms",
+  "date_start": "1588",
+  "picture": "uh_spanish-armada.jpg",
+  "picture_alt": "Painting of many Spanish and English sailing ships close together in battle",
+  "notes": "About 140 ships were to bring an army from Flanders over the Channel. The fleet had to go home around Scotland and Ireland, where many ships were wrecked.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Invincible_Armada.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RSxjfSY8Zkh9Og",
+      "description": "philosopher who joked that his mother gave birth to him out of fear of the fleet",
+      "important": true
+    },
+    {
+      "target": "SldJTjQ3JGdC",
+      "description": "Catholic queen whose execution in England came a year before",
+      "important": true
+    },
+    {
+      "target": "Yy56Zmc7N3VUXw",
+      "description": "revolt in the Netherlands, whose support by England was a reason for the attack",
+      "important": true
+    },
+    {
+      "target": "dEl1bjR6SU12Uw",
+      "description": "queen of England whom the fleet was to overthrow",
+      "important": true
+    },
+    {
+      "target": "dGQpfHk4Wz58SA",
+      "description": "king of Spain who sent the fleet",
+      "important": true
+    }
+  ]
+}

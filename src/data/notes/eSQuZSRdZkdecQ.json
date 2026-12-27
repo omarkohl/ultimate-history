@@ -1,0 +1,71 @@
+{
+  "type": "period",
+  "name": "Reformation",
+  "summary": "Movement and period in which Western Christianity split into Catholic and Protestant churches",
+  "date_start": "1517",
+  "date_end": "1648",
+  "picture": "uh_reformation.jpg",
+  "picture_alt": "Print of Protestants destroying statues and windows in a church in Antwerp in 1566",
+  "notes": "The end is disputed: 1555 and 1618 are other common dates. The printing press spread the new ideas quickly.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Beeldenstorm_(Iconoclastic_Fury)_in_Antwerpen_1566_Frans_Hogenberg.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Europe"
+  ],
+  "relations": [
+    {
+      "target": "QTZzbEFBJXNzaA",
+      "description": "statements against indulgences that are seen as its beginning",
+      "important": true
+    },
+    {
+      "target": "RkJqPj5zb0tEaQ",
+      "description": "reformer in Geneva whose teaching shaped France, Scotland and the Netherlands",
+      "important": true
+    },
+    {
+      "target": "TFdeQDtqVSlTRg",
+      "description": "Catholic council that answered it with doctrine and reforms",
+      "important": true
+    },
+    {
+      "target": "Tk95UWhQVistcw",
+      "description": "revolt that used its ideas to demand social change",
+      "important": true
+    },
+    {
+      "target": "Y3hePE9jd1h5QQ",
+      "description": "king who separated England from Rome for reasons of marriage and power",
+      "important": true
+    },
+    {
+      "target": "YjcmKz9aOkYzMA",
+      "description": "treaty that made the split legal in the Holy Roman Empire",
+      "important": true
+    },
+    {
+      "target": "ZGprOGd3Uzh8Nw",
+      "description": "monk who started it in Germany",
+      "important": true
+    },
+    {
+      "target": "ZURrSkpXY0RlTA",
+      "description": "cultural movement whose study of old texts prepared it",
+      "important": true
+    },
+    {
+      "target": "amdGVmVXJFVHNA",
+      "description": "emperor who tried in vain to stop it",
+      "important": true
+    },
+    {
+      "target": "bD1AWyMhLW87JA",
+      "description": "great war that began as a conflict between its two camps",
+      "important": true
+    },
+    {
+      "target": "dX5KWj8_fFMpTA",
+      "description": "larger period of which it was one of the first great changes",
+      "important": true
+    }
+  ]
+}

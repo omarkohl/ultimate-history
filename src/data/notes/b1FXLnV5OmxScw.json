@@ -1,0 +1,26 @@
+{
+  "type": "cloze",
+  "text": "The Peace of Augsburg (1555) let the German princes choose between the {{c1::Catholic}} and the {{c2::Lutheran}} faith. {{c3::Calvinists}} got the same rights only in the Peace of Westphalia (1648).",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Peace_of_Augsburg\">Peace of Augsburg</a>",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "YjcmKz9aOkYzMA",
+      "important": true
+    },
+    {
+      "target": "bz1QajNgWXdPaw",
+      "important": true
+    },
+    {
+      "target": "eSQuZSRdZkdecQ",
+      "important": true
+    }
+  ]
+}

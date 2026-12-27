@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "Mary, Queen of Scots",
+  "known_for": "Catholic queen who lost the Scottish throne, was a prisoner in England for more than 18 years and was beheaded there",
+  "date_start": "8 December 1542",
+  "date_end": "8 February 1587",
+  "picture": "uh_mary-queen-of-scots.jpg",
+  "picture_alt": "Miniature of the young Mary in a pink dress with gold and pearls before a blue background",
+  "notes": "She became queen at the age of six days. Her second husband, Lord Darnley, was murdered in 1567, and soon after that she married the main suspect, Lord Bothwell. This led to her fall.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Clouet_-_Mary,_Queen_of_Scots_(1542-87)_-_Google_Art_Project.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "UD1dMX5DaTtGTA",
+      "description": "mother-in-law during her short time as queen of France",
+      "important": true
+    },
+    {
+      "target": "dEl1bjR6SU12Uw",
+      "description": "Protestant relative from whom she sought protection and who kept her prisoner instead",
+      "important": true
+    },
+    {
+      "target": "eF41bWRqMFI-ZQ",
+      "description": "Spanish attack on England in the year after her execution",
+      "important": true
+    },
+    {
+      "target": "ent1PTM_VkpCWA",
+      "description": "son, who became king of Scotland as a baby when she had to abdicate",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "guid": "p$HxkwxYAX",
+  "name": "Invasiones japonesas de Corea",
+  "summary": "dos intentos de Japón de conquistar el país vecino, frenados por un almirante coreano, tropas chinas y combatientes locales",
+  "picture_alt": "Pintura de una ciudad amurallada junto al mar atacada desde muchos barcos japoneses",
+  "notes": "La primera invasión empezó en 1592 y la segunda en 1597. El almirante era Yi Sun-sin, famoso por sus «barcos tortuga» blindados; murió en la última batalla. En Corea se llama guerra Imjin.",
+  "relations": {
+    "T0BwR1h-PnhNdg": "gobernante de Japón que las ordenó y quería conquistar también China"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "type": "event",
+  "name": "Eighty Years' War",
+  "summary": "Revolt of the Netherlands against Spanish rule, which created the independent Dutch Republic",
+  "date_start": "1568",
+  "date_end": "1648",
+  "picture": "uh_eighty-years-war.jpg",
+  "picture_alt": "Painting of a sea battle with an exploding ship",
+  "notes": "Reasons were high taxes, the loss of old rights and the persecution of Protestants. The first leader was William of Orange, \"the Silent\", murdered in 1584. The southern part, today's Belgium, stayed Spanish. Some historians start in 1566.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Battle_of_Gibraltar_1607.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "bz1QajNgWXdPaw",
+      "description": "treaties during which Spain accepted Dutch independence",
+      "important": true
+    },
+    {
+      "target": "dEl1bjR6SU12Uw",
+      "description": "queen of England who sent an army to help the rebels",
+      "important": true
+    },
+    {
+      "target": "dGQpfHk4Wz58SA",
+      "description": "king of Spain against whom the Dutch rose",
+      "important": true
+    },
+    {
+      "target": "eF41bWRqMFI-ZQ",
+      "description": "Spanish fleet against England, which had helped the Dutch rebels",
+      "important": true
+    }
+  ]
+}

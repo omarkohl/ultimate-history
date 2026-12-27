@@ -1,0 +1,45 @@
+{
+  "type": "event",
+  "name": "French Wars of Religion",
+  "summary": "Series of civil wars between French Catholics and Protestants with two to four million dead",
+  "date_start": "1562",
+  "date_end": "1598",
+  "picture": "uh_french-wars-of-religion.jpg",
+  "picture_alt": "Painting of an armed procession of the Catholic League on a square in Paris",
+  "notes": "They began when soldiers of the Duke of Guise killed Protestants at a service in Wassy in March 1562. Most of the dead were victims of hunger and disease.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Procession_de_la_Ligue_1590_Carnavalet.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "R01jLkZGJT13Iw",
+      "description": "decree that ended them",
+      "important": true
+    },
+    {
+      "target": "RkJqPj5zb0tEaQ",
+      "description": "reformer whose followers were the Protestant side",
+      "important": true
+    },
+    {
+      "target": "SkxwJTtAaF1dTg",
+      "description": "most famous massacre of these wars",
+      "important": true
+    },
+    {
+      "target": "UD1dMX5DaTtGTA",
+      "description": "king's mother who tried to keep the crown between the two sides",
+      "important": true
+    },
+    {
+      "target": "ZF9aYSgvYlNkYA",
+      "description": "Protestant leader who became a Catholic king and made peace",
+      "important": true
+    }
+  ]
+}

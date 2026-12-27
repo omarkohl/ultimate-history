@@ -1,0 +1,13 @@
+{
+  "guid": "iMWWIDufIt",
+  "name": "Conquista del Imperio inca",
+  "summary": "conquista del mayor Estado de América del Sur, que empezó con la captura de su soberano en Cajamarca",
+  "picture_alt": "Cuadro de la captura de Atahualpa entre la multitud en la plaza de Cajamarca",
+  "notes": "Una enfermedad, probablemente la viruela, y una guerra civil habían debilitado antes el imperio. Un pequeño Estado inca en las montañas de Vilcabamba resistió hasta 1572, cuando los españoles ejecutaron a su último soberano, Túpac Amaru.",
+  "relations": {
+    "UGpLakE8QkhzfQ": "soberano cuya captura en Cajamarca abrió el camino a los españoles",
+    "cGZEJEtRLGdIRg": "jefe español de los primeros años de la conquista",
+    "djIrcXFnRSNFOg": "victoria española sobre los aztecas una década antes",
+    "eVR1I115MVpFVQ": "época de expansión europea que condujo a ella"
+  }
+}

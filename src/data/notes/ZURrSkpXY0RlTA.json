@@ -13,8 +13,23 @@
   ],
   "relations": [
     {
+      "target": "RjEsXkBpSjhaSA",
+      "description": "king who brought Italian artists to France",
+      "important": true
+    },
+    {
       "target": "ZCRVVjZGLWVUOg",
       "description": "age in which it began",
+      "important": true
+    },
+    {
+      "target": "cysrYGI6LHFaUA",
+      "description": "writer who applied the study of ancient Rome to politics",
+      "important": true
+    },
+    {
+      "target": "dGU2dmBYOnBgRQ",
+      "description": "painter and inventor who is the model of its universal genius",
       "important": true
     },
     {
@@ -25,6 +40,16 @@
     {
       "target": "dkB0WzNfdn5BRg",
       "description": "playwright of the late Renaissance in England",
+      "important": true
+    },
+    {
+      "target": "eS8yfXgsKHlhUw",
+      "description": "sculptor and painter of its high point in Florence and Rome",
+      "important": true
+    },
+    {
+      "target": "eSQuZSRdZkdecQ",
+      "description": "religious movement that used its study of old texts for the Bible",
       "important": true
     }
   ]

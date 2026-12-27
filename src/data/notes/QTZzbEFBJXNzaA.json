@@ -1,0 +1,32 @@
+{
+  "type": "event",
+  "name": "Ninety-five Theses",
+  "summary": "A German professor's list of statements against the sale of indulgences, seen as the start of the Reformation",
+  "date_start": "31 October 1517",
+  "picture": "uh_ninety-five-theses.jpg",
+  "picture_alt": "Printed sheet with the theses in two columns",
+  "notes": "Indulgences were sold as a way to shorten the punishment for sins after death. On this day the list was sent to the archbishop of Mainz. It is not certain that it was also nailed to the church door in Wittenberg.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Luther_95_Thesen.png\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "QjRScig_TWwrOQ",
+      "description": "assembly that condemned their author a few years later",
+      "important": true
+    },
+    {
+      "target": "ZGprOGd3Uzh8Nw",
+      "description": "professor who wrote them",
+      "important": true
+    },
+    {
+      "target": "eSQuZSRdZkdecQ",
+      "description": "period and movement that they started",
+      "important": true
+    }
+  ]
+}

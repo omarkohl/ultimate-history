@@ -17,6 +17,11 @@
   ],
   "relations": [
     {
+      "target": "SldJTjQ3JGdC",
+      "description": "mother, whom he last saw as a baby",
+      "important": true
+    },
+    {
       "target": "aEBPTXg8RnN5Rw",
       "description": "son who took over his belief in the divine right of kings, but not his political skill",
       "important": true
@@ -39,6 +44,11 @@
     {
       "target": "d184W14tVlQ6Mw",
       "description": "emperor who drove his son-in-law, the \"Winter King\", out of Bohemia",
+      "important": true
+    },
+    {
+      "target": "dEl1bjR6SU12Uw",
+      "description": "childless queen of England whose throne he inherited, although she had his mother executed",
       "important": true
     },
     {

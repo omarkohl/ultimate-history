@@ -1,0 +1,23 @@
+{
+  "type": "event",
+  "name": "Battle of Alcácer Quibir",
+  "summary": "Defeat of a Portuguese army in Morocco in which the young king disappeared, which led to the union of Portugal with Spain",
+  "date_start": "4 August 1578",
+  "picture": "uh_battle-of-alcácer-quibir.jpg",
+  "picture_alt": "Engraving of a large army that surrounds a smaller one, with cannon and horsemen",
+  "notes": "It is also called the Battle of the Three Kings: King Sebastian of Portugal, the sultan of Morocco and his deposed rival all died. Many Portuguese believed for a long time that Sebastian would return.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Lagos46_kopie.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Africa::North",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "dGQpfHk4Wz58SA",
+      "description": "king of Spain who took the Portuguese throne two years later",
+      "important": true
+    }
+  ]
+}

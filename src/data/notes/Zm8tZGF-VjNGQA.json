@@ -1,0 +1,33 @@
+{
+  "type": "event",
+  "name": "Publication of <i>De revolutionibus</i>",
+  "summary": "Printing in Nuremberg of the book that says that the Earth and the planets move around the Sun",
+  "date_start": "1543",
+  "picture": "uh_publication-of-de-revolutionibus.jpg",
+  "picture_alt": "Title page of the book in Latin with the year 1543 in Roman numerals",
+  "notes": "The full title means \"On the Revolutions of the Heavenly Spheres\". An editor added an unsigned preface that calls the idea only a model for calculations.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:De_revolutionibus_1543.png\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "bGNTXTBTJGBHZg",
+      "description": "trial of a scientist who defended the ideas of the book",
+      "important": true
+    },
+    {
+      "target": "bnowKzhVQGQwaA",
+      "description": "author, who died in the same year",
+      "important": true
+    },
+    {
+      "target": "cCRwU3VBW3I1Uw",
+      "description": "book that explained with gravity why the planets move around the Sun",
+      "important": true
+    }
+  ]
+}

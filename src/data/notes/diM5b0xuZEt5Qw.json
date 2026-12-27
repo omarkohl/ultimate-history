@@ -1,0 +1,30 @@
+{
+  "type": "person",
+  "name": "Moctezuma II",
+  "known_for": "Aztec ruler whose empire was larger than ever before when the Spanish arrived and took him prisoner",
+  "date_start": "c. 1466",
+  "date_end": "29 June 1520",
+  "picture": "uh_moctezuma-ii.jpg",
+  "picture_alt": "Drawing from an Aztec manuscript: Moctezuma sits on a mat with a turquoise crown",
+  "notes": "He died during a revolt of his city. Spanish sources say that his own people threw stones at him, Aztec sources that the Spanish killed him. He is often called Montezuma.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Moctezuma_Mendoza.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::15th_Century",
+    "UH::Period::16th_Century",
+    "UH::Region::Americas::Central",
+    "UH::Region::Americas::North",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "cVIxPmp3V2pbIQ",
+      "description": "Spanish leader whom he let into his capital and who took him prisoner there",
+      "important": true
+    },
+    {
+      "target": "djIrcXFnRSNFOg",
+      "description": "loss of his capital about a year after his death",
+      "important": true
+    }
+  ]
+}

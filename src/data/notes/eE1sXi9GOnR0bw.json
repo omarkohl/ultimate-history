@@ -1,0 +1,23 @@
+{
+  "type": "event",
+  "name": "Japanese invasions of Korea",
+  "summary": "Two attempts of Japan to conquer its neighbor, stopped by a Korean admiral, Chinese troops and local fighters",
+  "date_start": "1592",
+  "date_end": "1598",
+  "picture": "uh_japanese-invasions-of-korea.jpg",
+  "picture_alt": "Painting of a walled city by the sea attacked from many Japanese ships",
+  "notes": "The first invasion began in 1592, the second in 1597. The admiral was Yi Sun-sin, famous for his armored \"turtle ships\"; he was killed in the last battle. In Korea it is called the Imjin War.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Siege-of-Busanjin-1592.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "T0BwR1h-PnhNdg",
+      "description": "ruler of Japan who ordered them and wanted to conquer China too",
+      "important": true
+    }
+  ]
+}

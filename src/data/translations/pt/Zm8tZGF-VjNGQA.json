@@ -1,0 +1,12 @@
+{
+  "guid": "bL]K|4Agb/",
+  "name": "Publicação de <i>De revolutionibus</i>",
+  "summary": "impressão em Nuremberga do livro que afirma que a Terra e os planetas giram à volta do Sol",
+  "picture_alt": "Folha de rosto do livro em latim com o ano 1543 em numeração romana",
+  "notes": "O título completo significa «Das Revoluções das Esferas Celestes». Um editor acrescentou um prefácio sem assinatura que apresenta a ideia apenas como um modelo para cálculos.",
+  "relations": {
+    "bGNTXTBTJGBHZg": "julgamento de um cientista que defendeu as ideias do livro",
+    "bnowKzhVQGQwaA": "autor, que morreu no mesmo ano",
+    "cCRwU3VBW3I1Uw": "livro que explicou com a gravidade por que razão os planetas giram à volta do Sol"
+  }
+}

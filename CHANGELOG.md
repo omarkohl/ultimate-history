@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - A German, a Portuguese and a Spanish deck. They can be next to the English one in a collection
+- The 16th century: 24 persons, 19 events, 3 periods and 5 questions, from Martin Luther to the fall of the Aztecs and the
+  unification of Japan
 
 ### Changed
 - The files for CrowdAnki are a ZIP file of each release. They are no longer in the Git repository

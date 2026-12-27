@@ -1,0 +1,35 @@
+{
+  "type": "person",
+  "name": "Leonardo da Vinci",
+  "known_for": "Italian painter of the Mona Lisa and the Last Supper, who filled notebooks with studies of anatomy and machines",
+  "date_start": "15 April 1452",
+  "date_end": "2 May 1519",
+  "picture": "uh_leonardo-da-vinci.jpg",
+  "picture_alt": "Drawing in red chalk of Leonardo from the side with long hair and a long beard",
+  "notes": "\"Da Vinci\" only means \"from Vinci\", a town near Florence. His parents were not married: his father was a notary, his mother a young peasant woman.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Francesco_Melzi_-_Portrait_of_Leonardo_(colour_correction).png\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::15th_Century",
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Culture",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "RjEsXkBpSjhaSA",
+      "description": "king in whose service he spent his last years in France",
+      "important": true
+    },
+    {
+      "target": "ZURrSkpXY0RlTA",
+      "description": "cultural movement of which he is the most famous figure",
+      "important": true
+    },
+    {
+      "target": "eS8yfXgsKHlhUw",
+      "description": "younger rival, against whom he was to paint a battle scene in Florence",
+      "important": true
+    }
+  ]
+}

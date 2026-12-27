@@ -1,0 +1,56 @@
+{
+  "type": "period",
+  "name": "Age of Discovery",
+  "summary": "Time in which European sailors reached all oceans and Portugal, Spain and later others built empires overseas",
+  "date_start": "c. 1418",
+  "date_end": "c. 1620",
+  "picture": "uh_age-of-discovery.jpg",
+  "picture_alt": "Page of a Portuguese manuscript with drawings of the ships of Vasco da Gama's fleet of 1502",
+  "notes": "Milestones: Columbus reached America in 1492 and Vasco da Gama reached India by sea in 1498. For many peoples it meant conquest, slavery and new diseases. The dates are estimates.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Gama_squadron_of_1502_Armada_(Livro_das_Armadas).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Global"
+  ],
+  "relations": [
+    {
+      "target": "QzAjR25bRkk7eg",
+      "description": "navigator whose expedition proved that all oceans are connected",
+      "important": true
+    },
+    {
+      "target": "ZCRVVjZGLWVUOg",
+      "description": "period in which the Portuguese voyages along Africa began",
+      "important": true
+    },
+    {
+      "target": "b3o9e0BqNz0yaA",
+      "description": "first voyage around the Earth",
+      "important": true
+    },
+    {
+      "target": "cGZEJEtRLGdIRg",
+      "description": "conquistador who defeated the Inca",
+      "important": true
+    },
+    {
+      "target": "cSE9LTdgdX5NOg",
+      "description": "conquest of the largest state in South America",
+      "important": true
+    },
+    {
+      "target": "cVIxPmp3V2pbIQ",
+      "description": "conquistador who destroyed the Aztec Empire",
+      "important": true
+    },
+    {
+      "target": "dX5KWj8_fFMpTA",
+      "description": "period that its voyages helped to begin",
+      "important": true
+    },
+    {
+      "target": "djIrcXFnRSNFOg",
+      "description": "end of the Aztec Empire",
+      "important": true
+    }
+  ]
+}

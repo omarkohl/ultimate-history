@@ -1,0 +1,33 @@
+{
+  "type": "event",
+  "name": "Siege of Vienna",
+  "summary": "First Ottoman attempt to take the Habsburg city on the Danube, given up after less than three weeks",
+  "date_start": "27 September 1529",
+  "date_end": "15 October 1529",
+  "picture": "uh_siege-of-vienna.jpg",
+  "picture_alt": "Drawing of the Ottoman camp with many tents in front of the city",
+  "notes": "About 75,000 to 100,000 attackers stood against at most 21,000 defenders. After this, Habsburgs and Ottomans fought for Hungary for about 150 years.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Siegeofvienna1529.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "NFVbUURNY1Mz",
+      "description": "sultan who led the attack",
+      "important": true
+    },
+    {
+      "target": "RCljdShTcWEtbw",
+      "description": "second Ottoman attempt, defeated by a relief army more than 150 years later",
+      "important": true
+    },
+    {
+      "target": "amdGVmVXJFVHNA",
+      "description": "emperor whose brother Ferdinand ruled the city",
+      "important": true
+    }
+  ]
+}

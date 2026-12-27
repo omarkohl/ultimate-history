@@ -1,0 +1,50 @@
+{
+  "type": "person",
+  "name": "Francis I of France",
+  "known_for": "French king who brought the Italian Renaissance to France and fought the Habsburgs all his life",
+  "date_start": "12 September 1494",
+  "date_end": "31 March 1547",
+  "picture": "uh_francis-i-of-france.jpg",
+  "picture_alt": "Portrait of Francis with a dark beard, a feathered hat and wide striped silk sleeves",
+  "notes": "He built the castle of Chambord and sent Jacques Cartier to North America. In 1525 he was captured in the Battle of Pavia and was a prisoner in Spain until 1526.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Ier_Louvre.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Culture",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "NFVbUURNY1Mz",
+      "description": "Muslim sultan with whom he made an alliance against the Habsburgs, a scandal in Christian Europe",
+      "important": true
+    },
+    {
+      "target": "UD1dMX5DaTtGTA",
+      "description": "daughter-in-law from the Medici family, who married his son Henry",
+      "important": true
+    },
+    {
+      "target": "Y3hePE9jd1h5QQ",
+      "description": "English king whom he met at the splendid Field of the Cloth of Gold",
+      "important": true
+    },
+    {
+      "target": "ZURrSkpXY0RlTA",
+      "description": "Italian cultural movement that he brought to France",
+      "important": true
+    },
+    {
+      "target": "amdGVmVXJFVHNA",
+      "description": "rival who won the election as emperor against him and later held him prisoner",
+      "important": true
+    },
+    {
+      "target": "dGU2dmBYOnBgRQ",
+      "description": "old painter whom he invited to France and gave a house near his castle",
+      "important": true
+    }
+  ]
+}

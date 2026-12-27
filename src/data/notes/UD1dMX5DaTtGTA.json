@@ -1,0 +1,48 @@
+{
+  "type": "person",
+  "name": "Catherine de' Medici",
+  "known_for": "Queen of France from Florence who was mother of three kings and held power during the religious wars",
+  "date_start": "13 April 1519",
+  "date_end": "5 January 1589",
+  "picture": "uh_catherine-de-medici.jpg",
+  "picture_alt": "Portrait of Catherine in the black clothes and hood of a widow with a small white ruff",
+  "notes": "Her husband, Henry II, died in 1559 after an accident in a tournament. She was regent for her son Charles IX, who became king at the age of ten.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Catherine_de_M%C3%A9dicis_-_entourage_de_Fran%C3%A7ois_Clouet.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RjEsXkBpSjhaSA",
+      "description": "father-in-law, who arranged her marriage with the pope",
+      "important": true
+    },
+    {
+      "target": "SkxwJTtAaF1dTg",
+      "description": "massacre for which she is often blamed",
+      "important": true
+    },
+    {
+      "target": "SldJTjQ3JGdC",
+      "description": "daughter-in-law, who was married to her eldest son Francis II",
+      "important": true
+    },
+    {
+      "target": "ZF9aYSgvYlNkYA",
+      "description": "Protestant son-in-law, who became king after all her sons were dead",
+      "important": true
+    },
+    {
+      "target": "aiwxTSZwJVZfWw",
+      "description": "civil wars that filled the reigns of her sons",
+      "important": true
+    },
+    {
+      "target": "cysrYGI6LHFaUA",
+      "description": "political writer from Florence who dedicated The Prince to her father",
+      "important": true
+    }
+  ]
+}
