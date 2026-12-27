@@ -34,6 +34,7 @@ function note(over: Partial<Note> = {}): Note {
     notes: "",
     source_license: "",
     tags: ["UH::Region::Europe"],
+    translations: {},
     version: "v1",
     ...over,
   };

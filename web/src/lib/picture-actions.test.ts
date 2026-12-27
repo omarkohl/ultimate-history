@@ -21,6 +21,7 @@ const person = (over: Partial<Note> = {}): Note => ({
   notes: "",
   source_license: "",
   tags: [],
+  translations: {},
   version: "v0",
   ...over,
 });

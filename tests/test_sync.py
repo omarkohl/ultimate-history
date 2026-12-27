@@ -21,7 +21,7 @@ from tests.factories import (
 from uh.app import create_app, create_store
 from uh.cli import sync_command
 from uh.codec import decode, encode
-from uh.model import Dataset, Relation, note_id
+from uh.model import LANGUAGES, Dataset, Relation, note_id
 from uh.sync import SyncError, sync
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -152,7 +152,8 @@ def test_sync_makes_the_media_of_the_deck_equal_to_the_source(tmp_path: Path) ->
 
 def test_sync_does_not_export_files_that_cannot_be_loaded(tmp_path: Path) -> None:
     repo = small_repo(tmp_path)
-    note_file(repo, "p2").unlink()
+    for language in (None, *LANGUAGES):
+        note_file(repo, "p2", language).unlink()
     result = sync(create_store(repo))
     assert [e.code for e in result.errors] == ["unknown_reference"]
     assert not (repo / DECK).exists()

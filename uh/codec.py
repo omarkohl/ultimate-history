@@ -1,18 +1,23 @@
 import json
 import re
 from collections import Counter
+from collections.abc import Sequence
+from contextlib import suppress
 from dataclasses import dataclass, replace
 from typing import Any
 
 from uh.dates import short_date
 from uh.model import (
+    LANGUAGES,
     MAX_IMPORTANT,
     TARGET_KINDS,
     Dataset,
+    Language,
     Note,
     NoteType,
     Relation,
     Tag,
+    Translation,
     guid_of,
     note_id,
 )
@@ -20,6 +25,7 @@ from uh.references import Reference, format_reference, parse_reference
 
 TAGS_FILE = "tags.json"
 NOTES_FOLDER = "notes/"
+TRANSLATIONS_FOLDER = "translations/"
 KINDS: tuple[NoteType, ...] = ("person", "event", "qa", "cloze", "period")
 PERSONAL_KINDS = ("person", "event", "period")
 PERSONAL_TARGETS = ("person", "event")
@@ -140,7 +146,7 @@ def decode(files: dict[str, bytes]) -> Dataset | LoadErrors:
         try:
             if file == TAGS_FILE:
                 tags = [_tag_of(k, v) for k, v in _object(data).items()]
-            else:
+            elif not file.startswith(TRANSLATIONS_FOLDER):
                 note, outgoing = _note_of(file, _object(data))
                 notes.append(note)
                 relations += outgoing
@@ -148,14 +154,21 @@ def decode(files: dict[str, bytes]) -> Dataset | LoadErrors:
             errors.append(LoadError(file, e.code, str(e)))
     known = {n.guid: n for n in notes}
     # A file with an error is no reason to report each relation to its note too.
-    ids = {f.removeprefix(NOTES_FOLDER).removesuffix(".json") for f in files}
+    ids = {
+        f.removeprefix(NOTES_FOLDER).removesuffix(".json")
+        for f in files
+        if f.startswith(NOTES_FOLDER)
+    }
     for r in relations:
         if r.target not in known and note_id(r.target) not in ids:
             message = f"no note has the id {note_id(r.target)!r}"
             errors.append(LoadError(path_of(r.source), "unknown_reference", message))
     errors += _target_errors(relations, known)
+    loaded, wrong = _translated(Dataset(tuple(notes), tuple(relations)), files, ids)
+    errors += wrong
     if errors:
         return LoadErrors(tuple(errors))
+    notes, relations = list(loaded.notes), list(loaded.relations)
     pairs = {(r.source, r.target) for r in relations}
     # Two branches can each be right: one marks a relation, one adds the reverse.
     relations = [
@@ -166,6 +179,62 @@ def decode(files: dict[str, bytes]) -> Dataset | LoadErrors:
     place = {n.guid: i for i, n in enumerate(notes)}
     relations.sort(key=lambda r: (not r.important, place[r.source], place[r.target]))
     return Dataset(tuple(notes), tuple(relations), tuple(tags))
+
+
+def decode_notes(files: dict[str, bytes]) -> Dataset:
+    """What can be read of single files, without a check of the whole."""
+    notes: list[Note] = []
+    relations: list[Relation] = []
+    for file, data in files.items():
+        if file.startswith(NOTES_FOLDER):
+            with suppress(_FileError):
+                note, outgoing = _note_of(file, _object(data))
+                notes.append(note)
+                relations += outgoing
+    return _translated(Dataset(tuple(notes), tuple(relations)), files, set())[0]
+
+
+def _translated(
+    dataset: Dataset, files: dict[str, bytes], unread: set[str]
+) -> tuple[Dataset, list[LoadError]]:
+    """The notes with the texts of the translation files.
+
+    A translation of a relation that is gone is dropped: two branches can each be right.
+    """
+    errors: list[LoadError] = []
+    notes = {n.guid: n for n in dataset.notes}
+    relations = {(r.source, r.target): r for r in dataset.relations}
+    for file, data in files.items():
+        if not file.startswith(TRANSLATIONS_FOLDER):
+            continue
+        try:
+            folder, _, stem = file.removesuffix(".json").rpartition("/")
+            name = folder.removeprefix(TRANSLATIONS_FOLDER)
+            language = next((k for k in LANGUAGES if k == name), None)
+            if language is None:
+                raise _FileError("unknown_language", f"unknown language {name!r}")
+            guid = _guid(stem, "bad_file_name")
+            if guid not in notes:
+                if stem in unread:
+                    continue
+                raise _FileError("unknown_note", f"no note has the id {stem!r}")
+            found, texts, marks = _translation_of(notes[guid].type, _object(data))
+            with_it = {**notes[guid].translations, language: found}
+            notes[guid] = replace(notes[guid], translations=with_it)
+            for target, text in texts.items():
+                if r := relations.get((guid, target)):
+                    checked = {language: marks[target]} if target in marks else {}
+                    relations[(guid, target)] = replace(
+                        r,
+                        translations={**r.translations, language: text},
+                        checked={**r.checked, **checked},
+                    )
+        except _FileError as e:
+            errors.append(LoadError(file, e.code, str(e)))
+    out = replace(
+        dataset, notes=tuple(notes.values()), relations=tuple(relations.values())
+    )
+    return out, errors
 
 
 def _target_errors(
@@ -252,14 +321,48 @@ def _guid(id_: str, code: str) -> str:
     return guid
 
 
-def path_of(guid: str) -> str:
-    return f"{NOTES_FOLDER}{note_id(guid)}.json"
+def path_of(guid: str, language: Language | None = None) -> str:
+    folder = f"{TRANSLATIONS_FOLDER}{language}/" if language else NOTES_FOLDER
+    return f"{folder}{note_id(guid)}.json"
 
 
 def text_fields(kind: NoteType) -> tuple[str, ...]:
     own = tuple(OWN_COLUMNS[kind].values())
     alt = ("picture_alt",) if "picture" in own else ()
     return (*own, *alt, "notes", "source_license")
+
+
+def translatable(kind: NoteType) -> tuple[str, ...]:
+    shared = ("date_start", "date_end", "picture", "source_license")
+    return tuple(f for f in text_fields(kind) if f not in shared)
+
+
+def _part(value: dict[str, Any], name: str) -> dict[str, Any]:
+    found = value.get(name, {})
+    if not isinstance(found, dict):
+        raise _FileError("bad_value", f"{name} must be an object {{...}}")
+    return found
+
+
+def _by_target(value: dict[str, Any]) -> dict[str, str]:
+    found = _part(value, "relations")
+    return {_guid(k, "bad_value"): _text("relations", v) for k, v in found.items()}
+
+
+def _translation_of(
+    kind: NoteType, value: dict[str, Any]
+) -> tuple[Translation, dict[str, str], dict[str, str]]:
+    """The texts of the note, then those and the marks of its relations by target."""
+    fields = translatable(kind)
+    _only(value, ("guid", *fields, "relations", "checked"))
+    marks = _part(value, "checked")
+    _only(marks, (*fields, "relations"))
+    translation = Translation(
+        _text("guid", value.get("guid", "")),
+        {f: _text(f, value[f]) for f in fields if f in value},
+        {f: _text("checked", marks[f]) for f in fields if f in marks},
+    )
+    return translation, _by_target(value), _by_target(marks)
 
 
 def _note_of(file: str, value: dict[str, Any]) -> tuple[Note, list[Relation]]:
@@ -288,7 +391,7 @@ def _note_of(file: str, value: dict[str, Any]) -> tuple[Note, list[Relation]]:
             _flag("important", r.get("important", False)),
             _flag("one_way", r.get("one_way", False)),
         )
-    note = Note(guid=guid, type=kind, tags=tags, **texts)
+    note = Note(guid=guid, type=kind, tags=tags, translations={}, **texts)
     return note, list(relations.values())
 
 
@@ -296,25 +399,66 @@ def encode(dataset: Dataset) -> dict[str, bytes]:
     tags = sorted(dataset.tags, key=lambda t: t.name)
     out = {TAGS_FILE: _json({t.name: t.description for t in tags})}
     for note in dataset.notes:
-        value: dict[str, Any] = {"type": note.type}
-        value |= {f: getattr(note, f) for f in text_fields(note.type)}
-        value["tags"] = sorted(note.tags)
-        # By target: two branches that each add one seldom meet at the same place.
-        value["relations"] = [
-            _filled(
-                {
-                    "target": note_id(r.target),
-                    "description": r.description,
-                    "important": r.important,
-                    "one_way": r.one_way,
-                }
-            )
-            for r in sorted(
-                dataset.outgoing(note.guid), key=lambda r: note_id(r.target)
-            )
-        ]
-        out[path_of(note.guid)] = _json(_filled(value))
+        out |= _files_of(note, dataset.outgoing(note.guid))
     return out
+
+
+def encode_change(
+    old: Dataset, files: dict[str, bytes], new: Dataset
+) -> dict[str, bytes]:
+    """Like `encode(new)`, with the `files` of the old notes that did not change."""
+    out = encode(replace(new, notes=(), relations=()))
+    for note in new.notes:
+        outgoing = new.outgoing(note.guid)
+        same = old.note(note.guid) == note and old.outgoing(note.guid) == outgoing
+        if same:
+            paths = [path_of(note.guid, k) for k in (None, *LANGUAGES)]
+            out |= {name: files[name] for name in paths if name in files}
+        else:
+            out |= _files_of(note, outgoing)
+    return out
+
+
+def _files_of(note: Note, outgoing: Sequence[Relation]) -> dict[str, bytes]:
+    value: dict[str, Any] = {"type": note.type}
+    value |= {f: getattr(note, f) for f in text_fields(note.type)}
+    value["tags"] = sorted(note.tags)
+    # By target: two branches that each add one seldom meet at the same place.
+    value["relations"] = [
+        _filled(
+            {
+                "target": note_id(r.target),
+                "description": r.description,
+                "important": r.important,
+                "one_way": r.one_way,
+            }
+        )
+        for r in sorted(outgoing, key=lambda r: note_id(r.target))
+    ]
+    out = {path_of(note.guid): _json(_filled(value))}
+    for language in LANGUAGES:
+        if texts := _translation_file(note, outgoing, language):
+            out[path_of(note.guid, language)] = _json(texts)
+    return out
+
+
+def _translation_file(
+    note: Note, outgoing: Sequence[Relation], language: Language
+) -> dict[str, Any]:
+    t = note.translations.get(language, Translation())
+    fields = translatable(note.type)
+    ids = {note_id(r.target): r for r in outgoing}
+    texts = {k: r.translations.get(language) for k, r in sorted(ids.items())}
+    marks = {k: r.checked.get(language) for k, r in sorted(ids.items())}
+    checked = {f: t.checked.get(f) for f in fields}
+    return _filled(
+        {
+            "guid": t.guid,
+            **{f: t.texts.get(f) for f in fields},
+            "relations": _filled(texts),
+            "checked": _filled({**checked, "relations": _filled(marks)}),
+        }
+    )
 
 
 def _filled(value: dict[str, Any]) -> dict[str, Any]:

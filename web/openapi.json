@@ -24,6 +24,49 @@
         }
       }
     },
+    "/api/translations/{language}": {
+      "get": {
+        "summary": "Translations",
+        "operationId": "translations_api_translations__language__get",
+        "parameters": [
+          {
+            "name": "language",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "de",
+                "es"
+              ],
+              "type": "string",
+              "title": "Language"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranslationsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/notes": {
       "get": {
         "summary": "Find Notes",
@@ -1691,6 +1734,10 @@
             "title": "Tags",
             "default": []
           },
+          "translations": {
+            "$ref": "#/components/schemas/Texts",
+            "default": {}
+          },
           "ref": {
             "anyOf": [
               {
@@ -1778,6 +1825,28 @@
             "type": "array",
             "title": "Tags",
             "default": []
+          },
+          "translations": {
+            "$ref": "#/components/schemas/Texts",
+            "default": {}
+          },
+          "checked": {
+            "$ref": "#/components/schemas/Marks",
+            "default": {}
+          },
+          "guids": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "enum": [
+                "de",
+                "es"
+              ]
+            },
+            "type": "object",
+            "title": "Guids",
+            "default": {}
           }
         },
         "type": "object",
@@ -1800,6 +1869,11 @@
               "UH::Period::19th_Century",
               "UH::Region::Europe"
             ],
+            "translations": {
+              "de": {
+                "name": "Testperson A"
+              }
+            },
             "type": "person"
           }
         ]
@@ -2231,6 +2305,21 @@
         ],
         "title": "LastSyncOut"
       },
+      "Marks": {
+        "additionalProperties": {
+          "additionalProperties": {
+            "type": "boolean"
+          },
+          "type": "object"
+        },
+        "propertyNames": {
+          "enum": [
+            "de",
+            "es"
+          ]
+        },
+        "type": "object"
+      },
       "MediaOut": {
         "properties": {
           "kind": {
@@ -2340,6 +2429,19 @@
             "type": "array",
             "title": "Tags"
           },
+          "translations": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TranslationOut"
+            },
+            "propertyNames": {
+              "enum": [
+                "de",
+                "es"
+              ]
+            },
+            "type": "object",
+            "title": "Translations"
+          },
           "version": {
             "type": "string",
             "title": "Version"
@@ -2377,6 +2479,7 @@
           "notes",
           "source_license",
           "tags",
+          "translations",
           "version",
           "outgoing",
           "incoming"
@@ -2509,6 +2612,19 @@
             "type": "array",
             "title": "Tags"
           },
+          "translations": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TranslationOut"
+            },
+            "propertyNames": {
+              "enum": [
+                "de",
+                "es"
+              ]
+            },
+            "type": "object",
+            "title": "Translations"
+          },
           "version": {
             "type": "string",
             "title": "Version"
@@ -2532,6 +2648,7 @@
           "notes",
           "source_license",
           "tags",
+          "translations",
           "version"
         ],
         "title": "NoteOut"
@@ -2632,6 +2749,14 @@
               }
             ],
             "title": "Tags"
+          },
+          "translations": {
+            "$ref": "#/components/schemas/Texts",
+            "default": {}
+          },
+          "checked": {
+            "$ref": "#/components/schemas/Marks",
+            "default": {}
           }
         },
         "type": "object",
@@ -2640,6 +2765,11 @@
           {
             "fields": {
               "notes": "A new note"
+            },
+            "translations": {
+              "de": {
+                "notes": "Eine neue Notiz"
+              }
             },
             "version": "0123456789abcdef"
           }
@@ -2678,6 +2808,63 @@
           "extra"
         ],
         "title": "PeriodTagsOut"
+      },
+      "PlaceOut": {
+        "properties": {
+          "note_id": {
+            "type": "string",
+            "title": "Note Id"
+          },
+          "guid": {
+            "type": "string",
+            "title": "Guid"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "target_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Id"
+          },
+          "target_guid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Guid"
+          },
+          "target_title": {
+            "type": "string",
+            "title": "Target Title"
+          }
+        },
+        "type": "object",
+        "required": [
+          "note_id",
+          "guid",
+          "title",
+          "field",
+          "target_id",
+          "target_guid",
+          "target_title"
+        ],
+        "title": "PlaceOut"
       },
       "PrivacyOut": {
         "properties": {
@@ -2795,6 +2982,34 @@
               }
             ],
             "title": "Reverse Description"
+          },
+          "translations": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "enum": [
+                "de",
+                "es"
+              ]
+            },
+            "type": "object",
+            "title": "Translations",
+            "default": {}
+          },
+          "checked": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "propertyNames": {
+              "enum": [
+                "de",
+                "es"
+              ]
+            },
+            "type": "object",
+            "title": "Checked",
+            "default": {}
           }
         },
         "type": "object",
@@ -2847,6 +3062,19 @@
           "one_way": {
             "type": "boolean",
             "title": "One Way"
+          },
+          "translations": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "enum": [
+                "de",
+                "es"
+              ]
+            },
+            "type": "object",
+            "title": "Translations"
           }
         },
         "type": "object",
@@ -2859,7 +3087,8 @@
           "target_title",
           "description",
           "important",
-          "one_way"
+          "one_way",
+          "translations"
         ],
         "title": "RelationOut"
       },
@@ -3052,6 +3281,20 @@
             "type": "string",
             "title": "Alt",
             "default": ""
+          },
+          "alt_translations": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "enum": [
+                "de",
+                "es"
+              ]
+            },
+            "type": "object",
+            "title": "Alt Translations",
+            "default": {}
           }
         },
         "type": "object",
@@ -3064,6 +3307,9 @@
         "examples": [
           {
             "alt": "Describe the picture",
+            "alt_translations": {
+              "de": "Beschreibe das Bild"
+            },
             "note": {
               "guid": "ABC123"
             },
@@ -3121,6 +3367,34 @@
               }
             ],
             "title": "Reverse Description"
+          },
+          "translations": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "enum": [
+                "de",
+                "es"
+              ]
+            },
+            "type": "object",
+            "title": "Translations",
+            "default": {}
+          },
+          "checked": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "propertyNames": {
+              "enum": [
+                "de",
+                "es"
+              ]
+            },
+            "type": "object",
+            "title": "Checked",
+            "default": {}
           }
         },
         "type": "object",
@@ -3141,6 +3415,9 @@
             },
             "target": {
               "guid": "ABC123"
+            },
+            "translations": {
+              "de": "warum das Ziel wichtig ist"
             }
           }
         ]
@@ -3297,6 +3574,71 @@
         ],
         "title": "TagUsageOut"
       },
+      "Texts": {
+        "additionalProperties": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "propertyNames": {
+          "enum": [
+            "de",
+            "es"
+          ]
+        },
+        "type": "object"
+      },
+      "TranslationOut": {
+        "properties": {
+          "guid": {
+            "type": "string",
+            "title": "Guid"
+          },
+          "texts": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Texts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "guid",
+          "texts"
+        ],
+        "title": "TranslationOut"
+      },
+      "TranslationsOut": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "missing": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceOut"
+            },
+            "type": "array",
+            "title": "Missing"
+          },
+          "old": {
+            "items": {
+              "$ref": "#/components/schemas/PlaceOut"
+            },
+            "type": "array",
+            "title": "Old"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "missing",
+          "old"
+        ],
+        "title": "TranslationsOut"
+      },
       "UpdateNote": {
         "properties": {
           "op": {
@@ -3339,6 +3681,14 @@
               }
             ],
             "title": "Tags"
+          },
+          "translations": {
+            "$ref": "#/components/schemas/Texts",
+            "default": {}
+          },
+          "checked": {
+            "$ref": "#/components/schemas/Marks",
+            "default": {}
           }
         },
         "type": "object",
@@ -3349,6 +3699,11 @@
         "title": "UpdateNote",
         "examples": [
           {
+            "checked": {
+              "es": {
+                "known_for": true
+              }
+            },
             "fields": {
               "known_for": "A corrected fact"
             },
@@ -3356,6 +3711,11 @@
               "guid": "ABC123"
             },
             "op": "update_note",
+            "translations": {
+              "de": {
+                "known_for": "Eine Korrektur"
+              }
+            },
             "version": "0123456789abcdef"
           }
         ]

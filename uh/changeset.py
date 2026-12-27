@@ -4,17 +4,27 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from uh.codec import source_label
+from uh.codec import source_label, translatable
 from uh.model import (
+    LANGUAGES,
     MAX_IMPORTANT,
     TARGET_KINDS,
     Dataset,
+    Language,
     Note,
     NoteType,
     Relation,
+    Translation,
     note_id,
+    text_hash,
 )
-from uh.validation import IMAGE_EXTENSIONS, extension_of, image_name, validate_data
+from uh.validation import (
+    IMAGE_EXTENSIONS,
+    extension_of,
+    image_name,
+    validate_data,
+    with_guids,
+)
 
 COMMON_FIELDS = ("notes", "source_license")
 FIELDS: dict[NoteType, tuple[str, ...]] = {
@@ -24,6 +34,10 @@ FIELDS: dict[NoteType, tuple[str, ...]] = {
     "cloze": ("text",),
     "period": ("name", "summary", "date_start", "date_end"),
 }
+
+
+type Texts = dict[Language, dict[str, str]]
+type Marks = dict[Language, dict[str, bool]]
 
 
 class NoteRef(BaseModel):
@@ -56,6 +70,7 @@ class CreateNote(BaseModel):
                         "date_end": "1850",
                     },
                     "tags": ["UH::Period::19th_Century", "UH::Region::Europe"],
+                    "translations": {"de": {"name": "Testperson A"}},
                 }
             ]
         }
@@ -67,6 +82,9 @@ class CreateNote(BaseModel):
     type: NoteType
     fields: dict[str, str] = {}
     tags: list[str] = []
+    translations: Texts = {}
+    checked: Marks = {}
+    guids: dict[Language, str] = {}
 
 
 class UpdateNote(BaseModel):
@@ -78,6 +96,8 @@ class UpdateNote(BaseModel):
                     "note": {"guid": "ABC123"},
                     "version": "0123456789abcdef",
                     "fields": {"known_for": "A corrected fact"},
+                    "translations": {"de": {"known_for": "Eine Korrektur"}},
+                    "checked": {"es": {"known_for": True}},
                 }
             ]
         }
@@ -88,6 +108,8 @@ class UpdateNote(BaseModel):
     version: str | None = None
     fields: dict[str, str] = {}
     tags: list[str] | None = None
+    translations: Texts = {}
+    checked: Marks = {}
 
 
 class DeleteNote(BaseModel):
@@ -120,6 +142,7 @@ class SetRelation(BaseModel):
                     "target": {"guid": "ABC123"},
                     "description": "why the target matters to the source",
                     "reverse_description": "optional, creates the other direction",
+                    "translations": {"de": "warum das Ziel wichtig ist"},
                 }
             ]
         }
@@ -132,6 +155,8 @@ class SetRelation(BaseModel):
     important: bool | None = None
     one_way: bool | None = None
     reverse_description: str | None = None
+    translations: dict[Language, str] = {}
+    checked: dict[Language, bool] = {}
 
 
 class DeleteRelation(BaseModel):
@@ -161,6 +186,7 @@ class SetPicture(BaseModel):
                     "note": {"guid": "ABC123"},
                     "upload_id": "0123456789abcdef.png",
                     "alt": "Describe the picture",
+                    "alt_translations": {"de": "Beschreibe das Bild"},
                 }
             ]
         }
@@ -170,6 +196,7 @@ class SetPicture(BaseModel):
     note: NoteRef
     upload_id: str
     alt: str = ""
+    alt_translations: dict[Language, str] = {}
 
 
 class RemovePicture(BaseModel):
@@ -328,9 +355,16 @@ class _Run:
         if not self.valid_fields(op.type, op.fields, fields_of(op.type)):
             return
         guid = op.guid or self.new_guid()
-        self.notes[guid] = Note(
-            guid=guid, type=op.type, tags=tuple(op.tags), **op.fields
+        note = Note(
+            guid=guid,
+            type=op.type,
+            tags=tuple(op.tags),
+            translations={k: Translation(v) for k, v in op.guids.items()},
+            **op.fields,
         )
+        if (done := self.translate(note, op.translations, op.checked)) is None:
+            return
+        self.notes[guid] = with_guids(done, self.new_guid)
         if op.ref is not None:
             self.refs[op.ref] = guid
         self.touch(guid)
@@ -344,8 +378,32 @@ class _Run:
             return
         if op.tags is not None:
             note = replace(note, tags=tuple(op.tags))
-        self.notes[guid] = replace(note, **dict[str, Any](op.fields))
+        note = replace(note, **dict[str, Any](op.fields))
+        if (done := self.translate(note, op.translations, op.checked)) is None:
+            return
+        self.notes[guid] = done
         self.touch(guid)
+
+    def translate(self, note: Note, texts: Texts, checked: Marks) -> Note | None:
+        languages = dict(note.translations)
+        ok = True
+        for language in dict.fromkeys((*texts, *checked)):
+            new, marks = texts.get(language, {}), checked.get(language, {})
+            for name in sorted({*new, *marks} - set(translatable(note.type))):
+                msg = f"{name!r} of a {note.type} has no translation"
+                self.fail(f"translations.{language}.{name}", "unknown_field", msg)
+                ok = False
+            if ok:
+                old = languages.get(language, Translation())
+                kept = {f: h for f, h in old.checked.items() if f not in new}
+                marked = {
+                    f: text_hash(getattr(note, f)) for f, on in marks.items() if on
+                }
+                left = {f: h for f, h in kept.items() if f not in marks}
+                languages[language] = replace(
+                    old, texts={**old.texts, **new}, checked={**left, **marked}
+                )
+        return replace(note, translations=languages) if ok else None
 
     def delete(self, op: DeleteNote) -> None:
         guid = self.resolve(op.note, "note")
@@ -374,6 +432,16 @@ class _Run:
         if ok and op.one_way is not None:
             rel = self.rels[(source, target)]
             self.rels[(source, target)] = replace(rel, one_way=op.one_way)
+        if ok:
+            rel = self.rels[(source, target)]
+            marks = {k: h for k, h in rel.checked.items() if k not in op.translations}
+            for language, on in op.checked.items():
+                marks.pop(language, None)
+                if on:
+                    marks[language] = text_hash(rel.description)
+            self.rels[(source, target)] = replace(
+                rel, translations={**rel.translations, **op.translations}, checked=marks
+            )
         if ok and op.one_way:
             back = (target, source) in self.rels or op.reverse_description is not None
             if back:
@@ -420,8 +488,9 @@ class _Run:
             self.fail(fields[1], "no_free_slot", msg, source)
             return False
         one_way = existing.one_way if existing else False
-        self.rels[(source, target)] = Relation(
-            source, target, description, important, one_way
+        old = existing or Relation(source, target)
+        self.rels[(source, target)] = replace(
+            old, description=description, important=important, one_way=one_way
         )
         back = self.rels.get((target, source))
         if back and back.one_way:
@@ -456,9 +525,11 @@ class _Run:
             msg = "only persons, events and periods have pictures"
             self.fail("note", "bad_picture_target", msg)
             return
-        self.notes[guid] = replace(
-            note, picture=image_name(note, ext), picture_alt=op.alt
+        note = replace(
+            without_alt(note), picture=image_name(note, ext), picture_alt=op.alt
         )
+        alt: Texts = {k: {"picture_alt": v} for k, v in op.alt_translations.items()}
+        self.notes[guid] = self.translate(note, alt, {}) or note
         self.uploads[guid] = op.upload_id
         self.touch(guid)
 
@@ -469,7 +540,7 @@ class _Run:
         if not self.notes[guid].picture:
             self.fail("note", "no_picture", "note has no picture")
             return
-        self.notes[guid] = replace(self.notes[guid], picture="", picture_alt="")
+        self.notes[guid] = replace(without_alt(self.notes[guid]), picture="")
         self.uploads.pop(guid, None)
         self.touch(guid)
 
@@ -479,12 +550,13 @@ class _Run:
                 expected = image_name(note, extension_of(note.picture).lower())
                 if expected != note.picture:
                     self.notes[guid] = replace(note, picture=expected)
+            self.notes[guid] = _tidy(self.notes[guid])
         order = [n.guid for n in self.orig.notes if n.guid in self.notes]
         order += [g for g in self.notes if g not in set(order)]
         return replace(
             self.orig,
             notes=tuple(self.notes[g] for g in order),
-            relations=tuple(self.rels.values()),
+            relations=tuple(_tidy_relation(r) for r in self.rels.values()),
         )
 
     def media(self, final: Dataset) -> tuple[tuple[MediaAction, ...], dict[str, str]]:
@@ -572,6 +644,61 @@ def editable(note: Note) -> dict[str, str]:
     return {f: getattr(note, f) for f in (*fields_of(note.type), *picture)}
 
 
+def without_alt(note: Note) -> Note:
+    """A description belongs to one picture, and so do its translations."""
+
+    def rest(texts: dict[str, str]) -> dict[str, str]:
+        return {f: t for f, t in texts.items() if f != "picture_alt"}
+
+    left = {
+        k: replace(t, texts=rest(t.texts), checked=rest(t.checked))
+        for k, t in note.translations.items()
+    }
+    return replace(note, picture_alt="", translations=left)
+
+
+def alt_translations(note: Note) -> dict[Language, str]:
+    found = {k: note.translations.get(k, Translation()) for k in LANGUAGES}
+    return {
+        k: t.texts["picture_alt"] for k, t in found.items() if "picture_alt" in t.texts
+    }
+
+
+def _tidy(note: Note) -> Note:
+    """Without translations of an empty text, and without marks of no translation."""
+    out: dict[Language, Translation] = {}
+    for language, t in note.translations.items():
+        texts = {f: v for f, v in t.texts.items() if v and getattr(note, f)}
+        marks = {f: h for f, h in t.checked.items() if f in texts}
+        out[language] = replace(t, texts=texts, checked=marks)
+    return replace(note, translations=out)
+
+
+def _tidy_relation(r: Relation) -> Relation:
+    texts = {k: v for k, v in r.translations.items() if v and r.description}
+    marks = {k: h for k, h in r.checked.items() if k in texts}
+    return replace(r, translations=texts, checked=marks)
+
+
+def _text_changes(now: Note, goal: Note, *, alt: bool) -> tuple[Texts, Marks]:
+    """The translations and marks that make `goal` from `now`."""
+    texts: Texts = {}
+    marks: Marks = {}
+    for language in LANGUAGES:
+        a = now.translations.get(language, Translation())
+        b = goal.translations.get(language, Translation())
+        for f in translatable(goal.type):
+            if f == "picture_alt" and not alt:
+                continue
+            if a.texts.get(f, "") != b.texts.get(f, ""):
+                texts.setdefault(language, {})[f] = b.texts.get(f, "")
+            on = b.checked.get(f) == text_hash(getattr(goal, f))
+            again = on and f in texts.get(language, {})
+            if a.checked.get(f) != b.checked.get(f) or again:
+                marks.setdefault(language, {})[f] = on
+    return texts, marks
+
+
 def steps_between(
     start: Dataset, goal: Dataset, uploads: dict[str, str], no_picture: set[str]
 ) -> Changeset:
@@ -597,6 +724,8 @@ def steps_between(
             )
     for note in goal.notes:
         if start.note(note.guid) is None:
+            empty = Note(note.guid, note.type)
+            texts, marks = _text_changes(empty, note, alt=False)
             ops.append(
                 CreateNote(
                     op="create_note",
@@ -604,16 +733,20 @@ def steps_between(
                     type=note.type,
                     fields={f: getattr(note, f) for f in fields_of(note.type)},
                     tags=list(note.tags),
+                    translations=texts,
+                    checked=marks,
+                    guids={k: note.translations[k].guid for k in note.translations},
                 )
             )
     for note in goal.notes:
         current = start.note(note.guid)
         if current is None:
             continue
+        texts, marks = _text_changes(current, note, alt=note.guid not in uploads)
         now = editable(current)
         fields = {k: v for k, v in editable(note).items() if k in now and now[k] != v}
         tags = list(note.tags) if note.tags != current.tags else None
-        if fields or tags is not None:
+        if fields or tags is not None or texts or marks:
             ops.append(
                 UpdateNote(
                     op="update_note",
@@ -621,6 +754,8 @@ def steps_between(
                     version=start.version(note.guid),
                     fields=fields,
                     tags=tags,
+                    translations=texts,
+                    checked=marks,
                 )
             )
     for note in goal.notes:
@@ -631,6 +766,7 @@ def steps_between(
                     note=NoteRef(guid=note.guid),
                     upload_id=uploads[note.guid],
                     alt=note.picture_alt,
+                    alt_translations=alt_translations(note),
                 )
             )
         elif note.guid in no_picture and start.note(note.guid) is not None:
@@ -646,6 +782,10 @@ def steps_between(
                 description=r.description,
                 important=r.important,
                 one_way=r.one_way,
+                translations={k: r.translations.get(k, "") for k in LANGUAGES},
+                checked={
+                    k: h == text_hash(r.description) for k, h in r.checked.items()
+                },
             )
         )
     return Changeset(ops=ops)

@@ -29,18 +29,21 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from uh.auth import AccessMiddleware, Hosting, auth_router, user_of
 from uh.cards import TemplateError, cards_of
-from uh.changeset import Changeset, Errors, Result, fields_of
+from uh.changeset import Changeset, Errors, Marks, Result, Texts, fields_of
 from uh.dates import year_of
 from uh.draft import PICTURE, Key
 from uh.drafts import DraftError, Drafts, Pending, Person
 from uh.feedback import MAX_CONTACT, MAX_TEXT, Feedback, TooManyError
+from uh.history import History
 from uh.index import QueryError
 from uh.mail import Mailer
 from uh.middleware import SecurityMiddleware, error_body
 from uh.model import (
+    LANGUAGES,
     MAX_IMPORTANT,
     TARGET_KINDS,
     Dataset,
+    Language,
     Note,
     NoteType,
     Relation,
@@ -51,6 +54,7 @@ from uh.note_models import read_note_model
 from uh.publish import Publisher
 from uh.store import MAX_UPLOAD_BYTES, FilesInvalidError, Store, UploadError
 from uh.sync import SyncError, SyncResult, sync
+from uh.translations import Place, report
 from uh.validation import Error, check_files, period_mismatches
 
 MAX_JSON_BYTES = 1_000_000
@@ -67,6 +71,11 @@ CONFLICT_CODES = {
     "empty_draft",
     "needs_note",
 }
+
+
+class TranslationOut(BaseModel):
+    guid: str
+    texts: dict[str, str]
 
 
 class NoteOut(BaseModel):
@@ -86,6 +95,7 @@ class NoteOut(BaseModel):
     notes: str
     source_license: str
     tags: list[str]
+    translations: dict[Language, TranslationOut]
     version: str
 
 
@@ -99,6 +109,23 @@ class RelationOut(BaseModel):
     description: str
     important: bool
     one_way: bool
+    translations: dict[Language, str]
+
+
+class PlaceOut(BaseModel):
+    note_id: str
+    guid: str
+    title: str
+    field: str
+    target_id: str | None
+    target_guid: str | None
+    target_title: str
+
+
+class TranslationsOut(BaseModel):
+    total: int
+    missing: list[PlaceOut]
+    old: list[PlaceOut]
 
 
 class TagOut(BaseModel):
@@ -350,6 +377,7 @@ class CreateIn(BaseModel):
     type: NoteType
     fields: dict[str, str] = {}
     tags: list[str] = []
+    translations: Texts = {}
     ref: str | None = None
 
 
@@ -357,7 +385,11 @@ class PatchIn(BaseModel):
     model_config = ConfigDict(
         json_schema_extra={
             "examples": [
-                {"version": "0123456789abcdef", "fields": {"notes": "A new note"}}
+                {
+                    "version": "0123456789abcdef",
+                    "fields": {"notes": "A new note"},
+                    "translations": {"de": {"notes": "Eine neue Notiz"}},
+                }
             ]
         }
     )
@@ -365,6 +397,8 @@ class PatchIn(BaseModel):
     version: str | None = None
     fields: dict[str, str] = {}
     tags: list[str] | None = None
+    translations: Texts = {}
+    checked: Marks = {}
 
 
 class RelationIn(BaseModel):
@@ -384,6 +418,8 @@ class RelationIn(BaseModel):
     important: bool | None = None
     one_way: bool | None = None
     reverse_description: str | None = None
+    translations: dict[Language, str] = {}
+    checked: dict[Language, bool] = {}
 
 
 FAILED: dict[int | str, dict[str, Any]] = {
@@ -462,6 +498,11 @@ def note_out(ds: Dataset, n: Note) -> NoteOut:
         notes=n.notes,
         source_license=n.source_license,
         tags=list(n.tags),
+        translations={
+            k: TranslationOut(guid=t.guid, texts=t.texts)
+            for k in LANGUAGES
+            if (t := n.translations.get(k))
+        },
         version=ds.version(n.guid),
     )
 
@@ -478,6 +519,20 @@ def relation_out(ds: Dataset, r: Relation) -> RelationOut:
         description=r.description,
         important=r.important,
         one_way=r.one_way,
+        translations={k: r.translations[k] for k in LANGUAGES if k in r.translations},
+    )
+
+
+def place_out(ds: Dataset, place: Place) -> PlaceOut:
+    note, target = ds.note(place.guid), ds.note(place.target)
+    return PlaceOut(
+        note_id=note_id(place.guid),
+        guid=place.guid,
+        title=title_of(note) if note else "",
+        field=place.field,
+        target_id=note_id(place.target) if target else None,
+        target_guid=place.target or None,
+        target_title=title_of(target) if target else "",
     )
 
 
@@ -584,9 +639,10 @@ def shown(value: Any) -> str:
     if "hash" in value:
         return f"Picture: {value['alt']}"
     if "description" in value:
-        marks = [m for m in ("important", "one_way") if value[m]]
-        return " · ".join([value["description"], *marks]).replace("_", "-")
-    hidden = ("type", "relations")
+        marks = [m.replace("_", "-") for m in ("important", "one_way") if value[m]]
+        texts = [f"{k}: {v}" for k, v in value.get("translations", {}).items()]
+        return "\n".join([" · ".join([value["description"], *marks]), *texts])
+    hidden = ("type", "relations", "translations")
     return "\n".join(
         f"{name.replace('_', ' ').capitalize()}: {shown(v)}"
         for name, v in value.items()
@@ -603,6 +659,11 @@ def change_out(
         note = mine.note(guid) or published.note(guid)
         return title_of(note) if note else "a deleted note"
 
+    def text(value: Any) -> str:
+        if p.key.field.startswith("checked."):
+            return "The translation is still correct" if value else ""
+        return shown(value)
+
     key, change = p.key, p.change
     note = mine.note(key.guid) or published.note(key.guid)
     picture = key.field == PICTURE and change.new
@@ -616,8 +677,8 @@ def change_out(
         note_type=note.type if note else None,
         field=key.field.rstrip("."),
         target_title=title(key.target) if key.target else "",
-        old=shown(change.old),
-        new=shown(change.new),
+        old=text(change.old),
+        new=text(change.new),
         image=f"/api/uploads/{change.new['upload']}" if picture else None,
         conflict=now if p.conflict or p.blocked else None,
         can_keep=not p.blocked,
@@ -705,6 +766,7 @@ def build_api(
         if hosting.client_id:
             app.include_router(auth_router(hosting))
     snapshots: dict[str, str] = {}
+    history = History(store.repo_dir)
 
     last_sync: list[LastSyncOut | None] = [None]
 
@@ -785,6 +847,16 @@ def build_api(
             body,
             media_type="application/json",
             headers={"ETag": etag},
+        )
+
+    @api.get("/translations/{language}")
+    def translations(language: Language, view: View) -> TranslationsOut:
+        ds = view[1]
+        found = report(ds, language, history.committed(language))
+        return TranslationsOut(
+            total=found.total,
+            missing=[place_out(ds, p) for p in found.missing],
+            old=[place_out(ds, p) for p in found.old],
         )
 
     @api.get("/notes")

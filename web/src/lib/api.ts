@@ -6,9 +6,18 @@ export type Snapshot = components["schemas"]["SnapshotOut"];
 export type Note = components["schemas"]["NoteOut"];
 export type Relation = components["schemas"]["RelationOut"];
 export type NoteType = Note["type"];
-export type Changeset = components["schemas"]["Changeset"];
-export type ChangesetOp = Changeset["ops"][number];
-export type ChangesetResult = components["schemas"]["ResultOut"];
+type FullChangeset = components["schemas"]["Changeset"];
+type Added = "translations" | "checked" | "guids" | "alt_translations";
+/** The server has a default for these, but the generated types require them. */
+type WithDefaults<Op> = Op extends unknown
+  ? Omit<Op, Added> & Partial<Pick<Op, Added & keyof Op>>
+  : never;
+export type ChangesetOp = WithDefaults<FullChangeset["ops"][number]>;
+export type Changeset = Omit<FullChangeset, "ops"> & { ops: ChangesetOp[] };
+export type ChangesetResult = Omit<
+  components["schemas"]["ResultOut"],
+  "inverse"
+> & { inverse: Changeset };
 export type AnkiCards = components["schemas"]["CardsOut"];
 export type ApiErrorItem = components["schemas"]["ErrorOut"];
 

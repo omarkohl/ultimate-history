@@ -22,6 +22,7 @@ function server() {
     notes: "",
     source_license: "",
     tags: ["r"],
+    translations: {},
     version: "v0",
   };
   let revision = 0;

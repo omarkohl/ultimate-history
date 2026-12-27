@@ -26,6 +26,13 @@ uv run main.py validate
 uv run main.py validate --auto-fix
 ```
 
+### Translations
+
+[ADR 006](adr/006-translations.md) has the rules. `uv run main.py translations` counts the missing and old
+translations and names the old ones (`--list`: also the missing ones). It reads the git history, so commit first.
+The CI job `translations` shows the same and never fails. A note that somebody adds by hand gets its GUIDs with
+`uv run main.py validate --auto-fix`.
+
 ### Edits made in Anki
 
 A pull request with a CrowdAnki export is never merged: a collection in use changes thousands of lines

@@ -5,7 +5,7 @@ import pytest
 
 from tests.factories import PERIOD, REGION, cloze, dataset, event, period, person, qa
 from uh.codec import decode, encode, path_of
-from uh.model import Dataset, Note, Relation
+from uh.model import LANGUAGES, Dataset, Note, Relation
 from uh.validation import (
     Error,
     autofix,
@@ -153,7 +153,7 @@ def test_check_files_reports_load_errors() -> None:
 def test_autofix_restores_the_canonical_form() -> None:
     files = files_of(dataset(person("p1", "A"), qa("q1")))
     messy = {n: json.dumps(json.loads(c)).encode() for n, c in files.items()}
-    fixed = autofix(messy, [])
+    fixed = autofix(messy, [], lambda: "new")
     assert not isinstance(fixed, list)
     assert fixed.files == files
 
@@ -165,8 +165,9 @@ def test_autofix_does_not_guess_a_missing_target() -> None:
         relations=(Relation("p1", "p2", "x", True),),
     )
     files = files_of(ds)
-    del files[path_of("p2")]
-    fixed = autofix(files, [])
+    for language in (None, *LANGUAGES):
+        del files[path_of("p2", language)]
+    fixed = autofix(files, [], lambda: "new")
     assert isinstance(fixed, list)
     assert codes(fixed) == {"unknown_reference"}
 
@@ -176,7 +177,9 @@ def test_autofix_renames_images_and_never_overwrites() -> None:
         person("p1", "Test Person A", picture="old.png"),
         person("p2", "Test Person B", picture="b.png"),
     )
-    fixed = autofix(files_of(ds), ["old.png", "b.png", "uh_test-person-b.png"])
+    fixed = autofix(
+        files_of(ds), ["old.png", "b.png", "uh_test-person-b.png"], lambda: "new"
+    )
     assert not isinstance(fixed, list)
     assert fixed.renames == (("old.png", "uh_test-person-a.png"),)
     names = {n.name: n.picture for n in decode_notes(fixed.files)}
@@ -191,7 +194,7 @@ def decode_notes(files: dict[str, bytes]) -> tuple[Note, ...]:
 
 def test_autofix_lowercases_the_extension() -> None:
     ds = dataset(person("p1", "Test Person A", picture="uh_test-person-a.PNG"))
-    fixed = autofix(files_of(ds), ["uh_test-person-a.PNG"])
+    fixed = autofix(files_of(ds), ["uh_test-person-a.PNG"], lambda: "new")
     assert not isinstance(fixed, list)
     assert fixed.renames == (("uh_test-person-a.PNG", "uh_test-person-a.png"),)
 
@@ -201,7 +204,7 @@ def test_autofix_renames_a_shared_picture_only_once() -> None:
         person("p1", "Test Person A", picture="old.png"),
         person("p2", "Test Person B", picture="old.png"),
     )
-    fixed = autofix(files_of(ds), ["old.png"])
+    fixed = autofix(files_of(ds), ["old.png"], lambda: "new")
     assert not isinstance(fixed, list)
     assert len(fixed.renames) == 1
 

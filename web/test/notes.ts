@@ -18,6 +18,7 @@ export function makeNote(guid: string, over: Partial<Note> = {}): Note {
     notes: "",
     source_license: "",
     tags: [],
+    translations: {},
     version: "v",
     ...over,
   };
@@ -38,6 +39,7 @@ export function makeRelation(
     description: "",
     important: false,
     one_way: false,
+    translations: {},
     ...over,
   };
 }

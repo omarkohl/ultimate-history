@@ -2,13 +2,18 @@ import argparse
 import json
 import re
 import subprocess
+from collections.abc import Callable
 from pathlib import Path
 
 from uh.anki_edits import DeckNote, Edit, Question, find_edits, read_deck
 from uh.changeset import Changeset, Errors
+from uh.codec import source_label
 from uh.crowdanki import DECK_FOLDER
+from uh.history import History
+from uh.model import LANGUAGES
 from uh.store import FilesInvalidError, Store, read_data_files, write_data_file
 from uh.sync import SyncError, sync
+from uh.translations import Place, report
 from uh.validation import Error, FixResult, autofix, check_files
 
 
@@ -18,7 +23,9 @@ def _print_errors(errors: list[Error]) -> None:
         print(f"  [{e.code}] {where}: {e.message}")
 
 
-def validate_command(argv: list[str], default_repo: Path) -> int:
+def validate_command(
+    argv: list[str], default_repo: Path, new_guid: Callable[[], str]
+) -> int:
     parser = argparse.ArgumentParser(prog="main.py validate")
     parser.add_argument("--auto-fix", action="store_true")
     parser.add_argument("--repo", type=Path, default=default_repo)
@@ -33,7 +40,7 @@ def validate_command(argv: list[str], default_repo: Path) -> int:
 
     files, media = load()
     if args.auto_fix:
-        fixed = autofix(files, media)
+        fixed = autofix(files, media, new_guid)
         if isinstance(fixed, FixResult):
             for name, content in fixed.files.items():
                 if files.get(name) != content:
@@ -49,6 +56,41 @@ def validate_command(argv: list[str], default_repo: Path) -> int:
             print("Run with --auto-fix to apply the unambiguous fixes.")
         return 1
     print("No validation errors.")
+    return 0
+
+
+def translations_command(
+    argv: list[str], default_repo: Path, open_store: Callable[[Path], Store]
+) -> int:
+    parser = argparse.ArgumentParser(prog="main.py translations")
+    parser.add_argument("--list", action="store_true", help="name each text")
+    parser.add_argument("--repo", type=Path, default=default_repo)
+    args = parser.parse_args(argv)
+    dataset, history = open_store(args.repo).dataset, History(args.repo)
+
+    def title(guid: str) -> str:
+        note = dataset.note(guid)
+        return (
+            source_label(note) if note and not note.name else note.name if note else ""
+        )
+
+    def show(kind: str, place: Place) -> None:
+        what = f"relation to {title(place.target)}" if place.target else place.field
+        print(f"  {kind}: {title(place.guid)}, {what}")
+
+    for language in LANGUAGES:
+        found = report(dataset, language, history.committed(language))
+        old, missing = len(found.old), len(found.missing)
+        done = found.total - missing - old
+        print(
+            f"{language}: {done} of {found.total} texts translated, "
+            f"{old} old, {missing} missing"
+        )
+        for place in found.old:
+            show("old", place)
+        if args.list:
+            for place in found.missing:
+                show("missing", place)
     return 0
 
 

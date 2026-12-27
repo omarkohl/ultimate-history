@@ -4,9 +4,14 @@ import subprocess
 import sys
 from pathlib import Path
 
-from uh.app import create_store, openapi_json, serve_hosted
+from uh.app import create_store, new_anki_guid, openapi_json, serve_hosted
 from uh.app import serve as serve_app
-from uh.cli import anki_edits_command, sync_command, validate_command
+from uh.cli import (
+    anki_edits_command,
+    sync_command,
+    translations_command,
+    validate_command,
+)
 
 COMMANDS = {
     "commit-messages": "uv run python -m tools.commit_messages",
@@ -50,7 +55,14 @@ def anki_edits() -> None:
 
 def validate() -> None:
     """Validate the data files; `--auto-fix` applies unambiguous fixes."""
-    sys.exit(validate_command(sys.argv[2:], Path(__file__).resolve().parent))
+    repo = Path(__file__).resolve().parent
+    sys.exit(validate_command(sys.argv[2:], repo, new_anki_guid))
+
+
+def translations() -> None:
+    """Report missing and old translations; never fails."""
+    repo = Path(__file__).resolve().parent
+    sys.exit(translations_command(sys.argv[2:], repo, create_store))
 
 
 def serve() -> None:
@@ -108,6 +120,8 @@ def main() -> None:
         print("                      Use --apply all|1,3 to write them")
         print("  validate            Validate the data files")
         print("                      Use --auto-fix to automatically apply fixes")
+        print("  translations        Report missing and old translations")
+        print("                      Use --list to name the missing ones too")
         print("  commit-messages     Check commit messages")
         print("                      Use [<git range>], default: not on origin/main")
         print("  format, format-check, lint, typecheck, test, web, site, test-e2e")
@@ -132,6 +146,7 @@ def main() -> None:
         "source-to-anki": sync,
         "anki-edits": anki_edits,
         "validate": validate,
+        "translations": translations,
         "serve": serve,
         "serve-hosted": hosted,
         "gen-api": gen_api,

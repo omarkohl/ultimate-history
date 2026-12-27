@@ -110,8 +110,8 @@ Rejected:
 
   | Layer | Modules | May import |
   |---|---|---|
-  | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset`, `cards`, `anki_edits` | domain, stdlib without I/O, `pydantic` |
-  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `crowdanki` (writes the deck), `sync` and `publish` (git), `feedback` and `drafts` (one SQLite file), `mail` (SMTP), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
+  | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset`, `cards`, `anki_edits`, `translations` | domain, stdlib without I/O, `pydantic` |
+  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `crowdanki` (writes the deck), `sync`, `history` and `publish` (git), `feedback` and `drafts` (one SQLite file), `mail` (SMTP), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
   | composition root | `app` | everything |
 
   The domain does no I/O and reads no clock, randomness or environment. The codec
@@ -261,6 +261,9 @@ address of the note in the app. `src/data/tags.json` is the tag vocabulary.
   git shows and merges single fields.
 - A relation is in the file of its source. Relations are sorted by target ID, tags by name: two branches
   that each add one seldom touch the same place.
+- Translations ([ADR 006](../adr/006-translations.md)) are in `src/data/translations/<language>/<id>.json`, with
+  the texts of the relations by target ID. Each note has a GUID for each language, also without a translation. The checks are those of the English text; the numbers of the hidden parts
+  of a cloze must be the same. When an English text becomes empty, its translations go too.
 - The name is not in the file name: a rename would move the file, and git would lose parallel edits.
 - An unknown field, a field that is there twice (a merge can do that), a target that does not exist and
   a sixth important relation of a type are load errors.
@@ -299,6 +302,7 @@ POST   /api/notes/{id}/picture           multipart image + alt (upload + set_pic
 DELETE /api/notes/{id}/picture
 GET    /api/validate                     full validation report
 GET    /api/tags                         vocabulary + usage counts
+GET    /api/translations/{language}      missing and old translations
 POST   /api/query                        {sql}, read-only, local mode only
 GET    /api/status                       revision, files valid / errors, last sync result
 POST   /api/sync                         canonicalize + write build/ + validate → report
@@ -313,12 +317,12 @@ earlier in the same changeset (`create_note` takes an optional `ref`).
 
 | Op | Fields |
 |---|---|
-| `create_note` | `ref?`, `type`, `fields`, `tags` → returns the new `guid` |
-| `update_note` | `note`, `version`, `fields?` (partial), `tags?` (full list) |
+| `create_note` | `ref?`, `type`, `fields`, `tags`, `translations?`, `checked?` → returns the new `guid` |
+| `update_note` | `note`, `version`, `fields?` (partial), `tags?` (full list), `translations?` (partial, `{"de": {"name": "…"}}`), `checked?` (`{"de": {"name": true}}`: still correct) |
 | `delete_note` | `note`, `version`, `force?` (also deletes incoming relations) |
-| `set_relation` | `source`, `target`, `description`, `important?`, `one_way?`, `reverse_description?` |
+| `set_relation` | `source`, `target`, `description`, `important?`, `one_way?`, `reverse_description?`, `translations?` (`{"de": "…"}`), `checked?` |
 | `delete_relation` | `source`, `target` |
-| `set_picture` | `note`, `upload_id`, `alt?` |
+| `set_picture` | `note`, `upload_id`, `alt?`, `alt_translations?` |
 | `remove_picture` | `note` |
 
 Agent-oriented properties:

@@ -21,6 +21,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/translations/{language}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Translations */
+        get: operations["translations_api_translations__language__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/notes": {
         parameters: {
             query?: never;
@@ -617,6 +634,8 @@ export interface components {
              * @default []
              */
             tags: string[];
+            /** @default {} */
+            translations: components["schemas"]["Texts"];
             /** Ref */
             ref?: string | null;
         };
@@ -635,6 +654,11 @@ export interface components {
          *         "UH::Period::19th_Century",
          *         "UH::Region::Europe"
          *       ],
+         *       "translations": {
+         *         "de": {
+         *           "name": "Testperson A"
+         *         }
+         *       },
          *       "type": "person"
          *     }
          */
@@ -665,6 +689,17 @@ export interface components {
              * @default []
              */
             tags: string[];
+            /** @default {} */
+            translations: components["schemas"]["Texts"];
+            /** @default {} */
+            checked: components["schemas"]["Marks"];
+            /**
+             * Guids
+             * @default {}
+             */
+            guids: {
+                [key: string]: string;
+            };
         };
         /** DecisionIn */
         DecisionIn: {
@@ -823,6 +858,11 @@ export interface components {
             /** Message */
             message: string;
         };
+        Marks: {
+            [key: string]: {
+                [key: string]: boolean;
+            };
+        };
         /** MediaOut */
         MediaOut: {
             /** Kind */
@@ -873,6 +913,10 @@ export interface components {
             source_license: string;
             /** Tags */
             tags: string[];
+            /** Translations */
+            translations: {
+                [key: string]: components["schemas"]["TranslationOut"];
+            };
             /** Version */
             version: string;
             /** Outgoing */
@@ -940,6 +984,10 @@ export interface components {
             source_license: string;
             /** Tags */
             tags: string[];
+            /** Translations */
+            translations: {
+                [key: string]: components["schemas"]["TranslationOut"];
+            };
             /** Version */
             version: string;
         };
@@ -973,6 +1021,11 @@ export interface components {
          *       "fields": {
          *         "notes": "A new note"
          *       },
+         *       "translations": {
+         *         "de": {
+         *           "notes": "Eine neue Notiz"
+         *         }
+         *       },
          *       "version": "0123456789abcdef"
          *     }
          */
@@ -988,6 +1041,10 @@ export interface components {
             };
             /** Tags */
             tags?: string[] | null;
+            /** @default {} */
+            translations: components["schemas"]["Texts"];
+            /** @default {} */
+            checked: components["schemas"]["Marks"];
         };
         /** PeriodTagsOut */
         PeriodTagsOut: {
@@ -999,6 +1056,23 @@ export interface components {
             missing: string[];
             /** Extra */
             extra: string[];
+        };
+        /** PlaceOut */
+        PlaceOut: {
+            /** Note Id */
+            note_id: string;
+            /** Guid */
+            guid: string;
+            /** Title */
+            title: string;
+            /** Field */
+            field: string;
+            /** Target Id */
+            target_id: string | null;
+            /** Target Guid */
+            target_guid: string | null;
+            /** Target Title */
+            target_title: string;
         };
         /** PrivacyOut */
         PrivacyOut: {
@@ -1051,6 +1125,20 @@ export interface components {
             one_way?: boolean | null;
             /** Reverse Description */
             reverse_description?: string | null;
+            /**
+             * Translations
+             * @default {}
+             */
+            translations: {
+                [key: string]: string;
+            };
+            /**
+             * Checked
+             * @default {}
+             */
+            checked: {
+                [key: string]: boolean;
+            };
         };
         /** RelationOut */
         RelationOut: {
@@ -1072,6 +1160,10 @@ export interface components {
             important: boolean;
             /** One Way */
             one_way: boolean;
+            /** Translations */
+            translations: {
+                [key: string]: string;
+            };
         };
         /**
          * RemovePicture
@@ -1143,6 +1235,9 @@ export interface components {
          * SetPicture
          * @example {
          *       "alt": "Describe the picture",
+         *       "alt_translations": {
+         *         "de": "Beschreibe das Bild"
+         *       },
          *       "note": {
          *         "guid": "ABC123"
          *       },
@@ -1164,6 +1259,13 @@ export interface components {
              * @default
              */
             alt: string;
+            /**
+             * Alt Translations
+             * @default {}
+             */
+            alt_translations: {
+                [key: string]: string;
+            };
         };
         /**
          * SetRelation
@@ -1176,6 +1278,9 @@ export interface components {
          *       },
          *       "target": {
          *         "guid": "ABC123"
+         *       },
+         *       "translations": {
+         *         "de": "warum das Ziel wichtig ist"
          *       }
          *     }
          */
@@ -1195,6 +1300,20 @@ export interface components {
             one_way?: boolean | null;
             /** Reverse Description */
             reverse_description?: string | null;
+            /**
+             * Translations
+             * @default {}
+             */
+            translations: {
+                [key: string]: string;
+            };
+            /**
+             * Checked
+             * @default {}
+             */
+            checked: {
+                [key: string]: boolean;
+            };
         };
         /** SnapshotOut */
         SnapshotOut: {
@@ -1247,9 +1366,37 @@ export interface components {
             /** Count */
             count: number;
         };
+        Texts: {
+            [key: string]: {
+                [key: string]: string;
+            };
+        };
+        /** TranslationOut */
+        TranslationOut: {
+            /** Guid */
+            guid: string;
+            /** Texts */
+            texts: {
+                [key: string]: string;
+            };
+        };
+        /** TranslationsOut */
+        TranslationsOut: {
+            /** Total */
+            total: number;
+            /** Missing */
+            missing: components["schemas"]["PlaceOut"][];
+            /** Old */
+            old: components["schemas"]["PlaceOut"][];
+        };
         /**
          * UpdateNote
          * @example {
+         *       "checked": {
+         *         "es": {
+         *           "known_for": true
+         *         }
+         *       },
          *       "fields": {
          *         "known_for": "A corrected fact"
          *       },
@@ -1257,6 +1404,11 @@ export interface components {
          *         "guid": "ABC123"
          *       },
          *       "op": "update_note",
+         *       "translations": {
+         *         "de": {
+         *           "known_for": "Eine Korrektur"
+         *         }
+         *       },
          *       "version": "0123456789abcdef"
          *     }
          */
@@ -1278,6 +1430,10 @@ export interface components {
             };
             /** Tags */
             tags?: string[] | null;
+            /** @default {} */
+            translations: components["schemas"]["Texts"];
+            /** @default {} */
+            checked: components["schemas"]["Marks"];
         };
         /** UploadOut */
         UploadOut: {
@@ -1331,6 +1487,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SnapshotOut"];
+                };
+            };
+        };
+    };
+    translations_api_translations__language__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                language: "de" | "es";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranslationsOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

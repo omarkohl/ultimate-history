@@ -23,6 +23,18 @@ function withNote(
   };
 }
 
+function withTexts(
+  old: Note["translations"],
+  changed: Record<string, Record<string, string>>,
+): Note["translations"] {
+  const next = { ...old };
+  for (const [language, texts] of Object.entries(changed)) {
+    const before = old[language] ?? { guid: "", texts: {} };
+    next[language] = { ...before, texts: { ...before.texts, ...texts } };
+  }
+  return next;
+}
+
 function setRelation(
   snapshot: Snapshot,
   op: Extract<ChangesetOp, { op: "set_relation" }>,
@@ -49,6 +61,7 @@ function setRelation(
     description: op.description,
     important: op.important ?? old?.important ?? false,
     one_way: op.one_way ?? old?.one_way ?? false,
+    translations: { ...old?.translations, ...op.translations },
   };
   return {
     ...snapshot,
@@ -78,6 +91,7 @@ export function predict(snapshot: Snapshot, op: ChangesetOp): Snapshot {
         ...n,
         ...Object.fromEntries(fields.filter(([key]) => key in n)),
         ...(tags ? { tags } : {}),
+        translations: withTexts(n.translations, op.translations ?? {}),
       }));
     }
     case "delete_note": {

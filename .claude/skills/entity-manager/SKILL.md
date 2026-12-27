@@ -79,6 +79,15 @@ The result has `created` (new GUIDs by `ref`), `relations` (with the `important`
 
 Fields: person `name`, `known_for`, `date_start`, `date_end`, `notes`, `source_license`. Event `name`, `summary`, `date_start`, `date_end`, `notes`, `source_license`. QA `question`, `answer`, `notes`, `source_license`. Cloze `text`, `notes`, `source_license`. `tags` is the full list. `update_note` and `delete_note` need the `version` (missing: `version_required`). `update_note` takes the `version` from the note you read, partial `fields`, and `tags` that replaces the whole list.
 
+### Translations (German `de`, Spanish `es`)
+
+English is the source. Send the translations in the same op as the English text: `"translations": {"de": {"known_for": "..."}, "es": {...}}` on `create_note` and `update_note`, `"translations": {"de": "...", "es": "..."}` on `set_relation`. Dates, tags and `source_license` have none.
+
+- **When you change an English text, update its translations too.** If they are still correct (a typo), send `"checked": {"de": {"known_for": true}}` (`"checked": {"de": true}` on `set_relation`).
+- Use the established name of a person, event or period in the language (check its Wikipedia), never a literal translation. Without an established name, keep the original one.
+- Keep the HTML, the links and the cloze numbers of the English text.
+- `GET $API/api/translations/de` lists what is missing and old.
+
 ### Errors
 
 Every error has the shape `{"errors": [{"op": 0, "field": "tags", "code": "...", "message": "..."}]}`; `op` is the index in `ops`; `guid` (only when present) is the note the error is about, while `message` names it as `Name (dates)`. Fix all of them and dry run again.

@@ -19,9 +19,11 @@ from uh.changeset import (
 from uh.codec import (
     NOTES_FOLDER,
     TAGS_FILE,
+    TRANSLATIONS_FOLDER,
     LoadErrors,
     decode,
     encode,
+    encode_change,
 )
 from uh.index import Index
 from uh.model import Dataset
@@ -31,19 +33,31 @@ MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 
 
 def read_data_files(data_dir: Path) -> dict[str, bytes]:
-    return {name: (data_dir / name).read_bytes() for name in _data_files(data_dir)}
+    return {name: (data_dir / name).read_bytes() for name in _signature(data_dir)}
 
 
 def write_data_file(data_dir: Path, name: str, content: bytes) -> None:
     temp = _temp(data_dir / name)
+    temp.parent.mkdir(parents=True, exist_ok=True)
     temp.write_bytes(content)
     os.replace(temp, data_dir / name)
 
 
-def _data_files(data_dir: Path) -> list[str]:
-    tags = [TAGS_FILE] if (data_dir / TAGS_FILE).is_file() else []
-    notes = (data_dir / NOTES_FOLDER).glob("*.json")
-    return [*tags, *sorted(f"{NOTES_FOLDER}{p.name}" for p in notes)]
+def _signature(data_dir: Path) -> dict[str, tuple[int, int]]:
+    """The data files with time and size. Runs twice for each save, so without Path."""
+    out: dict[str, tuple[int, int]] = {}
+    with suppress(FileNotFoundError):
+        stat = (data_dir / TAGS_FILE).stat()
+        out[TAGS_FILE] = (stat.st_mtime_ns, stat.st_size)
+    languages = sorted(p.name for p in (data_dir / TRANSLATIONS_FOLDER).glob("*/"))
+    for folder in (NOTES_FOLDER, *(f"{TRANSLATIONS_FOLDER}{x}/" for x in languages)):
+        with suppress(FileNotFoundError), os.scandir(data_dir / folder) as entries:
+            for entry in sorted(entries, key=lambda e: e.name):
+                if entry.name.endswith(".json"):
+                    with suppress(FileNotFoundError):
+                        stat = entry.stat()
+                        out[folder + entry.name] = (stat.st_mtime_ns, stat.st_size)
+    return out
 
 
 def _temp(path: Path) -> Path:
@@ -76,6 +90,7 @@ class Store:
         self.on_write: Callable[[Result, str, str], None] | None = None
         self._lock = threading.RLock()
         self._signature: dict[str, tuple[int, int]] = {}
+        self._encoded: dict[str, bytes] = {}
         self._load()
 
     def media_files(self) -> list[str]:
@@ -90,7 +105,7 @@ class Store:
 
     def refresh(self) -> bool:
         with self._lock:
-            if self._read_signature() == self._signature:
+            if _signature(self.data_dir) == self._signature:
                 return False
             self._load()
             self.revision += 1
@@ -180,33 +195,27 @@ class Store:
             and (self.media_dir / m.new_name).exists()
         )
 
-    def _read_signature(self) -> dict[str, tuple[int, int]]:
-        out: dict[str, tuple[int, int]] = {}
-        for name in _data_files(self.data_dir):
-            with suppress(FileNotFoundError):
-                stat = (self.data_dir / name).stat()
-                out[name] = (stat.st_mtime_ns, stat.st_size)
-        return out
-
     def _load(self) -> None:
-        signature = self._read_signature()
+        signature = _signature(self.data_dir)
         loaded = decode(self.read_files())
         if isinstance(loaded, LoadErrors):
             self.file_errors = tuple(load_errors(loaded))
         else:
             self.dataset, self.file_errors = loaded, ()
             self.index = Index(loaded)
+            self._encoded = encode(loaded)
         self._signature = signature
 
     def _commit(self, result: Result) -> None:
-        old, new = encode(self.dataset), encode(result.dataset)
+        old = self._encoded
+        new = encode_change(self.dataset, old, result.dataset)
         changed = [n for n, content in new.items() if old.get(n) != content]
         removed = old.keys() - new.keys()
-        (self.data_dir / NOTES_FOLDER).mkdir(exist_ok=True)
         temps: list[Path] = []
         try:
             for name in changed:
                 temp = _temp(self.data_dir / name)
+                temp.parent.mkdir(parents=True, exist_ok=True)
                 temps.append(temp)
                 temp.write_bytes(new[name])
             finish = self._stage_media(result.media, temps)
@@ -220,9 +229,9 @@ class Store:
             (self.data_dir / name).unlink(missing_ok=True)
         for step in finish:
             step()
-        self.dataset = result.dataset
+        self.dataset, self._encoded = result.dataset, new
         self.index = Index(result.dataset)
-        fresh = self._read_signature()
+        fresh = _signature(self.data_dir)
         for name in removed:
             self._signature.pop(name, None)
         self._signature |= {name: fresh[name] for name in changed if name in fresh}

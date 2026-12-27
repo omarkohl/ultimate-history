@@ -28,6 +28,7 @@ function person(guid: string): Note {
     notes: "",
     source_license: "",
     tags: [],
+    translations: {},
     version: "v0",
   };
 }
@@ -80,6 +81,7 @@ function server(initial: Relation[] = [], limit = 5) {
       description,
       important: want,
       one_way: false,
+      translations: {},
     };
     relations = [...relations.filter((r) => r !== old), next];
     touched.push(next);
@@ -150,6 +152,7 @@ const link = (over: Partial<Relation>): Relation => ({
   description: "",
   important: false,
   one_way: false,
+  translations: {},
   ...over,
 });
 
