@@ -196,7 +196,15 @@ Take the pictures of the app again after a visible change (also the graph in the
 `npm run --prefix site previews` makes the pictures that show when somebody shares a link to the site or the app
 (`site/public/preview*.png`). The app takes its picture from the site, so publish the site before the app.
 
-**User guide** (`/docs/`): how to install, update and study. The pages are in `site/src/content/docs/docs/`, the
+The pictures of "Suggest a change" need a signed-in contributor. Start `serve-hosted` with a new `UH_CLONE_DIR`,
+`UH_PRIVACY_NAME`, `UH_PRIVACY_CONTACT` and the `SESSION_SECRET` of `tools/e2e.py` as `UH_SESSION_SECRET`, then:
+
+```bash
+export UH_SESSION=$(uv run python -c 'from tools.e2e import cookie_of; print(cookie_of("history-fan", 2))')
+npm run --prefix site contribute -- http://127.0.0.1:8765
+```
+
+**User guide** (`/docs/`): how to install, update, study and contribute. The pages are in `site/src/content/docs/docs/`, the
 navigation is in `site/astro.config.mjs` ([Starlight](https://starlight.astro.build) makes the search and the theme).
 The search works in a build only, not in `dev`: `npm run --prefix site build`, then `npx --prefix site astro preview
 --root site`. Links between the pages are tested. Update the guide in the same commit as the behavior it describes.

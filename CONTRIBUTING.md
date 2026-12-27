@@ -4,9 +4,19 @@ Contributions are welcome! You can help by adding new historical figures and eve
 
 Note that this guide refers exclusively to modifying the content of the cards, for example fix an incorrect birth date, rewrite the summary of a historical event or add a new historical person. For larger or structural changes see the [development guide](docs/development.md).
 
-## Two Ways to Contribute
+## Three Ways to Contribute
 
-### Option 1: Edit the Files on GitHub
+### Option 1: Edit in the Web App
+
+This is the easiest way, also for a new person or event. You need a GitHub account, but no knowledge of Git.
+
+1. **Sign in** at [app.ultimatehistory.org](https://app.ultimatehistory.org) and edit the notes
+2. Click **Review and send** (or "Draft"). Before that, only you can see your changes
+3. Write why, and click **Send for review**
+
+[Step by step, with pictures](https://ultimatehistory.org/docs/contribute/)
+
+### Option 2: Edit the Files on GitHub
 
 Each note is one JSON file in [`src/data/notes/`](src/data/notes). To correct a note:
 
@@ -14,9 +24,9 @@ Each note is one JSON file in [`src/data/notes/`](src/data/notes). To correct a 
 2. **Edit** the text with the pencil button. Do not change `type`, `target` or the file name
 3. **Submit a pull request**: GitHub creates the fork for you
 
-For a new person or event, use the app on your computer (see the [development guide](docs/development.md)), Anki (below), or open an [issue](https://github.com/omarkohl/ultimate-history/issues).
+For a new person or event, use the web app (above), Anki (below), or open an [issue](https://github.com/omarkohl/ultimate-history/issues).
 
-### Option 2: Edit in Anki
+### Option 3: Edit in Anki
 
 1. **Install [CrowdAnki](https://ankiweb.net/shared/info/1788670778)** plugin in Anki
 2. **Import** the deck from the `build/` directory in this repository

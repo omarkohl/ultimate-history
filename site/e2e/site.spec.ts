@@ -36,7 +36,13 @@ test("without JavaScript the answers are visible", async ({ browser }) => {
 });
 
 for (const width of [320, 390, 820, 1440]) {
-  for (const path of ["/", "/docs/", "/docs/update-to-0-5/", "/docs/topics/"]) {
+  for (const path of [
+    "/",
+    "/docs/",
+    "/docs/update-to-0-5/",
+    "/docs/topics/",
+    "/docs/contribute/",
+  ]) {
     test(`${path} fits a screen of ${String(width)} px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(path);
@@ -99,7 +105,7 @@ test("all links between the pages of the site work", async ({ page }) => {
   });
   expect(broken).toEqual([]);
   expect([...seen.keys()].filter((p) => p.startsWith("/docs/"))).toHaveLength(
-    10,
+    11,
   );
 });
 

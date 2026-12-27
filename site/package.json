@@ -17,6 +17,7 @@
     "fix": "prettier --write .",
     "screenshots": "node scripts/screenshots.mjs",
     "cards": "node scripts/cards.mjs",
+    "contribute": "node scripts/contribute.mjs",
     "previews": "node scripts/previews.mjs"
   },
   "dependencies": {
