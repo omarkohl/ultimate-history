@@ -103,6 +103,11 @@
   box-shadow: 0 0 4px 1px rgba(54, 54, 54, 0.9);
 }
 
+.night_mode a,
+.nightMode a {
+  color: #77ccff;
+}
+
 hr {
   margin: 1.5em 0;
 }

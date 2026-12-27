@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - The cards use the normal font of each system instead of Verdana
 
+### Fixed
+- Links are readable in night mode, also on Android
+
 ### Removed
 - The font file `_GentiumPlus-Regular.ttf` (0.9 MB): no card used it
 
