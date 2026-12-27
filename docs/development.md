@@ -157,7 +157,7 @@ periods; the accent color frames the years on the screen. `lib/timeline.ts` pack
 arrows, `Home`, `End`, `+`, `-`, `0` (the selected period, else the notes after 4000 BCE; on the log scale all time), `l` (linear or log ruler), `Enter` (editor); `Ctrl`+wheel zooms, drag pans.
 A click on the time bar centers that year; it never filters (the Time menu and the search field do). A click keeps a note selected while you scroll (`Esc`,
 `✕` or a click on an empty place ends it); its card has the "Edit" button, and "Jump to it" scrolls the axis back to the note. A double-click or `Enter` opens it at
-once. Without a click, the note below the pointer is active. The active note has lines to its relations; an arrow in a circle marks a one-way relation, as in the
+once. Without a click, the note below the pointer is active; its card keeps the place for the buttons, so that a click moves nothing. The active note has lines to its relations; an arrow in a circle marks a one-way relation, as in the
 neighborhood graph.
 
 Undo (`u`): the store keeps a stack of the `inverse` changesets of successful changes (edits,

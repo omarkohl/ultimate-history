@@ -150,7 +150,7 @@ export function Timeline({
       shown.has(guid) && (i === 0 || isCard(selected?.type ?? "person")),
   );
 
-  const at = items.findIndex((i) => i.guid === selected?.guid);
+  const at = items.findIndex((i) => i.guid === active);
   const onlyEra = era !== undefined && era.name === period?.name;
 
   return (

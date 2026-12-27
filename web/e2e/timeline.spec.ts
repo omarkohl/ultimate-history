@@ -281,6 +281,33 @@ test("a period can be selected on the timeline and edited", async ({
   ).toBeVisible();
 });
 
+test("the card does not move when a click keeps the note", async ({ page }) => {
+  const card = page.getByRole("complementary", { name: "Selected note" });
+  for (const name of ["Napoleon Bonaparte", "French Revolution"]) {
+    await openThroughPalette(page, name);
+    await page.keyboard.press("v");
+    await expect(bar(page, name)).toBeInViewport();
+    await page.keyboard.press("Escape");
+    await expect(card).toHaveCount(0);
+    await page.mouse.move(2, 2);
+    await bar(page, name).hover();
+    await expect(card).toContainText(name);
+    const places = () =>
+      card.evaluate((el) =>
+        [el, ...el.querySelectorAll("strong, img, p:not(.hint)")].map((e) => {
+          const { x, y, width, height } = e.getBoundingClientRect();
+          return [x, y, width, height].map(Math.round);
+        }),
+      );
+    await expect(card.getByText(/^Click the note to keep it/)).toBeVisible();
+    await expect(card.getByRole("button")).toHaveCount(0);
+    const before = await places();
+    await bar(page, name).click();
+    await expect(card.getByRole("button", { name: "Close" })).toBeVisible();
+    expect(await places()).toEqual(before);
+  }
+});
+
 test("the card steps to the next and the previous note in time", async ({
   page,
 }) => {

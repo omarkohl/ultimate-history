@@ -1699,7 +1699,25 @@ main > .timeline {
   padding-left: var(--space-4);
   font-size: var(--fs-sm);
 }
+.timeline-card:not(.is-pinned)
+  :is(.card-corner, .timeline-card-actions > :not(.hint)) {
+  visibility: hidden;
+}
+.timeline-card-actions > .hint {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  text-align: right;
+}
+.timeline-card .step svg {
+  display: block;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
 .timeline-card-actions {
+  position: relative;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
