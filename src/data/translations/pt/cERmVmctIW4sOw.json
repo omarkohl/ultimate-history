@@ -1,0 +1,15 @@
+{
+  "guid": "l_2blI.X>T",
+  "name": "Crise do Terceiro Século",
+  "summary": "meio século em que guerras civis, invasões, peste e inflação quase destruíram o Império Romano",
+  "picture_alt": "Mapa do Império Romano dividido em 271, com o Império das Gálias no ocidente e o Império de Palmira no oriente",
+  "notes": "Neste período foram reconhecidos em Roma mais de 20 imperadores, e a maioria teve morte violenta. Durante alguns anos foram independentes um Império das Gálias no ocidente e o império de Palmira, sob Zenóbia, no oriente. Aureliano voltou a unir o império até 274.",
+  "relations": {
+    "MSQwOTJyKThBMg": "período anterior de estabilidade, de que foi o contrário",
+    "OTRxVHFQXl4qfQ": "epidemia anterior que já tinha enfraquecido a população e a economia",
+    "TUd1Nz45YzRAWA": "fim definitivo no ocidente, dois séculos depois deste quase colapso",
+    "ZCloTVlpaTI9eQ": "imperador cujas reformas lhe puseram fim",
+    "cjB0Nn5PMHEucA": "fundador de dinastia que fizera do exército a base do poder, o que mais tarde destruiu a estabilidade do Estado",
+    "fXE8Z1dTKSZebw": "guerras anteriores que já mostravam a pressão na fronteira do Danúbio"
+  }
+}

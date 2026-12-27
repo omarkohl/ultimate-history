@@ -1,0 +1,13 @@
+{
+  "guid": "vM+f_8mx74",
+  "name": "Tratado de Lausana",
+  "summary": "tratado de paz que substituiu o Tratado de Sèvres e reconheceu as fronteiras da Turquia moderna",
+  "picture_alt": "Mapa das fronteiras da Turquia após o tratado",
+  "notes": "O Tratado de Sèvres (1920) tinha dividido as terras otomanas entre os Aliados, mas nunca foi ratificado. Uma convenção separada, assinada em janeiro de 1923, impôs uma troca obrigatória de populações entre a Grécia e a Turquia.",
+  "relations": {
+    "QCRVYXlMJmR9eA": "líder cuja vitória tornou possível o novo tratado e que proclamou a república três meses depois",
+    "QnFLYUg4fSlwRg": "guerra que o tratado terminou formalmente entre os Aliados e a Turquia",
+    "S2l0UGNLJE5RQw": "conferência cuja planeada divisão do Império Otomano o tratado substituiu",
+    "a1FXJGtXK1R2MA": "guerra cuja vitória turca tornou necessário o tratado de paz"
+  }
+}

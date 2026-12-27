@@ -1,0 +1,16 @@
+{
+  "guid": "mNEI$t$yEI",
+  "name": "Ofensiva da Primavera alemã (Kaiserschlacht)",
+  "summary": "última grande ofensiva da Alemanha na Primeira Guerra Mundial, na Frente Ocidental; êxitos iniciais, mas o fracasso final levou ao armistício",
+  "picture_alt": "Mapa dos avanços alemães na Frente Ocidental em 1918",
+  "notes": "Série de ataques alemães de 21 de março a 18 de julho de 1918. Com a Rússia fora da guerra (Tratado de Brest-Litovsk) e as forças americanas a chegar, Ludendorff lançou uma última tentativa de vencer antes de a força dos EUA se tornar decisiva. Com a nova tática das tropas de assalto, os alemães conseguiram os maiores ganhos territoriais desde 1914 e avançaram mais de 60 km em alguns pontos. Paris foi bombardeada por artilharia de longo alcance. Mas a Alemanha não tinha reservas para aproveitar as brechas, e cada ofensiva enfraquecia o seu exército esgotado. A crise levou à nomeação de Foch como comandante supremo aliado. Em julho a ofensiva tinha falhado com um custo enorme, e a Ofensiva dos Cem Dias iniciou o avanço aliado para a vitória. A 29 de setembro de 1918, Ludendorff exigiu um armistício.",
+  "relations": {
+    "I3NUckJ6KEpbVw": "chefe nominal do Estado-Maior General, que emprestou o seu prestígio à última aposta de Ludendorff para vencer antes de a força americana se tornar decisiva",
+    "QnFLYUg4fSlwRg": "guerra em que foi a última grande ofensiva alemã; usou tropas libertadas da Frente Oriental, mas falhou e levou à Ofensiva dos Cem Dias aliada e à derrota alemã",
+    "UFtiOShGKkQqRQ": "cérebro da ofensiva, que usou a tática inovadora das tropas de assalto",
+    "WD05SXdjPFczag": "armistício que Ludendorff exigiu a 29 de setembro de 1918, porque o fracasso esgotou as reservas alemãs e tornou a derrota inevitável",
+    "WzBnIX4oPkNDPQ": "comandante supremo aliado, nomeado durante a crise para coordenar a resposta dos Aliados",
+    "XVg-XXpCPSUrUw": "tratado que libertou divisões alemãs da Frente Oriental para a ofensiva",
+    "bVNSaHRZXUdHZA": "imperador cujo destino dependia do êxito da ofensiva; o fracasso selou a derrota da Alemanha e levou à sua abdicação"
+  }
+}

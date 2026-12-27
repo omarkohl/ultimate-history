@@ -79,9 +79,9 @@ The result has `created` (new GUIDs by `ref`), `relations` (with the `important`
 
 Fields: person `name`, `known_for`, `date_start`, `date_end`, `notes`, `source_license`. Event `name`, `summary`, `date_start`, `date_end`, `notes`, `source_license`. QA `question`, `answer`, `notes`, `source_license`. Cloze `text`, `notes`, `source_license`. `tags` is the full list. `update_note` and `delete_note` need the `version` (missing: `version_required`). `update_note` takes the `version` from the note you read, partial `fields`, and `tags` that replaces the whole list.
 
-### Translations (German `de`, Spanish `es`)
+### Translations (German `de`, Spanish `es`, European Portuguese `pt`)
 
-English is the source. Send the translations in the same op as the English text: `"translations": {"de": {"known_for": "..."}, "es": {...}}` on `create_note` and `update_note`, `"translations": {"de": "...", "es": "..."}` on `set_relation`. Dates, tags and `source_license` have none.
+English is the source. Send the translations in the same op as the English text: `"translations": {"de": {"known_for": "..."}, "es": {...}, "pt": {...}}` on `create_note` and `update_note`, `"translations": {"de": "...", "es": "...", "pt": "..."}` on `set_relation`. Dates, tags and `source_license` have none.
 
 - A note or relation can have a text in another language only, because a person wrote it there. `uv run main.py translations` lists the texts without English.
 - **When you change an English text, update its translations too.** If they are still correct (a typo), send `"checked": {"de": {"known_for": true}}` (`"checked": {"de": true}` on `set_relation`).

@@ -1,0 +1,11 @@
+{
+  "guid": "C@gw!WVoxH",
+  "name": "Julgamento de Galileu",
+  "summary": "a Inquisição Romana considerou Galileu «veementemente suspeito de heresia» por defender o heliocentrismo; ele abjurou e viveu em prisão domiciliária até ao fim da vida",
+  "picture_alt": "Pintura de Galileu de pé perante a Inquisição",
+  "notes": "O julgamento seguiu-se à publicação do seu Diálogo sobre os Dois Principais Sistemas do Mundo em 1632.",
+  "relations": {
+    "RkNIZSEseCYyZQ": "condenado pela sua defesa do heliocentrismo e mantido em prisão domiciliária",
+    "c0w7KFtnPXV-cQ": "filósofo que desistiu de publicar o seu Tratado do Mundo por causa da condenação de Galileu"
+  }
+}

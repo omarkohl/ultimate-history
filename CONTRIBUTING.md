@@ -29,7 +29,7 @@ For a new person or event, use the web app (above), Anki (below), or open an [is
 ### Option 3: Edit in Anki
 
 1. **Install [CrowdAnki](https://ankiweb.net/shared/info/1788670778)** plugin in Anki
-2. **Download** `Ultimate_History_CrowdAnki.zip` from the [latest release](https://github.com/omarkohl/ultimate-history/releases/latest), extract it, and **import** the folder with CrowdAnki. For German and Spanish, take the file with `_DE` or `_ES`
+2. **Download** `Ultimate_History_CrowdAnki.zip` from the [latest release](https://github.com/omarkohl/ultimate-history/releases/latest), extract it, and **import** the folder with CrowdAnki. For German, Portuguese and Spanish, take the file with `_DE`, `_PT` or `_ES`
 3. **Make your edits** in Anki
 4. **Export** the deck with CrowdAnki
 5. **Open an [issue](https://github.com/omarkohl/ultimate-history/issues)** and attach the exported `deck.json` as a ZIP file. The maintainers take your edits out of it

@@ -33,8 +33,8 @@ only if the note type has the same fields and card templates as before: same nam
 
 ## Decks in other languages
 
-The German and the Spanish deck have their own GUIDs (in the note files), note type IDs and deck IDs (in
-`src/languages/`), so a user can have more than one deck ([ADR 006](adr/006-translations.md)). The rules above hold for
+The German, the Portuguese and the Spanish deck have their own GUIDs (in the translation files), note type IDs and
+deck IDs (in `src/languages/`), so a user can have more than one deck ([ADR 006](adr/006-translations.md)). The rules above hold for
 each deck. For a new language:
 
 - **All IDs in `src/languages/<language>.yaml` and all GUIDs are final with the first release.**

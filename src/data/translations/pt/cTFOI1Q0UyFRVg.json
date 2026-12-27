@@ -1,0 +1,12 @@
+{
+  "guid": "el,Hl@L^VC",
+  "name": "Charles Lyell",
+  "known_for": "geólogo; pioneiro do uniformitarismo; influenciou profundamente a teoria da evolução de Darwin",
+  "notes": "Autor de <i>Princípios de Geologia</i>; defendia que a Terra foi moldada por processos lentos durante um tempo imenso. Este enquadramento gradualista tornou-se essencial para a teoria da seleção natural de Darwin.",
+  "relations": {
+    "R0orREI5OHUjKw": "naturalista cujo pensamento evolucionista foi moldado pelos princípios geológicos de Lyell",
+    "SkNgNmFfMC9SXw": "expedição durante a qual Darwin leu e assimilou os <i>Princípios de Geologia</i> de Lyell",
+    "a0Zac1NCfTlVMQ": "naturalista cuja descoberta paralela Lyell ajudou a dar a conhecer a Darwin",
+    "bUE_OX41Z15gag": "marco científico que Lyell apoiou, apesar das suas dúvidas iniciais sobre a evolução"
+  }
+}

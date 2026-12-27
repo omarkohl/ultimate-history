@@ -5,6 +5,9 @@ What is different for the people who use or host the [app](https://app.ultimateh
 
 ## Unreleased
 
+### New
+- The app and the notes are also in European Portuguese
+
 ### Changed
 - The menu of the language shows its name and opens the list with one click, as on the website
 

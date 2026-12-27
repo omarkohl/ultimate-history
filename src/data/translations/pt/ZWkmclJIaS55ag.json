@@ -1,0 +1,12 @@
+{
+  "guid": "JuLzg?LQ,m",
+  "name": "New Deal",
+  "summary": "programas de reformas e obras públicas que combateram a crise económica nos Estados Unidos",
+  "picture_alt": "Mural de trabalhadores a construir uma barragem",
+  "notes": "Os seus objetivos resumem-se muitas vezes em ajuda, recuperação e reforma. Entre os resultados duradouros estão a Segurança Social (1935) e o seguro dos depósitos bancários (FDIC).",
+  "relations": {
+    "REo4OS5ZM0Z1Wg": "presidente cujo Fair Deal continuou as suas reformas sociais",
+    "Zk1rI2dmM2RzcQ": "crise a cujo desemprego em massa e falências de bancos respondeu",
+    "djVdTkxmWUBtJg": "presidente que o prometeu na campanha eleitoral e o realizou"
+  }
+}

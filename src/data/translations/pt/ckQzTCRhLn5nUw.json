@@ -1,0 +1,15 @@
+{
+  "guid": "hojd*gCWa2",
+  "name": "Guerra Civil Inglesa",
+  "summary": "conflito entre realistas e parlamentaristas sobre o poder real e a religião, vencido pelo Parlamento e o seu New Model Army",
+  "picture_alt": "Gravura a cores de comandantes a cavalo na Batalha de Naseby",
+  "notes": "Parte das Guerras dos Três Reinos, em que também participaram a Escócia e a Irlanda.",
+  "relations": {
+    "Q2MsKF5dfE1KQw": "regresso da monarquia que a guerra tinha levado a abolir",
+    "RSxjfSY8Zkh9Og": "filósofo cuja teoria a guerra moldou e que escreveu a sua obra no exílio em França",
+    "aEBPTXg8RnN5Rw": "rei cujo conflito com o Parlamento levou à guerra",
+    "aWR-a1dFeEBeLQ": "atentado anterior que deixara um medo duradouro de conspirações católicas",
+    "bXZmTHNnUmItSg": "comandante cuja cavalaria, com o New Model Army, conquistou a vitória do Parlamento",
+    "cVZpbTZbTFowbA": "julgamento e decapitação do rei derrotado com que terminou"
+  }
+}

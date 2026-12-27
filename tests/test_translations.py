@@ -106,7 +106,9 @@ def test_a_translation_of_a_deleted_relation_goes_with_the_next_write() -> None:
 
 def test_a_deleted_note_takes_its_translations_away(tmp_path: Path) -> None:
     store = create_store(make_repo(tmp_path, base()))
-    files = [tmp_path / "src" / "data" / path_of("c1", k) for k in (None, "de", "es")]
+    files = [
+        tmp_path / "src" / "data" / path_of("c1", k) for k in (None, "de", "es", "pt")
+    ]
     assert all(f.is_file() for f in files)
     ds = store.dataset
     op = {**update(ds, "c1"), "op": "delete_note"}
@@ -155,7 +157,7 @@ def test_a_new_note_gets_a_guid_for_each_language_that_never_changes() -> None:
     note = created.dataset.note(created.created["n"])
     assert note is not None
     made = {t.guid for t in note.translations.values()}
-    assert len({note.guid, *made}) == 3
+    assert len({note.guid, *made}) == 1 + len(LANGUAGES)
     assert german(note).texts == {"question": "Warum?"}
 
 
@@ -178,7 +180,7 @@ def test_a_new_note_needs_a_name_in_one_language_only() -> None:
     assert note is not None
     assert (note.name, title_of(note)) == ("", "Persona Nueva")
     assert encode(decode_all(result.dataset)) == encode(result.dataset)
-    for language in (None, "de", "es"):
+    for language in (None, "de", "es", "pt"):
         shown = localize(result.dataset, language).note(guid)
         assert shown is not None
         assert (shown.name, shown.known_for) == ("Persona Nueva", "algo")
@@ -465,7 +467,7 @@ def test_auto_fix_adds_missing_guids(
     guids = {
         json.loads(note_file(repo, "q1", k).read_text())["guid"] for k in LANGUAGES
     }
-    assert len(guids) == 2
+    assert len(guids) == len(LANGUAGES)
 
 
 def test_a_translation_is_a_change_of_a_draft(tmp_path: Path) -> None:

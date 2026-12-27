@@ -301,6 +301,7 @@ def _relation_errors(dataset: Dataset) -> list[Error]:
                 out.append(Error(rel.source, "relations", "whitespace", msg))
             elif (
                 rel.important
+                and ")" in text  # else the name ends at its own ":"; saves time
                 and target.guid in readable
                 and not readable_description(target, text)
             ):

@@ -1,0 +1,13 @@
+{
+  "guid": "Qa:AwR0TDZ",
+  "name": "Guerra da Independência Turca",
+  "summary": "guerra em que o Movimento Nacional Turco derrotou a partilha da Anatólia pelos Aliados, o que levou à República da Turquia",
+  "picture_alt": "Fotografia de Mustafa Kemal a passar revista a uma fila de soldados em 1922",
+  "notes": "As tropas gregas desembarcaram em Esmirna (İzmir) a 15 de maio de 1919 e Mustafa Kemal em Samsun a 19 de maio de 1919; ambas as datas são indicadas como início. Os combates terminaram com o Armistício de Mudanya em outubro de 1922.",
+  "relations": {
+    "QCRVYXlMJmR9eA": "líder do movimento nacional, que venceu a guerra e fundou a república",
+    "QnFLYUg4fSlwRg": "guerra após a qual os Aliados ocuparam e tentaram dividir o Império Otomano derrotado",
+    "RWVkKT4oWzlEQQ": "tratado de paz que pôs fim à guerra e reconheceu o resultado",
+    "d2w-OW96XWdCRQ": "primeiro-ministro britânico que apoiou a campanha grega na Anatólia; o seu fracasso contribuiu para o fim do seu governo"
+  }
+}

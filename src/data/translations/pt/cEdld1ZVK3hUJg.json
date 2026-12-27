@@ -1,0 +1,13 @@
+{
+  "guid": "hXrB)cNNh+",
+  "name": "Primeira Guerra Judaico-Romana",
+  "summary": "revolta na Judeia contra Roma que terminou com a destruição de Jerusalém e do seu Templo",
+  "picture_alt": "Réplica do relevo do Arco de Tito: soldados romanos levam o candelabro do Templo de Jerusalém",
+  "notes": "O Templo foi destruído no ano 70; o Muro das Lamentações é parte da sua muralha exterior. A última fortaleza, Massada, caiu em 73 ou 74. A fonte principal é Flávio Josefo, um comandante judeu que passou para o lado dos romanos.",
+  "relations": {
+    "RkRXdyNxLVBScA": "general que pusera a Judeia sob controlo romano em 63 a. C.",
+    "Si8_ekBrX1JtVw": "imperador que esmagou a última grande revolta judaica e fundou uma cidade romana sobre as ruínas de Jerusalém",
+    "Si94RndLXj1vYw": "general que dirigiu a guerra até se tornar imperador e deixou o cerco de Jerusalém ao filho, Tito",
+    "c0wsd3NEe05EYw": "imperador em cujo reinado começou a revolta"
+  }
+}

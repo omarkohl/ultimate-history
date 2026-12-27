@@ -223,7 +223,7 @@ def test_a_release_has_one_crowdanki_file_for_each_language(tmp_path: Path) -> N
     repo = small_repo(tmp_path, ds)
     (repo / "src" / "media" / "uh_test-person-a.jpg").write_bytes(b"x")
     assert release_files_command(create_store(repo)) == 0
-    for end in ("", "_DE", "_ES"):
+    for end in ("", "_DE", "_ES", "_PT"):
         folder = f"Ultimate_History{end}"
         with zipfile.ZipFile(repo / "build" / f"{folder}_CrowdAnki.zip") as file:
             assert sorted(file.namelist()) == [

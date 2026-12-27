@@ -1,0 +1,12 @@
+{
+  "guid": "vKw4a5Kw0/",
+  "name": "Aliança Franco-Russa",
+  "summary": "aliança militar entre a França e a Rússia contra uma possível agressão alemã",
+  "notes": "Formalizada em 1894 após anos de negociações. Ambas as potências se sentiam isoladas: a França procurava um aliado após a derrota contra a Alemanha (1871), e a Rússia estava afastada da Alemanha e da Áustria-Hungria. A aliança obrigava ambos os países a mobilizar se um deles fosse atacado pela Alemanha ou pelos seus aliados. Quebrou o isolamento diplomático da França criado pela Alemanha e trouxe a possibilidade de uma guerra em duas frentes, que os militares alemães temiam. Com a Entente Cordiale (1904) e a Entente Anglo-Russa (1907), formou a Tríplice Entente, que combateu as Potências Centrais na Primeira Guerra Mundial.",
+  "relations": {
+    "KkRhK31oPX5NSQ": "acordo da Grã-Bretanha com a França que completou a aliança com a Rússia e lançou a base da Tríplice Entente",
+    "NUNZOXBsJHJ5dQ": "acordo posterior que a aliança da Rússia com a França precedeu e facilitou e que completou a Tríplice Entente",
+    "QnFLYUg4fSlwRg": "guerra em que a aliança militar foi ativada em 1914 e obrigou ambas as potências a coordenar-se contra a Alemanha e a Áustria-Hungria",
+    "SV5RIUQhNzdLSg": "czar que se comprometeu a apoiar militarmente a França, o que levaria a Rússia à Primeira Guerra Mundial em 1914"
+  }
+}

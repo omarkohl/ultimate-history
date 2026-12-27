@@ -1,0 +1,13 @@
+{
+  "guid": "v|~&9m:xGc",
+  "name": "Revogação do Édito de Nantes",
+  "summary": "Luís XIV pôs fim à tolerância legal dos protestantes em França, o que levou muitos huguenotes a fugir para o estrangeiro",
+  "picture_alt": "O Édito de Fontainebleau manuscrito com o seu selo",
+  "notes": "Emitida como Édito de Fontainebleau a 18 de outubro de 1685. Anulou o Édito de Nantes de 1598, emitido por Henrique IV.",
+  "relations": {
+    "R01jLkZGJT13Iw": "ordem anterior que foi revogada",
+    "RSNnLWNXXzVgVA": "rei que a decidiu e procurava a unidade religiosa em França",
+    "SVVUTW9iST5ESQ": "revolução três anos depois contra Jaime II, cuja exigência de tolerância para os católicos foi inoportuna após a revogação",
+    "ZF9aYSgvYlNkYA": "rei cuja tolerância, concedida 87 anos antes, a revogação terminou"
+  }
+}

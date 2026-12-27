@@ -5,6 +5,7 @@ import {
   localizeRelations,
   parseTranslationField,
   translatedOf,
+  translationField,
   withoutEnglish,
 } from "./content";
 import {
@@ -15,7 +16,7 @@ import {
   isSingleLine,
   shownValue,
 } from "./editor";
-import { languageStore } from "./language";
+import { LANGUAGES, languageStore } from "./language";
 import {
   createTranslationStore,
   placeKey,
@@ -25,6 +26,17 @@ import {
 afterEach(() => {
   languageStore.setState({ ui: "en" });
 });
+
+test.each(LANGUAGES.filter((l) => l !== "en"))(
+  "the field of a text in %s is found by its name",
+  (language) => {
+    expect(parseTranslationField(translationField(language, "notes"))).toEqual({
+      part: "translations",
+      language,
+      field: "notes",
+    });
+  },
+);
 
 const german = (texts: Record<string, string>) => ({
   translations: { de: { guid: "g", texts } },
@@ -141,7 +153,7 @@ test("a comparison is about the language that is not English", () => {
 test("a text that is in one language only is there for all readers", () => {
   const added = makeNote("x", { name: "", ...german({ name: "Neu" }) });
   const all = [...notes, added];
-  for (const language of ["en", "de", "es"] as const) {
+  for (const language of ["en", "de", "es", "pt"] as const) {
     const names = localizeNotes(all, language).map((n) => n.name);
     expect(names).toContain("Neu");
   }

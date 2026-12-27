@@ -1,0 +1,16 @@
+{
+  "guid": "v)b^88O.BO",
+  "name": "Campanha de Appomattox",
+  "summary": "última campanha militar da Guerra Civil, que terminou com a rendição de Lee a Grant em Appomattox Court House; marcou o fim efetivo da guerra",
+  "picture_alt": "Fotografias de Ulysses S. Grant e Robert E. Lee lado a lado",
+  "notes": "A campanha durou de 29 de março a 9 de abril de 1865. Incluiu as batalhas de Five Forks (1 de abril) e Sailor's Creek (6 de abril). Lee rendeu-se a Grant a 9 de abril de 1865 em Appomattox Court House. As condições generosas permitiram aos soldados confederados voltar para casa se prometessem deixar de combater. O presidente Johnson declarou formalmente o fim da guerra a 20 de agosto de 1866.",
+  "relations": {
+    "SGo-K0JsWGQyeQ": "general da União que comandou as forças e aceitou a rendição de Lee",
+    "YlpbUVVQOyohTg": "presidente que declarou formalmente o fim da guerra a 20 de agosto de 1866",
+    "Z3x8ZClrXngtcA": "general confederado que rendeu o Exército da Virgínia do Norte",
+    "aThxW2BUJHlNOw": "emenda cuja ratificação a rendição tornou possível",
+    "bFBRLTNtbDQkNw": "proclamação cuja promessa a rendição garantiu",
+    "dUQpM1ooXWc0": "guerra de que esta campanha foi a fase final",
+    "dmlqe31AanhmVA": "campanha anterior de Grant no Mississípi"
+  }
+}

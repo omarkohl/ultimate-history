@@ -1,8 +1,8 @@
 import type { Period } from "./axis";
 import { languageStore } from "./language";
 
-const MILLION = String.raw`million(?:en)?|mill[oó]n(?:es)?|mio\.?|mill\.?|m`;
-const BILLION = String.raw`mil\s+millones|milliarden?|mrd\.?|billion|bn|b(?!c)`;
+const MILLION = String.raw`million(?:en)?|mill[oó]n(?:es)?|milh(?:[aã]o|[oõ]es)|mio\.?|mill\.?|m`;
+const BILLION = String.raw`mil\s+mil(?:lones|h[oõ]es)|milliarden?|mrd\.?|billion|bn|b(?!c)`;
 const BCE = String.raw`bce|bc|v\.?\s*chr\.?|v\.?\s*u\.?\s*z\.?|a\.?\s*(?:e\.?\s*)?c\.?`;
 const CE = String.raw`ce|ad|n\.?\s*chr\.?|d\.?\s*(?:e\.?\s*)?c\.?`;
 const YEAR = new RegExp(
@@ -10,7 +10,7 @@ const YEAR = new RegExp(
   "i",
 );
 const CENTURY = new RegExp(
-  String.raw`^(?:(\d+)(?:(?:st|nd|rd|th) cent(?:ury)?|\.\s*(?:jh\.?|jahrhundert))|siglo\s+([ivx]+|\d+))\s*(${BCE})?$`,
+  String.raw`^(?:(\d+)(?:(?:st|nd|rd|th) cent(?:ury)?|\.\s*(?:jh\.?|jahrhundert))|(?:siglo|s[eé]culo)\s+([ivx]+|\d+))\s*(${BCE})?$`,
   "i",
 );
 
@@ -66,13 +66,13 @@ function parseCentury(text: string): Period | null {
   return bce ? yearsToPeriod(-last, 99 - last) : yearsToPeriod(last - 99, last);
 }
 
-/** "1848", "1789-1815", "500-400 BCE" or "17th century", also in German or Spanish. */
+/** "1848", "1789-1815", "500-400 BCE" or "17th century", also in German, Spanish or Portuguese. */
 export function parsePeriod(text: string): Period | null {
   const century = parseCentury(text);
   if (century) {
     return century;
   }
-  const parts = text.trim().split(/\s*[-–]\s*|\s+(?:to|bis|a|hasta)\s+/i);
+  const parts = text.trim().split(/\s*[-–]\s*|\s+(?:to|bis|a|hasta|até)\s+/i);
   const [first = "", second] = parts;
   if (second === undefined || parts.length > 2) {
     const year = parts.length > 2 ? null : parseYear(first);

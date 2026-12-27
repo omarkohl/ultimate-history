@@ -1,0 +1,13 @@
+{
+  "guid": "waPMA<zJGn",
+  "name": "Reação Termidoriana",
+  "summary": "golpe contra Robespierre a 9 de Termidor (27 de julho de 1794), que pôs fim ao Terror",
+  "picture_alt": "Gravura da execução de Robespierre e dos seus apoiantes",
+  "notes": "Tem o nome do 9 de Termidor do ano II do calendário republicano francês (27 de julho de 1794). O calendário republicano foi adotado em 1793 e substituiu o calendário gregoriano por 12 meses de 30 dias, com nomes de fenómenos naturais. Termidor (do grego «thermos» = calor) era o mês de verão que correspondia aproximadamente a 19 de julho–17 de agosto. Francês: Thermidor [tɛʁmidɔʁ]",
+  "relations": {
+    "MCpueW81PWIxQA": "líder revolucionário cuja execução tinha aumentado a oposição a Robespierre",
+    "Nz10JjBxXS9GTA": "líder do Terror, derrubado pelo golpe e guilhotinado no dia seguinte",
+    "QCEmKGJ1KU0pQA": "período de execuções em massa a que o golpe pôs fim",
+    "d3U4STx3Q2YkWA": "revolução que após o golpe entrou numa fase mais moderada"
+  }
+}

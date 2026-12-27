@@ -1,0 +1,12 @@
+{
+  "guid": "InYS52uwl_",
+  "name": "James Watt",
+  "known_for": "engenheiro cujas inovações na máquina a vapor impulsionaram a industrialização",
+  "notes": "As suas melhorias da máquina aumentaram muito a eficiência industrial. Nasceu a 19 de janeiro de 1736 no calendário juliano.",
+  "relations": {
+    "RHQ6cmFNbCw0Yw": "cientista e amigo cujos estudos sobre o calor ajudaram Watt a compreender a energia do vapor",
+    "cFdIclNLKlFr": "sócio que financiou e fabricou as máquinas a vapor melhoradas de Watt",
+    "cHEoZklhVltbUw": "primeiro patrocinador, que apoiou o trabalho de Watt até problemas financeiros o obrigarem a ceder os direitos a Boulton",
+    "d1hpWSh4dGNWVg": "época de transformação em que a máquina de Watt se tornou uma tecnologia fundamental"
+  }
+}

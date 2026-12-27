@@ -1,0 +1,14 @@
+{
+  "guid": "mi_GXAPxG#",
+  "name": "Invasão francesa do Egito e da Síria",
+  "summary": "expedição militar de Napoleão ao Egito e à Síria; de início com êxito, com a vitória nas Pirâmides, mas prejudicada pela derrota naval na baía de Abuquir e pelo cerco falhado de Acre; levou a descobertas científicas francesas, entre elas a Pedra de Roseta",
+  "picture_alt": "Pintura da Batalha das Pirâmides",
+  "notes": "A expedição partiu de Toulon a 19 de maio de 1798. Conquistou Malta a 12 de junho. A Batalha das Pirâmides, a 21 de julho, derrotou os mamelucos. Nelson destruiu a frota francesa na Batalha do Nilo (baía de Abuquir), de 1 a 3 de agosto de 1798, e deixou o exército francês isolado. Napoleão avançou para a Síria, mas não conseguiu tomar Acre após um cerco de dois meses (março a maio de 1799). Napoleão deixou o Egito a 23 de agosto de 1799 e entregou o comando ao general Kléber. As forças francesas acabaram por se render aos britânicos em setembro de 1801. A Pedra de Roseta foi descoberta em 1799, durante a expedição, acompanhada pela Commission des Sciences et des Arts.",
+  "relations": {
+    "T1RmRnJVXj93Vg": "guerras de que esta expedição foi um prelúdio",
+    "UXpmTSRhWW5QeA": "destruiu a frota francesa na Batalha do Nilo e deixou o exército de Napoleão isolado no Egito",
+    "ZEVRejNlODx-TQ": "acontecimento posterior que tratou do legado de Napoleão",
+    "d3U4STx3Q2YkWA": "revolução em cuja época decorreu a expedição",
+    "enAhWWYkb2xRaQ": "comandou a expedição para ameaçar a Índia britânica e criar uma presença francesa no Oriente"
+  }
+}

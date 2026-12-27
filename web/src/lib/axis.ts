@@ -163,6 +163,11 @@ const YEARS: Record<Language, YearStyle> = {
     thousands: "\u00a0",
     scaled: (n) => `${comma(n / 1e6)} M`,
   },
+  pt: {
+    bce: "a. C.",
+    thousands: "\u00a0",
+    scaled: (n) => `${comma(n / 1e6)} M`,
+  },
 };
 
 export function formatYear(place: number): string {

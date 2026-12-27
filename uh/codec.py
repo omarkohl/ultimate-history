@@ -113,7 +113,12 @@ def readable_description(target: Note, description: str) -> bool:
     return (ref.name, ref.description or "") == (target.name, description)
 
 
-_TODAY: dict[Language | None, str] = {None: "today", "de": "heute", "es": "hoy"}
+_TODAY: dict[Language | None, str] = {
+    None: "today",
+    "de": "heute",
+    "es": "hoy",
+    "pt": "hoje",
+}
 
 
 def _cell(target: Note, description: str, language: Language | None = None) -> str:

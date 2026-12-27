@@ -122,9 +122,11 @@ def test_a_date_has_the_form_of_each_language(
     assert format_date(raw, "es") == spanish
     assert parse_date(german, "de") == raw
     assert parse_date(spanish, "es") == raw
+    assert parse_date(format_date(raw, "pt"), "pt") == raw
 
 
 def test_a_text_that_is_no_date_stays_as_it_is() -> None:
+    assert format_date("15 March 44 BCE", "pt") == "15 de março de 44 a. C."
     assert format_date("soon", "de") == "soon"
     assert parse_date("bald", "de") == "bald"
     assert parse_date("31. Juni 1815", "de") == "31. Juni 1815"

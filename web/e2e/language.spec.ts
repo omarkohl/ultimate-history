@@ -152,7 +152,11 @@ test("the translations of a note are closed until an editor opens them", async (
 
   await section.locator("summary").click();
   await expect(section.getByRole("combobox")).toHaveValue("de");
-  await expect(section.getByRole("option")).toHaveText(["Deutsch", "Español"]);
+  await expect(section.getByRole("option")).toHaveText([
+    "Deutsch",
+    "Español",
+    "Português",
+  ]);
   await section.getByRole("combobox").selectOption("es");
   await expect(section).toContainText("not translated");
   await section.getByRole("button", { name: /^Edit Name \(Español\)/ }).click();
@@ -171,7 +175,11 @@ test("the translations of a note are closed until an editor opens them", async (
   await page.goto(`/?lang=es#/note/${id}`);
   await section.locator("summary").click();
   await expect(section.getByRole("combobox")).toHaveValue("en");
-  await expect(section.getByRole("option")).toHaveText(["Deutsch", "English"]);
+  await expect(section.getByRole("option")).toHaveText([
+    "Deutsch",
+    "English",
+    "Português",
+  ]);
   await section
     .getByRole("button", { name: /^Editar Nombre \(English\)/ })
     .click();
