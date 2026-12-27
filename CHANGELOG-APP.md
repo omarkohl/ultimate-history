@@ -5,6 +5,9 @@ What is different for the people who use or host the [app](https://app.ultimateh
 
 ## Unreleased
 
+### Changed
+- The menu of the language shows its name and opens the list with one click, as on the website
+
 ## 0.4.0 - 2026-12-27
 
 ### New
