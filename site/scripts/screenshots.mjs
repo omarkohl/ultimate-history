@@ -1,4 +1,4 @@
-// Takes the pictures of the app again: npm run screenshots -- <address of the app> [de|es]
+// Takes the pictures of the app again: npm run screenshots -- <address of the app> [de|es|pt]
 import { mkdirSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import sharp from "sharp";

@@ -1,0 +1,67 @@
+---
+title: Usar o CrowdAnki
+description: Instala e atualiza o baralho Ultimate History com o complemento CrowdAnki e conserva os teus campos próprios.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+O [CrowdAnki](https://ankiweb.net/shared/info/1788670778) é um complemento para o Anki no computador. Usa-o se quiseres conservar o teu texto nos campos próprios, receber alterações antes de serem publicadas ou [ajudar a melhorar o baralho](https://github.com/omarkohl/ultimate-history/blob/main/CONTRIBUTING.md) (em inglês).
+
+:::caution
+Já tens o baralho de um ficheiro `.apkg`? Então o CrowdAnki move todas as tuas fichas para um segundo baralho, cujo nome termina em `_2`, e o primeiro baralho fica vazio. Conservas o teu progresso.
+:::
+
+## Instalar
+
+<Steps>
+
+1. No Anki, seleciona **Ferramentas > Complementos**, escolhe transferir complementos, introduz o código `1788670778` e reinicia o Anki.
+
+2. Abre a [última versão no GitHub](https://github.com/omarkohl/ultimate-history/releases/latest), descarrega `Ultimate_History_PT_CrowdAnki.zip` e extrai o ficheiro.
+
+3. No Anki, seleciona **Arquivo > CrowdAnki: Import from disk** e escolhe a pasta extraída `Ultimate_History_PT`.
+
+</Steps>
+
+## Atualizar
+
+<Steps>
+
+1. Descarrega e extrai o novo ficheiro `Ultimate_History_PT_CrowdAnki.zip` da [última versão](https://github.com/omarkohl/ultimate-history/releases/latest).
+
+2. Seleciona **Arquivo > CrowdAnki: Import from disk** e escolhe a pasta `Ultimate_History_PT`.
+
+3. Seleciona os [campos próprios](#conservar-os-teus-campos-próprios) que queres conservar e clica em **OK**.
+
+</Steps>
+
+O baralho em inglês está no ficheiro `Ultimate_History_CrowdAnki.zip`. Ao atualizá-lo de 0.4.0 para 0.5.0, o CrowdAnki mostra cinco janelas para mudar o tipo de nota. Clica em **OK** em cada uma e não alteres nada.
+
+## Conservar os teus campos próprios
+
+Alguns tipos de nota têm campos para o teu próprio texto:
+
+- Notas próprias
+- Relação própria pessoa 1 a 3
+- Relação própria acontecimento 1 a 3
+
+Cada importação mostra a lista **Personal Fields**. Seleciona os que usas, em cada tipo de nota. O CrowdAnki conserva então o seu conteúdo.
+
+<Shot
+  name="anki/crowdanki"
+  alt="Janela de importação do CrowdAnki com o baralho em inglês: na lista Personal Fields estão selecionados Personal Related Person 1 a 3"
+  width={560}
+/>
+
+## Receber alterações antes de uma versão nova
+
+Cria tu o baralho. Precisas do [Git](https://git-scm.com/) e do [uv](https://docs.astral.sh/uv/):
+
+```bash
+git clone https://github.com/omarkohl/ultimate-history.git
+cd ultimate-history
+uv run main.py sync
+```
+
+Depois importa a pasta `build/Ultimate_History_PT`. Mais tarde, executa outra vez `git pull` e `uv run main.py sync`.

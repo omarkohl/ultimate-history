@@ -1,11 +1,16 @@
 import { APP } from "../links";
 
 /** Each one in its own language, so that everybody finds theirs. */
-export const LANGUAGES = { en: "English", de: "Deutsch", es: "Español" };
+export const LANGUAGES = {
+  en: "English",
+  de: "Deutsch",
+  es: "Español",
+  pt: "Português",
+};
 export type Language = keyof typeof LANGUAGES;
 
 export const languageOf = (locale: string | undefined): Language =>
-  locale === "de" || locale === "es" ? locale : "en";
+  locale !== undefined && locale in LANGUAGES ? (locale as Language) : "en";
 
 export const pathIn = (language: Language, path: string) =>
   language === "en" ? path : `/${language}${path}`;

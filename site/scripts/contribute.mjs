@@ -1,10 +1,11 @@
-// Takes the pictures for "Suggest a change": UH_SESSION=<cookie> npm run contribute -- <address of a new copy> [de|es]
+// Takes the pictures for "Suggest a change": UH_SESSION=<cookie> npm run contribute -- <address of a new copy> [de|es|pt]
 import { mkdirSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
 import { de } from "../../web/src/lib/messages/de.ts";
 import { en } from "../../web/src/lib/messages/en.ts";
 import { es } from "../../web/src/lib/messages/es.ts";
+import { pt } from "../../web/src/lib/messages/pt.ts";
 
 const app = process.argv[2];
 const session = process.env.UH_SESSION;
@@ -13,7 +14,7 @@ if (!app || !session) {
 }
 const LINCOLN = "S3I9QVBfZGp1UA";
 const language = process.argv[3] ?? "en";
-const messages = { en, de, es }[language];
+const messages = { en, de, es, pt }[language];
 const folder = `src/assets/docs/${language === "en" ? "" : `${language}/`}app`;
 mkdirSync(folder, { recursive: true });
 const { text, year, reason } = {
@@ -31,6 +32,11 @@ const { text, year, reason } = {
     text: "Guio a la Unión durante la guerra civil y promulgó la Proclamación de Emancipación en 1863.",
     year: "Proclamación de Emancipación en 1863",
     reason: "Añado el año; fuente: Wikipedia, Proclamación de Emancipación",
+  },
+  pt: {
+    text: "Conduziu a União durante a guerra civil e promulgou a Proclamação de Emancipação em 1863.",
+    year: "Proclamação de Emancipação em 1863",
+    reason: "Acrescento o ano; fonte: Wikipédia, Proclamação de Emancipação",
   },
 }[language];
 const notes = messages.fields.notes;

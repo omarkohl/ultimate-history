@@ -1,0 +1,49 @@
+---
+title: Aprende com o Ultimate History
+description: Como instalar, atualizar e estudar o baralho Ultimate History em português para o Anki.
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+import CardSides from "../../../../components/CardSides.astro";
+
+O Ultimate History é um baralho gratuito para o [Anki](https://apps.ankiweb.net/), um programa de fichas que te mostra cada uma outra vez mesmo antes de a esqueceres. O baralho vê a história como uma rede: as fichas perguntam por pessoas, acontecimentos e épocas, e também pelas relações entre eles.
+
+<CardGrid>
+  <LinkCard
+    title="Instalar o baralho"
+    description="Para quem começa do zero."
+    href="/pt/docs/install/"
+  />
+  <LinkCard
+    title="Atualizar o baralho"
+    description="Obtém a última versão e conserva o teu progresso."
+    href="/pt/docs/update/"
+  />
+  <LinkCard
+    title="Conselhos de estudo"
+    description="Opções que ajudam e como avaliar as tuas respostas."
+    href="/pt/docs/study/"
+  />
+  <LinkCard
+    title="Escolher um tema"
+    description="Aprende primeiro uma região ou um século."
+    href="/pt/docs/topics/"
+  />
+  <LinkCard
+    title="Propor uma alteração"
+    description="Corrige uma ficha ou acrescenta uma pessoa ou um acontecimento."
+    href="/pt/docs/contribute/"
+  />
+</CardGrid>
+
+## Como é uma ficha
+
+Esta ficha pede um acontecimento relacionado com Beethoven. A resposta dá vários, cada um com o motivo. Só tens de dizer um.
+
+<CardSides
+  name="person-name-to-related-event"
+  question="Ficha com o nome e o retrato de Ludwig van Beethoven. Pede um acontecimento relacionado."
+  answer="A resposta: uma lista de acontecimentos relacionados, por exemplo a Revolução Francesa, cada um com um motivo"
+/>
+
+Vê [todos os tipos de ficha](/pt/docs/cards/), ou lê cada nota sem o Anki na [app web](https://app.ultimatehistory.org/?lang=pt).
