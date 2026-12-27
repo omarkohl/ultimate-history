@@ -7,9 +7,10 @@ This guide covers the technical details for developing and maintaining the Ultim
 The app writes the deck in the CrowdAnki format (`uh/crowdanki.py`) and finds the edits that somebody made in
 Anki (`uh/anki_edits.py`). Why: [ADR 005](adr/005-json-files-drafts-and-feedback.md).
 
-- `build/` - CrowdAnki files (generated, do not edit manually)
+- `build/` - CrowdAnki files, one folder for each language (generated, do not edit manually)
 - `src/data/` - the notes, one JSON file each, and the tags (format: [design 5.2](design/webapp.md#52-files))
 - `src/note_models/` - Note types and card templates
+- `src/languages/` - what the decks in other languages call the tags, fields, cards and texts on the cards
 
 ## Common Development Tasks
 
@@ -48,7 +49,9 @@ uv run main.py anki-edits /tmp/deck.json --apply all
 The command compares the export with the release that its deck description names (tag `v<version>`; for another
 base use `--base <deck.json>`). It ignores the personal fields, the tags `leech` and `marked`, the order and
 the study options. Pictures, deleted notes, unknown names and fields that changed in the app too are only
-listed: a person decides.
+listed: a person decides. An export of the German or Spanish deck (`build/Ultimate_History_DE`) works the same way:
+its texts become translations, its dates and tags change the shared ones. New notes and relations are only listed,
+because they need an English text.
 
 ## Local web app and API
 
@@ -301,7 +304,8 @@ Read [deck-updates.md](deck-updates.md) first: it says which changes break the u
    anki -b anki_release_dir
    ```
 
-6. Import the latest version via CrowdAnki plugin
+6. Import the latest version via CrowdAnki plugin: `build/Ultimate_History`, then the folders of the other languages.
+   Do steps 7 to 12 for each deck
 
 7. Run maintenance tasks in Anki:
    - Tools → Check Media
@@ -316,11 +320,13 @@ Read [deck-updates.md](deck-updates.md) first: it says which changes break the u
     uv run main.py check-apkg <new .apkg> <old .apkg>...
     ```
 
-11. Publish a new release on GitHub and upload the `.apkg` file. Rename it to
-    `Ultimate_History.apkg`. Copy the relevant changelog parts from
+    For the other languages add `--language de --beside <new English .apkg>`.
+
+11. Publish a new release on GitHub and upload the `.apkg` files. Rename them to
+    `Ultimate_History.apkg`, `Ultimate_History_DE.apkg` and `Ultimate_History_ES.apkg`. Copy the relevant changelog parts from
     [CHANGELOG.md](../CHANGELOG.md).
 
-12. Go to https://ankiweb.net/decks and share the deck. Copy the description from [ankiweb-description.md](ankiweb-description.md) (update it first with the latest version and changes).
+12. Go to https://ankiweb.net/decks and share the deck. Copy the description from [ankiweb-description.md](ankiweb-description.md) (update it first with the latest version and changes); [German](ankiweb-description.de.md), [Spanish](ankiweb-description.es.md).
 
 13. Bump the version to the next `-dev` by repeating steps 1-3.
 

@@ -38,7 +38,7 @@ def repo(tmp_path: Path) -> Path:
 
 def small_repo(tmp_path: Path, ds: Dataset | None = None) -> Path:
     repo = make_repo(tmp_path, ds)
-    for folder in ("headers", "note_models"):
+    for folder in ("headers", "note_models", "languages"):
         shutil.copytree(ROOT / "src" / folder, repo / "src" / folder)
     return repo
 

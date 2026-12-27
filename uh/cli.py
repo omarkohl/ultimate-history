@@ -4,12 +4,14 @@ import re
 import subprocess
 from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
-from uh.anki_edits import DeckNote, Edit, Question, find_edits, read_deck
+from uh.anki_edits import DeckNote, Edit, Names, Question, find_edits, read_deck
 from uh.changeset import Changeset, Errors
 from uh.codec import source_label
-from uh.crowdanki import DECK_FOLDER
+from uh.crowdanki import DECK_FOLDER, deck_folder
 from uh.history import History
+from uh.languages import read_wording
 from uh.model import LANGUAGES
 from uh.store import FilesInvalidError, Store, read_data_files, write_data_file
 from uh.sync import SyncError, sync
@@ -117,15 +119,30 @@ def _show(prefix: str, item: Edit | Question) -> None:
         print(f"     {item.why}")
 
 
-def _release(repo: Path, export: Path, base: Path | None) -> dict[str, DeckNote]:
+def _names(repo: Path, deck: dict[str, Any]) -> Names | None:
+    """The names of the language that the note types of the deck are in."""
+    found = {m["name"] for m in deck["note_models"]}
+    for language in LANGUAGES:
+        wording = read_wording(repo, language)
+        types = {t.name: kind for kind, t in wording.note_types.items()}
+        if found & types.keys():
+            fields = {name: english for english, name in wording.fields.items()}
+            tags = {name: english for english, name in wording.tags.items()}
+            return Names(language, types, fields, tags)
+    return None
+
+
+def _release(
+    repo: Path, export: dict[str, Any], base: Path | None, names: Names | None
+) -> dict[str, DeckNote]:
     """The deck that the export comes from: its description has the version."""
     if base is not None:
-        return read_deck(json.loads(base.read_text(encoding="utf-8")))
-    description = json.loads(export.read_text(encoding="utf-8")).get("desc", "")
-    version = re.search(r"Version:\s*</b>\s*([\w.-]+)", description)
+        return read_deck(json.loads(base.read_text(encoding="utf-8")), names)
+    version = re.search(r"Version:\s*</b>\s*([\w.-]+)", export.get("desc", ""))
     if version is None:
         raise ValueError("the export has no version of the deck")
-    path = (DECK_FOLDER / "deck.json").as_posix()
+    folder = deck_folder(names.language if names else None)
+    path = (folder / "deck.json").as_posix()
     shown = subprocess.run(
         ["git", "show", f"v{version[1]}:{path}"],
         cwd=repo,
@@ -134,7 +151,7 @@ def _release(repo: Path, export: Path, base: Path | None) -> dict[str, DeckNote]
     )
     if shown.returncode != 0:
         raise ValueError(f"git has no release v{version[1]}")
-    return read_deck(json.loads(shown.stdout))
+    return read_deck(json.loads(shown.stdout), names)
 
 
 def _chosen(text: str, count: int) -> list[int]:
@@ -154,12 +171,16 @@ def anki_edits_command(argv: list[str], store: Store) -> int:
     parser.add_argument("--apply", metavar="all|1,3", help="write these edits")
     args = parser.parse_args(argv)
     try:
-        release = _release(store.repo_dir, args.export, args.base)
-        export = read_deck(json.loads(args.export.read_text(encoding="utf-8")))
+        deck = json.loads(args.export.read_text(encoding="utf-8"))
+        names = _names(store.repo_dir, deck)
+        release = _release(store.repo_dir, deck, args.base, names)
+        export = read_deck(deck, names)
     except (OSError, ValueError, KeyError) as e:
         print(f"cannot compare: {e}. Give the deck.json of the release with --base.")
         return 1
-    found = find_edits(release, export, store.view()[1])
+    found = find_edits(
+        release, export, store.view()[1], names.language if names else None
+    )
     if not found.edits and not found.questions:
         print("No edits.")
         return 0

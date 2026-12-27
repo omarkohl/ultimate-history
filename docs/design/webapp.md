@@ -72,7 +72,7 @@ jj commit … && jj git push
   `validate --auto-fix`).
 - **Canonical output:** a write rewrites each touched file in canonical form. If a file was
   not canonical before (edit by hand), the diff also shows that normalization.
-- **Sync** (UI action, `POST /api/sync`, `main.py sync`): canonicalize all files (load + write), write `build/Ultimate_History/` for CrowdAnki, then validate. Shows the
+- **Sync** (UI action, `POST /api/sync`, `main.py sync`): canonicalize all files (load + write), write `build/Ultimate_History/` for CrowdAnki and one folder for each other language, then validate. Shows the
   validation result.
 - **Edits made in Anki** (`main.py anki-edits`): the difference between a CrowdAnki export and its release, as
   changeset operations. A person chooses the ones to write. The server reloads by itself.
@@ -110,8 +110,8 @@ Rejected:
 
   | Layer | Modules | May import |
   |---|---|---|
-  | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset`, `cards`, `anki_edits`, `translations` | domain, stdlib without I/O, `pydantic` |
-  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `crowdanki` (writes the deck), `sync`, `history` and `publish` (git), `feedback` and `drafts` (one SQLite file), `mail` (SMTP), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
+  | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset`, `cards`, `anki_edits`, `translations`, `localize` | domain, stdlib without I/O, `pydantic` |
+  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `languages` (names and texts of the other decks), `crowdanki` (writes the deck), `sync`, `history` and `publish` (git), `feedback` and `drafts` (one SQLite file), `mail` (SMTP), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
   | composition root | `app` | everything |
 
   The domain does no I/O and reads no clock, randomness or environment. The codec

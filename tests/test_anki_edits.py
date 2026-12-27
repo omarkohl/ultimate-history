@@ -25,7 +25,7 @@ class Export:
 
     def __init__(self, tmp_path: Path, ds: Dataset | None = None) -> None:
         self.repo = make_repo(tmp_path, ds)
-        for folder in ("headers", "note_models"):
+        for folder in ("headers", "note_models", "languages"):
             shutil.copytree(ROOT / "src" / folder, self.repo / "src" / folder)
         description = self.repo / "src" / "headers" / "description.html"
         description.write_text(f"A deck\n<b>Version: </b>{VERSION}\n")

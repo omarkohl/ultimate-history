@@ -6,7 +6,7 @@ from contextlib import suppress
 from dataclasses import dataclass, replace
 from typing import Any
 
-from uh.dates import short_date
+from uh.dates import format_date, short_date
 from uh.model import (
     LANGUAGES,
     MAX_IMPORTANT,
@@ -27,6 +27,7 @@ TAGS_FILE = "tags.json"
 NOTES_FOLDER = "notes/"
 TRANSLATIONS_FOLDER = "translations/"
 KINDS: tuple[NoteType, ...] = ("person", "event", "qa", "cloze", "period")
+DATES = ("date_start", "date_end")
 PERSONAL_KINDS = ("person", "event", "period")
 PERSONAL_TARGETS = ("person", "event")
 
@@ -110,10 +111,14 @@ def readable_description(target: Note, description: str) -> bool:
     return (ref.name, ref.description or "") == (target.name, description)
 
 
-def _cell(target: Note, description: str) -> str:
-    start, end = short_date(target.date_start), short_date(target.date_end)
+_TODAY: dict[Language | None, str] = {None: "today", "de": "heute", "es": "hoy"}
+
+
+def _cell(target: Note, description: str, language: Language | None = None) -> str:
+    start = format_date(short_date(target.date_start), language)
+    end = format_date(short_date(target.date_end), language)
     if target.type == "period" and not end:
-        end = "today"
+        end = _TODAY[language]
     # "21 February 1916" to "18 December 1916" is one year, so one label.
     one_year = start == end and target.date_start != target.date_end
     return format_reference(
@@ -484,12 +489,17 @@ def _ends(rel: Relation, dataset: Dataset) -> tuple[Note, Note]:
     return source, target
 
 
-def row_of(note: Note, dataset: Dataset) -> dict[str, str]:
+def row_of(
+    note: Note, dataset: Dataset, language: Language | None = None
+) -> dict[str, str]:
+    """`language` is only for the dates; the texts are those of the dataset."""
     row = dict.fromkeys(header_of(note.type), "")
     row["guid"] = note.guid
     for col, attr in OWN_COLUMNS[note.type].items():
         if attr == "picture":
             row[col] = _picture_cell(note)
+        elif attr in DATES:
+            row[col] = format_date(getattr(note, attr), language)
         else:
             row[col] = getattr(note, attr)
     row["notes"] = note.notes
@@ -509,7 +519,7 @@ def row_of(note: Note, dataset: Dataset) -> dict[str, str]:
                 f"{target_kind} relations"
             )
         for i, (target, rel) in enumerate(chosen, start=1):
-            row[f"related {target_kind} {i}"] = _cell(target, rel.description)
+            row[f"related {target_kind} {i}"] = _cell(target, rel.description, language)
     return row
 
 

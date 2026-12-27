@@ -1,8 +1,12 @@
 """Test an exported .apkg: what a new user and a user of an old release get.
 
 Usage: check_apkg.py <new .apkg> <old .apkg>...
+Usage: check_apkg.py --language de [--beside <other .apkg>] <new .apkg> [<old .apkg>...]
+
+`--beside` is the file of a deck in another language, for a user who has both.
 """
 
+import argparse
 import sys
 import tempfile
 import time
@@ -23,6 +27,7 @@ from anki.collection import (
 
 from uh.app import create_store
 from uh.crowdanki import deck_of
+from uh.model import LANGUAGES
 
 SHOWN = 5
 NEXT = " (next release)"
@@ -201,20 +206,38 @@ def check_update(
         report.result("Then a normal import of the next release", problems)
 
 
+def check_beside(report: Report, other: Path, new: Path, want: Notes) -> None:
+    with collection(other) as col:
+        learn_all(col)
+        before, known = schedule_of(col), notes_of(col)
+        import_file(col, new)
+        problems = differences(col, {**known, **want}) + lost(before, schedule_of(col))
+        shared = [label(n) for g, n in want.items() if g in known]
+        problems += some("Notes with the same GUID", shared)
+        report.result(f"Next to {other.name}", problems)
+
+
 def main() -> None:
-    files = [Path(a) for a in sys.argv[1:]]
-    if len(files) < 2:
-        sys.exit("Usage: check-apkg <new .apkg> <old .apkg>...")
-    if absent := [str(f) for f in files if not f.is_file()]:
+    parser = argparse.ArgumentParser(prog="check-apkg")
+    parser.add_argument("--language", choices=LANGUAGES)
+    parser.add_argument("--beside", type=Path, metavar="APKG")
+    parser.add_argument("files", type=Path, nargs="+", metavar="apkg")
+    args = parser.parse_args()
+    files, beside = args.files, [args.beside] if args.beside else []
+    if len(files) < 2 and not args.language:
+        parser.error("give the new file and at least one old file")
+    if absent := [str(f) for f in [*files, *beside] if not f.is_file()]:
         sys.exit(f"No such file: {', '.join(absent)}")
     new, *old_files = files
-    deck = deck_of(create_store(Path.cwd()))
+    deck = deck_of(create_store(Path.cwd()), args.language)
     want = source_notes(deck)
     report = Report()
     print(f"Test of {new}")
     check_new_user(report, new, want, deck["media_files"])
     if report.failed:
         sys.exit(1)
+    for other in beside:
+        check_beside(report, other, new, want)
     with tempfile.TemporaryDirectory(prefix="uh-apkg-") as folder:
         file = Path(folder, "next.apkg")
         following = (file, write_next_release(new, file))

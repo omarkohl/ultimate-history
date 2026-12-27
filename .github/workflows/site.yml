@@ -6,7 +6,7 @@ on:
     branches: [main]
     paths:
       - site/**
-      - build/Ultimate_History/deck.json
+      - build/*/deck.json
       - src/media/**
       - docs/imgs/**
       - .github/workflows/site.yml

@@ -14,10 +14,11 @@ from anki.collection import (
 )
 
 from tests.factories import dataset, event, person
-from tests.test_sync import DECK, small_repo
+from tests.test_sync import small_repo
 from uh.app import create_store
 from uh.codec import encode
-from uh.model import Dataset
+from uh.crowdanki import deck_folder
+from uh.model import Dataset, Language
 from uh.sync import sync
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,10 +34,18 @@ class Profile:
         self.col = Collection(str(folder / "collection.anki2"))
 
     def export(
-        self, repo: Path, out: Path, date: int, change: Change, *, learned: bool = False
+        self,
+        repo: Path,
+        out: Path,
+        date: int,
+        change: Change,
+        *,
+        learned: bool = False,
+        language: Language | None = None,
     ) -> Path:
         sync(create_store(repo))
-        deck = json.loads((repo / DECK / "deck.json").read_text())
+        folder = repo / deck_folder(language)
+        deck = json.loads((folder / "deck.json").read_text())
         change(deck)
         col = self.col
         deck_id = col.decks.id(deck["name"])
@@ -59,7 +68,7 @@ class Profile:
             else:
                 col.add_note(note, deck_id)
         for name in deck["media_files"]:
-            col.media.add_file(str(repo / DECK / "media" / name))
+            col.media.add_file(str(folder / "media" / name))
         assert col.db is not None
         col.db.execute("update notes set mod = ?", date)
         if learned:
@@ -116,9 +125,10 @@ def without_notes(deck: dict[str, Any]) -> None:
 
 def write_source(repo: Path, ds: Dataset) -> None:
     data = repo / "src" / "data"
-    shutil.rmtree(data / "notes")
-    (data / "notes").mkdir()
+    for folder in ("notes", "translations"):
+        shutil.rmtree(data / folder)
     for name, content in encode(ds).items():
+        (data / name).parent.mkdir(parents=True, exist_ok=True)
         (data / name).write_bytes(content)
 
 

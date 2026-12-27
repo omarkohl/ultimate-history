@@ -135,6 +135,7 @@ def main() -> None:
         print("  check               Run all checks, stop at the first failure")
         print("  fix                 Format and fix lint errors")
         print("  check-apkg          Test a release file: <new .apkg> <old .apkg>...")
+        print("                      Use --language de [--beside <other .apkg>]")
         print("  test-image          Build the Docker image and test it")
         print("  bump-version        Bump version in description.html")
         print("                      Use [major|minor|patch] [--dev]")
