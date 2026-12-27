@@ -141,18 +141,37 @@ button:hover {
 .hero nav a:hover {
   text-decoration: underline;
 }
-.hero .languages {
-  gap: 1rem;
+.languages {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.languages svg {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+}
+.languages svg:last-child {
+  right: 0;
+  left: auto;
+}
+.languages select {
+  padding: 0.5rem 1.75rem 0.5rem 1.25rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   font-size: 0.9375rem;
+  cursor: pointer;
+  appearance: none;
 }
-.languages [aria-current] {
-  font-weight: 600;
+.languages option {
+  background: var(--bg);
+  color: var(--text);
 }
-@media (max-width: 44rem) {
-  .hero .languages {
-    order: -1;
-    width: 100%;
-    justify-content: flex-end;
+@media (scripting: none) {
+  .languages {
+    display: none;
   }
 }
 .intro {

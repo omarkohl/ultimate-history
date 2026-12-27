@@ -1,0 +1,47 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+import { LANGUAGES, pathIn, type Language } from "../lib/language";
+
+/** Looks and works like the menu of the guide pages. */
+interface Props {
+  language: Language;
+  label: string;
+}
+
+const { language, label } = Astro.props;
+const languages = Object.entries(LANGUAGES) as [Language, string][];
+---
+
+<label class="languages">
+  <Icon name="translate" size="0.875rem" />
+  <select aria-label={label} autocomplete="off">
+    {languages.map(([l, name]) => (
+      <option value={pathIn(l, "/")} lang={l} selected={l === language}>
+        {name}
+      </option>
+    ))}
+  </select>
+  <Icon name="down-caret" size="1.25rem" />
+</label>
+<noscript>
+  <nav aria-label={label}>
+    {languages.map(([l, name]) => (
+      <a href={pathIn(l, "/")} hreflang={l} lang={l}>
+        {name}
+      </a>
+    ))}
+  </nav>
+</noscript>
+
+<script>
+  const select = document.querySelector<HTMLSelectElement>(".languages select");
+  select?.addEventListener("change", () => {
+    window.location.pathname = select.value;
+  });
+  // "Back" can show this page as it was left, with the other language chosen.
+  window.addEventListener("pageshow", () => {
+    for (const option of select?.options ?? []) {
+      option.selected = option.defaultSelected;
+    }
+  });
+</script>
