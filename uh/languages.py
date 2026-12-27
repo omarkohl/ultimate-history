@@ -13,7 +13,7 @@ from uh.model import Language, NoteType
 
 _PART = re.compile(r"(<[^>]*>|\{\{[^}]*\}\})")
 _FIELD = re.compile(r"\{\{([#^/]?(?:cloze:)?)([^}]*)\}\}")
-_APP = "https://app.ultimatehistory.org/#"
+_APP = "https://app.ultimatehistory.org/?lang="
 
 
 @dataclass(frozen=True)
@@ -36,7 +36,7 @@ class Wording:
 
     def template(self, html: str) -> str:
         """The text of a card in this language, with the English field names."""
-        parts = _PART.split(html.replace(_APP, _APP[:-1] + f"?lang={self.language}#"))
+        parts = _PART.split(html.replace(f"{_APP}en#", f"{_APP}{self.language}#"))
         return "".join(p if i % 2 else self._text(p) for i, p in enumerate(parts))
 
     def with_fields(self, html: str) -> str:

@@ -45,7 +45,7 @@ each deck. For a new language:
 
 0.5.0 adds fields to all four old note types, so a normal import is not enough. The last new field,
 `ID`, has the ID of the note in the app. Each answer has a link with it to
-`https://app.ultimatehistory.org/#/note/{{ID}}`, where people can report a mistake.
+`https://app.ultimatehistory.org/?lang=en#/note/{{ID}}`, where people can report a mistake.
 
 Users follow the steps in the [user guide](https://ultimatehistory.org/docs/update-to-0-5/)
 (`site/src/content/docs/docs/update-to-0-5.mdx`).

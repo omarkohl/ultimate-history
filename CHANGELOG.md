@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - The files for CrowdAnki are a ZIP file of each release. They are no longer in the Git repository
 - The cards use the normal font of each system instead of Verdana
+- The link of an English card always opens the app in English, also in a browser with another language
 
 ### Fixed
 - Links are readable in night mode, also on Android
