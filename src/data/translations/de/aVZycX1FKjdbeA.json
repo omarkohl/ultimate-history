@@ -8,5 +8,10 @@
     "SmN2USVbLDF5Ng": "Untergebener, der als junger Offizier in den 1920er-Jahren für ihn arbeitete",
     "TitYWWRXeytdQg": "Präsident, der ihn zum Befehlshaber der amerikanischen Expeditionsstreitkräfte ernannte und dessen Politik eines unabhängigen amerikanischen Kommandos er umsetzte",
     "WzBnIX4oPkNDPQ": "Oberbefehlshaber der Alliierten, dem auch die amerikanischen Truppen unterstanden, wobei Pershing ein eigenständiges US-Kommando behielt"
+  },
+  "checked": {
+    "relations": {
+      "SmN2USVbLDF5Ng": "a6c8ccb8"
+    }
   }
 }

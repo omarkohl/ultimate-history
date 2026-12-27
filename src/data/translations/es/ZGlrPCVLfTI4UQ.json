@@ -6,7 +6,12 @@
   "relations": {
     "K11MclVtIypsQw": "marido desde 145, a quien dio al menos 13 hijos y acompañó en campañas militares",
     "Q35NZzBKQE51ew": "padre, con cuyo hijo adoptivo y sucesor, Marco Aurelio, se casó",
-    "U09EITBXQEBAKg": "hijo; uno de los dos únicos varones que llegaron a la edad adulta, de al menos 13 hijos",
+    "U09EITBXQEBAKg": "hijo, el único de sus hijos varones que llegó a la edad adulta; ella tuvo al menos 13 hijos",
     "VF5BKkhQPiMpXg": "hija; Lucila fue la mayor de sus hijas supervivientes"
+  },
+  "checked": {
+    "relations": {
+      "VF5BKkhQPiMpXg": "3df3eeb5"
+    }
   }
 }

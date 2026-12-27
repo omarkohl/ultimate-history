@@ -6,7 +6,12 @@
   "relations": {
     "K11MclVtIypsQw": "Ehemann seit 145, dem sie mindestens 13 Kinder gebar und den sie auf Feldzügen begleitete",
     "Q35NZzBKQE51ew": "Vater, dessen Adoptivsohn und Nachfolger Mark Aurel sie heiratete",
-    "U09EITBXQEBAKg": "Sohn; einer von nur zweien ihrer Söhne, die das Erwachsenenalter erreichten, bei mindestens 13 Kindern",
+    "U09EITBXQEBAKg": "Sohn, der als einziger ihrer Söhne das Erwachsenenalter erreichte; sie hatte mindestens 13 Kinder",
     "VF5BKkhQPiMpXg": "Tochter; Lucilla war ihre älteste überlebende Tochter"
+  },
+  "checked": {
+    "relations": {
+      "VF5BKkhQPiMpXg": "3df3eeb5"
+    }
   }
 }
