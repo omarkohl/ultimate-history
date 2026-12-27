@@ -48,6 +48,27 @@ git diff --no-index release/deck.json export/deck.json > edits.diff
 - Link related people, events and periods
 - Do not use copyrighted content
 
+## Dates
+
+Give the most exact date that a reliable source supports, and never more. Use `c. ` for an estimate (`c. 1480`).
+
+### Which calendar?
+
+Use the date that English-language references give. This is the custom of historians: they usually keep the
+calendar of the time and place and do not convert.
+
+- **Before 15 October 1582:** normally the Julian calendar. Do not convert: the Ninety-five Theses are from
+  31 October 1517, not 10 November.
+- **After that:** it depends on the country. Spain, Portugal and Poland changed to the Gregorian calendar in 1582, Britain
+  in 1752, Russia in 1918.
+- **If references give both dates:** use the Gregorian one ("New Style") and write the Julian one ("Old Style") in
+  `notes`. Example: Ivan the Terrible.
+- **If references give only the Julian date after 1582:** use it and say so in `notes`. Example: Elizabeth I.
+- **Year:** it starts on 1 January, also where people of the time counted from another day (in England 25 March).
+
+So a date is not always an exact distance to today, and two dates from different countries can be some days
+apart although they look equal. We accept this, because the cards must agree with books and Wikipedia.
+
 ## Tagging System
 
 Tags allow users to filter the deck for specific topics they want to study. All tags follow the format `UH::<Category>::<Value>` with three categories: **Region**, **Period**, and **Theme**.
