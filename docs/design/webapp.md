@@ -457,17 +457,21 @@ client graph model. To do before about 2,000 notes: render only the visible rows
 
 **Two scales.** The linear axis is true to length: it does not shrink empty time, because that made 500 million
 years look like a century. It is the default: only there you can compare lengths. The logarithmic axis shows all
-time at once. True length needs much scrolling, so a strip above the linear axis shows all time in log scale: it
+time at once. True length needs much scrolling, so a strip shows all time in log scale: it
 marks the years on the screen, and a click goes there, or to a note near the click: between old notes
-is much empty time. The strip says only *where*; the zoom says *how much*. A
+is much empty time. A click says only *where*; the zoom buttons and the edges of the window say *how much*. A
 jump that also changed the zoom was tried first, and its result was a surprise each time.
+
+**The filters stand between the strip and the ruler.** Directly above each other, a log and a linear ruler looked
+like the same thing. The strip also shows where the notes are. Count bars on the ruler were visual noise, so they
+are gone, and with them the orange color for periods with few notes.
 
 **A click selects, it never filters.** This is the same for notes and periods. The card of a period has the
 button "Only this period" for the filter. "‹" and "›" on the card go to the previous and the next note in time,
 over any empty time between them. They step through the notes that match the filter, so they need no options.
 
 **First user: the curator.** A click keeps a note selected, its card opens the editor. The view shows data gaps: notes without
-relations, missing reverse relations, room on the card, periods with few or no notes.
+relations, missing reverse relations, room on the card.
 
 The neighborhood graph used React Flow first. Its fixed top handles made all arrows start at the top,
 and two columns by date read better than a circle, so it is own code too (`hoodLayout`).

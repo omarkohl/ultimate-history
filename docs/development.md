@@ -127,7 +127,7 @@ Named periods ("Bronze Age", "Edo period", `lib/periods.ts`) are choices in the 
 notes (type `period`, [ADR 004](adr/004-periods-are-notes.md)) that need a region tag and a source for the dates.
 
 They are also bars on the timeline, if they are not too short to see and not many screens long; a click
-filters and selects the period, so its card has the "Edit" button. The periods related to the active note have a thick border. "Log scale" (`buildLogAxis`) shows all time since the formation of the Earth: each power of ten of
+filters and selects the period, so its card has the "Edit" button. The periods related to the active note have a thick border. The ruler "Log" (`RulerSwitch.tsx`, `buildLogAxis`) shows all time since the formation of the Earth: each power of ten of
 years ago has the same width. Notes that are too near to each other become a dot with a number
 (`clusterItems`); hover shows the names, a click zooms in. Each scale keeps its own place.
 
@@ -148,11 +148,13 @@ applies the filter and shows the relations of the active note and its card;
 `TimeAxis.tsx` draws the axis. `lib/view.ts` keeps the
 position while the list is open. `lib/axis.ts` maps years to places. The linear axis is true to length. A browser
 cannot scroll billions of pixels, so a near view covers only the time around one year (`MAX_PX`, `around`); near its
-end, or after a jump, the axis is built again around the new year. `Overview.tsx`, the strip with all time, only
-moves the view: a click or a drag there never changes the zoom. A click near a note goes to the note. Blue is for persons, orange for events, violet for
-periods, gray for the years on the screen. `lib/timeline.ts` packs the rows. Only CSS
+end, or after a jump, the axis is built again around the new year. `Overview.tsx`, the strip with all time,
+stands above the filters with the zoom buttons (`TimeAxis.tsx` puts them there with a portal). A click or a drag of its
+blue window moves the view and never changes the zoom; a drag of an edge of the window does (not by touch). A click near
+a note goes to the note. Gray bars show how many of the matching notes start there (`density`). Blue is for persons, orange for events, violet for
+periods; the accent color frames the years on the screen. `lib/timeline.ts` packs the rows. Only CSS
 (`--k`) computes the item positions, so a zoom step does not render the items again. Keys there:
-arrows, `Home`, `End`, `+`, `-`, `0` (the selected period, else the notes after 4000 BCE; on the log scale all time), `l` (log scale), `Enter` (editor); `Ctrl`+wheel zooms, drag pans.
+arrows, `Home`, `End`, `+`, `-`, `0` (the selected period, else the notes after 4000 BCE; on the log scale all time), `l` (linear or log ruler), `Enter` (editor); `Ctrl`+wheel zooms, drag pans.
 A click on the time bar centers that year; it never filters (the Time menu and the search field do). A click keeps a note selected while you scroll (`Esc`,
 `✕` or a click on an empty place ends it); its card has the "Edit" button, and "Jump to it" scrolls the axis back to the note. A double-click or `Enter` opens it at
 once. Without a click, the note below the pointer is active. The active note has lines to its relations; an arrow in a circle marks a one-way relation, as in the

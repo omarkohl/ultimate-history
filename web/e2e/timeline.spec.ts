@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { openApp, openThroughPalette, seedPerson } from "./helpers";
 
 const axis = (page: Page) => page.getByRole("group", { name: "Time axis" });
@@ -300,11 +300,117 @@ test("the card steps to the next and the previous note in time", async ({
   await expect(bar(page, "Toumaï")).toBeInViewport({ ratio: 1 });
 });
 
-test("a click on the strip near a note goes to the note", async ({ page }) => {
+test("a click on the strip near a note goes to the note and keeps the zoom", async ({
+  page,
+}) => {
   await openApp(page);
   await page.getByRole("link", { name: "Timeline" }).click();
+  const edo = axis(page).getByRole("button", { name: /^Edo period/ });
+  const width = async () => (await edo.boundingBox())?.width ?? 0;
+  await clickYear(page, "1800");
+  await expect(edo).toBeInViewport();
+  const before = await width();
   await clickYear(page, "10M BCE", 14);
   await expect(bar(page, "Toumaï")).toBeInViewport();
+  await clickYear(page, "1800");
+  await expect(edo).toBeInViewport();
+  expect(await width()).toBeCloseTo(before, 0);
+});
+
+test("the strip and its buttons are above the filters, the ruler is below", async ({
+  page,
+}) => {
+  await openApp(page);
+  await page.getByRole("link", { name: "Timeline" }).click();
+  const zoom = page.getByRole("group", { name: "Zoom" });
+  const top = async (part: Locator) => (await part.boundingBox())?.y ?? 0;
+  const strip = page.getByRole("group", { name: "All time" });
+  const filters = page.getByRole("search", { name: "Filters" });
+  await expect(axis(page)).toBeFocused();
+  expect(await top(strip)).toBeLessThan(await top(filters));
+  expect(await top(zoom)).toBeLessThan(await top(filters));
+  expect(await top(filters)).toBeLessThan(await top(axis(page)));
+
+  await page.getByRole("button", { name: "Log", exact: true }).click();
+  await expect(strip).toBeVisible();
+  await page.keyboard.press("v");
+  await expect(page.getByRole("list", { name: "Notes" })).toBeVisible();
+  await expect(strip).toHaveCount(0);
+  await expect(page.getByRole("group", { name: "Ruler" })).toHaveCount(0);
+});
+
+test("the strip shows where the notes are that match the filters", async ({
+  page,
+}) => {
+  await openApp(page);
+  await page.getByRole("link", { name: "Timeline" }).click();
+  const places = page.getByRole("group", { name: "All time" }).locator("i");
+  await expect.poll(() => places.count()).toBeGreaterThan(10);
+  await page.getByRole("combobox").fill("Toumaï");
+  await expect.poll(() => places.count()).toBeLessThan(5);
+  expect(await places.count()).toBeGreaterThan(0);
+});
+
+test("the window on the strip can be dragged and does not jump when pressed", async ({
+  page,
+}) => {
+  await openApp(page);
+  await page.getByRole("link", { name: "Timeline" }).click();
+  await expect(axis(page)).toBeFocused();
+  await clickYear(page, "1800");
+  const edo = axis(page).getByRole("button", { name: /^Edo period/ });
+  await expect(edo).toBeInViewport();
+  const left = async () => (await edo.boundingBox())?.x ?? 0;
+  const before = await left();
+  const strip = page.getByRole("group", { name: "All time" });
+  const frame = await strip.locator(".tl-frame").boundingBox();
+  const x = (frame?.x ?? 0) + (frame?.width ?? 0) * 0.7;
+  const y = (frame?.y ?? 0) + 10;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  expect(await left()).toBeCloseTo(before, 0);
+  await page.mouse.move(x - 12, y, { steps: 4 });
+  await expect.poll(left).toBeGreaterThan(before + 50);
+  await page.mouse.up();
+});
+
+test("an edge of the window on the strip changes the zoom, the other edge stays", async ({
+  page,
+}) => {
+  await openApp(page);
+  await page.getByRole("link", { name: "Timeline" }).click();
+  await expect(axis(page)).toBeFocused();
+  await clickYear(page, "1800");
+  const edo = axis(page).getByRole("button", { name: /^Edo period/ });
+  await expect(edo).toBeInViewport();
+  const frame = page
+    .getByRole("group", { name: "All time" })
+    .locator(".tl-frame");
+  const width = async () => (await edo.boundingBox())?.width ?? 0;
+  const ends = async () => {
+    const box = await frame.boundingBox();
+    return [box?.x ?? 0, (box?.x ?? 0) + (box?.width ?? 0)] as const;
+  };
+  const y = ((await frame.boundingBox())?.y ?? 0) + 10;
+  const [left, right] = await ends();
+  const before = await width();
+  await page.mouse.move(left, y);
+  await page.mouse.down();
+  await page.mouse.move(left - 40, y, { steps: 4 });
+  await page.mouse.up();
+  await expect.poll(width).toBeLessThan(before * 0.8);
+  await expect
+    .poll(async () => Math.abs((await ends())[0] - (left - 40)))
+    .toBeLessThan(3);
+  expect(Math.abs((await ends())[1] - right)).toBeLessThan(3);
+
+  await page.mouse.move(left - 40, y);
+  await page.mouse.down();
+  await page.mouse.move(left, y, { steps: 4 });
+  await page.mouse.up();
+  await expect
+    .poll(async () => Math.abs((await width()) - before))
+    .toBeLessThan(before * 0.1);
 });
 
 test("a jump reaches a very old note", async ({ page }) => {
@@ -324,7 +430,7 @@ test("the log scale shows all time, with dots for crowded notes", async ({
   await openApp(page);
   await page.getByRole("link", { name: "Timeline" }).click();
   await expect(axis(page)).toBeFocused();
-  const log = page.getByRole("button", { name: "Log scale" });
+  const log = page.getByRole("button", { name: "Log", exact: true });
   const eon = axis(page).getByRole("button", { name: /^Proterozoic/ });
   await expect(eon).toHaveCount(0);
   await log.click();
@@ -350,7 +456,7 @@ test("the log scale shows all time, with dots for crowded notes", async ({
   const card = page.getByRole("complementary", { name: "Selected note" });
   await expect(card).toContainText("Proterozoic");
   await card.getByRole("button", { name: "Close" }).click();
-  await log.click();
+  await page.getByRole("button", { name: "Linear" }).click();
   await expect(eon).toHaveCount(0);
 });
 
@@ -381,7 +487,7 @@ test("a click or a drag on the years moves the axis and filters nothing", async 
   const own = bar(page, "E2E Years Person");
   await expect(own).toBeFocused();
   const years = page.getByRole("group", { name: "Years" });
-  const row = ((await years.boundingBox())?.y ?? 0) + 40;
+  const row = ((await years.boundingBox())?.y ?? 0) + 14;
   const left = async () => (await own.boundingBox())?.x ?? 0;
   const middle = await axis(page).evaluate((el) => {
     const { x, width } = el.getBoundingClientRect();

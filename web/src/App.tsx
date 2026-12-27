@@ -33,6 +33,7 @@ import { PrivacyDialog } from "./Privacy";
 import { NoteList } from "./NoteList";
 import { PanelToggle } from "./PanelToggle";
 import { Palette } from "./Palette";
+import { RulerSwitch } from "./RulerSwitch";
 import { Splitter } from "./Splitter";
 import { StatusProblems } from "./StatusProblems";
 import type { Note, NoteType, Relation } from "./lib/api";
@@ -100,6 +101,7 @@ export function App() {
   const listWidth = useStore(panelStore, (s) => s.list);
   const graphWidth = useStore(panelStore, (s) => s.graph);
   const phone = useMedia(PHONE);
+  const [timeBar, setTimeBar] = useState<HTMLElement | null>(null);
   const tablet = useMedia(TABLET);
   const savedClosed = useStore(panelStore, (s) => s.closed);
   /** A phone shows one panel at a time, so none of them is closed. */
@@ -431,6 +433,7 @@ export function App() {
           </p>
         )}
         {!ready && status !== "error" && <p>Loading...</p>}
+        {ready && onTimeline && <div className="time-bar" ref={setTimeBar} />}
         {ready && (
           <FilterBar
             notes={notes}
@@ -441,11 +444,14 @@ export function App() {
             curating={canEdit}
             hidden={phone && !tablet && !onTimeline && screen !== "list"}
             onChange={setFilter}
-          />
+          >
+            {onTimeline && <RulerSwitch />}
+          </FilterBar>
         )}
-        {ready && onTimeline && (
+        {ready && onTimeline && timeBar && (
           <main className="timeline-main">
             <Timeline
+              bar={timeBar}
               notes={notes}
               relations={relations}
               context={context}

@@ -175,31 +175,23 @@ describe("packRows", () => {
 });
 
 describe("density", () => {
-  it("counts an exact date at the end of a period", () => {
-    const t = buildTimeline(
-      [
-        makeNote("a", { date_end: "1849" }),
-        makeNote("e", { type: "event", date_start: "30 December 1824" }),
-      ],
+  const axis = buildLogAxis(-4_567_000_000, 2027);
+  const from = (...dates: string[]) =>
+    buildTimeline(
+      dates.map((date_start, i) => makeNote(String(i), { date_start })),
       [],
-    );
-    expect(density(t.items, near, 1).map((b) => b.count)).toEqual([2, 1]);
+    ).items;
+
+  it("counts the notes that start in each part of the axis", () => {
+    const items = from("3,200,000 BCE", "1800", "1801", "1802");
+    const parts = density(items, axis, 10);
+    expect(parts.map((p) => p.count)).toEqual([1, 3]);
+    expect(parts[0]?.share).toBeCloseTo(0.3);
+    expect(parts[1]?.share).toBeCloseTo(0.8);
   });
 
-  it("counts the notes of each period and marks thin periods", () => {
-    const t = buildTimeline(
-      [
-        makeNote("a", { date_end: "1849" }),
-        makeNote("b", { date_start: "1810", date_end: "1820" }),
-        makeNote("c", { date_start: "1812", date_end: "1820" }),
-      ],
-      [],
-    );
-    const buckets = density(t.items, near, 1);
-    expect(buckets.map((b) => [b.year, b.count, b.thin])).toEqual([
-      [1800, 3, false],
-      [1825, 1, true],
-    ]);
+  it("puts a note at the end of the axis in the last part", () => {
+    expect(density(from("2027"), axis, 10)).toEqual([{ share: 0.9, count: 1 }]);
   });
 });
 
@@ -327,13 +319,9 @@ describe("the timeline on a logarithmic axis", () => {
     expect(dots(0.01)).toHaveLength(1);
   });
 
-  it("fits all time and counts the notes between the marks", () => {
+  it("fits all time", () => {
     const scale = fitScale(axis, 1200);
     expect(axisSize(axis, scale)).toBeCloseTo(1200);
-    const buckets = density(t.items, axis, scale);
-    expect(buckets[0]?.year).toBe(-4_567_000_000);
-    expect(buckets.some((b) => b.count === 3)).toBe(true);
-    expect(buckets.some((b) => b.thin)).toBe(false);
   });
 });
 

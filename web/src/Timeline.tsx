@@ -20,6 +20,8 @@ const NO_LINKS: Link[] = [];
 const NEXT_YEAR = new Date().getFullYear() + 1;
 
 interface Props {
+  /** The place above the filters for the strip with all time. */
+  bar: HTMLElement;
   notes: Note[];
   relations: Relation[];
   context: FilterContext;
@@ -30,6 +32,7 @@ interface Props {
 }
 
 export function Timeline({
+  bar,
   notes,
   relations,
   context,
@@ -159,14 +162,13 @@ export function Timeline({
         <TimeAxis
           key={scaling}
           ref={axis}
+          bar={bar}
           oldest={oldest}
           now={NEXT_YEAR}
-          timeline={timeline}
           periods={eras}
           scaling={scaling}
           onScaling={setScaling}
           items={items}
-          anyPeriod={anyPeriod}
           selected={selected?.guid ?? null}
           active={active}
           related={related}
