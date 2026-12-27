@@ -1,9 +1,13 @@
 import { clozeProblem } from "./cloze";
 import {
   inLanguage,
+  isTranslatable,
   parseTranslationField,
+  translationField,
   type TranslationField,
 } from "./content";
+import { readDate, showDate } from "./dates";
+import { languageStore, type Language } from "./language";
 import { messages } from "./messages";
 import type { Messages } from "./messages/en";
 import type { ApiErrorItem, Changeset, Note, NoteType, Snapshot } from "./api";
@@ -58,7 +62,7 @@ export function fieldHint(field: string): string | null {
   if (baseOf(field) === "picture_alt") {
     return messages().altHint;
   }
-  return field.startsWith("date_") ? messages().dateHint : null;
+  return isDate(field) ? messages().dateHint : null;
 }
 
 /** What the server would refuse in a field, known before it is saved. */
@@ -76,6 +80,21 @@ export function fieldValue(note: Note, field: string): string {
   const value = (note as unknown as Record<string, unknown>)[field];
   return typeof value === "string" ? value : "";
 }
+
+/** The text that a reader of this language sees; a translation needs an English text. */
+export const editedField = (note: Note, field: string, language: Language) =>
+  language !== "en" && isTranslatable(field) && fieldValue(note, field) !== ""
+    ? translationField(language, field)
+    : field;
+
+const isDate = (field: string) => field.startsWith("date_");
+
+/** What a person sees and types; the data has English dates. */
+export const shownValue = (field: string, value: string) =>
+  isDate(field) ? showDate(value) : value;
+
+export const typedValue = (field: string, value: string) =>
+  isDate(field) ? readDate(value, languageStore.getState().ui) : value;
 
 export function draftOf(note: Note): Draft {
   return {
@@ -152,7 +171,7 @@ export function createChangeset(
 ): Changeset {
   const fields = Object.fromEntries(
     Object.entries(draft.fields)
-      .map(([f, v]) => [f, v.trim()] as const)
+      .map(([f, v]) => [f, typedValue(f, v.trim())] as const)
       .filter(([, v]) => v !== ""),
   );
   return changeset([

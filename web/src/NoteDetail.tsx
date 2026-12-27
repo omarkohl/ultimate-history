@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { PreviewButton } from "./PreviewButton";
 import { ConfirmDelete } from "./ConfirmDelete";
-import { FieldPair, type Translating } from "./FieldPair";
+import { OwnField } from "./OwnField";
 import { Picture } from "./Picture";
 import { Relations } from "./Relations";
 import { TagEditor } from "./TagEditor";
+import { Translations, type Translating } from "./Translations";
 import type { Note, NoteType, Relation, Snapshot } from "./lib/api";
 import { deleteChangeset, editFields } from "./lib/editor";
 import { isCard } from "./lib/filter";
@@ -23,7 +24,7 @@ interface Props {
   note: Note | null;
   title: string;
   tagNames: TagNames;
-  translating: Translating | null;
+  translating: Translating;
   vocabulary: Snapshot["tags"];
   incoming: number;
   notes: Note[];
@@ -60,11 +61,6 @@ export function NoteDetail({
   const saveField = (field: string, value: string, opened: string) =>
     edits.saveField(note.guid, field, value, opened);
 
-  const keepField = (n: Note, field: string) =>
-    translating
-      ? edits.keepTranslation(n.guid, translating.language, field)
-      : Promise.reject(new Error("no language"));
-
   const saveTags = async (tags: string[]) => {
     const outcome = await edits.saveTags(note.guid, tags);
     if (outcome) {
@@ -88,20 +84,12 @@ export function NoteDetail({
     <article>
       <h2>{title}</h2>
       {!isCard(note.type) && (
-        <Picture
-          note={note}
-          onSaveField={saveField}
-          onLost={onLost}
-          translating={translating}
-          onKeep={keepField}
-        />
+        <Picture note={note} onSaveField={saveField} onLost={onLost} />
       )}
       <dl>
         {editFields(note.type).map((field) => (
-          <FieldPair
+          <OwnField
             key={field}
-            translating={translating}
-            onKeep={keepField}
             note={note}
             field={field}
             onSave={saveField}
@@ -128,8 +116,14 @@ export function NoteDetail({
         relations={relations}
         byGuid={byGuid}
         actions={edits}
-        translating={translating}
         onNewCard={onNewCard}
+      />
+      <Translations
+        note={note}
+        relations={relations}
+        actions={edits}
+        translating={translating}
+        onLost={onLost}
       />
       <div className="note-actions">
         {onFeedback && (

@@ -1,6 +1,6 @@
 import { useStore } from "zustand";
 import { PHONE, useMedia } from "./hooks";
-import type { Gaps } from "./lib/gaps";
+import { isOfNote, type Gaps } from "./lib/gaps";
 import { noteHash, viewHash } from "./lib/route";
 import type { Card, Link } from "./lib/timeline";
 import { setSmallCard, viewStore } from "./lib/view";
@@ -148,7 +148,7 @@ export function TimelineCard({
             {oneWay > 0 && m.oneWay(oneWay)}
             {hidden > 0 && m.hidden(hidden)}
           </span>
-          {[...(gaps?.get(item.guid) ?? [])].map((kind) => (
+          {[...(gaps?.get(item.guid) ?? [])].filter(isOfNote).map((kind) => (
             <span key={kind} className="gap-badge">
               {messages().gaps[kind]}
             </span>

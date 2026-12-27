@@ -9,13 +9,13 @@ const root = document.getElementById("root");
 if (!root) {
   throw new Error("missing #root element");
 }
-languageStore.setState(
-  firstLanguage(
+languageStore.setState({
+  ui: firstLanguage(
     window.location.search,
     window.localStorage,
     navigator.languages,
   ),
-);
+});
 
 /** A new key makes the app read all of its texts again. */
 function Localized() {

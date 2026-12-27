@@ -1,4 +1,4 @@
-import { createStore, type StoreApi } from "zustand/vanilla";
+import { createStore } from "zustand/vanilla";
 
 export const LANGUAGES = ["en", "de", "es"] as const;
 export type Language = (typeof LANGUAGES)[number];
@@ -10,23 +10,19 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
   es: "Español",
 };
 
+/** By name, as in the list that shows them. */
+export const otherLanguages = (language: Language): Language[] =>
+  LANGUAGES.filter((l) => l !== language).sort((a, b) =>
+    LANGUAGE_NAMES[a].localeCompare(LANGUAGE_NAMES[b]),
+  );
+
+export const firstOther = (language: Language): Language =>
+  language === "en" ? (otherLanguages(language)[0] ?? "en") : "en";
+
 const KEY = "uh-language";
 
-const CONTENT_KEY = "uh-content-language";
-
-export interface LanguageState {
-  /** The texts of the app. */
-  ui: Language;
-  /** The texts of the notes; null is the language of the app. */
-  content: Language | null;
-}
-
-export const contentOf = ({ ui, content }: LanguageState): Language =>
-  content ?? ui;
-
-export const languageStore = createStore<LanguageState>(() => ({
+export const languageStore = createStore<{ ui: Language }>(() => ({
   ui: "en",
-  content: null,
 }));
 
 const known = (code: string | null | undefined): Language | null =>
@@ -37,37 +33,27 @@ export function firstLanguage(
   search: string,
   storage: Pick<Storage, "getItem">,
   browser: readonly string[],
-): LanguageState {
-  const saved = (key: string) => {
+): Language {
+  const saved = () => {
     try {
-      return known(storage.getItem(key));
+      return known(storage.getItem(KEY));
     } catch {
       return null;
     }
   };
   const wanted = browser.map(known).find((l) => l !== null);
   const linked = known(new URLSearchParams(search).get("lang"));
-  return {
-    ui: linked ?? saved(KEY) ?? wanted ?? "en",
-    content: linked === null ? saved(CONTENT_KEY) : null,
-  };
+  return linked ?? saved() ?? wanted ?? "en";
 }
 
 /** Only a choice is saved, so that others follow a change of their browser. */
 export function chooseLanguage(
-  choice: Partial<LanguageState>,
+  ui: Language,
   storage: Pick<Storage, "setItem">,
-  store: StoreApi<LanguageState> = languageStore,
 ): void {
-  store.setState(choice);
-  const { ui, content } = store.getState();
+  languageStore.setState({ ui });
   try {
-    if (choice.ui !== undefined) {
-      storage.setItem(KEY, ui);
-    }
-    if (choice.content !== undefined) {
-      storage.setItem(CONTENT_KEY, content ?? "");
-    }
+    storage.setItem(KEY, ui);
   } catch {
     // A blocked storage only means to choose it again.
   }

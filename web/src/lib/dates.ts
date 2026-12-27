@@ -94,6 +94,34 @@ export function formatDate(raw: string, language: Language): string {
     .join("");
 }
 
+const TYPED =
+  /^(?:(ca?\.) *)?(?:(?:(\d{1,2})(?:\.| de\b)? *)?(\p{L}+)(?: de)? +)?(\d{1,3}(?:[ .]\d{3})+|\d+)( *(?:v\. *chr\.|a\. *c\.))?$/iu;
+
+/** The form of the data for a date in a language; other text stays, and the server refuses it. */
+export function readDate(text: string, language: Language): string {
+  const typed = text.replaceAll("\u00a0", " ").trim();
+  const m = TYPED.exec(typed);
+  if (!m || language === "en" || DATE.test(typed)) {
+    return text;
+  }
+  const [, estimated, day, name, digits = "", bce] = m;
+  const month = STYLES[language].months.findIndex(
+    (own) => own.toLowerCase() === name?.toLowerCase(),
+  );
+  if (name !== undefined && month === -1) {
+    return text;
+  }
+  return [
+    estimated && "c. ",
+    day && `${day} `,
+    name && `${MONTHS[month] ?? ""} `,
+    digits.replaceAll(/[ .]/g, ","),
+    bce && " BCE",
+  ]
+    .filter(Boolean)
+    .join("");
+}
+
 export const showDate = (raw: string) =>
   formatDate(raw, languageStore.getState().ui);
 

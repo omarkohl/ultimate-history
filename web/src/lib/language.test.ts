@@ -2,10 +2,11 @@ import { afterEach, expect, test, vi } from "vitest";
 import { formatYear } from "./axis";
 import {
   chooseLanguage,
-  contentOf,
   firstLanguage,
+  firstOther,
   languageStore,
   LANGUAGES,
+  otherLanguages,
 } from "./language";
 import { errorText, messages } from "./messages";
 import { CATALOGS } from "./messages/index";
@@ -14,43 +15,38 @@ import { parsePeriod, parseYear } from "./years";
 const storage = (saved: string | null) => ({ getItem: () => saved });
 
 afterEach(() => {
-  languageStore.setState({ ui: "en", content: null });
+  languageStore.setState({ ui: "en" });
 });
 
 test("the first language is that of the link, the last choice or the browser", () => {
   const browser = ["fr-FR", "es-MX", "de"];
-  expect(firstLanguage("", storage(null), browser).ui).toBe("es");
-  expect(firstLanguage("", storage("de"), browser).ui).toBe("de");
-  expect(firstLanguage("?lang=en", storage("de"), browser).ui).toBe("en");
-  expect(firstLanguage("?lang=xx", storage("yy"), ["fr"]).ui).toBe("en");
+  expect(firstLanguage("", storage(null), browser)).toBe("es");
+  expect(firstLanguage("", storage("de"), browser)).toBe("de");
+  expect(firstLanguage("?lang=en", storage("de"), browser)).toBe("en");
+  expect(firstLanguage("?lang=xx", storage("yy"), ["fr"])).toBe("en");
 });
 
-test("the notes have their own language, but not after a link of a deck", () => {
-  expect(firstLanguage("", storage("es"), []).content).toBe("es");
-  expect(firstLanguage("", storage(""), ["de"]).content).toBeNull();
-  expect(firstLanguage("?lang=de", storage("es"), []).content).toBeNull();
+test("a text is compared with English, or with the first other language", () => {
+  expect(otherLanguages("es")).toEqual(["de", "en"]);
+  expect(firstOther("es")).toBe("en");
+  expect(otherLanguages("en")).toEqual(["de", "es"]);
+  expect(firstOther("en")).toBe("de");
 });
 
 test("a blocked storage does not stop the app", () => {
   const blocked = () => {
     throw new Error("blocked");
   };
-  expect(firstLanguage("", { getItem: blocked }, ["de"]).ui).toBe("de");
-  chooseLanguage({ ui: "es" }, { setItem: blocked });
+  expect(firstLanguage("", { getItem: blocked }, ["de"])).toBe("de");
+  chooseLanguage("es", { setItem: blocked });
   expect(messages().save).toBe("Guardar");
 });
 
 test("a choice is remembered", () => {
   const setItem = vi.fn();
-  chooseLanguage({ ui: "de" }, { setItem });
+  chooseLanguage("de", { setItem });
   expect(setItem).toHaveBeenCalledWith("uh-language", "de");
   expect(messages().save).toBe("Speichern");
-  expect(contentOf(languageStore.getState())).toBe("de");
-
-  chooseLanguage({ content: "es" }, { setItem });
-  expect(setItem).toHaveBeenLastCalledWith("uh-content-language", "es");
-  expect(messages().save).toBe("Speichern");
-  expect(contentOf(languageStore.getState())).toBe("es");
 });
 
 const markup = (text: string) =>

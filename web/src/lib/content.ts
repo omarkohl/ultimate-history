@@ -1,5 +1,5 @@
 import type { Note, Relation } from "./api";
-import { LANGUAGE_NAMES, type Language } from "./language";
+import { LANGUAGE_NAMES, languageStore, type Language } from "./language";
 import { messages } from "./messages";
 import { plainText, titleOf } from "./text";
 
@@ -18,6 +18,10 @@ const TRANSLATABLE = new Set([
 ]);
 
 export const isTranslatable = (field: string) => TRANSLATABLE.has(field);
+
+/** Of two languages that are compared, the one that is a translation. */
+export const translatedOf = (a: Language, b: Language): Translated | null =>
+  a !== "en" ? a : b !== "en" ? b : null;
 
 /** The server names the translation of a field like this too. */
 export const translationField = (language: Translated, field: string) =>
@@ -41,6 +45,12 @@ export function parseTranslationField(name: string): TranslationField | null {
 /** "Name (Deutsch)" */
 export const inLanguage = (label: string, language: Language) =>
   messages().translation.label(label, LANGUAGE_NAMES[language]);
+
+/** Tells people who use another language that this text is the English one. */
+export const englishLabel = (label: string, field = "text") =>
+  languageStore.getState().ui !== "en" && isTranslatable(field)
+    ? inLanguage(label, "en")
+    : label;
 
 /** What a reader of this language sees; a text without a translation stays English. */
 export function localizeNotes(notes: Note[], language: Language): Note[] {

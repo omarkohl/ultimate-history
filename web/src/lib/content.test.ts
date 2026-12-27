@@ -1,16 +1,30 @@
-import { expect, test, vi } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import { makeNote, makeRelation } from "../../test/notes";
 import {
+  englishLabel,
   localizeNotes,
   localizeRelations,
   parseTranslationField,
+  translatedOf,
 } from "./content";
-import { fieldLabel, fieldValue, isSingleLine } from "./editor";
+import {
+  createChangeset,
+  emptyDraft,
+  fieldLabel,
+  fieldValue,
+  isSingleLine,
+  shownValue,
+} from "./editor";
+import { languageStore } from "./language";
 import {
   createTranslationStore,
   placeKey,
   withTranslationGaps,
 } from "./translations";
+
+afterEach(() => {
+  languageStore.setState({ ui: "en" });
+});
 
 const german = (texts: Record<string, string>) => ({
   translations: { de: { guid: "g", texts } },
@@ -110,4 +124,31 @@ test("a report that comes late or not at all changes nothing", async () => {
     language: "es",
     missing: new Set(),
   });
+});
+
+test("a comparison is about the language that is not English", () => {
+  expect(translatedOf("en", "es")).toBe("es");
+  expect(translatedOf("de", "es")).toBe("de");
+  expect(translatedOf("en", "en")).toBeNull();
+});
+
+test("only people with another language learn that a text is English", () => {
+  expect(englishLabel("Name", "name")).toBe("Name");
+  languageStore.setState({ ui: "es" });
+  expect(englishLabel("Nombre", "name")).toBe("Nombre (English)");
+  expect(englishLabel("Muerte", "date_end")).toBe("Muerte");
+});
+
+test("a new note has its dates in English, in whatever language they are typed", () => {
+  languageStore.setState({ ui: "de" });
+  const draft = emptyDraft("event");
+  draft.fields.date_start = "15. März 44 v. Chr.";
+  draft.fields.summary = "am 3. Mai";
+  expect(createChangeset("event", draft, "new").ops[0]).toMatchObject({
+    fields: { date_start: "15 March 44 BCE", summary: "am 3. Mai" },
+  });
+  expect(shownValue("date_start", "15 March 44 BCE")).toBe(
+    "15. März 44 v. Chr.",
+  );
+  expect(shownValue("summary", "March 44")).toBe("March 44");
 });

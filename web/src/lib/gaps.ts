@@ -5,6 +5,14 @@ import { MAX_IMPORTANT, canHaveReverse, needsReverse } from "./relations";
 export type { GapKind };
 export type Gaps = Map<string, Set<GapKind>>;
 
+export const TRANSLATION_GAPS: GapKind[] = [
+  "missing-translation",
+  "old-translation",
+];
+
+/** Translations are another task, so only the menu "To do" names them. */
+export const isOfNote = (kind: GapKind) => !TRANSLATION_GAPS.includes(kind);
+
 /** What a curator can still add to each note. */
 export function findGaps(notes: Note[], relations: Relation[]): Gaps {
   const types = new Map(notes.map((n) => [n.guid, n.type]));

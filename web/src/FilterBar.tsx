@@ -16,13 +16,12 @@ import {
   type FilterContext,
   type NoteFilter,
 } from "./lib/filter";
-import { countGaps, type GapKind } from "./lib/gaps";
+import { countGaps, TRANSLATION_GAPS, type GapKind } from "./lib/gaps";
 import type { NamedPeriod } from "./lib/periods";
 import { tagGroups, type TagNames } from "./lib/tags";
 import { messages } from "./lib/messages";
 
 const GAP_KINDS: GapKind[] = ["no-relations", "missing-reverse", "free-slots"];
-const TRANSLATION_KINDS: GapKind[] = ["missing-translation", "old-translation"];
 
 interface Props {
   notes: Note[];
@@ -32,7 +31,7 @@ interface Props {
   shown: number;
   curating: boolean;
   tagNames: TagNames;
-  /** The notes are shown in another language than English. */
+  /** The person reads or edits another language than English. */
   translated: boolean;
   /** Hidden, not removed: it keeps what is open. */
   hidden: boolean;
@@ -174,7 +173,7 @@ export function FilterBar({
                   <ul className="gap-options">
                     {[
                       ...GAP_KINDS,
-                      ...(translated ? TRANSLATION_KINDS : []),
+                      ...(translated ? TRANSLATION_GAPS : []),
                     ].map((kind) => (
                       <li key={kind}>
                         <button

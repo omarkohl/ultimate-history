@@ -6,6 +6,7 @@ import {
   createChangeset,
   deleteChangeset,
   draftOf,
+  editedField,
   editFields,
   emptyDraft,
   errorsByField,
@@ -39,6 +40,15 @@ function note(over: Partial<Note> = {}): Note {
     ...over,
   };
 }
+
+describe("editedField", () => {
+  it("is the text in the own language, if there is an English one", () => {
+    expect(editedField(note(), "name", "en")).toBe("name");
+    expect(editedField(note(), "name", "es")).toBe("translations.es.name");
+    expect(editedField(note(), "date_start", "es")).toBe("date_start");
+    expect(editedField(note({ notes: "" }), "notes", "es")).toBe("notes");
+  });
+});
 
 describe("editFields", () => {
   it("lists the fields of each type, then the common ones", () => {

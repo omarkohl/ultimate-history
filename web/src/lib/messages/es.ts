@@ -79,7 +79,7 @@ export const es: Messages = {
   altHint:
     "Lo que muestra la imagen, para quien no puede verla (texto alternativo)",
   dateHint:
-    "En la forma inglesa: 1815, June 1815, 18 June 1815 o 44 BCE; c. delante de una estimación: c. June 1815",
+    "1815, junio de 1815, 18 de junio de 1815 o 44 a. C.; c. delante de una estimación: c. junio de 1815",
   empty: "(vacío)",
   editField: (label) => `Editar ${label}`,
   commentOn: (label) => `Comentar ${label}`,
@@ -118,9 +118,6 @@ export const es: Messages = {
 
   language: {
     title: "Idioma",
-    ui: "Aplicación",
-    content: "Notas",
-    same: "Como la aplicación",
     missingNote: "Los textos sin traducción están en inglés.",
   },
 
@@ -437,7 +434,7 @@ export const es: Messages = {
 
   translation: {
     newNote: "Escribe la nota nueva en inglés. Después puedes traducirla.",
-    english: "Inglés",
+    title: "Traducciones",
     missing: "sin traducir",
     old: "el texto inglés ha cambiado",
     stillCorrect: "Sigue siendo correcta",

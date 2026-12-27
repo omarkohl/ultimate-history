@@ -138,10 +138,12 @@ Rejected:
   `tsc` fails if another language misses one. Components call `messages()`; a change of the language renders the app
   again. Errors of the server are translated by their `code`. The first language is that of `?lang=` (the
   decks link with it), the last choice, or that of the browser.
-- Language of the notes: like the app, or its own choice. The snapshot has the English texts and all translations;
-  `web/src/lib/content.ts` makes the notes that the lists, the search, the timeline and the graph show. The
-  editor has the English text and the translation below it. `/api/translations/{language}` tells which texts
-  are missing or old, for the marks and for the menu "To do". Filters and data have the English tags only.
+- One choice of the language is for the app and the notes. The snapshot has the English texts and all translations;
+  `web/src/lib/content.ts` makes the notes that the lists, the search, the timeline and the graph show. An
+  editor sees and changes only the text in that language; a text without an English one is written in English.
+  To compare languages is another task: the section "Translations" of a note, closed until an editor opens it,
+  has each text next to the same text in another language, first English. `/api/translations/{language}` tells
+  which texts are missing or old, for the marks in this section and for the menu "To do". Filters and data have the English tags only.
 - Frontend (`web/`): React + TypeScript + Vite, npm. `openapi-typescript` for API types,
   zustand for state, fuse.js for fuzzy search, own SVG/HTML for the graph views
   (§7.1). No component library in v1.

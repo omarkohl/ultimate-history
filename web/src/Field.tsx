@@ -4,7 +4,14 @@ import { FieldEditor } from "./FieldEditor";
 import { Html } from "./Html";
 import { useClickOutside } from "./hooks";
 import type { Note } from "./lib/api";
-import { fieldLabel, fieldProblem, fieldValue, shorten } from "./lib/editor";
+import {
+  fieldLabel,
+  fieldProblem,
+  fieldValue,
+  shorten,
+  shownValue,
+  typedValue,
+} from "./lib/editor";
 import type { ApplyOutcome } from "./lib/store";
 import { plainText } from "./lib/text";
 import { messages } from "./lib/messages";
@@ -23,9 +30,21 @@ interface Props {
   onComment: (() => void) | null;
   /** Stands next to the label. */
   mark?: ReactNode;
+  label?: string;
+  /** Shown while the field has no text of its own. */
+  fallback?: string;
 }
 
-export function Field({ note, field, onSave, onLost, onComment, mark }: Props) {
+export function Field({
+  note,
+  field,
+  onSave,
+  onLost,
+  onComment,
+  mark,
+  label = fieldLabel(field, note.type),
+  fallback = "",
+}: Props) {
   const m = messages();
   const [draft, setDraft] = useState<{ value: string; opened: string } | null>(
     null,
@@ -34,8 +53,7 @@ export function Field({ note, field, onSave, onLost, onComment, mark }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const refocus = useRef(false);
-  const label = fieldLabel(field, note.type);
-  const value = fieldValue(note, field);
+  const value = shownValue(field, fieldValue(note, field) || fallback);
 
   useEffect(() => {
     if (draft === null && refocus.current) {
@@ -57,12 +75,20 @@ export function Field({ note, field, onSave, onLost, onComment, mark }: Props) {
     if (draft === null) {
       return;
     }
+    if (draft.value === value) {
+      close();
+      return;
+    }
     const problem = fieldProblem(field, draft.value);
     if (problem !== null) {
       setErrors([problem]);
       return;
     }
-    const outcome = await onSave(field, draft.value, draft.opened);
+    const outcome = await onSave(
+      field,
+      typedValue(field, draft.value),
+      draft.opened,
+    );
     if (outcome === null || outcome.ok) {
       close();
       return;

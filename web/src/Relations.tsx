@@ -6,9 +6,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { DescriptionInput, DescriptionText } from "./DescriptionText";
 import { Errors } from "./Errors";
 import { RelationList, RelationsTitle } from "./RelationList";
-import { useClickOutside } from "./hooks";
+import { useLanguage } from "./hooks";
 import type { Note, NoteType, Relation } from "./lib/api";
 import { noteHash } from "./lib/route";
 import {
@@ -29,10 +30,8 @@ import type { createEditActions } from "./lib/edit-actions";
 import type { ApplyOutcome } from "./lib/store";
 import { plainText, titleOf } from "./lib/text";
 import { Way } from "./Way";
-import { OldMark, type Translating } from "./FieldPair";
-import { inLanguage, type Translated } from "./lib/content";
+import { englishLabel } from "./lib/content";
 import { messages } from "./lib/messages";
-import { placeKey } from "./lib/translations";
 
 type Actions = ReturnType<typeof createEditActions>;
 
@@ -42,7 +41,6 @@ interface Props {
   relations: Relation[];
   byGuid: Map<string, Note>;
   actions: Actions;
-  translating: Translating | null;
   onNewCard: (type: NoteType) => void;
 }
 
@@ -52,7 +50,6 @@ export function Relations({
   relations,
   byGuid,
   actions,
-  translating,
   onNewCard,
 }: Props) {
   const [errors, setErrors] = useState<ErrorsByKey>({});
@@ -87,49 +84,10 @@ export function Relations({
     return (
       <Description
         here={here}
-        other={plainText(outgoing ? r.target_title : r.source_title)}
+        relation={r}
         direction={outgoing ? "to" : "from"}
-        value={r.description}
-        onSave={async (text) =>
-          (
-            await report(
-              key,
-              actions.setRelation(r.source_guid, r.target_guid, text, {}),
-            )
-          ).ok
-        }
-        translation={
-          translating && r.description !== ""
-            ? {
-                language: translating.language,
-                value: r.translations[translating.language] ?? "",
-                isOld: translating.old.has(
-                  placeKey(r.source_guid, "relation", r.target_guid),
-                ),
-                onSave: async (text) =>
-                  (
-                    await report(
-                      key,
-                      actions.translateRelation(
-                        r.source_guid,
-                        r.target_guid,
-                        translating.language,
-                        text,
-                      ),
-                    )
-                  ).ok,
-                onKeep: () =>
-                  void report(
-                    key,
-                    actions.keepRelationTranslation(
-                      r.source_guid,
-                      r.target_guid,
-                      translating.language,
-                    ),
-                  ),
-              }
-            : null
-        }
+        actions={actions}
+        onReport={(pending) => report(key, pending)}
       />
     );
   };
@@ -335,8 +293,8 @@ function MissingReverse({
       <div className="reverse-draft">
         <Way here={here} other={title} direction={direction}>
           <DescriptionInput
-            label={m.reverseLabel[direction](title)}
-            placeholder={m.reverse}
+            label={englishLabel(m.reverseLabel[direction](title))}
+            placeholder={englishLabel(m.reverse)}
             initial=""
             onSave={onCreate}
             onClose={() => {
@@ -373,146 +331,44 @@ function MissingReverse({
   );
 }
 
-interface DescriptionInputProps {
-  label: string;
-  placeholder?: string;
-  initial: string;
-  onSave: (description: string) => Promise<boolean>;
-  onClose: () => void;
-}
-
-/** `Enter` always saves; a click outside saves only a changed text. */
-function DescriptionInput({
-  label,
-  placeholder,
-  initial,
-  onSave,
-  onClose,
-}: DescriptionInputProps) {
-  const [draft, setDraft] = useState(initial);
-  const input = useRef<HTMLInputElement>(null);
-  const save = async () => {
-    if (await onSave(draft.trim())) {
-      onClose();
-    }
-  };
-  useClickOutside(input, true, () => {
-    if (draft.trim() === initial) {
-      onClose();
-    } else {
-      void save();
-    }
-  });
-  return (
-    <input
-      ref={input}
-      autoFocus
-      aria-label={label}
-      placeholder={placeholder}
-      value={draft}
-      onChange={(e) => {
-        setDraft(e.target.value);
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          void save();
-        } else if (e.key === "Escape") {
-          e.preventDefault();
-          e.stopPropagation();
-          onClose();
-        }
-      }}
-    />
-  );
-}
-
 interface DescriptionProps {
   here: string;
-  other: string;
+  relation: Relation;
   direction: "to" | "from";
-  value: string;
-  onSave: (description: string) => Promise<boolean>;
-  translation: {
-    language: Translated;
-    value: string;
-    isOld: boolean;
-    onSave: (description: string) => Promise<boolean>;
-    onKeep: () => void;
-  } | null;
+  actions: Actions;
+  onReport: (pending: Promise<ApplyOutcome>) => Promise<ApplyOutcome>;
 }
 
+/** The description in the language of the app; a save changes only that one. */
 function Description({
   here,
-  other,
+  relation: r,
   direction,
-  value,
-  onSave,
-  translation,
+  actions,
+  onReport,
 }: DescriptionProps) {
   const m = messages();
+  const language = useLanguage();
+  const other = plainText(direction === "to" ? r.target_title : r.source_title);
+  const translated = language !== "en" && r.description !== "";
   const label = m.relation.descriptionOf[direction](other);
   const edit = m.relation.editDescription[direction](other);
   return (
-    <>
-      <Way here={here} other={other} direction={direction}>
-        <DescriptionText
-          label={label}
-          edit={edit}
-          value={value}
-          empty={m.noDescription}
-          onSave={onSave}
-        />
-      </Way>
-      {translation && (
-        <div className="translation" lang={translation.language}>
-          <DescriptionText
-            label={inLanguage(label, translation.language)}
-            edit={inLanguage(edit, translation.language)}
-            value={translation.value}
-            empty={`(${m.translation.missing})`}
-            onSave={translation.onSave}
-          />
-          {translation.isOld && translation.value !== "" && (
-            <OldMark onKeep={translation.onKeep} />
-          )}
-        </div>
-      )}
-    </>
-  );
-}
-
-interface TextProps {
-  label: string;
-  edit: string;
-  value: string;
-  empty: string;
-  onSave: (description: string) => Promise<boolean>;
-}
-
-function DescriptionText({ label, edit, value, empty, onSave }: TextProps) {
-  const [editing, setEditing] = useState(false);
-  return editing ? (
-    <DescriptionInput
-      label={label}
-      initial={value}
-      onSave={async (text) => text === value || (await onSave(text))}
-      onClose={() => {
-        setEditing(false);
-      }}
-    />
-  ) : (
-    <button
-      type="button"
-      className="field-value inline"
-      data-edit="description"
-      aria-label={edit}
-      onClick={() => {
-        setEditing(true);
-      }}
-    >
-      {value || empty}
-    </button>
+    <Way here={here} other={other} direction={direction}>
+      <DescriptionText
+        label={translated ? label : englishLabel(label)}
+        edit={translated ? edit : englishLabel(edit)}
+        value={(translated && r.translations[language]) || r.description}
+        empty={m.noDescription}
+        onSave={async (text) => {
+          const { source_guid: source, target_guid: target } = r;
+          const saved = translated
+            ? actions.translateRelation(source, target, language, text)
+            : actions.setRelation(source, target, text, {});
+          return (await onReport(saved)).ok;
+        }}
+      />
+    </Way>
   );
 }
 
@@ -688,7 +544,9 @@ function AddRelation({
           <option key={c.note.guid} value={c.label} />
         ))}
       </datalist>
-      <label htmlFor={`${id}-description`}>{messages().description}</label>
+      <label htmlFor={`${id}-description`}>
+        {englishLabel(messages().description)}
+      </label>
       <input
         id={`${id}-description`}
         value={description}
@@ -710,7 +568,7 @@ function AddRelation({
       )}
       {reverse && canHaveReverse(note.type) && (
         <>
-          <label htmlFor={`${id}-reverse`}>{m.reverse}</label>
+          <label htmlFor={`${id}-reverse`}>{englishLabel(m.reverse)}</label>
           <input
             id={`${id}-reverse`}
             value={reverseText}

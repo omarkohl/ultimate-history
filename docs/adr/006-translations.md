@@ -44,6 +44,11 @@ English stays the source language.
   it makes the note. It is stored and never changes, like all GUIDs ([deck-updates.md](../deck-updates.md)).
 - The English deck keeps its GUIDs, IDs and folder. The other decks are in `build/Ultimate_History_<LANGUAGE>`.
 
+### Corrections
+
+- **A person can correct one language only.** The app saves the change in that language and asks for nothing
+  else. The maintainers decide if the other languages need the same change.
+
 ### Old translations
 
 - **The git history tells which translation is old:** the English text is not the one that the translation was
@@ -69,7 +74,7 @@ English stays the source language.
 ## Consequences
 
 - A change of an English text and its translation is in two files, and the text of a relation is not next to its
-  description in English. The app shows both together.
+  description in English. The app shows both together in the section "Translations" of a note.
 - The report needs the full git history. A shallow clone reports less.
 - `build/` has the pictures once per deck. Git stores them only once.
 - A new language needs one file in `src/languages/`, the GUIDs of all notes, the texts of the app and the

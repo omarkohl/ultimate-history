@@ -997,12 +997,25 @@ textarea.raw {
   color: var(--danger);
   background: var(--danger-soft);
 }
-.translation {
-  padding-left: var(--space-3);
-  border-left: 2px solid var(--accent);
+.translations {
+  margin: var(--space-4) 0;
 }
-.way + .translation {
-  margin: 0.15rem 0 0 0.6rem;
+.translations > label {
+  margin-top: var(--space-3);
+}
+.translations > select {
+  width: auto;
+}
+.translations > dl {
+  margin-top: var(--space-4);
+}
+.translations > summary {
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.translations .reference {
+  margin-bottom: var(--space-2);
+  color: var(--text-muted);
 }
 .badge {
   margin-left: var(--space-2);

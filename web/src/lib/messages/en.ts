@@ -119,9 +119,6 @@ export const en = {
 
   language: {
     title: "Language",
-    ui: "App",
-    content: "Notes",
-    same: "Like the app",
     missingNote: "Texts without a translation are in English.",
   },
 
@@ -435,7 +432,7 @@ export const en = {
 
   translation: {
     newNote: "Write the new note in English. Then you can translate it.",
-    english: "English",
+    title: "Translations",
     missing: "not translated",
     old: "English text changed",
     stillCorrect: "Still correct",

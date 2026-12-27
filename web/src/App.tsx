@@ -21,6 +21,7 @@ import {
   TABLET,
   saveScrollPlace,
   useKeymap,
+  useLanguage,
   useMedia,
   useRoute,
   useScrollPlace,
@@ -53,9 +54,10 @@ import { titleOf } from "./lib/text";
 import { setFilter, viewStore } from "./lib/view";
 import { panelStore } from "./panel-store";
 import { messages } from "./lib/messages";
-import { localizeNotes, localizeRelations } from "./lib/content";
-import { contentOf, languageStore } from "./lib/language";
+import { localizeNotes, localizeRelations, translatedOf } from "./lib/content";
 import { tagNames } from "./lib/tags";
+import { isOfNote } from "./lib/gaps";
+import { firstOther, type Language } from "./lib/language";
 import { translationStore, withTranslationGaps } from "./lib/translations";
 
 function paletteActions(): PaletteAction[] {
@@ -113,9 +115,13 @@ export function App() {
   const session = useStore(sessionStore, (s) => s.session);
   const canEdit = session?.can_edit === true;
   const canPublish = session?.can_publish === true;
-  const language = useStore(languageStore, contentOf);
+  const language = useLanguage();
   const translated = language === "en" ? null : language;
   const report = useStore(translationStore);
+  const [translator, setTranslator] = useState<{
+    open: boolean;
+    language: Language;
+  }>({ open: false, language: firstOther(language) });
   const { onTimeline, noteId: routeId } = useRoute();
   const listWidth = useStore(panelStore, (s) => s.list);
   const graphWidth = useStore(panelStore, (s) => s.graph);
@@ -200,7 +206,12 @@ export function App() {
     () => tagNames(snapshot?.tags ?? [], language),
     [snapshot?.tags, language],
   );
-  const reportFor = canEdit ? translated : null;
+  const filtersTranslations = filter.gap !== null && !isOfNote(filter.gap);
+  const reportFor = !canEdit
+    ? null
+    : translator.open || filtersTranslations
+      ? translatedOf(translator.language, language)
+      : translated;
   const revision = snapshot?.revision;
   useEffect(() => {
     if (revision !== undefined) {
@@ -502,7 +513,7 @@ export function App() {
             shown={visible.length}
             curating={canEdit}
             tagNames={names}
-            translated={translated !== null}
+            translated={reportFor !== null}
             hidden={phone && !tablet && !onTimeline && screen !== "list"}
             onChange={setFilter}
           >
@@ -610,7 +621,13 @@ export function App() {
                   note={current && (englishByGuid.get(current.guid) ?? current)}
                   title={current ? titleOf(current) : ""}
                   tagNames={names}
-                  translating={translated && { language: translated, old }}
+                  translating={{
+                    ...translator,
+                    old,
+                    onChange: (change) => {
+                      setTranslator((now) => ({ ...now, ...change }));
+                    },
+                  }}
                   vocabulary={snapshot?.tags ?? []}
                   incoming={
                     relations.filter((r) => r.target_guid === current?.guid)

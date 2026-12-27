@@ -7,8 +7,9 @@ import {
 } from "react";
 import { Errors } from "./Errors";
 import type { Field } from "./Field";
-import { FieldPair, type Translating } from "./FieldPair";
-import { TOUCH, useMedia } from "./hooks";
+import { OwnField } from "./OwnField";
+import { TOUCH, useLanguage, useMedia } from "./hooks";
+import { editedField, fieldValue } from "./lib/editor";
 import type { ApiErrorItem } from "./lib/api";
 import {
   ACCEPT,
@@ -25,18 +26,11 @@ const actions = createPictureActions(snapshotStore);
 
 type Props = Pick<ComponentProps<typeof Field>, "note" | "onLost"> & {
   onSaveField: ComponentProps<typeof Field>["onSave"];
-  translating: Translating | null;
-  onKeep: ComponentProps<typeof FieldPair>["onKeep"];
 };
 
-export function Picture({
-  note,
-  onSaveField,
-  onLost,
-  translating,
-  onKeep,
-}: Props) {
+export function Picture({ note, onSaveField, onLost }: Props) {
   const m = messages().pictures;
+  const alt = editedField(note, "picture_alt", useLanguage());
   const [errors, setErrors] = useState<ApiErrorItem[]>([]);
   const [busy, setBusy] = useState(false);
   const [over, setOver] = useState(false);
@@ -121,7 +115,7 @@ export function Picture({
       {note.picture ? (
         <img
           src={`/media/${encodeURIComponent(note.picture)}?v=${note.version}-${String(bust)}`}
-          alt={note.picture_alt}
+          alt={fieldValue(note, alt) || note.picture_alt}
         />
       ) : (
         <p>{touch ? m.none : m.drop}</p>
@@ -159,9 +153,7 @@ export function Picture({
       <Errors messages={errors.map((e) => e.message)} />
       {note.picture && (
         <dl>
-          <FieldPair
-            translating={translating}
-            onKeep={onKeep}
+          <OwnField
             onComment={null}
             note={note}
             field="picture_alt"

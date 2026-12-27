@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
-import { useStore } from "zustand";
 import { Errors } from "./Errors";
-import { useDialogFocus } from "./hooks";
+import { useDialogFocus, useLanguage } from "./hooks";
 import { ApiError, getCards, type AnkiCards, type Note } from "./lib/api";
-import { contentOf, languageStore } from "./lib/language";
 import { cycleIndex } from "./lib/focus";
 import { messages } from "./lib/messages";
 
@@ -16,7 +14,7 @@ interface Props {
 /** One step is one side: question 1, answer 1, question 2, ... */
 export function CardPreview({ note, title, onClose }: Props) {
   const m = messages().cards;
-  const language = useStore(languageStore, contentOf);
+  const language = useLanguage();
   const dialog = useDialogFocus();
   const [deck, setDeck] = useState<AnkiCards | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
