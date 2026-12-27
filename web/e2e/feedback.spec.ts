@@ -51,6 +51,51 @@ test("a visitor reports a mistake and an editor reads and closes it", async ({
   await signedIn.close();
 });
 
+test("a visitor comments on one field and leaves a contact", async ({
+  page,
+  browser,
+}) => {
+  const found = await page.request.get(`${URL}/api/notes?q=Franz Schubert`);
+  const [note] = (await found.json()) as { id: string }[];
+  await page.goto(`${URL}/#/note/${note?.id ?? ""}`);
+  await page.getByRole("button", { name: "Comment on Birth" }).click();
+  const form = page.getByRole("dialog", { name: "Send feedback" });
+  const part = form.getByRole("combobox", { name: "About" });
+  await expect(part.getByRole("option", { selected: true })).toHaveText(
+    "Birth",
+  );
+  await form.getByRole("textbox", { name: /in “Franz/ }).fill("wrong month");
+  const contact = form.getByRole("textbox", { name: /reach you/ });
+  await contact.fill("ann@example.org");
+  await form.getByRole("button", { name: "Send" }).click();
+  await expect(form).toContainText("Thank you!");
+  await page.reload();
+  await page.getByRole("button", { name: "Report a mistake" }).click();
+  await expect(contact).toHaveValue("ann@example.org");
+  await expect(part.getByRole("option", { selected: true })).toHaveText(
+    "The whole note",
+  );
+
+  const signedIn = await browser.newContext();
+  await signedIn.addCookies([
+    { name: "session", value: process.env.E2E_EDITOR_COOKIE ?? "", url: URL },
+  ]);
+  const editor = await signedIn.newPage();
+  await editor.goto(URL);
+  await editor.getByRole("button", { name: /^Feedback/ }).click();
+  const message = editor
+    .getByRole("list", { name: "Open messages" })
+    .getByRole("listitem")
+    .filter({ hasText: "wrong month" });
+  await expect(message).toContainText("Franz Schubert, Birth");
+  await expect(
+    message.getByRole("link", { name: "ann@example.org" }),
+  ).toHaveAttribute("href", "mailto:ann@example.org");
+  await message.getByRole("button", { name: "Done" }).click();
+  await expect(message).toHaveCount(0);
+  await signedIn.close();
+});
+
 test("the privacy notice names the operator", async ({ page }) => {
   await page.goto(URL);
   await page.getByRole("button", { name: "About", exact: true }).click();

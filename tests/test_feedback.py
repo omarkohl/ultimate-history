@@ -155,7 +155,55 @@ def test_the_address_is_not_in_the_database(site: Site) -> None:
     assert b"203.0.113" not in site.db.read_bytes()
     with closing(sqlite3.connect(site.db)) as db:
         columns = [row[1] for row in db.execute("PRAGMA table_info(feedback)")]
-    assert columns == ["id", "at", "note", "text"]
+    assert columns == ["id", "at", "note", "text", "field", "contact"]
+
+
+def test_feedback_can_name_a_field_and_a_contact(site: Site) -> None:
+    about = {"note_id": note_id("p1"), "field": "known_for"}
+    assert site.send(**about, contact=" ann@example.org ").status_code == 204
+    assert site.send().status_code == 204
+
+    first, second = site.editor.get("/api/feedback").json()
+
+    assert (first["field"], first["contact"]) == ("known_for", "ann@example.org")
+    assert (second["field"], second["contact"]) == (None, "")
+
+
+@pytest.mark.parametrize("field", ["picture", "tags", "relations", "date_start"])
+def test_feedback_can_be_about_each_part_of_a_note(site: Site, field: str) -> None:
+    assert site.send(note_id=note_id("p1"), field=field).status_code == 204
+
+
+def test_feedback_about_an_unknown_field_is_refused(site: Site) -> None:
+    for about in (
+        {"note_id": note_id("p1"), "field": "answer"},
+        {"note_id": note_id("q1"), "field": "picture"},
+        {"field": "notes"},
+    ):
+        assert codes(site.send(**about)) == ["unknown_field"], about
+
+
+def test_the_size_of_a_contact_is_limited(site: Site) -> None:
+    assert site.send(contact="x" * 200).status_code == 204
+    assert site.send(contact="x" * 201).status_code == 422
+
+
+def test_messages_from_before_the_contact_stay(site: Site) -> None:
+    with closing(sqlite3.connect(site.db)) as db, db:
+        db.execute("DROP TABLE feedback")
+        db.execute(
+            "CREATE TABLE feedback (id INTEGER PRIMARY KEY AUTOINCREMENT,"
+            " at TEXT NOT NULL, note TEXT NOT NULL, text TEXT NOT NULL)"
+        )
+        db.execute(
+            "INSERT INTO feedback (at, note, text)"
+            " VALUES ('2027-01-15T08:00:00+00:00', '', 'an old one')"
+        )
+    site.start()
+    site.send("a new one", contact="ann@example.org")
+    old, new = site.editor.get("/api/feedback").json()
+    assert (old["text"], old["contact"], old["field"]) == ("an old one", "", None)
+    assert new["contact"] == "ann@example.org"
 
 
 def test_the_page_knows_whom_the_privacy_notice_names(site: Site) -> None:

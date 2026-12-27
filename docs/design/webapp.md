@@ -521,8 +521,9 @@ Decision and alternatives: [ADR 003](../adr/003-hosted-version.md). Operation:
 - **`GET /api/session`:** `{hosted, can_edit, can_publish, can_login, user, privacy}`. The UI shows visitors a read view
   without edit controls and data gaps, and starts on the time axis. `allows()` filters keys, help and
   palette.
-- **`feedback`:** messages of visitors in one SQLite file, until an editor closes them. No name, address or
-  account is stored. It is off without an operator for the privacy notice, and in the local app.
+- **`feedback`:** messages of visitors in one SQLite file, until an editor closes them. A message is about the
+  site, a note or one part of a note. The contact is optional; the browser keeps it for the next message. No IP
+  address or account is stored. It is off without an operator for the privacy notice, and in the local app.
 
 ## 10. Phases
 

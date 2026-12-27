@@ -1,3 +1,4 @@
+import { CommentButton } from "./CommentButton";
 import { Html } from "./Html";
 import type { Note, Relation } from "./lib/api";
 import { editFields, fieldLabel, fieldValue } from "./lib/editor";
@@ -17,7 +18,7 @@ interface Props {
   note: Note | null;
   relations: Relation[];
   byGuid: Map<string, Note>;
-  onFeedback: (() => void) | null;
+  onFeedback: ((part: string | null) => void) | null;
 }
 
 /** The note for visitors: only what is filled in, and nothing to click by mistake. */
@@ -73,7 +74,17 @@ export function NoteView({ note, relations, byGuid, onFeedback }: Props) {
           .filter((f) => f !== "name" && fieldValue(note, f) !== "")
           .map((field) => (
             <div key={field}>
-              <dt>{fieldLabel(field, note.type)}</dt>
+              <dt>
+                {fieldLabel(field, note.type)}
+                {onFeedback && (
+                  <CommentButton
+                    label={fieldLabel(field, note.type)}
+                    onClick={() => {
+                      onFeedback(field);
+                    }}
+                  />
+                )}
+              </dt>
               <dd>
                 <Html html={withoutCloze(fieldValue(note, field))} />
               </dd>
@@ -118,7 +129,12 @@ export function NoteView({ note, relations, byGuid, onFeedback }: Props) {
       </section>
       <div className="note-actions">
         {onFeedback && (
-          <button type="button" onClick={onFeedback}>
+          <button
+            type="button"
+            onClick={() => {
+              onFeedback(null);
+            }}
+          >
             Report a mistake
           </button>
         )}

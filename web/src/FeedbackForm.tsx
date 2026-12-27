@@ -2,20 +2,28 @@ import { useState } from "react";
 import { Dialog } from "./Dialog";
 import { Errors } from "./Errors";
 import { postFeedback, type Note } from "./lib/api";
-import { reasonOf } from "./lib/feedback";
+import { fieldLabel } from "./lib/editor";
+import { partsOf, readContact, reasonOf, saveContact } from "./lib/feedback";
 import { titleOf } from "./lib/text";
 import { PrivacyDialog, type Operator } from "./Privacy";
 
 const MAX_TEXT = 2000;
+const MAX_CONTACT = 200;
 
 interface Props {
   about: Note | null;
+  /** The field or other part of the note, null for all of it. */
+  initialPart: string | null;
   privacy: Operator;
   onClose: () => void;
 }
 
-export function FeedbackForm({ about, privacy, onClose }: Props) {
+export function FeedbackForm({ about, initialPart, privacy, onClose }: Props) {
   const [text, setText] = useState("");
+  const [part, setPart] = useState(about === null ? null : initialPart);
+  const [contact, setContact] = useState(() =>
+    readContact(window.localStorage),
+  );
   const [state, setState] = useState<"open" | "sending" | "sent">("open");
   const [errors, setErrors] = useState<string[]>([]);
   const [reading, setReading] = useState(false);
@@ -24,7 +32,13 @@ export function FeedbackForm({ about, privacy, onClose }: Props) {
     setState("sending");
     setErrors([]);
     try {
-      await postFeedback(text, about?.id ?? null);
+      await postFeedback({
+        text,
+        note_id: about?.id ?? null,
+        field: part,
+        contact,
+      });
+      saveContact(window.localStorage, contact);
       setState("sent");
     } catch (e) {
       setErrors([reasonOf(e)]);
@@ -52,6 +66,24 @@ export function FeedbackForm({ about, privacy, onClose }: Props) {
               }
             }}
           >
+            {about !== null && (
+              <label>
+                About
+                <select
+                  value={part ?? ""}
+                  onChange={(e) => {
+                    setPart(e.target.value === "" ? null : e.target.value);
+                  }}
+                >
+                  <option value="">The whole note</option>
+                  {partsOf(about.type).map((p) => (
+                    <option key={p} value={p}>
+                      {fieldLabel(p, about.type)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <label>
               {about === null ? (
                 "Your message"
@@ -70,9 +102,23 @@ export function FeedbackForm({ about, privacy, onClose }: Props) {
                 }}
               />
             </label>
+            <label>
+              How can we reach you? (optional)
+              <input
+                type="text"
+                autoComplete="email"
+                placeholder="E-mail address or GitHub name"
+                maxLength={MAX_CONTACT}
+                value={contact}
+                onChange={(e) => {
+                  setContact(e.target.value);
+                }}
+              />
+            </label>
             <p>
               <small>
-                You get no answer, except if you write how to reach you.{" "}
+                Only the editors see this. Your browser keeps the contact for
+                your next message.{" "}
                 <button
                   type="button"
                   className="link"

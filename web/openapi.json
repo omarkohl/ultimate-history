@@ -2040,6 +2040,23 @@
               }
             ],
             "title": "Note Id"
+          },
+          "field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field"
+          },
+          "contact": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Contact",
+            "default": ""
           }
         },
         "type": "object",
@@ -2073,9 +2090,42 @@
             "type": "string",
             "title": "Note Title"
           },
+          "note_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "person",
+                  "event",
+                  "qa",
+                  "cloze",
+                  "period"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Type"
+          },
+          "field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field"
+          },
           "text": {
             "type": "string",
             "title": "Text"
+          },
+          "contact": {
+            "type": "string",
+            "title": "Contact"
           }
         },
         "type": "object",
@@ -2084,7 +2134,10 @@
           "at",
           "note_id",
           "note_title",
-          "text"
+          "note_type",
+          "field",
+          "text",
+          "contact"
         ],
         "title": "FeedbackOut"
       },

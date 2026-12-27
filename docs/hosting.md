@@ -88,7 +88,8 @@ a privacy notice. **Read the notice before you turn it on** (`web/src/Privacy.ts
 Add who runs your server, and any log or statistics that you add.
 
 - Every GitHub user can then also send a draft for review. Without the two settings, only editors can edit.
-- Editors see the number of open messages and drafts, and the list. "Done" deletes a message. After 12 months the server
+- A message can be about one field of a note, and can have a contact (optional).
+- Editors see the number of open messages and drafts, and the list. "Done" deletes a message with its contact. After 12 months the server
   deletes it.
 - Limits: 2,000 characters, 5 messages per hour for each address (one IPv6 network counts as one), 100 per hour
   for all. The addresses are in memory only. The server reads the last address in `X-Forwarded-For`, so it must

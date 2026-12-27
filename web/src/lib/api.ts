@@ -107,15 +107,16 @@ export async function postSync(
 
 export type FeedbackMessage = components["schemas"]["FeedbackOut"];
 
+export type NewFeedback = components["schemas"]["FeedbackIn"];
+
 export async function postFeedback(
-  text: string,
-  noteId: string | null,
+  feedback: NewFeedback,
   fetchFn: typeof fetch = fetch,
 ): Promise<void> {
   const response = await fetchFn("/api/feedback", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text, note_id: noteId }),
+    body: JSON.stringify(feedback),
   });
   if (!response.ok) {
     throw await failure(response);

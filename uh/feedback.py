@@ -11,6 +11,7 @@ from ipaddress import IPv6Address, ip_address, ip_network
 from pathlib import Path
 
 MAX_TEXT = 2000
+MAX_CONTACT = 200
 WINDOW_SECONDS = 3600
 PER_CLIENT = 5
 PER_WINDOW = 100
@@ -27,6 +28,8 @@ class Message:
     at: str
     note: str
     text: str
+    field: str = ""
+    contact: str = ""
 
 
 class Feedback:
@@ -42,22 +45,34 @@ class Feedback:
                 " AUTOINCREMENT, at TEXT NOT NULL, note TEXT NOT NULL,"
                 " text TEXT NOT NULL)"
             )
+            known = {row[1] for row in db.execute("PRAGMA table_info(feedback)")}
+            for column in ("field", "contact"):
+                if column not in known:
+                    db.execute(
+                        f"ALTER TABLE feedback ADD COLUMN {column}"
+                        " TEXT NOT NULL DEFAULT ''"
+                    )
             self._purge(db)
 
-    def add(self, address: str, note: str, text: str) -> None:
+    def add(
+        self, address: str, note: str, text: str, field: str = "", contact: str = ""
+    ) -> None:
         with self._lock:
             self._count(_client_of(address))
             with self._db() as db:
                 self._purge(db)
                 db.execute(
-                    "INSERT INTO feedback (at, note, text) VALUES (?, ?, ?)",
-                    (_iso(self._now()), note, text),
+                    "INSERT INTO feedback (at, note, text, field, contact)"
+                    " VALUES (?, ?, ?, ?, ?)",
+                    (_iso(self._now()), note, text, field, contact),
                 )
 
     def messages(self) -> list[Message]:
         with self._db() as db:
             self._purge(db)
-            rows = db.execute("SELECT id, at, note, text FROM feedback ORDER BY id")
+            rows = db.execute(
+                "SELECT id, at, note, text, field, contact FROM feedback ORDER BY id"
+            )
             return [Message(*row) for row in rows]
 
     def close(self, id_: int) -> bool:

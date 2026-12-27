@@ -122,6 +122,7 @@ export function App() {
     | "draft"
     | null
   >(null);
+  const [part, setPart] = useState<string | null>(null);
   const [notice, setNotice] = useState({ text: "", n: 0 });
   const focusListNext = useRef(false);
 
@@ -371,11 +372,18 @@ export function App() {
     setOverlay("about");
   };
   const privacy = session?.privacy ?? null;
-  const open = (dialog: "privacy" | "feedback" | "inbox") =>
+  const open = (dialog: "privacy" | "inbox") =>
     privacy === null
       ? null
       : () => {
           setOverlay(dialog);
+        };
+  const sendFeedback =
+    privacy === null
+      ? null
+      : (about: string | null) => {
+          setPart(about);
+          setOverlay("feedback");
         };
   const closeOverlay = () => {
     setOverlay(null);
@@ -516,7 +524,7 @@ export function App() {
                   note={current}
                   relations={relations}
                   byGuid={byGuid}
-                  onFeedback={open("feedback")}
+                  onFeedback={sendFeedback}
                 />
               ) : creating !== null ? (
                 <NewNote
@@ -550,6 +558,7 @@ export function App() {
                   notes={notes}
                   relations={relations}
                   byGuid={byGuid}
+                  onFeedback={sendFeedback}
                   onNewCard={(type) => {
                     setCreating({ type, about: current });
                   }}
@@ -603,7 +612,12 @@ export function App() {
         {overlay === "about" && (
           <AboutDialog
             onClose={closeOverlay}
-            onFeedback={open("feedback")}
+            onFeedback={
+              sendFeedback &&
+              (() => {
+                sendFeedback(null);
+              })
+            }
             onPrivacy={open("privacy")}
           />
         )}
@@ -613,6 +627,7 @@ export function App() {
         {overlay === "feedback" && privacy && (
           <FeedbackForm
             about={onTimeline ? null : current}
+            initialPart={part}
             privacy={privacy}
             onClose={closeOverlay}
           />

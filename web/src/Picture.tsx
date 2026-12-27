@@ -154,6 +154,7 @@ export function Picture({ note, onSaveField, onLost }: Props) {
         <dl>
           <div>
             <Field
+              onComment={null}
               note={note}
               field="picture_alt"
               onSave={onSaveField}

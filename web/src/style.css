@@ -722,6 +722,28 @@ dt {
 dd {
   margin: 0;
 }
+.comment-button {
+  min-height: 0;
+  margin-left: var(--space-1);
+  padding: 0 0.25rem;
+  color: var(--text-muted);
+  vertical-align: middle;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  opacity: 0;
+}
+.comment-button svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+dl > div:hover > dt > .comment-button,
+.comment-button:focus-visible {
+  opacity: 1;
+}
 .field-value {
   position: relative;
   margin: 0 -0.4rem;
@@ -1271,8 +1293,14 @@ div.errors,
   display: grid;
   gap: var(--space-2);
 }
-.feedback-form textarea {
+.feedback-form label + label {
+  margin-top: var(--space-3);
+}
+.feedback-form :is(input, select, textarea) {
+  padding: 0.35rem 0.6rem;
+  font-size: max(1rem, 16px);
   font-weight: 400;
+  color: var(--text);
 }
 .feedback-form .dialog-actions {
   margin-top: var(--space-3);
@@ -2093,7 +2121,8 @@ main > .timeline {
     min-height: 0;
     padding-block: var(--space-2);
   }
-  .edit-button {
+  .edit-button,
+  .comment-button {
     min-width: 2.5rem;
     opacity: 1;
   }
