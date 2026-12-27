@@ -83,6 +83,7 @@ Fields: person `name`, `known_for`, `date_start`, `date_end`, `notes`, `source_l
 
 English is the source. Send the translations in the same op as the English text: `"translations": {"de": {"known_for": "..."}, "es": {...}}` on `create_note` and `update_note`, `"translations": {"de": "...", "es": "..."}` on `set_relation`. Dates, tags and `source_license` have none.
 
+- A note or relation can have a text in another language only, because a person wrote it there. `uv run main.py translations` lists the texts without English.
 - **When you change an English text, update its translations too.** If they are still correct (a typo), send `"checked": {"de": {"known_for": true}}` (`"checked": {"de": true}` on `set_relation`).
 - Use the established name of a person, event or period in the language (check its Wikipedia), never a literal translation. Without an established name, keep the original one.
 - Keep the HTML, the links and the cloze numbers of the English text.

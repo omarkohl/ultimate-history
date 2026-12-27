@@ -76,6 +76,9 @@ gen-api: ## Write the API schema and the TypeScript types
 
 ##@ Release
 
+app-notes: ## Print the release text of the app (ARGS=app/v<version>)
+	$(RUN) app-notes $(ARGS)
+
 bump-version: ## Bump the version (ARGS="[major|minor|patch] [--dev]")
 	$(RUN) bump-version $(ARGS)
 

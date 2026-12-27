@@ -14,8 +14,19 @@ from tests.test_drafts import Site, changes, publish
 from tests.test_hosted import P1
 from uh.app import create_app, create_store
 from uh.changeset import Changeset, Result, apply
-from uh.codec import LoadErrors, decode, encode, path_of
-from uh.model import LANGUAGES, Dataset, Language, Note, Relation, Translation, note_id
+from uh.cli import translations_command
+from uh.codec import LoadErrors, decode, encode, path_of, row_of
+from uh.localize import localize
+from uh.model import (
+    LANGUAGES,
+    Dataset,
+    Language,
+    Note,
+    Relation,
+    Translation,
+    note_id,
+    title_of,
+)
 from uh.validation import validate
 
 PORT = 8765
@@ -109,7 +120,6 @@ def test_a_deleted_note_takes_its_translations_away(tmp_path: Path) -> None:
     [
         (translated(person("p1", "A"), name=" B"), "whitespace"),
         (translated(person("p1", "A"), known_for="<script>"), "bad_html"),
-        (translated(person("p1", "A"), notes="Mehr"), "nothing_to_translate"),
         (translated(cloze("c1"), text="Ein {{c2::b}}"), "cloze_differs"),
         (translated(cloze("c1"), text="Ein {{c1::b"), "bad_cloze"),
         (replace(person("p1", "A"), translations={}), "missing_guid"),
@@ -149,6 +159,101 @@ def test_a_new_note_gets_a_guid_for_each_language_that_never_changes() -> None:
     assert german(note).texts == {"question": "Warum?"}
 
 
+def only_spanish(**kw: Any) -> dict[str, Any]:
+    return {
+        "op": "create_note",
+        "ref": "n",
+        "type": "person",
+        "fields": {"date_start": "1800"},
+        "tags": list(person("x", "x").tags),
+        "translations": {"es": {"name": "Persona Nueva", "known_for": "algo"}},
+        **kw,
+    }
+
+
+def test_a_new_note_needs_a_name_in_one_language_only() -> None:
+    result = ok(base(), only_spanish())
+    guid = result.created["n"]
+    note = result.dataset.note(guid)
+    assert note is not None
+    assert (note.name, title_of(note)) == ("", "Persona Nueva")
+    assert encode(decode_all(result.dataset)) == encode(result.dataset)
+    for language in (None, "de", "es"):
+        shown = localize(result.dataset, language).note(guid)
+        assert shown is not None
+        assert (shown.name, shown.known_for) == ("Persona Nueva", "algo")
+    without = only_spanish(translations={"es": {"known_for": "algo"}})
+    assert [(e.field, e.code) for e in fails(base(), without).errors] == [
+        ("name", "missing_name")
+    ]
+
+
+def test_a_cloze_in_one_language_is_checked_once() -> None:
+    def new(text: str) -> dict[str, Any]:
+        return only_spanish(
+            type="cloze", fields={}, translations={"es": {"text": text}}
+        )
+
+    assert ok(base(), new("Un {{c1::b}}"))
+    assert [e.field for e in fails(base(), new("Un texto")).errors] == [
+        "translations.es.text"
+    ]
+
+
+def test_a_note_without_english_has_relations_and_a_picture_name() -> None:
+    result = ok(
+        base(),
+        only_spanish(),
+        {
+            "op": "set_relation",
+            "source": g("p1"),
+            "target": {"ref": "n"},
+            "description": "",
+            "translations": {"es": "amigo"},
+        },
+        {"op": "set_picture", "note": {"ref": "n"}, "upload_id": "u.jpg"},
+    )
+    guid = result.created["n"]
+    note = result.dataset.note(guid)
+    assert note is not None
+    assert note.picture == "uh_persona-nueva.jpg"
+    relation = next(r for r in result.dataset.relations if r.target == guid)
+    assert (relation.description, relation.translations) == ("", {"es": "amigo"})
+    row = row_of(p1_of(localize(result.dataset, None)), localize(result.dataset, None))
+    assert "Persona Nueva (1800): amigo" in row.values()
+
+
+def decode_all(ds: Dataset) -> Dataset:
+    out = decode(encode(ds))
+    assert isinstance(out, Dataset)
+    return out
+
+
+def p1_of(ds: Dataset) -> Note:
+    note = ds.note("p1")
+    assert note is not None
+    return note
+
+
+def test_undo_of_an_english_text_keeps_the_text_that_was_there_before() -> None:
+    before = ok(base(), only_spanish())
+    guid, ds = before.created["n"], before.dataset
+    english = ok(
+        ds,
+        update(ds, guid, fields={"name": "New Person"}),
+        {
+            "op": "set_relation",
+            "source": g("p2"),
+            "target": g("p1"),
+            "description": "",
+            "translations": {"es": "amigo"},
+        },
+    )
+    undone = apply(english.dataset, english.inverse, lambda: "unused")
+    assert isinstance(undone, Result)
+    assert same(undone.dataset, ds)
+
+
 def update(ds: Dataset, guid: str, **values: Any) -> dict[str, Any]:
     note = {"op": "update_note", "note": g(guid), "version": ds.version(guid)}
     return {**note, **values}
@@ -171,6 +276,15 @@ def test_a_translation_goes_when_its_english_text_goes() -> None:
     ds = dataset(translated(person("p1", "A", notes="More"), notes="Mehr"))
     result = ok(ds, update(ds, "p1", fields={"notes": ""}))
     assert german(result.dataset.note("p1")).texts == {}
+
+
+def test_the_translations_of_a_relation_go_with_its_english_text() -> None:
+    op = {"op": "set_relation", "source": g("p1"), "target": g("p2")}
+    cleared = ok(base(), {**op, "description": ""})
+    assert cleared.dataset.relations[0].translations == {}
+    undone = apply(cleared.dataset, cleared.inverse, lambda: "unused")
+    assert isinstance(undone, Result)
+    assert same(undone.dataset, base())
 
 
 def test_only_texts_can_be_translated() -> None:
@@ -286,6 +400,20 @@ def test_a_checked_translation_is_current_until_the_next_change(
     assert history.old() == [("name", None)]
 
 
+def test_a_text_can_start_in_another_language(
+    history: History, capsys: pytest.CaptureFixture[str]
+) -> None:
+    history.change('  "known_for": "known Test Person A",\n', "")
+    history.change('"name"', '"known_for": "bekannt",\n  "name"', "de")
+    argv = ["--repo", str(history.repo)]
+    assert translations_command(argv, history.repo, create_store) == 0
+    assert "1 text(s) without English" in capsys.readouterr().out
+    history.change('"name"', '"known_for": "known",\n  "name"')
+    assert history.old() == []
+    history.change('"known_for": "known"', '"known_for": "famous"')
+    assert history.old() == [("known_for", None)]
+
+
 def test_an_edit_that_is_not_committed_counts_too(history: History) -> None:
     store = create_store(history.repo)
     ds = store.view()[1]
@@ -372,3 +500,15 @@ def test_a_new_note_in_a_draft_keeps_its_guids(tmp_path: Path) -> None:
     assert publish(site.ann).status_code == 200
     assert site.visitor.get(path).json()["translations"] == before
     assert before["de"]["texts"] == {"question": "Warum?"}
+
+
+def test_a_reviewer_reads_a_new_note_in_its_language(tmp_path: Path) -> None:
+    site = Site(tmp_path)
+    body = {k: v for k, v in only_spanish().items() if k != "op"}
+    assert site.ann.post("/api/notes", json=body).status_code == 200
+    (change,) = changes(site.ann)
+    assert change["note_title"] == "Persona Nueva"
+    assert "Known for (es): algo" in change["new"]
+    assert publish(site.ann).status_code == 200
+    (hit,) = site.visitor.get("/api/notes", params={"q": "nueva"}).json()
+    assert hit["title"] == "Persona Nueva"

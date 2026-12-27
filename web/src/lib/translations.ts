@@ -1,7 +1,7 @@
 import { createStore, type StoreApi } from "zustand/vanilla";
 import { getTranslations, type TranslationReport } from "./api";
 import type { Translated } from "./content";
-import type { Gaps } from "./gaps";
+import type { GapKind, Gaps } from "./gaps";
 
 export interface TranslationState {
   language: Translated | null;
@@ -60,18 +60,23 @@ export const translationStore = createTranslationStore();
 
 export function withTranslationGaps(
   gaps: Gaps,
-  { missing, old }: Pick<TranslationState, "missing" | "old">,
+  {
+    missing,
+    old,
+    untold,
+  }: Pick<TranslationState, "missing" | "old"> & {
+    /** The GUIDs of notes with a text that is not in English. */
+    untold: ReadonlySet<string>;
+  },
 ): Gaps {
   const next: Gaps = new Map(gaps);
-  const add = (
-    places: ReadonlySet<string>,
-    kind: "missing-translation" | "old-translation",
-  ) => {
+  const add = (places: ReadonlySet<string>, kind: GapKind) => {
     for (const guid of new Set([...places].map(guidOf))) {
       next.set(guid, new Set([...(next.get(guid) ?? []), kind]));
     }
   };
   add(missing, "missing-translation");
   add(old, "old-translation");
+  add(untold, "missing-english");
   return next;
 }

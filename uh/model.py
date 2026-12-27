@@ -4,8 +4,8 @@ import json
 import re
 from collections import defaultdict
 from collections.abc import Iterable
-from dataclasses import dataclass, field
-from typing import Literal
+from dataclasses import dataclass, field, replace
+from typing import Any, Literal
 
 NoteType = Literal["person", "event", "qa", "cloze", "period"]
 Language = Literal["de", "es"]
@@ -122,5 +122,30 @@ def guid_of(note_id_: str) -> str:
         raise ValueError(f"invalid note id: {note_id_!r}") from e
 
 
+def shown(note: Note, language: Language | None = None) -> Note:
+    """The note for a reader: a text in their language, else English, else any."""
+    texts: dict[str, str] = {}
+    for other in reversed(LANGUAGES):
+        if found := note.translations.get(other):
+            texts |= {f: t for f, t in found.texts.items() if t}
+    texts = {f: t for f, t in texts.items() if not getattr(note, f)}
+    if language and (own := note.translations.get(language)):
+        texts |= {f: t for f, t in own.texts.items() if t}
+    return replace(note, **dict[str, Any](texts)) if texts else note
+
+
+def shown_description(relation: Relation, language: Language | None = None) -> str:
+    texts = relation.translations
+    own = texts.get(language, "") if language else ""
+    others = (texts.get(k, "") for k in LANGUAGES)
+    return own or relation.description or next(filter(None, others), "")
+
+
+def titled(note: Note) -> Note:
+    """Like `shown`, but fast for the many notes that have an English title."""
+    return note if note.name or note.question or note.text else shown(note)
+
+
 def title_of(note: Note) -> str:
+    note = titled(note)
     return note.name or note.question or note.text

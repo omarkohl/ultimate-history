@@ -33,6 +33,8 @@ test("without JavaScript the answers are visible", async ({ browser }) => {
     page.getByRole("img", { name: /Abraham Lincoln/ }),
   ).toBeVisible();
   await expect(page.getByRole("button")).toHaveCount(0);
+  await page.getByRole("link", { name: "Deutsch" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "de");
 });
 
 for (const width of [320, 390, 820, 1440]) {
@@ -83,7 +85,8 @@ test("the guide is found from the start page and by search", async ({
 test("all links between the pages of the site work", async ({ page }) => {
   const seen = new Map<string, Set<string>>();
   const wanted = new Set<string>();
-  const queue = ["/"];
+  // The menu of the languages has no links.
+  const queue = ["/", "/de/", "/es/"];
   for (let path = queue.pop(); path !== undefined; path = queue.pop()) {
     if (seen.has(path)) {
       continue;
@@ -131,7 +134,7 @@ const HOMES = [
 test("the language is chosen on the start page", async ({ page }) => {
   await page.goto("/");
   for (const name of ["Deutsch", "Español", "English"]) {
-    await page.getByRole("link", { name, exact: true }).click();
+    await page.locator("header select").selectOption(name);
     const home = HOMES.find(
       ({ lang }) =>
         ({ de: "Deutsch", es: "Español", en: "English" })[lang] === name,
@@ -144,6 +147,11 @@ test("the language is chosen on the start page", async ({ page }) => {
       home?.lang ?? "",
     );
   }
+  await page.goBack();
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await expect(page.getByRole("combobox", { name: "Idioma" })).toHaveValue(
+    "/es/",
+  );
 });
 
 test("a language leads to its own guide, deck and app", async ({ page }) => {

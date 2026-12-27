@@ -119,7 +119,8 @@ export const en = {
 
   language: {
     title: "Language",
-    missingNote: "Texts without a translation are in English.",
+    missingNote:
+      "Texts that are not translated stay in their original language.",
   },
 
   palette: {
@@ -193,6 +194,8 @@ export const en = {
       "The project is open source: you can also <issues>report it on GitHub</issues>, or <help>help to improve the content</help>.",
     rights:
       "Source code and data on <code>GitHub</code>. Text: <license>CC BY-SA 4.0</license>. Pictures: see “Source & license” of each note.",
+    version: (version: string) => `Version ${version}`,
+    development: "Development version",
   },
 
   privacyPage: {
@@ -416,6 +419,7 @@ export const en = {
     "no-relations": "No relations",
     "missing-reverse": "Missing reverse relation",
     "free-slots": "Room on the card",
+    "missing-english": "No English text",
     "missing-translation": "Missing translation",
     "old-translation": "Old translation",
   } satisfies Record<GapKind, string> as Record<GapKind, string>,
@@ -425,13 +429,14 @@ export const en = {
       "Another note has a relation to these notes, but there is none back, and it is not marked as one-way",
     "free-slots":
       "An Anki card shows at most 5 important persons, events and periods each. These notes have free places and stored relations that could fill them: mark those with a star.",
+    "missing-english":
+      "Notes with a text that is only in another language. The English deck shows that text until somebody translates it",
     "missing-translation":
       "Notes with a text that has no translation into the language of the notes",
     "old-translation": "The English text changed after its translation",
   } satisfies Record<GapKind, string> as Record<GapKind, string>,
 
   translation: {
-    newNote: "Write the new note in English. Then you can translate it.",
     title: "Translations",
     missing: "not translated",
     old: "English text changed",

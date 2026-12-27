@@ -3287,6 +3287,11 @@
                 "type": "null"
               }
             ]
+          },
+          "version": {
+            "type": "string",
+            "title": "Version",
+            "default": ""
           }
         },
         "type": "object",

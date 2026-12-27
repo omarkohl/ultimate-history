@@ -11,14 +11,14 @@ from typing import Any
 
 from uh.anki_edits import DeckNote, Edit, Names, Question, find_edits, read_deck
 from uh.changeset import Changeset, Errors
-from uh.codec import source_label
+from uh.codec import short_label
 from uh.crowdanki import DECK_FOLDER, deck_folder, release_file, zip_decks
 from uh.history import History
 from uh.languages import read_wording
 from uh.model import LANGUAGES, Language
 from uh.store import FilesInvalidError, Store, read_data_files, write_data_file
 from uh.sync import SyncError, sync
-from uh.translations import Place, report
+from uh.translations import Place, report, without_english
 from uh.validation import Error, FixResult, autofix, check_files
 
 RELEASES = "https://github.com/omarkohl/ultimate-history/releases/download"
@@ -77,14 +77,16 @@ def translations_command(
 
     def title(guid: str) -> str:
         note = dataset.note(guid)
-        return (
-            source_label(note) if note and not note.name else note.name if note else ""
-        )
+        return short_label(note) if note else ""
 
     def show(kind: str, place: Place) -> None:
         what = f"relation to {title(place.target)}" if place.target else place.field
         print(f"  {kind}: {title(place.guid)}, {what}")
 
+    untold = without_english(dataset)
+    print(f"en: {len(untold)} text(s) without English")
+    for place in untold:
+        show("no English", place)
     for language in LANGUAGES:
         found = report(dataset, language, history.committed(language))
         old, missing = len(found.old), len(found.missing)
@@ -112,6 +114,11 @@ def sync_command(store: Store) -> int:
         _print_errors(list(result.errors))
         return 1
     print("Synced. No validation errors.")
+    if untold := without_english(store.dataset):
+        print(
+            f"Warning: {len(untold)} text(s) without English are in another language "
+            "in the English deck: main.py translations"
+        )
     return 0
 
 

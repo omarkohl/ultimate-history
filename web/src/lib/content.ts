@@ -1,5 +1,5 @@
 import type { Note, Relation } from "./api";
-import { LANGUAGE_NAMES, languageStore, type Language } from "./language";
+import { LANGUAGE_NAMES, LANGUAGES, type Language } from "./language";
 import { messages } from "./messages";
 import { plainText, titleOf } from "./text";
 
@@ -46,26 +46,72 @@ export function parseTranslationField(name: string): TranslationField | null {
 export const inLanguage = (label: string, language: Language) =>
   messages().translation.label(label, LANGUAGE_NAMES[language]);
 
-/** Tells people who use another language that this text is the English one. */
-export const englishLabel = (label: string, field = "text") =>
-  languageStore.getState().ui !== "en" && isTranslatable(field)
-    ? inLanguage(label, "en")
-    : label;
+export function textOf(note: Note, field: string, language: Language): string {
+  if (language !== "en" && isTranslatable(field)) {
+    return note.translations[language]?.texts[field] ?? "";
+  }
+  const value = (note as unknown as Record<string, unknown>)[field];
+  return typeof value === "string" ? value : "";
+}
 
-/** What a reader of this language sees; a text without a translation stays English. */
+export const descriptionOf = (relation: Relation, language: Language) =>
+  language === "en"
+    ? relation.description
+    : (relation.translations[language] ?? "");
+
+/** What a reader sees: their own language, else English, else any other. */
+export function bestText(
+  textIn: (language: Language) => string,
+  language: Language,
+): { text: string; language: Language } {
+  const found =
+    [language, ...LANGUAGES].find((l) => textIn(l) !== "") ?? language;
+  return { text: textIn(found), language: found };
+}
+
+export const shownText = (note: Note, field: string, language: Language) =>
+  bestText((l) => textOf(note, field, l), language).text;
+
+export const shownDescription = (relation: Relation, language: Language) =>
+  bestText((l) => descriptionOf(relation, l), language).text;
+
+const translatedFields = (note: Note) =>
+  new Set(
+    Object.values(note.translations).flatMap((t) =>
+      Object.keys(t.texts).filter((field) => t.texts[field] !== ""),
+    ),
+  );
+
+const lacksEnglish = (note: Note) =>
+  [...translatedFields(note)].some((f) => textOf(note, f, "en") === "");
+
+/** The notes with a text, or a relation with one, that is only in another language. */
+export const withoutEnglish = (notes: Note[], relations: Relation[]) =>
+  new Set([
+    ...notes.filter(lacksEnglish).map((n) => n.guid),
+    ...relations
+      .filter((r) => r.description === "" && shownDescription(r, "en") !== "")
+      .map((r) => r.source_guid),
+  ]);
+
+const localized = (note: Note, language: Language): Note => ({
+  ...note,
+  ...Object.fromEntries(
+    [...translatedFields(note)].map((f) => [f, shownText(note, f, language)]),
+  ),
+});
+
 export function localizeNotes(notes: Note[], language: Language): Note[] {
   if (language === "en") {
-    return notes;
+    return notes.some(lacksEnglish)
+      ? notes.map((n) => (lacksEnglish(n) ? localized(n, language) : n))
+      : notes;
   }
   const { compare } = new Intl.Collator(language, { numeric: true });
   const order = [...new Set(notes.map((n) => n.type))];
   return notes
     .map((n) => {
-      const texts = Object.entries(n.translations[language]?.texts ?? {});
-      const note = {
-        ...n,
-        ...Object.fromEntries(texts.filter(([, text]) => text !== "")),
-      };
+      const note = localized(n, language);
       return { note, title: plainText(titleOf(note)) };
     })
     .sort(
@@ -83,9 +129,6 @@ export function localizeRelations(
   language: Language,
   descriptions = true,
 ): Relation[] {
-  if (language === "en") {
-    return relations;
-  }
   const title = (guid: string, english: string) => {
     const note = byGuid.get(guid);
     return note ? titleOf(note) : english;
@@ -94,6 +137,6 @@ export function localizeRelations(
     ...r,
     source_title: title(r.source_guid, r.source_title),
     target_title: title(r.target_guid, r.target_title),
-    description: (descriptions && r.translations[language]) || r.description,
+    description: descriptions ? shownDescription(r, language) : r.description,
   }));
 }

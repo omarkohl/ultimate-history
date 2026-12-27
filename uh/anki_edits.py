@@ -1,5 +1,6 @@
 """Finds the edits that a person made in Anki, in a CrowdAnki export of the deck."""
 
+import hashlib
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field, replace
 from typing import Any
@@ -13,7 +14,6 @@ from uh.references import parse_reference
 
 # Anki sets these itself, or the person for the own reviews.
 ANKI_TAGS = {"leech", "marked"}
-_NEEDS_ENGLISH = "add it in the app: it needs an English text"
 _COMMON = {"notes": "notes", "source & license": "source_license"}
 
 
@@ -23,6 +23,7 @@ class DeckNote:
     kind: NoteType
     fields: dict[str, str]
     tags: frozenset[str]
+    own_guid: str = ""
 
     @property
     def title(self) -> str:
@@ -111,7 +112,12 @@ def find_edits(
 def _with_guids(
     deck: Mapping[str, DeckNote], guids: Mapping[str, str]
 ) -> dict[str, DeckNote]:
-    notes = [replace(n, guid=guids.get(n.guid, n.guid)) for n in deck.values()]
+    """A note that the person added gets another GUID as its English one."""
+
+    def english(guid: str) -> str:
+        return guids.get(guid) or hashlib.sha256(guid.encode()).hexdigest()[:10]
+
+    notes = [replace(n, guid=english(n.guid), own_guid=n.guid) for n in deck.values()]
     return {n.guid: n for n in notes}
 
 
@@ -138,14 +144,12 @@ class _Search:
     def run(self) -> Found:
         for guid, note in self.export.items():
             new = guid not in self.release and self.dataset.note(guid) is None
-            if new and not self.language:
+            if new:
                 self.create(note)
         for guid, note in self.export.items():
             old = self.release.get(guid)
             if self.dataset.note(guid) is None:
-                if old is None and self.language:
-                    self.ask(note.title, "new note", "", "", _NEEDS_ENGLISH)
-                elif old is None:
+                if old is None:
                     self.relations(note, {})
                 elif old != note:
                     self.ask(note.title, "note", "", "", "the app deleted this note")
@@ -172,6 +176,13 @@ class _Search:
             fields=fields,
             tags=sorted(note.tags),
         )
+        if self.language:
+            own = translatable(note.kind)
+            op.fields = {f: v for f, v in fields.items() if f not in own}
+            op.translations = {
+                self.language: {f: v for f, v in fields.items() if f in own}
+            }
+            op.guids = {self.language: note.own_guid}
         text = "\n".join(v for v in fields.values() if v)
         self.found.edits.append(Edit(note.title, "new note", "", text, op))
         if note.fields.get("picture"):
@@ -232,10 +243,6 @@ class _Search:
                     texts = old[target][0], new[target][0]
                     self.ask(note.title, f"related {kind}", *texts, why)
                     continue
-                if rel is None and self.language:
-                    field_name = f"related {kind}"
-                    self.ask(note.title, field_name, "", new[target][0], _NEEDS_ENGLISH)
-                    continue
                 stored_text = rel.description if rel else ""
                 shown = old[target][0] if target in old else stored_text
                 rel = Relation(note.guid, target)
@@ -257,16 +264,16 @@ class _Search:
             description=description,
             important=new != "",
         )
-        if self.language:
-            op.description, op.translations = self.english(rel), {}
-            if description != rel.description:
-                op.translations = {self.language: description}
+        if self.language or description == rel.description:
+            op.description = self.english(rel)
+        if self.language and description != rel.description:
+            op.translations = {self.language: description}
         field_name = f"related {kind}" + ("" if new else ", not on the card now")
         self.found.edits.append(Edit(note.title, field_name, old, new, op))
 
     def english(self, rel: Relation) -> str:
         found = self.dataset.outgoing(rel.source)
-        return next(r.description for r in found if r.target == rel.target)
+        return next((r.description for r in found if r.target == rel.target), "")
 
     def cells(
         self, kind: str, fields: Mapping[str, str], title: str, *, ask: bool

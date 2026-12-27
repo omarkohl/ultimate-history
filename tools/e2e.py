@@ -182,6 +182,7 @@ def run_suite(args: list[str], stdout: IO[bytes] | None = None) -> int:
             "UH_SESSION_SECRET": SESSION_SECRET,
             "UH_EDITORS": EDITOR,
             "UH_PRIVACY_NAME": "E2E Operator",
+            "UH_VERSION": "1.2.3",
             "UH_PRIVACY_CONTACT": "mail@example.org",
             "UH_PORT": str(hosted_port),
             **mail_env,

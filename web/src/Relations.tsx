@@ -30,7 +30,7 @@ import type { createEditActions } from "./lib/edit-actions";
 import type { ApplyOutcome } from "./lib/store";
 import { plainText, titleOf } from "./lib/text";
 import { Way } from "./Way";
-import { englishLabel } from "./lib/content";
+import { descriptionOf, shownDescription } from "./lib/content";
 import { messages } from "./lib/messages";
 
 type Actions = ReturnType<typeof createEditActions>;
@@ -52,6 +52,7 @@ export function Relations({
   actions,
   onNewCard,
 }: Props) {
+  const language = useLanguage();
   const [errors, setErrors] = useState<ErrorsByKey>({});
   const addInput = useRef<HTMLInputElement>(null);
   const keepFocus = useRef<string | null>(null);
@@ -78,7 +79,7 @@ export function Relations({
   };
 
   const messagesOf = (key: string) => (errors[key] ?? []).map((e) => e.message);
-  const here = plainText(titleOf(note));
+  const here = plainText(titleOf(byGuid.get(note.guid) ?? note));
   const describe = (r: Relation, key: string) => {
     const outgoing = r.source_guid === note.guid;
     return (
@@ -111,11 +112,11 @@ export function Relations({
           return (
             await report(
               key,
-              actions.setRelation(
+              actions.describeRelation(
                 r.target_guid,
                 r.source_guid,
+                language,
                 description,
-                {},
               ),
             )
           ).ok;
@@ -216,9 +217,13 @@ export function Relations({
         onAdd={(target, description, reverse) =>
           report(
             "add",
-            actions.setRelation(note.guid, target, description, {
-              ...(reverse === null ? {} : { reverse }),
-            }),
+            actions.describeRelation(
+              note.guid,
+              target,
+              language,
+              description,
+              reverse ?? undefined,
+            ),
           )
         }
       />
@@ -293,8 +298,8 @@ function MissingReverse({
       <div className="reverse-draft">
         <Way here={here} other={title} direction={direction}>
           <DescriptionInput
-            label={englishLabel(m.reverseLabel[direction](title))}
-            placeholder={englishLabel(m.reverse)}
+            label={m.reverseLabel[direction](title)}
+            placeholder={m.reverse}
             initial=""
             onSave={onCreate}
             onClose={() => {
@@ -350,21 +355,21 @@ function Description({
   const m = messages();
   const language = useLanguage();
   const other = plainText(direction === "to" ? r.target_title : r.source_title);
-  const translated = language !== "en" && r.description !== "";
-  const label = m.relation.descriptionOf[direction](other);
-  const edit = m.relation.editDescription[direction](other);
   return (
     <Way here={here} other={other} direction={direction}>
       <DescriptionText
-        label={translated ? label : englishLabel(label)}
-        edit={translated ? edit : englishLabel(edit)}
-        value={(translated && r.translations[language]) || r.description}
+        label={m.relation.descriptionOf[direction](other)}
+        edit={m.relation.editDescription[direction](other)}
+        value={shownDescription(r, language)}
         empty={m.noDescription}
         onSave={async (text) => {
           const { source_guid: source, target_guid: target } = r;
-          const saved = translated
-            ? actions.translateRelation(source, target, language, text)
-            : actions.setRelation(source, target, text, {});
+          const saved = actions.describeRelation(
+            source,
+            target,
+            language,
+            text,
+          );
           return (await onReport(saved)).ok;
         }}
       />
@@ -454,6 +459,7 @@ function AddRelation({
   onAdd,
 }: AddProps) {
   const m = messages().relation;
+  const language = useLanguage();
   const id = useId();
   const [target, setTarget] = useState("");
   const [description, setDescription] = useState("");
@@ -479,7 +485,7 @@ function AddRelation({
     setProblem("");
     const match = choices.find((c) => c.label === value.trim())?.note;
     const back = match && reverseOf(relations, note.guid, match.guid);
-    setReverseText(back ? back.description : "");
+    setReverseText(back ? descriptionOf(back, language) : "");
   };
 
   const submit = async () => {
@@ -544,9 +550,7 @@ function AddRelation({
           <option key={c.note.guid} value={c.label} />
         ))}
       </datalist>
-      <label htmlFor={`${id}-description`}>
-        {englishLabel(messages().description)}
-      </label>
+      <label htmlFor={`${id}-description`}>{messages().description}</label>
       <input
         id={`${id}-description`}
         value={description}
@@ -568,7 +572,7 @@ function AddRelation({
       )}
       {reverse && canHaveReverse(note.type) && (
         <>
-          <label htmlFor={`${id}-reverse`}>{englishLabel(m.reverse)}</label>
+          <label htmlFor={`${id}-reverse`}>{m.reverse}</label>
           <input
             id={`${id}-reverse`}
             value={reverseText}

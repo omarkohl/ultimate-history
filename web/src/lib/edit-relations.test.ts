@@ -159,7 +159,7 @@ const link = (over: Partial<Relation>): Relation => ({
 describe("relation actions", () => {
   it("marks a new relation as important when a star is free", async () => {
     const { s, actions } = await setup();
-    const outcome = await actions.setRelation("a", "b", "friend", {});
+    const outcome = await actions.describeRelation("a", "b", "en", "friend");
     expect(outcome.ok).toBe(true);
     expect(s.relations()).toMatchObject([
       { description: "friend", important: true },
@@ -196,7 +196,7 @@ describe("relation actions", () => {
   it("returns network failures and conflicts as errors", async () => {
     const { s, actions } = await setup();
     s.failWith(new TypeError("Failed to fetch"));
-    const offline = await actions.setRelation("a", "b", "", {});
+    const offline = await actions.describeRelation("a", "b", "en", "");
     expect(offline.ok).toBe(false);
     s.failWith(
       new ApiError(409, [
@@ -209,7 +209,7 @@ describe("relation actions", () => {
 
   it("creates the reverse relation with its own description", async () => {
     const { s, actions } = await setup();
-    await actions.setRelation("a", "b", "fwd", { reverse: "back" });
+    await actions.describeRelation("a", "b", "en", "fwd", "back");
     expect(
       s.relations().map((r) => [r.source_guid, r.target_guid, r.description]),
     ).toEqual([
@@ -218,11 +218,32 @@ describe("relation actions", () => {
     ]);
   });
 
+  it("changes only the text in the language that a person uses", async () => {
+    const { s, actions } = await setup([link({ description: "friend" })]);
+    await actions.describeRelation("a", "b", "es", " amigo ", "conocido");
+    expect(s.seen[0]?.ops).toEqual([
+      {
+        op: "set_relation",
+        source: { guid: "a" },
+        target: { guid: "b" },
+        description: "friend",
+        translations: { es: "amigo" },
+      },
+      {
+        op: "set_relation",
+        source: { guid: "b" },
+        target: { guid: "a" },
+        description: "",
+        translations: { es: "conocido" },
+      },
+    ]);
+  });
+
   it("counts stars per target type", async () => {
     const { s, actions } = await setup([], 1);
-    await actions.setRelation("a", "b", "", {});
-    const event = await actions.setRelation("a", "e", "", {});
-    const person = await actions.setRelation("a", "c", "", {});
+    await actions.describeRelation("a", "b", "en", "");
+    const event = await actions.describeRelation("a", "e", "en", "");
+    const person = await actions.describeRelation("a", "c", "en", "");
     expect(event.ok && event.result.relations[0]?.important).toBe(true);
     expect(person.ok && person.result.relations[0]?.important).toBe(false);
     expect(s.relations().filter((r) => r.important)).toHaveLength(2);
@@ -243,8 +264,8 @@ describe("relation actions", () => {
   it("keeps a failed save from blocking the next one", async () => {
     const { s, actions } = await setup();
     s.failWith(new TypeError("down"));
-    const bad = actions.setRelation("a", "b", "x", {});
-    const good = actions.setRelation("a", "c", "y", {});
+    const bad = actions.describeRelation("a", "b", "en", "x");
+    const good = actions.describeRelation("a", "c", "en", "y");
     const [one, two] = await Promise.all([bad, good]);
     expect(one.ok).toBe(false);
     expect(two.ok).toBe(true);

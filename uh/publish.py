@@ -7,7 +7,7 @@ import threading
 from pathlib import Path
 
 from uh.changeset import CreateNote, Result
-from uh.codec import source_label
+from uh.codec import short_label
 from uh.store import Store
 
 LOCAL_AUTHOR = "local <noreply@localhost>"
@@ -28,11 +28,16 @@ def author_of(actor: str) -> str:
     return actor if re.fullmatch(r"[^<>]+ <[^<>\s]+>", actor) else LOCAL_AUTHOR
 
 
+def _name_of(op: CreateNote) -> str:
+    names = (op.fields, *op.translations.values())
+    return next((n["name"] for n in names if n.get("name")), "a card")
+
+
 def message_of(result: Result) -> str:
     notes = [n for guid in result.versions if (n := result.dataset.note(guid))]
-    edited = [" ".join((n.name or source_label(n)).split()) for n in notes]
+    edited = [" ".join(short_label(n).split()) for n in notes]
     deleted = [
-        " ".join((op.fields.get("name") or "a card").split())
+        " ".join(_name_of(op).split())
         for op in result.inverse.ops
         if isinstance(op, CreateNote)
     ]

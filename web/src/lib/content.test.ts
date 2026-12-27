@@ -1,11 +1,11 @@
 import { afterEach, expect, test, vi } from "vitest";
 import { makeNote, makeRelation } from "../../test/notes";
 import {
-  englishLabel,
   localizeNotes,
   localizeRelations,
   parseTranslationField,
   translatedOf,
+  withoutEnglish,
 } from "./content";
 import {
   createChangeset,
@@ -99,12 +99,18 @@ test("missing and old translations are gaps of their notes", async () => {
   await store.getState().load("de");
   expect(store.getState().old.has(placeKey("b", "relation", "a"))).toBe(true);
   const before = new Map([["a", new Set(["free-slots" as const])]]);
-  const gaps = withTranslationGaps(before, store.getState());
+  const gaps = withTranslationGaps(before, {
+    ...store.getState(),
+    untold: new Set(["b"]),
+  });
   expect([...(gaps.get("a") ?? [])]).toEqual([
     "free-slots",
     "missing-translation",
   ]);
-  expect([...(gaps.get("b") ?? [])]).toEqual(["old-translation"]);
+  expect([...(gaps.get("b") ?? [])]).toEqual([
+    "old-translation",
+    "missing-english",
+  ]);
 
   await store.getState().load(null);
   expect(store.getState().missing.size).toBe(0);
@@ -132,11 +138,20 @@ test("a comparison is about the language that is not English", () => {
   expect(translatedOf("en", "en")).toBeNull();
 });
 
-test("only people with another language learn that a text is English", () => {
-  expect(englishLabel("Name", "name")).toBe("Name");
-  languageStore.setState({ ui: "es" });
-  expect(englishLabel("Nombre", "name")).toBe("Nombre (English)");
-  expect(englishLabel("Muerte", "date_end")).toBe("Muerte");
+test("a text that is in one language only is there for all readers", () => {
+  const added = makeNote("x", { name: "", ...german({ name: "Neu" }) });
+  const all = [...notes, added];
+  for (const language of ["en", "de", "es"] as const) {
+    const names = localizeNotes(all, language).map((n) => n.name);
+    expect(names).toContain("Neu");
+  }
+  const relation = makeRelation("Berlin", "Austria", {
+    description: "",
+    translations: { es: "cerca" },
+  });
+  const [shown] = localizeRelations([relation], new Map(), "de");
+  expect(shown?.description).toBe("cerca");
+  expect([...withoutEnglish(all, [relation])]).toEqual(["x", "Berlin"]);
 });
 
 test("a new note has its dates in English, in whatever language they are typed", () => {
@@ -145,7 +160,8 @@ test("a new note has its dates in English, in whatever language they are typed",
   draft.fields.date_start = "15. März 44 v. Chr.";
   draft.fields.summary = "am 3. Mai";
   expect(createChangeset("event", draft, "new").ops[0]).toMatchObject({
-    fields: { date_start: "15 March 44 BCE", summary: "am 3. Mai" },
+    fields: { date_start: "15 March 44 BCE" },
+    translations: { de: { summary: "am 3. Mai" } },
   });
   expect(shownValue("date_start", "15 March 44 BCE")).toBe(
     "15. März 44 v. Chr.",

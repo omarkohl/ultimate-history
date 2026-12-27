@@ -118,7 +118,8 @@ export const de: Messages = {
 
   language: {
     title: "Sprache",
-    missingNote: "Texte ohne Übersetzung sind auf Englisch.",
+    missingNote:
+      "Texte ohne Übersetzung bleiben in ihrer ursprünglichen Sprache.",
   },
 
   palette: {
@@ -194,6 +195,8 @@ export const de: Messages = {
       "Das Projekt ist quelloffen: Du kannst den Fehler auch <issues>auf GitHub melden</issues> oder <help>beim Verbessern der Inhalte helfen</help>.",
     rights:
       "Quellcode und Daten auf <code>GitHub</code>. Text: <license>CC BY-SA 4.0</license>. Bilder: siehe „Quelle & Lizenz“ der jeweiligen Notiz.",
+    version: (version) => `Version ${version}`,
+    development: "Entwicklungsversion",
   },
 
   privacyPage: {
@@ -421,6 +424,7 @@ export const de: Messages = {
     "no-relations": "Keine Beziehungen",
     "missing-reverse": "Rückbeziehung fehlt",
     "free-slots": "Platz auf der Karte",
+    "missing-english": "Englischer Text fehlt",
     "missing-translation": "Übersetzung fehlt",
     "old-translation": "Übersetzung veraltet",
   },
@@ -430,14 +434,14 @@ export const de: Messages = {
       "Eine andere Notiz hat eine Beziehung zu diesen Notizen, aber es gibt keine zurück, und sie ist nicht als einseitig markiert",
     "free-slots":
       "Eine Anki-Karte zeigt höchstens je 5 wichtige Personen, Ereignisse und Epochen. Diese Notizen haben freie Plätze und gespeicherte Beziehungen, die sie füllen könnten: Markiere diese mit einem Stern.",
+    "missing-english":
+      "Notizen mit einem Text, den es nur in einer anderen Sprache gibt. Das englische Deck zeigt ihn, bis ihn jemand übersetzt",
     "missing-translation":
       "Notizen mit einem Text ohne Übersetzung in die Sprache der Notizen",
     "old-translation": "Der englische Text wurde nach der Übersetzung geändert",
   },
 
   translation: {
-    newNote:
-      "Schreibe die neue Notiz auf Englisch. Danach kannst du sie übersetzen.",
     title: "Übersetzungen",
     missing: "nicht übersetzt",
     old: "englischer Text geändert",
@@ -644,7 +648,6 @@ export const de: Messages = {
     no_picture: "Die Notiz hat kein Bild",
     not_an_editor: "Melde dich an, um zu bearbeiten",
     not_found: "Nicht gefunden",
-    nothing_to_translate: "Es gibt keinen englischen Text zum Übersetzen",
     self_relation: "Eine Notiz kann keine Beziehung zu sich selbst haben",
     sync_failed: "Der Sync ist fehlgeschlagen",
     too_large: "Die Datei ist zu groß",

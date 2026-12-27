@@ -79,6 +79,67 @@ test("an editor corrects only the text in the own language", async ({
   });
 });
 
+test("the choice of the language is above the filter bar", async ({ page }) => {
+  await openApp(page);
+  await page.getByRole("button", { name: "Language", exact: true }).click();
+  const hidden = await page
+    .getByRole("combobox", { name: "Language", exact: true })
+    .evaluate((select) => {
+      const { left, top, width, height } = select.getBoundingClientRect();
+      const at = (y: number) => document.elementFromPoint(left + width / 2, y);
+      return [top + 2, top + height - 2].filter((y) => at(y) !== select);
+    });
+  expect(hidden).toEqual([]);
+});
+
+test("a person adds a note and a relation in Spanish only", async ({
+  page,
+  request,
+}) => {
+  await seedPerson(request, "E2E Spanish Friend");
+  await page.goto("/?lang=es#/");
+  await page.getByRole("button", { name: "+ Nueva" }).click();
+  const form = page.getByRole("form");
+  await form.getByLabel("Nombre", { exact: true }).fill("E2E Persona Sola");
+  await form
+    .getByLabel("Nacimiento", { exact: true })
+    .fill("3 de mayo de 1801");
+  for (const tag of ["UH::Región::Europa", "UH::Época::Siglo_XIX"]) {
+    await form.getByRole("combobox").fill(tag);
+    await page.keyboard.press("Enter");
+  }
+  await form.getByRole("button", { name: "Crear", exact: true }).click();
+  const title = page.getByRole("heading", { level: 2 });
+  await expect(title).toHaveText("E2E Persona Sola");
+
+  const add = page.locator("form", {
+    has: page.locator("[data-add-relation]"),
+  });
+  const target = page.locator("[data-add-relation]");
+  const option = page.locator("datalist option[value^='E2E Spanish Friend']");
+  await target.fill((await option.first().getAttribute("value")) ?? "");
+  await add.getByLabel("Descripción", { exact: true }).fill("amigo");
+  await add.getByRole("button").last().click();
+  await expect(page.locator("[data-relation]")).toContainText("amigo");
+
+  const id = page.url().split("/").pop() ?? "";
+  const saved = await request.get(`/api/notes/${id}`);
+  expect(await saved.json()).toMatchObject({
+    name: "",
+    date_start: "3 May 1801",
+    translations: { es: { texts: { name: "E2E Persona Sola" } } },
+    outgoing: [{ description: "", translations: { es: "amigo" } }],
+  });
+
+  await choose(page, "Idioma", "en");
+  await expect(title).toHaveText("E2E Persona Sola");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: /^To do/ }).click();
+  await expect(
+    page.getByRole("button", { name: /^No English text/ }),
+  ).toBeVisible();
+});
+
 test("the translations of a note are closed until an editor opens them", async ({
   page,
   request,

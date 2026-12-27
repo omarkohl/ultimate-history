@@ -3,6 +3,7 @@ import {
   inLanguage,
   isTranslatable,
   parseTranslationField,
+  textOf,
   translationField,
   type TranslationField,
 } from "./content";
@@ -77,13 +78,12 @@ export function fieldValue(note: Note, field: string): string {
       note.translations[translated.language]?.texts[translated.field] ?? ""
     );
   }
-  const value = (note as unknown as Record<string, unknown>)[field];
-  return typeof value === "string" ? value : "";
+  return textOf(note, field, "en");
 }
 
-/** The text that a reader of this language sees; a translation needs an English text. */
-export const editedField = (note: Note, field: string, language: Language) =>
-  language !== "en" && isTranslatable(field) && fieldValue(note, field) !== ""
+/** The text that an editor with this language changes. */
+export const editedField = (field: string, language: Language) =>
+  language !== "en" && isTranslatable(field)
     ? translationField(language, field)
     : field;
 
@@ -163,19 +163,28 @@ export function translationChangeset(
   ]);
 }
 
+/** The texts are in the language of the app; English can come later. */
 export function createChangeset(
   type: NoteType,
   draft: Draft,
   ref: string,
   about?: string,
 ): Changeset {
-  const fields = Object.fromEntries(
-    Object.entries(draft.fields)
-      .map(([f, v]) => [f, typedValue(f, v.trim())] as const)
-      .filter(([, v]) => v !== ""),
-  );
+  const { ui } = languageStore.getState();
+  const filled = Object.entries(draft.fields)
+    .map(([f, v]) => [f, typedValue(f, v.trim())] as const)
+    .filter(([, v]) => v !== "");
+  const isOwn = (field: string) => ui !== "en" && isTranslatable(field);
+  const texts = Object.fromEntries(filled.filter(([f]) => isOwn(f)));
   return changeset([
-    { op: "create_note", ref, type, fields, tags: draft.tags },
+    {
+      op: "create_note",
+      ref,
+      type,
+      fields: Object.fromEntries(filled.filter(([f]) => !isOwn(f))),
+      tags: draft.tags,
+      ...(ui === "en" ? {} : { translations: { [ui]: texts } }),
+    },
     ...(about === undefined
       ? []
       : [
@@ -230,7 +239,8 @@ export function splitErrors(
   const byField: Record<string, string[]> = {};
   const general: string[] = [];
   for (const e of errors) {
-    const key = errorField(e);
+    const name = errorField(e);
+    const key = shown.includes(name) ? name : baseOf(name);
     if (shown.includes(key)) {
       (byField[key] ??= []).push(e.message);
     } else {

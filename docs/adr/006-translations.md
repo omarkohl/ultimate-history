@@ -7,7 +7,7 @@
 ## Context
 
 The app, the deck and the website must be available in more than one language, first German and Spanish.
-English stays the source language.
+English stays the source language, but a text can start in any language.
 
 ## Decision
 
@@ -34,7 +34,11 @@ English stays the source language.
 - **Tags, field names, note types, card templates and the texts on the cards** are translated in
   `src/languages/<language>.yaml`. The data has the English tags only.
 - **Dates stay English in the data** and get their format on output, also the years in a relation.
-- **A missing translation shows the English text.** No note is left out, so relations need no special case.
+- **A missing translation shows the English text.** Without an English text, all decks show the text in another
+  language. No note is left out, so relations need no special case.
+- **A person writes a new note or relation in the own language,** because having to write English can stop them.
+  The translation into English is a later step. `main.py translations`, `main.py sync` and the menu "To do" of
+  the app name the texts without English.
 
 ### Decks
 
@@ -51,6 +55,7 @@ English stays the source language.
 
 ### Old translations
 
+- **If the English text comes after the translation,** nothing is old: it was made from it.
 - **The git history tells which translation is old:** the English text is not the one that the translation was
   made for, which is the English text in the commit that last changed the translation. If somebody undoes the
   change of the English text, the translation is current again.
@@ -70,9 +75,12 @@ English stays the source language.
   cannot set it for one field.
 - **GUIDs computed from the English GUID:** no storage, but a change of the rule would change all of them.
 - **Leave out notes without a translation:** relations to them would need a rule too.
+- **Store the source language of each note:** one more field to keep right. Which texts are there tells enough.
 
 ## Consequences
 
+- Until somebody translates them, the English deck can have single texts in another language. So look at the
+  report before a release.
 - A change of an English text and its translation is in two files, and the text of a relation is not next to its
   description in English. The app shows both together in the section "Translations" of a note.
 - The report needs the full git history. A shallow clone reports less.

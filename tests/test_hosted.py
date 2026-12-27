@@ -92,6 +92,7 @@ def test_visitors_can_read_everything_they_need(site: TestClient) -> None:
         "can_login": True,
         "user": None,
         "privacy": None,
+        "version": "",
     }
 
 
@@ -192,6 +193,15 @@ def test_pages_have_security_headers(site: TestClient) -> None:
     assert "strict-transport-security" in headers
 
 
+def test_the_app_tells_its_version(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("UH_VERSION", "1.2.3")
+    app = build_api(create_store(make_repo(tmp_path)), 8765)
+    local = TestClient(app, base_url="http://127.0.0.1:8765")
+    assert local.get("/api/session").json()["version"] == "1.2.3"
+
+
 def test_the_local_app_has_no_login(tmp_path: Path) -> None:
     app = build_api(create_store(make_repo(tmp_path)), 8765)
     local = TestClient(app, base_url="http://127.0.0.1:8765")
@@ -202,6 +212,7 @@ def test_the_local_app_has_no_login(tmp_path: Path) -> None:
         "can_login": False,
         "user": None,
         "privacy": None,
+        "version": "",
     }
     assert local.get("/auth/login").status_code == 404
 

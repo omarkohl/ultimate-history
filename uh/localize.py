@@ -1,26 +1,21 @@
 """The notes as a reader of one language sees them."""
 
 from dataclasses import replace
-from typing import Any
 
-from uh.model import Dataset, Language, Note, Relation
+from uh.model import Dataset, Language, Relation, shown, shown_description
 
 
 def localize(dataset: Dataset, language: Language | None) -> Dataset:
-    """A text without a translation stays English. GUIDs, dates and tags stay too."""
-    if language is None:
-        return dataset
-
-    def note(n: Note) -> Note:
-        found = n.translations.get(language)
-        return replace(n, **dict[str, Any](found.texts)) if found else n
+    """GUIDs, dates and tags stay as they are."""
 
     def relation(r: Relation) -> Relation:
-        text = r.translations.get(language)
-        return replace(r, description=text) if text else r
+        text = shown_description(r, language)
+        return r if text == r.description else replace(r, description=text)
 
-    return replace(
-        dataset,
-        notes=tuple(note(n) for n in dataset.notes),
-        relations=tuple(relation(r) for r in dataset.relations),
-    )
+    notes = tuple(shown(n, language) for n in dataset.notes)
+    relations = tuple(relation(r) for r in dataset.relations)
+    if all(a is b for a, b in zip(notes, dataset.notes, strict=True)) and all(
+        a is b for a, b in zip(relations, dataset.relations, strict=True)
+    ):
+        return dataset
+    return replace(dataset, notes=notes, relations=relations)

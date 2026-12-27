@@ -16,9 +16,16 @@ interface Props {
   /** Null where the site has no feedback. */
   onFeedback: (() => void) | null;
   onPrivacy: (() => void) | null;
+  /** Empty if the app does not run from a release. */
+  version: string;
 }
 
-export function AboutDialog({ onClose, onFeedback, onPrivacy }: Props) {
+export function AboutDialog({
+  onClose,
+  onFeedback,
+  onPrivacy,
+  version,
+}: Props) {
   const dialog = useDialogFocus();
   const m = messages().aboutPage;
   return (
@@ -92,9 +99,20 @@ export function AboutDialog({ onClose, onFeedback, onPrivacy }: Props) {
             </button>
           )}
         </p>
-        <button type="button" onClick={onClose}>
-          {messages().close}
-        </button>
+        <div className="about-end">
+          <button type="button" onClick={onClose}>
+            {messages().close}
+          </button>
+          <span>
+            {version === "" ? (
+              m.development
+            ) : (
+              <a href={`${REPOSITORY}/releases/tag/app/v${version}`}>
+                {m.version(version)}
+              </a>
+            )}
+          </span>
+        </div>
       </div>
     </div>
   );

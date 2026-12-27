@@ -62,7 +62,7 @@ Want to add historical figures, events, or improve existing cards? You can [sugg
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for a detailed history of changes to this project.
+See [CHANGELOG.md](CHANGELOG.md) for the changes of the deck and [CHANGELOG-APP.md](CHANGELOG-APP.md) for those of the app.
 
 ## Development
 

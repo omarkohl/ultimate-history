@@ -23,7 +23,8 @@ COPY --from=python /app/.venv /app/.venv
 COPY main.py LICENSE-CODE ./
 COPY uh/ ./uh/
 COPY --from=web /web/dist ./web/dist
-ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1
+ARG UH_VERSION=""
+ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 UH_VERSION=$UH_VERSION
 USER app
 VOLUME /data
 EXPOSE 8765

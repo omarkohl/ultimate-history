@@ -179,6 +179,21 @@ test("a visitor who is too fast keeps the text", async ({ page }) => {
   await expect(text).toHaveValue("second");
 });
 
+test("the app tells its version, with a link to what is new", async ({
+  page,
+  baseURL,
+}) => {
+  await page.goto(URL);
+  await page.getByRole("button", { name: "About", exact: true }).click();
+  await expect(
+    page.getByRole("link", { name: "Version 1.2.3" }),
+  ).toHaveAttribute("href", /\/releases\/tag\/app\/v1\.2\.3$/);
+
+  await page.goto(baseURL ?? "");
+  await page.getByRole("button", { name: "About", exact: true }).click();
+  await expect(page.getByRole("dialog")).toContainText("Development version");
+});
+
 test("the privacy notice names the operator", async ({ page }) => {
   await page.goto(URL);
   await page.getByRole("button", { name: "About", exact: true }).click();

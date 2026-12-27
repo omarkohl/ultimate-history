@@ -1,6 +1,10 @@
 import type { ChangesetOp, Note, Relation, Snapshot } from "./api";
+import { shownText, textOf } from "./content";
 
-const titleOf = (n: Note) => n.name || n.question || n.text;
+const titleOf = (note: Note) =>
+  ["name", "question", "text"]
+    .map((field) => shownText(note, field, "en"))
+    .find((text) => text !== "") ?? "";
 
 const READ_ONLY_KEYS = new Set(["id", "guid", "type", "tags", "version"]);
 
@@ -35,6 +39,19 @@ function withTexts(
   return next;
 }
 
+/** A text that is cleared in English is gone in all languages. */
+function withoutTexts(
+  old: Note["translations"],
+  cleared: string[],
+): Note["translations"] {
+  const next: Note["translations"] = {};
+  for (const [language, { guid, texts }] of Object.entries(old)) {
+    const left = Object.entries(texts).filter(([f]) => !cleared.includes(f));
+    next[language] = { guid, texts: Object.fromEntries(left) };
+  }
+  return next;
+}
+
 function setRelation(
   snapshot: Snapshot,
   op: Extract<ChangesetOp, { op: "set_relation" }>,
@@ -61,7 +78,10 @@ function setRelation(
     description: op.description,
     important: op.important ?? old?.important ?? false,
     one_way: op.one_way ?? old?.one_way ?? false,
-    translations: { ...old?.translations, ...op.translations },
+    translations: {
+      ...(old?.description && !op.description ? {} : old?.translations),
+      ...op.translations,
+    },
   };
   return {
     ...snapshot,
@@ -91,7 +111,15 @@ export function predict(snapshot: Snapshot, op: ChangesetOp): Snapshot {
         ...n,
         ...Object.fromEntries(fields.filter(([key]) => key in n)),
         ...(tags ? { tags } : {}),
-        translations: withTexts(n.translations, op.translations ?? {}),
+        translations: withTexts(
+          withoutTexts(
+            n.translations,
+            fields
+              .filter(([key, v]) => v === "" && textOf(n, key, "en") !== "")
+              .map(([key]) => key),
+          ),
+          op.translations ?? {},
+        ),
       }));
     }
     case "delete_note": {

@@ -20,6 +20,7 @@ const LOCAL: Session = {
   can_login: false,
   user: null,
   privacy: null,
+  version: "",
 };
 
 const EDITS = new Set([

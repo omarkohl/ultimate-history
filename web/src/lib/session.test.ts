@@ -9,6 +9,7 @@ const LOCAL: Session = {
   can_login: false,
   user: null,
   privacy: null,
+  version: "",
 };
 const VISITOR: Session = {
   hosted: true,
@@ -17,6 +18,7 @@ const VISITOR: Session = {
   can_login: true,
   user: null,
   privacy: null,
+  version: "",
 };
 const EDITOR: Session = {
   ...VISITOR,

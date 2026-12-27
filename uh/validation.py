@@ -20,6 +20,7 @@ from uh.model import (
     Note,
     NoteType,
     Translation,
+    titled,
 )
 
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png")
@@ -139,7 +140,7 @@ def period_mismatches(dataset: Dataset) -> list[PeriodMismatch]:
 
 
 def image_name(note: Note, extension: str) -> str:
-    plain = re.sub(r"</?\w+>", "", note.name)
+    plain = re.sub(r"</?\w+>", "", titled(note).name)
     return f"uh_{normalize_name(plain)}{extension}"
 
 
@@ -177,9 +178,9 @@ def _note_errors(note: Note, vocabulary: set[str]) -> list[Error]:
         if field != "picture_alt" and (html := _bad_html(value)):
             add(field, "bad_html", html)
     name_field = _NAME_FIELDS.get(note.type)
-    if name_field and not getattr(note, name_field):
+    if name_field and not getattr(titled(note), name_field):
         add(name_field, "missing_name", f"{name_field} is required")
-    elif name_field == "name" and not readable_name(note):
+    elif note.name and not readable_name(note):
         msg = "relations cannot hold this name: add a date or remove ':', '–' or '('"
         add("name", "ambiguous_name", msg)
     known: list[bool] = []
@@ -205,7 +206,9 @@ def _note_errors(note: Note, vocabulary: set[str]) -> list[Error]:
             add("tags", "unknown_tag", f"tag {tag!r} is not in tags.json")
     if len(set(note.tags)) != len(note.tags):
         add("tags", "duplicate_tag", "a tag is listed twice")
-    if note.type == "cloze" and not _is_cloze(note.text):
+    text = titled(note).text
+    only_translated = text != "" and not note.text
+    if note.type == "cloze" and not only_translated and not _is_cloze(text):
         add("text", "bad_cloze", _BAD_CLOZE)
     return out
 
@@ -223,17 +226,14 @@ def _cloze_numbers(text: str) -> set[str]:
 
 
 def _text_error(note: Note, name: str, text: str) -> tuple[str, str] | None:
-    english: str = getattr(note, name)
-    if not english:
-        return "nothing_to_translate", "there is no English text"
     if text != text.strip():
         return "whitespace", "leading or trailing whitespace"
     if name != "picture_alt" and (html := _bad_html(text)):
         return "bad_html", html
     if name == "text" and not _is_cloze(text):
         return "bad_cloze", _BAD_CLOZE
-    if name == "text" and _cloze_numbers(text) != _cloze_numbers(english):
-        return "cloze_differs", "the numbers of the hidden parts differ from English"
+    if name == "text" and _cloze_numbers(text) != _cloze_numbers(titled(note).text):
+        return "cloze_differs", "each language must hide the same numbers"
     if name == "name" and not readable_name(replace(note, name=text)):
         return "ambiguous_name", "remove ':', '–' or '(' from the name"
     return None
@@ -271,9 +271,10 @@ def _translation_errors(dataset: Dataset) -> list[Error]:
 def _relation_errors(dataset: Dataset) -> list[Error]:
     out: list[Error] = []
     important: dict[tuple[str, str], int] = defaultdict(int)
-    readable = {n.guid for n in dataset.notes if readable_name(n)}
+    notes = {n.guid: titled(n) for n in dataset.notes}
+    readable = {guid for guid, n in notes.items() if readable_name(n)}
     for rel in dataset.relations:
-        source, target = dataset.note(rel.source), dataset.note(rel.target)
+        source, target = notes.get(rel.source), notes.get(rel.target)
         if source is None or target is None:
             missing = rel.source if source is None else rel.target
             out.append(

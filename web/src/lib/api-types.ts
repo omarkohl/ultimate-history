@@ -1235,6 +1235,11 @@ export interface components {
             /** User */
             user: string | null;
             privacy?: components["schemas"]["PrivacyOut"] | null;
+            /**
+             * Version
+             * @default
+             */
+            version: string;
         };
         /**
          * SetPicture

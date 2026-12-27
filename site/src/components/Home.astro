@@ -13,6 +13,7 @@ import wilhelm from "../../../src/media/uh_wilhelm-ii.jpg";
 import offensive from "../../../src/media/uh_german-spring-offensive-kaiserschlacht.jpg";
 import Card from "../components/Card.astro";
 import Chart from "../components/Chart.astro";
+import LanguageMenu from "./LanguageMenu.astro";
 import Screen from "../components/Screen.astro";
 import Story, { type Look } from "../components/Story.astro";
 import { de } from "../home/de";
@@ -126,18 +127,7 @@ const cards = [
           <a href={app}>{text.nav.app}</a>
           <a href={REPOSITORY}>GitHub</a>
         </nav>
-        <nav class="languages" aria-label={text.nav.language}>
-          {languages.map(([l, name]) => (
-            <a
-              href={pathIn(l, "/")}
-              hreflang={l}
-              lang={l}
-              aria-current={l === language ? "page" : undefined}
-            >
-              {name}
-            </a>
-          ))}
-        </nav>
+        <LanguageMenu language={language} label={text.nav.language} />
       </header>
       <div class="intro">
         <h1>{text.heading}</h1>
