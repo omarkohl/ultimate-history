@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # PreToolUse hook: block `jj commit` / `jj squash` / `git commit` unless all checks pass.
-# A `jj commit` that changes only data needs only `validate`, one that changes only docs the link test.
+# A `jj commit` that changes only data needs only `validate`, one that changes only docs the link test,
+# and one that also changes the version of the deck `check-release`.
 command=$(python3 -c 'import json, sys; print(json.load(sys.stdin)["tool_input"].get("command", ""))')
 if grep -Eq '(^|[;&|(])[[:space:]]*(jj[[:space:]]([^;&|]*[[:space:]])?(commit|squash)|git[[:space:]]([^;&|]*[[:space:]])?commit)([[:space:]]|$)' <<<"$command"; then
   target=(check)
@@ -14,6 +15,8 @@ if grep -Eq '(^|[;&|(])[[:space:]]*(jj[[:space:]]([^;&|]*[[:space:]])?(commit|sq
       target=(validate)
     elif only '^docs/|\.md$'; then
       target=(test --no-cov -n 0 tests/test_repo_hygiene.py -k markdown_links)
+    elif only '^docs/|\.md$|^src/headers/description\.html$'; then
+      target=(check-release)
     fi
   fi
   if ! output=$(cd "$CLAUDE_PROJECT_DIR" && uv run main.py "${target[@]}" 2>&1); then

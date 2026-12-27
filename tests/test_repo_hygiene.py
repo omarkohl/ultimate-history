@@ -267,9 +267,21 @@ def test_commit_hook_runs_only_the_link_test_for_docs_only_commit(
     assert ran == "test --no-cov -n 0 tests/test_repo_hygiene.py -k markdown_links"
 
 
+def test_commit_hook_runs_the_short_check_for_a_release_commit(tmp_path: Path) -> None:
+    ran = target_run_by_commit_hook(
+        tmp_path,
+        "jj commit -m x",
+        ["CHANGELOG.md", "docs/a.md", "src/headers/description.html"],
+    )
+
+    assert ran == "check-release"
+
+
 @pytest.mark.parametrize(
     "changed_files",
     [
+        ["src/headers/description.html", "src/uh/cli.py"],
+        ["src/headers/description.html", "src/data/notes/cDE.json"],
         ["src/data/notes/cDE.json", "src/uh/cli.py"],
         ["src/data2/notes/cDE.json"],
         ["docs/development.md", "src/uh/cli.py"],

@@ -259,12 +259,14 @@ with clicks and keys (palette, never URLs with ids) and find elements by role, l
 ## Checks
 
 ```bash
-uv run main.py check         # all checks, stops at the first failure
+uv run main.py check         # all checks, stops after a group that fails
 uv run main.py fix           # format + lint fix
 uv run main.py format-check  # or: format, lint, typecheck, test, validate, web, site, test-e2e
 uv run main.py commit-messages  # or with a git range: HEAD~3..HEAD
 ```
 
+`check` runs the checks in groups (`CHECK_GROUPS` in `main.py`), those of a group at the same time.
+Only a failed check shows its output. `test-e2e` measures speed: other heavy programs can make it fail.
 `test` uses all processor cores (`pytest -n auto`). `web` runs `npm ci` only if `package-lock.json` changed.
 
 `make` lists the same commands as short targets (`make check`, `make test ARGS="-k name"`).
@@ -272,7 +274,8 @@ uv run main.py commit-messages  # or with a git range: HEAD~3..HEAD
 CI runs each target as its own job. A Claude Code hook
 (`.claude/hooks/check-before-commit.sh`) runs `check` before `git commit`, `jj commit` and
 `jj squash`. For a `jj commit` that changes only `src/data/` and `src/media/` it runs only
-`validate`; for one that changes only `docs/` and `*.md` files, only the test of the links.
+`validate`; for one that changes only `docs/` and `*.md` files, only the test of the links. If the version of the
+deck (`src/headers/description.html`) changes too, it runs `check-release`: `validate`, the links and `anki-edits`.
 The hook runs before the command, so edit and commit in separate commands: it stops a `jj commit`
 without changes.
 

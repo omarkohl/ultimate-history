@@ -2,6 +2,8 @@
 import shlex
 import subprocess
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from uh.app import create_store, new_anki_guid, openapi_json, serve_hosted
@@ -25,20 +27,18 @@ COMMANDS = {
     "web": "uv run python -m tools.check_web web",
     "site": "uv run main.py sync && uv run python -m tools.check_web site",
     "test-e2e": "uv run python -m tools.e2e",
+    "check-release": "uv run main.py validate && uv run pytest --no-cov -n 0"
+    " tests/test_repo_hygiene.py tests/test_anki_edits.py"
+    " -k 'markdown_links or test_anki_edits'",
     "check-apkg": "uv run python -m tools.check_apkg",
     "test-image": "uv run python -m tools.check_image",
     "app-notes": "uv run python -m tools.app_notes",
 }
-CHECK_ORDER = [
-    "commit-messages",
-    "format-check",
-    "lint",
-    "typecheck",
-    "test",
-    "validate",
-    "web",
-    "site",
-    "test-e2e",
+# The checks of a group run at the same time. test-e2e measures speed, so it runs alone.
+CHECK_GROUPS = [
+    ["commit-messages", "format-check", "lint", "typecheck", "validate"],
+    ["test", "web", "site"],
+    ["test-e2e"],
 ]
 
 
@@ -85,13 +85,31 @@ def gen_api() -> None:
 
 
 def check() -> None:
-    """Run all checks; stop at the first failure."""
-    for target in CHECK_ORDER:
-        print(f"==> {target}", flush=True)
-        result = subprocess.run(COMMANDS[target], shell=True, check=False)
-        if result.returncode != 0:
-            print(f"check failed: {target}")
-            sys.exit(result.returncode)
+    """Run all checks; stop after the first group with a failure."""
+    for group in CHECK_GROUPS:
+        with ThreadPoolExecutor(len(group)) as pool:
+            codes = dict(zip(group, pool.map(_run_target, group), strict=True))
+        if failed := [target for target, code in codes.items() if code != 0]:
+            print(f"check failed: {', '.join(failed)}")
+            sys.exit(codes[failed[0]])
+
+
+def _run_target(target: str) -> int:
+    start = time.monotonic()
+    result = subprocess.run(
+        COMMANDS[target],
+        shell=True,
+        check=False,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+    )
+    failed = result.returncode != 0
+    summary = f"{target}: {'FAILED' if failed else 'OK'}"
+    seconds = time.monotonic() - start
+    print(f"{summary} ({seconds:.0f} s)\n{result.stdout if failed else ''}", end="")
+    sys.stdout.flush()
+    return result.returncode
 
 
 def fix() -> None:
@@ -141,7 +159,8 @@ def main() -> None:
             "  serve-hosted        Public server, set up by UH_* variables\n"
             "  gen-api             Write web/openapi.json and web/src/lib/api-types.ts"
         )
-        print("  check               Run all checks, stop at the first failure")
+        print("  check               Run all checks, stop after a group that fails")
+        print("  check-release       Short check for a commit of only a deck version")
         print("  fix                 Format and fix lint errors")
         print("  check-apkg          Test a release file: <new .apkg> <old .apkg>...")
         print("                      Use --language de [--beside <other .apkg>]")
