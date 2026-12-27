@@ -193,6 +193,8 @@ export const es: Messages = {
       "El proyecto es de código abierto: también puedes <issues>informar del error en GitHub</issues> o <help>ayudar a mejorar el contenido</help>.",
     rights:
       "Código fuente y datos en <code>GitHub</code>. Texto: <license>CC BY-SA 4.0</license>. Imágenes: véase «Fuente y licencia» de cada nota.",
+    version: (version) => `Versión ${version}`,
+    development: "Versión de desarrollo",
   },
 
   privacyPage: {

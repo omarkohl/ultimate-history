@@ -1,5 +1,6 @@
 """Build the Docker image and test it with the limits of deploy/compose.yaml."""
 
+import json
 import shutil
 import subprocess
 import sys
@@ -12,6 +13,7 @@ from tools.e2e import free_port, make_remote
 
 ROOT = Path(__file__).resolve().parent.parent
 IMAGE = "ultimate-history:test"
+VERSION = "1.2.3"
 START_SECONDS = 60
 
 
@@ -61,11 +63,15 @@ def check(container: str, url: str) -> None:
     with urllib.request.urlopen(url, timeout=5) as response:
         if b'<div id="root">' not in response.read():
             sys.exit("the image does not serve the web app")
+    with urllib.request.urlopen(f"{url}api/session", timeout=5) as response:
+        if json.load(response)["version"] != VERSION:
+            sys.exit("the image does not know its version")
     docker("exec", container, "cat", "/app/LICENSE-CODE")
 
 
 def main() -> int:
-    subprocess.run(["docker", "build", f"--tag={IMAGE}", "."], cwd=ROOT, check=True)
+    build = ["docker", "build", f"--tag={IMAGE}", f"--build-arg=UH_VERSION={VERSION}"]
+    subprocess.run([*build, "."], cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory(prefix="uh-image-") as tmp:
         folder = Path(tmp)
         folder.chmod(0o755)

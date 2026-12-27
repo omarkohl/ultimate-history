@@ -194,6 +194,8 @@ export const en = {
       "The project is open source: you can also <issues>report it on GitHub</issues>, or <help>help to improve the content</help>.",
     rights:
       "Source code and data on <code>GitHub</code>. Text: <license>CC BY-SA 4.0</license>. Pictures: see “Source & license” of each note.",
+    version: (version: string) => `Version ${version}`,
+    development: "Development version",
   },
 
   privacyPage: {

@@ -1341,6 +1341,17 @@ div.errors,
 .dialog.about p {
   margin: 0 0 var(--space-3);
 }
+.about-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.about-end span,
+.about-end a {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
 .feedback-form label {
   display: grid;
   gap: var(--space-2);

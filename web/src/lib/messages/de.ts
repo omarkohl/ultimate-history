@@ -195,6 +195,8 @@ export const de: Messages = {
       "Das Projekt ist quelloffen: Du kannst den Fehler auch <issues>auf GitHub melden</issues> oder <help>beim Verbessern der Inhalte helfen</help>.",
     rights:
       "Quellcode und Daten auf <code>GitHub</code>. Text: <license>CC BY-SA 4.0</license>. Bilder: siehe „Quelle & Lizenz“ der jeweiligen Notiz.",
+    version: (version) => `Version ${version}`,
+    development: "Entwicklungsversion",
   },
 
   privacyPage: {

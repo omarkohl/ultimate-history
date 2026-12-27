@@ -12,6 +12,7 @@ What is different for the people who use or host the [app](https://app.ultimateh
 - Visitors can send feedback about one field, and leave a contact
 - Editors can filter, select and delete many messages at the same time
 - The app can send an e-mail to the editors about feedback and drafts for review
+- "About" shows the version of the app
 
 ### Changed
 - A visitor can send one message every 10 seconds, not 5 per hour. The app keeps 2,000 open messages at most

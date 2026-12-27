@@ -706,6 +706,7 @@ export function App() {
               })
             }
             onPrivacy={open("privacy")}
+            version={session?.version ?? ""}
           />
         )}
         {overlay === "privacy" && privacy && (

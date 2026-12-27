@@ -1,5 +1,6 @@
 import asyncio
 import json
+import os
 import re
 import threading
 import uuid
@@ -267,6 +268,8 @@ class SessionOut(BaseModel):
     can_login: bool
     user: str | None
     privacy: PrivacyOut | None = None
+    # Empty if the app does not run from the image of a release.
+    version: str = ""
 
 
 class FeedbackIn(BaseModel):
@@ -759,6 +762,7 @@ def build_api(
     if hosting and drafts is None:
         raise ValueError("a public site needs drafts: nobody writes directly")
     boot = uuid.uuid4().hex[:8]
+    version = os.environ.get("UH_VERSION", "")
     app = FastAPI(
         title="Ultimate History",
         description="API for the history deck data.",
@@ -1147,6 +1151,7 @@ def build_api(
                 can_publish=True,
                 can_login=False,
                 user=None,
+                version=version,
             )
         user = user_of(request.scope)
         return SessionOut(
@@ -1162,6 +1167,7 @@ def build_api(
             )
             if hosting.operator
             else None,
+            version=version,
         )
 
     def open_feedback() -> Feedback:

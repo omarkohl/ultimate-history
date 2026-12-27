@@ -142,6 +142,8 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ github.token }}
+      - run: echo "version=${GITHUB_REF_NAME#app/v}" >> "$GITHUB_OUTPUT"
+        id: version
       - uses: docker/metadata-action@v6
         id: meta
         with:
@@ -159,6 +161,7 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
+          build-args: UH_VERSION=${{ steps.version.outputs.version }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
 
