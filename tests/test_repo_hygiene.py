@@ -201,9 +201,9 @@ def test_commit_hook_ignores_other_commands(tmp_path: Path, command: str) -> Non
     assert run_commit_hook(tmp_path, command) == 0
 
 
-def target_run_by_commit_hook(
+def run_commit_hook_with_changes(
     tmp_path: Path, command: str, changed_files: list[str] | None
-) -> str:
+) -> subprocess.CompletedProcess[str]:
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
     fake_jj = bin_dir / "jj"
@@ -216,7 +216,7 @@ def target_run_by_commit_hook(
         "import pathlib, sys\n"
         f"pathlib.Path({str(tmp_path / 'ran')!r}).write_text(' '.join(sys.argv[1:]))\n"
     )
-    subprocess.run(
+    return subprocess.run(
         [ROOT / ".claude" / "hooks" / "check-before-commit.sh"],
         input=json.dumps({"tool_input": {"command": command}}),
         env={
@@ -228,7 +228,23 @@ def target_run_by_commit_hook(
         text=True,
         check=False,
     )
+
+
+def target_run_by_commit_hook(
+    tmp_path: Path, command: str, changed_files: list[str] | None
+) -> str:
+    run_commit_hook_with_changes(tmp_path, command, changed_files)
     return (tmp_path / "ran").read_text()
+
+
+def test_commit_hook_stops_commit_without_changes_before_any_check(
+    tmp_path: Path,
+) -> None:
+    result = run_commit_hook_with_changes(tmp_path, "./edit.sh && jj commit -m x", [])
+
+    assert result.returncode == 2
+    assert "separate command" in result.stderr
+    assert not (tmp_path / "ran").exists()
 
 
 def test_commit_hook_runs_only_validate_for_data_only_commit(tmp_path: Path) -> None:
@@ -248,7 +264,7 @@ def test_commit_hook_runs_only_the_link_test_for_docs_only_commit(
         ["docs/development.md", "docs/imgs/a.png", "README.md", ".claude/CLAUDE.md"],
     )
 
-    assert ran == "test --no-cov -k markdown_links"
+    assert ran == "test --no-cov -n 0 tests/test_repo_hygiene.py -k markdown_links"
 
 
 @pytest.mark.parametrize(
@@ -259,7 +275,6 @@ def test_commit_hook_runs_only_the_link_test_for_docs_only_commit(
         ["docs/development.md", "src/uh/cli.py"],
         ["docs/development.md", "src/data/notes/cDE.json"],
         ["src/docs/a.html"],
-        [],
         None,
     ],
 )

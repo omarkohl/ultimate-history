@@ -5,12 +5,15 @@ command=$(python3 -c 'import json, sys; print(json.load(sys.stdin)["tool_input"]
 if grep -Eq '(^|[;&|(])[[:space:]]*(jj[[:space:]]([^;&|]*[[:space:]])?(commit|squash)|git[[:space:]]([^;&|]*[[:space:]])?commit)([[:space:]]|$)' <<<"$command"; then
   target=(check)
   if grep -Eq '(^|[;&|(])[[:space:]]*jj[[:space:]]([^;&|]*[[:space:]])?commit([[:space:]]|$)' <<<"$command"; then
-    changed=$(cd "$CLAUDE_PROJECT_DIR" && jj diff --name-only 2>/dev/null)
+    if changed=$(cd "$CLAUDE_PROJECT_DIR" && jj diff --name-only 2>/dev/null) && [ -z "$changed" ]; then
+      echo "Nothing to commit yet. This hook runs before the command: edit first, then commit in a separate command." >&2
+      exit 2
+    fi
     only() { [ -n "$changed" ] && ! grep -Evq "$1" <<<"$changed"; }
     if only '^src/(data|media)/'; then
       target=(validate)
     elif only '^docs/|\.md$'; then
-      target=(test --no-cov -k markdown_links)
+      target=(test --no-cov -n 0 tests/test_repo_hygiene.py -k markdown_links)
     fi
   fi
   if ! output=$(cd "$CLAUDE_PROJECT_DIR" && uv run main.py "${target[@]}" 2>&1); then

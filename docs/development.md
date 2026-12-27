@@ -273,6 +273,8 @@ CI runs each target as its own job. A Claude Code hook
 (`.claude/hooks/check-before-commit.sh`) runs `check` before `git commit`, `jj commit` and
 `jj squash`. For a `jj commit` that changes only `src/data/` and `src/media/` it runs only
 `validate`; for one that changes only `docs/` and `*.md` files, only the test of the links.
+The hook runs before the command, so edit and commit in separate commands: it stops a `jj commit`
+without changes.
 
 Run one test (E2E: see above):
 
