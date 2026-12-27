@@ -286,6 +286,10 @@ header {
   box-shadow: var(--shadow-sm);
   z-index: 4;
 }
+/* Above the filter bar, which else hides what opens from the header. */
+header:has(.popup, .anki-errors) {
+  z-index: 7;
+}
 .anki-actions {
   position: relative;
   display: flex;

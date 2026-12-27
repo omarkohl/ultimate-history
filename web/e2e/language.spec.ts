@@ -79,6 +79,19 @@ test("an editor corrects only the text in the own language", async ({
   });
 });
 
+test("the choice of the language is above the filter bar", async ({ page }) => {
+  await openApp(page);
+  await page.getByRole("button", { name: "Language", exact: true }).click();
+  const hidden = await page
+    .getByRole("combobox", { name: "Language", exact: true })
+    .evaluate((select) => {
+      const { left, top, width, height } = select.getBoundingClientRect();
+      const at = (y: number) => document.elementFromPoint(left + width / 2, y);
+      return [top + 2, top + height - 2].filter((y) => at(y) !== select);
+    });
+  expect(hidden).toEqual([]);
+});
+
 test("the translations of a note are closed until an editor opens them", async ({
   page,
   request,
