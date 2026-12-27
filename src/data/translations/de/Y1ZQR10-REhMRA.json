@@ -1,4 +1,14 @@
 {
   "guid": "qXORxEw|vN",
-  "name": "Jean-Jacques Rousseau"
+  "name": "Jean-Jacques Rousseau",
+  "known_for": "Philosoph aus Genf, der den Gesellschaftsvertrag schrieb und argumentierte, dass rechtmäßige Macht vom Volk ausgeht",
+  "picture_alt": "Pastellporträt Rousseaus in braunem Rock mit grauer Perücke",
+  "notes": "Sein Buch Émile (1762) beeinflusste die Erziehung; es wurde in Paris und Genf verurteilt, sodass er fliehen musste. Seine eigenen fünf Kinder gab er in ein Findelhaus. Französisch: [ʒɑ̃ʒak ʁuso]",
+  "relations": {
+    "Nz10JjBxXS9GTA": "Revolutionär, der ihn bewunderte und seine Ideen über die Tugend in die Praxis umsetzen wollte",
+    "RSxjfSY8Zkh9Og": "früherer Theoretiker, dessen Bild vom Menschen im Naturzustand er umkehrte",
+    "ZTZYQSlmbD40UA": "Gegner, der über seine Ideen zu Natur und Gesellschaft spottete",
+    "cCplLy1FeTBbeA": "Bewegung, der er angehörte, obwohl er ihren Glauben an Fortschritt und Vernunft kritisierte",
+    "d3U4STx3Q2YkWA": "Revolution, deren Führer seine Idee des Gemeinwillens nutzten; seine sterblichen Überreste wurden 1794 ins Panthéon überführt"
+  }
 }

@@ -1,4 +1,12 @@
 {
   "guid": "M[V1_h^)Q,",
-  "name": "Matthew Boulton"
+  "name": "Matthew Boulton",
+  "known_for": "englischer Fabrikant und Ingenieur; finanzierte und vermarktete James Watts Dampfmaschine; Schlüsselfigur der Industriellen Revolution",
+  "notes": "Baute 1762 die Soho-Manufaktur bei Birmingham. Die Maschine von Boulton & Watt brachte die Industrielle Revolution in Großbritannien fast im Alleingang in Schwung. Bis 1800 waren auf den Britischen Inseln und im Ausland fast 500 Dampfmaschinen aufgestellt worden.",
+  "relations": {
+    "RHQ6cmFNbCw0Yw": "Chemiker, der Watt anfangs unterstützte und half, Kontakte für eine ausreichende Finanzierung herzustellen",
+    "TEh0eWRFKX03bg": "Erfinder und Geschäftspartner, dessen Dampfmaschine Boulton in der 1775 gegründeten Partnerschaft finanzierte und vermarktete",
+    "cHEoZklhVltbUw": "Industrieller, der bankrottging; Boulton übernahm zur Tilgung der Schulden seinen Anteil an Watts Patent",
+    "d1hpWSh4dGNWVg": "wirtschaftlicher Umbruch, angetrieben von der Dampfmaschine von Boulton & Watt, die die Industrie von geografischen Zwängen befreite"
+  }
 }

@@ -1,4 +1,15 @@
 {
   "guid": "wOk1bz0cqn",
-  "name": "Schlacht bei Waterloo"
+  "name": "Schlacht bei Waterloo",
+  "summary": "Napoleons endgültige Niederlage gegen Wellington und Blücher; beendete die Herrschaft der Hundert Tage und die Napoleonischen Kriege",
+  "picture_alt": "Gemälde des Schlachtfelds mit Infanterie, Kavallerie und Rauch",
+  "notes": "Geschlagen am 18. Juni 1815. Weil Napoleon wartete, bis der Boden trocken war, konnte preußische Verstärkung eintreffen, die seine Niederlage besiegelte.",
+  "relations": {
+    "T1RmRnJVXj93Vg": "die Schlacht bei Waterloo war die letzte Schlacht der Napoleonischen Kriege",
+    "ZEVRejNlODx-TQ": "die Neuordnung nach dem Krieg war noch im Gange, als bei Waterloo gekämpft wurde",
+    "ajZ6UipjKlpxdw": "führte das preußische Heer, dessen Eintreffen die Schlacht wendete",
+    "d3U4STx3Q2YkWA": "die Kriege gingen aus dem revolutionären Frankreich hervor",
+    "eW9LY15JaEpWbg": "befehligte das verbündete Heer, das Napoleon besiegte",
+    "enAhWWYkb2xRaQ": "führte die französischen Truppen in seiner letzten Schlacht vor der zweiten Abdankung und der Verbannung"
+  }
 }

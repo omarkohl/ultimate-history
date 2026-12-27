@@ -1,4 +1,11 @@
 {
   "guid": "H#f}E`5v[0",
-  "name": "Alfred von Tirpitz"
+  "name": "Alfred von Tirpitz",
+  "known_for": "deutscher Großadmiral, der die Kaiserliche Marine aufbaute und das Flottenwettrüsten mit Großbritannien auslöste",
+  "notes": "Geboren am 19. März 1849 in Küstrin, Preußen. Trat 1865 in die Marine ein und stieg schnell auf. 1897 zum Staatssekretär des Reichsmarineamts ernannt. Machte aus der bescheidenen Kaiserlichen Marine eine Flotte von Weltrang, die die britische Royal Navy bedrohen konnte. Brachte das Erste Flottengesetz (1898) ein, mit dem der Ausbau der Flotte begann. Das Zweite Flottengesetz (1900) löste das Wettrüsten aus, das die deutsch-britischen Beziehungen vergiftete und Großbritannien in die Entente trieb. Trotz gewaltiger Ausgaben brach die deutsche Hochseeflotte die britische Seeherrschaft nicht; die Skagerrakschlacht (1916) war ein taktischer Sieg, aber ein strategischer Fehlschlag. Verlor im Krieg an Einfluss und trat im März 1916 zurück. Mitgründer der Deutschen Vaterlandspartei (1917). Nationalistischer Reichstagsabgeordneter (1924–1928). Gestorben am 6. März 1930. Deutsch: [ˈʔalfʁeːt fɔn ˈtɪʁpɪts]",
+  "relations": {
+    "KSZzc2gwKTBeNg": "die Entlassung Bismarcks durch Wilhelm II. ermöglichte Tirpitz seine aggressive Flottenpolitik anstelle von Bismarcks vorsichtiger Kontinentalstrategie",
+    "QnFLYUg4fSlwRg": "baute die Kaiserliche Marine auf, die die britische Seeherrschaft herausforderte, und löste so ein Wettrüsten aus, das die deutsch-britischen Beziehungen vergiftete und zum britischen Kriegseintritt führte",
+    "bVNSaHRZXUdHZA": "Kaiser, der Tirpitz mit dem Aufbau der Kaiserlichen Marine beauftragte und ihren gewaltigen Ausbau unterstützte"
+  }
 }

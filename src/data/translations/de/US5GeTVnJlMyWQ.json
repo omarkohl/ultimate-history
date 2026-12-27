@@ -1,4 +1,15 @@
 {
   "guid": "ziTXjl$*)d",
-  "name": "Peruanischer Unabhängigkeitskrieg"
+  "name": "Peruanischer Unabhängigkeitskrieg",
+  "summary": "Unabhängigkeitskampf, zuerst geführt von San Martín, der 1821 die Unabhängigkeit erklärte, dann von Bolívar, der den endgültigen Sieg sicherte; gipfelte 1824 in den Entscheidungsschlachten von Junín und Ayacucho, die die spanische Herrschaft in Südamerika beendeten",
+  "picture_alt": "Gemälde: José de San Martín ruft in Lima die Unabhängigkeit Perus aus",
+  "notes": "San Martín landete im September 1820 in Pisco. Die Unabhängigkeit wurde am 28. Juli 1821 in Lima erklärt. Konferenz von Guayaquil am 26. Juli 1822 zwischen San Martín und Bolívar über das politische Schicksal Perus; San Martín reiste am 22. September 1822 ab. Bolívar kam am 1. September 1823 in Lima an. Schlacht von Junín am 6. August 1824 unter Bolívar. Die Schlacht von Ayacucho am 9. Dezember 1824 unter Sucre sicherte die Unabhängigkeit Perus und ganz Südamerikas.",
+  "relations": {
+    "REh5LS5sfG1KVA": "führte die Befreiungsexpedition von Süden, erklärte am 28. Juli 1821 die Unabhängigkeit und war Protektor",
+    "SEtORmNhSFRpOQ": "Bolívars früherer Revolutionskongress",
+    "T1RmRnJVXj93Vg": "schwächten die spanische Kolonialherrschaft",
+    "Zmt-YlJ-S0Mhbg": "befehligte 1824 die Entscheidungsschlacht von Ayacucho",
+    "by9vVDdqbjJ3Vw": "führte die Expedition aus dem Norden und übernahm 1822 nach San Martíns Abreise das Kommando",
+    "c3VbUVs9fkVAQw": "Teil des umfassenderen südamerikanischen Unabhängigkeitskampfes"
+  }
 }

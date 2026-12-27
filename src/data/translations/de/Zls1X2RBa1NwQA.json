@@ -1,4 +1,13 @@
 {
   "guid": "AC7m=BDx)C",
-  "name": "Johann Sebastian Bach"
+  "name": "Johann Sebastian Bach",
+  "known_for": "deutscher Komponist des Barock, Schöpfer der Brandenburgischen Konzerte, der Matthäus-Passion und des Wohltemperierten Klaviers",
+  "picture_alt": "Gemälde Bachs mit weißer Perücke und dunklem Rock, ein Notenblatt in der Hand",
+  "notes": "Ab 1723 war er Thomaskantor in Leipzig. Er hatte 20 Kinder, von denen zehn das Erwachsenenalter erreichten und mehrere Komponisten wurden. Die breite Öffentlichkeit entdeckte ihn wieder, als Felix Mendelssohn 1829 die Matthäus-Passion aufführte. Geboren am 21. März 1685 nach dem julianischen Kalender. Deutsch: [ˈjoːhan zeˈbasti̯an ˈbax]",
+  "relations": {
+    "JUcodyleJn5PNw": "Komponist, der in Wien seine Fugen studierte und einige davon bearbeitete",
+    "Ri87UXFQLklxXw": "König, der ihm in Potsdam ein Thema zum Improvisieren gab, aus dem er das Musikalische Opfer schuf",
+    "ZXBMNltBQUl2aw": "Komponist, der als Junge das Wohltemperierte Klavier lernte",
+    "ZjVzNG1laTp4eQ": "Stil, der den Barock ablöste; seine Söhne gehörten zu dessen Wegbereitern"
+  }
 }

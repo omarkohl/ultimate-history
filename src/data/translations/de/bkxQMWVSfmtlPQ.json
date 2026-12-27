@@ -1,4 +1,14 @@
 {
   "guid": "oOGpJ}*=8D",
-  "name": "Claudius"
+  "name": "Claudius",
+  "known_for": "römischer Kaiser, der wegen einer Behinderung als ungeeignet galt, aber Südbritannien eroberte und erfolgreich regierte",
+  "picture_alt": "Marmorbüste des Claudius mit einem Kranz aus Eichenlaub",
+  "notes": "Soldaten der Prätorianergarde machten ihn nach der Ermordung Caligulas im Jahr 41 zum Kaiser. Er war Historiker und der erste außerhalb Italiens geborene Kaiser, im heutigen Lyon. Antike Autoren berichten, dass ihn seine Frau Agrippina vergiftete.",
+  "relations": {
+    "SG1RW1tUfVdzNA": "Philosoph, den er nach Korsika verbannte und der sich nach seinem Tod über ihn lustig machte",
+    "Si94RndLXj1vYw": "Offizier, der bei seiner Eroberung Britanniens eine Legion befehligte",
+    "ZFVacDlMTyRhaA": "Onkel, der ihm eine politische Laufbahn verweigerte",
+    "c0VSWGFPZDt-cg": "Stiefgroßvater und Gründer der Dynastie, dessen Familie sich für ihn schämte",
+    "c0wsd3NEe05EYw": "Adoptivsohn und Nachfolger, den er seinem eigenen Sohn Britannicus vorzog"
+  }
 }

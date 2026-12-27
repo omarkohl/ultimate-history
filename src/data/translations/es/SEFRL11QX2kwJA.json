@@ -1,4 +1,16 @@
 {
   "guid": "Ir;6!=`yf3",
-  "name": "Catalina la Grande"
+  "name": "Catalina la Grande",
+  "known_for": "emperatriz de origen alemán que arrebató el trono ruso a su marido y extendió Rusia hasta el mar Negro",
+  "picture_alt": "Pintura de Catalina con una pequeña corona, una corona de laurel y un manto de armiño",
+  "notes": "Nació como Sofía de Anhalt-Zerbst. Llegó al poder en 1762 con un golpe contra Pedro III. Durante su reinado, Rusia, Prusia y Austria se dividieron Polonia en tres repartos (1772, 1793 sin Austria, y 1795). Fechas del calendario juliano: nacida el 21 de abril de 1729, muerta el 6 de noviembre de 1796.",
+  "relations": {
+    "Ri87UXFQLklxXw": "rey con el que participó en el primer reparto de Polonia",
+    "S2hzN1IpLzxOJA": "soberana que participó en el reparto de Polonia; se dice que Federico comentó que lloraba, pero tomaba",
+    "TmEhO216Z1d8Lg": "nieto cuya educación dirigió; lo prefería a su propio hijo Pablo",
+    "ZTZYQSlmbD40UA": "filósofo con el que se escribió durante años y cuya biblioteca compró tras su muerte",
+    "cCNtbzpBe0ZzKg": "zar cuya obra continuó y al que erigió un famoso monumento",
+    "cCplLy1FeTBbeA": "movimiento a cuyos escritores leyó y apoyó, aunque gobernó como autócrata",
+    "cVRjVGZheV0hMQ": "guerra que Rusia abandonó bajo su marido, Pedro III, y en la que ella no volvió a entrar"
+  }
 }

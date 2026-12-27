@@ -1,4 +1,13 @@
 {
   "guid": "MX9]fh&_j<",
-  "name": "María Antonieta"
+  "name": "María Antonieta",
+  "known_for": "reina de Francia, ejecutada durante la Revolución francesa; se convirtió en símbolo de los excesos de la realeza",
+  "notes": "Nacida archiduquesa de Austria, se convirtió en símbolo de los excesos de la realeza. En realidad nunca dijo la famosa frase «Que coman pasteles». Fue juzgada por traición y guillotinada el 16 de octubre de 1793, nueve meses después que su marido.",
+  "relations": {
+    "Nz10JjBxXS9GTA": "revolucionario que la llevó a juicio durante el Terror",
+    "QCEmKGJ1KU0pQA": "período durante el que el Tribunal Revolucionario la juzgó y la ejecutó",
+    "S2hzN1IpLzxOJA": "madre que concertó su matrimonio para sellar la alianza con Francia",
+    "d3U4STx3Q2YkWA": "revolución que derrocó la monarquía y llevó a su ejecución en octubre de 1793",
+    "dzZ1cX1xJWV3UQ": "marido, con quien se casó en 1770 para reforzar la alianza entre Austria y Francia"
+  }
 }

@@ -1,4 +1,15 @@
 {
   "guid": "wv5e/!;p3F",
-  "name": "Ferdinand Foch"
+  "name": "Ferdinand Foch",
+  "known_for": "französischer Marschall und Oberbefehlshaber der alliierten Streitkräfte, der die letzte Offensive zum Sieg im Ersten Weltkrieg führte",
+  "notes": "Geboren am 2. Oktober 1851 in Tarbes, Frankreich. Wurde Professor und Kommandant der École Supérieure de Guerre und entwickelte einflussreiche militärische Theorien. Befehligte bei Kriegsausbruch das XX. Korps und spielte eine entscheidende Rolle in der Ersten Marneschlacht (1914). Im März 1918 während der deutschen Frühjahrsoffensive zum Oberbefehlshaber der alliierten Streitkräfte an der Westfront ernannt, dem ersten gemeinsamen Oberkommando der Alliierten. Koordinierte die letzte Offensive der Alliierten, die zur deutschen Niederlage führte. Im August 1918 zum Marschall von Frankreich befördert; auch britischer Feldmarschall und Marschall von Polen. Vertrat Frankreich bei den Waffenstillstandsverhandlungen. Kritisierte den Friedensvertrag von Versailles mit den berühmten Worten: „Das ist kein Frieden. Das ist ein Waffenstillstand auf zwanzig Jahre.“ Gestorben am 20. März 1929 in Paris. Im Invalidendom neben Napoleon beigesetzt. Französisch: [fɛʁdinɑ̃ fɔʃ]",
+  "relations": {
+    "I316anI9e2JIdA": "während der Krise zum Oberbefehlshaber der Alliierten ernannt, um die Abwehr der letzten großen deutschen Offensive zu koordinieren",
+    "OS9nRGYlKTFDcg": "französischer Kollege; beide wurden im Ersten Weltkrieg Befehlshaber, Foch als Oberbefehlshaber der Alliierten, Pétain als Befehlshaber der französischen Truppen",
+    "QnFLYUg4fSlwRg": "im März 1918 während der deutschen Frühjahrsoffensive zum Oberbefehlshaber der Alliierten ernannt; koordinierte die letzten, kriegsentscheidenden Offensiven",
+    "WD05SXdjPFczag": "nahm als Oberbefehlshaber der Alliierten das deutsche Eingeständnis der Niederlage entgegen und leitete die Waffenstillstandsverhandlungen in Compiègne",
+    "YThIM1Zte2J0ZA": "koordinierte als Oberbefehlshaber die Operationen der Alliierten und damit auch Haigs britische Truppen in den letzten Offensiven von 1918",
+    "aVZycX1FKjdbeA": "führte als Oberbefehlshaber der Alliierten auch die amerikanischen Truppen, doch Pershing setzte eine eigenständige US-Kommandostruktur durch",
+    "b0xUZFElJEEqKw": "Schlacht, die durch Fochs Offensive an der Somme 1916 entlastet wurde"
+  }
 }

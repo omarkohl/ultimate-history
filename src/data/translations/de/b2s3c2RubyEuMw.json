@@ -1,4 +1,15 @@
 {
   "guid": "Bm{T`RJKD.",
-  "name": "Friedrich Engels"
+  "name": "Friedrich Engels",
+  "known_for": "Mitverfasser grundlegender sozialistischer Werke mit Karl Marx",
+  "picture_alt": "Kopfbild von Engels, nach rechts gewandt",
+  "notes": "Unterstützte Marx jahrelang finanziell; schrieb ausführlich über Klassen und Industriearbeit. Deutsch: [ˈfʁiːdʁɪç ˈɛŋəls]",
+  "relations": {
+    "RHR5WnE1VTlScQ": "Aufstände, an denen Engels und Marx teilnahmen und die ihre politische Analyse prägten",
+    "Rm5YPXB4MypiLg": "engster Mitarbeiter und geistiger Partner, mit dem Engels die marxistische Theorie entwickelte",
+    "Z2dOKHR5Kjx0dg": "Organisation, die Engels mit lenkte, vor allem als sich Marx’ Gesundheit verschlechterte",
+    "akhxYkwkajtqLA": "sozialistischer Verbündeter, der mit Engels die marxistischen Ideen in Deutschland verbreitete",
+    "cWhYfSRuUjNiJA": "Anarchist, den Engels und Marx aus der Internationale ausschlossen",
+    "d1hpWSh4dGNWVg": "wirtschaftlicher Hintergrund, den Engels genau untersuchte, besonders die Lage der Arbeiterklasse"
+  }
 }

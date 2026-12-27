@@ -1,4 +1,12 @@
 {
   "guid": "jG56c9nF6=",
-  "name": "Guerras de los Balcanes"
+  "name": "Guerras de los Balcanes",
+  "summary": "dos guerras que expulsaron al Imperio otomano de todo su territorio europeo salvo Tracia oriental, ampliaron Serbia y aumentaron las tensiones con Austria-Hungría",
+  "picture_alt": "Postal búlgara de la batalla de Lüleburgaz de 1912",
+  "notes": "La primera guerra de los Balcanes (octubre de 1912-mayo de 1913) enfrentó a la Liga Balcánica (Grecia, Serbia, Montenegro, Bulgaria) con el Imperio otomano. Los otomanos sufrieron una derrota catastrófica y perdieron el 83 % de sus territorios europeos. El Tratado de Londres (mayo de 1913) puso fin a la guerra y creó una Albania independiente. La segunda guerra de los Balcanes (junio-agosto de 1913) estalló cuando Bulgaria, descontenta con sus ganancias territoriales, atacó a sus antiguos aliados. Bulgaria fue derrotada por Serbia, Grecia, Rumanía y el Imperio otomano. El Tratado de Bucarest (agosto de 1913) amplió mucho Serbia. Austria-Hungría, alarmada por ese crecimiento, estaba cada vez más decidida a aplastarla. Las guerras fueron un preludio directo de la Primera Guerra Mundial; como escribió un historiador: «La Primera Guerra Mundial no fue la tercera guerra de los Balcanes; más bien las guerras de los Balcanes fueron el comienzo de la Primera Guerra Mundial».",
+  "relations": {
+    "N3cySjg-JkVuMw": "anexión que precedió a las guerras y frustró a Serbia en el norte",
+    "QnFLYUg4fSlwRg": "desestabilizaron la región y ampliaron mucho Serbia, lo que alarmó a Austria-Hungría y creó las condiciones para el asesinato de Francisco Fernando",
+    "cShYN2daXUMoJg": "crisis para la que las guerras prepararon el terreno, con la creciente tensión entre Serbia y Austria-Hungría"
+  }
 }

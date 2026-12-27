@@ -1,4 +1,19 @@
 {
   "guid": "k3C8.1rw~#",
-  "name": "Revolución de Febrero"
+  "name": "Revolución de Febrero",
+  "summary": "revolución rusa que derrocó al zar Nicolás II y estableció el Gobierno Provisional",
+  "picture_alt": "Fotografía de una multitud con una pancarta que pide una república en Petrogrado en marzo de 1917",
+  "notes": "Comenzó el 8 de marzo de 1917 (23 de febrero del calendario juliano) en Petrogrado con manifestaciones de obreros y mujeres que pedían pan. Los soldados se negaron a disparar contra la multitud y se unieron a ella. La Duma desafió la orden del zar de disolverse. Nicolás II abdicó el 15 de marzo, lo que puso fin a los 300 años de la dinastía Románov. Se formó un Gobierno Provisional con el príncipe Lvov (después Kérenski), que compartía el poder, con tensiones, con el Sóviet de Petrogrado. Su decisión de continuar la guerra resultó fatalmente impopular. Lenin volvió del exilio en abril. El esfuerzo bélico de Rusia se derrumbó entre deserciones y motines, lo que preparó el terreno para la Revolución de Octubre.",
+  "relations": {
+    "K0VrU1syJn1MZQ": "revolución en la que los bolcheviques aprovecharon la inestable dualidad de poder entre el Gobierno Provisional y el Sóviet de Petrogrado para tomar el control",
+    "KTl0OCRefSFQMQ": "abogado socialista que fue primer ministro del Gobierno Provisional y continuó la guerra pese a la oposición popular",
+    "MXpMd1t9fWYpNQ": "volvió del exilio a Petrogrado en mayo de 1917, se unió a los bolcheviques y fue presidente del Sóviet de Petrogrado",
+    "NzBnWWZsPGtdWA": "emperatriz cuya dependencia de Rasputín e injerencia política contribuyeron a deslegitimar la monarquía",
+    "QnFLYUg4fSlwRg": "guerra en la que los fracasos militares de Rusia y el agotamiento provocaron las protestas masivas que derrocaron al zar y desestabilizaron el frente oriental",
+    "SV5RIUQhNzdLSg": "derrocado y obligado a abdicar el 15 de marzo de 1917, lo que puso fin a los 300 años de la dinastía Románov",
+    "TT03aS85W3k1Tw": "volvió a Rusia en abril de 1917 en un tren sellado y presentó sus Tesis de Abril, que pedían «Todo el poder para los sóviets»",
+    "XXV-KWwwfTcwKA": "místico cuya escandalosa influencia sobre la familia imperial ayudó a desacreditar la monarquía meses antes de la revolución",
+    "aUYmRnFoXjBBQA": "levantamiento fallido de 1905 del que se extrajeron lecciones, sobre todo el papel de los sóviets y las deserciones militares",
+    "eF17eE1iPl54ZQ": "ejecución de la familia del zar, cuyo cautiverio empezó con la revolución"
+  }
 }

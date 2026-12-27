@@ -1,4 +1,13 @@
 {
   "guid": "CrXZNSCy70",
-  "name": "Oliver Cromwell"
+  "name": "Oliver Cromwell",
+  "known_for": "englischer General des Parlaments, der den Englischen Bürgerkrieg gewann und nach der Hinrichtung Karls I. als Lordprotektor herrschte",
+  "picture_alt": "Porträt Oliver Cromwells in Plattenrüstung mit weißem Kragen und schulterlangem Haar",
+  "notes": "Lehnte 1657 die vom Parlament angebotene Krone ab. Nach der Restauration wurde sein Leichnam 1661 ausgegraben und posthum hingerichtet.",
+  "relations": {
+    "Q2MsKF5dfE1KQw": "kam weniger als zwei Jahre nach seinem Tod und machte seine Republik rückgängig",
+    "aEBPTXg8RnN5Rw": "König, den er besiegte und dessen Hinrichtung er unterstützte",
+    "cVZpbTZbTFowbA": "unterschrieb das Todesurteil Karls I.",
+    "ckQzTCRhLn5nUw": "stieg vom Reiterführer zum führenden General des Parlaments auf"
+  }
 }

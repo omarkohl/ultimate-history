@@ -1,4 +1,18 @@
 {
   "guid": "wZ($sTu@pL",
-  "name": "Ludwig van Beethoven"
+  "name": "Ludwig van Beethoven",
+  "known_for": "compositor alemán que tendió un puente entre el Clasicismo y el Romanticismo; compuso nueve sinfonías, sonatas para piano y cuartetos de cuerda; siguió componiendo obras maestras tras quedarse sordo",
+  "picture_alt": "Retrato",
+  "notes": "Se quedó sordo en sus años más productivos y aun así compuso obras revolucionarias. Bautizado el 17 de diciembre de 1770; no consta la fecha de nacimiento.",
+  "relations": {
+    "T1RmRnJVXj93Vg": "conflictos que marcaron el clima político de Europa e influyeron en la cambiante opinión de Beethoven sobre Napoleón",
+    "UHUxS2psQzhUPA": "maestro y mentor que influyó en el desarrollo inicial de Beethoven como compositor",
+    "ZjVzNG1laTp4eQ": "período musical que Beethoven unió con el Romanticismo",
+    "Zls1X2RBa1NwQA": "compositor cuyo Clave bien temperado formó parte de su educación",
+    "aSM_KklGXSM9eQ": "lucha antinapoleónica a la que Beethoven reaccionó con obras como «La victoria de Wellington»",
+    "d3U4STx3Q2YkWA": "convulsión política que inspiró los ideales republicanos de Beethoven",
+    "eksxRCk0Siw5JA": "contemporáneo con quien Beethoven tuvo trato y cuyas obras admiraba",
+    "enAhWWYkb2xRaQ": "héroe de los primeros años de la Revolución, al que Beethoven admiró hasta que lo repudió tras su giro imperial",
+    "fTAxKTM0W2ZtTw": "admirador que portó una antorcha en el funeral de Beethoven en 1827"
+  }
 }

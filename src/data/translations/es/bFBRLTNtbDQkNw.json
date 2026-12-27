@@ -1,4 +1,15 @@
 {
   "guid": "uLx-t$kVyc",
-  "name": "Proclamación de Emancipación (Proclamación 95)"
+  "name": "Proclamación de Emancipación (Proclamación 95)",
+  "summary": "proclamación del presidente Lincoln que declaró libres a los esclavizados de los estados confederados; convirtió la guerra civil en una guerra para acabar con la esclavitud y permitió a soldados negros unirse a las fuerzas de la Unión",
+  "picture_alt": "Grabado con una familia negra libre en su casa en el centro, entre escenas de esclavitud y de libertad",
+  "notes": "Promulgada el 1 de enero de 1863. Declaró libres a todos los esclavizados de los estados rebeldes. No se aplicaba a los estados fronterizos ni a las zonas controladas por la Unión. Permitió que casi 200 000 soldados y marineros negros lucharan por la Unión. Evitó la intervención europea a favor de la Confederación, al hacer que la guerra tratara del fin de la esclavitud.",
+  "relations": {
+    "S3I9QVBfZGp1UA": "presidente que promulgó la proclamación como medida de guerra",
+    "Yk1BdWJNXjVvbQ": "destacado abolicionista que defendió la proclamación y el servicio militar de los negros",
+    "aThxW2BUJHlNOw": "completó la obra al abolir de forma permanente la esclavitud",
+    "cTFgJWwjfEdIIw": "campaña cuya rendición aseguró la promesa de la proclamación",
+    "czo3L2NtPH1jcQ": "época contemporánea",
+    "dUQpM1ooXWc0": "promulgada durante la guerra, cuyo propósito transformó para incluir el fin de la esclavitud"
+  }
 }

@@ -1,4 +1,14 @@
 {
   "guid": "vBTBh1rLPZ",
-  "name": "Robert Stewart, vizconde de Castlereagh"
+  "name": "Robert Stewart, vizconde de Castlereagh",
+  "known_for": "ministro de Asuntos Exteriores británico; coartífice del Congreso de Viena y del orden europeo posnapoleónico",
+  "notes": "Principal diplomático durante la lucha de Gran Bretaña contra Napoleón; decisivo para forjar la coalición antifrancesa y diseñar el acuerdo de posguerra que marcó la Europa del siglo XIX.",
+  "relations": {
+    "RGg9JWl3PT4qUg": "sistema diplomático que Castlereagh ayudó a establecer para mantener la estabilidad europea",
+    "T1RmRnJVXj93Vg": "conflictos durante los que Castlereagh coordinó la estrategia de la coalición",
+    "TmEhO216Z1d8Lg": "aliado en la diplomacia de las coaliciones contra Napoleón",
+    "ZEVRejNlODx-TQ": "reunión diplomática en la que Castlereagh aseguró los intereses británicos y el equilibrio de poder europeo",
+    "dFIxXzRZPnF6cg": "homólogo austriaco con quien Castlereagh dio forma al acuerdo posnapoleónico",
+    "eW9LY15JaEpWbg": "líder militar cuyas campañas apoyó Castlereagh con la diplomacia"
+  }
 }

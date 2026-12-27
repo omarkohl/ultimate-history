@@ -1,4 +1,17 @@
 {
   "guid": "K2r31wPf/3",
-  "name": "Expansión del ferrocarril"
+  "name": "Expansión del ferrocarril",
+  "summary": "rápida extensión de las redes ferroviarias, que transformó los viajes y la industria",
+  "picture_alt": "Pintura de un tren de pasajeros del ferrocarril de Liverpool a Mánchester",
+  "notes": "Permitió el transporte de masas, el crecimiento urbano y la integración nacional.",
+  "relations": {
+    "Qi8pcmdaNzdvWg": "construyó grandes líneas que demostraron el potencial del transporte ferroviario",
+    "S2UtTE5EOFA5dQ": "ingeniero que en 1850 había construido un tercio de la red ferroviaria de Inglaterra",
+    "SjwlUS0pU19DLg": "sus viajes en tren popularizaron el nuevo medio de transporte",
+    "SzkuM2JNWEtURw": "ayudó a crear la tecnología ferroviaria que se adoptó en toda Europa",
+    "Tk5lYWx2XkNNfA": "los ferrocarriles se convirtieron en herramientas de control colonial y extracción de recursos",
+    "cDFLRz1mUDlUWQ": "creó la infraestructura que después usaron la industria pesada y la producción en masa",
+    "d1hpWSh4dGNWVg": "surgió de los avances industriales anteriores en el vapor y el hierro",
+    "dUQpM1ooXWc0": "guerra en la que los ferrocarriles tuvieron un papel crucial en el movimiento de tropas y suministros"
+  }
 }

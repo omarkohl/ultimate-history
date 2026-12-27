@@ -1,4 +1,11 @@
 {
   "guid": "jb`L5t:HAo",
-  "name": "Brutia Crispina"
+  "name": "Brutia Crispina",
+  "known_for": "emperatriz romana; esposa de Cómodo; desterrada y ejecutada por acusaciones de adulterio",
+  "notes": "Se casó con Cómodo hacia 178, cuando ambos eran adolescentes. El matrimonio no tuvo hijos. Hacia 188 Cómodo la acusó de adulterio y la desterró a Capri, la misma isla a la que había sido enviada Lucila. Fue ejecutada poco después, probablemente por orden de Cómodo.",
+  "relations": {
+    "K11MclVtIypsQw": "suegro cuya muerte en 180 llevó al poder a su marido, Cómodo, como único emperador",
+    "U09EITBXQEBAKg": "marido que la acusó de adulterio, la desterró a Capri y la hizo ejecutar",
+    "VF5BKkhQPiMpXg": "cuñada que fue ejecutada en 182 tras un complot fallido para asesinar a Cómodo; Brutia tendría más tarde un destino similar en Capri"
+  }
 }

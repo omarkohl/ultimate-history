@@ -1,4 +1,14 @@
 {
   "guid": "IIB>Y;ihce",
-  "name": "Chiang Kai-shek"
+  "name": "Chiang Kai-shek",
+  "known_for": "líder de la China nacionalista en la guerra contra Japón, que perdió la guerra civil ante los comunistas y se retiró a Taiwán",
+  "picture_alt": "Fotografía en blanco y negro de Chiang sonriente, calvo y con bigote, con guerrera de cuello alto",
+  "notes": "En el incidente de Xi'an, en diciembre de 1936, sus propios generales lo secuestraron para obligarlo a formar un frente común con los comunistas contra Japón. Gobernó Taiwán hasta su muerte. En mandarín su nombre es Jiang Jieshi.",
+  "relations": {
+    "QjdXQF4-RypsMw": "guerra en la que dirigió China, pero perdió gran parte de la fuerza que después necesitó contra los comunistas",
+    "QklhUS8uay48MA": "guerra en la que China fue uno de los principales Aliados bajo su liderazgo",
+    "TlhaNihDQV4hRQ": "fundador del partido, de quien fue sucesor",
+    "Z21daUE9OCkzag": "revolución por la que volvió de su formación militar en Japón",
+    "cn4hNzRhRCxUeQ": "invasión a la que no se resistió por la fuerza, porque quería derrotar primero a los comunistas"
+  }
 }

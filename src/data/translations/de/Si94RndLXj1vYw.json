@@ -1,4 +1,13 @@
 {
   "guid": "nP~RsTnWv(",
-  "name": "Vespasian"
+  "name": "Vespasian",
+  "known_for": "römischer Kaiser, der nach dem Bürgerkrieg des Jahres 69 die Ordnung wiederherstellte und den Bau des Kolosseums begann",
+  "picture_alt": "Marmorkopf Vespasians, kahl, mit faltigem und ernstem Gesicht",
+  "notes": "Er stammte aus einer Familie, die nicht zum alten Adel gehörte. Als sich sein Sohn über eine Steuer auf Urin beschwerte, soll er ihm eine Münze unter die Nase gehalten haben: Geld stinkt nicht („pecunia non olet“).",
+  "relations": {
+    "S0BHWCV1KDhWTQ": "Katastrophe, die Kampanien kurz nach seinem Tod traf",
+    "bkxQMWVSfmtlPQ": "Kaiser, unter dem er als Befehlshaber einer Legion in Britannien berühmt wurde",
+    "c0wsd3NEe05EYw": "Kaiser, der ihm das Kommando in Judäa gab",
+    "cEdld1ZVK3hUJg": "Krieg, den er befehligte, als seine Truppen ihn zum Kaiser machten"
+  }
 }

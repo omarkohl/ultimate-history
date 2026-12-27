@@ -1,4 +1,15 @@
 {
   "guid": "yK<MibwmA5",
-  "name": "Hirohito"
+  "name": "Hirohito",
+  "known_for": "62 Jahre lang Kaiser von Japan, vor, während und nach dem Zweiten Weltkrieg",
+  "picture_alt": "Schwarz-Weiß-Fotografie des jungen Hirohito, stehend in Galauniform mit Brille und Orden",
+  "notes": "Seine Regierungszeit heißt Shōwa-Zeit. Im August 1945 war seine Stimme zum ersten Mal im Radio zu hören, als er die Kapitulation bekannt gab. Er wurde nicht wegen Kriegsverbrechen angeklagt, und über seine Mitverantwortung wird bis heute gestritten.",
+  "relations": {
+    "QjdXQF4-RypsMw": "Krieg, den die japanische Armee in seinem Namen führte",
+    "QklhUS8uay48MA": "Krieg, dessen Ende er seinem Volk im Radio bekannt gab",
+    "ZW80eyVtb3wtTA": "neue Waffe, die er in seiner Rundfunkansprache als Grund für die Kapitulation nannte",
+    "azlIM2ZVJENPOw": "Angriff, dem er auf einer Konferenz am 1. Dezember 1941 zugestimmt hatte",
+    "cn4hNzRhRCxUeQ": "Eroberung, die die Armee eigenmächtig begann; er nahm sie nachträglich hin",
+    "dTtxZ0E0Ql5qOQ": "Großvater, dessen Herrschaft Japan zur Großmacht gemacht hatte"
+  }
 }

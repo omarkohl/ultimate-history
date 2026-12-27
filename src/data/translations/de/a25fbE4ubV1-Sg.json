@@ -1,4 +1,24 @@
 {
   "guid": "rsP:!8&at]",
-  "name": "Winston Churchill"
+  "name": "Winston Churchill",
+  "known_for": "britischer Premierminister, der das Land durch den Zweiten Weltkrieg führte und Verhandlungen mit Hitler ablehnte",
+  "picture_alt": "Schwarz-Weiß-Fotografie des finster blickenden Churchill in dunklem Anzug, eine Hand an der Hüfte",
+  "notes": "In seiner ersten Rede als Premierminister bot er „Blut, Mühsal, Tränen und Schweiß“ an. Er verlor die Wahl vom Juli 1945, war aber von 1951 bis 1955 erneut Premierminister. 1953 erhielt er den Nobelpreis für Literatur.",
+  "relations": {
+    "N3Vdakt7Kk9RSg": "gescheiterter Feldzug, den er als Erster Lord der Admiralität betrieben hatte und der ihn das Amt kostete",
+    "Q098LzBpLihQeg": "Feldzug, der an dem Tag begann, an dem er Premierminister wurde",
+    "QklhUS8uay48MA": "Krieg, der ihn zum Symbol des britischen Widerstands machte",
+    "QnFLYUg4fSlwRg": "Krieg, in dem er Erster Lord der Admiralität, Frontoffizier und Munitionsminister war",
+    "R1deN1VWTCtLRg": "Vorgänger, dessen Appeasement er kritisiert hatte und in dessen Kriegskabinett er als Erster Lord der Admiralität diente",
+    "TTg7NE5VdFBbaA": "Luftschlacht, der er vor ihrem Beginn in einer Rede den Namen gab",
+    "TU5nN3l1Zm9jZQ": "Konferenz, auf der er der schwächste der drei Staatsmänner war",
+    "Ty9NVFhXR2VBUg": "Landung, die er lange hinauszögern wollte, weil er schwere Verluste befürchtete",
+    "UExfSj4kVWBfdQ": "Führer des Freien Frankreich, den er ab Juni 1940 in London unterstützte",
+    "UUVGald9P2Y0PA": "Verbündeter gegen Deutschland, obwohl er selbst zeitlebens ein Gegner des Kommunismus war",
+    "ZFkyKmxAaTNLTA": "Feind, mit dem er 1940 nicht verhandeln wollte",
+    "azlIM2ZVJENPOw": "Angriff, der ihm den erhofften amerikanischen Verbündeten brachte",
+    "d2w-OW96XWdCRQ": "Freund und Parteikollege in den liberalen Jahren, der ihn 1917 zum Munitionsminister machte",
+    "djVdTkxmWUBtJg": "enger Verbündeter, mit dem er im August 1941 die Atlantik-Charta verkündete",
+    "eW9MX0gkb210Uw": "Abkommen, das er im Parlament als völlige Niederlage verurteilte"
+  }
 }

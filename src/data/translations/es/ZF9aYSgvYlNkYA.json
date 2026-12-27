@@ -1,4 +1,14 @@
 {
   "guid": "rIy/lY6D6)",
-  "name": "Enrique IV de Francia"
+  "name": "Enrique IV de Francia",
+  "known_for": "primer rey francés de la casa de Borbón, antiguo protestante que puso fin a las guerras de religión en su país",
+  "picture_alt": "Pintura de Enrique con barba gris, ropa negra y una gran gorguera blanca",
+  "notes": "Se hizo católico en 1593 para que París lo aceptara. La famosa frase «París bien vale una misa» quizá no sea suya. Un fanático católico, François Ravaillac, lo mató a puñaladas en su carroza.",
+  "relations": {
+    "R01jLkZGJT13Iw": "orden con la que protegió a sus antiguos correligionarios protestantes tras décadas de guerra civil",
+    "RSNnLWNXXzVgVA": "nieto que destruyó su obra de tolerancia religiosa",
+    "TVpDfF5uMUJWcA": "decisión posterior que puso fin a la tolerancia que él había concedido",
+    "Y3p1bVdmUkZoLw": "hijo que lo siguió en el trono a los ocho años",
+    "aEBPTXg8RnN5Rw": "yerno al que nunca conoció"
+  }
 }

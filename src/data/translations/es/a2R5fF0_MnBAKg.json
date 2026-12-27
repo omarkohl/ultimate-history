@@ -1,4 +1,14 @@
 {
   "guid": "l;)PP|n=c|",
-  "name": "Gran Purga"
+  "name": "Gran Purga",
+  "summary": "campaña de detenciones masivas, juicios farsa y ejecuciones en la Unión Soviética",
+  "picture_alt": "Fotografía de Stalin con Nikolái Yezhov, el jefe de la policía secreta, que más tarde fue ejecutado y borrado de la imagen",
+  "notes": "Según los archivos soviéticos, unas 700 000 personas fueron ejecutadas en 1937 y 1938. La llevó a cabo la policía secreta (NKVD), la mayor parte del tiempo dirigida por Nikolái Yezhov, que después también fue ejecutado.",
+  "relations": {
+    "K0VrU1syJn1MZQ": "revolución muchos de cuyos líderes supervivientes fueron ahora ejecutados",
+    "MXpMd1t9fWYpNQ": "rival exiliado con el que se decía que habían conspirado los acusados de los juicios farsa",
+    "RWVSKktnanQ4JA": "debilitó al Ejército Rojo solo unos años antes del ataque alemán",
+    "UUVGald9P2Y0PA": "dictador que ordenó la campaña para eliminar a todos los posibles adversarios",
+    "ZCZGfDVkcWBrcg": "Estado cuyo partido, ejército y sociedad golpeó el terror"
+  }
 }

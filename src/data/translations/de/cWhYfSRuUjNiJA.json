@@ -1,4 +1,14 @@
 {
   "guid": "o8<%mEYAi}",
-  "name": "Michail Bakunin"
+  "name": "Michail Bakunin",
+  "known_for": "russischer revolutionärer Anarchist; Rivale von Marx in der Ersten Internationale; Verfechter des revolutionären Kollektivismus",
+  "picture_alt": "Kopfbild Bakunins",
+  "notes": "Trat für den revolutionären Anarchismus und die Abschaffung des Staates ein. Nahm am Dresdner Aufstand im Gefolge der Revolutionen von 1848 teil und war sechs Jahre in Haft, bevor er nach Sibirien verbannt wurde. Floh und schloss sich der Ersten Internationale an, wo sein libertärer Sozialismus mit dem zentralistischen Ansatz von Marx zusammenstieß. 1872 aus der Internationale ausgeschlossen. Seine Ideen beeinflussten anarchistische Bewegungen weltweit tief. Geboren am 18. Mai 1814 nach dem julianischen Kalender.",
+  "relations": {
+    "RHR5WnE1VTlScQ": "Aufstandswelle, an der Bakunin teilnahm, was zu seiner Verhaftung und schließlich zur Verbannung führte",
+    "Rm5YPXB4MypiLg": "ideologischer Rivale, dessen autoritären Sozialismus Bakunin in der Ersten Internationale bekämpfte",
+    "Z2dOKHR5Kjx0dg": "sozialistische Organisation, in der Bakunin und Marx über Strategie und Weltanschauung aneinandergerieten, was zu ihrer Spaltung führte",
+    "b2s3c2RubyEuMw": "Mitstreiter von Marx, der am Ausschluss Bakunins aus der Internationale mitwirkte",
+    "bn1dbUE-VjxvIQ": "Zar, dessen Regime Bakunin durch revolutionäre Taten stürzen wollte"
+  }
 }

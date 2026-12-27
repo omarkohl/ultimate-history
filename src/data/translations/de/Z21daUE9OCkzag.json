@@ -1,4 +1,13 @@
 {
   "guid": "j2`p;sFx.l",
-  "name": "Xinhai-Revolution"
+  "name": "Xinhai-Revolution",
+  "summary": "Revolution, die die Qing-Dynastie und mehr als 2.000 Jahre Kaiserherrschaft in China beendete",
+  "picture_alt": "Fotografie der Nanjing Road in Shanghai mit den Fahnen der Revolution",
+  "notes": "Benannt nach dem Jahr Xinhai im traditionellen chinesischen Kalender. Sie begann mit einer Meuterei der Armee in Wuchang. Der letzte Kaiser, Puyi, war bei seiner Abdankung sechs Jahre alt. Kurze Zeit später wurde General Yuan Shikai Präsident.",
+  "relations": {
+    "TlhaNihDQV4hRQ": "Revolutionsführer, der aus dem Exil zurückkehrte und provisorischer Präsident wurde",
+    "V3ZLOHNEKkVrTw": "Krieg auf chinesischem Boden, der die Schwäche der Qing und den Erfolg eines modernisierten asiatischen Staates gezeigt hatte",
+    "akM5JE1tfEBoSg": "junger Offizier, der aus Japan zurückkehrte, um teilzunehmen",
+    "cn4hNzRhRCxUeQ": "spätere Invasion, nach der Japan den abgesetzten Kaiser Puyi zum Herrscher eines Marionettenstaats machte"
+  }
 }

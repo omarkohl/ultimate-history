@@ -1,4 +1,12 @@
 {
   "guid": "mL%[%yUOAN",
-  "name": "Mailänder Vereinbarung"
+  "name": "Mailänder Vereinbarung",
+  "summary": "Vereinbarung zweier römischer Kaiser, das Christentum und alle anderen Religionen zu erlauben",
+  "notes": "Sie gab den Christen auch beschlagnahmten Besitz zurück. Sie machte das Christentum nicht zur Staatsreligion. Der andere Kaiser war Licinius, der im Osten herrschte.",
+  "relations": {
+    "SUkmJkNld3JmPA": "Kaiser des Westens, der die Vereinbarung schloss",
+    "ZCloTVlpaTI9eQ": "beendete die Verfolgung, die er zehn Jahre zuvor begonnen hatte",
+    "ZkFfPlU3LUUwMw": "Sieg, der die Vereinbarung ermöglichte",
+    "d3NaeUIhRHBtPA": "erlaubte den Christen, sich offen zu treffen und über ihre Differenzen zu beraten"
+  }
 }

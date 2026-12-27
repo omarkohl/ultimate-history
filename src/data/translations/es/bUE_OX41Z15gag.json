@@ -1,4 +1,17 @@
 {
   "guid": "lfxqM6kZ|}",
-  "name": "Publicación de <i>El origen de las especies</i>"
+  "name": "Publicación de <i>El origen de las especies</i>",
+  "summary": "obra revolucionaria de Darwin que presenta la teoría de la evolución por selección natural; base de la biología evolutiva moderna",
+  "picture_alt": "Portada de la primera edición de 1859",
+  "notes": "Se agotó nada más publicarse. Generó gran controversia científica y religiosa, pero la comunidad científica la aceptó pronto.",
+  "relations": {
+    "R0orREI5OHUjKw": "autor que presentó la teoría de la evolución por selección natural",
+    "SkNgNmFfMC9SXw": "el viaje de Darwin aportó observaciones cruciales para la teoría",
+    "TGxlaVc3OS9YVQ": "destacado biólogo que se convirtió en el defensor más vehemente de Darwin",
+    "YjxmMD1TQFBAcA": "botánico que fue el primero en apoyar públicamente la obra de Darwin, en <i>Flora Tasmaniae</i>",
+    "a0Zac1NCfTlVMQ": "codescubridor de la selección natural, que concibió ideas similares de forma independiente",
+    "cDFLRz1mUDlUWQ": "parte de la revolución científica más amplia del siglo XIX",
+    "cTFOI1Q0UyFRVg": "geólogo que apoyó el libro pese a sus dudas iniciales sobre la evolución",
+    "czo3L2NtPH1jcQ": "publicada durante el reinado de Victoria, gran logro científico de la época"
+  }
 }

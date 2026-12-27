@@ -1,4 +1,12 @@
 {
   "guid": "y[R6>{>fm3",
-  "name": "Douglas Haig"
+  "name": "Douglas Haig",
+  "known_for": "mariscal de campo británico y comandante en jefe de la BEF, controvertido por las bajas del Somme y Passchendaele",
+  "notes": "Nació el 19 de junio de 1861 en Edimburgo, en una rica familia de destiladores de whisky de antiguo linaje escocés. Se graduó en el Royal Military College de Sandhurst. Sirvió en Sudán (1898) y en la guerra de Sudáfrica (1899-1902). En diciembre de 1915 pasó a mandar la Fuerza Expedicionaria Británica (BEF) en Francia. Dirigió la batalla del Somme (julio-noviembre de 1916), que costó 420 000 bajas británicas; solo el primer día hubo casi 57 500, entre ellas 19 240 muertos, el día más sangriento de la historia militar británica. También mandó en Passchendaele (1917). Apodado «Butcher Haig» (Haig el Carnicero) por los dos millones de bajas británicas bajo su mando. Dirigió la exitosa ofensiva final aliada de 1918. Su reputación sigue siendo controvertida. Tras la guerra ayudó a fundar la Royal British Legion. El general estadounidense Pershing lo llamó «el hombre que ganó la guerra». Una enorme multitud asistió a su funeral en 1928.",
+  "relations": {
+    "OS9nRGYlKTFDcg": "coordinaron las operaciones británicas y francesas como comandantes en el frente occidental, con ofensivas conjuntas y apoyo mutuo",
+    "QnFLYUg4fSlwRg": "mandó las fuerzas británicas en el frente occidental desde diciembre de 1915; dirigió ofensivas costosas como la del Somme, pero al final logró la victoria",
+    "WzBnIX4oPkNDPQ": "comandante supremo aliado que coordinó a las fuerzas británicas de Haig en las ofensivas finales de 1918",
+    "a1QyNlVDXnlDJg": "mandó las fuerzas británicas en la ofensiva que costó 420 000 bajas británicas, con 19 240 muertos solo el primer día, el más sangriento de la historia militar británica"
+  }
 }

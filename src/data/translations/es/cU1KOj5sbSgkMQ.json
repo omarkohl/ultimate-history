@@ -1,4 +1,14 @@
 {
   "guid": "y;jK+?iVwE",
-  "name": "Tratados de Locarno"
+  "name": "Tratados de Locarno",
+  "summary": "acuerdos en los que Alemania aceptó sus fronteras occidentales con Francia y Bélgica y volvió a la comunidad de las potencias europeas",
+  "picture_alt": "Fotografía de Gustav Stresemann, Austen Chamberlain y Aristide Briand ante una mesa pequeña",
+  "notes": "Negociados en Locarno, Suiza, en octubre de 1925 y firmados formalmente en Londres el 1 de diciembre de 1925. Alemania no dio garantías sobre sus fronteras orientales. Al ambiente de esperanza que siguió se le llamó el «espíritu de Locarno».",
+  "relations": {
+    "MHpKTjYmKHoldg": "tratado de paz cuyas fronteras occidentales aceptaba ahora Alemania de forma voluntaria",
+    "REEybTFGZ1BfQQ": "ministro de Asuntos Exteriores alemán que propuso y negoció los acuerdos",
+    "ZFkyKmxAaTNLTA": "dictador que violó los acuerdos en 1936 con la entrada de tropas en la Renania desmilitarizada",
+    "dj4yMVl5LTRhaQ": "organización en la que Alemania pudo ingresar en 1926 gracias a los acuerdos",
+    "ejpEalt7MUs7dw": "república que acabó con su aislamiento diplomático gracias a estos acuerdos"
+  }
 }

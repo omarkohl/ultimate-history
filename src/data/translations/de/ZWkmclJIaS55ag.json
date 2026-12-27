@@ -1,4 +1,12 @@
 {
   "guid": "Ei]qWG}/ok",
-  "name": "New Deal"
+  "name": "New Deal",
+  "summary": "Reformen und öffentliche Arbeitsprogramme gegen die Wirtschaftskrise in den Vereinigten Staaten",
+  "picture_alt": "Wandgemälde von Arbeitern beim Bau eines Staudamms",
+  "notes": "Seine Ziele werden oft als „Relief, Recovery, Reform“ (Hilfe, Erholung, Reform) zusammengefasst. Zu den bleibenden Ergebnissen gehören die Sozialversicherung Social Security (1935) und die Einlagensicherung der Banken (FDIC).",
+  "relations": {
+    "REo4OS5ZM0Z1Wg": "Präsident, dessen Fair Deal seine Sozialreformen fortsetzte",
+    "Zk1rI2dmM2RzcQ": "Antwort auf die Massenarbeitslosigkeit und die Bankenzusammenbrüche der Krise",
+    "djVdTkxmWUBtJg": "Präsident, der ihn im Wahlkampf versprach und umsetzte"
+  }
 }

@@ -1,4 +1,9 @@
 {
   "guid": "C#1&)_TkeG",
-  "name": "Toumaï"
+  "name": "Toumaï",
+  "known_for": "Fossil eines frühen Homininen; möglicher gemeinsamer Vorfahr von Mensch und Schimpanse",
+  "notes": "Sahelanthropus tchadensis. Gefunden im Norden des Tschad. Einige Fachleute glauben, dass Toumaï zu einer Primatenart gehörte, die ein gemeinsamer Vorfahr von Mensch und Schimpanse war. Molekulare Befunde deuten darauf hin, dass Toumaï nahe an der Trennung zwischen Gorilla und Schimpanse/Mensch lebte.<br><br>Toumaï bedeutet in der lokalen Sprache Daza „Hoffnung auf Leben“. Es ist nicht bekannt, ob er oder sie aufrecht ging.",
+  "relations": {
+    "eGE1PCVxdXhuNQ": "spätere Homininenart auf der Zeitachse der menschlichen Evolution"
+  }
 }

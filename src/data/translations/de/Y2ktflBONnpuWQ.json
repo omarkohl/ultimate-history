@@ -1,4 +1,17 @@
 {
   "guid": "t/>/7f,PL1",
-  "name": "Zweiter Italienischer Unabhängigkeitskrieg"
+  "name": "Zweiter Italienischer Unabhängigkeitskrieg",
+  "summary": "Krieg Frankreichs und Sardinien-Piemonts gegen Österreich; brachte die Lombardei an Sardinien und trieb die italienische Einigung voran",
+  "picture_alt": "Gemälde Napoleons III. zu Pferd in der Schlacht von Solferino",
+  "notes": "Große Schlachten bei Magenta und Solferino. Frankreich gewann Savoyen und Nizza, Sardinien den größten Teil der Lombardei.",
+  "relations": {
+    "SSRMXVRMfnM8fA": "König von Sardinien-Piemont, der erster König des vereinten Italien wurde",
+    "T1RmRnJVXj93Vg": "Hintergrund der französischen Einmischung in italienische Angelegenheiten",
+    "ZzY2d1FjUzU4ZA": "Garibaldis Expedition, für die der Krieg den Boden bereitet hatte",
+    "a2ozKiEyN1BbTA": "Ministerpräsident von Sardinien, der das Bündnis mit Frankreich einfädelte",
+    "bUZDVH19ay41bQ": "Regime Napoleons III., für den der Krieg ein großes außenpolitisches Unternehmen war",
+    "cC5pTD0jNlJoLw": "kämpfte als Verbündeter Sardiniens gegen Österreich und erhielt dafür Savoyen und Nizza",
+    "dFozZShzT3dJWg": "dieser Krieg war eine wichtige Etappe der Einigung",
+    "eEMzam1zTjhrbA": "Sardiniens Teilnahme gewann Verbündete für die Einigung"
+  }
 }

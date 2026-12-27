@@ -1,4 +1,13 @@
 {
   "guid": "hat]@qu&W}",
-  "name": "Marc Isambard Brunel"
+  "name": "Marc Isambard Brunel",
+  "known_for": "französisch-britischer Ingenieur; baute den Themsetunnel, den ersten Tunnel der Welt unter einem schiffbaren Fluss; erfand den Tunnelschild",
+  "notes": "Der in Frankreich geborene Brunel floh während der Französischen Revolution in die Vereinigten Staaten. 1796 wurde er zum Chefingenieur der Stadt New York ernannt. 1799 zog er nach London, wo er Sophia Kingdom heiratete. Neben dem Bau des Themsetunnels gehörte zu seiner Arbeit als Maschinenbauer der Entwurf von Maschinen zur automatischen Herstellung von Flaschenzugblöcken für die Royal Navy.<br>Brunel bevorzugte den Vornamen Isambard, ist der Geschichte aber meist als Marc bekannt, um Verwechslungen mit seinem berühmteren Sohn zu vermeiden. 1841 schlug ihn die junge Königin Victoria in Erwartung der erfolgreichen Vollendung des Themsetunnels zum Ritter.",
+  "relations": {
+    "Qi8pcmdaNzdvWg": "einziger Sohn und Mitarbeiter, der am Themsetunnel eng mit Marc zusammenarbeitete",
+    "S2UtTE5EOFA5dQ": "Georges Sohn, Freund und Rivale Isambards, der die beiden Ingenieursfamilien verbindet",
+    "SzkuM2JNWEtURw": "Ingenieur derselben Zeit und Vater von Robert, Teil des anderen berühmten Vater-Sohn-Gespanns",
+    "d1hpWSh4dGNWVg": "Umbruch, zu dem Marcs Neuerungen im Tunnelbau beitrugen",
+    "d3U4STx3Q2YkWA": "Marc wurde in Frankreich geboren, floh aber während der Französischen Revolution in die Vereinigten Staaten"
+  }
 }

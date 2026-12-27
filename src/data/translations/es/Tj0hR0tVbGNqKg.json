@@ -1,4 +1,14 @@
 {
   "guid": "Ins[Zdz#OP",
-  "name": "Alejandro III de Rusia"
+  "name": "Alejandro III de Rusia",
+  "known_for": "zar ruso conservador que revirtió las reformas liberales de su padre; reforzó la autocracia y aplicó políticas de rusificación; mantuvo la paz en Europa mediante la alianza franco-rusa",
+  "notes": "Reforzó la autocracia y aplicó políticas nacionalistas; preparó el terreno para las tensiones revolucionarias posteriores.",
+  "relations": {
+    "RyxJZztYQWd7QA": "sultán contra cuyo ejército Alejandro, todavía heredero al trono, mandó el ala izquierda de las fuerzas rusas en la guerra ruso-turca",
+    "SV5RIUQhNzdLSg": "hijo y sucesor cuyo reinado acabaría en revolución",
+    "bn1dbUE-VjxvIQ": "padre cuyo asesinato llevó al poder a Alejandro III y marcó su política reaccionaria",
+    "cDFLRz1mUDlUWQ": "impulsó la industrialización rusa con aranceles protectores e inició el ferrocarril Transiberiano en 1891",
+    "dmlRTnRxPFVYXg": "consejero conservador que guio el gobierno autocrático de Alejandro III",
+    "ejttfj0uYyozaQ": "acontecimiento que traumatizó a Alejandro III y lo llevó a abandonar las políticas reformistas"
+  }
 }

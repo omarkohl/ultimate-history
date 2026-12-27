@@ -1,4 +1,12 @@
 {
   "guid": "q7{vgCj@Z",
-  "name": "William Lamb, 2.º vizconde de Melbourne"
+  "name": "William Lamb, 2.º vizconde de Melbourne",
+  "known_for": "primer ministro británico; mentor político de la joven reina Victoria",
+  "notes": "Melbourne fue primer ministro dos veces y tuvo especial influencia al guiar a la reina Victoria en los primeros años de su reinado. Su estrecha relación de trabajo ayudó a la joven reina a ganar confianza en su papel.",
+  "relations": {
+    "SjwlUS0pU19DLg": "monarca a la que Melbourne sirvió como primer jefe de Gobierno y principal consejero político",
+    "ZjFybTRILHFxbw": "príncipe consorte que fue desplazando la influencia de Melbourne como consejero de Victoria",
+    "ckElXXw-UGJEZw": "estadista británico anterior cuya época marcó la carrera política de Melbourne",
+    "czo3L2NtPH1jcQ": "época iniciada bajo la guía de Melbourne como primer jefe de Gobierno de Victoria"
+  }
 }

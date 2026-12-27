@@ -1,4 +1,16 @@
 {
   "guid": "J+vIdCls}6",
-  "name": "Venezolanischer Unabhängigkeitskrieg"
+  "name": "Venezolanischer Unabhängigkeitskrieg",
+  "summary": "venezolanischer Kampf um die Unabhängigkeit von der spanischen Kolonialherrschaft; durch lange Feldzüge unter Bolívar erreicht, die in der Schlacht von Carabobo und der Gründung Großkolumbiens gipfelten",
+  "picture_alt": "Gemälde von Soldaten mit einer Fahne in der Schlacht von Carabobo",
+  "notes": "Die Erste Republik wurde am 5. Juli 1811 ausgerufen, brach aber nach dem Erdbeben von 1812 zusammen. Bolívars „Campaña Admirable“ von 1813 begründete die Zweite Republik, die ebenfalls unterging. Die Schlacht von Boyacá (7. August 1819) befreite Neugranada. Die Entscheidungsschlacht von Carabobo (24. Juni 1821) sicherte die Unabhängigkeit Venezuelas. Die letzten spanischen Truppen wurden in der Seeschlacht auf dem Maracaibo-See besiegt (24. Juli 1823).",
+  "relations": {
+    "SEtORmNhSFRpOQ": "gründete Großkolumbien während des Unabhängigkeitskampfes",
+    "T1RmRnJVXj93Vg": "Spaniens Verwicklung in die europäischen Konflikte schwächte die Kolonialherrschaft und ermöglichte Unabhängigkeitsbewegungen",
+    "Tz52b2BUXTwrcA": "Unabhängigkeitskämpfer, der im Krieg an der Seite Bolívars kämpfte",
+    "US5GeTVnJlMyWQ": "parallel geführter Krieg des umfassenderen südamerikanischen Unabhängigkeitskampfes",
+    "Zmt-YlJ-S0Mhbg": "Offizier der Patrioten, der zu einem von Bolívars bewährtesten Befehlshabern aufstieg",
+    "by9vVDdqbjJ3Vw": "Befehlshaber und Politiker, der die Unabhängigkeitsbewegung führte und Venezuela befreite",
+    "czo3L2NtPH1jcQ": "spätere Epoche"
+  }
 }

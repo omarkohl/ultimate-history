@@ -1,4 +1,14 @@
 {
   "guid": "LIs1Flq/3V",
-  "name": "Holocaust"
+  "name": "Holocaust",
+  "summary": "Völkermord, bei dem das nationalsozialistische Deutschland und seine Helfer etwa sechs Millionen europäische Juden ermordeten",
+  "picture_alt": "Fotografie ungarischer Juden auf der Rampe von Auschwitz-Birkenau, wo die SS auswählte, wer sofort ermordet wurde",
+  "notes": "Zwei Drittel der Juden Europas wurden ermordet, durch Massenerschießungen und in Vernichtungslagern wie Auschwitz-Birkenau, Treblinka und Sobibor. Die Wannseekonferenz vom 20. Januar 1942 koordinierte die Deportationen. Einige Historiker datieren den Beginn auf 1933. Der hebräische Name ist Schoah („Katastrophe“). Die Nationalsozialisten ermordeten auch Roma, Menschen mit Behinderungen, sowjetische Kriegsgefangene und andere.",
+  "relations": {
+    "QklhUS8uay48MA": "Krieg, in dessen Schatten der Völkermord stattfand",
+    "RWVSKktnanQ4JA": "Überfall, nach dem mobile Mordkommandos mit den Massenerschießungen von Juden begannen",
+    "SXlkRT8_dmlKKg": "Pogrom von 1938, der den Übergang von der Diskriminierung zur offenen Gewalt markierte",
+    "SkxjL3IoKCosYA": "Beginn der nationalsozialistischen Diktatur, die die Juden von den ersten Monaten an aus dem öffentlichen Leben ausschloss",
+    "ZFkyKmxAaTNLTA": "Diktator, dessen Antisemitismus im Zentrum seiner Ideologie stand und der die Vernichtung der Juden öffentlich ankündigte"
+  }
 }

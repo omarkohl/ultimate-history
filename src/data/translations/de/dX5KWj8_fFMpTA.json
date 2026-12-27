@@ -1,4 +1,21 @@
 {
   "guid": "O6X0kj[ALW",
-  "name": "Frühe Neuzeit"
+  "name": "Frühe Neuzeit",
+  "summary": "Zeitalter zwischen Mittelalter und Moderne: europäische Entdeckungsfahrten, Reformation, wissenschaftliche Revolution und Aufklärung",
+  "picture_alt": "Weltkarte von 1507, die erste mit dem Namen Amerika",
+  "relations": {
+    "RSNnLWNXXzVgVA": "König von Frankreich, der zum Vorbild des absoluten Herrschers wurde",
+    "RkNIZSEseCYyZQ": "Astronom, dessen Beobachtungen mit dem Fernrohr die Ansicht stützten, dass sich die Erde um die Sonne bewegt",
+    "ZCRVVjZGLWVUOg": "ging ihr als letzter Abschnitt des Mittelalters voraus",
+    "ZURrSkpXY0RlTA": "kulturelle Bewegung, die bis in ihr erstes Jahrhundert andauerte",
+    "b010ZFZjUUxFYw": "Zeitalter Japans unter den Tokugawa-Shogunen, die den Kontakt mit anderen Ländern streng begrenzten",
+    "bD1AWyMhLW87JA": "religiöser und politischer Krieg, der Mitteleuropa verwüstete",
+    "bz1QajNgWXdPaw": "Verträge, die den Dreißigjährigen Krieg beendeten",
+    "cCNtbzpBe0ZzKg": "Zar, der Russland zu einer Großmacht in Europa machte",
+    "cCRwU3VBW3I1Uw": "Werk, das oft als Höhepunkt der wissenschaftlichen Revolution gilt",
+    "cCplLy1FeTBbeA": "geistige Bewegung in ihrem letzten Abschnitt, die Vernunft über Tradition stellte",
+    "cTg_fHo7dihAeA": "Wissenschaftler, dessen Gesetze der Bewegung und Schwerkraft die wissenschaftliche Revolution vollendeten",
+    "ckQzTCRhLn5nUw": "Krieg zwischen König und Parlament, der zur Hinrichtung Karls I. führte",
+    "diNwPkg2c2B6QQ": "folgte darauf als Zeitalter der Revolutionen und der Industrialisierung"
+  }
 }

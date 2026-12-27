@@ -1,4 +1,14 @@
 {
   "guid": "dc%NR`zRL*",
-  "name": "Untergang des Weströmischen Reiches"
+  "name": "Untergang des Weströmischen Reiches",
+  "summary": "übliches Ende der Antike, als der Heerführer Odoaker den letzten Kaiser in Italien absetzte",
+  "picture_alt": "Illustration: Romulus Augustulus legt vor Odoaker seine Krone nieder",
+  "notes": "Der Kaiser war der Junge Romulus Augustulus. Der Untergang war ein Vorgang von vielen Jahrzehnten, deshalb bevorzugen manche Historiker andere Daten, zum Beispiel 480. Das Oströmische Reich, später Byzantinisches Reich genannt, bestand bis 1453.",
+  "relations": {
+    "RiNqTjk0QTY8cg": "kam 81 Jahre, nachdem sein Tod das Reich endgültig unter seinen beiden Söhnen geteilt hatte",
+    "SUkmJkNld3JmPA": "Gründer der östlichen Hauptstadt, in der das Römische Reich noch fast tausend Jahre fortbestand",
+    "c0VSWGFPZDt-cg": "erster Kaiser, dessen Namen der letzte Kaiser in Italien in der Form „kleiner Augustus“ trug",
+    "cERmVmctIW4sOw": "frühere Krise, von der sich das Reich noch einmal erholt hatte",
+    "dUR4PHhYb2xMWw": "Zeichen der Schwäche, das das Ende des Westreichs ankündigte"
+  }
 }

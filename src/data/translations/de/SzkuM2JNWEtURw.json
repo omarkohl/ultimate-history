@@ -1,4 +1,13 @@
 {
   "guid": "ulEPSF6ncw",
-  "name": "George Stephenson"
+  "name": "George Stephenson",
+  "known_for": "Eisenbahnpionier; baute die ersten praxistauglichen Lokomotiven",
+  "notes": "Wegen seiner bahnbrechenden technischen Leistungen als „Vater der Eisenbahn“ bekannt.",
+  "relations": {
+    "Qi8pcmdaNzdvWg": "Eisenbahningenieur derselben Zeit, dessen ähnliche Leistungen den frühen Schienenverkehr prägten",
+    "S2UtTE5EOFA5dQ": "Sohn und Mitarbeiter, der seine Lokomotiven verbessern und weiterentwickeln half",
+    "bipUcUtFNTpWMA": "Umwälzung des Verkehrs, deren Technik Stephenson mit auf den Weg brachte",
+    "d1hpWSh4dGNWVg": "wirtschaftlicher Umbruch, zu dessen Kennzeichen Stephensons Dampflokomotiven wurden",
+    "dkAybzhqd2QtIw": "Ingenieur derselben Zeit und Vater von Isambard, vom anderen berühmten Vater-Sohn-Gespann"
+  }
 }

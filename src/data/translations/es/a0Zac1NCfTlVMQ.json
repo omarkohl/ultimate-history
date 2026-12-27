@@ -1,4 +1,14 @@
 {
   "guid": "EMpn8HYR~V",
-  "name": "Alfred Russel Wallace"
+  "name": "Alfred Russel Wallace",
+  "known_for": "naturalista; codescubridor de la selección natural",
+  "notes": "Realizó un importante trabajo de campo en el archipiélago malayo; pionero de la biogeografía.",
+  "relations": {
+    "R0orREI5OHUjKw": "científico cuya teoría paralela de la selección natural llevó a una publicación conjunta",
+    "SkNgNmFfMC9SXw": "viaje en el que se basó el trabajo de Darwin sobre la evolución por selección natural, teoría que Wallace concibió de forma independiente",
+    "TGxlaVc3OS9YVQ": "defensor de la evolución que apoyó las ideas de Wallace y Darwin en debates públicos",
+    "YjxmMD1TQFBAcA": "botánico que presentó conjuntamente los textos de Wallace y Darwin a la Linnean Society en 1858",
+    "bUE_OX41Z15gag": "libro de Darwin sobre la selección natural, que Wallace había concebido de forma independiente",
+    "cTFOI1Q0UyFRVg": "influyente geólogo que ayudó a que Darwin conociera el trabajo de Wallace"
+  }
 }

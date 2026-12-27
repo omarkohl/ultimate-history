@@ -1,4 +1,13 @@
 {
   "guid": "M91K=hwE#2",
-  "name": "Wilhelm Liebknecht"
+  "name": "Wilhelm Liebknecht",
+  "known_for": "deutscher Sozialistenführer; Mitgründer der Sozialdemokratischen Partei Deutschlands",
+  "notes": "Wegen seiner politischen Tätigkeit mehrfach inhaftiert; half trotz Bismarcks repressivem Sozialistengesetz, die Grundlagen der deutschen Sozialdemokratie zu schaffen.",
+  "relations": {
+    "Rm5YPXB4MypiLg": "enger Verbündeter, dessen Ideen Liebknecht in Deutschland verbreitete",
+    "YlpnWEh1cCRWdA": "politisches Umfeld, in dem Liebknecht die sozialistische Opposition organisierte",
+    "Z2dOKHR5Kjx0dg": "Organisation, in der Liebknecht mit Marx an der Vereinigung der Arbeiterbewegungen arbeitete",
+    "ZUx1MS5oTEVIZA": "Reichskanzler, dessen Sozialistengesetz sich gegen Liebknechts Partei richtete",
+    "b2s3c2RubyEuMw": "Mitstreiter beim Aufbau der deutschen sozialistischen Bewegung"
+  }
 }

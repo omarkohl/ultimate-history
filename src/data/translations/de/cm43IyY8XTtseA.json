@@ -1,4 +1,9 @@
 {
   "guid": "q8^,%]xG{j",
-  "name": "Holozän"
+  "name": "Holozän",
+  "summary": "gegenwärtige geologische Epoche, die nach der letzten Kaltzeit begann und die gesamte geschriebene Geschichte umfasst",
+  "relations": {
+    "QVlmRV5-RFZyKw": "ging ihm mit wiederholten Kaltzeiten voraus",
+    "RiNUcmQwLipxOw": "Ära, zu der diese Epoche gehört"
+  }
 }

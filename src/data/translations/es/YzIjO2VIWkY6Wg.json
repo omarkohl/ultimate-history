@@ -1,4 +1,14 @@
 {
   "guid": "kb`K&V3-[D",
-  "name": "Batalla de Stalingrado"
+  "name": "Batalla de Stalingrado",
+  "summary": "victoria soviética en la que un ejército alemán entero fue cercado y destruido; punto de inflexión de la Segunda Guerra Mundial",
+  "picture_alt": "Fotografía de soldados soviéticos con un cañón ante edificios en ruinas",
+  "notes": "Los combates en la ciudad (hoy Volgogrado) empezaron a finales del verano de 1942; las fuentes dan distintas fechas de inicio entre julio y septiembre. El contraataque soviético del 19 de noviembre de 1942, la Operación Urano, cercó al 6.º Ejército alemán de Friedrich Paulus. Fue una de las batallas más mortíferas de la historia.",
+  "relations": {
+    "QklhUS8uay48MA": "guerra en la que fue un punto de inflexión en el frente oriental",
+    "RWVSKktnanQ4JA": "invasión del año anterior, que no logró una victoria rápida y llevó así a la ofensiva hacia el Volga y el Cáucaso",
+    "TlEqI3tiSEtEUw": "general que fue uno de los principales planificadores del contraataque soviético",
+    "UUVGald9P2Y0PA": "dictador cuyo nombre llevaba la ciudad, lo que aumentó la importancia de la batalla",
+    "ZFkyKmxAaTNLTA": "dictador que se negó a permitir que el ejército cercado rompiera el cerco o se rindiera"
+  }
 }

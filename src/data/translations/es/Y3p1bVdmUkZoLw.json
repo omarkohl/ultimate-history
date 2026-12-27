@@ -1,4 +1,14 @@
 {
   "guid": "oL`e[P25i}",
-  "name": "Luis XIII"
+  "name": "Luis XIII",
+  "known_for": "rey francés que dejó gran parte del gobierno a su poderoso primer ministro y entró en la guerra de los Treinta Años",
+  "picture_alt": "Pintura de Luis con armadura negra, pelo largo y oscuro, banda blanca y bastón de mando",
+  "notes": "Fue rey a los ocho años; al principio gobernó por él su madre, María de Médici. En 1617 tomó el poder por la fuerza y la alejó de la corte. Francés: [lwi tʁɛz]",
+  "relations": {
+    "RFZqPFp1YjI6Kw": "primer ministro al que apoyó contra todas las intrigas, incluso contra su propia madre",
+    "RSNnLWNXXzVgVA": "hijo que nació tras 23 años de matrimonio y fue rey a los cuatro años",
+    "ZF9aYSgvYlNkYA": "padre cuyo asesinato lo hizo rey siendo niño",
+    "aHRbMExtWmxXSA": "ministro al que nombró tras la muerte de Richelieu y que fue padrino de su hijo",
+    "bD1AWyMhLW87JA": "guerra en la que su país entró abiertamente en 1635 contra los Habsburgo"
+  }
 }

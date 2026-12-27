@@ -1,4 +1,15 @@
 {
   "guid": "gtQc$=HlgD",
-  "name": "Putsch de Múnich"
+  "name": "Putsch de Múnich",
+  "summary": "fallido golpe nazi en Múnich que llevó a Hitler a la cárcel y lo dio a conocer en toda Alemania",
+  "picture_alt": "Fotografía de una multitud en la Marienplatz de Múnich durante el putsch",
+  "notes": "También llamado Putsch de la Cervecería. Terminó cuando la policía disparó contra los manifestantes cerca de la Feldherrnhalle. Hitler fue condenado a cinco años por traición, pero salió en libertad en diciembre de 1924.",
+  "relations": {
+    "REEybTFGZ1BfQQ": "intento de golpe dirigido contra el Gobierno del canciller Stresemann",
+    "SXlkRT8_dmlKKg": "golpe fallido en cuya conmemoración, el 9 de noviembre de 1938, se puso en marcha el pogromo",
+    "UFtiOShGKkQqRQ": "héroe de guerra que marchó junto a Hitler y fue absuelto en el juicio",
+    "ZFkyKmxAaTNLTA": "líder del golpe, que aprovechó su juicio para hacer propaganda",
+    "bVNiIUZza3VIew": "éxito fascista del año anterior, que Hitler intentó imitar",
+    "ejpEalt7MUs7dw": "pretendía derribar el Gobierno de la república en Berlín"
+  }
 }

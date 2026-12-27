@@ -1,4 +1,10 @@
 {
   "guid": "MB7yL5%^@0",
-  "name": "Mesozoico"
+  "name": "Mesozoico",
+  "summary": "era conocida como la edad de los dinosaurios, con los períodos Triásico, Jurásico y Cretácico",
+  "picture_alt": "Pintura de una familia del dinosaurio Europasaurus en un bosque",
+  "relations": {
+    "RiNUcmQwLipxOw": "vino después, cuando los mamíferos y las aves se diversificaron mucho",
+    "dUI7Vl10M0E4UA": "lo precedió y terminó con la mayor extinción masiva conocida"
+  }
 }

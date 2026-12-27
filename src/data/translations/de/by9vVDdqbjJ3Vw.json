@@ -1,4 +1,15 @@
 {
   "guid": "jM`SPJ%;yQ",
-  "name": "Simón Bolívar"
+  "name": "Simón Bolívar",
+  "known_for": "südamerikanischer Revolutionsführer; befreite mehrere Kolonien von der spanischen Herrschaft",
+  "notes": "Bekannt als „El Libertador“; befreite Venezuela, Kolumbien, Ecuador, Peru und Bolivien (das nach ihm benannt ist). Spanisch: [siˈmon boˈliβaɾ]",
+  "relations": {
+    "REh5LS5sfG1KVA": "ebenfalls Befreier, mit dem Bolívar die Befreiung Südamerikas abstimmte",
+    "SEtORmNhSFRpOQ": "verfassunggebende Versammlung, auf der Bolívar seine Vorstellung von Großkolumbien darlegte",
+    "Tz52b2BUXTwrcA": "politischer Verbündeter, der mit Bolívar Großkolumbien gründen half",
+    "US5GeTVnJlMyWQ": "Krieg, in dem Bolívar die Expedition aus dem Norden führte und 1822 nach San Martíns Abreise das Kommando übernahm",
+    "Zmt-YlJ-S0Mhbg": "bewährter General, der für Bolívars Unabhängigkeitsfeldzüge wichtige Siege errang",
+    "byk0cn4lbW5LQg": "schuf die Republik, die ihm 1816 mit Waffen und Zuflucht half",
+    "c3VbUVs9fkVAQw": "langer Kampf, in dem Bolívar die Patrioten gegen die spanische Kolonialherrschaft führte"
+  }
 }

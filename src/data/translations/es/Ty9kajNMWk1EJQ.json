@@ -1,4 +1,11 @@
 {
   "guid": "yD{+*0+9Y0",
-  "name": "Alta Edad Media"
+  "name": "Alta Edad Media",
+  "summary": "primeros siglos tras la caída del Imperio romano de Occidente: poca población, ciudades pequeñas y nuevos reinos en Europa occidental",
+  "picture_alt": "Cubierta de oro con piedras preciosas del Codex Aureus de San Emerano",
+  "relations": {
+    "TUd1Nz45YzRAWA": "considerada a menudo su comienzo",
+    "czJHblMrbH1UPA": "vino después, cuando la población de Europa creció rápidamente",
+    "eUY6b21YMGJ8Ng": "la precedió, como época del mundo griego y romano"
+  }
 }

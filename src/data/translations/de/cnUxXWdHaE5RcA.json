@@ -1,4 +1,11 @@
 {
   "guid": "jjHcj+dz)E",
-  "name": "Stonewall Jackson"
+  "name": "Stonewall Jackson",
+  "known_for": "General der Konföderierten; Robert E. Lees bewährtester Befehlshaber; berühmt für den Shenandoah-Feldzug und seine aggressive Taktik",
+  "notes": "Erhielt den Spitznamen „Stonewall“ (Steinmauer) in der Ersten Schlacht am Bull Run (1861) für die standhafte Verteidigung seiner Brigade. Führte den glänzenden Feldzug im Shenandoah-Tal (1862), der Unionstruppen band. Spielte eine entscheidende Rolle in der Zweiten Schlacht am Bull Run und bei Chancellorsville, wo ihn eigene Männer versehentlich anschossen; acht Tage später starb er. Sein Tod war ein verheerender Schlag für die militärische Führung der Konföderation.",
+  "relations": {
+    "Z3x8ZClrXngtcA": "befehlshabender General, der sich auf Jackson als seinen fähigsten Korpskommandeur verließ",
+    "aEJXYjBjPSlqaQ": "Präsident der Konföderation, dessen militärische Hoffnungen maßgeblich auf Jacksons Siegen beruhten",
+    "dUQpM1ooXWc0": "Konflikt, in dem Jackson zum gefeiertsten General der Konföderation wurde, bevor er durch einen Irrtum umkam"
+  }
 }

@@ -1,4 +1,10 @@
 {
   "guid": "bhz3ljI_2o",
-  "name": "Zinj"
+  "name": "Zinj",
+  "known_for": "Fossil von Paranthropus boisei; kräftig gebauter früher Hominin aus Ostafrika",
+  "notes": "Der Fund hieß ursprünglich Zinjanthropus boisei und wird heute als Paranthropus boisei eingeordnet. Gefunden im Norden Tansanias.",
+  "relations": {
+    "Zn1lLW87fTVgRw": "früherer Hominin aus dem südlichen Afrika",
+    "aEhQNTd6L21jTQ": "gleichzeitig lebende Homininenart mit fortgeschrittenerem Werkzeuggebrauch"
+  }
 }

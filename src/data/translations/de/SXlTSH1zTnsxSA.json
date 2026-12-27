@@ -1,4 +1,15 @@
 {
   "guid": "tAR3@cxB9>",
-  "name": "Great Exhibition (Erste Weltausstellung)"
+  "name": "Great Exhibition (Erste Weltausstellung)",
+  "summary": "erste Weltausstellung mit industriellen und kulturellen Leistungen; fand im Crystal Palace statt und zog 6 Millionen Besucher an",
+  "picture_alt": "Druck des Crystal Palace im Hyde Park mit Besuchern im Vordergrund",
+  "notes": "Brachte einen Überschuss von 186.000 Pfund, mit dem das V&amp;A Museum, das Science Museum und das Natural History Museum gegründet wurden.",
+  "relations": {
+    "SjwlUS0pU19DLg": "eröffnete die Ausstellung und war stark an ihrer Planung beteiligt",
+    "ZjFybTRILHFxbw": "Hauptorganisator und treibende Kraft der Great Exhibition",
+    "cDFLRz1mUDlUWQ": "leitete zu weiterem technischem Fortschritt über",
+    "czo3L2NtPH1jcQ": "die Great Exhibition war das prägende Kulturereignis der Epoche",
+    "d1hpWSh4dGNWVg": "stellte die Errungenschaften der Industrialisierung zur Schau",
+    "dGc4LFMyREpRKw": "Schriftsteller, der als Journalist über die Ausstellung berichtete"
+  }
 }

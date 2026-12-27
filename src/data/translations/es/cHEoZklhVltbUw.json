@@ -1,4 +1,11 @@
 {
   "guid": "Cp2j_RjC5w",
-  "name": "John Roebuck"
+  "name": "John Roebuck",
+  "known_for": "médico, químico e industrial británico; pionero de la producción de ácido sulfúrico; fundó la siderúrgica Carron; primer patrocinador de la máquina de vapor de Watt",
+  "notes": "Revolucionó la producción de ácido sulfúrico con cámaras de condensación de plomo (1746). Fundó la siderúrgica Carron en 1759, base de la industria siderúrgica escocesa. Elegido miembro de la Royal Society en 1764.",
+  "relations": {
+    "TEh0eWRFKX03bg": "inventor cuya máquina de vapor respaldó Roebuck económicamente desde 1768, a cambio de dos tercios de la invención",
+    "cFdIclNLKlFr": "fabricante que se quedó con la parte de Roebuck en la patente de Watt tras su quiebra en 1772",
+    "d1hpWSh4dGNWVg": "transformación a la que Roebuck contribuyó con innovaciones en la química y la siderurgia y con su apoyo a la máquina de Watt"
+  }
 }

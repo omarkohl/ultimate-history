@@ -1,4 +1,25 @@
 {
   "guid": "QyZqu=B~B|",
-  "name": "Otto von Bismarck"
+  "name": "Otto von Bismarck",
+  "known_for": "unificó Alemania; primer canciller del Imperio alemán",
+  "picture_alt": "Primer plano de Bismarck ya anciano. Tiene poco pelo y lleva bigote.",
+  "notes": "Bismarck empezó como un conservador exaltado, pero se hizo famoso por su pragmática «Realpolitik», con la que a menudo superaba a sus rivales mediante alianzas, sentido de la oportunidad y crisis controladas. Alemán: [ˈɔto fɔn ˈbɪsmaʁk]",
+  "relations": {
+    "RXRkKn1tLy4xJA": "conflicto que aglutinó a los Estados alemanes y llevó a la proclamación del Imperio alemán",
+    "RyxJZztYQWd7QA": "sultán otomano a cuya derrota siguió el Congreso de Berlín, en el que medió Bismarck",
+    "RzJzKXZ3Onw8Tw": "estadista austrohúngaro con el que Bismarck cooperó en el Congreso de Berlín",
+    "TUE2NHQuWHwvWA": "congreso que Bismarck presidió como «intermediario honrado»",
+    "Tk5lYWx2XkNNfA": "reparto colonial que se formalizó en la Conferencia de Berlín, de la que Bismarck fue anfitrión",
+    "YlpnWEh1cCRWdA": "unificación que Bismarck dirigió con maniobras políticas y militares",
+    "akhxYkwkajtqLA": "líder socialista contra cuyo partido iban dirigidas las leyes antisocialistas de Bismarck",
+    "aytUfW9HfTBIPA": "conflicto en el que Bismarck usó alianzas para debilitar a Dinamarca y reforzar a Prusia",
+    "bVNSaHRZXUdHZA": "emperador que destituyó a Bismarck en 1890 y puso fin a su cuidadosa diplomacia de alianzas",
+    "bn1dbUE-VjxvIQ": "zar con quien Bismarck sorteó las cambiantes alianzas de la diplomacia europea",
+    "cC5pTD0jNlJoLw": "emperador francés cuya derrota en la guerra franco-prusiana permitió la unificación alemana",
+    "cDFLRz1mUDlUWQ": "expansión industrial que tuvo lugar en Alemania bajo el gobierno de Bismarck tras la unificación",
+    "dFIxXzRZPnF6cg": "estadista anterior, pionero de los métodos en los que se apoyó la diplomacia de Bismarck",
+    "eDIwfj5rUX1keA": "monarca al que Bismarck sirvió como primer ministro y con el que unificó Alemania",
+    "eixlNCRWRzpGVw": "mariscal de campo prusiano cuyo liderazgo militar complementó la diplomacia de Bismarck",
+    "eko0JXwxS1JONA": "guerra decisiva provocada por Bismarck para excluir a Austria de los asuntos alemanes"
+  }
 }

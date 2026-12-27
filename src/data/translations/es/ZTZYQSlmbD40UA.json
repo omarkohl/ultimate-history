@@ -1,4 +1,16 @@
 {
   "guid": "t;!KvVgU:k",
-  "name": "Voltaire"
+  "name": "Voltaire",
+  "known_for": "escritor francés de la Ilustración que luchó con ingenio contra la Iglesia, la intolerancia y la injusticia",
+  "picture_alt": "Pintura del joven Voltaire con peluca larga y una leve sonrisa",
+  "notes": "Voltaire es el seudónimo de François-Marie Arouet. Su relato más conocido es Cándido (1759). La famosa frase «No estoy de acuerdo con lo que dices, pero defenderé hasta la muerte tu derecho a decirlo» no es suya; la escribió su biógrafa Evelyn Beatrice Hall en 1906. Francés: [vɔltɛːʁ]",
+  "relations": {
+    "Ri87UXFQLklxXw": "rey que lo admiraba, le escribió durante décadas y lo invitó a Potsdam, donde se pelearon",
+    "SEFRL11QX2kwJA": "emperatriz con la que intercambió cartas y a la que elogió como soberana ilustrada",
+    "Y1ZQR10-REhMRA": "filósofo de cuyo elogio de la naturaleza se burló; los dos acabaron siendo adversarios acérrimos",
+    "Zll2azJqNmdIMg": "filósofo de cuyo optimismo se burló en Cándido tras el terremoto de Lisboa",
+    "bDpFNjBfNGgodQ": "filósofo al que elogió en sus Cartas filosóficas sobre los ingleses",
+    "cCplLy1FeTBbeA": "movimiento cuyo escritor más famoso fue",
+    "cTg_fHo7dihAeA": "físico cuyas ideas dio a conocer en Francia; estaba en Londres cuando Newton fue enterrado en 1727"
+  }
 }

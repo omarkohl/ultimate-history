@@ -1,4 +1,13 @@
 {
   "guid": "mWn3#DbiO^",
-  "name": "Marie-Antoinette"
+  "name": "Marie-Antoinette",
+  "known_for": "Königin von Frankreich, während der Französischen Revolution hingerichtet; wurde zum Symbol königlicher Verschwendung",
+  "notes": "Als österreichische Erzherzogin geboren, wurde sie zum Symbol königlicher Verschwendung. Das berühmte Zitat „Dann sollen sie doch Kuchen essen“ stammt nicht von ihr. Sie wurde wegen Hochverrats angeklagt und am 16. Oktober 1793, neun Monate nach ihrem Mann, guillotiniert.",
+  "relations": {
+    "Nz10JjBxXS9GTA": "Revolutionär, der sie während des Terrors verfolgte",
+    "QCEmKGJ1KU0pQA": "Zeit, in der das Revolutionstribunal sie verurteilte und hinrichten ließ",
+    "S2hzN1IpLzxOJA": "Mutter, die ihre Heirat arrangierte, um das Bündnis mit Frankreich zu besiegeln",
+    "d3U4STx3Q2YkWA": "Revolution, die die Monarchie stürzte und im Oktober 1793 zu ihrer Hinrichtung führte",
+    "dzZ1cX1xJWV3UQ": "Ehemann, den sie 1770 heiratete, um das Bündnis zwischen Österreich und Frankreich zu stärken"
+  }
 }

@@ -1,4 +1,12 @@
 {
   "guid": "kN}#hng14;",
-  "name": "Schlacht an der Milvischen Brücke"
+  "name": "Schlacht an der Milvischen Brücke",
+  "summary": "Schlacht am Tiber, in der Konstantin seinen Rivalen Maxentius besiegte und Rom gewann",
+  "picture_alt": "Fresko der Schlacht mit Konstantin auf einem weißen Pferd",
+  "notes": "Christlichen Autoren zufolge sah er vor der Schlacht ein Zeichen Christi und die Worte „In diesem Zeichen wirst du siegen“. Maxentius ertrank im Fluss.",
+  "relations": {
+    "SUkmJkNld3JmPA": "Feldherr, der die Herrschaft über die westliche Reichshälfte gewann",
+    "YDBxM1FoQGpN": "Vereinbarung wenige Monate später, die den Christen rechtlichen Schutz gab",
+    "ZCloTVlpaTI9eQ": "früherer Kaiser, dessen System der vier Herrscher in einen Krieg zwischen den Söhnen seiner Partner zerfallen war"
+  }
 }

@@ -1,4 +1,17 @@
 {
   "guid": "KNv1$m1/qQ",
-  "name": "Carlos I de Inglaterra"
+  "name": "Carlos I de Inglaterra",
+  "known_for": "rey que creía en su derecho divino a gobernar, luchó contra su Parlamento y fue decapitado",
+  "picture_alt": "Pintura de cuerpo entero de Carlos con pelo largo, barba puntiaguda y un largo manto real",
+  "notes": "De 1629 a 1640 gobernó sin Parlamento. En 1642 entró en la Cámara de los Comunes con soldados para detener a cinco miembros, pero habían escapado. Fue un gran coleccionista de arte y tuvo a su servicio al pintor Anton van Dyck. Las fechas son del calendario juliano.",
+  "relations": {
+    "Rn1CKm8pOXN4JQ": "hijo menor, que perdió el trono en 1688 por un conflicto similar con el Parlamento",
+    "Z0VfRkhqJUouQg": "mayor de los hijos supervivientes, que recuperó el trono once años después de su muerte",
+    "ZF9aYSgvYlNkYA": "padre de su esposa Enriqueta María; ella era católica, lo que hizo que la gente desconfiara del rey",
+    "bXZmTHNnUmItSg": "adversario que ganó la guerra contra él y firmó su sentencia de muerte",
+    "cVZpbTZbTFowbA": "muerte pública que aceptó con serena dignidad",
+    "cVpVYjhjJng8eA": "viaje anterior al que siguieron miles de puritanos durante su reinado",
+    "ckQzTCRhLn5nUw": "guerra que empezó cuando alzó su estandarte en Nottingham, y que perdió",
+    "ent1PTM_VkpCWA": "padre que le enseñó que los reyes solo responden ante Dios"
+  }
 }

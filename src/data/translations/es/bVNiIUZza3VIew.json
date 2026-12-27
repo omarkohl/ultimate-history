@@ -1,4 +1,12 @@
 {
   "guid": "b@i4A^=(lN",
-  "name": "Marcha sobre Roma"
+  "name": "Marcha sobre Roma",
+  "summary": "manifestación masiva de camisas negras fascistas tras la que el rey italiano nombró primer ministro a Mussolini",
+  "picture_alt": "Fotografía de Mussolini y otros dirigentes fascistas con camisas negras",
+  "notes": "El primer ministro Luigi Facta quería declarar el estado de sitio, pero el rey Víctor Manuel III se negó a firmarlo. Mussolini fue nombrado el 30 de octubre de 1922.",
+  "relations": {
+    "QnFLYUg4fSlwRg": "guerra cuyos costes y decepcionantes ganancias crearon en Italia el malestar que aprovecharon los fascistas",
+    "Tj54c1kxPSF3QA": "líder fascista que llegó al poder gracias a la marcha, pero que viajó a Roma en tren",
+    "UXk2XjprSEg4Pg": "intento de golpe en Múnich un año después, que tomó la marcha como modelo"
+  }
 }

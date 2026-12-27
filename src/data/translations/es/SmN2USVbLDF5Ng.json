@@ -1,4 +1,15 @@
 {
   "guid": "lHbionDj70",
-  "name": "Dwight D. Eisenhower"
+  "name": "Dwight D. Eisenhower",
+  "known_for": "comandante supremo aliado en Europa occidental en la Segunda Guerra Mundial y presidente de EE. UU. de 1953 a 1961",
+  "picture_alt": "Fotografía en color de Eisenhower, mayor y calvo, con traje gris y corbata azul",
+  "notes": "Su apodo era Ike. En su discurso de despedida de 1961 advirtió de la influencia del «complejo militar-industrial».",
+  "relations": {
+    "QklhUS8uay48MA": "guerra en la que mandó las fuerzas aliadas en el norte de África, Italia y Europa occidental",
+    "REo4OS5ZM0Z1Wg": "predecesor en la presidencia, con el que su relación se enfrió",
+    "TlEqI3tiSEtEUw": "homólogo soviético en la Alemania ocupada, a quien respetaba y visitó en Moscú en 1945",
+    "Ty9NVFhXR2VBUg": "operación que mandó y para cuyo posible fracaso ya había escrito una nota en la que asumía la culpa",
+    "aVZycX1FKjdbeA": "general en cuyo equipo trabajó en la década de 1920",
+    "djVdTkxmWUBtJg": "presidente que lo eligió como comandante supremo para la invasión de Francia"
+  }
 }

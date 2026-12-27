@@ -1,4 +1,13 @@
 {
   "guid": "D)XSQGF+Y$",
-  "name": "Ejecución de Carlos I"
+  "name": "Ejecución de Carlos I",
+  "summary": "el Parlamento juzgó y decapitó en público al rey inglés, abolió la monarquía y creó la Commonwealth",
+  "picture_alt": "Grabado de la ejecución en un cadalso ante la Banqueting House de Londres, con una gran multitud",
+  "notes": "Tuvo lugar ante la Banqueting House de Whitehall el 30 de enero de 1649. La Commonwealth se declaró en mayo. La monarquía fue restaurada en 1660.",
+  "relations": {
+    "Q2MsKF5dfE1KQw": "fin de la época sin rey que había empezado con la ejecución",
+    "aEBPTXg8RnN5Rw": "rey que fue ejecutado por traición a su propio pueblo",
+    "bXZmTHNnUmItSg": "firmó la sentencia de muerte del rey y luego dominó la nueva Commonwealth",
+    "ckQzTCRhLn5nUw": "siguió a la derrota de Carlos I en la guerra civil inglesa"
+  }
 }

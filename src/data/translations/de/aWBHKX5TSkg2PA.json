@@ -1,4 +1,14 @@
 {
   "guid": "bn*0qgTU]-",
-  "name": "William H. Seward"
+  "name": "William H. Seward",
+  "known_for": "amerikanischer Staatsmann; Außenminister unter Lincoln und Johnson; handelte den Kauf Alaskas aus; verhinderte ausländisches Eingreifen in den Bürgerkrieg",
+  "notes": "Lincolns engster und einflussreichster Berater. Ziel des Mordkomplotts von 1865; in der Nacht, in der Lincoln getötet wurde, von Lewis Powell schwer verletzt. Handelte 1867 mit Russland den Kauf Alaskas für 7,2 Millionen Dollar aus, damals als „Seward’s Folly“ (Sewards Torheit) verspottet, später aber als seine größte Leistung angesehen.",
+  "relations": {
+    "S3I9QVBfZGp1UA": "Präsident, der Seward zum Außenminister ernannte; im Bürgerkrieg entstand zwischen beiden eine außergewöhnliche Partnerschaft",
+    "Yk1BdWJNXjVvbQ": "ebenfalls Gegner der Sklaverei, mit dem Seward gegen sie zusammenarbeitete",
+    "YlpbUVVQOyohTg": "Präsident, unter dem Seward Außenminister blieb und den er im Amtsenthebungsverfahren unterstützte",
+    "aThxW2BUJHlNOw": "Zusatzartikel, den Seward als Außenminister am 18. Dezember 1865 verkündete",
+    "dUQpM1ooXWc0": "Konflikt, in dem Seward die Außenpolitik leitete und verhinderte, dass Großbritannien und Frankreich die Konföderation anerkannten",
+    "eSVNNlIqYnVvYw": "General, mit dem Seward nach dem Krieg an der Reconstruction-Politik arbeitete"
+  }
 }

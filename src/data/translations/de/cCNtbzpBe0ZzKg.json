@@ -1,4 +1,13 @@
 {
   "guid": "IZHPh*8@;w",
-  "name": "Peter der Große"
+  "name": "Peter der Große",
+  "known_for": "Zar, der Russland nach westeuropäischem Vorbild modernisierte und an der Ostsee eine neue Hauptstadt gründete",
+  "picture_alt": "Gemälde Peters in Rüstung mit blauer Schärpe, kleinem Schnurrbart und einem Kommandostab in der Hand",
+  "notes": "Er war etwa 2 Meter groß. Er führte eine Bartsteuer ein und nahm 1721 den Kaisertitel an. Sein eigener Sohn Alexei wurde wegen Hochverrats zum Tode verurteilt und starb im Gefängnis. St. Petersburg wurde 1703 gegründet. Daten nach dem julianischen Kalender: geboren am 30. Mai 1672, gestorben am 28. Januar 1725.",
+  "relations": {
+    "SEFRL11QX2kwJA": "spätere Kaiserin, die sich als Vollenderin seines Werks sah und ihm das Denkmal des Ehernen Reiters widmete",
+    "ZCpnck04TW9OSQ": "Krieg, mit dem er den Zugang zur Ostsee gewann",
+    "Zll2azJqNmdIMg": "Philosoph, den er mehrmals traf und als Berater bezahlte",
+    "aU84RmsuLi1pMg": "König, der ihn auf seiner Reise in den Westen 1697–1698 in den Niederlanden und England empfing"
+  }
 }

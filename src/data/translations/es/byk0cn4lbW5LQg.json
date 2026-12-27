@@ -1,4 +1,14 @@
 {
   "guid": "oT[Y2^7I.C",
-  "name": "Revolución haitiana"
+  "name": "Revolución haitiana",
+  "summary": "triunfante levantamiento de personas esclavizadas que puso fin al dominio francés y creó el primer Estado independiente de América Latina",
+  "picture_alt": "Pintura de un combate entre soldados polacos al servicio de Francia y combatientes haitianos en una colina con palmeras",
+  "notes": "La colonia francesa de Saint-Domingue era la más rica del Caribe, basada en el azúcar, el café y la esclavitud. Jean-Jacques Dessalines declaró la independencia de Haití el 1 de enero de 1804.",
+  "relations": {
+    "RChWKGF2SDoqNA": "líder que hizo del levantamiento un ejército y gobernó la colonia hasta 1802",
+    "aWVXXURjQGh-LQ": "levantamiento anterior de esclavos, que fracasó; el de Haití se considera el primero que fundó un Estado",
+    "by9vVDdqbjJ3Vw": "líder sudamericano que recibió armas y refugio de Haití en 1816 y prometió liberar a los esclavos",
+    "d3U4STx3Q2YkWA": "revolución cuya promesa de igualdad alentó el levantamiento y cuya Convención abolió la esclavitud en 1794",
+    "enAhWWYkb2xRaQ": "gobernante que envió un ejército en 1802 para recuperar el control y volvió a permitir la esclavitud en las colonias"
+  }
 }

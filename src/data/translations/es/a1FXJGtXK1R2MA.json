@@ -1,4 +1,13 @@
 {
   "guid": "hO}HbKWcNn",
-  "name": "Guerra de Independencia turca"
+  "name": "Guerra de Independencia turca",
+  "summary": "guerra en la que el Movimiento Nacional Turco derrotó el reparto aliado de Anatolia, lo que condujo a la República de Turquía",
+  "picture_alt": "Fotografía de Mustafa Kemal pasando revista a una fila de soldados en 1922",
+  "notes": "Las tropas griegas desembarcaron en Esmirna (İzmir) el 15 de mayo de 1919 y Mustafa Kemal en Samsun el 19 de mayo de 1919; ambas fechas se dan como comienzo. Los combates terminaron con el armisticio de Mudanya en octubre de 1922.",
+  "relations": {
+    "QCRVYXlMJmR9eA": "líder del movimiento nacional, que ganó la guerra y fundó la república",
+    "QnFLYUg4fSlwRg": "guerra tras la que los Aliados ocuparon e intentaron repartirse el derrotado Imperio otomano",
+    "RWVkKT4oWzlEQQ": "tratado de paz que puso fin a la guerra y reconoció el resultado",
+    "d2w-OW96XWdCRQ": "primer ministro británico que apoyó la campaña griega en Anatolia; su fracaso contribuyó a la caída de su Gobierno"
+  }
 }

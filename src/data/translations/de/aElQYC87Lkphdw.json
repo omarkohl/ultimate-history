@@ -1,4 +1,14 @@
 {
   "guid": "Ci.K:vp`l!",
-  "name": "Schlacht von Trafalgar"
+  "name": "Schlacht von Trafalgar",
+  "summary": "entscheidender britischer Seesieg über die französisch-spanische Flotte; begründete die britische Seeherrschaft für über ein Jahrhundert, kostete aber Admiral Nelson das Leben",
+  "picture_alt": "Gemälde beschädigter Segelschiffe in der Seeschlacht",
+  "notes": "Geschlagen am 21. Oktober 1805 vor Kap Trafalgar, Spanien. Die britische Flotte mit 27 Schiffen besiegte die französisch-spanische mit 33 Schiffen. Nelsons neuartige Taktik durchbrach die feindliche Linie im rechten Winkel. Ein französischer Scharfschütze tötete Nelson während der Schlacht. Franzosen und Spanier verloren 19–20 Schiffe und 14.000 Mann; die Briten verloren kein Schiff und hatten 1.500 Tote und Verwundete. Beendete Napoleons Invasionspläne und sicherte die britische Seeherrschaft.",
+  "relations": {
+    "T1RmRnJVXj93Vg": "Trafalgar war eine entscheidende Seeschlacht dieser Kriege",
+    "UCFnJl8laSpHJg": "späterer großer Feldzug Napoleons",
+    "UXpmTSRhWW5QeA": "britischer Admiral, der die Flotte der Royal Navy befehligte und in der Schlacht starb",
+    "ZEVRejNlODx-TQ": "Neuordnung nach Napoleon",
+    "enAhWWYkb2xRaQ": "französischer Kaiser, dessen geplante Invasion Großbritanniens von der Seeherrschaft abhing"
+  }
 }

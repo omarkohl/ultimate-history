@@ -1,4 +1,12 @@
 {
   "guid": "v3MrzprRh@",
-  "name": "Schlacht bei Lützen"
+  "name": "Schlacht bei Lützen",
+  "summary": "Schlacht bei Leipzig, die die Schweden gewannen, in der sie aber ihren König verloren",
+  "picture_alt": "Gemälde vom Tod König Gustav Adolfs von Schweden in der Schlacht",
+  "notes": "Der König wurde in Nebel und Rauch von seinen Männern getrennt. Nach dem julianischen Kalender war es der 6. November 1632.",
+  "relations": {
+    "T2ZFaiRyaittOw": "König von Schweden, der fiel, als er einen Reiterangriff anführte",
+    "YioqISE9YGQ5Yw": "kaiserlicher Befehlshaber, der den Schweden das Schlachtfeld überlassen musste",
+    "bD1AWyMhLW87JA": "Krieg, in dem sie der protestantischen Seite den Anführer nahm"
+  }
 }

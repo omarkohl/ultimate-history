@@ -1,4 +1,14 @@
 {
   "guid": "ASI3{dMl>q",
-  "name": "Isaac Newton"
+  "name": "Isaac Newton",
+  "known_for": "englischer Physiker und Mathematiker, der in den Principia (1687) die Bewegungsgesetze und die universelle Gravitation formulierte",
+  "picture_alt": "Porträt Isaac Newtons mit Ende vierzig, mit langem grauem Haar in dunkelbraunem Gewand",
+  "notes": "Geboren am 25. Dezember 1642 nach dem damals in England gebräuchlichen julianischen Kalender, das ist der 4. Januar 1643 im gregorianischen Kalender. Gestorben am 20. März nach dem julianischen Kalender.",
+  "relations": {
+    "RkNIZSEseCYyZQ": "erweiterte Galileis Studien über fallende Körper und Bewegung zu den allgemeinen Gesetzen der Bewegung und der Gravitation",
+    "ZTZYQSlmbD40UA": "Schriftsteller, der Newtons Physik in Frankreich verbreitete und die Geschichte vom fallenden Apfel bekannt machen half",
+    "Zll2azJqNmdIMg": "Rivale, der zuerst veröffentlichte, den er aber des Diebstahls beschuldigte; heute gelten beide als unabhängige Erfinder",
+    "cCRwU3VBW3I1Uw": "war der Verfasser der Principia",
+    "cTtkY0s9cSxLSw": "zeigte, dass Keplers Gesetze der Planetenbewegung aus seinem Gesetz der universellen Gravitation folgen"
+  }
 }

@@ -1,4 +1,15 @@
 {
   "guid": "D6*3F*T%$[",
-  "name": "Indischer Aufstand von 1857"
+  "name": "Indischer Aufstand von 1857",
+  "summary": "großer Aufstand indischer Soldaten und Zivilisten gegen die Herrschaft der Britischen Ostindien-Kompanie; führte zur direkten Herrschaft der britischen Krone über Indien",
+  "picture_alt": "Gemälde der britischen Generäle, die sich nach dem Entsatz von Lucknow treffen",
+  "notes": "Auch Sepoyaufstand genannt. Führte zur Auflösung der Ostindien-Kompanie und zur Errichtung von Britisch-Indien (British Raj) unter der Krone.",
+  "relations": {
+    "SjwlUS0pU19DLg": "wurde nach der Niederschlagung des Aufstands Kaiserin von Indien",
+    "Tk5lYWx2XkNNfA": "Teil der umfassenderen imperialen Expansion des 19. Jahrhunderts",
+    "bWJqSG1PbGwoVA": "letzter Mogulkaiser, von Aufständischen in Delhi nominell wieder an die Macht gebracht",
+    "czo3L2NtPH1jcQ": "fand unter Victorias Herrschaft statt und veränderte die britische Indienpolitik stark",
+    "eEMzam1zTjhrbA": "militärischer Hintergrund Großbritanniens in dieser Zeit, kurz vor dem Aufstand",
+    "eW45TGJPclIpPA": "Königin von Jhansi, die einen der berühmtesten Widerstandskämpfe gegen die Briten anführte"
+  }
 }

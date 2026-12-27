@@ -1,4 +1,12 @@
 {
   "guid": "nsd1W+;hN6",
-  "name": "Spartacusaufstand"
+  "name": "Spartacusaufstand",
+  "summary": "größter Sklavenaufstand der Römischen Republik, der in einer Gladiatorenschule in Capua begann",
+  "picture_alt": "Illustration vom Tod des Spartacus in der Schlacht",
+  "notes": "Marcus Licinius Crassus besiegte die Aufständischen. Er ließ 6.000 Gefangene entlang der Via Appia zwischen Rom und Capua kreuzigen.",
+  "relations": {
+    "RkRXdyNxLVBScA": "Feldherr, der am Ende eine Gruppe Flüchtender abfing und die Ehre beanspruchte, den Krieg beendet zu haben",
+    "UEpFUSMlLEJsVQ": "Anführer des Aufstands",
+    "byk0cn4lbW5LQg": "späterer Aufstand versklavter Menschen, der anders als dieser erfolgreich war"
+  }
 }

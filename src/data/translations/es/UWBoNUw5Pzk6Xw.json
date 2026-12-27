@@ -1,4 +1,12 @@
 {
   "guid": "D,[+h#,ljl",
-  "name": "William Ewart Gladstone"
+  "name": "William Ewart Gladstone",
+  "known_for": "primer ministro liberal británico; ejerció cuatro mandatos; defendió las reformas internas y la autonomía de Irlanda (Home Rule)",
+  "notes": "Conocido como el «Grand Old Man» (gran anciano) de la política británica. Primer ministro en 1868-1874, 1880-1885, 1886 y 1892-1894. Defensor de la autonomía de Irlanda (Home Rule), que dividió a su partido. Abogó por la responsabilidad fiscal, el libre comercio y la reforma política. Su seriedad moral y su talento de orador hicieron de él una figura descollante de la vida pública victoriana.",
+  "relations": {
+    "QnZEOituPjU1ag": "sucesor conservador que se alternó en el poder con Gladstone a finales de la época victoriana",
+    "SjwlUS0pU19DLg": "monarca que llegó a detestar a Gladstone pese a sus largos servicios como primer ministro",
+    "TFA3eGojdTltNQ": "rival conservador cuya filosofía política y personalidad opuestas crearon una de las grandes rivalidades parlamentarias de la historia",
+    "czo3L2NtPH1jcQ": "época en la que Gladstone dominó la política liberal y marcó el gobierno británico"
+  }
 }

@@ -1,4 +1,16 @@
 {
   "guid": "l(u5M,R!iS",
-  "name": "Invasión japonesa de Manchuria"
+  "name": "Invasión japonesa de Manchuria",
+  "summary": "conquista japonesa del nordeste de China tras una explosión ferroviaria simulada, seguida del Estado títere de Manchukuo",
+  "picture_alt": "Fotografía de soldados japoneses marchando por la puerta de Qiqihar",
+  "notes": "Oficiales japoneses provocaron ellos mismos la explosión cerca de Mukden (hoy Shenyang) y culparon a China; es el incidente de Mukden. Puyi, el último emperador de China, fue el gobernante nominal de Manchukuo.",
+  "relations": {
+    "QjdXQF4-RypsMw": "guerra abierta entre Japón y China que siguió en 1937 a esta conquista",
+    "V3ZLOHNEKkVrTw": "guerra anterior que había dado a Japón su punto de apoyo y el ferrocarril en el sur de Manchuria",
+    "Z21daUE9OCkzag": "puso fin al reinado de Puyi, a quien Japón usó en 1932 como gobernante nominal de Manchukuo",
+    "ZUt3RFQwdyh1Lg": "emperador en cuyo nombre actuó el ejército, aunque había iniciado la invasión sin órdenes de Tokio",
+    "Zk1rI2dmM2RzcQ": "crisis que golpeó las exportaciones de Japón y reforzó a los partidarios de la expansión",
+    "akM5JE1tfEBoSg": "líder del Gobierno chino, que apeló a la Sociedad de Naciones en vez de luchar",
+    "dj4yMVl5LTRhaQ": "organización que condenó la invasión, pero no pudo detenerla"
+  }
 }

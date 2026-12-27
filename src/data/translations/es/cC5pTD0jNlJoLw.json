@@ -1,4 +1,21 @@
 {
   "guid": "m|%RM8A<}k",
-  "name": "Napoleón III"
+  "name": "Napoleón III",
+  "known_for": "emperador de los franceses; modernizó Francia y participó en grandes conflictos europeos",
+  "picture_alt": "Napoleón III, con poco más de cincuenta años, posando para un retrato en su Gran Gabinete.",
+  "notes": "Nació como Charles-Louis Napoléon Bonaparte. Fue elegido presidente en 1848; como la Constitución no le permitía la reelección, en 1851 tomó el poder por la fuerza y más tarde se proclamó emperador de los franceses. Fue el primer presidente, el segundo emperador y el último monarca de Francia. Realizó grandes obras públicas en París; su gobierno terminó tras la derrota ante Prusia.",
+  "relations": {
+    "QzZgZ201dz88Lw": "poeta y político al que Luis Napoleón derrotó en las elecciones presidenciales de 1848",
+    "RXRkKn1tLy4xJA": "conflicto desastroso que llevó a la captura de Napoleón III y a la caída del Segundo Imperio francés",
+    "SDRRWkQmMFY-eA": "república que eligió presidente a Luis Napoleón antes de que se proclamara emperador",
+    "SSRMXVRMfnM8fA": "monarca de Cerdeña (después de Italia) cuyas ambiciones de unificación apoyó Napoleón III al principio",
+    "Y2ktflBONnpuWQ": "campaña en la que Napoleón III ayudó a Cerdeña contra Austria, lo que hizo avanzar la unificación italiana",
+    "ZUx1MS5oTEVIZA": "estadista prusiano cuya diplomacia y cuyas guerras llevaron finalmente a la caída de Napoleón III",
+    "a2ozKiEyN1BbTA": "estadista sardo que consiguió la alianza de Napoleón III para derrotar a Austria",
+    "bUZDVH19ay41bQ": "régimen que Napoleón III gobernó como emperador",
+    "cnhmL1NeaiNJUg": "escritor que se opuso al régimen autoritario de Napoleón III y partió a un largo exilio",
+    "dFozZShzT3dJWg": "unificación que Napoleón III apoyó y luego frenó mediante la diplomacia y la guerra",
+    "eDIwfj5rUX1keA": "rey prusiano que fue proclamado emperador alemán tras la derrota de Napoleón III",
+    "eEMzam1zTjhrbA": "conflicto en el que Napoleón III quiso reafirmar la influencia francesa en Europa"
+  }
 }

@@ -1,4 +1,21 @@
 {
   "guid": "L8OkUF<4f&",
-  "name": "Abraham Lincoln"
+  "name": "Abraham Lincoln",
+  "known_for": "US-Präsident während des Bürgerkriegs; schaffte die Sklaverei ab",
+  "picture_alt": "Porträt des bärtigen Abraham Lincoln, Kopf und Schultern",
+  "notes": "Führte die Union durch den Bürgerkrieg und erließ die Emanzipationsproklamation.",
+  "relations": {
+    "SGo-K0JsWGQyeQ": "Unionsgeneral, auf dessen militärische Erfolge Lincoln angewiesen war, um den Bürgerkrieg zu gewinnen",
+    "TlhaNihDQV4hRQ": "Präsident, dessen Gettysburg Address Suns Drei Prinzipien des Volkes beeinflusste",
+    "Yk1BdWJNXjVvbQ": "Abolitionist, der Lincoln drängte, die Sklavenbefreiung zum Kriegsziel zu machen und schwarze Soldaten in der Unionsarmee zuzulassen",
+    "YlpbUVVQOyohTg": "Vizepräsident, der Lincoln nach dessen Ermordung nachfolgte",
+    "aDZAckVfTj95Tg": "politischer Rivale, dessen Debatten mit Lincoln die landesweite Diskussion über die Sklaverei prägten",
+    "aEJXYjBjPSlqaQ": "Präsident der Konföderation, gegen die Lincolns Unionsregierung kämpfte",
+    "aThxW2BUJHlNOw": "Abschaffung der Sklaverei in der Verfassung, für die sich Lincoln in seinen letzten Monaten einsetzte",
+    "aWBHKX5TSkg2PA": "Außenminister und enger politischer Partner während Lincolns gesamter Präsidentschaft",
+    "b206aXQmPUc-VQ": "Dokument, dessen Gleichheitsversprechen er als Argument gegen die Sklaverei nutzte",
+    "bFBRLTNtbDQkNw": "wegweisende Kriegsmaßnahme, mit der Lincoln das Ende der Sklaverei zum Kriegsziel machte",
+    "dUQpM1ooXWc0": "zentraler Konflikt der Präsidentschaft Lincolns und Kampf um den Erhalt der Union",
+    "eSVNNlIqYnVvYw": "General, dem Lincoln ein hohes Kommando gab und dessen Siege von 1864 zu seiner Wiederwahl beitrugen"
+  }
 }

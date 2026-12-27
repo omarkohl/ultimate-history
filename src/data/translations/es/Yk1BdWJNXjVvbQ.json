@@ -1,4 +1,13 @@
 {
   "guid": "KJ%VdX}Wq:",
-  "name": "Frederick Douglass"
+  "name": "Frederick Douglass",
+  "known_for": "abolicionista, escritor y orador estadounidense; escapó de la esclavitud y llegó a ser una voz destacada de la abolición y los derechos civiles",
+  "notes": "Nació como Frederick Augustus Washington Bailey. Nacido esclavo, escapó en 1838. Publicó la influyente autobiografía <i>Narrative of the Life of Frederick Douglass</i> (1845). Fundó el periódico abolicionista <i>The North Star</i>. Orador poderoso, cuyos discursos impulsaron el movimiento contra la esclavitud. Tras la guerra civil siguió defendiendo los derechos civiles y el sufragio femenino hasta su muerte.",
+  "relations": {
+    "S3I9QVBfZGp1UA": "presidente al que Douglass presionó para que hiciera de la emancipación un objetivo de la guerra y admitiera soldados negros en el ejército de la Unión",
+    "aThxW2BUJHlNOw": "abolición constitucional de la esclavitud que culminó la obra de la vida de Douglass",
+    "aWBHKX5TSkg2PA": "secretario de Estado y también abolicionista, con quien Douglass colaboró contra la esclavitud",
+    "bFBRLTNtbDQkNw": "decreto por el que Douglass había abogado mucho tiempo y que celebró como un paso crucial hacia la libertad",
+    "dUQpM1ooXWc0": "conflicto durante el que Douglass reclutó soldados negros y abogó por la emancipación"
+  }
 }

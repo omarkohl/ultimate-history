@@ -1,4 +1,17 @@
 {
   "guid": "qc1^+In2b|",
-  "name": "Russlandfeldzug Napoleons"
+  "name": "Russlandfeldzug Napoleons",
+  "summary": "Napoleons gescheiterter Feldzug nach Russland mit gewaltigen Verlusten",
+  "picture_alt": "Zeichnung marschierender Soldaten der Grande Armée mit einem Offizier zu Pferd",
+  "notes": "Der verheerende Rückzug schwächte die militärische Macht Frankreichs schwer.",
+  "relations": {
+    "RWVSKktnanQ4JA": "früherer Einmarsch, mit dem der deutsche Überfall von 1941 oft verglichen wird",
+    "T1RmRnJVXj93Vg": "einer der entscheidenden Wendepunkte der Kriege",
+    "TmEhO216Z1d8Lg": "verteidigte das Russische Reich gegen Napoleons Einmarsch",
+    "ZCpnck04TW9OSQ": "früherer Einmarsch in Russland durch Karl XII. von Schweden, der ebenfalls in einer Katastrophe endete",
+    "ZEVRejNlODx-TQ": "das Scheitern des Feldzugs führte schließlich zu den Friedensverhandlungen",
+    "ZTB3enw7dVcqQw": "russischer Befehlshaber, dessen Strategie des Rückzugs und der verbrannten Erde Napoleons Heer vernichtete",
+    "aSM_KklGXSM9eQ": "fiel mit anderen verlustreichen Feldzügen zusammen, die Frankreich schwächten",
+    "enAhWWYkb2xRaQ": "begann den verhängnisvollen Einmarsch, der seine Grande Armée vernichtete"
+  }
 }

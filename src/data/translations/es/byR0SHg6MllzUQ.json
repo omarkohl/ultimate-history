@@ -1,4 +1,16 @@
 {
   "guid": "tD7+OU,C|h",
-  "name": "Guerra de Independencia de los Estados Unidos"
+  "name": "Guerra de Independencia de los Estados Unidos",
+  "summary": "guerra en la que trece colonias británicas de Norteamérica obtuvieron su independencia",
+  "picture_alt": "Pintura de la rendición británica en Yorktown, con oficiales a caballo entre dos filas de soldados",
+  "notes": "Empezó con las batallas de Lexington y Concord. La derrota británica en Yorktown en octubre de 1781 fue decisiva, y el Tratado de París puso fin a la guerra. Francia, España y la República neerlandesa también lucharon contra Gran Bretaña.",
+  "relations": {
+    "Y0lMUCpVRioxXw": "voluntario francés que mandó tropas estadounidenses en Yorktown",
+    "b0UyI1A0Q2VaSg": "comandante del Ejército Continental durante toda la guerra",
+    "b206aXQmPUc-VQ": "documento con el que las colonias convirtieron su lucha por derechos en una lucha por la independencia",
+    "cVRjVGZheV0hMQ": "guerra anterior cuyas deudas llevaron a Gran Bretaña a imponer impuestos a sus colonias",
+    "cVpVYjhjJng8eA": "uno de los primeros pasos hacia las colonias inglesas que más tarde se independizaron",
+    "d3U4STx3Q2YkWA": "revolución de la que la guerra fue ejemplo y causa, porque arruinó las finanzas del Estado francés",
+    "dzZ1cX1xJWV3UQ": "rey francés que apoyó a los estadounidenses con dinero, barcos y tropas"
+  }
 }

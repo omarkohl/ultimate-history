@@ -1,4 +1,18 @@
 {
   "guid": "pHwk:Hl_xD",
-  "name": "Wettlauf um Afrika"
+  "name": "Wettlauf um Afrika",
+  "summary": "rasche Kolonisierung und Aufteilung Afrikas durch europäische Mächte",
+  "picture_alt": "Karikatur von Cecil Rhodes als Riese, der von Kairo bis Kapstadt über Afrika steht",
+  "notes": "Angetrieben vom Bedarf der Industrie, vom Nationalismus und vom Wettstreit der Kolonialmächte.",
+  "relations": {
+    "QnZEOituPjU1ag": "Premierminister, der in diesem Wettlauf britische Gebietsinteressen verfolgte",
+    "R1MseUExN1lxYQ": "Aufteilung, die Äthiopien überstand; Italien eroberte es erst 1936",
+    "SjwlUS0pU19DLg": "Symbol der britischen imperialen Expansion nach Afrika",
+    "ZUx1MS5oTEVIZA": "war Gastgeber der Berliner Konferenz, die die koloniale Aufteilung förmlich regelte",
+    "bipUcUtFNTpWMA": "die Eisenbahntechnik ermöglichte ein tieferes Vordringen und die Kontrolle von Gebieten",
+    "cDFLRz1mUDlUWQ": "die Industriemächte suchten in Afrika Rohstoffe und Märkte",
+    "czo3L2NtPH1jcQ": "Epoche, zu deren Kennzeichen die britische imperiale Expansion gehörte",
+    "eDIwfj5rUX1keA": "deutscher Kaiser in der Anfangszeit des deutschen Kolonialerwerbs",
+    "eEMzam1zTjhrbA": "aus früheren Rivalitäten der Mächte wurde ein Wettstreit in Übersee"
+  }
 }

@@ -1,4 +1,21 @@
 {
   "guid": "G48mV6@,;}",
-  "name": "Unificación de Italia (Risorgimento)"
+  "name": "Unificación de Italia (Risorgimento)",
+  "summary": "serie de esfuerzos políticos y militares para unificar la península italiana",
+  "picture_alt": "Pintura de ciudadanos armados durante los Cinco Días de Milán en 1848",
+  "notes": "Se completó cuando Roma pasó a ser la capital. Italiano: Risorgimento [risordʒiˈmento] significa «resurgimiento» o «renacimiento».",
+  "relations": {
+    "RHR5WnE1VTlScQ": "los levantamientos italianos de 1848 fueron etapas clave del Risorgimento",
+    "S3d4PUFMYDliJA": "compositor cuyas óperas pusieron la banda sonora del movimiento y formaron el sentir popular",
+    "SSRMXVRMfnM8fA": "monarca que llevó la unificación a su culminación",
+    "SjwlUS0pU19DLg": "monarca británica cuyo Gobierno apoyó a menudo las aspiraciones nacionales italianas",
+    "Y2ktflBONnpuWQ": "guerra que fue una etapa clave del proceso de unificación",
+    "YlpnWEh1cCRWdA": "ambos procesos reflejaron los movimientos nacionalistas del siglo XIX",
+    "ZzY2d1FjUzU4ZA": "campaña militar decisiva que hizo posible la unificación",
+    "a2ozKiEyN1BbTA": "primer ministro de Cerdeña que dirigió la unificación mediante la diplomacia y una alianza con Francia",
+    "bkVsLUJPeDRLOA": "destacado nacionalista italiano cuyas ideas inspiraron el Risorgimento",
+    "cC5pTD0jNlJoLw": "apoyó y luego frenó los esfuerzos de unificación italiana mediante la diplomacia y la guerra",
+    "dTIrMCxYLnhaXQ": "comandante cuyos voluntarios conquistaron Sicilia y el sur de Italia para el nuevo reino",
+    "eEMzam1zTjhrbA": "la participación del Piamonte-Cerdeña ganó aliados útiles para la unificación"
+  }
 }

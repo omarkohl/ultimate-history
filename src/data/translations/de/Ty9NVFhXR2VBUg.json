@@ -1,4 +1,15 @@
 {
   "guid": "p5/$0_ThHZ",
-  "name": "Landung in der Normandie"
+  "name": "Landung in der Normandie",
+  "summary": "Landung der Alliierten in Nordfrankreich, D-Day genannt, mit der die Westfront gegen Deutschland eröffnet wurde",
+  "picture_alt": "Fotografie aus einem Landungsboot: Soldaten waten zum Omaha Beach",
+  "notes": "Die größte Landung von See aus in der Geschichte. Amerikanische, britische und kanadische Truppen landeten an fünf Stränden mit den Decknamen Utah, Omaha, Gold, Juno und Sword. Die Landung selbst hieß Operation Neptune und war Teil der Operation Overlord.",
+  "relations": {
+    "Q098LzBpLihQeg": "Niederlage vier Jahre zuvor, deren Ergebnis die Landung rückgängig zu machen begann",
+    "QklhUS8uay48MA": "Krieg, in dem sie die zweite Front in Europa eröffnete",
+    "SmN2USVbLDF5Ng": "Oberbefehlshaber, der trotz unsicheren Wetters den Befehl zur Landung gab",
+    "UExfSj4kVWBfdQ": "Führer des Freien Frankreich, der erst kurz vor der Landung informiert wurde",
+    "UUVGald9P2Y0PA": "Verbündeter, der seit 1941 eine zweite Front im Westen gefordert hatte",
+    "a25fbE4ubV1-Sg": "Premierminister, der schwere Verluste befürchtete, den Plan aber unterstützte"
+  }
 }

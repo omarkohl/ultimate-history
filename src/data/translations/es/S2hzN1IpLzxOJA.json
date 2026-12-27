@@ -1,4 +1,15 @@
 {
   "guid": "QhtaB~F2rr",
-  "name": "María Teresa"
+  "name": "María Teresa",
+  "known_for": "única mujer que gobernó los territorios de los Habsburgo por derecho propio; reformadora del ejército, los impuestos y las escuelas",
+  "picture_alt": "Pintura de María Teresa con vestido de encaje y manto rojo de armiño, junto a sus coronas",
+  "notes": "Tuvo 16 hijos. Su padre había pedido a las potencias europeas que aceptaran a una hija como heredera (la Pragmática Sanción), pero varias la atacaron en 1740. En 1774 introdujo la escolarización obligatoria. Fue emperatriz solo por su marido, Francisco I.",
+  "relations": {
+    "JUcodyleJn5PNw": "niño prodigio que tocó para ella en Schönbrunn en 1762",
+    "RHVmY3hdIXwlOw": "guerra cuyo candidato austriaco, el futuro Carlos VI, era su padre",
+    "Ri87UXFQLklxXw": "enemigo de toda la vida que le arrebató la rica provincia de Silesia",
+    "SEFRL11QX2kwJA": "emperatriz con la que participó, contra su propia conciencia, en el primer reparto de Polonia",
+    "T2wrK2MhdXY_Og": "hija menor, a la que casó con el heredero francés y advirtió por carta sobre su modo de vida",
+    "cVRjVGZheV0hMQ": "guerra en la que intentó en vano recuperar Silesia"
+  }
 }

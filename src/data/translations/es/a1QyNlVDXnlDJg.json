@@ -1,4 +1,12 @@
 {
   "guid": "gsyqQM_IrU",
-  "name": "Batalla del Somme"
+  "name": "Batalla del Somme",
+  "summary": "gigantesca ofensiva anglo-francesa; el primer día fue el más sangriento de la historia militar británica; introdujo los tanques en la guerra",
+  "picture_alt": "Fotografía de soldados británicos en una trinchera alemana capturada en julio de 1916",
+  "notes": "Librada del 1 de julio al 18 de noviembre de 1916 a orillas del río Somme, en Francia. El bombardeo inicial de la artillería no destruyó las defensas ni las alambradas alemanas. El primer día (1 de julio de 1916) hubo casi 57 500 bajas británicas, entre ellas unos 19 240 muertos, el día más sangriento de la historia militar británica. Al final de la batalla las bajas británicas eran unas 420 000, las francesas unas 200 000 y las alemanas entre 450 000 y 600 000. Los avances fueron mínimos: unos 10 kilómetros en el punto más profundo. Los tanques se usaron por primera vez en la guerra el 15 de septiembre de 1916. La batalla ejemplifica la matanza industrial de la Primera Guerra Mundial y sigue siendo sinónimo de carnicería inútil. La reputación del comandante Douglas Haig nunca se recuperó ante la opinión pública, aunque los historiadores siguen debatiendo si las bajas eran evitables.",
+  "relations": {
+    "QnFLYUg4fSlwRg": "guerra de cuya matanza industrial es ejemplo esta gigantesca ofensiva anglo-francesa, con más de un millón de bajas por mínimos avances territoriales",
+    "YThIM1Zte2J0ZA": "comandante de las fuerzas británicas en la ofensiva, que costó 420 000 bajas británicas",
+    "b0xUZFElJEEqKw": "lanzada en parte para aliviar la presión alemana sobre Verdún; las dos batallas coincidieron en 1916 y agotaron los recursos de ambos bandos"
+  }
 }

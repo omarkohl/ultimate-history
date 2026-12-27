@@ -1,4 +1,12 @@
 {
   "guid": "QH6+!5#)UO",
-  "name": "Tokugawa Ieyasu"
+  "name": "Tokugawa Ieyasu",
+  "known_for": "fundador de la última dinastía de sogunes, que gobernó Japón desde Edo hasta 1868",
+  "picture_alt": "Pintura en rollo de Ieyasu sentado con traje negro de corte bajo una cortina con el emblema de su familia",
+  "notes": "El emperador lo nombró sogún en 1603. Su gobierno en la pequeña ciudad-castillo de Edo la convirtió en la futura Tokio. Junto con Oda Nobunaga y Toyotomi Hideyoshi se le cuenta entre los tres unificadores de Japón. En 1614 prohibió el cristianismo.",
+  "relations": {
+    "RSFoR3hvd0lJRw": "victoria que lo convirtió en el hombre más poderoso de Japón",
+    "bWJkdF0qbE5YeQ": "fin del gobierno de su familia tras 265 años",
+    "dTtxZ0E0Ql5qOQ": "emperador que recuperó el poder que él y sus sucesores habían ejercido en nombre del emperador"
+  }
 }

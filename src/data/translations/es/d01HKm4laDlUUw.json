@@ -1,4 +1,15 @@
 {
   "guid": "j,6d~>p?5K",
-  "name": "Nicolás I de Rusia"
+  "name": "Nicolás I de Rusia",
+  "known_for": "zar de Rusia; gobernante autocrático conocido por la represión y el militarismo; su reinado terminó con la derrota en la guerra de Crimea",
+  "notes": "Encarnó el gobierno autocrático con el lema «Ortodoxia, autocracia y nacionalidad». Reprimió sin piedad la disidencia y los movimientos revolucionarios en Rusia y en el extranjero. Modernizó el ejército, pero no resolvió los problemas económicos y sociales de fondo de Rusia. Nicolás murió durante la guerra de Crimea, en el Palacio de Invierno de San Petersburgo. Fechas del calendario juliano: nacido el 25 de junio de 1796, muerto el 18 de febrero de 1855.",
+  "relations": {
+    "RHR5WnE1VTlScQ": "ola de levantamientos que Nicolás ayudó a sofocar en Europa, lo que le valió el título de «gendarme de Europa»",
+    "TmEhO216Z1d8Lg": "hermano cuya muerte en 1825 llevó a una sucesión confusa y a la revuelta decembrista al comienzo del reinado de Nicolás",
+    "ZEVRejNlODx-TQ": "acuerdo diplomático que Nicolás heredó y trabajó por preservar durante todo su reinado",
+    "bn1dbUE-VjxvIQ": "hijo y sucesor que revirtió muchas de las políticas conservadoras de Nicolás",
+    "dFIxXzRZPnF6cg": "canciller austriaco con quien Nicolás cooperó para reprimir los movimientos liberales",
+    "dy9YNmIpYzZGaA": "revolución que Nicolás ayudó a Austria a derrotar con unos 200 000 soldados",
+    "eEMzam1zTjhrbA": "conflicto desastroso que reveló las debilidades militares y económicas de Rusia; Nicolás murió antes de que acabara"
+  }
 }

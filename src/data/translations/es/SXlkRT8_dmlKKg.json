@@ -1,4 +1,13 @@
 {
   "guid": "fb45{=)7yR",
-  "name": "Noche de los Cristales Rotos"
+  "name": "Noche de los Cristales Rotos",
+  "summary": "pogromo nazi contra los judíos en Alemania y Austria, con sinagogas quemadas y tiendas destruidas",
+  "picture_alt": "Fotografía de la sinagoga destruida de la Fasanenstrasse de Berlín",
+  "notes": "El nombre («Kristallnacht», noche de cristal) alude a los cristales rotos de los escaparates; en Alemania es hoy habitual el término Novemberpogrome. El pretexto fue el asesinato de un diplomático alemán en París por Herschel Grynszpan. Unos 30 000 hombres judíos fueron enviados a campos de concentración. Alemán: [kʁɪsˈtalnaχt]",
+  "relations": {
+    "RShgSmdBWTgqRQ": "anexión tras la que también se persiguió a los judíos de Austria; el pogromo fue muy violento en Viena",
+    "SClySGE5fSVNZQ": "precedió al asesinato sistemático que comenzó en 1941",
+    "UXk2XjprSEg4Pg": "intento de golpe cuyo aniversario celebraban los dirigentes nazis en Múnich cuando empezó el pogromo",
+    "ZFkyKmxAaTNLTA": "dictador que aprobó la acción contra los judíos"
+  }
 }

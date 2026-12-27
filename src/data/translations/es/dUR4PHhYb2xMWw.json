@@ -1,4 +1,12 @@
 {
   "guid": "ndo77I5kwt",
-  "name": "Saqueo de Roma por los visigodos"
+  "name": "Saqueo de Roma por los visigodos",
+  "summary": "tres días de pillaje bajo el rey Alarico, la primera toma de la ciudad por un enemigo extranjero en unos 800 años",
+  "picture_alt": "Pintura de visigodos derribando la estatua de un emperador",
+  "notes": "La capital del Imperio de Occidente ya se había trasladado a Rávena. Jerónimo escribió que la ciudad que había tomado el mundo entero había sido tomada. Los galos habían tomado Roma hacia 390 a. C.",
+  "relations": {
+    "RiNqTjk0QTY8cg": "emperador que había aceptado como aliados dentro del Imperio a los godos que lo llevaron a cabo",
+    "TUd1Nz45YzRAWA": "fin del Imperio de Occidente 66 años después",
+    "ektoeD0zZFhjXQ": "padre de la Iglesia a quien llevó a escribir La ciudad de Dios, defensa del cristianismo contra la acusación de haber debilitado Roma"
+  }
 }

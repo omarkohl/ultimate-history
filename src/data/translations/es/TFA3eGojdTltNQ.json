@@ -1,4 +1,14 @@
 {
   "guid": "C~d7RZ?HM{",
-  "name": "Benjamin Disraeli"
+  "name": "Benjamin Disraeli",
+  "known_for": "primer ministro británico; amplió el Imperio británico y reforzó la monarquía",
+  "picture_alt": "Disraeli en su vejez, con traje cruzado, pajarita y sombrero",
+  "notes": "Novelista convertido en estadista; hizo a Victoria emperatriz de la India y volvió del Congreso de Berlín proclamando la «paz con honor».",
+  "relations": {
+    "QnZEOituPjU1ag": "colega conservador que sucedió a Disraeli como líder del partido",
+    "SjwlUS0pU19DLg": "monarca con la que Disraeli cultivó una estrecha relación personal y política",
+    "TUE2NHQuWHwvWA": "cumbre diplomática en la que Disraeli consiguió condiciones favorables para Gran Bretaña y la integridad otomana",
+    "UWBoNUw5Pzk6Xw": "eterno rival liberal, a cuya política se opuso Disraeli durante toda su carrera",
+    "czo3L2NtPH1jcQ": "época de la reina con la que Disraeli tuvo una relación excepcionalmente estrecha y a la que hizo emperatriz de la India"
+  }
 }

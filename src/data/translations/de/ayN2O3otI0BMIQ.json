@@ -1,4 +1,11 @@
 {
   "guid": "d<gR-e@|z9",
-  "name": "Kind von Taung"
+  "name": "Kind von Taung",
+  "known_for": "erster entdeckter Australopithecus africanus; früher Beleg für den Ursprung des Menschen in Afrika",
+  "notes": "Australopithecus africanus. Lieferte den ersten Hinweis, dass Darwin mit dem Ursprung des Menschen in Afrika recht gehabt haben könnte.",
+  "relations": {
+    "R0orREI5OHUjKw": "Naturforscher, dessen Theorie dieses Fossil stützte",
+    "Zn1lLW87fTVgRw": "später gefundenes Exemplar derselben Art (Australopithecus africanus)",
+    "eGE1PCVxdXhuNQ": "frühere Australopithecus-Art"
+  }
 }

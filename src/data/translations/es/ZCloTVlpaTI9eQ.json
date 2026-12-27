@@ -1,4 +1,15 @@
 {
   "guid": "wS]8<8V<^%",
-  "name": "Diocleciano"
+  "name": "Diocleciano",
+  "known_for": "emperador romano que estabilizó el Imperio, repartió su gobierno entre cuatro hombres y ordenó la última gran persecución de los cristianos",
+  "picture_alt": "Cabeza de mármol de Diocleciano con barba corta y una gran corona vegetal",
+  "notes": "Procedía de una familia humilde de Dalmacia. En 305 fue el primer emperador que dejó el poder por voluntad propia. El centro de la ciudad de Split, en Croacia, creció dentro de los muros de su palacio de retiro. Los años de su nacimiento y muerte no son seguros.",
+  "relations": {
+    "RH1DWG8yZS5Naw": "fundador de la religión que intentó suprimir",
+    "SUkmJkNld3JmPA": "hijo de uno de sus cogobernantes, que destruyó su sistema de cuatro gobernantes y fue emperador único",
+    "YDBxM1FoQGpN": "acuerdo que puso fin a la política de persecución que él había iniciado en 303",
+    "ZkFfPlU3LUUwMw": "batalla entre Constantino y Majencio, ambos hijos de sus antiguos cogobernantes",
+    "c0VSWGFPZDt-cg": "primer emperador, cuya ficción de una república restaurada sustituyó por una monarquía abierta",
+    "cERmVmctIW4sOw": "período de caos al que puso fin con un nuevo sistema de gobierno"
+  }
 }

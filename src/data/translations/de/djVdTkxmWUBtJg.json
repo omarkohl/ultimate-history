@@ -1,4 +1,21 @@
 {
   "guid": "utkBW6drRH",
-  "name": "Franklin D. Roosevelt"
+  "name": "Franklin D. Roosevelt",
+  "known_for": "US-Präsident während der Weltwirtschaftskrise und des Zweiten Weltkriegs; der einzige, der viermal gewählt wurde",
+  "picture_alt": "Farbfotografie des älteren Roosevelt in dunklem Anzug mit Krawatte",
+  "notes": "Seit einer Krankheit 1921, die meist als Kinderlähmung beschrieben wird, waren seine Beine gelähmt. Entfernter Cousin von Präsident Theodore Roosevelt. In Rundfunkansprachen, den „Kamingesprächen“ (fireside chats), wandte er sich an die Bevölkerung. Der 22. Zusatzartikel (1951) begrenzte später die Zahl der Wahlen zum Präsidenten auf zwei.",
+  "relations": {
+    "QklhUS8uay48MA": "Krieg, in dem er die Vereinigten Staaten bis zu seinem Tod wenige Wochen vor dem Sieg in Europa führte",
+    "REo4OS5ZM0Z1Wg": "Vizepräsident, dem er fast nichts über die Kriegspläne und die Atombombe erzählte",
+    "SmN2USVbLDF5Ng": "General, den er im Dezember 1943 zum Befehlshaber der Invasion Frankreichs bestimmte",
+    "TU5nN3l1Zm9jZQ": "letztes Treffen mit seinen Verbündeten, bei dem er bereits schwer krank war",
+    "TitYWWRXeytdQg": "Präsident, unter dem er stellvertretender Marineminister war",
+    "UExfSj4kVWBfdQ": "französischer Führer, den er für undemokratisch hielt und von Entscheidungen der Alliierten fernhielt",
+    "ZW80eyVtb3wtTA": "Waffe, deren Entwicklung er genehmigt hatte",
+    "ZWkmclJIaS55ag": "Programm, mit dem er die Rolle der Bundesregierung in der Wirtschaft ausweitete",
+    "Zk1rI2dmM2RzcQ": "Krise, die ihn ins Präsidentenamt brachte und seine ersten beiden Amtszeiten prägte",
+    "a25fbE4ubV1-Sg": "britischer Verbündeter, mit dem er den Krieg lenkte und die Atlantik-Charta verfasste",
+    "azlIM2ZVJENPOw": "Angriff, der die amerikanische Neutralität beendete und ihn zum Kriegspräsidenten machte",
+    "b0UyI1A0Q2VaSg": "erster Präsident, mit dessen Brauch von nur zwei Amtszeiten Roosevelt 1940 brach"
+  }
 }

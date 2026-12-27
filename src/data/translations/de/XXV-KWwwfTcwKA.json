@@ -1,4 +1,12 @@
 {
   "guid": "Fa)-K7]&E4",
-  "name": "Grigori Rasputin"
+  "name": "Grigori Rasputin",
+  "known_for": "sibirischer Mystiker, dessen Einfluss auf Zarin Alexandra Russland empörte und die Monarchie schwächte",
+  "notes": "Sibirischer Bauer und selbst ernannter heiliger Mann, der Zugang zur Zarenfamilie erhielt, weil er das Leiden des bluterkranken Thronfolgers Alexei offenbar lindern konnte. Sein Einfluss auf Alexandra wurde enorm, vor allem im Ersten Weltkrieg, als Nikolaus an der Front war. Dass Rasputin unfähige Minister ins Amt brachte und ein skandalöses Privatleben führte (Trunksucht, Frauengeschichten), wurde zum öffentlichen Schauspiel, das der Monarchie die Legitimität nahm. Sein Einfluss galt als Beweis, dass das Regime verdorben und irrational war. Eine Gruppe von Adligen ermordete ihn im Dezember 1916. Die berühmte Geschichte, er habe Gift und Schüsse überlebt und sei dann ertrunken, wird durch die Obduktion nicht gestützt; sie stellte Tod durch einen Kopfschuss fest. Sein Tod kam zu spät, um die Monarchie zu retten. Russisch: [ɡrʲɪˈɡorʲɪj jɪˈfʲiməvʲɪtɕ rɐˈsputʲɪn] Daten nach dem julianischen Kalender: geboren am 9. Januar 1869, gestorben am 17. Dezember 1916.",
+  "relations": {
+    "NzBnWWZsPGtdWA": "gewann enormen Einfluss auf die Zarin, weil er das Leiden ihres bluterkranken Sohnes Alexei lindern konnte",
+    "QnFLYUg4fSlwRg": "sein Einfluss war im Krieg am größten, als Nikolaus an der Front war; er ließ Minister ernennen, die verhängnisvoll für die Kriegführung waren",
+    "SV5RIUQhNzdLSg": "sein Einfluss auf Alexandra und seine Einmischung in die Besetzung von Regierungsämtern schwächten Nikolaus’ Autorität und empörten die russische Gesellschaft",
+    "cXE0JDNWKHlEVA": "sein skandalöser Einfluss auf die Zarenfamilie trug dazu bei, dass die Monarchie ihre Legitimität verlor; nur Monate vor der Revolution ermordet"
+  }
 }

@@ -1,4 +1,12 @@
 {
   "guid": "igSQ&1vJ}[",
-  "name": "Veröffentlichung von Newtons Principia"
+  "name": "Veröffentlichung von Newtons Principia",
+  "summary": "Werk mit den Bewegungsgesetzen und dem Gesetz der universellen Gravitation, Grundlage der klassischen Mechanik",
+  "picture_alt": "Titelseite der ersten Ausgabe von 1687",
+  "notes": "Erschienen am 5. Juli 1687. Edmond Halley drängte Newton, es zu schreiben, und bezahlte den Druck.",
+  "relations": {
+    "cCplLy1FeTBbeA": "Bewegung, deren Beginn oft auf diese Veröffentlichung datiert wird",
+    "cTg_fHo7dihAeA": "veröffentlichte dieses Werk 1687",
+    "cTtkY0s9cSxLSw": "Astronom, dessen Gesetze der Planetenbewegung das Werk mit der universellen Gravitation erklärte"
+  }
 }

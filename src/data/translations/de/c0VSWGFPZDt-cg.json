@@ -1,4 +1,24 @@
 {
   "guid": "bcicc_@t]i",
-  "name": "Augustus"
+  "name": "Augustus",
+  "known_for": "erster römischer Kaiser, der die Bürgerkriege beendete und etwa 40 Jahre herrschte, während er behauptete, die Republik wiederherzustellen",
+  "picture_alt": "Marmorstatue des Augustus in Rüstung mit erhobenem rechtem Arm",
+  "notes": "Geboren als Gaius Octavius und für die Zeit vor 27 v. Chr. meist Octavian genannt; damals verlieh ihm der Senat den Namen Augustus („der Erhabene“). Der Monat August ist nach ihm benannt.",
+  "relations": {
+    "MSQwOTJyKThBMg": "Friedenszeit, die mit seiner Herrschaft begann",
+    "RH1DWG8yZS5Naw": "Begründer des Christentums, der unter seiner Herrschaft geboren wurde",
+    "TUd1Nz45YzRAWA": "Ende der von ihm begründeten Kaiserherrschaft im Westen nach fünf Jahrhunderten",
+    "TV5aZWl7P3Bkfg": "Partner an der Macht und Schwager, der sein letzter Rivale wurde",
+    "TXszaWB3IVZ0aw": "Königin, der er offiziell den Krieg erklärte und deren Land er zur römischen Provinz machte",
+    "ZCloTVlpaTI9eQ": "späterer Kaiser, der die von ihm begründete Herrschaftsform durch eine offenere Monarchie ersetzte",
+    "ZFVacDlMTyRhaA": "Stiefsohn und Nachfolger, der sein System fortführte",
+    "ZTdKI3oxOT5xZg": "Großonkel, dessen testamentarische Adoption ihm Namen, Geld und die Treue der Soldaten einbrachte",
+    "ZTg2PUhhSHE_eA": "Sieg, nach dem er keinen Rivalen mehr hatte",
+    "bSFeeD1OeDFNSA": "Mord an seinem Adoptivvater, der ihn mit 18 Jahren in die Politik brachte",
+    "bWoxPUd5TXgyYA": "Niederlage, die seinen Plan beendete, das Reich bis zur Elbe auszudehnen",
+    "bkxQMWVSfmtlPQ": "Enkel seiner Frau Livia, den er vor der Öffentlichkeit verbarg",
+    "c0wsd3NEe05EYw": "Ururenkel, mit dem seine Dynastie endete",
+    "d0J0QV1bOmE1Vg": "Redner, der ihn als jungen Mann unterstützte und den er dann töten ließ",
+    "emB4cFdOQ3QwVQ": "späterer Kaiser, der das Reich entgegen seinem Rat auf die größte Ausdehnung brachte"
+  }
 }

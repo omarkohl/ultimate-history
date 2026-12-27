@@ -1,4 +1,12 @@
 {
   "guid": "Adj}[!aW0R",
-  "name": "Eduard VII."
+  "name": "Eduard VII.",
+  "known_for": "König des Vereinigten Königreichs, der die Entente cordiale mit Frankreich förderte",
+  "notes": "Geboren am 9. November 1841 als Albert Edward, ältester Sohn Königin Victorias und Prinz Alberts. Wartete 59 Jahre auf den Thron. Bekannt für Charme, Genussfreude und geselliges Geschick. Wurde 1901 nach dem Tod seiner Mutter als Eduard VII. König. Bei einem triumphalen Besuch in Paris gewann er 1903 die anfangs feindselige Menge mit persönlichem Charme, ein entscheidender Schritt zur Entente cordiale. Die Einzelheiten handelten Lord Lansdowne und Théophile Delcassé aus, doch Eduards Einfluss und unermüdlicher Einsatz waren wesentlich. Die am 8. April 1904 unterzeichnete Entente cordiale legte die Kolonialstreitigkeiten mit Frankreich bei und schuf die Grundlage für das Bündnis der Alliierten im Ersten Weltkrieg. Pflegte auch gute Beziehungen zu Russland und trug so zur Triple Entente (1907) bei. Unter ihm wandelte sich die britische Außenpolitik deutlich von der Isolation zu Bündnissen auf dem Kontinent. Gestorben am 6. Mai 1910.",
+  "relations": {
+    "KSZzc2gwKTBeNg": "Entlassung durch Wilhelm II., als Eduard noch Prinz von Wales war; unter Eduards Herrschaft entstanden später die Bündnisse, die Bismarck hatte verhindern wollen",
+    "KkRhK31oPX5NSQ": "Abkommen, für dessen günstige diplomatische Stimmung Eduard mit Staatsbesuchen in Paris sorgte",
+    "NUNZOXBsJHJ5dQ": "unter seiner Herrschaft unterzeichnetes Abkommen, das seine Bemühungen vollendete, Großbritannien an Frankreich und Russland anzunähern",
+    "bVNSaHRZXUdHZA": "Neffe (Eduard war der Bruder von Wilhelms Mutter); Eduards Diplomatie für die Entente cordiale und die Triple Entente wirkte dem deutschen Einfluss entgegen"
+  }
 }

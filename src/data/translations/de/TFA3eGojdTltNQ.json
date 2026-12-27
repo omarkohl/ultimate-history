@@ -1,4 +1,14 @@
 {
   "guid": "Dy9Xcp@!9i",
-  "name": "Benjamin Disraeli"
+  "name": "Benjamin Disraeli",
+  "known_for": "britischer Premierminister; vergrößerte das britische Empire und stärkte die Monarchie",
+  "picture_alt": "Disraeli im Alter in zweireihigem Anzug mit Fliege und Hut",
+  "notes": "Romanautor, der Staatsmann wurde; machte Victoria zur Kaiserin von Indien und kehrte vom Berliner Kongress mit den Worten „Frieden mit Ehre“ zurück.",
+  "relations": {
+    "QnZEOituPjU1ag": "konservativer Kollege, der Disraeli als Parteiführer nachfolgte",
+    "SjwlUS0pU19DLg": "Monarchin, zu der Disraeli ein enges persönliches und politisches Verhältnis pflegte",
+    "TUE2NHQuWHwvWA": "Gipfeltreffen, auf dem Disraeli günstige Bedingungen für Großbritannien und den Bestand des Osmanischen Reiches sicherte",
+    "UWBoNUw5Pzk6Xw": "langjähriger liberaler Rivale, dessen Politik Disraeli während seiner gesamten Laufbahn bekämpfte",
+    "czo3L2NtPH1jcQ": "Epoche der Königin, zu der Disraeli ein außergewöhnlich enges Verhältnis hatte und die er zur Kaiserin von Indien machte"
+  }
 }

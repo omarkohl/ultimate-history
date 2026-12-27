@@ -1,4 +1,25 @@
 {
   "guid": "A[q|w9x%:I",
-  "name": "Época victoriana"
+  "name": "Época victoriana",
+  "summary": "período del reinado de la reina Victoria, marcado por el dominio industrial británico, una vasta expansión imperial y grandes cambios sociales y científicos",
+  "picture_alt": "Retrato de la reina Victoria en su trono",
+  "notes": "Gran Bretaña se convirtió en la primera potencia industrial global del mundo. El imperio se expandió hasta gobernar a una cuarta parte de la población mundial.",
+  "relations": {
+    "QnZEOituPjU1ag": "primer ministro que marcó la política exterior británica y la expansión imperial",
+    "SUpGWmI8ZmF7JQ": "una de las mayores filántropas de Inglaterra en la época",
+    "SXlTSH1zTnsxSA": "acontecimiento cultural que definió la época",
+    "SjwlUS0pU19DLg": "reinó 63 años, el reinado más largo de la historia británica hasta entonces",
+    "TFA3eGojdTltNQ": "primer ministro que tuvo una relación excepcionalmente estrecha con Victoria y la hizo emperatriz de la India",
+    "Tk5lYWx2XkNNfA": "la expansión imperial británica fue un rasgo definitorio de la época",
+    "UWBoNUw5Pzk6Xw": "primer ministro que dominó la política liberal durante la época",
+    "ZjFybTRILHFxbw": "consorte de Victoria cuya muerte en 1861 afectó profundamente a la reina y a la época",
+    "bUE_OX41Z15gag": "gran logro científico de la época",
+    "bWJqSG1PbGwoVA": "último emperador mogol, cuyo reinado terminó cuando se consolidó el dominio británico sobre la India",
+    "bjBPeG0vJlldUw": "rebelión durante el reinado de Victoria que llevó a grandes cambios en la política británica en la India",
+    "cDFLRz1mUDlUWQ": "coincidió en gran parte con el final de la época victoriana e impulsó nuevos avances tecnológicos",
+    "cVA7Sy5CJGpyeg": "primer jefe de Gobierno de Victoria, bajo cuya guía empezó la época",
+    "d1hpWSh4dGNWVg": "la época victoriana vio la culminación y la continuación de la industrialización",
+    "dGc4LFMyREpRKw": "novelista que retrató y criticó de forma célebre los problemas sociales de la época",
+    "diNwPkg2c2B6QQ": "época más amplia de revoluciones, industrialización e imperios a la que pertenece"
+  }
 }

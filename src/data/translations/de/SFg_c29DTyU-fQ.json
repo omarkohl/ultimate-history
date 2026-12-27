@@ -1,4 +1,14 @@
 {
   "guid": "GKN!7lO_Y4",
-  "name": "Ägyptische Expedition"
+  "name": "Ägyptische Expedition",
+  "summary": "Napoleons Feldzug nach Ägypten und Syrien; anfangs mit dem Sieg bei den Pyramiden erfolgreich, aber durch die Niederlage zur See bei Abukir und die gescheiterte Belagerung von Akkon untergraben; brachte wissenschaftliche Entdeckungen wie den Stein von Rosette",
+  "picture_alt": "Gemälde der Schlacht bei den Pyramiden",
+  "notes": "Die Expedition verließ Toulon am 19. Mai 1798. Am 12. Juni nahm sie Malta ein. Am 21. Juli wurden die Mamluken in der Schlacht bei den Pyramiden besiegt. Nelson vernichtete die französische Flotte in der Seeschlacht bei Abukir vom 1. bis 3. August 1798 und schnitt das französische Heer ab. Napoleon rückte nach Syrien vor, konnte Akkon aber nach zweimonatiger Belagerung (März–Mai 1799) nicht einnehmen. Am 23. August 1799 verließ er Ägypten und übergab General Kléber das Kommando. Die französischen Truppen kapitulierten schließlich im September 1801 vor den Briten. Die Commission des Sciences et des Arts entdeckte 1799 den Stein von Rosette.",
+  "relations": {
+    "T1RmRnJVXj93Vg": "diese Expedition war ein Vorläufer der Napoleonischen Kriege",
+    "UXpmTSRhWW5QeA": "vernichtete die französische Flotte in der Seeschlacht bei Abukir und schnitt Napoleons Heer in Ägypten ab",
+    "ZEVRejNlODx-TQ": "späteres Ereignis, das sich mit Napoleons Hinterlassenschaft befasste",
+    "d3U4STx3Q2YkWA": "die Expedition fand während der Revolutionszeit statt",
+    "enAhWWYkb2xRaQ": "befehligte die Expedition, um Britisch-Indien zu bedrohen und eine französische Präsenz im Osten aufzubauen"
+  }
 }

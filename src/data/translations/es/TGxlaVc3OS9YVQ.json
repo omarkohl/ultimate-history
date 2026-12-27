@@ -1,4 +1,12 @@
 {
   "guid": "PkTR3YZPt]",
-  "name": "Thomas Henry Huxley"
+  "name": "Thomas Henry Huxley",
+  "known_for": "biólogo y principal defensor de la teoría de Darwin. Apodado el «bulldog de Darwin» por su feroz defensa de la evolución.",
+  "relations": {
+    "R0orREI5OHUjKw": "aliado científico cuya teoría defendió con vigor y popularizó Huxley",
+    "SkNgNmFfMC9SXw": "viaje cuyos resultados científicos dieron lugar a las ideas que defendió Huxley",
+    "YjxmMD1TQFBAcA": "amigo íntimo y colaborador que promovió la ciencia de la evolución junto a Huxley",
+    "a0Zac1NCfTlVMQ": "también evolucionista, cuyo trabajo apoyó Huxley en la comunidad científica",
+    "bUE_OX41Z15gag": "libro del que Huxley se convirtió en el defensor más vehemente"
+  }
 }

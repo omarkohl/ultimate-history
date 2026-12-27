@@ -1,4 +1,10 @@
 {
   "guid": "xOEjh$+=Z$",
-  "name": "Mesozoikum"
+  "name": "Mesozoikum",
+  "summary": "Ära, bekannt als Zeitalter der Dinosaurier, mit Trias, Jura und Kreide",
+  "picture_alt": "Gemälde einer Familie des Dinosauriers Europasaurus in einem Wald",
+  "relations": {
+    "RiNUcmQwLipxOw": "folgte darauf, als Säugetiere und Vögel viel vielfältiger wurden",
+    "dUI7Vl10M0E4UA": "ging ihm voraus und endete mit dem größten bekannten Massenaussterben"
+  }
 }

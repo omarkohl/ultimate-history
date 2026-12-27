@@ -1,4 +1,13 @@
 {
   "guid": "r?-*{lVhuE",
-  "name": "Revolución de Xinhai"
+  "name": "Revolución de Xinhai",
+  "summary": "revolución que acabó con la dinastía Qing y con más de 2000 años de gobierno imperial en China",
+  "picture_alt": "Fotografía de la calle Nanjing de Shanghái con las banderas de la revolución",
+  "notes": "Debe su nombre al año Xinhai del calendario tradicional chino. Empezó con un motín del ejército en Wuchang. El último emperador, Puyi, tenía seis años cuando abdicó. Poco después fue presidente el general Yuan Shikai.",
+  "relations": {
+    "TlhaNihDQV4hRQ": "líder revolucionario que volvió del exilio y fue presidente provisional",
+    "V3ZLOHNEKkVrTw": "guerra en suelo chino que había mostrado la debilidad de los Qing y el éxito de un Estado asiático modernizado",
+    "akM5JE1tfEBoSg": "joven oficial que volvió de Japón para participar",
+    "cn4hNzRhRCxUeQ": "invasión posterior, tras la que Japón hizo del depuesto emperador Puyi el gobernante de un Estado títere"
+  }
 }

@@ -1,4 +1,16 @@
 {
   "guid": "h=tZBVWoMl",
-  "name": "Klemens von Metternich"
+  "name": "Klemens von Metternich",
+  "known_for": "estadista austriaco; artífice del orden europeo posnapoleónico y de la diplomacia conservadora",
+  "notes": "Dominó la diplomacia europea durante décadas; defendió los principios conservadores frente a los movimientos revolucionarios. Alemán: [ˈkleːmɛns fɔn ˈmɛtɐnɪç]",
+  "relations": {
+    "RGg9JWl3PT4qUg": "sistema de cooperación entre grandes potencias que Metternich ayudó a diseñar para mantener la estabilidad y reprimir las revoluciones",
+    "T1RmRnJVXj93Vg": "conflictos en los que Metternich condujo a Austria a la supervivencia y a la victoria final",
+    "TmEhO216Z1d8Lg": "emperador ruso con quien Metternich coordinó la diplomacia de las coaliciones contra Napoleón",
+    "ZEVRejNlODx-TQ": "cumbre diplomática orquestada por Metternich que estableció el equilibrio de poder posnapoleónico",
+    "ZUx1MS5oTEVIZA": "estadista posterior cuya diplomacia se apoyó en métodos de los que Metternich fue pionero",
+    "ckElXXw-UGJEZw": "homólogo británico con quien Metternich dio forma al acuerdo posnapoleónico",
+    "d01HKm4laDlUUw": "zar que cooperó con Metternich para reprimir los movimientos liberales",
+    "enAhWWYkb2xRaQ": "adversario cuya derrota permitió a Metternich remodelar la política europea"
+  }
 }

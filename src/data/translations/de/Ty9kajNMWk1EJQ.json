@@ -1,4 +1,11 @@
 {
   "guid": "t<m.6(n,(2",
-  "name": "Frühmittelalter"
+  "name": "Frühmittelalter",
+  "summary": "erste Jahrhunderte nach dem Untergang des Weströmischen Reiches: wenige Menschen, kleine Städte und neue Königreiche in Westeuropa",
+  "picture_alt": "Goldener Bucheinband mit Edelsteinen des Codex Aureus von St. Emmeram",
+  "relations": {
+    "TUd1Nz45YzRAWA": "gilt oft als sein Beginn",
+    "czJHblMrbH1UPA": "folgte darauf, als die Bevölkerung Europas schnell wuchs",
+    "eUY6b21YMGJ8Ng": "ging ihm als Zeitalter der griechischen und römischen Welt voraus"
+  }
 }

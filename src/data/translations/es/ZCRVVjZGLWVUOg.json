@@ -1,4 +1,11 @@
 {
   "guid": "vPKHJ}4PDB",
-  "name": "Baja Edad Media (siglos XIV y XV)"
+  "name": "Baja Edad Media (siglos XIV y XV)",
+  "summary": "última parte de la Edad Media: el hambre y la peste negra redujeron mucho la población de Europa",
+  "picture_alt": "Miniatura de la batalla de Crécy con arqueros y caballeros",
+  "relations": {
+    "ZURrSkpXY0RlTA": "empezó en Italia durante su último siglo",
+    "czJHblMrbH1UPA": "la precedió, con un rápido crecimiento de la población y las primeras cruzadas",
+    "dX5KWj8_fFMpTA": "vino después, con los viajes de exploración y la Reforma"
+  }
 }

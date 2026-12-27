@@ -1,4 +1,12 @@
 {
   "guid": "K+%IYw&An_",
-  "name": "Edicto de Milán"
+  "name": "Edicto de Milán",
+  "summary": "acuerdo de dos emperadores romanos para permitir el cristianismo y todas las demás religiones",
+  "notes": "También devolvió a los cristianos los bienes confiscados. No hizo del cristianismo la religión del Estado. El otro emperador era Licinio, que gobernaba en Oriente.",
+  "relations": {
+    "SUkmJkNld3JmPA": "emperador de Occidente que hizo el acuerdo",
+    "ZCloTVlpaTI9eQ": "puso fin a la persecución que él había iniciado diez años antes",
+    "ZkFfPlU3LUUwMw": "victoria que hizo posible el acuerdo",
+    "d3NaeUIhRHBtPA": "permitió a los cristianos reunirse abiertamente y discutir sus diferencias"
+  }
 }

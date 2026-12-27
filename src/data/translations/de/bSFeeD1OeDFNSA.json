@@ -1,4 +1,16 @@
 {
   "guid": "ww:7fE,oh&",
-  "name": "Ermordung Julius Caesars"
+  "name": "Ermordung Julius Caesars",
+  "summary": "Mord an einem römischen Diktator durch eine Gruppe von Senatoren, die die Republik retten wollten",
+  "picture_alt": "Gemälde von Senatoren mit Dolchen um Julius Caesar",
+  "notes": "Der Tag waren die Iden des März. Die Anführer waren Marcus Junius Brutus und Gaius Cassius Longinus. Etwa 60 Männer waren beteiligt, und das Opfer erhielt 23 Dolchstiche. Die Sitzung fand in einem Saal am Theater des Pompeius statt.",
+  "relations": {
+    "RkRXdyNxLVBScA": "Rivale, den Caesar besiegt hatte und zu Füßen von dessen Statue der Mord geschah",
+    "TV5aZWl7P3Bkfg": "Mord, nach dem Antonius die öffentliche Meinung gegen die Verschwörer aufbrachte",
+    "ZTdKI3oxOT5xZg": "Diktator, der getötet wurde, weil die Senatoren fürchteten, er wolle König werden",
+    "c0VSWGFPZDt-cg": "Mord, der den jungen Erben Octavian in die Politik brachte",
+    "d0J0QV1bOmE1Vg": "Redner, der den Mord begrüßte und auf eine Rückkehr der Republik hoffte",
+    "dkB0WzNfdn5BRg": "Dramatiker, durch dessen Stück die meisten Menschen das Ereignis kennen",
+    "dkpObjgjZEZZYA": "Krieg, nach dem Caesar keine militärischen Rivalen mehr hatte, was zur Verschwörung führte"
+  }
 }

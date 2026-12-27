@@ -1,4 +1,17 @@
 {
   "guid": "HhJ0lS+jKX",
-  "name": "Erich Ludendorff"
+  "name": "Erich Ludendorff",
+  "known_for": "general alemán que formó pareja con Hindenburg y concibió la ofensiva de primavera de 1918",
+  "notes": "Nació el 9 de abril de 1865 en Kruszewnia, cerca de Posen. Se hizo famoso al tomar la fortaleza belga de Lieja en agosto de 1914. Formó pareja con Hindenburg en el frente oriental, con grandes victorias como Tannenberg. En 1916 pasó a ser intendente general, de hecho el segundo al mando del ejército alemán. El dúo Hindenburg-Ludendorff ejerció un enorme poder político en la segunda mitad de la guerra. Exigió un armisticio el 29 de septiembre de 1918, cuando la derrota era inevitable. Huyó a Suecia tras la derrota de Alemania. Participó en el Putsch de Kapp (1920) y en el Putsch de Múnich de Hitler (1923). Más tarde rompió con Hitler y se acercó a movimientos místicos. Murió el 20 de diciembre de 1937 en Tutzing, Baviera. Alemán: [ˈeːʁɪç ˈluːdn̩dɔʁf]",
+  "relations": {
+    "I316anI9e2JIdA": "concibió, con novedosas tácticas de tropas de asalto, el último intento de Alemania de ganar la guerra antes de que la fuerza estadounidense fuera decisiva",
+    "I3NUckJ6KEpbVw": "compañero inseparable que aportaba prestigio y liderazgo mientras Ludendorff se ocupaba de la estrategia y la táctica",
+    "QnFLYUg4fSlwRg": "como intendente general junto a Hindenburg desde 1916, dirigió de hecho la estrategia militar alemana hasta exigir un armisticio en septiembre de 1918",
+    "UXk2XjprSEg4Pg": "intento de golpe en el que marchó junto a Hitler; el tribunal lo absolvió",
+    "WD05SXdjPFczag": "exigió un armisticio inmediato el 29 de septiembre de 1918, tras fracasar la ofensiva de primavera y cuando los avances aliados amenazaban con el derrumbe alemán",
+    "ZDwyTGl9XV4xSw": "la dirigió junto con Hindenburg como principal táctico y aprovechó las comunicaciones de radio rusas sin cifrar para lograr el cerco",
+    "ZFkyKmxAaTNLTA": "líder nazi con el que intentó un golpe en 1923 y con el que más tarde rompió",
+    "b0xUZFElJEEqKw": "batalla a cuya estrategia de desgaste se opuso Ludendorff, lo que contribuyó a la destitución de Falkenhayn",
+    "ejpEalt7MUs7dw": "república que intentó derribar en el Putsch de Kapp y en el Putsch de Múnich"
+  }
 }

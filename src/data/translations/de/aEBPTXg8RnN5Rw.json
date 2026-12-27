@@ -1,4 +1,17 @@
 {
   "guid": "Kol$iGb+g+",
-  "name": "Karl I. von England"
+  "name": "Karl I. von England",
+  "known_for": "König, der an sein göttliches Recht zu herrschen glaubte, gegen sein Parlament kämpfte und enthauptet wurde",
+  "picture_alt": "Ganzfiguriges Gemälde Karls mit langem Haar, Spitzbart und langem königlichem Gewand",
+  "notes": "Von 1629 bis 1640 regierte er ohne Parlament. 1642 betrat er mit Soldaten das Unterhaus, um fünf Mitglieder zu verhaften, doch sie waren entkommen. Er war ein großer Kunstsammler und beschäftigte den Maler Anthonis van Dyck. Die Daten folgen dem julianischen Kalender.",
+  "relations": {
+    "Rn1CKm8pOXN4JQ": "jüngerer Sohn, der 1688 wegen eines ähnlichen Konflikts mit dem Parlament den Thron verlor",
+    "Z0VfRkhqJUouQg": "ältester überlebender Sohn, der elf Jahre nach seinem Tod den Thron zurückerhielt",
+    "ZF9aYSgvYlNkYA": "Vater seiner Frau Henrietta Maria; sie war Katholikin, was Misstrauen gegen den König weckte",
+    "bXZmTHNnUmItSg": "Gegner, der den Krieg gegen ihn gewann und sein Todesurteil unterschrieb",
+    "cVZpbTZbTFowbA": "öffentlicher Tod, den er mit ruhiger Würde hinnahm",
+    "cVpVYjhjJng8eA": "frühere Überfahrt, der während seiner Herrschaft Tausende Puritaner folgten",
+    "ckQzTCRhLn5nUw": "Krieg, den er begann, als er in Nottingham seine Fahne aufrichtete, und den er verlor",
+    "ent1PTM_VkpCWA": "Vater, der ihn lehrte, dass Könige nur Gott verantwortlich sind"
+  }
 }

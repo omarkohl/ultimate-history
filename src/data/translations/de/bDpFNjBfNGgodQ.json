@@ -1,4 +1,17 @@
 {
   "guid": "Afy;^%).qH",
-  "name": "John Locke"
+  "name": "John Locke",
+  "known_for": "englischer Philosoph der Naturrechte, der Regierung mit Zustimmung der Regierten und der Toleranz, dessen Ideen das liberale politische Denken prägten",
+  "picture_alt": "Porträt des alten John Locke mit langem weißem Haar in braunem Gewand",
+  "notes": "Seine Hauptwerke, Zwei Abhandlungen über die Regierung und Versuch über den menschlichen Verstand, erschienen 1689–1690.",
+  "relations": {
+    "RSxjfSY8Zkh9Og": "früherer Vertragstheoretiker, gegen dessen Idee absoluter Macht er für Grenzen argumentierte",
+    "SVVUTW9iST5ESQ": "Revolution, die Locke 1689 die Rückkehr aus dem Exil ermöglichte; das Vorwort seiner Zwei Abhandlungen über die Regierung verteidigt sie",
+    "ZTZYQSlmbD40UA": "Bewunderer, der Lockes Ideen in Frankreich bekannt machte",
+    "Zll2azJqNmdIMg": "Kritiker, der gegen seine Theorie, dass der Geist als leeres Blatt beginnt, angeborene Ideen verteidigte",
+    "aU84RmsuLi1pMg": "niederländischer Fürst, dessen Besteigung des englischen Throns Locke nach fünf Jahren Exil in der niederländischen Republik die Rückkehr ermöglichte",
+    "b206aXQmPUc-VQ": "Dokument, das seine Idee nutzte, dass ein Volk eine Regierung absetzen darf, die seine Rechte verletzt",
+    "c0w7KFtnPXV-cQ": "Philosoph, dessen Werke Locke mit mehr Interesse las als den klassischen Lehrstoff seines Studiums, obwohl er später angeborene Ideen ablehnte",
+    "cCplLy1FeTBbeA": "Bewegung, zu deren einflussreichsten Denkern Locke gehörte; seine Schriften beeinflussten Voltaire und Rousseau"
+  }
 }

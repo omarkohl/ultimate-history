@@ -1,4 +1,15 @@
 {
   "guid": "sKJe3?*_Wz",
-  "name": "Reichskrise des 3. Jahrhunderts"
+  "name": "Reichskrise des 3. Jahrhunderts",
+  "summary": "ein halbes Jahrhundert, in dem Bürgerkriege, Einfälle, Seuche und Inflation das Römische Reich fast zerstörten",
+  "picture_alt": "Karte des geteilten Römischen Reiches im Jahr 271 mit dem Gallischen Sonderreich im Westen und dem Reich von Palmyra im Osten",
+  "notes": "Mehr als 20 Kaiser wurden in dieser Zeit in Rom anerkannt, und die meisten starben eines gewaltsamen Todes. Einige Jahre lang waren ein Gallisches Sonderreich im Westen und das Reich von Palmyra unter Zenobia im Osten unabhängig. Aurelian vereinte das Reich bis 274 wieder.",
+  "relations": {
+    "MSQwOTJyKThBMg": "frühere Zeit der Stabilität, deren Gegenteil sie war",
+    "OTRxVHFQXl4qfQ": "frühere Seuche, die Bevölkerung und Wirtschaft bereits geschwächt hatte",
+    "TUd1Nz45YzRAWA": "endgültiges Ende im Westen zwei Jahrhunderte nach diesem Beinahe-Zusammenbruch",
+    "ZCloTVlpaTI9eQ": "Kaiser, dessen Reformen sie beendeten",
+    "cjB0Nn5PMHEucA": "Dynastiegründer, der das Heer zur Grundlage der Macht gemacht hatte, was später die Stabilität des Staates zerstörte",
+    "fXE8Z1dTKSZebw": "frühere Kriege, die bereits den Druck auf die Donaugrenze zeigten"
+  }
 }

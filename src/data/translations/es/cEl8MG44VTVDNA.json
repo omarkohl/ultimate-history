@@ -1,4 +1,11 @@
 {
   "guid": "LxF_o%lz~K",
-  "name": "Juan III Sobieski"
+  "name": "Juan III Sobieski",
+  "known_for": "rey polaco que dirigió el socorro de Viena contra el ejército otomano",
+  "picture_alt": "Pintura de Sobieski con armadura de estilo romano, capa roja y bigote",
+  "notes": "Fue elegido rey en 1674. Las cartas a su esposa francesa, Marie Casimire (Marysieńka), son un clásico de la literatura polaca. Polaco: [ˈjan ˈtʂɛtɕi sɔˈbʲɛskʲi]",
+  "relations": {
+    "RCljdShTcWEtbw": "victoria que lo hizo famoso en toda Europa como salvador de la Europa cristiana",
+    "RSNnLWNXXzVgVA": "rey francés que había sido al principio su aliado, pero que no ayudó a Viena"
+  }
 }

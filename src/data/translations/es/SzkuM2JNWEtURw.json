@@ -1,4 +1,13 @@
 {
   "guid": "D*YRo%|_yR",
-  "name": "George Stephenson"
+  "name": "George Stephenson",
+  "known_for": "pionero del ferrocarril; construyó las primeras locomotoras prácticas",
+  "notes": "Conocido como el «padre de los ferrocarriles» por sus avances en ingeniería.",
+  "relations": {
+    "Qi8pcmdaNzdvWg": "ingeniero ferroviario contemporáneo cuyos logros paralelos definieron los comienzos del transporte por ferrocarril",
+    "S2UtTE5EOFA5dQ": "hijo y colaborador que ayudó a perfeccionar y ampliar sus diseños de locomotoras",
+    "bipUcUtFNTpWMA": "revolución del transporte de cuya tecnología Stephenson fue uno de los pioneros",
+    "d1hpWSh4dGNWVg": "transformación económica de la que las locomotoras de vapor de Stephenson se convirtieron en emblema",
+    "dkAybzhqd2QtIw": "ingeniero contemporáneo y padre de Isambard, del otro famoso dúo de ingenieros padre e hijo"
+  }
 }

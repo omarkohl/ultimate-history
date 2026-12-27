@@ -1,4 +1,12 @@
 {
   "guid": "q!!UnO(bwW",
-  "name": "Horatio Nelson, 1. Viscount Nelson"
+  "name": "Horatio Nelson, 1. Viscount Nelson",
+  "known_for": "britischer Marinebefehlshaber; besiegte die französische Flotte bei Trafalgar",
+  "notes": "Verlor in früheren Kämpfen den rechten Arm und auf einem Auge die Sehkraft; starb im Augenblick seines größten Sieges bei Trafalgar.",
+  "relations": {
+    "SFg_c29DTyU-fQ": "Expedition, die Nelson abschnitt, indem er die französische Flotte in der Seeschlacht bei Abukir vernichtete",
+    "aElQYC87Lkphdw": "Höhepunkt des Seekriegs, bei dem Nelsons Flotte die französisch-spanische Marine zerschlug, was ihn aber das Leben kostete",
+    "eW9LY15JaEpWbg": "ebenfalls britischer Kriegsheld, dessen Siege an Land Nelsons Seeherrschaft ergänzten",
+    "enAhWWYkb2xRaQ": "Hauptgegner, dessen Pläne zur See Nelson wiederholt durchkreuzte"
+  }
 }

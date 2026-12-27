@@ -1,4 +1,13 @@
 {
   "guid": "I!P=Rk.tm9",
-  "name": "George Washington"
+  "name": "George Washington",
+  "known_for": "Befehlshaber der amerikanischen Armee im Unabhängigkeitskrieg und erster Präsident der Vereinigten Staaten",
+  "picture_alt": "Gemälde des älteren Washington mit weißem Haar in schwarzem Rock",
+  "notes": "Präsident von 1789 bis 1797; eine dritte Amtszeit lehnte er ab. In seinem Testament ließ er die versklavten Menschen frei, die ihm selbst gehörten. Geboren am 11. Februar 1731 nach dem julianischen Kalender, in dem das Jahr am 25. März begann.",
+  "relations": {
+    "Y0lMUCpVRioxXw": "junger französischer General, der für ihn fast wie ein Sohn war und seinen eigenen Sohn nach ihm nannte",
+    "byR0SHg6MllzUQ": "Krieg, den er als Oberbefehlshaber gewann, weniger durch große Siege als dadurch, dass er sein Heer zusammenhielt",
+    "cVRjVGZheV0hMQ": "Krieg, in dessen nordamerikanischem Teil er seine ersten Erfahrungen als Offizier sammelte",
+    "djVdTkxmWUBtJg": "Präsident, der 1940 mit dem von Washington begründeten Brauch von nur zwei Amtszeiten brach"
+  }
 }

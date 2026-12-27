@@ -1,4 +1,13 @@
 {
   "guid": "Lvo3.`Y>&u",
-  "name": "Erstes Konzil von Nicäa"
+  "name": "Erstes Konzil von Nicäa",
+  "summary": "erste Versammlung von Bischöfen aus der gesamten christlichen Welt, von einem römischen Kaiser einberufen, um einen Streit über die Natur Christi zu beenden",
+  "picture_alt": "Ikone des Kaisers und der Bischöfe auf dem Konzil",
+  "notes": "Es tagte von Mai bis Juli 325 im heutigen İznik in der Türkei. Das Konzil verwarf die Lehre des Arius, dass der Sohn vom Vater erschaffen sei. Es einigte sich auch auf ein gemeinsames Osterdatum.",
+  "relations": {
+    "RH1DWG8yZS5Naw": "Person, deren göttliche Natur die Hauptfrage des Konzils war",
+    "RiNqTjk0QTY8cg": "Kaiser, der den Glauben dieses Konzils verbindlich machte und 381 ein zweites Konzil einberief",
+    "SUkmJkNld3JmPA": "Kaiser, der die Bischöfe zusammenrief, weil er Einheit im Reich wollte",
+    "YDBxM1FoQGpN": "Vereinbarung zwölf Jahre zuvor, die eine solche offene Versammlung möglich gemacht hatte"
+  }
 }

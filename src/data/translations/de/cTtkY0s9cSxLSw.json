@@ -1,4 +1,14 @@
 {
   "guid": "n!?HxdWEd{",
-  "name": "Johannes Kepler"
+  "name": "Johannes Kepler",
+  "known_for": "deutscher Astronom, der die drei Gesetze der Planetenbewegung entdeckte",
+  "picture_alt": "Porträt Keplers in schwarzer Kleidung mit weißer Halskrause, eine Hand auf einem Globus",
+  "notes": "Nach Tycho Brahes Tod 1601 kaiserlicher Mathematiker in Prag unter Rudolf II.; seine Gesetze beruhen auf Brahes Beobachtungen. Deutsch: [ˈjoːhan ˈkɛplɐ]",
+  "relations": {
+    "RkNIZSEseCYyZQ": "Zeitgenosse und ebenfalls Kopernikaner, dessen Entdeckungen mit dem Fernrohr er 1610 verteidigte",
+    "YioqISE9YGQ5Yw": "Förderer und Dienstherr in seinen letzten Jahren, dem er Horoskope erstellte",
+    "cCRwU3VBW3I1Uw": "Werk, das seine drei Gesetze mit einem allgemeinen Gravitationsgesetz erklärte",
+    "cTg_fHo7dihAeA": "englischer Physiker, der Keplers Planetengesetze später mit seiner Gravitationstheorie erklärte",
+    "d184W14tVlQ6Mw": "Herrscher, der die Protestanten und damit auch ihn aus Graz vertrieb und dem er später als kaiserlicher Mathematiker diente"
+  }
 }

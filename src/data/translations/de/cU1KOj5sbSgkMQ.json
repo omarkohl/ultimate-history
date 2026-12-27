@@ -1,4 +1,14 @@
 {
   "guid": "g|Om(d,%`[",
-  "name": "Verträge von Locarno"
+  "name": "Verträge von Locarno",
+  "summary": "Verträge, in denen Deutschland seine Westgrenzen zu Frankreich und Belgien anerkannte und in den Kreis der europäischen Mächte zurückkehrte",
+  "picture_alt": "Fotografie von Gustav Stresemann, Austen Chamberlain und Aristide Briand an einem kleinen Tisch",
+  "notes": "Ausgehandelt in Locarno in der Schweiz im Oktober 1925 und am 1. Dezember 1925 in London förmlich unterzeichnet. Für seine Ostgrenzen gab Deutschland keine Garantie. Die hoffnungsvolle Stimmung danach nannte man den „Geist von Locarno“.",
+  "relations": {
+    "MHpKTjYmKHoldg": "Friedensvertrag, dessen Westgrenzen Deutschland nun freiwillig anerkannte",
+    "REEybTFGZ1BfQQ": "deutscher Außenminister, der die Verträge vorschlug und aushandelte",
+    "ZFkyKmxAaTNLTA": "Diktator, der die Verträge 1936 mit dem Einmarsch ins entmilitarisierte Rheinland brach",
+    "dj4yMVl5LTRhaQ": "Organisation, der Deutschland 1926 als Folge der Verträge beitreten konnte",
+    "ejpEalt7MUs7dw": "Republik, die mit diesen Verträgen ihre diplomatische Isolation beendete"
+  }
 }

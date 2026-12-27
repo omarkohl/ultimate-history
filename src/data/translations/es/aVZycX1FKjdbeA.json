@@ -1,4 +1,12 @@
 {
   "guid": "von/@|Q9?x",
-  "name": "John J. Pershing"
+  "name": "John J. Pershing",
+  "known_for": "comandante de las Fuerzas Expedicionarias Estadounidenses en la Primera Guerra Mundial, que insistió en un mando estadounidense unificado",
+  "notes": "Nació el 13 de septiembre de 1860 cerca de Laclede, Misuri. Se graduó en West Point en 1886 como First Captain. Sirvió en las guerras indias, la guerra hispano-estadounidense y Filipinas. En 1906 Roosevelt lo ascendió de capitán a general de brigada, por delante de 862 oficiales más antiguos. Dirigió la Expedición Punitiva en México (1916-1917) en busca de Pancho Villa. Nombrado comandante de la Fuerza Expedicionaria Estadounidense (AEF) en mayo de 1917. Se resistió a las exigencias británicas y francesas de integrar a sus tropas como unidades de reemplazo e insistió en que la AEF actuara como fuerza unificada bajo su mando. Dirigió con éxito las ofensivas de Saint-Mihiel y Mosa-Argonne (septiembre-noviembre de 1918). Fue mentor de una generación de generales de la Segunda Guerra Mundial, como Marshall, Eisenhower, Bradley, Patton y MacArthur. Jefe del Estado Mayor del Ejército de EE. UU. (1921-1924). Sus memorias, My Experiences in the World War, ganaron el Premio Pulitzer (1932). Murió el 15 de julio de 1948; está enterrado en el Cementerio Nacional de Arlington.",
+  "relations": {
+    "QnFLYUg4fSlwRg": "mandó las Fuerzas Expedicionarias Estadounidenses, resistió la presión aliada para integrar a sus tropas como unidades de reemplazo y mantuvo un mando estadounidense unificado",
+    "SmN2USVbLDF5Ng": "subordinado que trabajó para él como joven oficial en la década de 1920",
+    "TitYWWRXeytdQg": "presidente que lo nombró para mandar las Fuerzas Expedicionarias Estadounidenses y cuya política de mantener un mando independiente aplicó",
+    "WzBnIX4oPkNDPQ": "comandante supremo aliado que supervisó a las fuerzas estadounidenses, aunque Pershing conservó un mando propio"
+  }
 }

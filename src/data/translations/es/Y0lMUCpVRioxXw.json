@@ -1,4 +1,14 @@
 {
   "guid": "n/)@B>U#SO",
-  "name": "Gilbert du Motier, marqués de La Fayette"
+  "name": "Gilbert du Motier, marqués de La Fayette",
+  "known_for": "aristócrata francés que luchó por la independencia de Estados Unidos y después por una monarquía constitucional en Francia",
+  "picture_alt": "Pintura del joven La Fayette de pie con uniforme de general y peluca blanca",
+  "notes": "Fue general del ejército estadounidense a los 19 años. En julio de 1789 propuso el primer borrador de la Declaración de los Derechos del Hombre y del Ciudadano. En 1830 volvió a tener un papel destacado en una revolución en París. Francés: [la fajɛt]",
+  "relations": {
+    "YWowTntkI0ZucA": "acontecimiento tras el que recibió el mando de la Guardia Nacional; envió la llave de la prisión a Washington",
+    "b0UyI1A0Q2VaSg": "comandante al que admiraba como a un padre; llamó a su hijo Georges Washington",
+    "byR0SHg6MllzUQ": "guerra para la que navegó a América a sus expensas y en la que se convirtió en héroe",
+    "d3U4STx3Q2YkWA": "revolución en la que mandó la Guardia Nacional de París hasta que tuvo que huir en 1792",
+    "dzZ1cX1xJWV3UQ": "rey al que quería mantener como monarca constitucional"
+  }
 }

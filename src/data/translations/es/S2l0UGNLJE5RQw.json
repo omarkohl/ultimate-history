@@ -1,4 +1,18 @@
 {
   "guid": "JEvuk)y1C3",
-  "name": "Conferencia de Paz de París"
+  "name": "Conferencia de Paz de París",
+  "summary": "conferencia de las potencias aliadas que produjo el Tratado de Versalles y rediseñó el mapa de Europa",
+  "picture_alt": "Fotografía de David Lloyd George, Vittorio Orlando, Georges Clemenceau y Woodrow Wilson",
+  "notes": "Inaugurada el 18 de enero de 1919 en el Quai d'Orsay de París, exactamente 48 años después de la proclamación del Imperio alemán en el Salón de los Espejos de Versalles. Dominada por los «Cuatro Grandes»: Clemenceau (Francia), Lloyd George (Gran Bretaña), Wilson (EE. UU.) y Orlando (Italia). Alemania y las demás Potencias Centrales quedaron excluidas de las negociaciones. Wilson impulsó sus Catorce Puntos y la Sociedad de Naciones; Clemenceau exigió garantías de seguridad y el castigo de Alemania; Lloyd George buscó una vía intermedia. La conferencia produjo tratados con todas las Potencias Centrales, creó la Sociedad de Naciones y estableció nuevos países, como Polonia, Checoslovaquia y Yugoslavia. Sus decisiones, sobre todo el duro trato a Alemania, sembraron futuros conflictos.",
+  "relations": {
+    "MHpKTjYmKHoldg": "produjo el tratado de paz definitivo con Alemania, con duras condiciones como la culpa de la guerra, reparaciones y pérdidas territoriales",
+    "ODw8S3hQJHh5cw": "primer ministro francés que presidió la conferencia y exigió duras condiciones para Alemania",
+    "QnFLYUg4fSlwRg": "reunió a las potencias aliadas vencedoras para fijar las condiciones de paz y remodelar el orden mundial de posguerra",
+    "RWVkKT4oWzlEQQ": "tratado posterior que revisó lo que había dispuesto para las tierras otomanas",
+    "TitYWWRXeytdQg": "presidente de EE. UU. que defendió en la conferencia sus Catorce Puntos y la Sociedad de Naciones",
+    "WD05SXdjPFczag": "armisticio que puso fin a las hostilidades y dio inicio a las negociaciones de paz",
+    "d2w-OW96XWdCRQ": "representante británico que equilibró las exigencias francesas de seguridad y el idealismo estadounidense",
+    "dj4yMVl5LTRhaQ": "aprobó el Pacto que creó la Sociedad",
+    "eW9MX0gkb210Uw": "acuerdo cuyas fronteras para Checoslovaquia abandonaron las grandes potencias en 1938"
+  }
 }

@@ -1,4 +1,11 @@
 {
   "guid": "nvGW+gg3bT",
-  "name": "Scipio Africanus"
+  "name": "Scipio Africanus",
+  "known_for": "römischer Feldherr, der den Zweiten Punischen Krieg durch einen Angriff auf Karthago selbst gewann",
+  "notes": "Den Namen Africanus erhielt er für seinen Sieg bei Zama 202 v. Chr. Nach politischen Angriffen in Rom verließ er die Stadt, verbittert über ihre Undankbarkeit.",
+  "relations": {
+    "aDA_Lk01IXdjbg": "Krieg, den sein Adoptivenkel Scipio Aemilianus gewann",
+    "dyRRLiR4cm5Qeg": "Gegner, den er bei Zama besiegte und vor der Schlacht getroffen haben soll",
+    "eXk-TT5gbi5pcw": "Krieg, den er mit Feldzügen in Spanien und Afrika beendete"
+  }
 }

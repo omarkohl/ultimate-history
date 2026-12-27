@@ -1,4 +1,18 @@
 {
   "guid": "i{sN;`uLfR",
-  "name": "Alejandro I de Rusia"
+  "name": "Alejandro I de Rusia",
+  "known_for": "emperador de Rusia; adversario clave de Napoleón",
+  "notes": "Osciló entre las ideas liberales y el gobierno autocrático; dirigió la gran expansión de Rusia. Fechas del calendario juliano: nacido el 12 de diciembre de 1777, muerto el 19 de noviembre de 1825.",
+  "relations": {
+    "RGg9JWl3PT4qUg": "sistema de cooperación entre grandes potencias que Alejandro ayudó a mantener como una de sus principales personalidades",
+    "SEFRL11QX2kwJA": "abuela que dirigió su educación y lo quería como heredero en lugar de su padre",
+    "T1RmRnJVXj93Vg": "conflicto en el que Alejandro se alió contra Napoleón y tuvo un papel clave en su derrota",
+    "UCFnJl8laSpHJg": "campaña que marcó un punto de inflexión, en la que la resistencia de Alejandro llevó al hundimiento de Napoleón",
+    "ZEVRejNlODx-TQ": "gran reunión diplomática en la que Alejandro dio forma al orden europeo posnapoleónico",
+    "ZTB3enw7dVcqQw": "mariscal de campo ruso cuya estrategia durante la invasión de 1812 coincidía con los objetivos de Alejandro",
+    "ckElXXw-UGJEZw": "aliado británico en la diplomacia de las coaliciones contra Napoleón",
+    "d01HKm4laDlUUw": "hermano que le sucedió tras su muerte",
+    "dFIxXzRZPnF6cg": "estadista austriaco que trabajó con Alejandro en la diplomacia de las coaliciones contra Napoleón",
+    "enAhWWYkb2xRaQ": "rival convertido en aliado y luego en adversario, cuyos conflictos con Rusia marcaron el reinado de Alejandro"
+  }
 }

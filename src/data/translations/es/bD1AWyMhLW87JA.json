@@ -1,4 +1,19 @@
 {
   "guid": "IGE9SMn!AV",
-  "name": "Guerra de los Treinta Años"
+  "name": "Guerra de los Treinta Años",
+  "summary": "devastador conflicto religioso y político en el Sacro Imperio Romano Germánico que arrastró a la mayoría de las potencias europeas y dejó muy despobladas partes de Alemania",
+  "picture_alt": "Pintura de soldados defendiendo el cementerio de una iglesia",
+  "notes": "Francia, aunque católica, entró en la guerra contra los Habsburgo en 1635, lo que la convirtió en una lucha de poder entre Habsburgo y Borbones, además de religiosa.",
+  "relations": {
+    "QVlrTiglREohSg": "suceso en el que se arrojó por la ventana a dos gobernadores imperiales en Praga; con la revuelta bohemia que siguió empezó la guerra",
+    "RFZqPFp1YjI6Kw": "ministro bajo cuya dirección Francia entró abiertamente en 1635 contra los Habsburgo",
+    "T2ZFaiRyaittOw": "la intervención sueca desde 1630 salvó la causa protestante en Alemania",
+    "Y3p1bVdmUkZoLw": "rey bajo el que Francia entró en la guerra del lado de los protestantes",
+    "YioqISE9YGQ5Yw": "comandante que la cambió con un ejército que vivía de la tierra ocupada",
+    "aD9uLGd8Nlc8Qw": "batalla tras la que el bando protestante no tuvo un líder comparable",
+    "aHRbMExtWmxXSA": "ministro francés que continuó la guerra tras la muerte de Richelieu",
+    "bz1QajNgWXdPaw": "terminada con negociaciones en Osnabrück y Münster",
+    "d184W14tVlQ6Mw": "emperador cuya política católica en Bohemia y Alemania impulsó la guerra",
+    "ent1PTM_VkpCWA": "rey cuyo yerno, Federico del Palatinado, aceptó la corona de Bohemia"
+  }
 }

@@ -1,4 +1,13 @@
 {
   "guid": "KhPiCJAWX;",
-  "name": "Sturz Robespierres (9. Thermidor)"
+  "name": "Sturz Robespierres (9. Thermidor)",
+  "summary": "Umsturz gegen Robespierre am 9. Thermidor (27. Juli 1794), der die Terrorherrschaft beendete",
+  "picture_alt": "Druck von der Hinrichtung Robespierres und seiner Anhänger",
+  "notes": "Benannt nach dem 9. Thermidor des Jahres II im französischen Revolutionskalender (27. Juli 1794). Der Revolutionskalender wurde 1793 eingeführt und ersetzte den gregorianischen Kalender durch 12 Monate mit je 30 Tagen, benannt nach Naturerscheinungen. Der Thermidor (von griechisch „thermos“ = Hitze) war der Sommermonat etwa vom 19. Juli bis 17. August. Französisch: Thermidor [tɛʁmidɔʁ]",
+  "relations": {
+    "MCpueW81PWIxQA": "Revolutionsführer, dessen Hinrichtung den Widerstand gegen Robespierre verstärkt hatte",
+    "Nz10JjBxXS9GTA": "Führer der Terrorherrschaft, der durch den Umsturz entmachtet und am nächsten Tag guillotiniert wurde",
+    "QCEmKGJ1KU0pQA": "Zeit der Massenhinrichtungen, die der Umsturz beendete",
+    "d3U4STx3Q2YkWA": "Revolution, die nach dem Umsturz in eine gemäßigtere Phase eintrat"
+  }
 }

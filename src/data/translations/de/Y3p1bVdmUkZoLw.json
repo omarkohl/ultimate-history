@@ -1,4 +1,14 @@
 {
   "guid": "JD6R%F#7%<",
-  "name": "Ludwig XIII."
+  "name": "Ludwig XIII.",
+  "known_for": "französischer König, der einen Großteil der Regierung seinem mächtigen leitenden Minister überließ und in den Dreißigjährigen Krieg eintrat",
+  "picture_alt": "Gemälde Ludwigs in schwarzer Rüstung mit langem dunklem Haar, weißer Schärpe und Kommandostab",
+  "notes": "Er wurde mit acht Jahren König; zunächst regierte seine Mutter Maria de’ Medici für ihn. 1617 übernahm er gewaltsam die Macht und schickte sie vom Hof fort. Französisch: [lwi tʁɛz]",
+  "relations": {
+    "RFZqPFp1YjI6Kw": "leitender Minister, den er gegen alle Intrigen stützte, auch gegen die eigene Mutter",
+    "RSNnLWNXXzVgVA": "Sohn, der nach 23 Ehejahren geboren wurde und mit vier Jahren König wurde",
+    "ZF9aYSgvYlNkYA": "Vater, dessen Ermordung ihn als Kind zum König machte",
+    "aHRbMExtWmxXSA": "Minister, den er nach Richelieus Tod ernannte und der Taufpate seines Sohnes war",
+    "bD1AWyMhLW87JA": "Krieg, in den sein Land 1635 offen gegen die Habsburger eintrat"
+  }
 }

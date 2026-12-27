@@ -1,4 +1,16 @@
 {
   "guid": "lHX_XySVkk",
-  "name": "Armisticio del 11 de noviembre de 1918"
+  "name": "Armisticio del 11 de noviembre de 1918",
+  "summary": "armisticio que puso fin a la Primera Guerra Mundial, firmado a las 5 de la mañana y en vigor a las 11 del día 11 del mes 11",
+  "picture_alt": "Fotografía de Ferdinand Foch y otros oficiales aliados ante el vagón de ferrocarril de Compiègne",
+  "notes": "Firmado a las 5:00 del 11 de noviembre de 1918 en un vagón de ferrocarril en el bosque de Compiègne, Francia. Entró en vigor a las 11:00, la hora 11 del día 11 del mes 11. Alemania aceptó cesar las hostilidades, retirarse de los países invadidos, entregar armas y material militar, entregar submarinos y buques de guerra y evacuar Renania. Los combates siguieron hasta las 11:00; murieron soldados en los últimos minutos. El armisticio fue de hecho una rendición alemana, aunque técnicamente no una capitulación. La guerra terminó formalmente con el Tratado de Versalles (28 de junio de 1919). El 11 de noviembre se conmemora cada año en muchos países como Día del Armisticio, Día del Recuerdo o Día de los Veteranos, con un momento de silencio a las 11:00.",
+  "relations": {
+    "I316anI9e2JIdA": "ofensiva fallida que agotó las reservas alemanas e hizo inevitable la derrota",
+    "Q098LzBpLihQeg": "humillación que Hitler vengó en junio de 1940 en el mismo vagón de ferrocarril",
+    "QnFLYUg4fSlwRg": "puso fin a los combates el 11 de noviembre de 1918, tras cuatro años de una carnicería sin precedentes",
+    "S2l0UGNLJE5RQw": "puso fin a las hostilidades e inició las negociaciones de paz que remodelarían Europa y crearían la Sociedad de Naciones",
+    "UFtiOShGKkQqRQ": "general que exigió un armisticio inmediato el 29 de septiembre de 1918, tras el fracaso de la ofensiva de primavera",
+    "WzBnIX4oPkNDPQ": "comandante supremo aliado que presidió las negociaciones del armisticio en Compiègne",
+    "ejpEalt7MUs7dw": "firmado por Alemania por un civil, Matthias Erzberger, lo que ayudó a los nacionalistas a culpar de la derrota a los demócratas"
+  }
 }

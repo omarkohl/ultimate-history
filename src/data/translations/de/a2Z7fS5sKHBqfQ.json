@@ -1,4 +1,21 @@
 {
   "guid": "GeW}3-GI3G",
-  "name": "Römische Republik"
+  "name": "Römische Republik",
+  "summary": "Zeit nach den Königen, in der gewählte Konsuln und der Senat Rom regierten",
+  "picture_alt": "Fresko: Cicero spricht im Senat gegen Catilina",
+  "notes": "Der Beginn ist das überlieferte Datum.",
+  "relations": {
+    "QTxNWXBacGJMYA": "folgte darauf, als Augustus der erste Kaiser wurde",
+    "RkRXdyNxLVBScA": "Feldherr, der erst Caesars Verbündeter war und dann gegen ihn kämpfte",
+    "UHBiPk49MEh4KA": "Feldherr, der Hannibal bei Zama besiegte",
+    "ZTdKI3oxOT5xZg": "Diktator gegen Ende der Republik",
+    "ZTg2PUhhSHE_eA": "letzte große Schlacht ihrer Bürgerkriege, nach der Octavian keinen Rivalen mehr hatte",
+    "aWVXXURjQGh-LQ": "Sklavenaufstand unter Spartacus, den Crassus niederschlug",
+    "bSFeeD1OeDFNSA": "Senatoren töteten den Diktator",
+    "d0J0QV1bOmE1Vg": "Konsul, der ihre Institutionen in ihren letzten Jahrzehnten verteidigte",
+    "dkpObjgjZEZZYA": "Krieg, der Caesar die alleinige Macht gab",
+    "dyRRLiR4cm5Qeg": "Feldherr Karthagos, der in Italien große Siege über sie errang",
+    "eUY6b21YMGJ8Ng": "Zeitalter der griechischen und römischen Welt, zu dem sie gehört",
+    "eXk-TT5gbi5pcw": "Rom besiegte Hannibals Karthago"
+  }
 }

@@ -1,4 +1,16 @@
 {
   "guid": "lVAl=>$i[o",
-  "name": "Pariser Kommune"
+  "name": "Pariser Kommune",
+  "summary": "radikalsozialistische Regierung, die Paris kurze Zeit beherrschte",
+  "picture_alt": "Fotografie einer Barrikade in Paris im März 1871",
+  "notes": "Gilt als früher Vorläufer späterer sozialistischer und revolutionärer Bewegungen.",
+  "relations": {
+    "R30zJUw5PXdGNg": "langjähriger Verfechter einer sozialen Republik, dessen Ideen bei den Kommunarden Anklang fanden",
+    "RXRkKn1tLy4xJA": "die Niederlage Frankreichs und die Belagerung von Paris bereiteten der Kommune den Boden",
+    "Rm5YPXB4MypiLg": "feierte die Kommune als Vorbild einer proletarischen Regierung",
+    "SDRRWkQmMFY-eA": "ihr Zusammenbruch und das Scheitern der gemäßigten Republikaner trugen zur Radikalisierung der Pariser Politik bei",
+    "Z2dOKHR5Kjx0dg": "internationale Arbeiterorganisation, die zur Zeit der Kommune bestand",
+    "cnhmL1NeaiNJUg": "setzte sich in seinem politischen und literarischen Werk mit den Pariser Umwälzungen auseinander",
+    "d3U4STx3Q2YkWA": "die Kommunarden ließen sich von älteren revolutionären Traditionen inspirieren"
+  }
 }

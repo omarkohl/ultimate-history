@@ -1,4 +1,14 @@
 {
   "guid": "QC53R;G]u]",
-  "name": "Charles Dickens"
+  "name": "Charles Dickens",
+  "known_for": "führender englischer Romanautor des viktorianischen Zeitalters",
+  "picture_alt": "Charles Dickens",
+  "notes": "Kritisierte soziale Ungleichheit mit lebendiger Erzählkunst und unvergesslichen Figuren.",
+  "relations": {
+    "SUpGWmI8ZmF7JQ": "Philanthropin, die mit Dickens bei sozialen Reformprojekten zusammenarbeitete",
+    "SXlTSH1zTnsxSA": "herausragendes viktorianisches Ereignis, über das Dickens als Journalist berichtete",
+    "SjwlUS0pU19DLg": "Monarchin, der Dickens öffentlich begegnete, was seine Bedeutung in der viktorianischen Kultur zeigt",
+    "czo3L2NtPH1jcQ": "Epoche, deren soziale Probleme Dickens berühmt darstellte und kritisierte",
+    "d1hpWSh4dGNWVg": "Umbruch, der die Not in den Städten prägte, um die es in Dickens’ Romanen geht"
+  }
 }

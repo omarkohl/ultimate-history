@@ -1,4 +1,15 @@
 {
   "guid": "Q)b|W5,K&v",
-  "name": "Lajos Kossuth"
+  "name": "Lajos Kossuth",
+  "known_for": "líder nacionalista húngaro de la revolución de 1848",
+  "notes": "Símbolo de la independencia húngara; muy admirado en los círculos liberales. Húngaro: [ˈlɒjoʃ ˈkoʃut]",
+  "relations": {
+    "RHR5WnE1VTlScQ": "contexto más amplio de levantamientos continentales que inspiraron y marcaron el programa de Kossuth",
+    "RzJzKXZ3Onw8Tw": "participante en el fallido levantamiento de Kossuth que después buscó un acuerdo con Austria",
+    "bDhSfTNrZDpkbA": "también estadista húngaro que, a diferencia de Kossuth, buscó el compromiso con Austria",
+    "bkVsLUJPeDRLOA": "nacionalista italiano con quien Kossuth compartía ideales republicanos y contrarios a los Habsburgo",
+    "c1NQQUZeSW08bQ": "monarca de la casa de Habsburgo a cuyo gobierno se opuso Kossuth durante la lucha de Hungría por la independencia",
+    "dGhLNjNbWlcuVA": "colega francés en el exilio, en el comité revolucionario de Europa en Londres",
+    "dy9YNmIpYzZGaA": "levantamiento nacional dirigido políticamente por Kossuth en busca de la independencia húngara"
+  }
 }

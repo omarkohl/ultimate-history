@@ -1,4 +1,15 @@
 {
   "guid": "zpG]_~6zp0",
-  "name": "Hirohito"
+  "name": "Hirohito",
+  "known_for": "emperador de Japón durante 62 años, antes, durante y después de la Segunda Guerra Mundial",
+  "picture_alt": "Fotografía en blanco y negro del joven Hirohito de pie con uniforme de gala, gafas y medallas",
+  "notes": "Su reinado se llama era Shōwa. En agosto de 1945 se oyó su voz por primera vez en la radio, cuando anunció la rendición. No fue juzgado por crímenes de guerra, y su parte de responsabilidad sigue siendo objeto de debate.",
+  "relations": {
+    "QjdXQF4-RypsMw": "guerra que el ejército japonés libró en su nombre",
+    "QklhUS8uay48MA": "guerra cuyo final anunció a su pueblo por la radio",
+    "ZW80eyVtb3wtTA": "nueva arma que citó en su discurso por radio como motivo de la rendición",
+    "azlIM2ZVJENPOw": "ataque que había aprobado en una conferencia el 1 de diciembre de 1941",
+    "cn4hNzRhRCxUeQ": "conquista que el ejército inició por su cuenta; él la aceptó después",
+    "dTtxZ0E0Ql5qOQ": "abuelo cuyo reinado había hecho de Japón una gran potencia"
+  }
 }

@@ -1,4 +1,16 @@
 {
   "guid": "qNu#g.-+8|",
-  "name": "Angriff auf Pearl Harbor"
+  "name": "Angriff auf Pearl Harbor",
+  "summary": "japanischer Überraschungsangriff auf die US-Pazifikflotte in Hawaii, der die Vereinigten Staaten in den Zweiten Weltkrieg brachte",
+  "picture_alt": "Fotografie aus einem japanischen Flugzeug vom Angriff auf die Schiffe bei Ford Island",
+  "notes": "Mehr als 2.400 Amerikaner starben. Die drei US-Flugzeugträger der Pazifikflotte lagen nicht im Hafen. Präsident Roosevelt nannte den Tag „a date which will live in infamy“ (ein Datum, das in Schande fortleben wird).",
+  "relations": {
+    "QjdXQF4-RypsMw": "Krieg in China, wegen dem die Vereinigten Staaten ihre Ölexporte nach Japan eingestellt hatten",
+    "QklhUS8uay48MA": "Krieg, den er auf den Pazifik und die Vereinigten Staaten ausweitete",
+    "ZFkyKmxAaTNLTA": "Diktator, der den Vereinigten Staaten vier Tage später den Krieg erklärte",
+    "ZUt3RFQwdyh1Lg": "Kaiser, der wenige Tage zuvor den Krieg gegen die Vereinigten Staaten gebilligt hatte",
+    "ZW80eyVtb3wtTA": "begann den Krieg, der 1945 mit den Atombomben endete",
+    "a25fbE4ubV1-Sg": "Premierminister, der erleichtert war, weil er nun mit amerikanischer Hilfe den Sieg erwartete",
+    "djVdTkxmWUBtJg": "Präsident, der am nächsten Tag den Kongress um eine Kriegserklärung bat"
+  }
 }

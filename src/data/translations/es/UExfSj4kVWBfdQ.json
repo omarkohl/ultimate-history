@@ -1,4 +1,15 @@
 {
   "guid": "bGSgY<9Z4a",
-  "name": "Charles de Gaulle"
+  "name": "Charles de Gaulle",
+  "known_for": "líder de la Francia Libre en la Segunda Guerra Mundial y fundador de la Quinta República francesa",
+  "picture_alt": "Fotografía en blanco y negro de De Gaulle con uniforme y gorra de oficial, con los brazos cruzados",
+  "notes": "El 18 de junio de 1940 llamó a los franceses a seguir luchando en una emisión de la BBC desde Londres. Fue presidente de 1959 a 1969. En la Primera Guerra Mundial fue herido y capturado en Verdún. Francés: [ʃaʁl də ɡol]",
+  "relations": {
+    "OS9nRGYlKTFDcg": "antiguo comandante y protector cuyo armisticio con Alemania se negó a aceptar",
+    "Q098LzBpLihQeg": "derrota que se negó a aceptar",
+    "Ty9NVFhXR2VBUg": "desembarco del que los Aliados solo le informaron poco antes; entró en París en agosto de 1944",
+    "a25fbE4ubV1-Sg": "aliado que le dio una base y un micrófono de radio en Londres, aunque discutían a menudo",
+    "b0xUZFElJEEqKw": "batalla en la que fue herido y capturado siendo un joven capitán",
+    "djVdTkxmWUBtJg": "presidente de EE. UU. que desconfiaba de él y durante mucho tiempo se negó a reconocerlo como líder de Francia"
+  }
 }

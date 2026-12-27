@@ -1,4 +1,16 @@
 {
   "guid": "fT7dwk`g=^",
-  "name": "Comuna de París"
+  "name": "Comuna de París",
+  "summary": "gobierno socialista radical que rigió París durante un breve período",
+  "picture_alt": "Fotografía de una barricada en París en marzo de 1871",
+  "notes": "Se considera una precursora temprana de los movimientos socialistas y revolucionarios posteriores.",
+  "relations": {
+    "R30zJUw5PXdGNg": "defensor durante años del republicanismo social, cuyas ideas tuvieron eco entre los comuneros",
+    "RXRkKn1tLy4xJA": "la derrota de Francia y el sitio de París prepararon el terreno para la Comuna",
+    "Rm5YPXB4MypiLg": "celebró la Comuna como prototipo de gobierno proletario",
+    "SDRRWkQmMFY-eA": "su caída y el fracaso del republicanismo moderado contribuyeron a radicalizar la política parisina",
+    "Z2dOKHR5Kjx0dg": "organización obrera internacional que existía en tiempos de la Comuna",
+    "cnhmL1NeaiNJUg": "reflexionó sobre las convulsiones de París en su obra política y literaria",
+    "d3U4STx3Q2YkWA": "los comuneros se inspiraron en tradiciones revolucionarias anteriores"
+  }
 }

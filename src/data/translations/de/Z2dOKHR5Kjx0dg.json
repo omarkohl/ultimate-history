@@ -1,4 +1,16 @@
 {
   "guid": "r>Lgd,lrG#",
-  "name": "Erste Internationale"
+  "name": "Erste Internationale",
+  "summary": "erste internationale Organisation, die sozialistische Bewegungen und Arbeiterbewegungen vereinte; von Marx und anderen gegründet, nach Spaltungen zwischen Kommunisten und Anarchisten aufgelöst",
+  "picture_alt": "Gruppenfoto der Delegierten des Genfer Kongresses von 1866",
+  "notes": "Auch Internationale Arbeiterassoziation genannt. Schuf theoretische Grundlagen für den modernen Sozialismus, Kommunismus und Anarchismus.",
+  "relations": {
+    "RHR5WnE1VTlScQ": "frühere Revolutionswelle, die sozialistische Bewegungen beeinflusste",
+    "Rm5YPXB4MypiLg": "leitete den Generalrat und schrieb die Gründungsdokumente der Organisation",
+    "ZGdpeUorQ2Q-eg": "großes revolutionäres Ereignis während des Bestehens der Ersten Internationale",
+    "akhxYkwkajtqLA": "Sozialist, der in der Organisation mit Marx an der Vereinigung der Arbeiterbewegungen arbeitete",
+    "b2s3c2RubyEuMw": "Sozialist, der die Organisation mit lenkte, vor allem als sich Marx’ Gesundheit verschlechterte",
+    "cWhYfSRuUjNiJA": "führender Anarchist, dessen Konflikt mit Marx 1872 zur Spaltung der Internationale führte",
+    "czo3L2NtPH1jcQ": "fiel in diese Zeit, als Teil der politischen Bewegungen des 19. Jahrhunderts"
+  }
 }

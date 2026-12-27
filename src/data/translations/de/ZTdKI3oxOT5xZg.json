@@ -1,4 +1,19 @@
 {
   "guid": "It6`bx1O+(",
-  "name": "Julius Caesar"
+  "name": "Julius Caesar",
+  "known_for": "römischer Feldherr, der Gallien eroberte, einen Bürgerkrieg gewann und Diktator auf Lebenszeit wurde",
+  "picture_alt": "Marmorkopf Caesars mit faltigem Gesicht, kurzem Haar und hoher Stirn",
+  "notes": "Sein Familienname wurde zum Herrschertitel: Kaiser und Zar kommen beide von Caesar. 46 v. Chr. führte er den julianischen Kalender mit einem Schaltjahr alle vier Jahre ein. Einige Quellen nennen den 13. Juli als Geburtstag. Er war nie Kaiser.",
+  "relations": {
+    "RkRXdyNxLVBScA": "Verbündeter und Schwiegersohn, der im Bürgerkrieg sein Feind wurde",
+    "RnxOR2hHfSRTcw": "Eroberung, die ihm Ruhm, Geld und ein erfahrenes Heer brachte",
+    "TV5aZWl7P3Bkfg": "treuer Offizier, der bei seiner Bestattung die berühmte Rede hielt",
+    "TXszaWB3IVZ0aw": "Königin von Ägypten, die er wieder auf den Thron setzte und mit der er wahrscheinlich einen Sohn hatte, Caesarion",
+    "bSFeeD1OeDFNSA": "Mord wenige Wochen, nachdem er Diktator auf Lebenszeit geworden war",
+    "c0VSWGFPZDt-cg": "Großneffe, den er in seinem Testament adoptierte und der den Wandel von der Republik zur Monarchie vollendete",
+    "d0J0QV1bOmE1Vg": "Redner, der seine Herrschaft ablehnte, dessen Stil er aber bewunderte und den er nach dem Bürgerkrieg begnadigte",
+    "dkB0WzNfdn5BRg": "Dramatiker, der den Mord an ihm zu einer Tragödie verarbeitete",
+    "dkpObjgjZEZZYA": "Krieg, den er begann, weil er sein Heer nicht abgeben und als Privatmann zurückkehren wollte",
+    "enAhWWYkb2xRaQ": "Feldherr, der seine Feldzüge studierte und auf St. Helena einen Kommentar dazu verfasste"
+  }
 }

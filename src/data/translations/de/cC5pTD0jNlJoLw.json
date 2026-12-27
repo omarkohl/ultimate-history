@@ -1,4 +1,21 @@
 {
   "guid": "o3l1Ay[7=i",
-  "name": "Napoleon III."
+  "name": "Napoleon III.",
+  "known_for": "Kaiser der Franzosen; modernisierte Frankreich und führte große europäische Kriege",
+  "picture_alt": "Napoleon III. mit Anfang fünfzig, der in seinem Grand Cabinet für ein Porträt posiert",
+  "notes": "Geboren als Charles-Louis Napoléon Bonaparte. 1848 wurde er zum Präsidenten gewählt; als die Verfassung keine Wiederwahl erlaubte, ergriff er 1851 gewaltsam die Macht und erklärte sich später zum Kaiser der Franzosen. Er war der erste Präsident, der zweite Kaiser und der letzte Monarch Frankreichs. Er ließ Paris in großem Stil umbauen; seine Herrschaft endete nach der Niederlage gegen Preußen.",
+  "relations": {
+    "QzZgZ201dz88Lw": "Dichter und Politiker, den Louis-Napoléon bei der Präsidentschaftswahl 1848 besiegte",
+    "RXRkKn1tLy4xJA": "katastrophaler Konflikt, der zur Gefangennahme Napoleons III. und zum Ende des Zweiten Kaiserreichs führte",
+    "SDRRWkQmMFY-eA": "Republik, die Louis-Napoléon zum Präsidenten wählte, bevor er sich zum Kaiser ausrief",
+    "SSRMXVRMfnM8fA": "König von Sardinien (später Italien), dessen Einigungsziele Napoleon III. anfangs unterstützte",
+    "Y2ktflBONnpuWQ": "Feldzug, in dem Napoleon III. Sardinien gegen Österreich half und die italienische Einigung voranbrachte",
+    "ZUx1MS5oTEVIZA": "preußischer Staatsmann, dessen Diplomatie und Kriege letztlich zum Sturz Napoleons III. führten",
+    "a2ozKiEyN1BbTA": "sardischer Staatsmann, der sich das Bündnis Napoleons III. sicherte, um Österreich zu besiegen",
+    "bUZDVH19ay41bQ": "Regime, das Napoleon III. als Kaiser beherrschte",
+    "cnhmL1NeaiNJUg": "Schriftsteller, der das autoritäre Regime Napoleons III. bekämpfte und lange ins Exil ging",
+    "dFozZShzT3dJWg": "Einigung, die Napoleon III. mit Diplomatie und Krieg erst unterstützte und dann bremste",
+    "eDIwfj5rUX1keA": "preußischer König, der nach der Niederlage Napoleons III. zum deutschen Kaiser ausgerufen wurde",
+    "eEMzam1zTjhrbA": "Konflikt, in dem Napoleon III. den französischen Einfluss in Europa wieder geltend machen wollte"
+  }
 }

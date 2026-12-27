@@ -1,4 +1,10 @@
 {
   "guid": "e$_,0~V~6Y",
-  "name": "Archaikum"
+  "name": "Archaikum",
+  "summary": "zweites Äon der Erde, in dem das erste Leben auftrat: nur einfache einzellige Organismen ohne Zellkern",
+  "picture_alt": "Künstlerische Darstellung einer Küste mit Stromatolithen, einem Vulkan und einem großen Mond",
+  "relations": {
+    "RGFmSXBuMl8uLg": "folgte darauf, als sich Sauerstoff in der Atmosphäre anreicherte",
+    "cjZ8PXBCPUI2aw": "ging ihm voraus, als Erde und Mond entstanden"
+  }
 }

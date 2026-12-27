@@ -1,4 +1,18 @@
 {
   "guid": "e>p=I_x{/-",
-  "name": "Compromiso austrohúngaro"
+  "name": "Compromiso austrohúngaro",
+  "summary": "acuerdo que estableció la monarquía dual de Austria-Hungría y concedió a Hungría plena autonomía interna, manteniendo un solo Estado para la guerra y los asuntos exteriores",
+  "picture_alt": "Pintura de la coronación de Francisco José como rey de Hungría en Buda en 1867",
+  "notes": "Concluido el 8 de febrero de 1867. Creó una monarquía dual en la que Austria y Hungría eran socios iguales bajo un solo monarca. Hungría obtuvo plena autonomía interna con un Gobierno responsable. Francisco José fue coronado rey de Hungría el 8 de junio de 1867. Según Francisco José: «Fuimos tres los que hicimos el acuerdo: Deák, Andrássy y yo».",
+  "relations": {
+    "QUdjMityRy9GNQ": "emperatriz que fue reina de Hungría gracias al acuerdo, papel que asumió con gusto",
+    "RzJzKXZ3Onw8Tw": "líder político húngaro que ayudó a negociarlo y fue el primer jefe de Gobierno de Hungría en la monarquía dual",
+    "YihRV1N9MEwtPw": "asesinato del heredero de la monarquía dual que había establecido el compromiso",
+    "ZUdPXmFDUCkoeQ": "heredero al trono que planeaba reformar el acuerdo si llegaba a emperador",
+    "bDhSfTNrZDpkbA": "estadista húngaro que negoció el compromiso",
+    "c1NQQUZeSW08bQ": "emperador que aceptó el compromiso y fue coronado rey de Hungría el 8 de junio de 1867",
+    "czo3L2NtPH1jcQ": "época contemporánea",
+    "dy9YNmIpYzZGaA": "revolución fallida tras la que se impuso el gobierno absolutista al que puso fin el compromiso",
+    "eko0JXwxS1JONA": "la derrota de Austria debilitó su posición e hizo necesario el compromiso con Hungría"
+  }
 }

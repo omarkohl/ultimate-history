@@ -1,4 +1,15 @@
 {
   "guid": "uH%YX>qssJ",
-  "name": "Weltwirtschaftskrise"
+  "name": "Weltwirtschaftskrise",
+  "summary": "weltweite Wirtschaftskrise, die mit dem Börsenkrach an der Wall Street begann und Massenarbeitslosigkeit verursachte",
+  "picture_alt": "Fotografie arbeitsloser Männer in einer Schlange vor einer Suppenküche in Chicago",
+  "notes": "Die New Yorker Börse brach im Oktober 1929 ein; die schlimmsten Tage waren der Schwarze Donnerstag (24. Oktober) und der Schwarze Dienstag (29. Oktober). Die Arbeitslosigkeit erreichte etwa 25 % in den Vereinigten Staaten und etwa 30 % in Deutschland.",
+  "relations": {
+    "QklhUS8uay48MA": "endete in vielen Ländern erst mit der Aufrüstung für den Krieg",
+    "SkxjL3IoKCosYA": "Aufstieg der Nationalsozialisten zur Macht, dem die Krise den Boden bereitet hatte",
+    "ZWkmclJIaS55ag": "amerikanische Antwort auf die Krise",
+    "cn4hNzRhRCxUeQ": "Eroberung, die japanische Offiziere als Ausweg aus der Wirtschaftskrise im eigenen Land sahen",
+    "djVdTkxmWUBtJg": "Präsident, der 1932 wegen der Krise gewählt wurde und sie mit staatlichen Programmen bekämpfte",
+    "ejpEalt7MUs7dw": "deutsche Demokratie, die durch die Massenarbeitslosigkeit ihre Stabilität verlor"
+  }
 }

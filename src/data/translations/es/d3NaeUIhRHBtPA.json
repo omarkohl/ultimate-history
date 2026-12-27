@@ -1,4 +1,13 @@
 {
   "guid": "n~=$)aL~QS",
-  "name": "Primer Concilio de Nicea"
+  "name": "Primer Concilio de Nicea",
+  "summary": "primera reunión de obispos de todo el mundo cristiano, convocada por un emperador romano para acabar con una disputa sobre la naturaleza de Cristo",
+  "picture_alt": "Icono del emperador y los obispos en el concilio",
+  "notes": "Se reunió de mayo a julio de 325 en la actual İznik, en Turquía. El concilio rechazó la enseñanza de Arrio de que el Hijo fue creado por el Padre. También acordó una fecha común para la Pascua.",
+  "relations": {
+    "RH1DWG8yZS5Naw": "persona cuya naturaleza divina fue la cuestión principal del concilio",
+    "RiNqTjk0QTY8cg": "emperador que hizo obligatoria la fe de este concilio y convocó un segundo concilio en 381",
+    "SUkmJkNld3JmPA": "emperador que reunió a los obispos porque quería unidad en el Imperio",
+    "YDBxM1FoQGpN": "acuerdo doce años anterior que había hecho posible una reunión abierta como esta"
+  }
 }

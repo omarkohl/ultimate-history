@@ -1,4 +1,12 @@
 {
   "guid": "iB@{N_>axi",
-  "name": "Altsteinzeit"
+  "name": "Altsteinzeit",
+  "summary": "Paläolithikum: Die Menschen lebten in kleinen Gruppen von Jägern und Sammlern und stellten Werkzeuge aus behauenem Stein her",
+  "picture_alt": "Höhlenmalerei eines Auerochsen und anderer Tiere in Lascaux",
+  "notes": "Der Beginn ist das Datum der ersten bekannten Steinwerkzeuge. Das Ende unterscheidet sich je nach Region.",
+  "relations": {
+    "QVlmRV5-RFZyKw": "Eiszeitepoche, in die der größte Teil davon fällt",
+    "QihfeWQuamhPbA": "folgte später, als die Menschen vom Jagen und Sammeln zum Ackerbau übergingen; in vielen Regionen lag eine Mittelsteinzeit dazwischen",
+    "aEhQNTd6L21jTQ": "frühe Homo-Art mit fortgeschrittenerem Werkzeuggebrauch"
+  }
 }

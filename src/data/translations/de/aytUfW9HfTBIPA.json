@@ -1,4 +1,14 @@
 {
   "guid": "B*4{>ZE?th",
-  "name": "Deutsch-Dänischer Krieg"
+  "name": "Deutsch-Dänischer Krieg",
+  "summary": "Krieg zwischen Dänemark und Preußen-Österreich um Schleswig-Holstein; Dänemarks Niederlage brachte große Gebietsverluste und stärkte Preußen",
+  "picture_alt": "Gemälde: Preußische Soldaten stürmen die Insel Alsen",
+  "notes": "Dänemark verlor 40 % seines Gebiets und etwa eine Million Menschen. Der Krieg zeigte Preußens militärische Stärke und Bismarcks diplomatisches Geschick.",
+  "relations": {
+    "Q2JhTkI_US9gIQ": "König, dessen Unterzeichnung der Novemberverfassung den Konflikt auslöste",
+    "RXRkKn1tLy4xJA": "letzter Krieg in Bismarcks Einigungsstrategie",
+    "YlpnWEh1cCRWdA": "dieser Krieg war der erste von Bismarcks drei Kriegen auf dem Weg zur Einigung",
+    "ZUx1MS5oTEVIZA": "preußischer Ministerpräsident, der den Krieg provozierte, um die deutsche Einigung voranzubringen",
+    "eko0JXwxS1JONA": "Krieg, in dem Preußen und Österreich um die in diesem Krieg gewonnenen Herzogtümer kämpften"
+  }
 }

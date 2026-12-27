@@ -1,4 +1,14 @@
 {
   "guid": "DKc3C:@<Ea",
-  "name": "Victor Hugo"
+  "name": "Victor Hugo",
+  "known_for": "französischer Romanautor und Dichter; führender Vertreter der französischen Romantik",
+  "notes": "Verfasser von <i>Les Misérables</i> („Die Elenden“) und <i>Der Glöckner von Notre-Dame</i>; jahrelang im politischen Exil.",
+  "relations": {
+    "RHR5WnE1VTlScQ": "Umbruch, in dem Hugo zu einer wichtigen politischen Stimme wurde",
+    "SDRRWkQmMFY-eA": "Republik, an deren Politik Hugo teilnahm und deren Kämpfe er später schilderte",
+    "ZGdpeUorQ2Q-eg": "revolutionäre Episode, mit der Hugo teilweise sympathisierte; nach ihrer Niederschlagung verteidigte er die Rechte der Kommunarden",
+    "bUZDVH19ay41bQ": "Regime, das Hugo heftig kritisierte, was ihn ins Exil auf die Kanalinseln trieb",
+    "cC5pTD0jNlJoLw": "Herrscher, dessen autoritäres Regime Hugo bekämpfte, was zu seinem langen Exil führte",
+    "dVNvWDA7JDZXXQ": "ebenfalls ein Großer der französischen Literatur, der wie Hugo in der Romantik herausragte"
+  }
 }

@@ -1,4 +1,16 @@
 {
   "guid": "NUB_lXeiA@",
-  "name": "Primera Internacional"
+  "name": "Primera Internacional",
+  "summary": "primera organización internacional que unió a los movimientos socialistas y obreros; fundada por Marx y otros, se disolvió tras las divisiones entre comunistas y anarquistas",
+  "picture_alt": "Fotografía de grupo de los delegados del Congreso de Ginebra de 1866",
+  "notes": "También llamada Asociación Internacional de Trabajadores. Estableció las bases teóricas del socialismo, el comunismo y el anarquismo modernos.",
+  "relations": {
+    "RHR5WnE1VTlScQ": "ola revolucionaria anterior que influyó en los movimientos socialistas",
+    "Rm5YPXB4MypiLg": "dirigió el Consejo General y redactó los documentos fundacionales de la organización",
+    "ZGdpeUorQ2Q-eg": "gran acontecimiento revolucionario ocurrido mientras existía la Primera Internacional",
+    "akhxYkwkajtqLA": "socialista que trabajó junto a Marx en la organización para unir a los movimientos obreros",
+    "b2s3c2RubyEuMw": "socialista que ayudó a guiar la organización, sobre todo cuando empeoró la salud de Marx",
+    "cWhYfSRuUjNiJA": "destacado anarquista cuyo conflicto con Marx llevó a la escisión de la Internacional en 1872",
+    "czo3L2NtPH1jcQ": "tuvo lugar en esta época, como parte de los movimientos políticos del siglo XIX"
+  }
 }

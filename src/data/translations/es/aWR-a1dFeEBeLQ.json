@@ -1,4 +1,12 @@
 {
   "guid": "Jh!*G73I3y",
-  "name": "Conspiración de la pólvora"
+  "name": "Conspiración de la pólvora",
+  "summary": "plan fallido de católicos ingleses para volar al rey y al Parlamento",
+  "picture_alt": "Balada impresa sobre la conspiración con una xilografía de Westminster",
+  "notes": "El líder era Robert Catesby. Guy Fawkes fue hallado con 36 barriles de pólvora bajo la Cámara de los Lores. Los británicos celebran aún el fracaso el 5 de noviembre con hogueras y fuegos artificiales. La fecha es del calendario juliano.",
+  "relations": {
+    "ckQzTCRhLn5nUw": "conflicto posterior en el que el miedo a una conspiración católica volvió a influir",
+    "dkB0WzNfdn5BRg": "dramaturgo cuya obra Macbeth alude probablemente al crimen",
+    "ent1PTM_VkpCWA": "rey que era el blanco"
+  }
 }

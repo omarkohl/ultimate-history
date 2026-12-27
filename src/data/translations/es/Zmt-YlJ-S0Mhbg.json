@@ -1,4 +1,13 @@
 {
   "guid": "htB[EkvQM#",
-  "name": "Antonio José de Sucre"
+  "name": "Antonio José de Sucre",
+  "known_for": "general revolucionario sudamericano; el comandante de mayor confianza de Bolívar; primer presidente de Bolivia",
+  "notes": "Ganó la decisiva batalla de Ayacucho (1824), que puso fin de hecho al dominio español en Sudamérica. Fue el primer presidente de Bolivia (1826-1828). Conocido por su brillantez militar y su capacidad administrativa. Asesinado en 1830 a los 35 años, una pérdida que Bolívar consideró el mayor golpe a la causa de la independencia. Español: [anˈtonjo xoˈse ðe ˈsukɾe]",
+  "relations": {
+    "REh5LS5sfG1KVA": "también libertador, sobre cuyos esfuerzos se apoyó Sucre en la liberación del Perú",
+    "Tz52b2BUXTwrcA": "también líder de la independencia y aliado en las campañas revolucionarias de Bolívar",
+    "US5GeTVnJlMyWQ": "campaña en la que Sucre tuvo un papel militar decisivo a las órdenes de Bolívar",
+    "by9vVDdqbjJ3Vw": "líder revolucionario al que Sucre sirvió como principal general y confidente más cercano",
+    "c3VbUVs9fkVAQw": "guerra en la que Sucre ascendió en las filas patriotas hasta ser uno de los comandantes de mayor confianza de Bolívar"
+  }
 }

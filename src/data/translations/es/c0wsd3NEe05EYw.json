@@ -1,4 +1,16 @@
 {
   "guid": "uU]l%3bMe)",
-  "name": "Nerón"
+  "name": "Nerón",
+  "known_for": "último emperador de la familia de Augusto, conocido por el asesinato de su madre y sus actuaciones como cantante",
+  "picture_alt": "Cabeza de mármol de Nerón con cuello grueso y rizos cortos sobre la frente",
+  "notes": "Fue emperador a los 16 años. Declarado enemigo público por el Senado, se quitó la vida. El año siguiente a su muerte tuvo cuatro emperadores.",
+  "relations": {
+    "ITQpVzZTJHhybA": "filósofo que creció como esclavo de su secretario Epafrodito",
+    "SG1RW1tUfVdzNA": "maestro y consejero cuya influencia mantuvo moderados los primeros años de su reinado",
+    "Si94RndLXj1vYw": "general al que envió a Judea y que fue emperador el año siguiente a su muerte",
+    "UXJfUiZdUVFMPA": "desastre tras el que construyó la Domus Aurea (Casa Dorada), su enorme palacio, en el terreno despejado",
+    "bkxQMWVSfmtlPQ": "padre adoptivo y predecesor, que quizá fue envenenado para dejarle paso",
+    "c0VSWGFPZDt-cg": "fundador de su dinastía y tatarabuelo",
+    "cEdld1ZVK3hUJg": "levantamiento que empezó en su reinado y contra el que envió a un general experimentado"
+  }
 }

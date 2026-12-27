@@ -1,4 +1,12 @@
 {
   "guid": "q{RPTxi*)j",
-  "name": "Giuseppe Verdi"
+  "name": "Giuseppe Verdi",
+  "known_for": "compositor de ópera italiano; su música fue la banda sonora del Risorgimento; elegido en 1861 para el primer Parlamento italiano",
+  "notes": "Compuso <i>Nabucco</i> (1842), con el coro «Va, pensiero», que se convirtió en himno oficioso del Risorgimento. <i>La battaglia di Legnano</i> (1849) fue una ópera con propósito patriótico. Se le considera una figura emblemática del relato nacional italiano junto a Cavour, Mazzini y Garibaldi. Italiano: [dʒuˈzɛppe ˈverdi] Algunas fuentes dan el 9 de octubre de 1813 como fecha de nacimiento.",
+  "relations": {
+    "SSRMXVRMfnM8fA": "rey cuyo nombre se alababa en secreto con «Viva Verdi» (Viva Vittorio Emanuele Re D'Italia); Verdi se reunió con él en 1859",
+    "a2ozKiEyN1BbTA": "estadista que insistió en que Verdi fuera elegido para el primer Parlamento italiano en 1861",
+    "bkVsLUJPeDRLOA": "líder nacionalista a quien Verdi conoció en Londres; en 1848 le pidió que escribiera un himno patriótico",
+    "dFozZShzT3dJWg": "movimiento nacionalista al que las óperas de Verdi pusieron banda sonora y cuyo sentir popular ayudaron a formar"
+  }
 }

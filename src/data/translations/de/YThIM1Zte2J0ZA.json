@@ -1,4 +1,12 @@
 {
   "guid": "rT6gQ}lX}i",
-  "name": "Douglas Haig"
+  "name": "Douglas Haig",
+  "known_for": "britischer Feldmarschall und Oberbefehlshaber der BEF, wegen der Verluste an der Somme und bei Passchendaele umstritten",
+  "notes": "Geboren am 19. Juni 1861 in Edinburgh in eine wohlhabende Familie von Whiskybrennern aus altem schottischem Geschlecht. Absolvent des Royal Military College in Sandhurst. Diente im Sudan (1898) und im Zweiten Burenkrieg (1899–1902). Ab Dezember 1915 Befehlshaber der British Expeditionary Force (BEF) in Frankreich. Leitete die Schlacht an der Somme (Juli–November 1916) mit 420.000 britischen Verlusten; allein am ersten Tag waren es fast 57.500, davon 19.240 Gefallene, der blutigste Tag der britischen Militärgeschichte. Befehligte auch bei Passchendaele (1917). Wegen der zwei Millionen britischen Verluste unter seinem Kommando „Butcher Haig“ (Schlächter Haig) genannt. Führte 1918 die erfolgreiche letzte Offensive der Alliierten. Sein Ruf ist bis heute umstritten. Half nach dem Krieg, die Royal British Legion zu gründen. Der amerikanische General Pershing nannte ihn „den Mann, der den Krieg gewann“. An seinem Begräbnis 1928 nahmen riesige Menschenmengen teil.",
+  "relations": {
+    "OS9nRGYlKTFDcg": "stimmte als Befehlshaber an der Westfront die britischen und französischen Operationen mit ihm ab, einschließlich gemeinsamer Offensiven und gegenseitiger Unterstützung",
+    "QnFLYUg4fSlwRg": "befehligte ab Dezember 1915 die britischen Truppen an der Westfront; führte verlustreiche Offensiven wie die an der Somme, errang aber schließlich den Sieg",
+    "WzBnIX4oPkNDPQ": "Oberbefehlshaber der Alliierten, der Haigs britische Truppen in den letzten Offensiven von 1918 koordinierte",
+    "a1QyNlVDXnlDJg": "befehligte die britischen Truppen in der Offensive, die 420.000 britische Verluste kostete, davon 19.240 Gefallene allein am ersten Tag, dem blutigsten der britischen Militärgeschichte"
+  }
 }

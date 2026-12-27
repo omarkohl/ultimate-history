@@ -1,4 +1,12 @@
 {
   "guid": "jg:{U2NlQa",
-  "name": "Schlacht bei Tannenberg"
+  "name": "Schlacht bei Tannenberg",
+  "summary": "entscheidender deutscher Sieg über Russland in Ostpreußen, der Hindenburg zum Nationalhelden machte und die russische 2. Armee vernichtete",
+  "picture_alt": "Fotografie russischer Gefangener und erbeuteter Geschütze",
+  "notes": "Geschlagen vom 26. bis 30. August 1914 in Ostpreußen (heute Polen). Die russische 2. Armee unter General Alexander Samsonow drang in Ostpreußen ein, wurde aber von der deutschen 8. Armee unter Hindenburg und Ludendorff eingekesselt. Entscheidend war die russische Nachlässigkeit, Befehle unverschlüsselt zu funken, sodass die Deutschen die russischen Pläne mitlesen konnten. Über 30.000 Russen fielen, 92.000 gerieten in Gefangenschaft; die Deutschen verloren 13.000 Mann. Samsonow nahm sich das Leben. Hindenburg benannte die Schlacht nach Tannenberg, um die Niederlage des Deutschen Ordens von 1410 beim nahen Grunwald zu rächen.",
+  "relations": {
+    "I3NUckJ6KEpbVw": "Befehlshaber der deutschen Truppen, der durch den Sieg zum Nationalhelden wurde",
+    "QnFLYUg4fSlwRg": "früher deutscher Sieg an der Ostfront, der den Ruf Hindenburgs und Ludendorffs begründete, die russische Mobilmachung aber letztlich nicht verhindern konnte",
+    "UFtiOShGKkQqRQ": "Mitbefehlshaber und wichtigster Taktiker, der unverschlüsselte russische Funksprüche für die Einkesselung nutzte"
+  }
 }

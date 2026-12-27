@@ -1,4 +1,12 @@
 {
   "guid": "M73LRz3>U^",
-  "name": "Tercera guerra servil"
+  "name": "Tercera guerra servil",
+  "summary": "mayor levantamiento de esclavos de la República romana, que empezó en una escuela de gladiadores de Capua",
+  "picture_alt": "Ilustración de la muerte de Espartaco en combate",
+  "notes": "Marco Licinio Craso derrotó a los rebeldes. Hizo crucificar a 6000 prisioneros a lo largo de la Vía Apia, entre Roma y Capua.",
+  "relations": {
+    "RkRXdyNxLVBScA": "general que al final capturó a un grupo de fugitivos y reclamó el honor de haber acabado la guerra",
+    "UEpFUSMlLEJsVQ": "líder del levantamiento",
+    "byk0cn4lbW5LQg": "levantamiento posterior de personas esclavizadas que, a diferencia de este, triunfó"
+  }
 }

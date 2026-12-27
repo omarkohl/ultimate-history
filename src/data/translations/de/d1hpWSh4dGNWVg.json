@@ -1,4 +1,25 @@
 {
   "guid": "L%v{k)D9yj",
-  "name": "Industrielle Revolution"
+  "name": "Industrielle Revolution",
+  "summary": "Übergang zu mechanisierter Produktion, Dampfkraft und Fabriken; gewaltige Veränderungen von Arbeit, Bevölkerung und Technik",
+  "picture_alt": "Stich von Arbeitern an mechanischen Webstühlen in einer Baumwollfabrik",
+  "notes": "Gesetze gegen Kinderarbeit, Reformen des Gesundheitswesens und moderne Arbeiterbewegungen entstanden als direkte Antwort auf die Probleme der Industriegesellschaft.",
+  "relations": {
+    "Qi8pcmdaNzdvWg": "baute Eisenbahnen und Brücken, die zu Wahrzeichen der Ingenieurskunst des Industriezeitalters wurden",
+    "RHQ6cmFNbCw0Yw": "Wissenschaftler, dessen Theorie der latenten Wärme die Entwicklung der Dampfmaschine beeinflusste",
+    "Rm5YPXB4MypiLg": "Philosoph, der die durch den wirtschaftlichen und gesellschaftlichen Umbruch geschaffenen Verhältnisse kritisierte",
+    "S2UtTE5EOFA5dQ": "Ingenieur, dessen Eisenbahnen und Brücken den Umbruch vorantrieben",
+    "SXlTSH1zTnsxSA": "Ausstellung, die die Errungenschaften der Industrialisierung zeigte",
+    "SzkuM2JNWEtURw": "Pionier der Dampflokomotive, der den Schienenverkehr zu einem Kennzeichen des industriellen Wandels machte",
+    "TEh0eWRFKX03bg": "verbesserte die Dampfmaschine und half so, den Übergang zur mechanisierten Industrie auszulösen",
+    "b2s3c2RubyEuMw": "Gesellschaftskritiker, der die Lage der Industriearbeiter genau untersuchte",
+    "bipUcUtFNTpWMA": "der Eisenbahnbau war ein wichtiges Ergebnis und ein Motor der Industrialisierung",
+    "cDFLRz1mUDlUWQ": "baute mit neuen Techniken und Industrien auf den früheren industriellen Umwälzungen auf",
+    "cFdIclNLKlFr": "Fabrikant, dessen Dampfmaschine von Boulton & Watt die Industrie von geografischen Zwängen befreite",
+    "cHEoZklhVltbUw": "Industrieller, der Neuerungen in Chemie und Eisenindustrie beitrug und Watts Maschine förderte",
+    "czo3L2NtPH1jcQ": "Epoche, in der die Industrialisierung ihren Höhepunkt erreichte und sich fortsetzte",
+    "dGc4LFMyREpRKw": "Romanautor, der die Not in den Städten der Industrialisierung darstellte",
+    "dUQpM1ooXWc0": "die Industriekraft, vor allem im Norden, prägte den Verlauf des Konflikts",
+    "dkAybzhqd2QtIw": "Ingenieur, der Neuerungen im Tunnelbau beitrug"
+  }
 }

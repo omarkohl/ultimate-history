@@ -1,4 +1,11 @@
 {
   "guid": "d7Y_,FAZ`^",
-  "name": "Gran incendio de Roma"
+  "name": "Gran incendio de Roma",
+  "summary": "incendio que destruyó gran parte de la capital del Imperio romano en unos nueve días",
+  "picture_alt": "Pintura del incendio visto a través del arco de un puente",
+  "notes": "Comenzó en la noche del 18 al 19 de julio en el Circo Máximo. Según Tácito, solo cuatro de los 14 distritos no sufrieron daños. El emperador no pudo tocar el violín: el instrumento no existía, y Tácito dice que estaba en Antium cuando empezó el fuego.",
+  "relations": {
+    "RH1DWG8yZS5Naw": "se culpó de él a sus seguidores, los cristianos",
+    "c0wsd3NEe05EYw": "emperador que fue sospechoso del incendio y culpó de él a los cristianos"
+  }
 }

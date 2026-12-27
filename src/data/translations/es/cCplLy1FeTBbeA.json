@@ -1,4 +1,25 @@
 {
   "guid": "y=sTN&:a|^",
-  "name": "Ilustración"
+  "name": "Ilustración",
+  "summary": "movimiento intelectual que puso la razón, la ciencia y los derechos individuales por encima de la tradición y la autoridad religiosa; filósofos como Voltaire, Locke y Rousseau cuestionaron el absolutismo y sentaron las bases de la democracia moderna",
+  "picture_alt": "Pintura de escritores y filósofos en una lectura en un salón de París",
+  "notes": "Ideas clave: derechos naturales, separación de poderes, contrato social, tolerancia religiosa. Centros principales: Francia (los philosophes), Escocia (Ilustración escocesa) y Alemania (Aufklärung). A menudo se sitúa el movimiento entre los Principia de Newton (1687) y la Revolución francesa (1789).",
+  "relations": {
+    "RHQ6cmFNbCw0Yw": "químico de la Ilustración escocesa, junto a David Hume, Adam Smith y James Hutton",
+    "Ri87UXFQLklxXw": "rey considerado el modelo del soberano ilustrado",
+    "SEFRL11QX2kwJA": "emperatriz que se carteó con sus filósofos, pero no abolió la servidumbre",
+    "T1RmRnJVXj93Vg": "conflictos posteriores que pusieron a prueba y difundieron las ideas políticas de la Ilustración",
+    "Y1ZQR10-REhMRA": "filósofo que añadió las ideas de la soberanía popular y del sentimiento natural",
+    "ZTZYQSlmbD40UA": "escritor que popularizó sus ideas en toda Europa con obras de teatro, cartas y sátiras",
+    "ZjVzNG1laTp4eQ": "estilo musical que reflejó los valores ilustrados de equilibrio y forma racional",
+    "Zll2azJqNmdIMg": "pensador temprano del movimiento en Alemania",
+    "b206aXQmPUc-VQ": "llevó sus ideas políticas al documento fundacional de un Estado",
+    "bDpFNjBfNGgodQ": "filósofo cuya teoría del conocimiento y filosofía política influyeron en Voltaire, Rousseau y la Ilustración escocesa",
+    "c0w7KFtnPXV-cQ": "filósofo cuya idea de una razón humana autónoma se convirtió en una base del movimiento",
+    "cCRwU3VBW3I1Uw": "obra científica cuya publicación se toma a menudo como el comienzo del movimiento",
+    "d3U4STx3Q2YkWA": "los ideales revolucionarios bebieron mucho de la filosofía ilustrada sobre los derechos y la razón",
+    "dX5KWj8_fFMpTA": "época a cuya última parte pertenece",
+    "diNwPkg2c2B6QQ": "época que empezó con la Revolución francesa, que se inspiró en sus ideas",
+    "eksxRCk0Siw5JA": "encarnó los ideales ilustrados en sus obras literarias y científicas"
+  }
 }

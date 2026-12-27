@@ -1,4 +1,15 @@
 {
   "guid": "zvhk5x~pYA",
-  "name": "Tratado de Brest-Litovsk"
+  "name": "Tratado de Brest-Litovsk",
+  "summary": "tratado de paz por el que la Rusia soviética cedió vastos territorios a las Potencias Centrales para salir de la Primera Guerra Mundial",
+  "picture_alt": "Primera página del tratado en cinco idiomas",
+  "notes": "Firmado el 3 de marzo de 1918. Lenin, ante un ejército que se derrumbaba y la necesidad de consolidar el poder bolchevique, aceptó duras condiciones alemanas. Rusia perdió alrededor de un tercio de su población europea, un tercio de sus tierras agrícolas, la mitad de su capacidad industrial y casi todos sus yacimientos de carbón y hierro. Finlandia, los Estados bálticos, Polonia, Bielorrusia y Ucrania quedaron separados de Rusia. Trotski intentó al principio ganar tiempo («ni guerra ni paz»), pero los avances alemanes forzaron la aceptación. El tratado liberó fuerzas alemanas para la ofensiva de primavera de 1918, pero causó resentimiento y fue anulado por el armisticio. Demostró la dureza de los objetivos bélicos alemanes e influyó en la severidad del Tratado de Versalles.",
+  "relations": {
+    "I316anI9e2JIdA": "liberó divisiones alemanas del frente oriental, lo que permitió el último intento ofensivo de Ludendorff en el frente occidental",
+    "K0VrU1syJn1MZQ": "toma del poder por los bolcheviques, tras la que Lenin aceptó las duras condiciones para consolidar el poder y acabar la guerra",
+    "QnFLYUg4fSlwRg": "puso fin a la participación de Rusia en la guerra con duras condiciones alemanas, lo que permitió a Alemania concentrar fuerzas en el frente occidental",
+    "TT03aS85W3k1Tw": "líder bolchevique que aceptó las duras condiciones alemanas para consolidar el poder",
+    "bTZbYElsbjN4Pg": "tratado de 1918 cuyas pérdidas revirtió en parte la Unión Soviética con el protocolo secreto de 1939",
+    "ez5VQF1DJitAaA": "guerra que impidió a Rusia recuperar todos los territorios perdidos tras anularse el tratado"
+  }
 }

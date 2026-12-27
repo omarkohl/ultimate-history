@@ -1,4 +1,14 @@
 {
   "guid": "HbuC-<&sBA",
-  "name": "Caída del Imperio romano de Occidente"
+  "name": "Caída del Imperio romano de Occidente",
+  "summary": "final tradicional de la Antigüedad, cuando el comandante Odoacro depuso al último emperador en Italia",
+  "picture_alt": "Ilustración de Rómulo Augústulo entregando su corona ante Odoacro",
+  "notes": "El emperador era el niño Rómulo Augústulo. El final fue un proceso de muchas décadas, por lo que algunos historiadores prefieren otras fechas, por ejemplo 480. El Imperio romano de Oriente, llamado después bizantino, continuó hasta 1453.",
+  "relations": {
+    "RiNqTjk0QTY8cg": "llegó 81 años después de que su muerte dividiera definitivamente el Imperio entre sus dos hijos",
+    "SUkmJkNld3JmPA": "fundador de la capital oriental, donde el Imperio romano sobrevivió casi mil años más",
+    "c0VSWGFPZDt-cg": "primer emperador, cuyo nombre llevaba el último emperador en Italia en la forma «pequeño Augusto»",
+    "cERmVmctIW4sOw": "crisis anterior, de la que el Imperio se había recuperado una vez más",
+    "dUR4PHhYb2xMWw": "señal de debilidad que anunció el fin del Imperio de Occidente"
+  }
 }

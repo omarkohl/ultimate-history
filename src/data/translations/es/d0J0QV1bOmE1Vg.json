@@ -1,4 +1,15 @@
 {
   "guid": "kV)&Aq$si)",
-  "name": "Cicerón"
+  "name": "Cicerón",
+  "known_for": "el mayor orador de Roma, que defendió la República en sus discursos y escribió obras que marcaron la prosa latina",
+  "picture_alt": "Busto de mármol de Cicerón, anciano, con frente alta y poco pelo",
+  "notes": "Como cónsul en 63 a. C. descubrió la conjuración de Catilina. Se conservan más de 800 cartas suyas, que muestran desde dentro los últimos años de la República.",
+  "relations": {
+    "RkRXdyNxLVBScA": "general a cuyo bando se unió en la guerra civil tras largas dudas",
+    "TV5aZWl7P3Bkfg": "enemigo al que atacó en los discursos llamados Filípicas",
+    "ZTdKI3oxOT5xZg": "dictador cuyo poder consideraba el fin de la República libre",
+    "bSFeeD1OeDFNSA": "asesinato que celebró, aunque los conspiradores no le habían informado del plan",
+    "c0VSWGFPZDt-cg": "joven heredero al que apoyó contra Antonio y que lo abandonó",
+    "ektoeD0zZFhjXQ": "autor de la Antigüedad tardía para quien sus obras fueron modelo de estilo latino y lo llevaron por primera vez a la filosofía"
+  }
 }

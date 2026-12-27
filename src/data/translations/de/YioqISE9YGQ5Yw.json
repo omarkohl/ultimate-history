@@ -1,4 +1,14 @@
 {
   "guid": "HUS0FSN_aF",
-  "name": "Albrecht von Wallenstein"
+  "name": "Albrecht von Wallenstein",
+  "known_for": "böhmischer Feldherr, der im Dreißigjährigen Krieg ein riesiges Privatheer für den Kaiser aufstellte",
+  "picture_alt": "Gemälde Wallensteins mit Schnurr- und Spitzbart, dunkler Rüstung und Kommandostab",
+  "notes": "Er bezahlte sein Heer mit Zwangsabgaben aus den besetzten Gebieten. Offiziere ermordeten ihn in Eger (Cheb), nachdem der Kaiser ihn des Verrats verdächtigt hatte. Friedrich Schiller schrieb drei Dramen über ihn. Deutsch: [ˈvalənʃtaɪn]",
+  "relations": {
+    "T2ZFaiRyaittOw": "wichtigster Gegner, gegen den er in den Dienst zurückgerufen wurde",
+    "aD9uLGd8Nlc8Qw": "Schlacht, nach der er sich nach Böhmen zurückziehen musste",
+    "bD1AWyMhLW87JA": "Krieg, in dem er als Befehlshaber des kaiserlichen Heeres reich und mächtig wurde",
+    "cTtkY0s9cSxLSw": "Astronom, der ihm Horoskope erstellte und seine letzten Jahre in seinem Dienst in Sagan verbrachte",
+    "d184W14tVlQ6Mw": "Kaiser, der ihn entließ, zurückrief und am Ende seine Tötung billigte"
+  }
 }

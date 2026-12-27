@@ -1,4 +1,14 @@
 {
   "guid": "AZ6IXwuKH]",
-  "name": "Alexandre Dumas"
+  "name": "Alexandre Dumas",
+  "known_for": "novelista y dramaturgo francés; autor de <i>Los tres mosqueteros</i> y <i>El conde de Montecristo</i>; figura destacada del Romanticismo francés",
+  "picture_alt": "Dumas en 1855",
+  "notes": "Uno de los autores franceses más prolíficos y populares; sus obras ayudaron a formar el género moderno de aventuras. En 2002 el presidente Chirac trasladó sus cenizas al Panteón en reconocimiento a su legado literario. Francés: [alɛksɑ̃dʁ dyma]",
+  "relations": {
+    "RHR5WnE1VTlScQ": "apoyó la revolución y fue candidato sin éxito a la Asamblea Nacional, reflejo de su compromiso político junto a su carrera literaria",
+    "SDRRWkQmMFY-eA": "políticamente activo en este período; había apoyado la revolución que la estableció e intentó entrar en política",
+    "cnhmL1NeaiNJUg": "contemporáneo y también líder del Romanticismo francés, que compartía círculos literarios con Dumas",
+    "d3U4STx3Q2YkWA": "convulsión que marcó el contexto político y los temas de las novelas históricas de Dumas",
+    "enAhWWYkb2xRaQ": "líder militar cuya época influyó en las novelas históricas de Dumas; el padre de Dumas sirvió como general con Napoleón"
+  }
 }

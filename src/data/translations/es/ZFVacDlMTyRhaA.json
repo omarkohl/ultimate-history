@@ -1,4 +1,14 @@
 {
   "guid": "r?PhAlvfon",
-  "name": "Tiberio"
+  "name": "Tiberio",
+  "known_for": "segundo emperador romano, general de éxito que pasó sus últimos años en la isla de Capri, lejos de Roma",
+  "picture_alt": "Busto de mármol del joven Tiberio con el pelo corto peinado sobre la frente",
+  "notes": "Dejó el tesoro lleno, pero los juicios por traición lo hicieron impopular en el Senado. La ciudad de Tiberíades, a orillas del mar de Galilea, lleva su nombre.",
+  "relations": {
+    "MSQwOTJyKThBMg": "período de paz que preservó, porque evitó nuevas guerras de conquista",
+    "RH1DWG8yZS5Naw": "predicador que fue crucificado en Judea durante su reinado",
+    "bWoxPUd5TXgyYA": "desastre tras el que aseguró la frontera del Rin",
+    "bkxQMWVSfmtlPQ": "sobrino al que mantuvo alejado de los altos cargos",
+    "c0VSWGFPZDt-cg": "padrastro que solo lo adoptó como heredero tras la muerte de otros candidatos"
+  }
 }

@@ -1,4 +1,15 @@
 {
   "guid": "c;iA+@6`a0",
-  "name": "Cicero"
+  "name": "Cicero",
+  "known_for": "größter Redner Roms, der die Republik in Reden verteidigte und Werke schrieb, die die lateinische Prosa prägten",
+  "picture_alt": "Marmorbüste des alten Cicero mit hoher Stirn und schütterem Haar",
+  "notes": "Als Konsul deckte er 63 v. Chr. die Verschwörung des Catilina auf. Mehr als 800 seiner Briefe sind erhalten und zeigen die letzten Jahre der Republik von innen.",
+  "relations": {
+    "RkRXdyNxLVBScA": "Feldherr, dessen Seite er sich im Bürgerkrieg nach langem Zögern anschloss",
+    "TV5aZWl7P3Bkfg": "Feind, den er in den Philippica genannten Reden angriff",
+    "ZTdKI3oxOT5xZg": "Diktator, dessen Macht er als Ende der freien Republik ansah",
+    "bSFeeD1OeDFNSA": "Mord, den er begrüßte, obwohl ihn die Verschwörer nicht in den Plan eingeweiht hatten",
+    "c0VSWGFPZDt-cg": "junger Erbe, den er gegen Antonius unterstützte und der ihn im Stich ließ",
+    "ektoeD0zZFhjXQ": "spätantiker Autor, dem seine Werke als Vorbild für den lateinischen Stil dienten und den sie zuerst zur Philosophie führten"
+  }
 }

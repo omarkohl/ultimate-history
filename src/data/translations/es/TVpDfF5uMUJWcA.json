@@ -1,4 +1,13 @@
 {
   "guid": "mu8sO$_5]>",
-  "name": "Revocación del Edicto de Nantes"
+  "name": "Revocación del Edicto de Nantes",
+  "summary": "Luis XIV puso fin a la tolerancia legal de los protestantes en Francia, por lo que muchos hugonotes huyeron al extranjero",
+  "picture_alt": "El Edicto de Fontainebleau manuscrito con su sello",
+  "notes": "Promulgada como Edicto de Fontainebleau el 18 de octubre de 1685. Anuló el Edicto de Nantes de 1598, promulgado por Enrique IV.",
+  "relations": {
+    "R01jLkZGJT13Iw": "orden anterior que fue anulada",
+    "RSNnLWNXXzVgVA": "decidida por el rey, que buscaba la unidad religiosa de Francia",
+    "SVVUTW9iST5ESQ": "revolución tres años después contra Jacobo II, cuya petición de tolerancia para los católicos resultó muy inoportuna tras la revocación",
+    "ZF9aYSgvYlNkYA": "puso fin a la tolerancia concedida por este rey 87 años antes"
+  }
 }

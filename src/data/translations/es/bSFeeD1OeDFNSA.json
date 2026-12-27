@@ -1,4 +1,16 @@
 {
   "guid": "nx1r[^upfm",
-  "name": "Asesinato de Julio César"
+  "name": "Asesinato de Julio César",
+  "summary": "asesinato de un dictador romano por un grupo de senadores que querían salvar la República",
+  "picture_alt": "Pintura de senadores con puñales alrededor de Julio César",
+  "notes": "El día eran los idus de marzo. Los líderes fueron Marco Junio Bruto y Cayo Casio Longino. Participaron unos 60 hombres, y la víctima recibió 23 puñaladas. La reunión tuvo lugar en una sala del Teatro de Pompeyo.",
+  "relations": {
+    "RkRXdyNxLVBScA": "rival al que César había derrotado y al pie de cuya estatua ocurrió el asesinato",
+    "TV5aZWl7P3Bkfg": "asesinato tras el que Antonio puso a la opinión pública en contra de los conspiradores",
+    "ZTdKI3oxOT5xZg": "dictador al que mataron porque los senadores temían que quisiera ser rey",
+    "c0VSWGFPZDt-cg": "asesinato que llevó a la política al joven heredero Octavio",
+    "d0J0QV1bOmE1Vg": "orador que celebró el asesinato y esperaba el regreso de la República",
+    "dkB0WzNfdn5BRg": "dramaturgo por cuya obra la mayoría de la gente conoce el suceso",
+    "dkpObjgjZEZZYA": "guerra que dejó a César sin rivales militares y llevó a la conspiración"
+  }
 }

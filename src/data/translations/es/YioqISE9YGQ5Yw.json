@@ -1,4 +1,14 @@
 {
   "guid": "DD75Ve:<][",
-  "name": "Albrecht von Wallenstein"
+  "name": "Albrecht von Wallenstein",
+  "known_for": "comandante bohemio que reclutó un enorme ejército privado para el emperador en la guerra de los Treinta Años",
+  "picture_alt": "Pintura de Wallenstein con bigote y barba puntiaguda, armadura oscura y bastón de mando",
+  "notes": "Pagaba a su ejército con contribuciones forzosas de las zonas ocupadas. Fue asesinado en Eger (Cheb) por oficiales después de que el emperador sospechara que lo traicionaba. Friedrich Schiller escribió tres dramas sobre él. Alemán: [ˈvalənʃtaɪn]",
+  "relations": {
+    "T2ZFaiRyaittOw": "adversario más importante, contra el que se le volvió a llamar al servicio",
+    "aD9uLGd8Nlc8Qw": "batalla tras la que tuvo que retirarse a Bohemia",
+    "bD1AWyMhLW87JA": "guerra en la que se hizo rico y poderoso como comandante del ejército imperial",
+    "cTtkY0s9cSxLSw": "astrónomo que le hizo horóscopos y pasó sus últimos años a su servicio en Sagan",
+    "d184W14tVlQ6Mw": "emperador que lo destituyó, volvió a llamarlo y al final aprobó su muerte"
+  }
 }

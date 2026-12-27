@@ -1,4 +1,16 @@
 {
   "guid": "r.z)K>~z.6",
-  "name": "Nero"
+  "name": "Nero",
+  "known_for": "letzter Kaiser aus der Familie des Augustus, bekannt für den Mord an seiner Mutter und seine Auftritte als Sänger",
+  "picture_alt": "Marmorkopf Neros mit dickem Hals und kurzen Locken über der Stirn",
+  "notes": "Er wurde mit 16 Jahren Kaiser. Als ihn der Senat zum Staatsfeind erklärte, nahm er sich das Leben. Das Jahr nach seinem Tod hatte vier Kaiser.",
+  "relations": {
+    "ITQpVzZTJHhybA": "Philosoph, der als Sklave seines Sekretärs Epaphroditos aufwuchs",
+    "SG1RW1tUfVdzNA": "Lehrer und Berater, dessen Einfluss die ersten Jahre seiner Herrschaft gemäßigt hielt",
+    "Si94RndLXj1vYw": "Feldherr, den er nach Judäa schickte und der im Jahr nach seinem Tod Kaiser wurde",
+    "UXJfUiZdUVFMPA": "Katastrophe, nach der er auf dem frei gewordenen Gelände das Goldene Haus errichtete, seinen riesigen Palast",
+    "bkxQMWVSfmtlPQ": "Adoptivvater und Vorgänger, der möglicherweise vergiftet wurde, um ihm Platz zu machen",
+    "c0VSWGFPZDt-cg": "Gründer seiner Dynastie und Ururgroßvater",
+    "cEdld1ZVK3hUJg": "Aufstand, der unter seiner Herrschaft begann und gegen den er einen erfahrenen Feldherrn schickte"
+  }
 }

@@ -1,4 +1,12 @@
 {
   "guid": "C37/z*0`[,",
-  "name": "Balkankriege"
+  "name": "Balkankriege",
+  "summary": "zwei Kriege, die das Osmanische Reich aus seinem gesamten europäischen Gebiet außer Ostthrakien vertrieben, Serbien vergrößerten und die Spannungen mit Österreich-Ungarn verschärften",
+  "picture_alt": "Bulgarische Postkarte der Schlacht bei Lüleburgaz 1912",
+  "notes": "Im Ersten Balkankrieg (Oktober 1912–Mai 1913) kämpfte der Balkanbund (Griechenland, Serbien, Montenegro, Bulgarien) gegen das Osmanische Reich. Die Osmanen erlitten eine katastrophale Niederlage und verloren 83 % ihrer europäischen Gebiete. Der Londoner Vertrag (Mai 1913) beendete den Krieg und schuf ein unabhängiges Albanien. Der Zweite Balkankrieg (Juni–August 1913) brach aus, als Bulgarien, unzufrieden mit seinen Gebietsgewinnen, seine früheren Verbündeten angriff. Bulgarien wurde von Serbien, Griechenland, Rumänien und dem Osmanischen Reich besiegt. Der Frieden von Bukarest (August 1913) vergrößerte Serbien erheblich. Österreich-Ungarn war über Serbiens Wachstum beunruhigt und immer entschlossener, es zu zerschlagen. Die Kriege waren ein direktes Vorspiel des Ersten Weltkriegs; ein Historiker schrieb: „Der Erste Weltkrieg war nicht der Dritte Balkankrieg; vielmehr waren die Balkankriege der Beginn des Ersten Weltkriegs.“",
+  "relations": {
+    "N3cySjg-JkVuMw": "Annexion, die den Kriegen vorausging und Serbien im Norden enttäuschte",
+    "QnFLYUg4fSlwRg": "destabilisierten die Region und vergrößerten Serbien erheblich, was Österreich-Ungarn beunruhigte und die Voraussetzungen für das Attentat auf Franz Ferdinand schuf",
+    "cShYN2daXUMoJg": "Krise, der die Kriege durch wachsende Spannungen zwischen Serbien und Österreich-Ungarn den Boden bereiteten"
+  }
 }

@@ -1,4 +1,14 @@
 {
   "guid": "lW:W7]%ofc",
-  "name": "Russische Revolution 1905"
+  "name": "Russische Revolution 1905",
+  "summary": "vom Blutsonntag ausgelöste Revolutionswelle, die Zar Nikolaus II. zu Verfassungsreformen einschließlich der Duma zwang",
+  "picture_alt": "Gemälde: Kavallerie greift am Blutsonntag Demonstranten an",
+  "notes": "Begann mit dem Blutsonntag (22. Januar 1905), als Truppen am Winterpalast auf friedliche Demonstranten unter dem Priester Georgi Gapon schossen und über 100 töteten (die Schätzungen gehen weit auseinander). Das Massaker zerstörte das Bild des Zaren als Beschützer des Volkes. Streiks breiteten sich in ganz Russland aus; im Juni meuterte das Panzerschiff Potemkin. Im Oktober entstand der Petersburger Sowjet, dessen Vorsitzender schließlich Trotzki wurde. Am 17. Oktober erließ der Zar das Oktobermanifest, das bürgerliche Freiheiten und eine gewählte Volksvertretung (Duma) versprach. Anfang 1906 hatte die Regierung die Kontrolle zurück; 15.000 Menschen wurden hingerichtet oder erschossen, 45.000 verbannt. Die Revolution scheiterte, war aber ein entscheidender Vorläufer von 1917.",
+  "relations": {
+    "K0VrU1syJn1MZQ": "schuf mit Arbeitersowjets und Meutereien Muster, die die Bolschewiki 1917 erfolgreicher nutzten",
+    "MXpMd1t9fWYpNQ": "Vorsitzender des Petersburger Sowjets während der Revolution",
+    "QnFLYUg4fSlwRg": "weil das Regime nach 1905 keine echten Reformen durchführte, war es verwundbar, als die Belastungen des Ersten Weltkriegs die Revolutionen von 1917 auslösten",
+    "V3ZLOHNEKkVrTw": "militärische Niederlage, die die Schwäche des Regimes offenlegte und die Unruhen auslöste",
+    "cXE0JDNWKHlEVA": "erste Warnung vor der Brüchigkeit des Regimes, mit Arbeitersowjets und Meutereien als Mustern, die in den Revolutionen von 1917 gipfelten"
+  }
 }

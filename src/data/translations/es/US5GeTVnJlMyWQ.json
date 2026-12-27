@@ -1,4 +1,15 @@
 {
   "guid": "mj/*[XdOd!",
-  "name": "Guerra de Independencia del Perú"
+  "name": "Guerra de Independencia del Perú",
+  "summary": "lucha por la independencia dirigida primero por San Martín, que la declaró en 1821, y luego por Bolívar, que aseguró la victoria final; culminó en 1824 en las batallas decisivas de Junín y Ayacucho, que pusieron fin al dominio español en Sudamérica",
+  "picture_alt": "Pintura de José de San Martín proclamando la independencia del Perú en Lima",
+  "notes": "San Martín desembarcó en Pisco en septiembre de 1820. La independencia se declaró el 28 de julio de 1821 en Lima. Entrevista de Guayaquil el 26 de julio de 1822 entre San Martín y Bolívar para decidir el destino político del Perú; San Martín partió el 22 de septiembre de 1822. Bolívar llegó a Lima el 1 de septiembre de 1823. Batalla de Junín el 6 de agosto de 1824, al mando de Bolívar. La batalla de Ayacucho, el 9 de diciembre de 1824, al mando de Sucre, aseguró la independencia del Perú y de toda Sudamérica.",
+  "relations": {
+    "REh5LS5sfG1KVA": "dirigió la Expedición Libertadora desde el sur, declaró la independencia el 28 de julio de 1821 y fue Protector",
+    "SEtORmNhSFRpOQ": "anterior congreso revolucionario de Bolívar",
+    "T1RmRnJVXj93Vg": "debilitaron el control colonial español",
+    "Zmt-YlJ-S0Mhbg": "mandó la decisiva batalla de Ayacucho en 1824",
+    "by9vVDdqbjJ3Vw": "dirigió la expedición del norte y tomó el mando tras la marcha de San Martín en 1822",
+    "c3VbUVs9fkVAQw": "parte de la lucha más amplia por la independencia sudamericana"
+  }
 }

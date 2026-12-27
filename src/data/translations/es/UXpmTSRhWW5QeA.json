@@ -1,4 +1,12 @@
 {
   "guid": "g->7moP[$d",
-  "name": "Horatio Nelson, 1.er vizconde Nelson"
+  "name": "Horatio Nelson, 1.er vizconde Nelson",
+  "known_for": "comandante naval británico; derrotó a la flota francesa en Trafalgar",
+  "notes": "Perdió el brazo derecho y la vista de un ojo en combates anteriores; murió en el momento de su mayor victoria, en Trafalgar.",
+  "relations": {
+    "SFg_c29DTyU-fQ": "expedición que Nelson dejó aislada al destruir la flota francesa en la batalla del Nilo",
+    "aElQYC87Lkphdw": "batalla naval culminante en la que la flota de Nelson aplastó a la armada franco-española, pero que le costó la vida",
+    "eW9LY15JaEpWbg": "también héroe militar británico, cuyas victorias en tierra complementaron el dominio naval de Nelson",
+    "enAhWWYkb2xRaQ": "principal adversario, cuyas ambiciones navales frustró Nelson una y otra vez"
+  }
 }

@@ -1,4 +1,13 @@
 {
   "guid": "wP.RFRC$xp",
-  "name": "Türkischer Befreiungskrieg"
+  "name": "Türkischer Befreiungskrieg",
+  "summary": "Krieg, in dem die Türkische Nationalbewegung die Aufteilung Anatoliens durch die Alliierten verhinderte und der zur Republik Türkei führte",
+  "picture_alt": "Fotografie: Mustafa Kemal schreitet 1922 eine Reihe Soldaten ab",
+  "notes": "Griechische Truppen landeten am 15. Mai 1919 in Smyrna (İzmir), Mustafa Kemal am 19. Mai 1919 in Samsun; beide Daten werden als Beginn genannt. Die Kämpfe endeten mit dem Waffenstillstand von Mudanya im Oktober 1922.",
+  "relations": {
+    "QCRVYXlMJmR9eA": "Führer der Nationalbewegung, der den Krieg gewann und die Republik gründete",
+    "QnFLYUg4fSlwRg": "Krieg, nach dem die Alliierten das besiegte Osmanische Reich besetzten und aufzuteilen versuchten",
+    "RWVkKT4oWzlEQQ": "Friedensvertrag, der den Krieg beendete und das Ergebnis anerkannte",
+    "d2w-OW96XWdCRQ": "britischer Premierminister, der den griechischen Feldzug in Anatolien unterstützte; dessen Scheitern trug zum Ende seiner Regierung bei"
+  }
 }

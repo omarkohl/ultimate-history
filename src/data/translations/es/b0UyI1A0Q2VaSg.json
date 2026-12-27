@@ -1,4 +1,13 @@
 {
   "guid": "Gs}[~a.[U+",
-  "name": "George Washington"
+  "name": "George Washington",
+  "known_for": "comandante del ejército estadounidense en la guerra de Independencia y primer presidente de Estados Unidos",
+  "picture_alt": "Pintura de un Washington mayor, con el pelo blanco y casaca negra",
+  "notes": "Presidente de 1789 a 1797; rechazó un tercer mandato. En su testamento liberó a las personas esclavizadas que eran de su propiedad. Nació el 11 de febrero de 1731 según el calendario juliano, en el que el año empezaba el 25 de marzo.",
+  "relations": {
+    "Y0lMUCpVRioxXw": "joven general francés que fue casi un hijo para él y dio su nombre a su propio hijo",
+    "byR0SHg6MllzUQ": "guerra que ganó como comandante en jefe, menos por grandes victorias que por mantener unido su ejército",
+    "cVRjVGZheV0hMQ": "guerra en cuya parte norteamericana adquirió su primera experiencia como oficial",
+    "djVdTkxmWUBtJg": "presidente que en 1940 rompió la costumbre de solo dos mandatos que había iniciado Washington"
+  }
 }

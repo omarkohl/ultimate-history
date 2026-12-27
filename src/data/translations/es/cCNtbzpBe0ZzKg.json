@@ -1,4 +1,13 @@
 {
   "guid": "g3Zlo`Y[k/",
-  "name": "Pedro el Grande"
+  "name": "Pedro el Grande",
+  "known_for": "zar que modernizó Rusia según el modelo de Europa occidental y fundó una nueva capital a orillas del Báltico",
+  "picture_alt": "Pintura de Pedro con armadura, banda azul y bigote pequeño, con un bastón de mando en la mano",
+  "notes": "Medía unos 2 metros. Impuso un impuesto sobre las barbas y tomó el título de emperador en 1721. Su propio hijo Alekséi fue condenado a muerte por traición y murió en prisión. San Petersburgo se fundó en 1703. Fechas del calendario juliano: nacido el 30 de mayo de 1672, muerto el 28 de enero de 1725.",
+  "relations": {
+    "SEFRL11QX2kwJA": "emperatriz posterior que se veía como la que completó su obra y le dedicó la estatua del Jinete de Bronce",
+    "ZCpnck04TW9OSQ": "guerra con la que obtuvo el acceso al mar Báltico",
+    "Zll2azJqNmdIMg": "filósofo con quien se reunió varias veces y al que pagó como asesor",
+    "aU84RmsuLi1pMg": "rey que lo recibió en los Países Bajos e Inglaterra en su viaje a Occidente de 1697-1698"
+  }
 }

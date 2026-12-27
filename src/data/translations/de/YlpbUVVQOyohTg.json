@@ -1,4 +1,15 @@
 {
   "guid": "xKwa5]FmVq",
-  "name": "Andrew Johnson"
+  "name": "Andrew Johnson",
+  "known_for": "17. US-Präsident; folgte Lincoln nach dessen Ermordung nach; in einem Amtsenthebungsverfahren angeklagt, aber freigesprochen; Gegner der Reconstruction",
+  "picture_alt": "Einfarbige Fotografie des Oberkörpers von Andrew Johnson",
+  "notes": "Einziger Senator der Südstaaten, der 1861 der Union treu blieb. Wurde 1865 Lincolns Vizepräsident und nach dessen Ermordung Präsident. Stritt mit den Radikalen Republikanern über die Reconstruction und legte sein Veto gegen Bürgerrechtsgesetze ein. 1868 vom Repräsentantenhaus wegen Verstoßes gegen den Tenure of Office Act angeklagt; im Senat entging er der Amtsenthebung um eine Stimme. Seine Nachsicht gegenüber ehemaligen Konföderierten untergrub den Schutz der befreiten Sklaven.",
+  "relations": {
+    "S3I9QVBfZGp1UA": "Präsident, dem Johnson als Vizepräsident diente und nach dessen Ermordung er nachfolgte",
+    "SGo-K0JsWGQyeQ": "General, der mit Johnson über die Reconstruction-Politik brach und ihm als Präsident nachfolgte",
+    "aThxW2BUJHlNOw": "Abschaffung der Sklaverei, die unter Johnsons Präsidentschaft ratifiziert wurde, die er aber abgelehnt hatte",
+    "aWBHKX5TSkg2PA": "Außenminister, der unter Johnson im Amt blieb und ihn im Amtsenthebungsverfahren unterstützte",
+    "cTFgJWwjfEdIIw": "letzter Feldzug des Krieges, den Johnson am 20. August 1866 formell für beendet erklärte",
+    "dUQpM1ooXWc0": "Konflikt, in dem Johnson Militärgouverneur von Tennessee und dann Vizepräsident war"
+  }
 }

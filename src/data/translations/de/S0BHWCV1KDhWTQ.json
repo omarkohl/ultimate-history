@@ -1,4 +1,12 @@
 {
   "guid": "dR+^):)Xh-",
-  "name": "Ausbruch des Vesuvs"
+  "name": "Ausbruch des Vesuvs",
+  "summary": "Vulkankatastrophe, die die römischen Städte Pompeji und Herculaneum verschüttete",
+  "picture_alt": "Gemälde des roten Ausbruchs über dem Golf von Neapel mit fliehenden Menschen im Vordergrund",
+  "notes": "Plinius der Jüngere beschrieb ihn als Augenzeuge; sein Onkel Plinius der Ältere kam dabei um. Das überlieferte Datum ist der 24. August, aber Funde wie eine Inschrift deuten auf den Oktober hin. Die Ausgrabungen in Pompeji begannen 1748.",
+  "relations": {
+    "Si94RndLXj1vYw": "Kaiser, der kurz zuvor gestorben war und die Katastrophe seinem Sohn Titus hinterließ",
+    "eksxRCk0Siw5JA": "Schriftsteller, der 1787 den Vulkan bestieg und die ausgegrabene Stadt Pompeji besuchte",
+    "emB4cFdOQ3QwVQ": "Kaiser, dem Plinius der Jüngere, der Augenzeuge der Katastrophe, später als Statthalter Briefe schrieb"
+  }
 }

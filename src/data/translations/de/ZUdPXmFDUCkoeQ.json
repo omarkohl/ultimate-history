@@ -1,4 +1,13 @@
 {
   "guid": "Ka$S-6w6`/",
-  "name": "Erzherzog Franz Ferdinand von Österreich"
+  "name": "Erzherzog Franz Ferdinand von Österreich",
+  "known_for": "Thronfolger Österreich-Ungarns; seine Ermordung löste den Ersten Weltkrieg aus",
+  "notes": "Wurde 1896 Thronfolger. Ging mit Sophie Chotek eine morganatische Ehe ein; umstritten, da ihre Kinder von der Thronfolge ausgeschlossen waren. Trat für föderalistische Reformen ein, um den Slawen im Reich mehr Autonomie zu geben. Am 28. Juni 1914 in Sarajevo mit seiner Frau von dem serbischen Nationalisten Gavrilo Princip ermordet, was den Ersten Weltkrieg auslöste. Deutsch: [fʁants ˈfɛʁdinant]",
+  "relations": {
+    "QUdjMityRy9GNQ": "angeheiratete Tante, deren tragischer Tod Franz Ferdinands eigener Ermordung vorausging",
+    "SV5RIUQhNzdLSg": "ebenfalls Angehöriger eines Herrscherhauses, dessen Reich in dem Krieg zerbrach, den Franz Ferdinands Tod auslöste",
+    "YihRV1N9MEwtPw": "seine Ermordung in Sarajevo durch Gavrilo Princip wurde zum unmittelbaren Auslöser des Ersten Weltkriegs",
+    "c1NQQUZeSW08bQ": "Onkel, dessen Thronfolger Franz Ferdinand nach dem Suizid des Kronprinzen Rudolf wurde",
+    "cnF8azMpLWlmdA": "Verfassungsregelung, die Franz Ferdinand als Kaiser reformieren wollte"
+  }
 }

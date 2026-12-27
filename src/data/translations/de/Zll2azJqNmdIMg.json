@@ -1,4 +1,15 @@
 {
   "guid": "dk7GRH~A0y",
-  "name": "Gottfried Wilhelm Leibniz"
+  "name": "Gottfried Wilhelm Leibniz",
+  "known_for": "deutscher Philosoph und Mathematiker, der unabhängig die Infinitesimalrechnung erfand und das Rechnen mit Binärzahlen beschrieb",
+  "picture_alt": "Gemälde von Leibniz mit langer dunkler Perücke und braunem Umhang",
+  "notes": "Er baute eine Rechenmaschine, die alle vier Grundrechenarten beherrschte. Seine Idee, dass wir in der besten aller möglichen Welten leben, verspottete Voltaire in Candide. Geboren am 21. Juni 1646 nach dem julianischen Kalender. Deutsch: [ˈlaɪbnɪts]",
+  "relations": {
+    "ZTZYQSlmbD40UA": "Schriftsteller, der sich mit der Figur des Doktor Pangloss über seinen Optimismus lustig machte",
+    "bDpFNjBfNGgodQ": "Philosoph, auf dessen Erkenntnistheorie er in seinen Neuen Abhandlungen Kapitel für Kapitel antwortete",
+    "c0w7KFtnPXV-cQ": "Rationalist, dessen Philosophie er weiterentwickelte und kritisierte",
+    "cCNtbzpBe0ZzKg": "Zar, den er in Fragen der Wissenschaft und des Rechts beriet und dem er eine Akademie vorschlug",
+    "cCplLy1FeTBbeA": "Bewegung, die er mit seinem Vertrauen in die Vernunft vorbereitete",
+    "cTg_fHo7dihAeA": "Rivale in einem erbitterten Streit darüber, wer die Infinitesimalrechnung zuerst erfunden hatte"
+  }
 }

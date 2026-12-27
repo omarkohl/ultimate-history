@@ -1,4 +1,18 @@
 {
   "guid": "xDW;mO2)1*",
-  "name": "Zweite Französische Republik"
+  "name": "Zweite Französische Republik",
+  "summary": "kurzlebige republikanische Staatsform nach der Revolution von 1848 in Frankreich",
+  "picture_alt": "Gemälde: Alphonse de Lamartine weist vor dem Pariser Rathaus die rote Fahne zurück",
+  "notes": "Endete, als sich Louis-Napoléon zum Kaiser Napoleon III. erklärte.",
+  "relations": {
+    "QzZgZ201dz88Lw": "Chef der provisorischen Regierung und Außenminister",
+    "R30zJUw5PXdGNg": "gehörte kurz der provisorischen Regierung an und trat für soziale Reformen ein",
+    "RHR5WnE1VTlScQ": "entstand als unmittelbare Folge der Revolution von 1848 in Frankreich",
+    "RXRkKn1tLy4xJA": "der Krieg beendete das Zweite Kaiserreich, das die Republik abgelöst hatte",
+    "ZGdpeUorQ2Q-eg": "nach dem Sturz des Zweiten Kaiserreichs entstand später ein radikaler Republikanismus",
+    "cC5pTD0jNlJoLw": "zum Präsidenten der Republik gewählt, bevor er sich zum Kaiser ausrief; geboren als Louis-Napoléon Bonaparte",
+    "cnhmL1NeaiNJUg": "beteiligte sich an der Politik und schilderte später die Kämpfe der Epoche",
+    "dGhLNjNbWlcuVA": "Innenminister der provisorischen Regierung",
+    "dVNvWDA7JDZXXQ": "Romanautor, der die Revolution unterstützte, aus der die Republik hervorging, und in die Politik zu gehen versuchte"
+  }
 }

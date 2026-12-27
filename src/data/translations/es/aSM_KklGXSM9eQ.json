@@ -1,4 +1,15 @@
 {
   "guid": "L!f,Ph^f(E",
-  "name": "Guerra de la Independencia española"
+  "name": "Guerra de la Independencia española",
+  "summary": "conflicto contra Napoleón en la península ibérica, en el que participaron España, Portugal y Gran Bretaña",
+  "picture_alt": "Cuadro de Goya «El 3 de mayo de 1808 en Madrid»: soldados franceses fusilan de noche a rebeldes españoles",
+  "notes": "Una gran sangría de recursos franceses y un punto de inflexión contra Napoleón.",
+  "relations": {
+    "T1RmRnJVXj93Vg": "parte de la lucha más amplia entre Napoleón y sus enemigos",
+    "UCFnJl8laSpHJg": "otra gran campaña que agotó los recursos de Napoleón",
+    "ZEVRejNlODx-TQ": "congreso en el que los diplomáticos trataron más tarde las consecuencias de estas campañas",
+    "ZXBMNltBQUl2aw": "reaccionó artísticamente a la lucha antinapoleónica en obras como «La victoria de Wellington»",
+    "eW9LY15JaEpWbg": "dirigió a las fuerzas británicas en España y Portugal contra Napoleón",
+    "enAhWWYkb2xRaQ": "ordenó la invasión de la península ibérica en su lucha contra Gran Bretaña"
+  }
 }

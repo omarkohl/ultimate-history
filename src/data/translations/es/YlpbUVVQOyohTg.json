@@ -1,4 +1,15 @@
 {
   "guid": "w&4T@1qfGP",
-  "name": "Andrew Johnson"
+  "name": "Andrew Johnson",
+  "known_for": "17.º presidente de EE. UU.; sucedió a Lincoln tras su asesinato; sometido a un juicio político, pero absuelto; se opuso a la Reconstrucción",
+  "picture_alt": "Fotografía monocroma de medio cuerpo de Andrew Johnson",
+  "notes": "Único senador del Sur que se mantuvo leal a la Unión en 1861. Fue vicepresidente de Lincoln en 1865 y presidente tras su asesinato. Chocó con los republicanos radicales por la Reconstrucción y vetó leyes de derechos civiles. La Cámara de Representantes lo acusó en 1868 por violar la Tenure of Office Act; el Senado lo absolvió por un voto. Su indulgencia con los antiguos confederados socavó la protección de los esclavos liberados.",
+  "relations": {
+    "S3I9QVBfZGp1UA": "presidente a quien Johnson sirvió como vicepresidente y sucedió tras su asesinato",
+    "SGo-K0JsWGQyeQ": "general que rompió con Johnson por la política de la Reconstrucción y lo sucedió como presidente",
+    "aThxW2BUJHlNOw": "abolición de la esclavitud ratificada durante la presidencia de Johnson, pero a la que él se había opuesto",
+    "aWBHKX5TSkg2PA": "secretario de Estado que siguió en el cargo con Johnson y lo apoyó durante el juicio político",
+    "cTFgJWwjfEdIIw": "última campaña de la guerra, que Johnson declaró formalmente terminada el 20 de agosto de 1866",
+    "dUQpM1ooXWc0": "conflicto durante el que Johnson fue gobernador militar de Tennessee y luego vicepresidente"
+  }
 }

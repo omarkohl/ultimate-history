@@ -1,4 +1,15 @@
 {
   "guid": "ym)?{7+_}c",
-  "name": "Gran Exposición"
+  "name": "Gran Exposición",
+  "summary": "primera exposición universal, que mostró logros industriales y culturales; se celebró en el Crystal Palace y atrajo a 6 millones de visitantes",
+  "picture_alt": "Grabado del Crystal Palace en Hyde Park con visitantes delante",
+  "notes": "Generó un superávit de 186 000 libras, con el que se fundaron el V&amp;A Museum, el Museo de Ciencias y el Museo de Historia Natural.",
+  "relations": {
+    "SjwlUS0pU19DLg": "inauguró la exposición y participó mucho en su planificación",
+    "ZjFybTRILHFxbw": "principal organizador e impulsor de la Gran Exposición",
+    "cDFLRz1mUDlUWQ": "dio paso a nuevos avances tecnológicos",
+    "czo3L2NtPH1jcQ": "la Gran Exposición fue el acontecimiento cultural que definió la época",
+    "d1hpWSh4dGNWVg": "mostró los logros de la industrialización",
+    "dGc4LFMyREpRKw": "escritor que informó sobre la exposición en su labor periodística"
+  }
 }

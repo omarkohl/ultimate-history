@@ -1,4 +1,13 @@
 {
   "guid": "mEJ61QxOF7",
-  "name": "Lucio Vero"
+  "name": "Lucio Vero",
+  "known_for": "coemperador romano con Marco Aurelio (161-169); por primera vez Roma tuvo dos emperadores con el mismo poder",
+  "notes": "Aunque a menudo eclipsado por Marco Aurelio, Lucio Vero fue un comandante militar eficaz, que dirigió la guerra contra los partos (161-166). Era conocido por su amor al placer y al lujo, en contraste con el austero Marco Aurelio. Murió de repente en 169, posiblemente de la peste que sus soldados trajeron de Partia.",
+  "relations": {
+    "K11MclVtIypsQw": "coemperador con igual autoridad (161-169), el primer arreglo así de la historia romana",
+    "OTRxVHFQXl4qfQ": "sus soldados, al volver de la guerra contra los partos (161-166), llevaron la peste al Imperio romano",
+    "Q35NZzBKQE51ew": "padre adoptivo al que Lucio sucedió en 161 junto con Marco Aurelio",
+    "VF5BKkhQPiMpXg": "esposa desde 164, que obtuvo con el matrimonio el título de Augusta",
+    "fXE8Z1dTKSZebw": "guerras por las que Lucio fue a Aquilea con Marco Aurelio en 168; murió en el camino de vuelta en 169"
+  }
 }

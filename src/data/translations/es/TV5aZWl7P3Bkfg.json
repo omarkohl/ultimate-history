@@ -1,4 +1,15 @@
 {
   "guid": "Ce8Q)I<qKs",
-  "name": "Marco Antonio"
+  "name": "Marco Antonio",
+  "known_for": "general romano que gobernó las provincias orientales, se alió con la reina de Egipto y perdió ante Octavio",
+  "notes": "Él, Octavio y Lépido formaron el Segundo Triunvirato en 43 a. C. Tras su derrota se quitó la vida en Alejandría.",
+  "relations": {
+    "TXszaWB3IVZ0aw": "reina de Egipto que fue su aliada y amante y madre de tres de sus hijos",
+    "ZTdKI3oxOT5xZg": "comandante bajo el que hizo carrera y cuyo heredero político quería ser",
+    "ZTg2PUhhSHE_eA": "derrota de la que huyó a Egipto tras las naves de Cleopatra",
+    "bSFeeD1OeDFNSA": "asesinato tras el que puso al pueblo de Roma en contra de los conspiradores",
+    "c0VSWGFPZDt-cg": "socio en el triunvirato y rival que lo derrotó",
+    "d0J0QV1bOmE1Vg": "orador a cuyos discursos contra él respondió con una condena a muerte",
+    "dkB0WzNfdn5BRg": "romano al que convirtió en personaje principal de dos obras"
+  }
 }

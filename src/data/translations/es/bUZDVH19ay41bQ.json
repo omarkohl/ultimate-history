@@ -1,4 +1,14 @@
 {
   "guid": "v3o[m`k^&U",
-  "name": "Segundo Imperio francés"
+  "name": "Segundo Imperio francés",
+  "summary": "régimen imperial de Napoleón III; período de industrialización y modernización de Francia que terminó con la derrota en la guerra franco-prusiana",
+  "picture_alt": "Grabado de la proclamación del imperio ante el ayuntamiento de París",
+  "notes": "Establecido tras el golpe de Estado del 2 de diciembre de 1851. Época de la gran reconstrucción de París y de crecimiento económico. Terminó con la captura de Napoleón III en Sedán en 1870.",
+  "relations": {
+    "RXRkKn1tLy4xJA": "guerra que acabó con el Segundo Imperio",
+    "Y2ktflBONnpuWQ": "gran empresa de política exterior de Napoleón III",
+    "cC5pTD0jNlJoLw": "sobrino de Napoleón Bonaparte que gobernó Francia como emperador",
+    "cnhmL1NeaiNJUg": "escritor que criticó con vehemencia el régimen desde su exilio en las islas del Canal",
+    "czo3L2NtPH1jcQ": "época contemporánea; Napoleón III y Victoria fueron contemporáneos"
+  }
 }

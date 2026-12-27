@@ -1,4 +1,18 @@
 {
   "guid": "J;7_e`I_Qp",
-  "name": "Segunda República francesa"
+  "name": "Segunda República francesa",
+  "summary": "efímero régimen republicano formado en Francia tras la Revolución de 1848",
+  "picture_alt": "Pintura de Alphonse de Lamartine rechazando la bandera roja ante el ayuntamiento de París",
+  "notes": "Terminó cuando Luis Napoleón se proclamó emperador como Napoleón III.",
+  "relations": {
+    "QzZgZ201dz88Lw": "jefe del Gobierno provisional y ministro de Asuntos Exteriores",
+    "R30zJUw5PXdGNg": "formó parte brevemente del Gobierno provisional, donde defendió reformas sociales",
+    "RHR5WnE1VTlScQ": "creada como resultado directo de la Revolución de 1848 en Francia",
+    "RXRkKn1tLy4xJA": "la guerra acabó con el Segundo Imperio, que había sustituido a la República",
+    "ZGdpeUorQ2Q-eg": "tras la caída del Segundo Imperio surgió más tarde un republicanismo radical",
+    "cC5pTD0jNlJoLw": "elegido presidente de la República antes de proclamarse emperador; nacido Luis Napoleón Bonaparte",
+    "cnhmL1NeaiNJUg": "participó en la política y más tarde relató las luchas de la época",
+    "dGhLNjNbWlcuVA": "ministro del Interior del Gobierno provisional",
+    "dVNvWDA7JDZXXQ": "novelista que apoyó la revolución que estableció la república e intentó entrar en política"
+  }
 }

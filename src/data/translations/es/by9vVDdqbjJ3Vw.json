@@ -1,4 +1,15 @@
 {
   "guid": "ua1-6j}+FU",
-  "name": "Simón Bolívar"
+  "name": "Simón Bolívar",
+  "known_for": "líder revolucionario sudamericano; liberó varias colonias del dominio español",
+  "notes": "Conocido como «El Libertador»; liberó Venezuela, Colombia, Ecuador, Perú y Bolivia (que lleva su nombre). Español: [siˈmon boˈliβaɾ]",
+  "relations": {
+    "REh5LS5sfG1KVA": "también libertador, con quien Bolívar coordinó esfuerzos para liberar Sudamérica",
+    "SEtORmNhSFRpOQ": "asamblea constituyente en la que Bolívar expuso su visión de la Gran Colombia",
+    "Tz52b2BUXTwrcA": "aliado político que ayudó a establecer la Gran Colombia junto a Bolívar",
+    "US5GeTVnJlMyWQ": "guerra en la que Bolívar dirigió la expedición del norte y tomó el mando tras la marcha de San Martín en 1822",
+    "Zmt-YlJ-S0Mhbg": "general de confianza que logró victorias clave en las campañas de independencia de Bolívar",
+    "byk0cn4lbW5LQg": "creó la república que lo ayudó con armas y refugio en 1816",
+    "c3VbUVs9fkVAQw": "prolongada lucha en la que Bolívar dirigió a los patriotas contra el dominio colonial español"
+  }
 }

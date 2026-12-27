@@ -1,4 +1,13 @@
 {
   "guid": "eiy<iD])wO",
-  "name": "Robert E. Lee"
+  "name": "Robert E. Lee",
+  "known_for": "general confederado durante la guerra de Secesión",
+  "notes": "Considerado un hábil táctico; se convirtió en símbolo del Sur de posguerra.",
+  "relations": {
+    "SGo-K0JsWGQyeQ": "general de la Unión cuyas implacables campañas forzaron finalmente la rendición de Lee",
+    "aEJXYjBjPSlqaQ": "presidente de la Confederación bajo el que Lee sirvió como su principal general",
+    "cTFgJWwjfEdIIw": "operaciones finales que culminaron en la rendición de Lee y el fin de hecho de la Confederación",
+    "cnUxXWdHaE5RcA": "comandante de cuerpo confederado, de toda confianza, que ejecutó con gran eficacia las estrategias de Lee",
+    "dUQpM1ooXWc0": "conflicto central en el que Lee se convirtió en el principal líder militar de la Confederación"
+  }
 }

@@ -1,4 +1,14 @@
 {
   "guid": "Ep~e]4WOR|",
-  "name": "Atombombenabwürfe auf Hiroshima und Nagasaki"
+  "name": "Atombombenabwürfe auf Hiroshima und Nagasaki",
+  "summary": "erster und einziger Einsatz von Atomwaffen in einem Krieg",
+  "picture_alt": "Zwei Fotografien der Atompilze über Hiroshima und Nagasaki",
+  "notes": "Die Bomben, Little Boy und Fat Man genannt, wurden im Manhattan-Projekt entwickelt. Zwischen 150.000 und 246.000 Menschen starben, die meisten davon Zivilisten. Ob die Abwürfe nötig waren, um den Krieg zu beenden, ist bis heute umstritten.",
+  "relations": {
+    "QklhUS8uay48MA": "Krieg, der wenige Tage später mit der japanischen Kapitulation endete",
+    "REo4OS5ZM0Z1Wg": "Präsident, der den Einsatz der Bomben genehmigte",
+    "ZUt3RFQwdyh1Lg": "Kaiser, der sich nach den Bomben und der sowjetischen Kriegserklärung für die Kapitulation entschied",
+    "azlIM2ZVJENPOw": "Angriff, mit dem der Krieg zwischen den beiden Ländern begonnen hatte",
+    "djVdTkxmWUBtJg": "Präsident, der das Projekt zum Bau der Bombe gestartet hatte"
+  }
 }

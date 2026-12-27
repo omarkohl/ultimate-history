@@ -1,4 +1,27 @@
 {
   "guid": "BA{XFP~,]L",
-  "name": "Napoleonische Kriege"
+  "name": "Napoleonische Kriege",
+  "summary": "Reihe großer europäischer Konflikte zwischen Napoleons französischem Kaiserreich und wechselnden Koalitionen",
+  "picture_alt": "Gemälde Napoleons zu Pferd in der Schlacht bei Austerlitz",
+  "notes": "Diese Kriege zeichneten die Grenzen Europas grundlegend neu und verbreiteten Napoleons Rechtsreformen weit über Frankreich hinaus. Außerdem beschleunigten sie den Nationalismus in Deutschland, Italien und Spanien.",
+  "relations": {
+    "RGg9JWl3PT4qUg": "diplomatisches System, das die Wiederholung solcher Konflikte verhindern sollte",
+    "SFg_c29DTyU-fQ": "Expedition, die ein Vorläufer der Kriege war",
+    "TmEhO216Z1d8Lg": "gegen Napoleon verbündet; spielte eine Schlüsselrolle bei dessen endgültiger Niederlage",
+    "UCFnJl8laSpHJg": "entscheidender Wendepunkt der Kriege",
+    "UHlETl9USEkmZg": "letzte Schlacht der Kriege",
+    "US5GeTVnJlMyWQ": "Unabhängigkeitskrieg, der möglich wurde, weil der Konflikt die spanische Kolonialherrschaft schwächte",
+    "ZEVRejNlODx-TQ": "Neuordnung, die die Kriege beendete und Europa umgestaltete",
+    "ZTB3enw7dVcqQw": "wichtigste militärische Persönlichkeit Russlands in den Kriegen",
+    "aElQYC87Lkphdw": "entscheidende Seeschlacht der Kriege",
+    "aSM_KklGXSM9eQ": "einer der großen Feldzüge des umfassenderen Napoleonischen Konflikts",
+    "ajZ6UipjKlpxdw": "Feldmarschall, der die preußischen Truppen gegen die französische Vorherrschaft führte",
+    "c3VbUVs9fkVAQw": "Unabhängigkeitskrieg, der möglich wurde, weil die europäischen Konflikte die spanische Kontrolle schwächten",
+    "cCplLy1FeTBbeA": "geistige Bewegung, deren politische Ideen die Kriege auf die Probe stellten und verbreiteten",
+    "ckElXXw-UGJEZw": "britischer Staatsmann, der die Strategie der Koalition koordinierte",
+    "d3U4STx3Q2YkWA": "die Kriege gingen aus den revolutionären Umwälzungen in Frankreich hervor",
+    "dFIxXzRZPnF6cg": "Staatsmann, der Österreichs Überleben und schließlichen Sieg sicherte",
+    "eW9LY15JaEpWbg": "befehligte die britischen und verbündeten Truppen und besiegte Napoleon bei Waterloo",
+    "enAhWWYkb2xRaQ": "führte Frankreich in einer Reihe von Feldzügen, die Europa umgestalteten"
+  }
 }

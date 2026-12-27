@@ -1,4 +1,11 @@
 {
   "guid": "n`xx2JF<^~",
-  "name": "Prozess gegen Galilei"
+  "name": "Prozess gegen Galilei",
+  "summary": "die römische Inquisition befand Galilei wegen seines Eintretens für den Heliozentrismus der Ketzerei „dringend verdächtig“; er schwor ab und lebte bis zu seinem Tod unter Hausarrest",
+  "picture_alt": "Gemälde: Galilei steht vor der Inquisition",
+  "notes": "Der Prozess folgte auf die Veröffentlichung seines Dialogs über die beiden hauptsächlichsten Weltsysteme im Jahr 1632.",
+  "relations": {
+    "RkNIZSEseCYyZQ": "wegen seines Eintretens für den Heliozentrismus verurteilt und unter Hausarrest gestellt",
+    "c0w7KFtnPXV-cQ": "Philosoph, der wegen Galileis Verurteilung auf die Veröffentlichung seiner Abhandlung über die Welt verzichtete"
+  }
 }

@@ -1,4 +1,13 @@
 {
   "guid": "LdP=JBZ+]Q",
-  "name": "Jefferson Davis"
+  "name": "Jefferson Davis",
+  "known_for": "presidente de los Estados Confederados; dirigió el Sur durante la guerra civil",
+  "notes": "Antiguo senador de EE. UU. y secretario de Guerra con Franklin Pierce. Elegido presidente confederado en febrero de 1861. Tuvo que lidiar con la política interna confederada y con gobernadores que se resistían a la autoridad central. Capturado en Georgia en mayo de 1865 y encarcelado dos años, pero nunca juzgado por traición.",
+  "relations": {
+    "S3I9QVBfZGp1UA": "presidente rival contra cuyo Gobierno de la Unión luchó la Confederación de Davis",
+    "Z3x8ZClrXngtcA": "general en jefe de los ejércitos confederados, de cuyo liderazgo militar dependía Davis",
+    "aDZAckVfTj95Tg": "antiguo colega del Senado con quien Davis debatió sobre la esclavitud y los derechos de los estados",
+    "cnUxXWdHaE5RcA": "general de cuyos éxitos en el campo de batalla dependían en gran medida las esperanzas militares de Davis",
+    "dUQpM1ooXWc0": "conflicto en el que Davis fue presidente de los Estados Confederados de 1861 a 1865"
+  }
 }

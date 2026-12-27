@@ -1,4 +1,24 @@
 {
   "guid": "pFX{>OD;g~",
-  "name": "Winston Churchill"
+  "name": "Winston Churchill",
+  "known_for": "primer ministro británico que dirigió el país durante la Segunda Guerra Mundial y se negó a negociar con Hitler",
+  "picture_alt": "Fotografía en blanco y negro de Churchill con el ceño fruncido, traje oscuro y una mano en la cadera",
+  "notes": "En su primer discurso como primer ministro ofreció «sangre, esfuerzo, lágrimas y sudor». Perdió las elecciones de julio de 1945, pero volvió a ser primer ministro de 1951 a 1955. Ganó el Premio Nobel de Literatura en 1953.",
+  "relations": {
+    "N3Vdakt7Kk9RSg": "campaña fallida que había impulsado como primer lord del Almirantazgo y que le costó el cargo",
+    "Q098LzBpLihQeg": "campaña que empezó el día en que llegó a primer ministro",
+    "QklhUS8uay48MA": "guerra que lo convirtió en símbolo de la resistencia británica",
+    "QnFLYUg4fSlwRg": "guerra en la que fue primer lord del Almirantazgo, oficial en el frente y ministro de Municiones",
+    "R1deN1VWTCtLRg": "predecesor cuya política de apaciguamiento había criticado y en cuyo gabinete de guerra fue primer lord del Almirantazgo",
+    "TTg7NE5VdFBbaA": "campaña a la que dio nombre en un discurso antes de que empezara",
+    "TU5nN3l1Zm9jZQ": "conferencia en la que fue el más débil de los tres líderes",
+    "Ty9NVFhXR2VBUg": "desembarco que durante mucho tiempo quiso retrasar porque temía grandes pérdidas",
+    "UExfSj4kVWBfdQ": "líder de la Francia Libre, a quien apoyó en Londres desde junio de 1940",
+    "UUVGald9P2Y0PA": "aliado contra Alemania, aunque él fue toda su vida enemigo del comunismo",
+    "ZFkyKmxAaTNLTA": "enemigo con el que se negó a negociar en 1940",
+    "azlIM2ZVJENPOw": "ataque que le trajo el aliado estadounidense que esperaba",
+    "d2w-OW96XWdCRQ": "amigo y compañero de partido en los años liberales, que lo nombró ministro de Municiones en 1917",
+    "djVdTkxmWUBtJg": "estrecho aliado con el que anunció la Carta del Atlántico en agosto de 1941",
+    "eW9MX0gkb210Uw": "acuerdo que condenó en el Parlamento como una derrota total"
+  }
 }

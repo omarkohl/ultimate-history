@@ -1,4 +1,13 @@
 {
   "guid": "l]^1^[N6hQ",
-  "name": "Erich von Falkenhayn"
+  "name": "Erich von Falkenhayn",
+  "known_for": "deutscher Generalstabschef, der die Schlacht um Verdun mit der Strategie plante, Frankreich „weißbluten“ zu lassen",
+  "notes": "Folgte im September 1914 nach dem Scheitern an der Marne Helmuth von Moltke dem Jüngeren als Chef des Generalstabs. Entwarf Ende 1915 die Strategie für Verdun, weil er glaubte, Frankreich in eine Abnutzungsschlacht zwingen zu können, die es nicht gewinnen konnte. Die Strategie erreichte ihre Ziele nicht und kostete Deutschland fast ebenso viele Verluste wie Frankreich. Im August 1916 durch Hindenburg und Ludendorff abgelöst. Befehligte später Truppen in Rumänien und im Nahen Osten. Deutsch: [ˈeːʁɪç fɔn ˈfalkənhaɪn]",
+  "relations": {
+    "I3NUckJ6KEpbVw": "Nachfolger, der ihn im August 1916 als Generalstabschef ablöste, nachdem die Verdun-Strategie keine Entscheidung gebracht hatte",
+    "QnFLYUg4fSlwRg": "Krieg, in dem er deutscher Generalstabschef war (1914–1916) und große Operationen wie Verdun leitete, bis ihn Hindenburg und Ludendorff ablösten",
+    "b0xUZFElJEEqKw": "entwarf die berüchtigte Strategie, Frankreich durch eine Abnutzungsschlacht um eine Stellung „weißbluten“ zu lassen, die es um jeden Preis verteidigen würde",
+    "bVNSaHRZXUdHZA": "Kaiser, unter dem er Generalstabschef war und der seine Strategie trotz der ungeheuren Menschenverluste billigte",
+    "e291bnVaKE9FOA": "Vorgänger, dem er im September 1914 nach dessen Scheitern an der Marne als Chef des Generalstabs folgte"
+  }
 }

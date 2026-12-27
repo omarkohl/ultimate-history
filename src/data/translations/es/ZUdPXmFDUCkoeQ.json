@@ -1,4 +1,13 @@
 {
   "guid": "OE|=df&`Oh",
-  "name": "Archiduque Francisco Fernando de Austria"
+  "name": "Archiduque Francisco Fernando de Austria",
+  "known_for": "heredero al trono austrohúngaro; su asesinato desencadenó la Primera Guerra Mundial",
+  "notes": "Pasó a ser heredero en 1896. Contrajo matrimonio morganático con Sofía Chotek, lo que causó polémica, pues sus hijos quedaban excluidos de la sucesión. Defendió reformas federalistas para dar a los eslavos más autonomía dentro del imperio. Fue asesinado con su esposa en Sarajevo el 28 de junio de 1914 por el nacionalista serbio Gavrilo Princip, lo que precipitó la Primera Guerra Mundial. Alemán: [fʁants ˈfɛʁdinant]",
+  "relations": {
+    "QUdjMityRy9GNQ": "tía política cuya trágica muerte precedió al asesinato del propio Francisco Fernando",
+    "SV5RIUQhNzdLSg": "también miembro de la realeza, cuyo imperio se derrumbaría en la guerra que desencadenó la muerte de Francisco Fernando",
+    "YihRV1N9MEwtPw": "su asesinato en Sarajevo a manos de Gavrilo Princip fue el detonante inmediato de la Primera Guerra Mundial",
+    "c1NQQUZeSW08bQ": "tío de quien Francisco Fernando pasó a ser heredero tras el suicidio del príncipe heredero Rodolfo",
+    "cnF8azMpLWlmdA": "acuerdo constitucional que Francisco Fernando planeaba reformar si llegaba a emperador"
+  }
 }

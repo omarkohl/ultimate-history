@@ -1,4 +1,15 @@
 {
   "guid": "k)r{tjiMk4",
-  "name": "Friedrich Engels"
+  "name": "Friedrich Engels",
+  "known_for": "coautor, con Karl Marx, de obras fundacionales del socialismo",
+  "picture_alt": "Primer plano de Engels mirando a la derecha",
+  "notes": "Financió a Marx durante años; escribió mucho sobre las clases y el trabajo industrial. Alemán: [ˈfʁiːdʁɪç ˈɛŋəls]",
+  "relations": {
+    "RHR5WnE1VTlScQ": "convulsiones en las que participaron Engels y Marx y que marcaron su análisis político",
+    "Rm5YPXB4MypiLg": "el colaborador y socio intelectual más cercano, con quien Engels desarrolló la teoría marxista",
+    "Z2dOKHR5Kjx0dg": "organización que Engels ayudó a guiar, sobre todo cuando empeoró la salud de Marx",
+    "akhxYkwkajtqLA": "aliado socialista que trabajó con Engels para difundir las ideas marxistas en Alemania",
+    "cWhYfSRuUjNiJA": "anarquista a quien Engels y Marx expulsaron de la Internacional",
+    "d1hpWSh4dGNWVg": "contexto económico que Engels analizó en detalle, en especial la situación de la clase obrera"
+  }
 }

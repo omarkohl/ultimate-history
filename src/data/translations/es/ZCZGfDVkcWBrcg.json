@@ -1,4 +1,16 @@
 {
   "guid": "Qor5^LhM<-",
-  "name": "Creación de la Unión Soviética"
+  "name": "Creación de la Unión Soviética",
+  "summary": "unión de las repúblicas soviéticas de Rusia, Ucrania, Bielorrusia y Transcaucasia en un solo Estado comunista",
+  "picture_alt": "Cubierta de la declaración y el tratado que fundaron la Unión Soviética",
+  "notes": "El Estado existió hasta diciembre de 1991. El nombre completo era Unión de Repúblicas Socialistas Soviéticas (URSS).",
+  "relations": {
+    "K0VrU1syJn1MZQ": "revolución que llevó al poder a los bolcheviques y dio lugar al nuevo Estado",
+    "MXpMd1t9fWYpNQ": "fundador del Ejército Rojo, que había ganado los territorios de la unión; fue expulsado del país en 1929",
+    "TT03aS85W3k1Tw": "jefe del primer Gobierno soviético, que insistió en una unión de repúblicas formalmente iguales",
+    "TlhaNihDQV4hRQ": "apoyó al Kuomintang de Sun con asesores y armas poco después de su fundación",
+    "UUVGald9P2Y0PA": "comisario de las Nacionalidades que preparó la unión y más tarde la gobernó como dictador",
+    "a2R5fF0_MnBAKg": "condujo, con Stalin, al terror contra sus propios ciudadanos",
+    "ez5VQF1DJitAaA": "guerra cuya victoria bolchevique hizo posible la unión"
+  }
 }

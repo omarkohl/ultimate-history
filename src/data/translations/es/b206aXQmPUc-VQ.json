@@ -1,4 +1,14 @@
 {
   "guid": "toaJ|Oh=Vv",
-  "name": "Declaración de Independencia de los Estados Unidos"
+  "name": "Declaración de Independencia de los Estados Unidos",
+  "summary": "documento con el que trece colonias dejaron el Imperio británico y declararon que todos los hombres son creados iguales",
+  "picture_alt": "El documento manuscrito con las firmas al pie",
+  "notes": "Thomas Jefferson fue el autor principal. El Congreso votó por la independencia el 2 de julio y adoptó el texto el 4 de julio de 1776; la mayoría de los delegados lo firmó el 2 de agosto. Nombra «la vida, la libertad y la búsqueda de la felicidad» como derechos de todas las personas.",
+  "relations": {
+    "S3I9QVBfZGp1UA": "presidente que basó su discurso de Gettysburg en la frase de que todos los hombres son creados iguales",
+    "bDpFNjBfNGgodQ": "filósofo cuya teoría de los derechos naturales influyó en el texto",
+    "byR0SHg6MllzUQ": "adoptada en el segundo año de la guerra",
+    "cCplLy1FeTBbeA": "movimiento cuyas ideas de derechos naturales y gobierno por consentimiento expresa el texto",
+    "d3U4STx3Q2YkWA": "revolución cuya Declaración de los Derechos del Hombre siguió este ejemplo trece años después"
+  }
 }

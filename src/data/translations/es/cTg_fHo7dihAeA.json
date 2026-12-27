@@ -1,4 +1,14 @@
 {
   "guid": "D%l%6p,ddB",
-  "name": "Isaac Newton"
+  "name": "Isaac Newton",
+  "known_for": "físico y matemático inglés que formuló las leyes del movimiento y la gravitación universal en los Principia (1687)",
+  "picture_alt": "Retrato de Isaac Newton con cerca de cincuenta años, largo pelo gris y ropaje marrón oscuro",
+  "notes": "Nació el 25 de diciembre de 1642 según el calendario juliano, usado entonces en Inglaterra, que es el 4 de enero de 1643 en el gregoriano. Murió el 20 de marzo del calendario juliano.",
+  "relations": {
+    "RkNIZSEseCYyZQ": "amplió los estudios de Galileo sobre la caída de los cuerpos y el movimiento hasta las leyes generales del movimiento y la gravitación",
+    "ZTZYQSlmbD40UA": "escritor que difundió la física de Newton en Francia y ayudó a dar a conocer la historia de la manzana que cae",
+    "Zll2azJqNmdIMg": "rival que publicó primero, pero al que acusó de robo; hoy se considera a ambos inventores independientes",
+    "cCRwU3VBW3I1Uw": "fue el autor de los Principia",
+    "cTtkY0s9cSxLSw": "demostró que las leyes de Kepler del movimiento planetario se derivan de su ley de la gravitación universal"
+  }
 }

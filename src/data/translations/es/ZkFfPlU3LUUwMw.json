@@ -1,4 +1,12 @@
 {
   "guid": "h0x^Ym~-HN",
-  "name": "Batalla del Puente Milvio"
+  "name": "Batalla del Puente Milvio",
+  "summary": "batalla junto al Tíber en la que Constantino derrotó a su rival Majencio y ganó Roma",
+  "picture_alt": "Fresco de la batalla, con Constantino en un caballo blanco",
+  "notes": "Según autores cristianos, antes de la batalla vio un signo de Cristo y las palabras «Con este signo vencerás». Majencio se ahogó en el río.",
+  "relations": {
+    "SUkmJkNld3JmPA": "comandante que obtuvo el control de la mitad occidental del Imperio",
+    "YDBxM1FoQGpN": "acuerdo unos meses después que dio protección legal a los cristianos",
+    "ZCloTVlpaTI9eQ": "antiguo emperador cuyo sistema de cuatro gobernantes había degenerado en una guerra entre los hijos de sus socios"
+  }
 }

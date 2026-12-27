@@ -1,4 +1,11 @@
 {
   "guid": "gpb`1G}(ps",
-  "name": "Escipión el Africano"
+  "name": "Escipión el Africano",
+  "known_for": "general romano que ganó la segunda guerra púnica con un ataque a la propia Cartago",
+  "notes": "Recibió el nombre de Africano por su victoria en Zama en 202 a. C. Tras ataques políticos en Roma dejó la ciudad, amargado por su falta de gratitud.",
+  "relations": {
+    "aDA_Lk01IXdjbg": "guerra que ganó su nieto adoptivo, Escipión Emiliano",
+    "dyRRLiR4cm5Qeg": "adversario al que derrotó en Zama y con quien se dice que se entrevistó antes de la batalla",
+    "eXk-TT5gbi5pcw": "guerra a la que puso fin con campañas en Hispania y África"
+  }
 }

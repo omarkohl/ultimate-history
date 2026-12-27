@@ -1,4 +1,13 @@
 {
   "guid": "E$t9/V%O_A",
-  "name": "Seneca"
+  "name": "Seneca",
+  "known_for": "stoischer Philosoph, Tragödiendichter und Berater eines römischen Kaisers, der ihn später zur Selbsttötung zwang",
+  "picture_alt": "Doppelherme aus Marmor mit dem Kopf des kahlen Seneca im Vordergrund",
+  "notes": "Geboren in Córdoba in Spanien. In seinen Briefen an Lucilius gibt er praktische Ratschläge über Zeit, Reichtum und Tod. Kritiker wiesen darauf hin, dass er das einfache Leben pries, aber einer der reichsten Männer Roms war.",
+  "relations": {
+    "ITQpVzZTJHhybA": "jüngerer Stoiker, der aus der Sklaverei kam, nicht aus dem Reichtum",
+    "K11MclVtIypsQw": "späterer Stoiker, der als Kaiser die Macht besaß, die er selbst nur beraten hatte",
+    "bkxQMWVSfmtlPQ": "Kaiser, der ihn für acht Jahre nach Korsika verbannte",
+    "c0wsd3NEe05EYw": "Schüler, den er als Kaiser lenkte und der nach einer Verschwörung seinen Tod befahl"
+  }
 }

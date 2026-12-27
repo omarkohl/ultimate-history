@@ -1,4 +1,16 @@
 {
   "guid": "p`F:ak_}{;",
-  "name": "Karl II. von England"
+  "name": "Karl II. von England",
+  "known_for": "König, „Merry Monarch“ (fröhlicher Monarch) genannt, der aus dem Exil zurückkehrte und Theater und Vergnügen wieder an den Hof brachte",
+  "picture_alt": "Gemälde Karls, sitzend in rot-blauen Gewändern, mit langem dunklem Haar und dünnem Schnurrbart",
+  "notes": "Nach einer Niederlage bei Worcester versteckte er sich 1651 in einer Eiche; deshalb heißen viele Pubs Royal Oak. Er hatte viele Kinder, aber keine mit seiner Frau. Die Daten folgen dem julianischen Kalender.",
+  "relations": {
+    "Q2MsKF5dfE1KQw": "Ereignis, das ihn ohne Schlacht auf den Thron zurückbrachte",
+    "RSNnLWNXXzVgVA": "Cousin, mit dem er 1670 einen Geheimvertrag schloss und der ihm Geld zahlte",
+    "RSxjfSY8Zkh9Og": "früherer Lehrer, den er gegen dessen Kritiker in der Kirche schützte",
+    "Rn1CKm8pOXN4JQ": "Bruder und Nachfolger, den er gegen Versuche verteidigte, ihn als Katholiken von der Thronfolge auszuschließen",
+    "aEBPTXg8RnN5Rw": "Vater, dessen Hinrichtung er später an den Verantwortlichen rächte",
+    "aU84RmsuLi1pMg": "Neffe, gegen dessen niederländische Republik er 1672 Krieg führte",
+    "eVUvX1BVW1QpQg": "Katastrophe, bei der er persönlich half, das Feuer zu bekämpfen"
+  }
 }

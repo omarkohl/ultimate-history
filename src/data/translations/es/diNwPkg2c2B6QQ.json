@@ -1,4 +1,23 @@
 {
   "guid": "O4Z*uxG6TP",
-  "name": "Largo siglo XIX"
+  "name": "Largo siglo XIX",
+  "summary": "época de revoluciones, industrialización e imperios europeos, entre la Revolución francesa y el estallido de la Primera Guerra Mundial",
+  "picture_alt": "Cuadro de Delacroix «La Libertad guiando al pueblo», sobre la Revolución de Julio de 1830",
+  "notes": "El historiador británico Eric Hobsbawm popularizó el término. Lo dividió en la era de la revolución (1789-1848), la era del capital (1848-1875) y la era del imperio (1875-1914). Algunos historiadores usan otras fechas, por ejemplo 1750-1914.",
+  "relations": {
+    "QnFLYUg4fSlwRg": "guerra cuyo estallido marca su final",
+    "Rm5YPXB4MypiLg": "pensador cuya crítica del capitalismo industrial marcó el movimiento obrero",
+    "TDItZ2sjO09oSw": "vino más tarde, después de que la Primera Guerra Mundial acabara con el viejo orden en Europa",
+    "Tk5lYWx2XkNNfA": "reparto de casi toda África entre imperios europeos",
+    "YlpnWEh1cCRWdA": "creación de una nueva gran potencia en el centro de Europa",
+    "ZUx1MS5oTEVIZA": "estadista que unió Alemania y cambió el equilibrio de poder en Europa",
+    "cCplLy1FeTBbeA": "movimiento anterior, cuyas ideas influyeron en la Revolución francesa",
+    "czo3L2NtPH1jcQ": "reinado de la reina Victoria dentro de esta época, cuando la industria y el imperio británicos estaban en su apogeo",
+    "d1hpWSh4dGNWVg": "paso a las máquinas y las fábricas, que transformó la economía y la sociedad",
+    "d3U4STx3Q2YkWA": "revolución cuyo comienzo marca su inicio",
+    "dFIxXzRZPnF6cg": "estadista austriaco que intentó contener la revolución y el nacionalismo en su primera mitad",
+    "dTtxZ0E0Ql5qOQ": "emperador en cuyo reinado Japón se convirtió en potencia industrial y colonial",
+    "dX5KWj8_fFMpTA": "lo precedió, con la Reforma y la Ilustración",
+    "enAhWWYkb2xRaQ": "general y emperador que difundió por Europa, mediante la guerra, muchas ideas de la Revolución francesa"
+  }
 }

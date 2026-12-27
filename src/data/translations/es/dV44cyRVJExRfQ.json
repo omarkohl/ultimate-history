@@ -1,4 +1,12 @@
 {
   "guid": "ilZ1t4Ho8>",
-  "name": "Eduardo VII"
+  "name": "Eduardo VII",
+  "known_for": "rey del Reino Unido que cultivó la Entente Cordiale con Francia",
+  "notes": "Nació el 9 de noviembre de 1841 como Albert Edward, hijo mayor de la reina Victoria y el príncipe Alberto. Esperó 59 años para ser rey. Conocido por su encanto, su amor al placer y su don de gentes. Fue el rey Eduardo VII en 1901, a la muerte de su madre. En 1903 hizo una visita triunfal a París, donde se ganó con su encanto personal a una multitud al principio hostil, un paso decisivo hacia la Entente Cordiale. Las negociaciones detalladas las llevaron lord Lansdowne y Théophile Delcassé, pero la influencia y los incansables esfuerzos de Eduardo fueron esenciales. La Entente Cordiale, firmada el 8 de abril de 1904, resolvió las disputas coloniales con Francia y sentó las bases de las potencias aliadas de la Primera Guerra Mundial. También cultivó buenas relaciones con Rusia, lo que contribuyó a la Triple Entente (1907). En su reinado la política exterior británica pasó del aislamiento a las alianzas continentales. Murió el 6 de mayo de 1910.",
+  "relations": {
+    "KSZzc2gwKTBeNg": "destitución por Guillermo II cuando Eduardo aún era príncipe de Gales; durante el reinado posterior de Eduardo se forjaron las alianzas que Bismarck había querido evitar",
+    "KkRhK31oPX5NSQ": "acuerdo a cuyo ambiente diplomático contribuyó Eduardo con visitas de Estado a París",
+    "NUNZOXBsJHJ5dQ": "acuerdo firmado durante su reinado que completó sus esfuerzos por alinear a Gran Bretaña con Francia y Rusia",
+    "bVNSaHRZXUdHZA": "sobrino (Eduardo era hermano de la madre de Guillermo); los esfuerzos diplomáticos de Eduardo por la Entente Cordiale y la Triple Entente contrarrestaron la influencia alemana"
+  }
 }

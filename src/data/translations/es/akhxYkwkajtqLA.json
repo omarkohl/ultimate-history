@@ -1,4 +1,13 @@
 {
   "guid": "ppXT2h^(",
-  "name": "Wilhelm Liebknecht"
+  "name": "Wilhelm Liebknecht",
+  "known_for": "líder socialista alemán; cofundador del Partido Socialdemócrata de Alemania",
+  "notes": "Encarcelado varias veces por sus actividades políticas; ayudó a sentar las bases de la socialdemocracia alemana pese a la represiva legislación antisocialista de Bismarck.",
+  "relations": {
+    "Rm5YPXB4MypiLg": "estrecho aliado cuyas ideas difundió Liebknecht en Alemania",
+    "YlpnWEh1cCRWdA": "contexto político en el que Liebknecht organizó la oposición socialista",
+    "Z2dOKHR5Kjx0dg": "organización en la que Liebknecht trabajó junto a Marx para unir a los movimientos obreros",
+    "ZUx1MS5oTEVIZA": "canciller cuyas leyes antisocialistas iban dirigidas contra el partido de Liebknecht",
+    "b2s3c2RubyEuMw": "colaborador en la construcción del movimiento socialista alemán"
+  }
 }

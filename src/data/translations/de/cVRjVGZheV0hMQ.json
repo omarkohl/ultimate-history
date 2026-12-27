@@ -1,4 +1,15 @@
 {
   "guid": "yJh4`)GH<{",
-  "name": "Siebenjähriger Krieg"
+  "name": "Siebenjähriger Krieg",
+  "summary": "weltweiter Krieg zwischen zwei europäischen Bündnissen, der Großbritannien zur führenden Kolonialmacht und Preußen zur Großmacht machte",
+  "picture_alt": "Gemälde vom Tod General Wolfes bei Québec",
+  "notes": "Großbritannien und Preußen kämpften gegen Frankreich, Österreich, Russland und andere in Europa, Nordamerika und Indien. Der nordamerikanische Teil, der „French and Indian War“, hatte 1754 begonnen. In den Friedensverträgen von 1763 verlor Frankreich Kanada, und Preußen behielt Schlesien.",
+  "relations": {
+    "RHVmY3hdIXwlOw": "früherer Krieg, mit dem Großbritanniens Aufstieg zur See- und Kolonialmacht begonnen hatte",
+    "Ri87UXFQLklxXw": "König von Preußen, der gleichzeitig gegen drei Großmächte kämpfte",
+    "S2hzN1IpLzxOJA": "Herrscherin, deren Wunsch, Schlesien zurückzugewinnen, eine der Ursachen war",
+    "SEFRL11QX2kwJA": "Kaiserin, unter der Russland nach ihrem Staatsstreich den Krieg gegen Preußen nicht wieder aufnahm",
+    "b0UyI1A0Q2VaSg": "Befehlshaber, unter dem als jungem Offizier Truppen 1754 die ersten Schüsse des Krieges in Nordamerika abgaben",
+    "byR0SHg6MllzUQ": "Krieg, zu dem er führte: Die britischen Steuern danach trieben die amerikanischen Kolonisten zum Aufstand"
+  }
 }

@@ -1,4 +1,13 @@
 {
   "guid": "IW;wvDkbbv",
-  "name": "Robert E. Lee"
+  "name": "Robert E. Lee",
+  "known_for": "General der Konföderierten im Amerikanischen Bürgerkrieg",
+  "notes": "Gilt als geschickter Taktiker; wurde zu einer Symbolfigur der Südstaaten nach dem Krieg.",
+  "relations": {
+    "SGo-K0JsWGQyeQ": "Unionsgeneral, dessen unerbittliche Feldzüge Lee schließlich zur Kapitulation zwangen",
+    "aEJXYjBjPSlqaQ": "Präsident der Konföderation, unter dem Lee als führender General diente",
+    "cTFgJWwjfEdIIw": "abschließende Operationen, die in Lees Kapitulation und dem faktischen Ende der Konföderation gipfelten",
+    "cnUxXWdHaE5RcA": "bewährter Korpskommandeur der Konföderierten, der Lees Strategien sehr wirksam umsetzte",
+    "dUQpM1ooXWc0": "zentraler Konflikt, in dem Lee zum wichtigsten Heerführer der Konföderation wurde"
+  }
 }

@@ -1,4 +1,11 @@
 {
   "guid": "DZap7|Zh>&",
-  "name": "Stephen A. Douglas"
+  "name": "Stephen A. Douglas",
+  "known_for": "amerikanischer Politiker; Verfechter der Volkssouveränität; Lincolns Rivale in den Debatten von 1858 und bei der Präsidentschaftswahl 1860",
+  "notes": "Senator aus Illinois; Urheber des Kansas-Nebraska Act (1854), der die Territorien durch Volkssouveränität über die Sklaverei entscheiden ließ. Obwohl er Lincolns Gegner war, rief er nach Kriegsbeginn zur Treue zur Union auf und warb bis zu seinem plötzlichen Tod im Juni 1861 für Lincolns Kriegspolitik.",
+  "relations": {
+    "S3I9QVBfZGp1UA": "politischer Rivale, der 1858 mit Douglas debattierte und ihn bei der Präsidentschaftswahl 1860 besiegte",
+    "aEJXYjBjPSlqaQ": "Kollege im Senat; ihre Meinungsverschiedenheiten über die Ausweitung der Sklaverei spiegelten die sich verschärfende Krise zwischen Nord und Süd",
+    "dUQpM1ooXWc0": "Konflikt, ausgelöst durch Spannungen, die Douglas mit der Volkssouveränität beherrschen wollte; nach Fort Sumter unterstützte er Lincoln, starb aber keine zwei Monate nach Kriegsbeginn"
+  }
 }

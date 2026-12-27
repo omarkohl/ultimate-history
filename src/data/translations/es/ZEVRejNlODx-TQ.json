@@ -1,4 +1,21 @@
 {
   "guid": "esvSL6!RH-",
-  "name": "Congreso de Viena"
+  "name": "Congreso de Viena",
+  "summary": "conferencia diplomática para restaurar el orden europeo tras las guerras napoleónicas",
+  "picture_alt": "Grabado de los delegados del congreso alrededor de una mesa",
+  "notes": "Estableció un sistema de equilibrio de poder que marcó Europa durante décadas.",
+  "relations": {
+    "RGg9JWl3PT4qUg": "estableció el marco diplomático que se convertiría en el Concierto europeo, un sistema de consultas entre grandes potencias para preservar la paz",
+    "T1RmRnJVXj93Vg": "convocado para rediseñar el mapa de Europa y restaurar el orden monárquico tras la derrota de Napoleón",
+    "TmEhO216Z1d8Lg": "influido por el zar ruso, que defendió la Santa Alianza y quiso hacer de Rusia el árbitro de los asuntos europeos",
+    "UCFnJl8laSpHJg": "invasión fallida que condujo finalmente a las negociaciones de paz",
+    "UHlETl9USEkmZg": "batalla librada mientras aún se negociaba el acuerdo",
+    "ckElXXw-UGJEZw": "marcado por el ministro de Asuntos Exteriores británico, que aseguró la supremacía marítima británica y el equilibrio de poder continental",
+    "d01HKm4laDlUUw": "zar que heredó el acuerdo y trabajó por preservarlo durante todo su reinado",
+    "d3U4STx3Q2YkWA": "época revolucionaria tras la que el congreso pretendía restaurar el orden",
+    "dFIxXzRZPnF6cg": "orquestado por el ministro de Asuntos Exteriores austriaco, que diseñó el sistema conservador de equilibrio de poder que dominaría la diplomacia europea durante décadas",
+    "dy9YNmIpYzZGaA": "levantamiento que quería derribar el dominio de los Habsburgo sobre Hungría establecido en Viena",
+    "eEMzam1zTjhrbA": "guerra que puso a prueba el sistema de equilibrio de poder establecido en Viena",
+    "eW9LY15JaEpWbg": "asistente que representó a Gran Bretaña junto a Castlereagh y más tarde lo sustituyó como principal negociador"
+  }
 }

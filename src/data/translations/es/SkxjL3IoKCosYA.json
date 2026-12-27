@@ -1,4 +1,14 @@
 {
   "guid": "IYau_zwRiV",
-  "name": "Nombramiento de Hitler como canciller"
+  "name": "Nombramiento de Hitler como canciller",
+  "summary": "entrega del Gobierno alemán al líder nazi, que en pocos meses abrió el camino a la dictadura",
+  "picture_alt": "Fotografía de Hitler ante un micrófono de radio, poco después de convertirse en canciller",
+  "notes": "Franz von Papen convenció al presidente de que aceptara y fue vicecanciller; creía que los conservadores podrían controlar a Hitler. Siguieron el incendio del Reichstag el 27 de febrero y la Ley Habilitante el 23 de marzo de 1933. Los nazis llamaron al acontecimiento Machtergreifung (toma del poder).",
+  "relations": {
+    "I3NUckJ6KEpbVw": "presidente que se había negado durante mucho tiempo, pero que nombró a Hitler por consejo de Papen",
+    "SClySGE5fSVNZQ": "hizo posible la persecución que acabó en genocidio",
+    "ZFkyKmxAaTNLTA": "líder del partido más fuerte del Parlamento, que recibió el cargo",
+    "Zk1rI2dmM2RzcQ": "crisis económica cuyo desempleo masivo había hecho de los nazis el partido más fuerte",
+    "ejpEalt7MUs7dw": "democracia que terminó en la práctica con el nombramiento y las leyes de los meses siguientes"
+  }
 }

@@ -1,4 +1,17 @@
 {
   "guid": "A*WUcs&g^2",
-  "name": "Vladímir Lenin"
+  "name": "Vladímir Lenin",
+  "known_for": "líder revolucionario bolchevique que dirigió la Revolución de Octubre y fundó el Estado soviético",
+  "notes": "Nació como Vladímir Ilich Uliánov el 22 de abril de 1870 en Simbirsk. Abrazó el socialismo revolucionario después de que su hermano mayor Aleksandr fuera ejecutado en 1887 por conspirar para asesinar al zar Alejandro III. Desterrado a Siberia de 1897 a 1900, después se trasladó a Europa occidental. Fundó la facción bolchevique tras la escisión del partido en 1903. Volvió a Rusia en abril de 1917 en un tren sellado facilitado por Alemania. Firmó el Tratado de Brest-Litovsk (1918) para salir de la Primera Guerra Mundial. Sufrió derrames cerebrales en 1922-1923 y murió el 21 de enero de 1924. Su cuerpo embalsamado sigue expuesto en la Plaza Roja de Moscú. Nació el 10 de abril de 1870 según el calendario juliano.",
+  "relations": {
+    "K0VrU1syJn1MZQ": "dirigió la toma del poder por los bolcheviques en Petrogrado, que estableció el primer Estado comunista del mundo",
+    "KTl0OCRefSFQMQ": "adversario político que insistía en continuar la guerra, mientras Lenin prometía «paz, tierra y pan»",
+    "MXpMd1t9fWYpNQ": "compañeros revolucionarios que dirigieron la toma del poder por los bolcheviques; Trotski organizó los aspectos militares de la Revolución de Octubre y Lenin aportó el liderazgo político",
+    "UUVGald9P2Y0PA": "líder al que sucedió Stalin, en contra del consejo de las últimas notas de Lenin",
+    "XVg-XXpCPSUrUw": "negoció la salida de Rusia de la Primera Guerra Mundial y aceptó duras condiciones alemanas, incluida la pérdida de un tercio de la población europea de Rusia, para consolidar el poder bolchevique",
+    "ZCZGfDVkcWBrcg": "fundada como resultado de su revolución; él ya estaba gravemente enfermo",
+    "cXE0JDNWKHlEVA": "volvió a Rusia en abril de 1917, tras la revolución, en un tren sellado facilitado por Alemania, y presentó las Tesis de Abril, que pedían el poder para los sóviets",
+    "eF17eE1iPl54ZQ": "dirigía entonces el Gobierno bolchevique; los historiadores debaten si ordenó la ejecución o si el Sóviet de los Urales lo decidió solo",
+    "ez5VQF1DJitAaA": "dirigió el Gobierno bolchevique durante toda la guerra civil contra las fuerzas blancas y la intervención extranjera"
+  }
 }

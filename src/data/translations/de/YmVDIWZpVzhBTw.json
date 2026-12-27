@@ -1,4 +1,11 @@
 {
   "guid": "gO}YVW(~Xr",
-  "name": "Eisenzeit (Naher Osten)"
+  "name": "Eisenzeit (Naher Osten)",
+  "summary": "Zeitalter nach dem Zusammenbruch vieler Staaten der Bronzezeit im östlichen Mittelmeerraum, in dem Eisen die Bronze bei Werkzeugen und Waffen ersetzte",
+  "picture_alt": "Assyrisches Relief: König Assurbanipal schießt von seinem Streitwagen einen Pfeil ab",
+  "notes": "Das Ende ist eine Konvention: der Aufstieg des Achämenidenreichs. Andere Regionen haben andere Daten.",
+  "relations": {
+    "RnVIQyx0dyN-QA": "ging ihr voraus, als Werkzeuge und Waffen aus Bronze gemacht wurden",
+    "eUY6b21YMGJ8Ng": "Zeitalter Griechenlands und Roms, das vor dem Ende dieser Epoche begann"
+  }
 }

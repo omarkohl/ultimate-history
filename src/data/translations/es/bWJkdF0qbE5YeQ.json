@@ -1,4 +1,14 @@
 {
   "guid": "FI9}Nlpl+Z",
-  "name": "Restauración Meiji"
+  "name": "Restauración Meiji",
+  "summary": "cambio de poder en Japón que puso fin al gobierno de los sogunes e inició una rápida modernización",
+  "picture_alt": "Fotografía de samuráis alrededor de un mapa durante la guerra Boshin",
+  "notes": "El último sogún, Tokugawa Yoshinobu, ya había ofrecido su renuncia en noviembre de 1867; sus partidarios perdieron la guerra Boshin (1868-1869). La capital, Edo, pasó a llamarse Tokio («capital del este») en 1868. Meiji significa «gobierno ilustrado».",
+  "relations": {
+    "RSFoR3hvd0lJRw": "batalla que había convertido a dos dominios, Satsuma y Chōshū, en viejos adversarios de los sogunes, a los que después derrocaron",
+    "V3ZLOHNEKkVrTw": "guerra que mostró al mundo la fuerza militar del país modernizado",
+    "bXkja1E3eFhlbg": "fundador de la dinastía a la que apartó del poder",
+    "cDFLRz1mUDlUWQ": "crecimiento industrial mundial al que se sumó el nuevo Gobierno importando tecnología y expertos",
+    "dTtxZ0E0Ql5qOQ": "joven emperador en cuyo nombre gobernaba el nuevo régimen"
+  }
 }

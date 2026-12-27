@@ -1,4 +1,12 @@
 {
   "guid": "JNCPh4*@j?",
-  "name": "William Ewart Gladstone"
+  "name": "William Ewart Gladstone",
+  "known_for": "britischer liberaler Premierminister; vier Amtszeiten; trat für innere Reformen und die irische Selbstverwaltung (Home Rule) ein",
+  "notes": "Bekannt als der „Grand Old Man“ der britischen Politik. Premierminister 1868–1874, 1880–1885, 1886 und 1892–1894. Vorkämpfer der irischen Home Rule, die seine Partei spaltete. Trat für solide Finanzen, Freihandel und politische Reformen ein. Sein moralischer Ernst und seine Redekunst machten ihn zu einer überragenden Gestalt des öffentlichen Lebens im viktorianischen Zeitalter.",
+  "relations": {
+    "QnZEOituPjU1ag": "konservativer Nachfolger, der sich im späten viktorianischen Zeitalter mit Gladstone an der Macht abwechselte",
+    "SjwlUS0pU19DLg": "Monarchin, die trotz seines langen Dienstes als Premierminister eine heftige Abneigung gegen Gladstone entwickelte",
+    "TFA3eGojdTltNQ": "konservativer Rivale, dessen gegensätzliche politische Haltung und Persönlichkeit eine der großen parlamentarischen Rivalitäten der Geschichte schufen",
+    "czo3L2NtPH1jcQ": "Epoche, in der Gladstone die liberale Politik beherrschte und die britische Regierungsweise prägte"
+  }
 }

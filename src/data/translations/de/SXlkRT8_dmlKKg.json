@@ -1,4 +1,13 @@
 {
   "guid": "zqjf~P,OaI",
-  "name": "Novemberpogrome (Reichspogromnacht)"
+  "name": "Novemberpogrome (Reichspogromnacht)",
+  "summary": "nationalsozialistischer Pogrom gegen die Juden in Deutschland und Österreich mit brennenden Synagogen und zerstörten Geschäften",
+  "picture_alt": "Fotografie der zerstörten Synagoge in der Fasanenstraße in Berlin",
+  "notes": "Der Name „Kristallnacht“ bezieht sich auf das zerbrochene Glas der Schaufenster; heute ist in Deutschland der Begriff Novemberpogrome üblich. Vorwand war der Mord an einem deutschen Diplomaten in Paris durch Herschel Grynszpan. Etwa 30.000 jüdische Männer wurden in Konzentrationslager gebracht. Deutsch: [kʁɪsˈtalnaχt]",
+  "relations": {
+    "RShgSmdBWTgqRQ": "Annexion, nach der auch die Juden Österreichs verfolgt wurden; der Pogrom war in Wien besonders gewalttätig",
+    "SClySGE5fSVNZQ": "gingen dem systematischen Mord voraus, der 1941 begann",
+    "UXk2XjprSEg4Pg": "Putschversuch, dessen Jahrestag die NS-Führung in München feierte, als der Pogrom begann",
+    "ZFkyKmxAaTNLTA": "Diktator, der das Vorgehen gegen die Juden billigte"
+  }
 }

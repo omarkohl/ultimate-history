@@ -1,4 +1,13 @@
 {
   "guid": "lk/x^vpYq>",
-  "name": "Lucius Verus"
+  "name": "Lucius Verus",
+  "known_for": "römischer Mitkaiser Mark Aurels (161–169); zum ersten Mal hatte Rom zwei gleichberechtigte Kaiser",
+  "notes": "Obwohl er oft im Schatten Mark Aurels steht, war Lucius Verus ein fähiger Heerführer, der den Partherkrieg leitete (161–166). Er war für seine Liebe zu Vergnügen und Luxus bekannt, anders als der strenge Mark Aurel. Er starb 169 plötzlich, möglicherweise an der Seuche, die seine Soldaten aus dem Partherreich mitgebracht hatten.",
+  "relations": {
+    "K11MclVtIypsQw": "gleichberechtigter Mitkaiser (161–169), die erste derartige Regelung der römischen Geschichte",
+    "OTRxVHFQXl4qfQ": "seine aus dem Partherkrieg (161–166) heimkehrenden Soldaten brachten die Seuche ins Römische Reich",
+    "Q35NZzBKQE51ew": "Adoptivvater, dem Lucius 161 gemeinsam mit Mark Aurel nachfolgte",
+    "VF5BKkhQPiMpXg": "Ehefrau seit 164, die durch die Ehe den Titel Augusta erhielt",
+    "fXE8Z1dTKSZebw": "Kriege, für die Lucius 168 mit Mark Aurel nach Aquileia zog; er starb 169 auf dem Rückweg"
+  }
 }

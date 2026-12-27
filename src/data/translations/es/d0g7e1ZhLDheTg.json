@@ -1,4 +1,10 @@
 {
   "guid": "xIZ(CtCZOv",
-  "name": "Zinj"
+  "name": "Zinj",
+  "known_for": "fósil de Paranthropus boisei; hominino primitivo robusto de África oriental",
+  "notes": "El ejemplar se llamó al principio Zinjanthropus boisei y hoy se clasifica como Paranthropus boisei. Hallado en el norte de Tanzania.",
+  "relations": {
+    "Zn1lLW87fTVgRw": "hominino anterior del sur de África",
+    "aEhQNTd6L21jTQ": "especie contemporánea de hominino con un uso más avanzado de herramientas"
+  }
 }

@@ -1,4 +1,13 @@
 {
   "guid": "nh8:@zu{r?",
-  "name": "Johann Sebastian Bach"
+  "name": "Johann Sebastian Bach",
+  "known_for": "compositor barroco alemán de los Conciertos de Brandeburgo, la Pasión según san Mateo y El clave bien temperado",
+  "picture_alt": "Pintura de Bach con peluca blanca y casaca oscura, con una hoja de música en la mano",
+  "notes": "Desde 1723 fue cantor de la iglesia de Santo Tomás de Leipzig. Tuvo 20 hijos, de los que diez llegaron a la edad adulta y varios fueron compositores. El gran público lo redescubrió cuando Felix Mendelssohn dirigió la Pasión según san Mateo en 1829. Nació el 21 de marzo de 1685 según el calendario juliano. Alemán: [ˈjoːhan zeˈbasti̯an ˈbax]",
+  "relations": {
+    "JUcodyleJn5PNw": "compositor que estudió sus fugas en Viena y arregló algunas",
+    "Ri87UXFQLklxXw": "rey que le dio en Potsdam un tema para improvisar, con el que compuso la Ofrenda musical",
+    "ZXBMNltBQUl2aw": "compositor que aprendió El clave bien temperado de niño",
+    "ZjVzNG1laTp4eQ": "estilo que sustituyó al Barroco; sus hijos estuvieron entre los pioneros"
+  }
 }

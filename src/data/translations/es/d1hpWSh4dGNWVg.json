@@ -1,4 +1,25 @@
 {
   "guid": "mPni0Bz6tj",
-  "name": "Revolución Industrial"
+  "name": "Revolución Industrial",
+  "summary": "transición a la producción mecanizada, la energía del vapor y las fábricas; cambios enormes en el trabajo, la población y la tecnología",
+  "picture_alt": "Grabado de obreros ante telares mecánicos en una fábrica de algodón",
+  "notes": "Las leyes sobre el trabajo infantil, las reformas de la salud pública y los movimientos obreros modernos surgieron como respuesta directa a los problemas de la sociedad industrial.",
+  "relations": {
+    "Qi8pcmdaNzdvWg": "construyó ferrocarriles y puentes que se convirtieron en iconos de la ingeniería industrial",
+    "RHQ6cmFNbCw0Yw": "científico cuya teoría del calor latente influyó en el desarrollo de la máquina de vapor",
+    "Rm5YPXB4MypiLg": "filósofo que criticó las condiciones creadas por la transformación económica y social",
+    "S2UtTE5EOFA5dQ": "ingeniero cuyos ferrocarriles y puentes ayudaron a impulsar la transformación",
+    "SXlTSH1zTnsxSA": "exposición que mostró los logros de la industrialización",
+    "SzkuM2JNWEtURw": "pionero de las locomotoras de vapor, que hizo del transporte ferroviario un sello del cambio industrial",
+    "TEh0eWRFKX03bg": "mejoró la máquina de vapor, lo que ayudó a desencadenar el paso a la industria mecanizada",
+    "b2s3c2RubyEuMw": "crítico social que analizó en detalle las condiciones de la clase obrera industrial",
+    "bipUcUtFNTpWMA": "la construcción de ferrocarriles fue un gran resultado y un motor de la industrialización",
+    "cDFLRz1mUDlUWQ": "se construyó sobre los cambios industriales anteriores con nuevas tecnologías e industrias",
+    "cFdIclNLKlFr": "fabricante cuya máquina de vapor Boulton & Watt liberó a la industria de limitaciones geográficas",
+    "cHEoZklhVltbUw": "industrial que aportó innovaciones en la química y la siderurgia y respaldó la máquina de Watt",
+    "czo3L2NtPH1jcQ": "época que vio la culminación y la continuación de la industrialización",
+    "dGc4LFMyREpRKw": "novelista que retrató las penurias urbanas de la industrialización",
+    "dUQpM1ooXWc0": "la capacidad industrial, sobre todo en el Norte, marcó el curso del conflicto",
+    "dkAybzhqd2QtIw": "ingeniero que aportó innovaciones en la construcción de túneles"
+  }
 }

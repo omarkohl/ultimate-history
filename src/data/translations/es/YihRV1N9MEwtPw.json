@@ -1,4 +1,16 @@
 {
   "guid": "Cuix#l5P=h",
-  "name": "Atentado de Sarajevo"
+  "name": "Atentado de Sarajevo",
+  "summary": "el heredero austrohúngaro Francisco Fernando y su esposa Sofía fueron asesinados en Sarajevo por el estudiante serbobosnio Gavrilo Princip; desencadenó la crisis de julio y el estallido de la Primera Guerra Mundial",
+  "picture_alt": "Dibujo de prensa de Gavrilo Princip disparando contra Francisco Fernando y Sofía en su coche descubierto",
+  "notes": "Ocurrió el 28 de junio de 1914 en Sarajevo. Princip tenía 19 años y era miembro de la Joven Bosnia, que quería liberar Bosnia del dominio austriaco. El chófer se equivocó de calle, paró y dio marcha atrás, lo que permitió a Princip disparar a quemarropa contra Francisco Fernando y Sofía. Desató la crisis de julio, que en un mes llevó a la Primera Guerra Mundial. Princip fue condenado a 20 años (era demasiado joven para la pena de muerte) y murió de tuberculosis en prisión en 1918.",
+  "relations": {
+    "QnFLYUg4fSlwRg": "detonante inmediato de la guerra; Austria-Hungría usó el atentado para dar a Serbia un ultimátum que llevó a las declaraciones de guerra",
+    "Rk1dS2xvXjl3WA": "perpetrado por el nacionalista serbobosnio que disparó a quemarropa contra Francisco Fernando y Sofía en Sarajevo",
+    "SV5RIUQhNzdLSg": "zar cuyo imperio se vio arrastrado por el atentado a la Primera Guerra Mundial, lo que llevó al derrumbe de su régimen",
+    "ZUdPXmFDUCkoeQ": "archiduque y heredero al trono austrohúngaro, asesinado junto a su esposa",
+    "c1NQQUZeSW08bQ": "emperador cuyo imperio se vio arrastrado por el atentado a la Primera Guerra Mundial",
+    "cShYN2daXUMoJg": "desencadenó la crisis diplomática cuando Austria-Hungría usó el atentado para presentar a Serbia un ultimátum pensado para ser inaceptable",
+    "cnF8azMpLWlmdA": "estableció la monarquía dual que Francisco Fernando habría heredado"
+  }
 }

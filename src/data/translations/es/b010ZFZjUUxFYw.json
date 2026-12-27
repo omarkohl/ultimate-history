@@ -1,4 +1,13 @@
 {
   "guid": "m}?EeN<*{w",
-  "name": "Período Edo"
+  "name": "Período Edo",
+  "summary": "época en la que los sogunes Tokugawa gobernaron Japón y limitaron estrictamente el contacto con otros países",
+  "picture_alt": "Xilografía de viajeros en el puente Nihonbashi de Edo",
+  "relations": {
+    "RSFoR3hvd0lJRw": "victoria que dio a Tokugawa Ieyasu el control de Japón y dio lugar a este período",
+    "bWJkdF0qbE5YeQ": "puso fin al gobierno de los sogunes",
+    "bXkja1E3eFhlbg": "primer sogún Tokugawa",
+    "dTtxZ0E0Ql5qOQ": "emperador en cuyo nombre se puso fin al gobierno de los sogunes",
+    "dX5KWj8_fFMpTA": "época de Europa que coincide con la mayor parte de este período"
+  }
 }

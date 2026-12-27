@@ -1,4 +1,16 @@
 {
   "guid": "jT/K!/>Nv4",
-  "name": "William Shakespeare"
+  "name": "William Shakespeare",
+  "known_for": "dramaturgo y poeta inglés, autor de Hamlet, Macbeth y Romeo y Julieta",
+  "picture_alt": "Pintura de Shakespeare con pelo largo, barba, cuello blanco y un pendiente",
+  "notes": "Fue bautizado en Stratford-upon-Avon el 26 de abril de 1564; su cumpleaños se celebra tradicionalmente el 23 de abril. Fue copropietario del Globe Theatre de Londres. Se conocen unas 39 obras de teatro y 154 sonetos. La fecha de su muerte es del calendario juliano.",
+  "relations": {
+    "TV5aZWl7P3Bkfg": "personaje al que dio el discurso «Amigos, romanos, compatriotas, prestadme atención»",
+    "TXszaWB3IVZ0aw": "reina de Egipto y heroína de su tragedia Antonio y Cleopatra",
+    "ZTdKI3oxOT5xZg": "tema de una de sus tragedias, con la frase «Et tu, Brute?»",
+    "aWR-a1dFeEBeLQ": "suceso de su época que probablemente influyó en Macbeth, obra sobre el asesinato de un rey escocés",
+    "bSFeeD1OeDFNSA": "asesinato que es el punto de inflexión de su obra Julio César",
+    "eksxRCk0Siw5JA": "escritor alemán que lo admiraba como genio de la naturaleza",
+    "ent1PTM_VkpCWA": "rey que fue mecenas de su compañía de teatro, los King's Men"
+  }
 }

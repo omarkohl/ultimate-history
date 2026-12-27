@@ -1,4 +1,13 @@
 {
   "guid": "oMl?0{rk6w",
-  "name": "Gran guerra del Norte"
+  "name": "Gran guerra del Norte",
+  "summary": "guerra en la que Rusia sustituyó a Suecia como principal potencia del nordeste de Europa",
+  "picture_alt": "Pintura de la batalla de Poltava",
+  "notes": "La batalla decisiva fue la de Poltava, en la actual Ucrania, en 1709, donde fue destruido el ejército del rey sueco Carlos XII. En el Tratado de Nystad Rusia recibió Estonia, Livonia y otras zonas del Báltico.",
+  "relations": {
+    "RHVmY3hdIXwlOw": "guerra simultánea en Europa occidental, que impidió a las grandes potencias ayudar a uno u otro bando",
+    "T2ZFaiRyaittOw": "rey que había hecho de Suecia una gran potencia un siglo antes",
+    "UCFnJl8laSpHJg": "invasión posterior que fracasó por razones similares: la distancia, el frío y la tierra quemada",
+    "cCNtbzpBe0ZzKg": "zar que perdió la primera batalla en Narva, reconstruyó su ejército y ganó la guerra"
+  }
 }

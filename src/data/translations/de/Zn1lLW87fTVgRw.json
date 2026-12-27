@@ -1,4 +1,11 @@
 {
   "guid": "u3M)(H+@C9",
-  "name": "Mrs. Ples"
+  "name": "Mrs. Ples",
+  "known_for": "Fossil von Australopithecus africanus; bewies, dass der aufrechte Gang vor dem Wachstum des Gehirns entstand",
+  "notes": "Plesianthropus transvaalensis. Gefunden nördlich von Johannesburg. Eine Studie von 2022 gibt ein höheres Alter von 3,4 bis 3,7 Millionen Jahren an. Ihr Schädel bewies zum ersten Mal, dass sich der aufrechte Gang lange vor einem nennenswerten Wachstum des Gehirns entwickelt hatte.",
+  "relations": {
+    "ayN2O3otI0BMIQ": "früher gefundenes Exemplar derselben Art (Australopithecus africanus)",
+    "d0g7e1ZhLDheTg": "späterer Hominin aus Ostafrika",
+    "eGE1PCVxdXhuNQ": "früher Hominin aus Ostafrika"
+  }
 }

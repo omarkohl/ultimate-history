@@ -1,4 +1,13 @@
 {
   "guid": "j$zxE}D-I3",
-  "name": "Spanischer Bürgerkrieg"
+  "name": "Spanischer Bürgerkrieg",
+  "summary": "Krieg, in dem nationalistische Generäle die Spanische Republik besiegten und eine Diktatur errichteten",
+  "picture_alt": "Fotografie von Soldaten der Internationalen Brigaden auf einem Panzer",
+  "notes": "Freiwillige aus vielen Ländern kämpften in den Internationalen Brigaden für die Republik. Die deutsche Legion Condor bombardierte am 26. April 1937 die baskische Stadt Guernica; Picassos Gemälde machte den Angriff berühmt.",
+  "relations": {
+    "Tj54c1kxPSF3QA": "Diktator, der den Nationalisten Zehntausende Soldaten zu Hilfe schickte",
+    "UUVGald9P2Y0PA": "Diktator, der der Republik Waffen und Berater schickte",
+    "ZFkyKmxAaTNLTA": "Diktator, der den Nationalisten Flugzeuge und die Legion Condor zu Hilfe schickte",
+    "biVtSjN0SSpmQA": "General, der zum Führer der Nationalisten wurde und den Krieg gewann"
+  }
 }

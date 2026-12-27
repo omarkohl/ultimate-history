@@ -1,4 +1,15 @@
 {
   "guid": "u>#tuYlDTE",
-  "name": "Nikolaus I. von Russland"
+  "name": "Nikolaus I. von Russland",
+  "known_for": "Zar von Russland; autokratischer Herrscher, bekannt für Unterdrückung und Militarismus; seine Herrschaft endete mit der Niederlage im Krimkrieg",
+  "notes": "Verkörperte die autokratische Herrschaft mit dem Leitspruch „Orthodoxie, Autokratie, Volkstum“. Unterdrückte Widerspruch und revolutionäre Bewegungen in Russland und im Ausland rücksichtslos. Modernisierte das Heer, löste aber Russlands grundlegende wirtschaftliche und gesellschaftliche Probleme nicht. Nikolaus starb während des Krimkriegs im Winterpalast in St. Petersburg. Daten nach dem julianischen Kalender: geboren am 25. Juni 1796, gestorben am 18. Februar 1855.",
+  "relations": {
+    "RHR5WnE1VTlScQ": "Welle von Aufständen, die Nikolaus in Europa niederschlagen half, was ihm den Beinamen „Gendarm Europas“ einbrachte",
+    "TmEhO216Z1d8Lg": "Bruder, dessen Tod 1825 zu einer verworrenen Thronfolge und zum Dekabristenaufstand zu Beginn von Nikolaus’ Herrschaft führte",
+    "ZEVRejNlODx-TQ": "diplomatische Neuordnung, die Nikolaus erbte und während seiner ganzen Herrschaft zu bewahren suchte",
+    "bn1dbUE-VjxvIQ": "Sohn und Nachfolger, der viele von Nikolaus’ konservativen Maßnahmen rückgängig machte",
+    "dFIxXzRZPnF6cg": "österreichischer Kanzler, mit dem Nikolaus bei der Unterdrückung liberaler Bewegungen zusammenarbeitete",
+    "dy9YNmIpYzZGaA": "Revolution, die Nikolaus mit etwa 200.000 Soldaten für Österreich niederschlagen half",
+    "eEMzam1zTjhrbA": "verheerender Konflikt, der Russlands militärische und wirtschaftliche Schwächen offenlegte; Nikolaus starb vor seinem Ende"
+  }
 }

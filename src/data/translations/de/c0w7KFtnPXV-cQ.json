@@ -1,4 +1,17 @@
 {
   "guid": "k-G9c)}Nxr",
-  "name": "René Descartes"
+  "name": "René Descartes",
+  "known_for": "französischer Philosoph und Mathematiker, Begründer der modernen Philosophie („Ich denke, also bin ich“) und der analytischen Geometrie",
+  "picture_alt": "Porträt Descartes’ mit schulterlangem dunklem Haar, Schnurrbart und weißem Kragen",
+  "notes": "Lebte den größten Teil seines Erwachsenenlebens in der niederländischen Republik. Starb in Stockholm, wohin er gegangen war, um Königin Christina von Schweden zu unterrichten. Französisch: [ʁəne dekaʁt]",
+  "relations": {
+    "RSxjfSY8Zkh9Og": "Kritiker, der als Materialist seine Trennung von Geist und Körper ablehnte",
+    "RkNIZSEseCYyZQ": "Astronom, dessen Ideen Descartes 1628 durch Isaac Beeckman kennenlernte",
+    "Zll2azJqNmdIMg": "späterer Rationalist, der seine Bewegungsgesetze und seine Trennung von Geist und Körper berichtigte",
+    "bD1AWyMhLW87JA": "Krieg, in dem Descartes Herzog Maximilian von Bayern diente; 1620 war er bei der Schlacht am Weißen Berg dabei",
+    "bDpFNjBfNGgodQ": "Empirist, der später gegen Descartes’ Theorie des angeborenen Wissens argumentierte",
+    "bGNTXTBTJGBHZg": "Verurteilung, wegen der Descartes auf die Veröffentlichung seiner Abhandlung über die Welt verzichtete",
+    "cCplLy1FeTBbeA": "Bewegung, für die Descartes’ Idee einer autonomen menschlichen Vernunft zur Grundlage wurde",
+    "ektoeD0zZFhjXQ": "Kirchenvater, der ein ähnliches Argument über Zweifel und Existenz verwendet hatte"
+  }
 }

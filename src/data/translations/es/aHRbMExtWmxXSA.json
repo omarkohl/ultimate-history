@@ -1,4 +1,14 @@
 {
   "guid": "Q?a1SY.DR}",
-  "name": "Cardenal Mazarino"
+  "name": "Cardenal Mazarino",
+  "known_for": "primer ministro de Francia nacido en Italia, que mantuvo fuerte la monarquía durante la infancia de Luis XIV",
+  "picture_alt": "Pintura de Mazarino con bigote, birrete rojo y vestiduras rojas de cardenal",
+  "notes": "Nació como Giulio Mazzarino en el Reino de Nápoles. Los altos impuestos de su gobierno llevaron a la Fronda (1648-1653), una serie de revueltas. Su biblioteca de París es la biblioteca pública más antigua de Francia. Francés: [mazaʁɛ̃]",
+  "relations": {
+    "RFZqPFp1YjI6Kw": "predecesor que descubrió su talento y lo recomendó al rey",
+    "RSNnLWNXXzVgVA": "joven rey al que instruyó en política y que asumió él mismo el gobierno tras su muerte",
+    "Y3p1bVdmUkZoLw": "rey que lo hizo ministro en los últimos meses de su vida",
+    "bD1AWyMhLW87JA": "guerra que continuó y llevó a un final favorable para Francia",
+    "bz1QajNgWXdPaw": "tratados cuyas ganancias francesas, como los derechos en Alsacia, aseguró él"
+  }
 }

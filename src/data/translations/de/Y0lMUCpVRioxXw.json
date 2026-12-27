@@ -1,4 +1,14 @@
 {
   "guid": "P@{D7Wc5`4",
-  "name": "Gilbert du Motier, Marquis de La Fayette"
+  "name": "Gilbert du Motier, Marquis de La Fayette",
+  "known_for": "französischer Aristokrat, der für die amerikanische Unabhängigkeit und dann für eine konstitutionelle Monarchie in Frankreich kämpfte",
+  "picture_alt": "Gemälde des jungen La Fayette, stehend in Generalsuniform mit weißer Perücke",
+  "notes": "Mit 19 Jahren wurde er General der amerikanischen Armee. Im Juli 1789 legte er den ersten Entwurf der Erklärung der Menschen- und Bürgerrechte vor. 1830 spielte er erneut eine führende Rolle in einer Pariser Revolution. Französisch: [la fajɛt]",
+  "relations": {
+    "YWowTntkI0ZucA": "Ereignis, nach dem er das Kommando über die Nationalgarde erhielt; den Schlüssel des Gefängnisses schickte er Washington",
+    "b0UyI1A0Q2VaSg": "Befehlshaber, den er wie einen Vater bewunderte; seinen Sohn nannte er Georges Washington",
+    "byR0SHg6MllzUQ": "Krieg, für den er auf eigene Kosten nach Amerika segelte und in dem er zum Helden wurde",
+    "d3U4STx3Q2YkWA": "Revolution, in der er die Pariser Nationalgarde befehligte, bis er 1792 fliehen musste",
+    "dzZ1cX1xJWV3UQ": "König, den er als konstitutionellen Monarchen halten wollte"
+  }
 }

@@ -1,4 +1,15 @@
 {
   "guid": "g*dE^Jyq7/",
-  "name": "Crisis del siglo III"
+  "name": "Crisis del siglo III",
+  "summary": "medio siglo en el que guerras civiles, invasiones, peste e inflación casi destruyeron el Imperio romano",
+  "picture_alt": "Mapa del Imperio romano dividido en 271, con el Imperio galo en el oeste y el Imperio de Palmira en el este",
+  "notes": "Más de 20 emperadores fueron reconocidos en Roma en esta época, y la mayoría murió de forma violenta. Durante algunos años fueron independientes un Imperio galo en el oeste y el imperio de Palmira de Zenobia en el este. Aureliano había reunificado el Imperio en 274.",
+  "relations": {
+    "MSQwOTJyKThBMg": "período anterior de estabilidad, del que fue lo contrario",
+    "OTRxVHFQXl4qfQ": "epidemia anterior que ya había debilitado la población y la economía",
+    "TUd1Nz45YzRAWA": "final definitivo en Occidente, dos siglos después de este casi derrumbe",
+    "ZCloTVlpaTI9eQ": "emperador cuyas reformas le pusieron fin",
+    "cjB0Nn5PMHEucA": "fundador de dinastía que había hecho del ejército la base del poder, lo que después destruyó la estabilidad del Estado",
+    "fXE8Z1dTKSZebw": "guerras anteriores que ya mostraban la presión en la frontera del Danubio"
+  }
 }

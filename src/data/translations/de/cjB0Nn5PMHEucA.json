@@ -1,4 +1,13 @@
 {
   "guid": "kw_s_b;>%H",
-  "name": "Septimius Severus"
+  "name": "Septimius Severus",
+  "known_for": "römischer Kaiser aus Afrika, der in einem Bürgerkrieg an die Macht kam und seine Herrschaft auf das Heer stützte",
+  "picture_alt": "Marmorbüste des Septimius Severus mit lockigem Bart und einem Umhang aus hellem Stein",
+  "notes": "Geboren in Leptis Magna im heutigen Libyen. Er starb in York während eines Feldzugs in Britannien. Sein letzter Rat an seine Söhne soll gewesen sein: „Seid einig, bereichert die Soldaten und verachtet alle anderen.“",
+  "relations": {
+    "K11MclVtIypsQw": "Kaiser, als dessen Adoptivsohn er sich ausgab, um seine Herrschaft zu legitimieren",
+    "Si8_ekBrX1JtVw": "Erbauer des Walls in Britannien, den er vor seinem Feldzug in Schottland ausbesserte",
+    "U09EITBXQEBAKg": "Kaiser, dessen Ermordung den Bürgerkrieg auslöste, der ihn an die Macht brachte, und den er später zum Gott erklären ließ",
+    "cERmVmctIW4sOw": "Zeit der Soldatenkaiser, die mit dem Ende seiner Dynastie 235 begann"
+  }
 }

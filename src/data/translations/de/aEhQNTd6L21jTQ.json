@@ -1,4 +1,10 @@
 {
   "guid": "cr&mK#-(De",
-  "name": "Homo habilis"
+  "name": "Homo habilis",
+  "known_for": "frühe Homo-Art; erster Hominin mit deutlich fortgeschrittenerem Werkzeuggebrauch",
+  "notes": "Gefunden im Norden Tansanias. Lateinisch für „geschickter Mensch“. Der Schädel war dem unseren viel ähnlicher als der von Australopithecus oder Paranthropus. Dieser Hominin konnte seine Hände geschickter gebrauchen: Seine Finger konnten Gegenstände wie Steine und Werkzeuge zum Ablösen des Fleisches vom Knochen halten und handhaben.",
+  "relations": {
+    "cSV1cHcpJCE5Rg": "späterer Homo erectus, der überlebte, während Homo habilis ausstarb",
+    "d0g7e1ZhLDheTg": "gleichzeitig lebende Paranthropus-Art mit anderen Anpassungen"
+  }
 }

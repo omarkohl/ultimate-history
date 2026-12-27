@@ -1,4 +1,15 @@
 {
   "guid": "J|7muKYeb<",
-  "name": "Guerra civil inglesa"
+  "name": "Guerra civil inglesa",
+  "summary": "conflicto entre realistas y parlamentarios por el poder real y la religión, que ganaron el Parlamento y su Nuevo Ejército Modelo",
+  "picture_alt": "Grabado coloreado de comandantes a caballo en la batalla de Naseby",
+  "notes": "Parte de las guerras de los Tres Reinos, que afectaron también a Escocia e Irlanda.",
+  "relations": {
+    "Q2MsKF5dfE1KQw": "regreso de la monarquía, a cuya abolición había llevado la guerra",
+    "RSxjfSY8Zkh9Og": "marcó su teoría, que escribió en el exilio en Francia",
+    "aEBPTXg8RnN5Rw": "rey cuyo conflicto con el Parlamento llevó a la guerra",
+    "aWR-a1dFeEBeLQ": "atentado anterior que había dejado un miedo duradero a las conspiraciones católicas",
+    "bXZmTHNnUmItSg": "su caballería y el Nuevo Ejército Modelo lograron la victoria del Parlamento",
+    "cVZpbTZbTFowbA": "terminó con el juicio y la decapitación del rey derrotado"
+  }
 }

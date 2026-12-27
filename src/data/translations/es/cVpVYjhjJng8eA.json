@@ -1,4 +1,12 @@
 {
   "guid": "p+fA0YdFBZ",
-  "name": "Viaje del Mayflower"
+  "name": "Viaje del Mayflower",
+  "summary": "viaje de los Peregrinos, separatistas religiosos ingleses que fundaron la colonia de Plymouth en Norteamérica",
+  "picture_alt": "Postal con una pintura del barco en el mar de noche",
+  "notes": "El barco salió de Plymouth en septiembre con 102 pasajeros y llegó a Cape Cod en noviembre. Cerca de la mitad de las personas murió en el primer invierno. A bordo, los hombres firmaron el Pacto del Mayflower, un acuerdo para gobernarse a sí mismos.",
+  "relations": {
+    "aEBPTXg8RnN5Rw": "siguiente rey, cuya política religiosa empujó a miles de puritanos más a Nueva Inglaterra",
+    "byR0SHg6MllzUQ": "guerra de independencia de las colonias que habían surgido de asentamientos así",
+    "ent1PTM_VkpCWA": "rey cuya presión sobre los separatistas religiosos fue una de las razones de la emigración"
+  }
 }

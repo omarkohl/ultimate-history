@@ -1,4 +1,16 @@
 {
   "guid": "oC0?50D#>B",
-  "name": "Ulysses S. Grant"
+  "name": "Ulysses S. Grant",
+  "known_for": "Unionsgeneral und späterer US-Präsident",
+  "picture_alt": "Fotografie von Ulysses S. Grant, Oberkörper",
+  "notes": "Leitete entscheidende Siege der Union; seine Präsidentschaft stand im Zeichen der Reconstruction-Reformen.",
+  "relations": {
+    "S3I9QVBfZGp1UA": "Präsident, der Grant das Oberkommando gab und auf seine Siege baute, um die Union zu erhalten",
+    "YlpbUVVQOyohTg": "Präsident, mit dem Grant über die Reconstruction-Politik brach und dem er nachfolgte",
+    "Z3x8ZClrXngtcA": "wichtigster Gegner der Konföderierten, den Grant schließlich in Appomattox zur Kapitulation zwang",
+    "cTFgJWwjfEdIIw": "letzte Reihe von Operationen, mit der Grant Lees Kapitulation erreichte und den Krieg faktisch beendete",
+    "dUQpM1ooXWc0": "prägender Konflikt, in dem Grant vom Regimentskommandeur zum Oberbefehlshaber aufstieg",
+    "dmlqe31AanhmVA": "glänzender und neuartiger Feldzug, den Grant mit der Unionsarmee Army of the Tennessee führte",
+    "eSVNNlIqYnVvYw": "enger militärischer Kollege, dessen abgestimmte Feldzüge Grants Gesamtstrategie ergänzten"
+  }
 }

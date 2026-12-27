@@ -1,4 +1,13 @@
 {
   "guid": "g[d~]3z[=c",
-  "name": "Ferenc Deák"
+  "name": "Ferenc Deák",
+  "known_for": "estadista húngaro conocido como el «Sabio de la Nación»; fuerza intelectual del Compromiso austrohúngaro de 1867",
+  "notes": "Líder reformista en las Dietas de 1833, 1839 y 1841, defensor de la emancipación de los siervos y de un marco jurídico moderno. Francisco José I dijo: «Fuimos tres los que hicimos el acuerdo: Deák, Andrássy y yo». Húngaro: [ˈfɛrɛnt͡s ˈdɛaːk]",
+  "relations": {
+    "RzJzKXZ3Onw8Tw": "aliado que apoyó a Deák en las negociaciones que llevaron al compromiso; primer jefe de Gobierno tras 1867",
+    "c1NQQUZeSW08bQ": "emperador con quien Deák negoció el Compromiso de 1867, que estableció la monarquía dual",
+    "cnF8azMpLWlmdA": "acuerdo constitucional ideado por Deák, que estableció la monarquía dual y devolvió a Hungría su autogobierno",
+    "dEg1KjthY2Zsbw": "rival revolucionario de 1848 que se opuso a la vía de compromiso de Deák y la condenó en una carta abierta",
+    "dy9YNmIpYzZGaA": "levantamiento en el que Deák tuvo un papel clave como miembro del primer Gobierno húngaro responsable"
+  }
 }

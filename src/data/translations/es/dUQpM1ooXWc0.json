@@ -1,4 +1,26 @@
 {
   "guid": "h5191CvM@e",
-  "name": "Guerra de Secesión"
+  "name": "Guerra de Secesión",
+  "summary": "gran conflicto en Estados Unidos entre la Unión y la Confederación, sobre todo por la esclavitud y los derechos de los estados; cambió la visión mundial de la democracia, la guerra y la emancipación",
+  "picture_alt": "Grabado en color de soldados de la Unión y la Confederación con cañones en la batalla de Gettysburg",
+  "notes": "Las potencias europeas, sobre todo Gran Bretaña y Francia, consideraron reconocer a la Confederación, pero al final se mantuvieron neutrales. La guerra aceleró avances técnicos militares como los acorazados, la logística ferroviaria y la comunicación rápida por telégrafo.",
+  "relations": {
+    "S3I9QVBfZGp1UA": "dirigió la Unión e hizo de la abolición de la esclavitud un objetivo central de la guerra",
+    "SGo-K0JsWGQyeQ": "general de la Unión cuyas victorias fueron decisivas para ganar la guerra",
+    "Yk1BdWJNXjVvbQ": "abolicionista que reclutó soldados negros y abogó por la emancipación durante la guerra",
+    "YlpbUVVQOyohTg": "vicepresidente y, antes, gobernador militar de Tennessee durante la guerra",
+    "Z3x8ZClrXngtcA": "mandó el principal ejército confederado y marcó el curso militar del conflicto",
+    "aDZAckVfTj95Tg": "senador que intentó controlar con la soberanía popular las tensiones que llevaron a la guerra; apoyó a Lincoln tras Fort Sumter",
+    "aEJXYjBjPSlqaQ": "presidente de los Estados Confederados de 1861 a 1865",
+    "aThxW2BUJHlNOw": "abolición de la esclavitud que resultó de la guerra",
+    "aWBHKX5TSkg2PA": "secretario de Estado que evitó que el Reino Unido y Francia reconocieran la Confederación",
+    "bFBRLTNtbDQkNw": "proclamación que transformó el propósito de la guerra para incluir el fin de la esclavitud",
+    "bipUcUtFNTpWMA": "las redes ferroviarias tuvieron un papel crucial en el movimiento de tropas y suministros",
+    "cDFLRz1mUDlUWQ": "el crecimiento de la posguerra aceleró el cambio industrial y tecnológico",
+    "cTFgJWwjfEdIIw": "fase final de la guerra",
+    "cnUxXWdHaE5RcA": "el general más célebre de la Confederación antes de su muerte accidental",
+    "d1hpWSh4dGNWVg": "la industrialización creó divisiones económicas y sociales entre el Norte y el Sur",
+    "dmlqe31AanhmVA": "punto de inflexión decisivo de la guerra",
+    "eSVNNlIqYnVvYw": "general de la Unión cuyas campañas por el Sur devastaron la capacidad confederada para hacer la guerra"
+  }
 }

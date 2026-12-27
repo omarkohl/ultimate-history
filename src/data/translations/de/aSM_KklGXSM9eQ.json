@@ -1,4 +1,15 @@
 {
   "guid": "A/c)5d:E9B",
-  "name": "Napoleonische Kriege auf der Iberischen Halbinsel"
+  "name": "Napoleonische Kriege auf der Iberischen Halbinsel",
+  "summary": "Konflikt gegen Napoleon auf der Iberischen Halbinsel, an dem Spanien, Portugal und Großbritannien beteiligt waren",
+  "picture_alt": "Goyas Gemälde „Der 3. Mai 1808“: Französische Soldaten erschießen nachts spanische Aufständische",
+  "notes": "Zehrte stark an den französischen Kräften und war ein Wendepunkt gegen Napoleon.",
+  "relations": {
+    "T1RmRnJVXj93Vg": "Teil des umfassenderen Kampfes zwischen Napoleon und seinen Gegnern",
+    "UCFnJl8laSpHJg": "weiterer großer Feldzug, der Napoleons Kräfte überforderte",
+    "ZEVRejNlODx-TQ": "Konferenz, auf der sich Diplomaten später mit den Folgen dieser Feldzüge befassten",
+    "ZXBMNltBQUl2aw": "reagierte auf den Kampf gegen Napoleon mit Werken wie „Wellingtons Sieg“",
+    "eW9LY15JaEpWbg": "führte die britischen Truppen in Spanien und Portugal gegen Napoleon",
+    "enAhWWYkb2xRaQ": "befahl im Kampf gegen Großbritannien den Einmarsch auf der Iberischen Halbinsel"
+  }
 }

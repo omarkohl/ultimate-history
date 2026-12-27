@@ -1,4 +1,18 @@
 {
   "guid": "NrgLJ<Ll@v",
-  "name": "Österreichisch-Ungarischer Ausgleich"
+  "name": "Österreichisch-Ungarischer Ausgleich",
+  "summary": "Vereinbarung, die die Doppelmonarchie Österreich-Ungarn begründete und Ungarn volle innere Autonomie gab, während Krieg und Außenpolitik gemeinsam blieben",
+  "picture_alt": "Gemälde der Krönung Franz Josephs zum König von Ungarn in Buda 1867",
+  "notes": "Geschlossen am 8. Februar 1867. Schuf eine Doppelmonarchie, in der Österreich und Ungarn gleichberechtigte Partner unter einem Monarchen waren. Ungarn erhielt volle innere Autonomie mit einer verantwortlichen Regierung. Franz Joseph wurde am 8. Juni 1867 zum König von Ungarn gekrönt. Franz Joseph sagte: „Wir waren drei, die das Abkommen schlossen: Deák, Andrássy und ich.“",
+  "relations": {
+    "QUdjMityRy9GNQ": "Kaiserin, die durch die Regelung Königin von Ungarn wurde, eine Rolle, die sie gern annahm",
+    "RzJzKXZ3Onw8Tw": "ungarischer Politiker, der mitverhandelte und erster Ministerpräsident Ungarns in der Doppelmonarchie wurde",
+    "YihRV1N9MEwtPw": "Ermordung des Thronfolgers der Doppelmonarchie, die der Ausgleich begründet hatte",
+    "ZUdPXmFDUCkoeQ": "Thronfolger, der die Regelung als Kaiser reformieren wollte",
+    "bDhSfTNrZDpkbA": "ungarischer Staatsmann, der den Ausgleich aushandelte",
+    "c1NQQUZeSW08bQ": "Kaiser, der dem Ausgleich zustimmte und am 8. Juni 1867 zum König von Ungarn gekrönt wurde",
+    "czo3L2NtPH1jcQ": "gleichzeitige Epoche",
+    "dy9YNmIpYzZGaA": "gescheiterte Revolution, auf die eine absolutistische Herrschaft folgte, die der Ausgleich beendete",
+    "eko0JXwxS1JONA": "Österreichs Niederlage schwächte seine Stellung und machte den Ausgleich mit Ungarn notwendig"
+  }
 }

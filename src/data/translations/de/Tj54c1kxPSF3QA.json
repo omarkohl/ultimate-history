@@ -1,4 +1,20 @@
 {
   "guid": "b9z@9i(zTN",
-  "name": "Benito Mussolini"
+  "name": "Benito Mussolini",
+  "known_for": "Begründer des Faschismus und Diktator Italiens, genannt Il Duce",
+  "picture_alt": "Schwarz-Weiß-Fotografie des kahlköpfigen Mussolini in Uniform mit verschränkten Armen",
+  "notes": "Vor dem Ersten Weltkrieg sozialistischer Journalist; die Sozialistische Partei schloss ihn aus, weil er Italiens Kriegseintritt wollte. Im Juli 1943 stimmte der Faschistische Großrat gegen ihn, und der König entließ ihn. Italienische Partisanen erschossen ihn im April 1945. Italienisch: [beˈniːto mussoˈliːni]",
+  "relations": {
+    "Q098LzBpLihQeg": "Feldzug, dem er sich im letzten Moment anschloss, um einen Anteil am Sieg zu bekommen",
+    "QklhUS8uay48MA": "Krieg, in den er 1940 eintrat und der ihn Macht und Leben kostete",
+    "QnFLYUg4fSlwRg": "Krieg, für den er als Journalist warb und in dem er bis zu seiner Verwundung 1917 diente",
+    "R1MseUExN1lxYQ": "Krieg, mit dem er ein neues Römisches Reich schaffen wollte",
+    "RShgSmdBWTgqRQ": "Annexion, die er hinnahm, obwohl er 1934 einen solchen Schritt verhindert hatte",
+    "Y0JWWV16PGZDVA": "Kaiser, dessen Land er eroberte",
+    "ZFkyKmxAaTNLTA": "deutscher Diktator, der ihn erst bewunderte, dann sein Verbündeter wurde und ihn 1943 aus der Haft befreien ließ",
+    "bVNiIUZza3VIew": "Aufmarsch, der ihn mit 39 Jahren zum Ministerpräsidenten machte",
+    "biVtSjN0SSpmQA": "spanischer General, dem er half, den Bürgerkrieg zu gewinnen",
+    "ckdpNWVWK1FwTw": "Krieg, in dem er Franco mit Truppen und Flugzeugen unterstützte",
+    "eW9MX0gkb210Uw": "Konferenz, auf der er als Vermittler auftrat, aber einen deutschen Plan vorlegte"
+  }
 }

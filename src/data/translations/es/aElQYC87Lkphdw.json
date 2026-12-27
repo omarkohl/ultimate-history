@@ -1,4 +1,14 @@
 {
   "guid": "pgm>ZO|^T",
-  "name": "Batalla de Trafalgar"
+  "name": "Batalla de Trafalgar",
+  "summary": "victoria naval británica decisiva sobre la flota franco-española; estableció la supremacía naval británica durante más de un siglo, pero costó la vida al almirante Nelson",
+  "picture_alt": "Pintura de barcos de vela dañados en la batalla naval",
+  "notes": "Librada el 21 de octubre de 1805 frente al cabo Trafalgar, España. La flota británica, de 27 barcos, derrotó a la franco-española, de 33. La novedosa táctica de Nelson rompió la línea enemiga en ángulo recto. Un mosquetero francés mató a Nelson durante la batalla. Los franco-españoles perdieron 19-20 barcos y 14 000 hombres; los británicos no perdieron ningún barco y tuvieron 1500 bajas. Acabó con los planes de invasión de Napoleón y aseguró la supremacía naval británica.",
+  "relations": {
+    "T1RmRnJVXj93Vg": "Trafalgar fue una batalla naval decisiva de estas guerras",
+    "UCFnJl8laSpHJg": "gran campaña posterior de Napoleón",
+    "UXpmTSRhWW5QeA": "almirante británico que mandó la flota de la Royal Navy y murió en la batalla",
+    "ZEVRejNlODx-TQ": "acuerdo posnapoleónico",
+    "enAhWWYkb2xRaQ": "emperador francés cuya planeada invasión de Gran Bretaña dependía de lograr el control naval"
+  }
 }

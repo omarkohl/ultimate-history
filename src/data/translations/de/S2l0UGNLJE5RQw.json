@@ -1,4 +1,18 @@
 {
   "guid": "JNFq!*SE=R",
-  "name": "Pariser Friedenskonferenz"
+  "name": "Pariser Friedenskonferenz",
+  "summary": "Konferenz der Alliierten, aus der der Friedensvertrag von Versailles hervorging und die die Landkarte Europas neu zeichnete",
+  "picture_alt": "Fotografie von David Lloyd George, Vittorio Orlando, Georges Clemenceau und Woodrow Wilson",
+  "notes": "Eröffnet am 18. Januar 1919 am Quai d’Orsay in Paris, genau 48 Jahre nach der Ausrufung des Deutschen Kaiserreichs im Spiegelsaal von Versailles. Beherrscht von den „Großen Vier“: Clemenceau (Frankreich), Lloyd George (Großbritannien), Wilson (USA) und Orlando (Italien). Deutschland und die anderen Mittelmächte waren von den Verhandlungen ausgeschlossen. Wilson drängte auf seine Vierzehn Punkte und den Völkerbund, Clemenceau forderte Sicherheitsgarantien und die Bestrafung Deutschlands, Lloyd George suchte einen Mittelweg. Die Konferenz brachte Verträge mit allen Mittelmächten hervor, gründete den Völkerbund und schuf neue Staaten, darunter Polen, die Tschechoslowakei und Jugoslawien. Ihre Entscheidungen, vor allem die harte Behandlung Deutschlands, legten den Keim für künftige Konflikte.",
+  "relations": {
+    "MHpKTjYmKHoldg": "brachte den endgültigen Friedensvertrag mit Deutschland hervor, mit harten Bedingungen wie Kriegsschuld, Reparationen und Gebietsverlusten",
+    "ODw8S3hQJHh5cw": "französischer Ministerpräsident, der die Konferenz leitete und harte Bedingungen für Deutschland forderte",
+    "QnFLYUg4fSlwRg": "versammelte die siegreichen Alliierten, um Friedensbedingungen festzulegen und die Weltordnung der Nachkriegszeit zu gestalten",
+    "RWVkKT4oWzlEQQ": "späterer Vertrag, der ihre Regelung für die osmanischen Gebiete änderte",
+    "TitYWWRXeytdQg": "US-Präsident, der auf der Konferenz für seine Vierzehn Punkte und den Völkerbund eintrat",
+    "WD05SXdjPFczag": "Waffenstillstand, der die Kampfhandlungen beendete und die Friedensverhandlungen einleitete",
+    "d2w-OW96XWdCRQ": "britischer Vertreter, der zwischen den französischen Sicherheitsforderungen und dem amerikanischen Idealismus vermittelte",
+    "dj4yMVl5LTRhaQ": "beschloss die Satzung, die den Völkerbund schuf",
+    "eW9MX0gkb210Uw": "Regelung, deren Grenzen für die Tschechoslowakei die Großmächte 1938 preisgaben"
+  }
 }

@@ -1,4 +1,15 @@
 {
   "guid": "vh3J%Ivz]1",
-  "name": "Lajos Kossuth"
+  "name": "Lajos Kossuth",
+  "known_for": "ungarischer Nationalistenführer der Revolution von 1848",
+  "notes": "Symbol der ungarischen Unabhängigkeit; in liberalen Kreisen weithin bewundert. Ungarisch: [ˈlɒjoʃ ˈkoʃut]",
+  "relations": {
+    "RHR5WnE1VTlScQ": "Aufstände auf dem ganzen Kontinent, die Kossuths Programm inspirierten und prägten",
+    "RzJzKXZ3Onw8Tw": "Teilnehmer an Kossuths gescheitertem Aufstand, der später den Ausgleich mit Österreich suchte",
+    "bDhSfTNrZDpkbA": "ebenfalls ungarischer Staatsmann, der anders als Kossuth einen Kompromiss mit Österreich anstrebte",
+    "bkVsLUJPeDRLOA": "italienischer Nationalist, der Kossuths republikanische und antihabsburgische Ideale teilte",
+    "c1NQQUZeSW08bQ": "habsburgischer Monarch, dessen Herrschaft Kossuth im ungarischen Unabhängigkeitskampf bekämpfte",
+    "dGhLNjNbWlcuVA": "französischer Mitstreiter im Exil im europäischen Revolutionskomitee in London",
+    "dy9YNmIpYzZGaA": "nationaler Aufstand unter Kossuths politischer Führung für die ungarische Unabhängigkeit"
+  }
 }

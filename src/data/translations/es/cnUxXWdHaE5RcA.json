@@ -1,4 +1,11 @@
 {
   "guid": "o&k.u8LoH/",
-  "name": "Stonewall Jackson"
+  "name": "Stonewall Jackson",
+  "known_for": "general confederado; el comandante de mayor confianza de Robert E. Lee; famoso por la campaña del Valle y su táctica agresiva",
+  "notes": "Ganó el apodo de «Stonewall» (muro de piedra) en la primera batalla de Bull Run (1861) por la firme defensa de su brigada. Dirigió la brillante campaña del valle de Shenandoah (1862), que inmovilizó a fuerzas de la Unión. Tuvo un papel crucial en la segunda batalla de Bull Run y en Chancellorsville, donde sus propios hombres le dispararon por error; murió ocho días después. Su muerte fue un golpe devastador para el mando militar confederado.",
+  "relations": {
+    "Z3x8ZClrXngtcA": "general en jefe que confiaba en Jackson como su comandante de cuerpo más eficaz",
+    "aEJXYjBjPSlqaQ": "presidente confederado cuyas esperanzas militares dependían en gran medida de los éxitos de Jackson en el campo de batalla",
+    "dUQpM1ooXWc0": "conflicto en el que Jackson fue el general más célebre de la Confederación antes de su muerte accidental"
+  }
 }

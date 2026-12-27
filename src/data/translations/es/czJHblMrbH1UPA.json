@@ -1,4 +1,10 @@
 {
   "guid": "DjxjXM$!<r",
-  "name": "Plena Edad Media"
+  "name": "Plena Edad Media",
+  "summary": "parte central de la Edad Media: la población de Europa creció rápido, se cultivaron nuevas tierras y empezaron las cruzadas",
+  "picture_alt": "Tapiz de Bayeux con el duque Guillermo de Normandía y sus jinetes",
+  "relations": {
+    "Ty9kajNMWk1EJQ": "la precedió, cuando vivía poca gente en Europa occidental y las ciudades eran pequeñas",
+    "ZCRVVjZGLWVUOg": "vino después, con el hambre y la peste negra"
+  }
 }

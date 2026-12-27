@@ -1,4 +1,13 @@
 {
   "guid": "q82%jPH5WW",
-  "name": "Varusschlacht (Schlacht im Teutoburger Wald)"
+  "name": "Varusschlacht (Schlacht im Teutoburger Wald)",
+  "summary": "Hinterhalt, in dem germanische Stämme unter Arminius drei römische Legionen vernichteten",
+  "picture_alt": "Grabstein des Centurios Marcus Caelius, der in der Schlacht fiel",
+  "notes": "Sie fand im September des Jahres 9 statt. Der römische Befehlshaber Varus nahm sich das Leben. Die Nummern der drei verlorenen Legionen (XVII, XVIII und XIX) verwendeten die Römer nie wieder. Der Ort lag wahrscheinlich bei Kalkriese in Niedersachsen. Arminius hatte als Offizier im römischen Heer gedient.",
+  "relations": {
+    "RnxOR2hHfSRTcw": "frühere Eroberung, die den Rhein zur Grenze zwischen Römern und Germanen gemacht hatte",
+    "ZFVacDlMTyRhaA": "Feldherr, der nach der Niederlage die Rheingrenze sicherte und als Kaiser die Eroberung Germaniens aufgab",
+    "c0VSWGFPZDt-cg": "Kaiser, der laut Sueton rief: „Quinctilius Varus, gib mir meine Legionen zurück!“",
+    "fXE8Z1dTKSZebw": "spätere Kriege mit germanischen Völkern an der Donau"
+  }
 }

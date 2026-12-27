@@ -1,4 +1,15 @@
 {
   "guid": "KzhaU(<)[G",
-  "name": "Rebelión de la India de 1857"
+  "name": "Rebelión de la India de 1857",
+  "summary": "gran levantamiento de soldados y civiles indios contra el gobierno de la Compañía Británica de las Indias Orientales; llevó al control directo de la India por la Corona británica",
+  "picture_alt": "Pintura del encuentro de los generales británicos tras la liberación de Lucknow",
+  "notes": "También llamada motín de los cipayos. Condujo a la disolución de la Compañía de las Indias Orientales y al establecimiento del Raj británico bajo la Corona.",
+  "relations": {
+    "SjwlUS0pU19DLg": "fue emperatriz de la India tras el aplastamiento de la rebelión",
+    "Tk5lYWx2XkNNfA": "parte de la expansión imperial más amplia del siglo XIX",
+    "bWJqSG1PbGwoVA": "último emperador mogol, repuesto nominalmente en el poder por los rebeldes en Delhi",
+    "czo3L2NtPH1jcQ": "ocurrió durante el reinado de Victoria y llevó a grandes cambios en la política británica en la India",
+    "eEMzam1zTjhrbA": "contexto militar británico de la época, poco antes de la rebelión",
+    "eW45TGJPclIpPA": "reina de Jhansi que dirigió una de las campañas de resistencia más famosas contra los británicos"
+  }
 }

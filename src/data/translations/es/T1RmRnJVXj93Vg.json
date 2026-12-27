@@ -1,4 +1,27 @@
 {
   "guid": "JzD}x#;u*_",
-  "name": "Guerras napoleónicas"
+  "name": "Guerras napoleónicas",
+  "summary": "serie de grandes conflictos europeos entre el Imperio francés de Napoleón y diversas coaliciones",
+  "picture_alt": "Pintura de Napoleón a caballo en la batalla de Austerlitz",
+  "notes": "Estas guerras redibujaron por completo las fronteras de Europa y difundieron las reformas jurídicas napoleónicas mucho más allá de Francia. También aceleraron el nacionalismo en Alemania, Italia y España.",
+  "relations": {
+    "RGg9JWl3PT4qUg": "sistema diplomático creado para evitar que se repitieran conflictos así",
+    "SFg_c29DTyU-fQ": "expedición que fue precursora de las guerras",
+    "TmEhO216Z1d8Lg": "aliado contra Napoleón; tuvo un papel clave en su derrota final",
+    "UCFnJl8laSpHJg": "punto de inflexión decisivo de las guerras",
+    "UHlETl9USEkmZg": "última batalla de las guerras",
+    "US5GeTVnJlMyWQ": "guerra de independencia que fue posible porque el conflicto debilitó el control colonial español",
+    "ZEVRejNlODx-TQ": "acuerdo que puso fin a las guerras y remodeló Europa",
+    "ZTB3enw7dVcqQw": "principal figura militar de Rusia en las guerras",
+    "aElQYC87Lkphdw": "batalla naval decisiva de las guerras",
+    "aSM_KklGXSM9eQ": "una de las grandes campañas del conflicto napoleónico",
+    "ajZ6UipjKlpxdw": "mariscal de campo que dirigió las fuerzas prusianas contra la dominación francesa",
+    "c3VbUVs9fkVAQw": "guerra de independencia que fue posible porque los conflictos europeos debilitaron el control español",
+    "cCplLy1FeTBbeA": "movimiento intelectual cuyas ideas políticas pusieron a prueba y difundieron las guerras",
+    "ckElXXw-UGJEZw": "estadista británico que coordinó la estrategia de la coalición",
+    "d3U4STx3Q2YkWA": "las guerras surgieron de las convulsiones revolucionarias de Francia",
+    "dFIxXzRZPnF6cg": "estadista que condujo a Austria a la supervivencia y a la victoria final",
+    "eW9LY15JaEpWbg": "mandó las fuerzas británicas y aliadas y derrotó a Napoleón en Waterloo",
+    "enAhWWYkb2xRaQ": "dirigió a Francia en una serie de campañas que remodelaron Europa"
+  }
 }

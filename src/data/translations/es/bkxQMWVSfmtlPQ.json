@@ -1,4 +1,14 @@
 {
   "guid": "K:>w(oIM]D",
-  "name": "Claudio"
+  "name": "Claudio",
+  "known_for": "emperador romano a quien se consideraba incapaz por una discapacidad, pero que conquistó el sur de Britania y gobernó con éxito",
+  "picture_alt": "Busto de mármol de Claudio con una corona de hojas de roble",
+  "notes": "Soldados de la Guardia Pretoriana lo hicieron emperador tras el asesinato de Calígula en 41. Fue historiador y el primer emperador nacido fuera de Italia, en la actual Lyon. Los autores antiguos dicen que lo envenenó su esposa Agripina.",
+  "relations": {
+    "SG1RW1tUfVdzNA": "filósofo al que desterró a Córcega y que se burló de él tras su muerte",
+    "Si94RndLXj1vYw": "oficial que mandó una legión en su conquista de Britania",
+    "ZFVacDlMTyRhaA": "tío que le negó una carrera política",
+    "c0VSWGFPZDt-cg": "abuelastro y fundador de la dinastía, cuya familia se avergonzaba de él",
+    "c0wsd3NEe05EYw": "hijo adoptivo y sucesor, al que prefirió a su propio hijo Británico"
+  }
 }

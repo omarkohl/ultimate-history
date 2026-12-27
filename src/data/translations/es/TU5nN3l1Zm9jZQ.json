@@ -1,4 +1,14 @@
 {
   "guid": "kiQJU}lmiB",
-  "name": "Conferencia de Yalta"
+  "name": "Conferencia de Yalta",
+  "summary": "reunión de Roosevelt, Churchill y Stalin en Crimea sobre el orden de Europa después de la guerra",
+  "picture_alt": "Fotografía de Churchill, Roosevelt y Stalin sentados uno junto al otro",
+  "notes": "Tuvo lugar en el palacio de Livadia, antigua residencia de verano de los zares. Los tres líderes acordaron zonas de ocupación en Alemania. Stalin prometió elecciones libres en Polonia, pero no cumplió la promesa.",
+  "relations": {
+    "QklhUS8uay48MA": "guerra cuyo final y resultados en Europa se discutieron",
+    "UUVGald9P2Y0PA": "anfitrión cuyo ejército ya ocupaba la mayor parte de Europa oriental",
+    "a25fbE4ubV1-Sg": "primer ministro que intentó en vano proteger la independencia de Polonia",
+    "dj4yMVl5LTRhaQ": "anterior organización de paz a la que debían sustituir las proyectadas Naciones Unidas",
+    "djVdTkxmWUBtJg": "presidente que quería ayuda soviética contra Japón y una organización de Naciones Unidas; murió dos meses después"
+  }
 }

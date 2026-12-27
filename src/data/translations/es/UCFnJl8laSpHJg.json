@@ -1,4 +1,17 @@
 {
   "guid": "Jo*+dpgy;5",
-  "name": "Campaña de Napoleón en Rusia"
+  "name": "Campaña de Napoleón en Rusia",
+  "summary": "fallida campaña de Napoleón en Rusia, marcada por pérdidas enormes",
+  "picture_alt": "Dibujo de soldados de la Grande Armée en marcha con un oficial a caballo",
+  "notes": "La desastrosa retirada debilitó gravemente el poder militar de Francia.",
+  "relations": {
+    "RWVSKktnanQ4JA": "invasión anterior con la que se compara a menudo el ataque alemán de 1941",
+    "T1RmRnJVXj93Vg": "uno de los puntos de inflexión decisivos de la guerra",
+    "TmEhO216Z1d8Lg": "defendió el Imperio ruso contra la invasión de Napoleón",
+    "ZCpnck04TW9OSQ": "invasión anterior de Rusia, por Carlos XII de Suecia, que también acabó en desastre",
+    "ZEVRejNlODx-TQ": "el fracaso de la invasión condujo finalmente a las negociaciones de paz",
+    "ZTB3enw7dVcqQw": "comandante ruso cuya estrategia de retirada y tierra quemada devastó al ejército de Napoleón",
+    "aSM_KklGXSM9eQ": "coincidió con otras campañas costosas que debilitaron a Francia",
+    "enAhWWYkb2xRaQ": "lanzó la desgraciada invasión que devastó su Grande Armée"
+  }
 }

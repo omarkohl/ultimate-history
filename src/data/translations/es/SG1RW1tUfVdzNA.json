@@ -1,4 +1,13 @@
 {
   "guid": "tVC&+HJ_2;",
-  "name": "Séneca"
+  "name": "Séneca",
+  "known_for": "filósofo estoico, autor de tragedias y consejero de un emperador romano que más tarde lo obligó a quitarse la vida",
+  "picture_alt": "Busto doble de mármol con la cabeza de Séneca, calvo, en primer plano",
+  "notes": "Nació en Córdoba, en Hispania. En sus Cartas a Lucilio da consejos prácticos sobre el tiempo, la riqueza y la muerte. Sus críticos señalaron que alababa la vida sencilla, pero era uno de los hombres más ricos de Roma.",
+  "relations": {
+    "ITQpVzZTJHhybA": "estoico más joven que procedía de la esclavitud, no de la riqueza",
+    "K11MclVtIypsQw": "estoico posterior que, como emperador, tuvo el poder al que él solo había aconsejado",
+    "bkxQMWVSfmtlPQ": "emperador que lo desterró a Córcega durante ocho años",
+    "c0wsd3NEe05EYw": "alumno al que guio como emperador y que ordenó su muerte tras una conspiración"
+  }
 }

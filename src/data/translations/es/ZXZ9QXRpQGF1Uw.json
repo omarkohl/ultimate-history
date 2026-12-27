@@ -1,4 +1,11 @@
 {
   "guid": "qnvok?O-dE",
-  "name": "Alfred von Tirpitz"
+  "name": "Alfred von Tirpitz",
+  "known_for": "gran almirante alemán que construyó la Marina Imperial e inició la carrera de armamentos naval con Gran Bretaña",
+  "notes": "Nació el 19 de marzo de 1849 en Küstrin, Prusia. Ingresó en la marina en 1865 y ascendió con rapidez. Nombrado secretario de Estado de la Oficina Naval Imperial en 1897. Transformó la modesta Marina Imperial en una fuerza de primer orden, capaz de amenazar a la Royal Navy británica. Presentó la Primera Ley Naval (1898), que inició la expansión de la flota. La Segunda Ley Naval (1900) desató la carrera naval que envenenó las relaciones anglo-alemanas y aseguró el ingreso británico en la Entente. Pese a la enorme inversión, la Flota de Alta Mar alemana no logró romper la supremacía naval británica; la batalla de Jutlandia (1916) fue una victoria táctica, pero un fracaso estratégico. Perdió influencia durante la guerra y dimitió en marzo de 1916. Cofundó el Partido de la Patria Alemana (1917). Fue diputado nacionalista en el Reichstag (1924-1928). Murió el 6 de marzo de 1930. Alemán: [ˈʔalfʁeːt fɔn ˈtɪʁpɪts]",
+  "relations": {
+    "KSZzc2gwKTBeNg": "la destitución de Bismarck por Guillermo II permitió a Tirpitz aplicar su agresiva política de expansión naval, en lugar de la prudente estrategia continental de Bismarck",
+    "QnFLYUg4fSlwRg": "construyó la Marina Imperial alemana, que desafió la supremacía naval británica y desató una carrera de armamentos que envenenó las relaciones anglo-alemanas y aseguró la entrada británica en la guerra",
+    "bVNSaHRZXUdHZA": "emperador que nombró a Tirpitz para construir la Marina Imperial y apoyó su enorme expansión"
+  }
 }

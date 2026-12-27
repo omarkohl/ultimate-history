@@ -1,4 +1,14 @@
 {
   "guid": "l8y*(,4*wa",
-  "name": "Gueorgui Zhúkov"
+  "name": "Gueorgui Zhúkov",
+  "known_for": "el mariscal soviético más famoso de la Segunda Guerra Mundial, que defendió Moscú y conquistó Berlín",
+  "picture_alt": "Fotografía en blanco y negro de Zhúkov con el uniforme cubierto de medallas",
+  "notes": "Nació en una familia campesina pobre. Aceptó la rendición alemana en Berlín en mayo de 1945. Tras la guerra Stalin lo trasladó a mandos menores por su popularidad; de 1955 a 1957 fue ministro de Defensa. Nació el 19 de noviembre de 1896 según el calendario juliano. Ruso: [ˈʐukəf]",
+  "relations": {
+    "QklhUS8uay48MA": "guerra en la que logró algunas de las victorias soviéticas más importantes",
+    "RWVSKktnanQ4JA": "invasión que empezó cuando era jefe del Estado Mayor y cuyo avance detuvo ante Moscú",
+    "SmN2USVbLDF5Ng": "homólogo occidental con quien tuvo una relación amistosa tras la victoria",
+    "UUVGald9P2Y0PA": "dictador al que sirvió como vicecomandante supremo y que más tarde temió su popularidad",
+    "YzIjO2VIWkY6Wg": "batalla para la que ayudó a planear el contraataque que cercó al ejército alemán"
+  }
 }

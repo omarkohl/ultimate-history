@@ -1,4 +1,23 @@
 {
   "guid": "HpClaa2QX,",
-  "name": "Nicolás II de Rusia"
+  "name": "Nicolás II de Rusia",
+  "known_for": "último zar de Rusia; su reinado terminó con la abdicación durante la Revolución rusa; ejecutado por los bolcheviques",
+  "picture_alt": "Nicolás, de ojos claros, con barba y complexión delgada, lleva uniforme y medallas",
+  "notes": "Fue zar desde 1894 y coronado en 1896. Se resistió a las reformas políticas pese a la presión creciente, lo que llevó a la Revolución de 1905. Concedió a regañadientes el Manifiesto de Octubre, que creó un parlamento (la Duma), pero siguió gobernando de forma autocrática. Las catastróficas pérdidas de Rusia en la Primera Guerra Mundial llevaron a la Revolución de Febrero (1917). Abdicó en marzo de 1917 y fue ejecutado con su familia por los bolcheviques en julio de 1918. Nació el 6 de mayo de 1868 según el calendario juliano.",
+  "relations": {
+    "KTl0OCRefSFQMQ": "líder del Gobierno Provisional que siguió a la abdicación de Nicolás",
+    "NUNZOXBsJHJ5dQ": "acuerdo firmado por Rusia durante su reinado, que la alineó con Francia y Gran Bretaña",
+    "NzBnWWZsPGtdWA": "se casaron en 1894; su influencia y su dependencia de Rasputín lo aislaron cada vez más de la realidad y de los consejos competentes",
+    "Q2JhTkI_US9gIQ": "abuelo materno, cuya hija Dagmar (María Fiódorovna) se casó con Alejandro III",
+    "Tj0hR0tVbGNqKg": "padre cuya repentina muerte en 1894 dejó a Nicolás sin preparación para el trono",
+    "V3ZLOHNEKkVrTw": "guerra con Japón que siguió al fracaso de las negociaciones, que los historiadores atribuyen a Nicolás",
+    "XXV-KWwwfTcwKA": "místico cuya influencia sobre Alejandra y los nombramientos del Gobierno debilitó la autoridad de Nicolás",
+    "YihRV1N9MEwtPw": "acontecimiento que arrastró a Rusia a la Primera Guerra Mundial, que precipitó el derrumbe del régimen de Nicolás",
+    "ZUdPXmFDUCkoeQ": "miembro de otra casa reinante cuyo asesinato desencadenó la Primera Guerra Mundial y acabó por desestabilizar el régimen de Nicolás",
+    "cXE0JDNWKHlEVA": "derrocado y obligado a abdicar el 15 de marzo de 1917 tras protestas masivas y motines militares, lo que puso fin a los 300 años de la dinastía Románov",
+    "dTZ4TX5KQHApNA": "alianza que comprometía a Rusia a apoyar militarmente a Francia y la arrastró a la Primera Guerra Mundial en 1914",
+    "dTtxZ0E0Ql5qOQ": "emperador que lo visitó tras un atentado en Japón en 1891 y cuyo país derrotó a Rusia en 1905",
+    "dmlRTnRxPFVYXg": "preceptor y consejero conservador que formó la visión autocrática de Nicolás",
+    "eF17eE1iPl54ZQ": "ejecutado por los bolcheviques en Ekaterimburgo el 17 de julio de 1918 junto con su esposa Alejandra, sus cinco hijos y cuatro sirvientes"
+  }
 }

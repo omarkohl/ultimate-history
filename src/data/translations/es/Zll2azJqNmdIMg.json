@@ -1,4 +1,15 @@
 {
   "guid": "i`0en<d2AL",
-  "name": "Gottfried Wilhelm Leibniz"
+  "name": "Gottfried Wilhelm Leibniz",
+  "known_for": "filósofo y matemático alemán que inventó el cálculo infinitesimal de forma independiente y describió la aritmética binaria",
+  "picture_alt": "Pintura de Leibniz con una larga peluca oscura y una capa marrón",
+  "notes": "Construyó una máquina de calcular capaz de hacer las cuatro operaciones básicas. Voltaire se burló en Cándido de su idea de que vivimos en el mejor de los mundos posibles. Nació el 21 de junio de 1646 según el calendario juliano. Alemán: [ˈlaɪbnɪts]",
+  "relations": {
+    "ZTZYQSlmbD40UA": "escritor que se burló de su optimismo con el personaje del doctor Pangloss",
+    "bDpFNjBfNGgodQ": "filósofo a cuya teoría del conocimiento respondió capítulo por capítulo en sus Nuevos ensayos",
+    "c0w7KFtnPXV-cQ": "racionalista cuya filosofía desarrolló y criticó",
+    "cCNtbzpBe0ZzKg": "zar a quien asesoró en ciencia y derecho y al que propuso una academia",
+    "cCplLy1FeTBbeA": "movimiento que preparó con su confianza en la razón",
+    "cTg_fHo7dihAeA": "rival en una agria disputa sobre quién había inventado primero el cálculo"
+  }
 }
