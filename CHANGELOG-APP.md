@@ -3,6 +3,8 @@
 What is different for the people who use or host the [app](https://app.ultimatehistory.org). The deck has
 [its own changelog](https://github.com/omarkohl/ultimate-history/blob/main/CHANGELOG.md).
 
+## Unreleased
+
 ## 0.5.0 - 2026-12-27
 
 ### New
