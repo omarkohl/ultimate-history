@@ -1,12 +1,12 @@
 {
   "type": "event",
   "name": "Magellan expedition",
-  "summary": "First voyage around the Earth, from which only one of five Spanish ships came back with 18 men",
+  "summary": "First voyage around the Earth, which only one of five Spanish ships completed, with 18 men",
   "date_start": "20 September 1519",
   "date_end": "6 September 1522",
   "picture": "uh_magellan-expedition.jpg",
   "picture_alt": "The ship Victoria with full sails, drawn on an old map of the Pacific",
-  "notes": "About 270 men sailed from Spain. The ship that came back, the Victoria, was commanded by Juan Sebastián Elcano. The spices on board came from the Moluccas in Indonesia.",
+  "notes": "About 270 men sailed from Spain. The ship that completed the voyage, the Victoria, was commanded by Juan Sebastián Elcano. Another ship, the San Antonio, had turned back and returned to Spain in 1521. The spices on board the Victoria came from the Moluccas in Indonesia.",
   "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Detail_from_a_map_of_Ortelius_-_Magellan%27s_ship_Victoria.png\">Wikimedia Commons</a> (Public domain)",
   "tags": [
     "UH::Period::16th_Century",
