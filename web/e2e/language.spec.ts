@@ -137,6 +137,21 @@ test.describe("a Spanish browser on a phone", () => {
     await expect(page.getByRole("button", { name: "Menu" })).toBeVisible();
   });
 
+  test("a visitor reads a whole note in Spanish", async ({ page }) => {
+    const beethoven = "/#/note/ZXBMNltBQUl2aw";
+    await page.goto((process.env.E2E_HOSTED_URL ?? "") + beethoven);
+    const note = page.getByRole("main");
+    await expect(note.getByText("compositor alemán")).toBeVisible();
+    await expect(note.getByText("26 de marzo de 1827")).toBeVisible();
+    await expect(note.getByText("26 March 1827")).toHaveCount(0);
+
+    const height = (role: "button" | "link", name: string) =>
+      page.getByRole(role, { name }).evaluate((e) => e.clientHeight);
+    expect(await height("link", "Cronología")).toBe(
+      await height("button", "Grafo"),
+    );
+  });
+
   test("the German app fits a narrow screen", async ({ page }) => {
     await page.goto("/?lang=de");
     await expect(page.getByRole("link", { name: "Zeitleiste" })).toBeVisible();

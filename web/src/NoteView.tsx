@@ -1,7 +1,7 @@
 import { CommentButton } from "./CommentButton";
 import { Html } from "./Html";
 import type { Note, Relation } from "./lib/api";
-import { editFields, fieldLabel, fieldValue } from "./lib/editor";
+import { editFields, fieldLabel, fieldValue, shownValue } from "./lib/editor";
 import {
   isAbout,
   relationGroups,
@@ -96,7 +96,11 @@ export function NoteView({
                 )}
               </dt>
               <dd>
-                <Html html={withoutCloze(fieldValue(note, field))} />
+                <Html
+                  html={withoutCloze(
+                    shownValue(field, fieldValue(note, field)),
+                  )}
+                />
               </dd>
             </div>
           ))}
