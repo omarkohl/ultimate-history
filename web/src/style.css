@@ -591,6 +591,18 @@ main > .is-closed .list-head {
 .option .check {
   color: var(--accent);
 }
+.draft-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-4);
+  font-size: var(--fs-sm);
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+}
+.draft-bar button {
+  flex: none;
+}
 .filter-status {
   display: flex;
   flex-wrap: wrap;

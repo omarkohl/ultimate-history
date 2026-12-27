@@ -9,6 +9,7 @@ import {
 import { useStore } from "zustand";
 import { AboutDialog } from "./About";
 import { AnkiErrors } from "./AnkiActions";
+import { DraftBar } from "./DraftBar";
 import { DraftDialog } from "./DraftDialog";
 import { FeedbackForm } from "./FeedbackForm";
 import { FilterBar } from "./FilterBar";
@@ -385,6 +386,12 @@ export function App() {
           setPart(about);
           setOverlay("feedback");
         };
+  const openDraft =
+    canEdit && session.hosted
+      ? () => {
+          setOverlay("draft");
+        }
+      : null;
   const closeOverlay = () => {
     setOverlay(null);
   };
@@ -414,17 +421,12 @@ export function App() {
           }}
           onAbout={openAbout}
           onInbox={canPublish ? open("inbox") : null}
-          onDraft={
-            canEdit && session.hosted
-              ? () => {
-                  setOverlay("draft");
-                }
-              : null
-          }
+          onDraft={openDraft}
           onUndo={() => {
             run("undo");
           }}
         />
+        {openDraft && <DraftBar canPublish={canPublish} onOpen={openDraft} />}
         {canPublish && <StatusProblems />}
         {phone && allowed("sync") && <AnkiErrors />}
         {error !== null && (

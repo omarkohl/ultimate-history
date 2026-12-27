@@ -513,6 +513,8 @@ Decision and alternatives: [ADR 003](../adr/003-hosted-version.md). Operation:
   - "Send for review" locks the draft until its author takes it back or an editor decides. The editor accepts or
     rejects each change (`/api/reviews`). The accepted ones are one commit with the contributor as author and
     the line `Reviewed-by`. The contributor sees the result and the comment in the draft dialog.
+  - A bar below the header tells a contributor that changes wait and only they can see them, with "Review and send".
+    A contributor did not find the "Draft" button. Editors have no bar.
   - A decision names the version that the editor saw. If the draft or the notes changed, it is refused.
   - Limits for people who are not editors: 1 MB for a draft, 500 MB for all uploads together.
   - New pictures stay in the uploads folder of the clone until then. Unused ones go after 7 days, at a start.
