@@ -15,6 +15,11 @@
   ],
   "relations": [
     {
+      "target": "aXYoXiRZbnJnOw",
+      "description": "time of civil wars whose struggle for power it decided",
+      "important": true
+    },
+    {
       "target": "bWJkdF0qbE5YeQ",
       "description": "overthrow of the shoguns, in which lords from Satsuma and Chōshū took a leading part, two domains that had stood on the losing side here",
       "important": true

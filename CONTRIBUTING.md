@@ -29,7 +29,7 @@ For a new person or event, use the web app (above), Anki (below), or open an [is
 ### Option 3: Edit in Anki
 
 1. **Install [CrowdAnki](https://ankiweb.net/shared/info/1788670778)** plugin in Anki
-2. **Download** `Ultimate_History_CrowdAnki.zip` from the [latest release](https://github.com/omarkohl/ultimate-history/releases/latest), extract it, and **import** the folder with CrowdAnki. For German and Spanish, take the file with `_DE` or `_ES`
+2. **Download** `Ultimate_History_CrowdAnki.zip` from the [latest release](https://github.com/omarkohl/ultimate-history/releases/latest), extract it, and **import** the folder with CrowdAnki. For German, Portuguese and Spanish, take the file with `_DE`, `_PT` or `_ES`
 3. **Make your edits** in Anki
 4. **Export** the deck with CrowdAnki
 5. **Open an [issue](https://github.com/omarkohl/ultimate-history/issues)** and attach the exported `deck.json` as a ZIP file. The maintainers take your edits out of it
@@ -47,6 +47,27 @@ git diff --no-index release/deck.json export/deck.json > edits.diff
 - Use these date formats: `1815`, `June 1815`, `18 June 1815`, `44 BCE`. Put `c. ` before an estimate: `c. 1760`, `c. June 1815`, `c. 18 June 1815`. If sources give two dates, use the better supported one and put the other one in the notes.
 - Link related people, events and periods
 - Do not use copyrighted content
+
+## Dates
+
+Give the most exact date that a reliable source supports, and never more. Use `c. ` for an estimate (`c. 1480`).
+
+### Which calendar?
+
+Use the date that English-language references give. This is the custom of historians: they usually keep the
+calendar of the time and place and do not convert.
+
+- **Before 15 October 1582:** normally the Julian calendar. Do not convert: the Ninety-five Theses are from
+  31 October 1517, not 10 November.
+- **After that:** it depends on the country. Spain, Portugal and Poland changed to the Gregorian calendar in 1582, Britain
+  in 1752, Russia in 1918.
+- **If references give both dates:** use the Gregorian one ("New Style") and write the Julian one ("Old Style") in
+  `notes`. Example: Ivan the Terrible.
+- **If references give only the Julian date after 1582:** use it and say so in `notes`. Example: Elizabeth I.
+- **Year:** it starts on 1 January, also where people of the time counted from another day (in England 25 March).
+
+So a date is not always an exact distance to today, and two dates from different countries can be some days
+apart although they look equal. We accept this, because the cards must agree with books and Wikipedia.
 
 ## Tagging System
 

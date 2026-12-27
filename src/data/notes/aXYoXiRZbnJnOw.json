@@ -1,0 +1,41 @@
+{
+  "type": "period",
+  "name": "Sengoku period",
+  "summary": "Century of civil wars in Japan in which regional lords fought each other and the shogun lost his power",
+  "date_start": "1467",
+  "date_end": "1568",
+  "picture": "uh_sengoku-period.jpg",
+  "picture_alt": "Folding screen with fighting samurai on horses and on foot",
+  "notes": "The name means \"warring states\". The dates go from the Ōnin War to the entry of Oda Nobunaga into Kyoto. Many historians choose a later end, for example 1573, 1590 or 1615.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Sengoku_period_battle.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Region::Asia::East"
+  ],
+  "relations": [
+    {
+      "target": "RSFoR3hvd0lJRw",
+      "description": "battle that decided who would rule Japan after the wars",
+      "important": true
+    },
+    {
+      "target": "T0BwR1h-PnhNdg",
+      "description": "ruler who united the country after it",
+      "important": true
+    },
+    {
+      "target": "b010ZFZjUUxFYw",
+      "description": "long peace under the Tokugawa shoguns that followed",
+      "important": true
+    },
+    {
+      "target": "bXkja1E3eFhlbg",
+      "description": "warlord who brought the lasting peace",
+      "important": true
+    },
+    {
+      "target": "dio9L1dQPD5-Pw",
+      "description": "warlord who began to end it by force",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "guid": "CjV-yZ59tY",
+  "name": "Tycho Brahe",
+  "known_for": "astrónomo danés que midió las posiciones de estrellas y planetas con más exactitud que nadie antes del telescopio",
+  "picture_alt": "Retrato de Brahe con un gran bigote, gorguera blanca y una cadena con una medalla",
+  "notes": "En 1566 perdió parte de la nariz en un duelo y desde entonces llevó una de metal. En 1572 vio una estrella nueva, una supernova: el cielo no era inmutable. El rey de Dinamarca le dio la isla de Hven para su observatorio.",
+  "relations": {
+    "bnowKzhVQGQwaA": "astrónomo anterior cuya idea de una Tierra en movimiento no aceptó",
+    "cTtkY0s9cSxLSw": "ayudante en Praga, que halló en sus datos las leyes de los planetas"
+  }
+}

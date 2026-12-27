@@ -1,4 +1,4 @@
-// Takes the pictures of the cards in the docs again: npm run cards -- <address of the app> [de|es]
+// Takes the pictures of the cards in the docs again: npm run cards -- <address of the app> [de|es|pt]
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";

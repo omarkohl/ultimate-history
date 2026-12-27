@@ -1514,7 +1514,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                language: "de" | "es";
+                language: "de" | "es" | "pt";
             };
             cookie?: never;
         };
@@ -1746,7 +1746,7 @@ export interface operations {
     get_cards_api_notes__id__cards_get: {
         parameters: {
             query?: {
-                language?: ("de" | "es") | null;
+                language?: ("de" | "es" | "pt") | null;
             };
             header?: never;
             path: {

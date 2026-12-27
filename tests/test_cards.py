@@ -106,7 +106,7 @@ def test_all_templates_are_filled_in_and_the_answer_links_to_the_app(
     assert cards
     for card in cards:
         assert "{{" not in card["question"] + card["answer"]
-        link = f'href="https://app.ultimatehistory.org/#/note/{note_id(guid)}"'
+        link = f'href="https://app.ultimatehistory.org/?lang=en#/note/{note_id(guid)}"'
         assert link in card["answer"]
         assert link not in card["question"]
 
@@ -159,6 +159,8 @@ def test_the_cards_of_a_translated_deck(tmp_path: Path) -> None:
     assert "UH::Region::Europa" in card["answer"]
     assert "?lang=de#" in card["answer"]
     assert client.get(url, params={"language": "xx"}).status_code == 422
+    english = client.get(url).json()["cards"][-1]
+    assert "?lang=en#" in english["answer"]
 
     tags = client.get("/api/snapshot").json()["tags"]
     names = {t["name"]: t["names"] for t in tags}

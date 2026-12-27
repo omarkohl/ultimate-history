@@ -15,5 +15,10 @@
     "dkB0WzNfdn5BRg": "dramaturgo que convirtió su asesinato en una tragedia",
     "dkpObjgjZEZZYA": "guerra que inició porque no quería dejar su ejército y volver como particular",
     "enAhWWYkb2xRaQ": "general que estudió sus campañas y escribió un comentario sobre ellas en Santa Elena"
+  },
+  "checked": {
+    "relations": {
+      "dkB0WzNfdn5BRg": "20c0732c"
+    }
   }
 }

@@ -27,9 +27,9 @@ test("the first language is that of the link, the last choice or the browser", (
 });
 
 test("a text is compared with English, or with the first other language", () => {
-  expect(otherLanguages("es")).toEqual(["de", "en"]);
+  expect(otherLanguages("es")).toEqual(["de", "en", "pt"]);
   expect(firstOther("es")).toBe("en");
-  expect(otherLanguages("en")).toEqual(["de", "es"]);
+  expect(otherLanguages("en")).toEqual(["de", "es", "pt"]);
   expect(firstOther("en")).toBe("de");
 });
 
@@ -52,26 +52,29 @@ test("a choice is remembered", () => {
 const markup = (text: string) =>
   [...text.matchAll(/<(\w+)>/g)].map((m) => m[1]);
 
-test.each(["de", "es"] as const)("%s keeps the marks of rich texts", (lang) => {
-  const texts = (value: object): Record<string, string> =>
-    Object.fromEntries(
-      Object.entries(value).flatMap(([key, v]): [string, string][] =>
-        typeof v === "string"
-          ? [[key, v]]
-          : typeof v === "object" && v !== null
-            ? Object.entries(texts(v as object)).map(([k, t]) => [
-                `${key}.${k}`,
-                t,
-              ])
-            : [],
-      ),
-    );
-  const found = texts(CATALOGS[lang]);
-  for (const [key, text] of Object.entries(texts(CATALOGS.en))) {
-    expect(markup(found[key] ?? "").sort(), key).toEqual(markup(text).sort());
-    expect(found[key], key).not.toBe("");
-  }
-});
+test.each(["de", "es", "pt"] as const)(
+  "%s keeps the marks of rich texts",
+  (lang) => {
+    const texts = (value: object): Record<string, string> =>
+      Object.fromEntries(
+        Object.entries(value).flatMap(([key, v]): [string, string][] =>
+          typeof v === "string"
+            ? [[key, v]]
+            : typeof v === "object" && v !== null
+              ? Object.entries(texts(v as object)).map(([k, t]) => [
+                  `${key}.${k}`,
+                  t,
+                ])
+              : [],
+        ),
+      );
+    const found = texts(CATALOGS[lang]);
+    for (const [key, text] of Object.entries(texts(CATALOGS.en))) {
+      expect(markup(found[key] ?? "").sort(), key).toEqual(markup(text).sort());
+      expect(found[key], key).not.toBe("");
+    }
+  },
+);
 
 type Text = (...values: unknown[]) => string;
 
@@ -125,6 +128,8 @@ test.each([
   ["es", -500, "500 a. C."],
   ["es", -4_500_000_000, "4500 M a. C."],
   ["es", -1_700_000, "1,7 M a. C."],
+  ["pt", -500, "500 a. C."],
+  ["pt", -4_500_000_000, "4500 M a. C."],
   ["en", -1_700_000, "1.7M BCE"],
 ] as const)("%s writes and reads the year %i", (ui, year, text) => {
   languageStore.setState({ ui });
@@ -141,6 +146,10 @@ test.each([
   ["es", "siglo V a. C.", { from: -500, to: -400 }],
   ["es", "7 millones a. C.", { from: -7_000_000, to: -6_999_999 }],
   ["es", "1789 a 1815", { from: 1789, to: 1816 }],
+  ["pt", "século XVI", { from: 1501, to: 1601 }],
+  ["pt", "7 milhões a. C.", { from: -7_000_000, to: -6_999_999 }],
+  ["pt", "2 mil milhões a. C.", { from: -2e9, to: 1 - 2e9 }],
+  ["pt", "1789 até 1815", { from: 1789, to: 1816 }],
 ] as const)("%s reads %s", (ui, text, period) => {
   languageStore.setState({ ui });
   expect(parsePeriod(text)).toEqual(period);

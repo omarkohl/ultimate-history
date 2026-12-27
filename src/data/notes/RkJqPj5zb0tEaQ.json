@@ -1,0 +1,34 @@
+{
+  "type": "person",
+  "name": "John Calvin",
+  "known_for": "French reformer in Geneva who taught that God has already decided who will be saved",
+  "date_start": "10 July 1509",
+  "date_end": "27 May 1564",
+  "picture": "uh_john-calvin.jpg",
+  "picture_alt": "Portrait of Calvin from the side with a long dark beard and a black cap",
+  "notes": "His main work is the Institutes of the Christian Religion (first edition 1536). In 1553 Geneva burned the Spanish scholar Michael Servetus as a heretic; Calvin had been his accuser. French: [ʒɑ̃ kalvɛ̃]",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:John_Calvin_Museum_Catharijneconvent_RMCC_s84_cropped.png\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "ZGprOGd3Uzh8Nw",
+      "description": "German reformer whose break with Rome came a generation before his own work",
+      "important": true
+    },
+    {
+      "target": "aiwxTSZwJVZfWw",
+      "description": "civil wars of his French followers, which began shortly before his death",
+      "important": true
+    },
+    {
+      "target": "eSQuZSRdZkdecQ",
+      "description": "movement of which he led the second great branch",
+      "important": true
+    }
+  ]
+}

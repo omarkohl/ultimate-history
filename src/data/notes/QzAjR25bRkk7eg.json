@@ -1,0 +1,37 @@
+{
+  "type": "person",
+  "name": "Ferdinand Magellan",
+  "known_for": "Portuguese navigator in Spanish service who found a way around South America and crossed the Pacific",
+  "date_start": "c. 1480",
+  "date_end": "27 April 1521",
+  "picture": "uh_ferdinand-magellan.jpg",
+  "picture_alt": "Dark portrait of Magellan with a full beard and a black hat",
+  "notes": "The king of Portugal had refused his plan to reach the Spice Islands by sailing west. He gave the Pacific, the \"peaceful\" ocean, its name. He was killed in a fight on the Philippine island of Mactan.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Ferdinand_Magellan.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::15th_Century",
+    "UH::Period::16th_Century",
+    "UH::Region::Americas::South",
+    "UH::Region::Asia::Southeast",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Economy",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "amdGVmVXJFVHNA",
+      "description": "young king of Spain who approved the plan that Portugal had refused",
+      "important": true
+    },
+    {
+      "target": "b3o9e0BqNz0yaA",
+      "description": "voyage that he planned and led but did not finish",
+      "important": true
+    },
+    {
+      "target": "eVR1I115MVpFVQ",
+      "description": "period of voyages to which his expedition belongs",
+      "important": true
+    }
+  ]
+}

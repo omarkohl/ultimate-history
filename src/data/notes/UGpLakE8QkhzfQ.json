@@ -1,0 +1,28 @@
+{
+  "type": "person",
+  "name": "Atahualpa",
+  "known_for": "Inca ruler who filled a room with gold as a ransom but was executed by the Spanish",
+  "date_start": "c. 1502",
+  "date_end": "26 July 1533",
+  "picture": "uh_atahualpa.jpg",
+  "picture_alt": "Painting of Atahualpa from the side with a red headdress with two dark feathers and a golden scepter",
+  "notes": "He had just won a civil war against his half-brother Huáscar. The Spanish wanted to burn him; he was strangled instead, because he let himself be baptized. Some sources give 29 August 1533.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Atahuallpa,_Inca_XIIII_From_Berlin_Ethnologisches_Museum,_Staatliche_Museen,_Berlin,_Germany.png\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Americas::South",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "cGZEJEtRLGdIRg",
+      "description": "Spanish leader who took his ransom of gold and had him executed all the same",
+      "important": true
+    },
+    {
+      "target": "cSE9LTdgdX5NOg",
+      "description": "end of the independence of his empire",
+      "important": true
+    }
+  ]
+}

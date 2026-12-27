@@ -14,6 +14,11 @@
   ],
   "relations": [
     {
+      "target": "QXJ4IVddRUwyYw",
+      "description": "first Ottoman attempt to take the city, more than 150 years earlier",
+      "important": true
+    },
+    {
       "target": "RSNnLWNXXzVgVA",
       "description": "French king who declined to help his Habsburg rival against the Ottomans",
       "important": true

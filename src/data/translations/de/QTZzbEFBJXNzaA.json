@@ -1,0 +1,12 @@
+{
+  "guid": "q3cx+{yDS;",
+  "name": "95 Thesen",
+  "summary": "Liste eines deutschen Professors mit Aussagen gegen den Ablasshandel, die als Beginn der Reformation gilt",
+  "picture_alt": "Gedrucktes Blatt mit den Thesen in zwei Spalten",
+  "notes": "Ablässe wurden verkauft, um die Strafe für Sünden nach dem Tod zu verkürzen. An diesem Tag wurde die Liste an den Erzbischof von Mainz geschickt. Ob sie auch an die Kirchentür in Wittenberg genagelt wurde, ist nicht sicher.",
+  "relations": {
+    "QjRScig_TWwrOQ": "Versammlung, die ihren Verfasser wenige Jahre später verurteilte",
+    "ZGprOGd3Uzh8Nw": "Professor, der sie verfasste",
+    "eSQuZSRdZkdecQ": "Zeit und Bewegung, die sie auslösten"
+  }
+}

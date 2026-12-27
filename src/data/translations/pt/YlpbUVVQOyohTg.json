@@ -1,0 +1,15 @@
+{
+  "guid": "NK|E<n~!#w",
+  "name": "Andrew Johnson",
+  "known_for": "17.º presidente dos EUA; sucedeu a Lincoln após o assassinato; sujeito a impeachment, mas absolvido; opôs-se à Reconstrução",
+  "picture_alt": "Fotografia monocromática do busto de Andrew Johnson",
+  "notes": "Único senador do Sul que permaneceu leal à União em 1861. Tornou-se vice-presidente de Lincoln em 1865 e presidente após o assassinato. Entrou em conflito com os republicanos radicais por causa da Reconstrução e vetou leis de direitos civis. Foi acusado pela Câmara dos Representantes em 1868, por violar a Lei sobre a Permanência em Funções; o Senado absolveu-o por um voto. A sua brandura para com os antigos confederados enfraqueceu a proteção dos escravos libertados.",
+  "relations": {
+    "S3I9QVBfZGp1UA": "presidente de quem Johnson foi vice-presidente; sucedeu-lhe após o assassinato de Lincoln",
+    "SGo-K0JsWGQyeQ": "general que rompeu com Johnson por causa da política da Reconstrução e lhe sucedeu como presidente",
+    "aThxW2BUJHlNOw": "abolição da escravatura ratificada durante a presidência de Johnson, à qual este se tinha oposto",
+    "aWBHKX5TSkg2PA": "secretário de Estado que continuou no cargo sob Johnson e o apoiou durante o impeachment",
+    "cTFgJWwjfEdIIw": "campanha final da guerra que Johnson declarou formalmente terminada a 20 de agosto de 1866",
+    "dUQpM1ooXWc0": "conflito durante o qual Johnson foi governador militar do Tennessee e depois vice-presidente"
+  }
+}

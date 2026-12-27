@@ -1,0 +1,36 @@
+{
+  "type": "person",
+  "name": "Suleiman the Magnificent",
+  "known_for": "Sultan under whom the Ottoman Empire was at the height of its power, from Hungary to Iraq",
+  "date_start": "6 November 1494",
+  "date_end": "6 September 1566",
+  "picture": "uh_suleiman-the-magnificent.jpg",
+  "picture_alt": "Portrait of Suleiman from the side with a very large white turban",
+  "notes": "He reigned from 1520, longer than any other Ottoman sultan. In Turkish he is called Kanuni, \"the Lawgiver\". In 1526 he destroyed the Hungarian army at Mohács. He was also a poet.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:EmperorSuleiman.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Asia::West",
+    "UH::Region::Europe::Eastern",
+    "UH::Theme::Culture",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QXJ4IVddRUwyYw",
+      "description": "his failed attack on the Habsburg city",
+      "important": true
+    },
+    {
+      "target": "RjEsXkBpSjhaSA",
+      "description": "Christian king who became his ally against the Habsburgs",
+      "important": true
+    },
+    {
+      "target": "amdGVmVXJFVHNA",
+      "description": "Habsburg rival in Central Europe and the Mediterranean",
+      "important": true
+    }
+  ]
+}

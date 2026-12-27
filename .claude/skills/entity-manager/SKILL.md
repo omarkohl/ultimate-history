@@ -79,9 +79,9 @@ The result has `created` (new GUIDs by `ref`), `relations` (with the `important`
 
 Fields: person `name`, `known_for`, `date_start`, `date_end`, `notes`, `source_license`. Event `name`, `summary`, `date_start`, `date_end`, `notes`, `source_license`. QA `question`, `answer`, `notes`, `source_license`. Cloze `text`, `notes`, `source_license`. `tags` is the full list. `update_note` and `delete_note` need the `version` (missing: `version_required`). `update_note` takes the `version` from the note you read, partial `fields`, and `tags` that replaces the whole list.
 
-### Translations (German `de`, Spanish `es`)
+### Translations (German `de`, Spanish `es`, European Portuguese `pt`)
 
-English is the source. Send the translations in the same op as the English text: `"translations": {"de": {"known_for": "..."}, "es": {...}}` on `create_note` and `update_note`, `"translations": {"de": "...", "es": "..."}` on `set_relation`. Dates, tags and `source_license` have none.
+English is the source. Send the translations in the same op as the English text: `"translations": {"de": {"known_for": "..."}, "es": {...}, "pt": {...}}` on `create_note` and `update_note`, `"translations": {"de": "...", "es": "...", "pt": "..."}` on `set_relation`. Dates, tags and `source_license` have none.
 
 - A note or relation can have a text in another language only, because a person wrote it there. `uv run main.py translations` lists the texts without English.
 - **When you change an English text, update its translations too.** If they are still correct (a typo), send `"checked": {"de": {"known_for": true}}` (`"checked": {"de": true}` on `set_relation`).
@@ -190,7 +190,7 @@ Dates support, from exact to estimated:
 - BCE: `500 BCE`, `15 March 44 BCE`, `c. 1,700,000 BCE`
 - Empty for unknown
 
-Give the most exact date that a reliable source supports, and never more. If sources only estimate, use `c. `. **One date or another** (`9 or 10 October 1813`): put the better supported date in the field and the other one in `notes` ("Some sources give 9 October 1813."). If neither is better, use the part on which they agree (`October 1813`), or `c. `. There is no "or" format: a card must have one answer. Use the calendar date that English-language references give; if they give an Old Style and a New Style date, use New Style and write the other one in `notes`. Relations show only the years, so an exact date does not change other notes.
+Give the most exact date that a reliable source supports, and never more. If sources only estimate, use `c. `. **One date or another** (`9 or 10 October 1813`): put the better supported date in the field and the other one in `notes` ("Some sources give 9 October 1813."). If neither is better, use the part on which they agree (`October 1813`), or `c. `. There is no "or" format: a card must have one answer. Use the calendar date that English-language references give; if they give an Old Style and a New Style date, use New Style and write the other one in `notes`. If they give only the Old Style date, use it and say so in `notes`. Reasons: `CONTRIBUTING.md`, "Which calendar?". Relations show only the years, so an exact date does not change other notes.
 
 **IMPORTANT: If start and end years are the same, ONLY specify the start year (birth/start), not the end year (death/end).** `1914`/`1914` is wrong; give `date_start` `1914` only. Two exact dates in one year are correct: `26 August 1914`/`30 August 1914`.
 

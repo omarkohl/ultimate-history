@@ -1,0 +1,12 @@
+{
+  "guid": "v&ZBx*M907",
+  "name": "Publicación de <i>De revolutionibus</i>",
+  "summary": "impresión en Núremberg del libro que afirma que la Tierra y los planetas giran alrededor del Sol",
+  "picture_alt": "Portada del libro en latín con el año 1543 en números romanos",
+  "notes": "El título completo significa «Sobre los giros de los orbes celestes». Un editor añadió un prólogo sin firma que presenta la idea solo como un modelo para hacer cálculos.",
+  "relations": {
+    "bGNTXTBTJGBHZg": "juicio a un científico que defendió las ideas del libro",
+    "bnowKzhVQGQwaA": "autor, que murió el mismo año",
+    "cCRwU3VBW3I1Uw": "libro que explicó con la gravedad por qué los planetas giran alrededor del Sol"
+  }
+}

@@ -33,8 +33,8 @@ only if the note type has the same fields and card templates as before: same nam
 
 ## Decks in other languages
 
-The German and the Spanish deck have their own GUIDs (in the note files), note type IDs and deck IDs (in
-`src/languages/`), so a user can have more than one deck ([ADR 006](adr/006-translations.md)). The rules above hold for
+The German, the Portuguese and the Spanish deck have their own GUIDs (in the translation files), note type IDs and
+deck IDs (in `src/languages/`), so a user can have more than one deck ([ADR 006](adr/006-translations.md)). The rules above hold for
 each deck. For a new language:
 
 - **All IDs in `src/languages/<language>.yaml` and all GUIDs are final with the first release.**
@@ -45,7 +45,7 @@ each deck. For a new language:
 
 0.5.0 adds fields to all four old note types, so a normal import is not enough. The last new field,
 `ID`, has the ID of the note in the app. Each answer has a link with it to
-`https://app.ultimatehistory.org/#/note/{{ID}}`, where people can report a mistake.
+`https://app.ultimatehistory.org/?lang=en#/note/{{ID}}`, where people can report a mistake.
 
 Users follow the steps in the [user guide](https://ultimatehistory.org/docs/update-to-0-5/)
 (`site/src/content/docs/docs/update-to-0-5.mdx`).

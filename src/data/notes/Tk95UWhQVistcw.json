@@ -1,0 +1,35 @@
+{
+  "type": "event",
+  "name": "German Peasants' War",
+  "summary": "Great revolt in the German lands against serfdom and high dues, crushed by the princes with up to 100,000 dead",
+  "date_start": "1524",
+  "date_end": "1525",
+  "picture": "uh_german-peasants-war.jpg",
+  "picture_alt": "Woodcut on a title page: a group of peasants with flails, pikes and swords",
+  "notes": "In the Twelve Articles of March 1525 the peasants based their demands on the Bible, for example the end of serfdom and the right to choose their priests.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Titelblatt_12_Artikel.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Religion",
+    "UH::Theme::Society",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "ZGprOGd3Uzh8Nw",
+      "description": "reformer whose ideas inspired the peasants but who called on the princes to strike them down",
+      "important": true
+    },
+    {
+      "target": "b2s3c2RubyEuMw",
+      "description": "later socialist, who saw it as a class struggle in a book of 1850",
+      "important": true
+    },
+    {
+      "target": "eSQuZSRdZkdecQ",
+      "description": "movement from which the peasants took arguments for their demands",
+      "important": true
+    }
+  ]
+}

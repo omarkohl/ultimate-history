@@ -1,0 +1,132 @@
+---
+title: Todos os tipos de ficha
+description: Imagens de cada tipo de ficha do baralho Ultimate History, pergunta e resposta.
+---
+
+import CardSides from "../../../../components/CardSides.astro";
+
+De cada nota saem várias fichas. As respostas continuam abaixo do limite destas imagens. No Anki deslocas-te para baixo.
+
+## Pessoas
+
+### Imagem → Nome
+
+<CardSides
+  name="person-picture-to-name"
+  question="Um retrato. A ficha pede o nome."
+  answer="A resposta: Ludwig van Beethoven, e por que é conhecido"
+/>
+
+### Conhecido por → Nome
+
+<CardSides
+  name="person-known-for-to-name"
+  question="O texto: compositor alemão que ligou o Classicismo ao Romantismo. A ficha pede o nome."
+  answer="A resposta: Ludwig van Beethoven, com o seu retrato"
+/>
+
+### Nome → Conhecido por
+
+<CardSides
+  name="person-name-to-known-for"
+  question="Nome e retrato de Ludwig van Beethoven. A ficha pergunta por que é conhecido."
+  answer="A resposta: compositor alemão que ligou o Classicismo ao Romantismo"
+/>
+
+### Nome → Datas
+
+<CardSides
+  name="person-name-to-dates"
+  question="Nome e retrato de Ludwig van Beethoven. A ficha pergunta quando viveu."
+  answer="A resposta: de c. 16 de dezembro de 1770 a 26 de março de 1827"
+/>
+
+### Nome → Pessoa
+
+<CardSides
+  name="person-name-to-related-person"
+  question="Nome e retrato de Ludwig van Beethoven. A ficha pede uma pessoa relacionada."
+  answer="A resposta: pessoas relacionadas, por exemplo Franz Schubert, cada uma com um motivo"
+/>
+
+### Nome → Acontecimento
+
+<CardSides
+  name="person-name-to-related-event"
+  question="Nome e retrato de Ludwig van Beethoven. A ficha pede um acontecimento relacionado."
+  answer="A resposta: acontecimentos relacionados, por exemplo a Revolução Francesa, cada um com um motivo"
+/>
+
+## Acontecimentos
+
+### Nome → Resumo
+
+<CardSides
+  name="event-name-to-summary"
+  question="O nome Revolução Francesa. A ficha pede um resumo."
+  answer="A resposta: convulsão política e social que pôs fim à monarquia francesa e transformou a Europa"
+/>
+
+### Resumo → Nome
+
+<CardSides
+  name="event-summary-to-name"
+  question="O resumo de um acontecimento. A ficha pede o seu nome."
+  answer="A resposta: Revolução Francesa, com uma imagem"
+/>
+
+### Nome → Datas
+
+<CardSides
+  name="event-name-to-dates"
+  question="O nome Revolução Francesa. A ficha pede as datas."
+  answer="A resposta: de 1789 a 9 de novembro de 1799"
+/>
+
+### Nome → Pessoa
+
+<CardSides
+  name="event-name-to-related-person"
+  question="O nome Revolução Francesa. A ficha pede uma pessoa relacionada."
+  answer="A resposta: pessoas relacionadas, cada uma com um motivo"
+/>
+
+### Nome → Acontecimento
+
+<CardSides
+  name="event-name-to-related-event"
+  question="O nome Revolução Francesa. A ficha pede um acontecimento relacionado."
+  answer="A resposta: acontecimentos relacionados, cada um com um motivo"
+/>
+
+## Épocas
+
+As épocas têm as mesmas fichas que os acontecimentos, e mais uma:
+
+### Nome → Época
+
+<CardSides
+  name="period-name-to-related-period"
+  question="O nome Era Vitoriana. A ficha pede uma época anterior, posterior ou que a abrange."
+  answer="A resposta: épocas relacionadas, por exemplo o longo século XIX, cada uma com um motivo"
+/>
+
+## Perguntas e lacunas
+
+### Pergunta → Resposta
+
+<CardSides
+  name="qa-question-to-answer"
+  question="Como é que a Guerra dos Sete Anos contribuiu para causar a Revolução Americana?"
+  answer="A resposta: deixou a Grã-Bretanha com grandes dívidas. Para pagar as suas tropas na América, cobrou impostos às colónias sem o consentimento delas."
+/>
+
+### Lacunas
+
+Uma parte de uma frase está oculta.
+
+<CardSides
+  name="cloze-cloze-1"
+  question="O Édito de Nantes (1598) foi emitido por [...] e revogado em 1685 por Luís XIV."
+  answer="O Édito de Nantes (1598) foi emitido por Henrique IV e revogado em 1685 por Luís XIV."
+/>

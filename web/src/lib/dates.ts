@@ -72,6 +72,27 @@ const STYLES: Record<Exclude<Language, "en">, Style> = {
     bce: " a. C.",
     thousands: "\u00a0",
   },
+  pt: {
+    months: [
+      "janeiro",
+      "fevereiro",
+      "março",
+      "abril",
+      "maio",
+      "junho",
+      "julho",
+      "agosto",
+      "setembro",
+      "outubro",
+      "novembro",
+      "dezembro",
+    ],
+    estimated: "c. ",
+    day: " de ",
+    month: " de ",
+    bce: " a. C.",
+    thousands: "\u00a0",
+  },
 };
 
 /** A date of the data as people write it; the decks use the same forms. */

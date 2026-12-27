@@ -3,7 +3,6 @@ import { openApp, openThroughPalette, seedPerson } from "./helpers";
 
 /** `label` is in the language that the app has now. */
 async function choose(page: Page, label: string, value: string): Promise<void> {
-  await page.getByRole("button", { name: label, exact: true }).click();
   await page
     .getByRole("combobox", { name: label, exact: true })
     .selectOption(value);
@@ -30,7 +29,7 @@ test("a link of a deck opens the app in its language, a choice replaces it", asy
   await page.goto("/?lang=es");
   await choose(page, "Idioma", "de");
   await page.reload();
-  await expect(page.getByRole("button", { name: "Sprache" })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Sprache" })).toBeVisible();
 });
 
 test("an editor corrects only the text in the own language", async ({
@@ -79,17 +78,16 @@ test("an editor corrects only the text in the own language", async ({
   });
 });
 
-test("the choice of the language is above the filter bar", async ({ page }) => {
+test("the header shows the language and changes it without a popup", async ({
+  page,
+}) => {
   await openApp(page);
-  await page.getByRole("button", { name: "Language", exact: true }).click();
-  const hidden = await page
-    .getByRole("combobox", { name: "Language", exact: true })
-    .evaluate((select) => {
-      const { left, top, width, height } = select.getBoundingClientRect();
-      const at = (y: number) => document.elementFromPoint(left + width / 2, y);
-      return [top + 2, top + height - 2].filter((y) => at(y) !== select);
-    });
-  expect(hidden).toEqual([]);
+  const menu = page.locator("header").getByRole("combobox", {
+    name: "Language",
+    exact: true,
+  });
+  await expect(menu.locator("option:checked")).toHaveText("English");
+  await expect(menu).toBeInViewport();
 });
 
 test("a person adds a note and a relation in Spanish only", async ({
@@ -154,7 +152,11 @@ test("the translations of a note are closed until an editor opens them", async (
 
   await section.locator("summary").click();
   await expect(section.getByRole("combobox")).toHaveValue("de");
-  await expect(section.getByRole("option")).toHaveText(["Deutsch", "Español"]);
+  await expect(section.getByRole("option")).toHaveText([
+    "Deutsch",
+    "Español",
+    "Português",
+  ]);
   await section.getByRole("combobox").selectOption("es");
   await expect(section).toContainText("not translated");
   await section.getByRole("button", { name: /^Edit Name \(Español\)/ }).click();
@@ -173,7 +175,11 @@ test("the translations of a note are closed until an editor opens them", async (
   await page.goto(`/?lang=es#/note/${id}`);
   await section.locator("summary").click();
   await expect(section.getByRole("combobox")).toHaveValue("en");
-  await expect(section.getByRole("option")).toHaveText(["Deutsch", "English"]);
+  await expect(section.getByRole("option")).toHaveText([
+    "Deutsch",
+    "English",
+    "Português",
+  ]);
   await section
     .getByRole("button", { name: /^Editar Nombre \(English\)/ })
     .click();

@@ -1,0 +1,33 @@
+{
+  "type": "event",
+  "name": "Council of Trent",
+  "summary": "Assembly of Catholic bishops that answered the Protestants with clear doctrine and reforms of the clergy",
+  "date_start": "13 December 1545",
+  "date_end": "4 December 1563",
+  "picture": "uh_council-of-trent.jpg",
+  "picture_alt": "Painting of the bishops on benches in a half circle in a church",
+  "notes": "It met in 25 sessions in three periods, with breaks of years between them. It ordered seminaries for the training of priests. The next council of the whole Catholic Church was only in 1869.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Concilio_Trento_Museo_Buonconsiglio.jpg\">Wikimedia Commons</a> by Laurom (<a href=\"https://creativecommons.org/licenses/by-sa/3.0\">CC BY-SA 3.0</a>)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "amdGVmVXJFVHNA",
+      "description": "emperor who had pressed for a council to unite the Church again",
+      "important": true
+    },
+    {
+      "target": "bngsUyRtak9BUg",
+      "description": "reform for which it had authorized the pope",
+      "important": true
+    },
+    {
+      "target": "eSQuZSRdZkdecQ",
+      "description": "movement to which it was the Catholic answer",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+---
+title: Escolher um tema
+description: Aprende uma região, um século ou um tema do baralho Ultimate History com um baralho filtrado do Anki. Com uma lista de todas as etiquetas.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import TagList from "../../../../components/TagList.astro";
+
+Cada nota tem etiquetas para a sua região, o seu século e muitas vezes o seu tema. Com um **baralho filtrado** aprendes apenas as fichas que têm as etiquetas que queres.
+
+<Steps>
+
+1. No Anki, seleciona **Ferramentas > Criar baralho filtrado**.
+
+2. Escreve um nome e uma pesquisa. Esta pesquisa encontra as fichas novas sobre a Europa no século XIX:
+
+   ```text
+   tag:UH::Época::Século_XIX tag:UH::Região::Europa is:new
+   ```
+
+3. Clica em **Criar**.
+
+   <Shot
+     name="anki/filtered-deck"
+     alt="Janela para criar um baralho filtrado no Anki em inglês, com um nome e a pesquisa para o baralho em inglês"
+     width={520}
+   />
+
+</Steps>
+
+As fichas voltam ao baralho principal quando as tiveres aprendido. O [manual do Anki](https://docs.ankiweb.net/filtered-decks.html) (em inglês) explica mais.
+
+## Mais pesquisas
+
+| Queres aprender                 | Pesquisa                                                             |
+| ------------------------------- | -------------------------------------------------------------------- |
+| Fichas novas sobre ciência      | `tag:UH::Tema::Ciência is:new`                                       |
+| Fichas novas sobre toda a Ásia  | `tag:UH::Região::Ásia is:new`                                        |
+| Fichas novas sobre dois séculos | `(tag:UH::Época::Século_XVII or tag:UH::Época::Século_XVIII) is:new` |
+
+## Todas as etiquetas
+
+O número diz quantas notas têm a etiqueta. Uma região inclui as suas partes.
+
+<TagList />

@@ -1,0 +1,38 @@
+{
+  "type": "event",
+  "name": "Fall of Tenochtitlan",
+  "summary": "Conquest of the Aztec capital by the Spanish and their indigenous allies after a siege, the end of the Aztec Empire",
+  "date_start": "13 August 1521",
+  "picture": "uh_fall-of-tenochtitlan.jpg",
+  "picture_alt": "Painting of the attack on the city in the lake over a causeway full of soldiers",
+  "notes": "The city stood on an island in a lake. The Spanish cut off its water and attacked with ships. Smallpox, a disease from Europe, had killed a large part of the people before. Mexico City was built on the ruins.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:The_Conquest_of_Tenochtitlan.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Americas::Central",
+    "UH::Region::Americas::North",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "cSE9LTdgdX5NOg",
+      "description": "second great conquest of an American empire by Spain, which began a decade later",
+      "important": true
+    },
+    {
+      "target": "cVIxPmp3V2pbIQ",
+      "description": "Spanish leader of the siege",
+      "important": true
+    },
+    {
+      "target": "diM5b0xuZEt5Qw",
+      "description": "ruler who had let the Spanish into the city and died a year before",
+      "important": true
+    },
+    {
+      "target": "eVR1I115MVpFVQ",
+      "description": "period of European expansion that led to it",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "type": "person",
+  "name": "Philip II of Spain",
+  "known_for": "King who ruled the Spanish Empire at the height of its power and defended Catholic Europe against Ottomans and Protestants",
+  "date_start": "21 May 1527",
+  "date_end": "13 September 1598",
+  "picture": "uh_philip-ii-of-spain.jpg",
+  "picture_alt": "Portrait of Philip in black clothes and a tall black hat, with a rosary in his hand",
+  "notes": "The Philippines are named after him. He was also king of Portugal from 1580, there as Philip I. He ruled from his palace and monastery El Escorial. In spite of the silver from America, his state went bankrupt several times.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Portrait_of_Philip_II_of_Spain_by_Sofonisba_Anguissola_-_002b.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "UT8sPj9sJT5aZQ",
+      "description": "great naval victory over the Ottomans, won by his half-brother",
+      "important": true
+    },
+    {
+      "target": "Yy56Zmc7N3VUXw",
+      "description": "revolt of his richest lands, which he could not put down",
+      "important": true
+    },
+    {
+      "target": "amdGVmVXJFVHNA",
+      "description": "father, who gave up his thrones during his own lifetime",
+      "important": true
+    },
+    {
+      "target": "dEl1bjR6SU12Uw",
+      "description": "Protestant queen whom he tried in vain to overthrow",
+      "important": true
+    },
+    {
+      "target": "eF41bWRqMFI-ZQ",
+      "description": "his failed attempt to invade England",
+      "important": true
+    },
+    {
+      "target": "eGtrW1YkPl5ZSQ",
+      "description": "death of his nephew King Sebastian, which opened his way to the throne of Portugal",
+      "important": true
+    }
+  ]
+}

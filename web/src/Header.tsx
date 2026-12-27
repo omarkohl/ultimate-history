@@ -6,7 +6,7 @@ import { Menu } from "./Menu";
 import type { Session } from "./lib/api";
 import { viewHash } from "./lib/route";
 import { messages } from "./lib/messages";
-import { LanguageChoice, LanguageMenu } from "./LanguageMenu";
+import { LanguageMenu } from "./LanguageMenu";
 
 export type NoteScreen = "note" | "graph";
 
@@ -166,7 +166,7 @@ function PhoneMenu({
         <div
           className="phone-menu"
           onClick={(e) => {
-            if (!(e.target as Element).closest(".language-choice")) {
+            if (!(e.target as Element).closest(".language-menu")) {
               close();
             }
           }}
@@ -183,7 +183,7 @@ function PhoneMenu({
           <button type="button" onClick={onAbout}>
             {m.about}
           </button>
-          <LanguageChoice />
+          <LanguageMenu />
         </div>
       )}
     </Menu>

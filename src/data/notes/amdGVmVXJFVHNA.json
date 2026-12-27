@@ -1,0 +1,80 @@
+{
+  "type": "person",
+  "name": "Charles V, Holy Roman Emperor",
+  "known_for": "Habsburg ruler of Spain, the Netherlands, Austria and a growing American empire at the same time, who could not keep his German lands Catholic",
+  "date_start": "24 February 1500",
+  "date_end": "21 September 1558",
+  "picture": "uh_charles-v-holy-roman-emperor.jpg",
+  "picture_alt": "Painting of Charles in black clothes, sitting in an armchair next to a column",
+  "notes": "His lands were the first to be called \"the empire on which the sun never sets\". Tired and ill, he gave up his thrones step by step from 1554 and spent his last years beside the monastery of Yuste in Spain. In Spain he is Charles I.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Portrait_of_Charles_V,_Holy_Roman_Emperor,_seated_(1500%E2%80%931558),_formerly_attributed_to_Titian_(Alte_Pinakothek,_Munich).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Southern",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "NFVbUURNY1Mz",
+      "description": "Ottoman rival, who attacked his family's lands in Hungary and Austria",
+      "important": true
+    },
+    {
+      "target": "QXJ4IVddRUwyYw",
+      "description": "Ottoman attack on the city of his brother Ferdinand",
+      "important": true
+    },
+    {
+      "target": "QjRScig_TWwrOQ",
+      "description": "his first assembly of the Empire, where he condemned Luther",
+      "important": true
+    },
+    {
+      "target": "QzAjR25bRkk7eg",
+      "description": "navigator whose voyage to the Spice Islands he paid for"
+    },
+    {
+      "target": "RjEsXkBpSjhaSA",
+      "description": "lifelong French rival, whom his army captured at Pavia",
+      "important": true
+    },
+    {
+      "target": "TFdeQDtqVSlTRg",
+      "description": "council that he had wanted for years",
+      "important": true
+    },
+    {
+      "target": "YjcmKz9aOkYzMA",
+      "description": "treaty that ended his hope for a Catholic Germany",
+      "important": true
+    },
+    {
+      "target": "ZGprOGd3Uzh8Nw",
+      "description": "monk whom he declared an outlaw but could not silence",
+      "important": true
+    },
+    {
+      "target": "b3o9e0BqNz0yaA",
+      "description": "voyage around the world made in his name",
+      "important": true
+    },
+    {
+      "target": "cVIxPmp3V2pbIQ",
+      "description": "conquistador who won Mexico for his crown",
+      "important": true
+    },
+    {
+      "target": "dGQpfHk4Wz58SA",
+      "description": "son, to whom he left Spain, the Netherlands and America",
+      "important": true
+    },
+    {
+      "target": "eSQuZSRdZkdecQ",
+      "description": "movement that he fought during his whole reign",
+      "important": true
+    }
+  ]
+}

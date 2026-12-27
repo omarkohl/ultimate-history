@@ -1,0 +1,24 @@
+{
+  "guid": "I[U:`Lu8fC",
+  "name": "Júlio César",
+  "known_for": "general romano que conquistou a Gália, venceu uma guerra civil e se tornou ditador vitalício",
+  "picture_alt": "Cabeça de mármore de César com rosto enrugado, cabelo curto e testa alta",
+  "notes": "O seu nome de família tornou-se um título de governantes: Kaiser e czar vêm ambos de César. Em 46 a. C. introduziu o calendário juliano, com um dia a mais de quatro em quatro anos. Algumas fontes indicam 13 de julho como dia de nascimento. Nunca foi imperador.",
+  "relations": {
+    "RkRXdyNxLVBScA": "aliado e genro que se tornou seu inimigo na guerra civil",
+    "RnxOR2hHfSRTcw": "conquista que lhe deu fama, dinheiro e um exército experiente",
+    "TV5aZWl7P3Bkfg": "oficial leal que fez o discurso famoso no seu funeral",
+    "TXszaWB3IVZ0aw": "rainha do Egito que repôs no trono e com quem teve provavelmente um filho, Cesarião",
+    "bSFeeD1OeDFNSA": "assassinato poucas semanas depois de se tornar ditador vitalício",
+    "c0VSWGFPZDt-cg": "sobrinho-neto que adotou por testamento e que completou a passagem da República à monarquia",
+    "d0J0QV1bOmE1Vg": "orador que se opôs ao seu governo, mas cujo estilo admirava e a quem perdoou depois da guerra civil",
+    "dkB0WzNfdn5BRg": "dramaturgo que fez do seu assassinato uma tragédia",
+    "dkpObjgjZEZZYA": "guerra que iniciou porque não queria entregar o exército e regressar como simples cidadão",
+    "enAhWWYkb2xRaQ": "general que estudou as suas campanhas e escreveu um comentário sobre elas em Santa Helena"
+  },
+  "checked": {
+    "relations": {
+      "dkB0WzNfdn5BRg": "20c0732c"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "guid": "B26m.GQStH",
+  "name": "95 Teses",
+  "summary": "lista de proposições de um professor alemão contra a venda de indulgências, considerada o início da Reforma",
+  "picture_alt": "Folha impressa com as teses em duas colunas",
+  "notes": "As indulgências vendiam-se para encurtar o castigo pelos pecados depois da morte. Nesse dia a lista foi enviada ao arcebispo de Mainz. Não é certo que também tenha sido pregada na porta da igreja de Wittenberg.",
+  "relations": {
+    "QjRScig_TWwrOQ": "assembleia que condenou o seu autor poucos anos depois",
+    "ZGprOGd3Uzh8Nw": "professor que as escreveu",
+    "eSQuZSRdZkdecQ": "época e movimento que iniciaram"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "guid": "M.gW.TaLmk",
+  "name": "Grande Incêndio de Londres",
+  "summary": "incêndio que começou numa padaria e destruiu a maior parte da City medieval de Londres",
+  "picture_alt": "Pintura de Londres em chamas à noite, vista do Tamisa",
+  "notes": "Destruiu cerca de 13 200 casas e a antiga Catedral de São Paulo, que Christopher Wren depois reconstruiu. Só foram registadas poucas mortes. O diário de Samuel Pepys é uma fonte famosa. Algumas fontes indicam 6 de setembro como fim. As datas são do calendário juliano.",
+  "relations": {
+    "Rn1CKm8pOXN4JQ": "irmão do rei, que dirigiu o combate ao fogo como duque de York",
+    "Z0VfRkhqJUouQg": "rei que mandou demolir casas para travar o fogo"
+  }
+}

@@ -48,6 +48,8 @@ for (const width of [320, 390, 820, 1440]) {
     "/de/docs/study/",
     "/es/",
     "/es/docs/topics/",
+    "/pt/",
+    "/pt/docs/topics/",
   ]) {
     test(`${path} fits a screen of ${String(width)} px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
@@ -86,7 +88,7 @@ test("all links between the pages of the site work", async ({ page }) => {
   const seen = new Map<string, Set<string>>();
   const wanted = new Set<string>();
   // The menu of the languages has no links.
-  const queue = ["/", "/de/", "/es/"];
+  const queue = ["/", "/de/", "/es/", "/pt/"];
   for (let path = queue.pop(); path !== undefined; path = queue.pop()) {
     if (seen.has(path)) {
       continue;
@@ -114,7 +116,7 @@ test("all links between the pages of the site work", async ({ page }) => {
   expect([...seen.keys()].filter((p) => p.startsWith("/docs/"))).toHaveLength(
     11,
   );
-  for (const language of ["de", "es"]) {
+  for (const language of ["de", "es", "pt"]) {
     expect(
       [...seen.keys()].filter((p) => p.startsWith(`/${language}/docs/`)),
     ).toHaveLength(11);
@@ -129,15 +131,22 @@ const HOMES = [
     lang: "es",
     title: "Aprende historia a través de sus conexiones",
   },
+  {
+    path: "/pt/",
+    lang: "pt",
+    title: "Aprende história através das suas ligações",
+  },
 ];
 
 test("the language is chosen on the start page", async ({ page }) => {
   await page.goto("/");
-  for (const name of ["Deutsch", "Español", "English"]) {
+  for (const name of ["Deutsch", "Português", "Español", "English"]) {
     await page.locator("header select").selectOption(name);
     const home = HOMES.find(
       ({ lang }) =>
-        ({ de: "Deutsch", es: "Español", en: "English" })[lang] === name,
+        ({ de: "Deutsch", es: "Español", pt: "Português", en: "English" })[
+          lang
+        ] === name,
     );
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       home?.title ?? "",
@@ -176,7 +185,7 @@ test("a language leads to its own guide, deck and app", async ({ page }) => {
   );
 });
 
-for (const path of ["/", "/es/", "/de/docs/study/"]) {
+for (const path of ["/", "/es/", "/de/docs/study/", "/pt/docs/"]) {
   test(`${path} names its other languages for search engines`, async ({
     page,
   }) => {
@@ -186,12 +195,13 @@ for (const path of ["/", "/es/", "/de/docs/study/"]) {
       .evaluateAll((links) =>
         links.map((l) => [l.getAttribute("hreflang"), l.getAttribute("href")]),
       );
-    const rest = path.replace(/^\/(de|es)\//, "/");
+    const rest = path.replace(/^\/(de|es|pt)\//, "/");
     const site = "https://ultimatehistory.org";
     expect(Object.fromEntries(found)).toMatchObject({
       en: site + rest,
       de: `${site}/de${rest}`,
       es: `${site}/es${rest}`,
+      pt: `${site}/pt${rest}`,
     });
   });
 }
@@ -204,7 +214,9 @@ test("a translated page does not lead back to English pages", async ({
     .locator("nav a[href^='/de/docs/']")
     .evaluateAll((links) => links.map((l) => l.getAttribute("href") ?? ""));
   for (const german of new Set(pages)) {
-    for (const path of [german, german.replace("/de/", "/es/")]) {
+    for (const path of ["de", "es", "pt"].map((l) =>
+      german.replace("/de/", `/${l}/`),
+    )) {
       await page.goto(path);
       const wrong = await page
         .locator("main a[href^='/docs/']:not([href='/docs/install/'])")
@@ -214,7 +226,14 @@ test("a translated page does not lead back to English pages", async ({
   }
 });
 
-for (const path of ["/", "/docs/", "/docs/study/", "/de/", "/es/docs/"]) {
+for (const path of [
+  "/",
+  "/docs/",
+  "/docs/study/",
+  "/de/",
+  "/es/docs/",
+  "/pt/",
+]) {
   test(`${path} has a title, a text and a picture to share`, async ({
     page,
   }) => {

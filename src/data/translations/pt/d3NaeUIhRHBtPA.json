@@ -1,0 +1,13 @@
+{
+  "guid": "gTp]0sPdr&",
+  "name": "Primeiro Concílio de Niceia",
+  "summary": "primeira reunião de bispos de todo o mundo cristão, convocada por um imperador romano para acabar com uma disputa sobre a natureza de Cristo",
+  "picture_alt": "Ícone do imperador e dos bispos no concílio",
+  "notes": "Reuniu-se de maio a julho de 325 na atual İznik, na Turquia. O concílio rejeitou a doutrina de Ário de que o Filho foi criado pelo Pai. Também acordou uma data comum para a Páscoa.",
+  "relations": {
+    "RH1DWG8yZS5Naw": "pessoa cuja natureza divina foi a questão principal do concílio",
+    "RiNqTjk0QTY8cg": "imperador que tornou obrigatória a fé deste concílio e convocou um segundo concílio em 381",
+    "SUkmJkNld3JmPA": "imperador que convocou os bispos porque queria unidade no império",
+    "YDBxM1FoQGpN": "acordo de doze anos antes, que tornara possível uma reunião tão aberta"
+  }
+}

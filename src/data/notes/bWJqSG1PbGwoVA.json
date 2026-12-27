@@ -15,6 +15,11 @@
   ],
   "relations": [
     {
+      "target": "RVFnI1c0YTE4Rw",
+      "description": "ancestor under whom the Mughal Empire became a great power",
+      "important": true
+    },
+    {
       "target": "SjwlUS0pU19DLg",
       "description": "British monarch who assumed direct rule over India after Bahadur Shah's defeat and exile",
       "important": true

@@ -1,0 +1,49 @@
+---
+title: De 0.4.0 para 0.5.0
+description: Os passos especiais, uma única vez, para atualizar o baralho Ultimate History em inglês da versão 0.4.0 ou anterior para a 0.5.0.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+:::note
+Esta página é só para o baralho **em inglês**. O baralho em português é mais novo e não precisa destes passos.
+:::
+
+A versão 0.5.0 tem campos novos. Por isso, uma importação normal acrescenta as notas novas, mas **não atualiza as tuas notas antigas**. Segue estes passos uma única vez. Conservas o teu progresso.
+
+:::caution
+A importação substitui as tuas próprias alterações nas notas, também nos campos próprios. Para conservares os campos próprios, [atualiza com o CrowdAnki](/pt/docs/crowdanki/#atualizar).
+:::
+
+<Steps>
+
+1. Sincroniza todos os teus dispositivos. Depois usa o Anki 23.10 ou posterior **num computador**.
+
+2. Descarrega o novo ficheiro [do AnkiWeb](https://ankiweb.net/shared/info/1816180599) ou [do GitHub](https://github.com/omarkohl/ultimate-history/releases/latest).
+
+3. No Anki, seleciona **Arquivo > Importar** e escolhe o ficheiro.
+
+4. Clica em **Updates** para abrir as opções que estão por baixo. Ativa **Merge note types** e põe **Update notes** em **Always**. O Anki mostra estes nomes em inglês.
+
+   <Shot
+     name="anki/import-options"
+     alt="Opções de importação do Anki em inglês: Updates está aberto, Merge note types está ativado, Update notes está em Always"
+     width={560}
+   />
+
+5. Clica em **Importar**.
+
+6. Sincroniza. Quando o Anki perguntar, seleciona **Enviar para o AnkiWeb**.
+
+7. Seleciona **Ferramentas > Fichas vazias** e elimina as fichas vazias. Algumas fichas antigas estão agora vazias porque quatro acontecimentos se tornaram épocas.
+
+</Steps>
+
+## Já fizeste uma importação normal?
+
+Segue agora os passos acima. Eles reparam o baralho.
+
+## As próximas atualizações
+
+Depois disto, volta a bastar uma [importação normal](/pt/docs/update/).

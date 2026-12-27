@@ -1,0 +1,28 @@
+{
+  "type": "qa",
+  "question": "Why did the Catholic king Francis I make an alliance with the Muslim sultan Suleiman?",
+  "answer": "Both were enemies of the Habsburgs, whose lands surrounded France.",
+  "notes": "In 1543 French and Ottoman ships attacked Nice together. The friendship of the two states lasted, with breaks, for more than two centuries.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Franco-Ottoman_alliance\">Franco-Ottoman alliance</a>",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Asia::West",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "NFVbUURNY1Mz",
+      "important": true
+    },
+    {
+      "target": "RjEsXkBpSjhaSA",
+      "important": true
+    },
+    {
+      "target": "amdGVmVXJFVHNA",
+      "important": true
+    }
+  ]
+}

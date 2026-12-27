@@ -17,7 +17,7 @@ def _dated(text: str) -> bool:
 
 
 # Each save checks and writes all relations again, nearly all unchanged.
-@lru_cache(maxsize=16384)
+@lru_cache(maxsize=65536)
 def parse_reference(value: str) -> Reference:
     value = value.strip()
     if not value:

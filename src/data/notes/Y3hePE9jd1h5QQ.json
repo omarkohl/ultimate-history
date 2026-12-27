@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "Henry VIII",
+  "known_for": "English king with six wives who separated the English church from Rome to end his first marriage",
+  "date_start": "28 June 1491",
+  "date_end": "28 January 1547",
+  "picture": "uh_henry-viii.jpg",
+  "picture_alt": "Painting of Henry standing with his legs apart in richly decorated clothes",
+  "notes": "The Act of Supremacy of 1534 made him head of the Church of England. He closed the monasteries and took their land. Two of his wives, Anne Boleyn and Catherine Howard, were beheaded.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:After_Hans_Holbein_the_Younger_-_Portrait_of_Henry_VIII_-_Google_Art_Project.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "RjEsXkBpSjhaSA",
+      "description": "French king whom he met at the splendid Field of the Cloth of Gold",
+      "important": true
+    },
+    {
+      "target": "ZGprOGd3Uzh8Nw",
+      "description": "reformer whom he attacked in a book, for which the pope called him Defender of the Faith",
+      "important": true
+    },
+    {
+      "target": "dEl1bjR6SU12Uw",
+      "description": "daughter, whom he first declared illegitimate and later put back in the line to the throne",
+      "important": true
+    },
+    {
+      "target": "eSQuZSRdZkdecQ",
+      "description": "religious change of his time, to which he gave an English form",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "guid": "l[yTPh&F%C",
+  "name": "Expedición de Magallanes y Elcano",
+  "summary": "primer viaje alrededor de la Tierra, que solo completó una de cinco naves españolas, con 18 hombres",
+  "picture_alt": "La nave Victoria con las velas desplegadas, dibujada en un mapa antiguo del Pacífico",
+  "notes": "Zarparon de España unos 270 hombres. La nave que completó el viaje, la Victoria, iba al mando de Juan Sebastián Elcano. Otra nave, la San Antonio, había dado la vuelta y regresó a España en 1521. Las especias que llevaba la Victoria venían de las Molucas, en Indonesia.",
+  "relations": {
+    "QzAjR25bRkk7eg": "comandante, que murió en el camino",
+    "amdGVmVXJFVHNA": "rey de España que pagó las naves",
+    "eVR1I115MVpFVQ": "época de viajes europeos de la que fue un punto culminante"
+  }
+}

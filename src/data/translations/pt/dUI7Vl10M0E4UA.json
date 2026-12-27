@@ -1,0 +1,10 @@
+{
+  "guid": "z@r,v!m,K~",
+  "name": "Paleozoico",
+  "summary": "era que começou com a explosão câmbrica da vida animal e terminou com a maior extinção em massa conhecida",
+  "picture_alt": "Desenho de trilobites no fundo do mar",
+  "relations": {
+    "RGFmSXBuMl8uLg": "veio antes, quando surgiu a primeira vida multicelular",
+    "bldCZFh7JFQrYg": "veio depois, como era dos dinossauros"
+  }
+}

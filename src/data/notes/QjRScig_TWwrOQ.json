@@ -1,0 +1,34 @@
+{
+  "type": "event",
+  "name": "Diet of Worms",
+  "summary": "Assembly of the Holy Roman Empire where a condemned monk refused to take back his writings and was declared an outlaw",
+  "date_start": "28 January 1521",
+  "date_end": "25 May 1521",
+  "picture": "uh_diet-of-worms.jpg",
+  "picture_alt": "Painting of Luther in a black robe speaking before the emperor and the princes",
+  "notes": "A diet was an assembly of the princes and cities of the Empire; the name has nothing to do with food or worms. The famous words \"Here I stand, I cannot do otherwise\" are probably not original.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:%D0%9B%D1%8E%D1%82%D0%B5%D1%80_%D0%B2_%D0%92%D0%BE%D1%80%D0%BC%D1%81%D0%B5.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "QTZzbEFBJXNzaA",
+      "description": "statements that had begun the dispute with the Church",
+      "important": true
+    },
+    {
+      "target": "ZGprOGd3Uzh8Nw",
+      "description": "monk who refused to take back his writings there",
+      "important": true
+    },
+    {
+      "target": "amdGVmVXJFVHNA",
+      "description": "young emperor who presided over it",
+      "important": true
+    }
+  ]
+}

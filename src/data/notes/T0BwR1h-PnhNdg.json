@@ -1,0 +1,39 @@
+{
+  "type": "person",
+  "name": "Toyotomi Hideyoshi",
+  "known_for": "Son of a peasant who rose to be ruler of Japan and finished its unification",
+  "date_start": "17 March 1537",
+  "date_end": "18 September 1598",
+  "picture": "uh_toyotomi-hideyoshi.jpg",
+  "picture_alt": "Painting of Hideyoshi sitting on a platform in wide white robes with a black hat",
+  "notes": "He took the weapons of the peasants in a \"sword hunt\", so that only samurai could carry arms. Because he was not of noble birth he never became shogun; he ruled as regent of the emperor.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Toyotomi_Hideyoshi_c1598_Kodai-ji_Temple.png\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "aXYoXiRZbnJnOw",
+      "description": "time of civil wars in which a peasant's son could rise so high",
+      "important": true
+    },
+    {
+      "target": "bXkja1E3eFhlbg",
+      "description": "powerful vassal, who took power from his family after his death",
+      "important": true
+    },
+    {
+      "target": "dio9L1dQPD5-Pw",
+      "description": "lord under whom he rose from servant to general",
+      "important": true
+    },
+    {
+      "target": "eE1sXi9GOnR0bw",
+      "description": "his failed attempt to reach China through Korea",
+      "important": true
+    }
+  ]
+}

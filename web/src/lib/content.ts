@@ -27,7 +27,9 @@ export const translatedOf = (a: Language, b: Language): Translated | null =>
 export const translationField = (language: Translated, field: string) =>
   `translations.${language}.${field}`;
 
-const TRANSLATION = /^(translations|checked)\.(de|es)\.(\w+)$/;
+const TRANSLATION = new RegExp(
+  `^(translations|checked)\\.(${LANGUAGES.filter((l) => l !== "en").join("|")})\\.(\\w+)$`,
+);
 
 export interface TranslationField {
   part: "translations" | "checked";

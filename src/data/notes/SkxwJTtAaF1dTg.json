@@ -1,0 +1,38 @@
+{
+  "type": "event",
+  "name": "St. Bartholomew's Day massacre",
+  "summary": "Murder of thousands of French Protestants that began in Paris a few days after a royal wedding",
+  "date_start": "24 August 1572",
+  "picture": "uh_st-bartholomews-day-massacre.jpg",
+  "picture_alt": "Painting of the killing in the streets of Paris with many dead bodies",
+  "notes": "It began in the night before St. Bartholomew's Day (24 August) and spread to other cities for weeks. Estimates of the dead go from 5,000 to 30,000.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:La_masacre_de_San_Bartolom%C3%A9,_por_Fran%C3%A7ois_Dubois.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "UD1dMX5DaTtGTA",
+      "description": "queen mother who is often blamed for it",
+      "important": true
+    },
+    {
+      "target": "ZF9aYSgvYlNkYA",
+      "description": "Protestant bridegroom of the royal wedding, who survived",
+      "important": true
+    },
+    {
+      "target": "aiwxTSZwJVZfWw",
+      "description": "series of civil wars in which it happened",
+      "important": true
+    },
+    {
+      "target": "dVNvWDA7JDZXXQ",
+      "description": "novelist who told of it in La Reine Margot",
+      "important": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import { createStore } from "zustand/vanilla";
 
-export const LANGUAGES = ["en", "de", "es"] as const;
+export const LANGUAGES = ["en", "de", "es", "pt"] as const;
 export type Language = (typeof LANGUAGES)[number];
 
 /** Each one in its own language, so that everybody finds theirs. */
@@ -8,6 +8,7 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
   en: "English",
   de: "Deutsch",
   es: "Español",
+  pt: "Português",
 };
 
 /** By name, as in the list that shows them. */

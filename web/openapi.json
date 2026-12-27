@@ -36,7 +36,8 @@
             "schema": {
               "enum": [
                 "de",
-                "es"
+                "es",
+                "pt"
               ],
               "type": "string",
               "title": "Language"
@@ -403,7 +404,8 @@
                 {
                   "enum": [
                     "de",
-                    "es"
+                    "es",
+                    "pt"
                   ],
                   "type": "string"
                 },
@@ -1860,7 +1862,8 @@
             "propertyNames": {
               "enum": [
                 "de",
-                "es"
+                "es",
+                "pt"
               ]
             },
             "type": "object",
@@ -2334,7 +2337,8 @@
         "propertyNames": {
           "enum": [
             "de",
-            "es"
+            "es",
+            "pt"
           ]
         },
         "type": "object"
@@ -2472,7 +2476,8 @@
             "propertyNames": {
               "enum": [
                 "de",
-                "es"
+                "es",
+                "pt"
               ]
             },
             "type": "object",
@@ -2655,7 +2660,8 @@
             "propertyNames": {
               "enum": [
                 "de",
-                "es"
+                "es",
+                "pt"
               ]
             },
             "type": "object",
@@ -3026,7 +3032,8 @@
             "propertyNames": {
               "enum": [
                 "de",
-                "es"
+                "es",
+                "pt"
               ]
             },
             "type": "object",
@@ -3040,7 +3047,8 @@
             "propertyNames": {
               "enum": [
                 "de",
-                "es"
+                "es",
+                "pt"
               ]
             },
             "type": "object",
@@ -3106,7 +3114,8 @@
             "propertyNames": {
               "enum": [
                 "de",
-                "es"
+                "es",
+                "pt"
               ]
             },
             "type": "object",
@@ -3330,7 +3339,8 @@
             "propertyNames": {
               "enum": [
                 "de",
-                "es"
+                "es",
+                "pt"
               ]
             },
             "type": "object",
@@ -3416,7 +3426,8 @@
             "propertyNames": {
               "enum": [
                 "de",
-                "es"
+                "es",
+                "pt"
               ]
             },
             "type": "object",
@@ -3430,7 +3441,8 @@
             "propertyNames": {
               "enum": [
                 "de",
-                "es"
+                "es",
+                "pt"
               ]
             },
             "type": "object",
@@ -3591,7 +3603,8 @@
             "propertyNames": {
               "enum": [
                 "de",
-                "es"
+                "es",
+                "pt"
               ]
             },
             "type": "object",
@@ -3623,7 +3636,8 @@
             "propertyNames": {
               "enum": [
                 "de",
-                "es"
+                "es",
+                "pt"
               ]
             },
             "type": "object",
@@ -3653,7 +3667,8 @@
         "propertyNames": {
           "enum": [
             "de",
-            "es"
+            "es",
+            "pt"
           ]
         },
         "type": "object"

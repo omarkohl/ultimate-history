@@ -51,7 +51,7 @@ The command compares the export with the release that its deck description names
 `v<version>` up to 0.5.0, and later from the GitHub release (kept in `.cache/`). For another base, for example a deck
 of your own with a `-dev` version, use `--base <deck.json>`. It ignores the personal fields, the tags `leech` and `marked`, the order and
 the study options. Pictures, deleted notes, unknown names and fields that changed in the app too are only
-listed: a person decides. An export of the German or Spanish deck (`Ultimate_History_DE`) works the same way:
+listed: a person decides. An export of a deck in another language (`Ultimate_History_DE`) works the same way:
 its texts become translations, its dates and tags change the shared ones. New notes and relations need no
 English text; somebody can translate them later.
 
@@ -196,10 +196,10 @@ AnkiWeb and to the app. The numbers, the chart and the sentences come from `buil
 build time, so run `uv run main.py sync` first; if a link of the story is no longer in the deck, the build fails. The credits of the pictures come from
 "Source & License".
 
-The site is in English (`/`), German (`/de/`) and Spanish (`/es/`), the home page and the guide. The texts of the home
+The site is in English (`/`), German (`/de/`), Portuguese (`/pt/`) and Spanish (`/es/`), the home page and the guide. The texts of the home
 page are in `site/src/home/<language>.ts`, the guide is in `site/src/content/docs/<language>/docs/`. Change a page in
 all languages in the same commit. The names of menus and buttons of Anki come from
-[its own translations](https://github.com/ankitects/anki-core-i18n). The German and the Spanish deck are not on AnkiWeb
+[its own translations](https://github.com/ankitects/anki-core-i18n). The German, the Portuguese and the Spanish deck are not on AnkiWeb
 yet, so their pages link to the GitHub release; change `deck` in `site/src/home/` and `install.mdx` when they are.
 
 ```bash
@@ -210,7 +210,7 @@ uv run main.py site            # all checks: format, types, tests, build, browse
 
 Take the pictures of the app again after a visible change (also the timeline in the README):
 `npm run --prefix site screenshots -- http://127.0.0.1:8765` (address of a [read-only copy](hosting.md#try-it)).
-Add `de` or `es` after the address for the pictures of that language. This also works for `cards` and `contribute`.
+Add `de`, `es` or `pt` after the address for the pictures of that language. This also works for `cards` and `contribute`.
 
 `npm run --prefix site previews` makes the pictures that show when somebody shares a link to the site or the app
 (`site/public/preview*.png`). The app takes its picture from the site, so publish the site before the app.
@@ -273,6 +273,8 @@ CI runs each target as its own job. A Claude Code hook
 (`.claude/hooks/check-before-commit.sh`) runs `check` before `git commit`, `jj commit` and
 `jj squash`. For a `jj commit` that changes only `src/data/` and `src/media/` it runs only
 `validate`; for one that changes only `docs/` and `*.md` files, only the test of the links.
+The hook runs before the command, so edit and commit in separate commands: it stops a `jj commit`
+without changes.
 
 Run one test (E2E: see above):
 
@@ -333,12 +335,12 @@ Read [deck-updates.md](deck-updates.md) first: it says which changes break the u
 
     For the other languages add `--language de --beside <new English .apkg>`.
 
-11. Publish a new release on GitHub and upload the `.apkg` files and the three `build/*_CrowdAnki.zip`
-    files. Rename the `.apkg` files to `Ultimate_History.apkg`, `Ultimate_History_DE.apkg` and
-    `Ultimate_History_ES.apkg`. Do not rename the ZIP files: `anki-edits` looks for them. Copy the relevant changelog parts from
+11. Publish a new release on GitHub and upload the `.apkg` files and the `build/*_CrowdAnki.zip`
+    files. Rename the `.apkg` files to `Ultimate_History.apkg`, `Ultimate_History_DE.apkg`,
+    `Ultimate_History_ES.apkg` and `Ultimate_History_PT.apkg`. Do not rename the ZIP files: `anki-edits` looks for them. Copy the relevant changelog parts from
     [CHANGELOG.md](../CHANGELOG.md).
 
-12. Go to https://ankiweb.net/decks and share the deck. Copy the description from [ankiweb-description.md](ankiweb-description.md) (update it first with the latest version and changes); [German](ankiweb-description.de.md), [Spanish](ankiweb-description.es.md).
+12. Go to https://ankiweb.net/decks and share the deck. Copy the description from [ankiweb-description.md](ankiweb-description.md) (update it first with the latest version and changes); [German](ankiweb-description.de.md), [Portuguese](ankiweb-description.pt.md), [Spanish](ankiweb-description.es.md).
 
 13. Publish the site: `gh workflow run site.yml`.
 

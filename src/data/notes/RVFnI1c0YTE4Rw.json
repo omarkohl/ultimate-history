@@ -1,0 +1,31 @@
+{
+  "type": "person",
+  "name": "Akbar",
+  "known_for": "Mughal emperor who conquered much of India and won over its Hindus with tolerance and high offices",
+  "date_start": "15 October 1542",
+  "date_end": "27 October 1605",
+  "picture": "uh_akbar.jpg",
+  "picture_alt": "Miniature of Akbar standing in white clothes with a halo around his orange turban",
+  "notes": "He became emperor in 1556 at the age of 13. He ended the special tax on non-Muslims and invited scholars of many religions to debates at his court.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Govardhan._Akbar_With_Lion_and_Calf_ca._1630,_Metmuseum_(cropped).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Period::17th_Century",
+    "UH::Region::Asia::South",
+    "UH::Theme::Culture",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "ayQ2bXZ5X2cvNQ",
+      "description": "victory of his grandfather Babur, which founded the empire he inherited",
+      "important": true
+    },
+    {
+      "target": "bWJqSG1PbGwoVA",
+      "description": "last emperor of his dynasty, deposed by the British",
+      "important": true
+    }
+  ]
+}

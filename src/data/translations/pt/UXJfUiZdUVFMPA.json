@@ -1,0 +1,11 @@
+{
+  "guid": "k#JqE/oGD*",
+  "name": "Grande Incêndio de Roma",
+  "summary": "incêndio que destruiu em cerca de nove dias grande parte da capital do Império Romano",
+  "picture_alt": "Pintura do incêndio visto através do arco de uma ponte",
+  "notes": "Começou na noite de 18 para 19 de julho junto ao Circo Máximo. Segundo Tácito, só quatro dos 14 bairros não foram danificados. O imperador não pode ter tocado violino: o instrumento não existia, e Tácito diz que ele estava em Âncio quando o fogo começou.",
+  "relations": {
+    "RH1DWG8yZS5Naw": "pregador a cujos seguidores, os cristãos, foi atribuída a culpa",
+    "c0wsd3NEe05EYw": "imperador suspeito do incêndio, que culpou os cristãos"
+  }
+}

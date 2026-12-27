@@ -8,8 +8,8 @@ from dataclasses import dataclass, field, replace
 from typing import Any, Literal
 
 NoteType = Literal["person", "event", "qa", "cloze", "period"]
-Language = Literal["de", "es"]
-LANGUAGES: tuple[Language, ...] = ("de", "es")
+Language = Literal["de", "es", "pt"]
+LANGUAGES: tuple[Language, ...] = ("de", "es", "pt")
 MAX_IMPORTANT = 5
 TARGET_KINDS: tuple[NoteType, ...] = ("person", "event", "period")
 

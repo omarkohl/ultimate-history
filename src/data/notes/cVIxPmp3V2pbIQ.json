@@ -1,0 +1,46 @@
+{
+  "type": "person",
+  "name": "Hernán Cortés",
+  "known_for": "Spanish conquistador who destroyed the Aztec Empire together with indigenous allies",
+  "date_start": "c. 1485",
+  "date_end": "2 December 1547",
+  "picture": "uh_hernán-cortés.jpg",
+  "picture_alt": "Portrait of Cortés with a gray beard, a black cap and black clothes",
+  "notes": "He sailed to Mexico in 1519 against the orders of the governor of Cuba. His interpreter Malinche (Doña Marina), an indigenous woman, was decisive for his alliances and had a son with him.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Retrato_de_Hern%C3%A1n_Cort%C3%A9s.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Americas::Central",
+    "UH::Region::Americas::North",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "amdGVmVXJFVHNA",
+      "description": "king to whom he sent letters to justify his conquest",
+      "important": true
+    },
+    {
+      "target": "cGZEJEtRLGdIRg",
+      "description": "distant relative, who conquered the Inca a decade later",
+      "important": true
+    },
+    {
+      "target": "diM5b0xuZEt5Qw",
+      "description": "Aztec ruler who received him as a guest and became his prisoner",
+      "important": true
+    },
+    {
+      "target": "djIrcXFnRSNFOg",
+      "description": "his decisive victory over the Aztec Empire",
+      "important": true
+    },
+    {
+      "target": "eVR1I115MVpFVQ",
+      "description": "period of expansion in which he conquered Mexico",
+      "important": true
+    }
+  ]
+}

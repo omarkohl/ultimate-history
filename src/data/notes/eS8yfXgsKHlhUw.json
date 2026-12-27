@@ -1,0 +1,29 @@
+{
+  "type": "person",
+  "name": "Michelangelo",
+  "known_for": "Italian artist who carved the statue of David and painted the ceiling of the Sistine Chapel",
+  "date_start": "6 March 1475",
+  "date_end": "18 February 1564",
+  "picture": "uh_michelangelo.jpg",
+  "picture_alt": "Portrait of Michelangelo with short dark hair, a gray beard and lines on his forehead",
+  "notes": "He saw himself as a sculptor, not as a painter. At the age of 71 he also became the architect of St. Peter's Basilica in Rome. His full name was Michelangelo Buonarroti.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Michelangelo_Daniele_da_Volterra_(dettaglio).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::15th_Century",
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Culture"
+  ],
+  "relations": [
+    {
+      "target": "ZURrSkpXY0RlTA",
+      "description": "cultural movement that he led to its high point",
+      "important": true
+    },
+    {
+      "target": "dGU2dmBYOnBgRQ",
+      "description": "older rival, who sat on the committee that chose the place for his David",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "guid": "BtI-pfH2dZ",
+  "name": "Erupção do Vesúvio",
+  "summary": "catástrofe vulcânica que soterrou as cidades romanas de Pompeia e Herculano",
+  "picture_alt": "Pintura da erupção vermelha sobre o golfo de Nápoles, com pessoas em fuga à frente",
+  "notes": "Plínio, o Jovem, descreveu-a como testemunha ocular; o seu tio, Plínio, o Velho, morreu nela. A data tradicional é 24 de agosto, mas achados como uma inscrição apontam para outubro. As escavações em Pompeia começaram em 1748.",
+  "relations": {
+    "Si94RndLXj1vYw": "imperador que morrera pouco antes e deixou a catástrofe ao filho, Tito",
+    "eksxRCk0Siw5JA": "escritor que subiu ao vulcão e visitou a cidade escavada de Pompeia em 1787",
+    "emB4cFdOQ3QwVQ": "imperador a quem Plínio, o Jovem, testemunha ocular da catástrofe, escreveu mais tarde cartas como governador"
+  }
+}

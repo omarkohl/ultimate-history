@@ -1,0 +1,12 @@
+{
+  "guid": "h{t9M!9NUG",
+  "name": "Reichstag zu Worms",
+  "summary": "Versammlung des Heiligen Römischen Reiches, auf der ein verurteilter Mönch den Widerruf seiner Schriften verweigerte und geächtet wurde",
+  "picture_alt": "Gemälde Luthers in schwarzem Gewand, der vor dem Kaiser und den Fürsten spricht",
+  "notes": "Der berühmte Satz „Hier stehe ich, ich kann nicht anders“ ist wahrscheinlich nicht original. Das Wormser Edikt verbot auch, seine Schriften zu lesen oder zu drucken.",
+  "relations": {
+    "QTZzbEFBJXNzaA": "Thesen, die den Streit mit der Kirche ausgelöst hatten",
+    "ZGprOGd3Uzh8Nw": "Mönch, der dort den Widerruf seiner Schriften verweigerte",
+    "amdGVmVXJFVHNA": "junger Kaiser, der ihn leitete"
+  }
+}

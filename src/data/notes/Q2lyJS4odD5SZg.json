@@ -1,0 +1,23 @@
+{
+  "type": "qa",
+  "question": "Why did Henry VIII separate the English church from Rome?",
+  "answer": "The pope refused to annul his marriage to Catherine of Aragon, who had not given him a surviving son.",
+  "notes": "He wanted to marry Anne Boleyn. In his faith he stayed close to Catholicism.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Henry_VIII\">Henry VIII</a>",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Western",
+    "UH::Theme::Politics",
+    "UH::Theme::Religion"
+  ],
+  "relations": [
+    {
+      "target": "Y3hePE9jd1h5QQ",
+      "important": true
+    },
+    {
+      "target": "eSQuZSRdZkdecQ",
+      "important": true
+    }
+  ]
+}

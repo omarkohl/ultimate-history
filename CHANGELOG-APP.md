@@ -5,6 +5,18 @@ What is different for the people who use or host the [app](https://app.ultimateh
 
 ## Unreleased
 
+## 0.5.0 - 2026-12-27
+
+### New
+- The app and the notes are also in European Portuguese
+
+### Changed
+- The menu of the language shows its name and opens the list with one click, as on the website
+
+### Update from 0.4.0
+- If you host the app, update soon. 0.4.0 does not know Portuguese and refuses all new data from `main`: it continues to
+  show the old notes, without the 16th century. After the update, the app gets the new notes by itself
+
 ## 0.4.0 - 2026-12-27
 
 ### New

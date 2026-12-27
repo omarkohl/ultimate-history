@@ -1,0 +1,12 @@
+{
+  "guid": "n7HbIxa&SC",
+  "name": "Paleolítico",
+  "summary": "Idade da Pedra Lascada: as pessoas viviam em pequenos grupos de caçadores e recoletores e faziam ferramentas de pedra lascada",
+  "picture_alt": "Pintura rupestre de um auroque e outros animais em Lascaux",
+  "notes": "O início é a data das primeiras ferramentas de pedra conhecidas. O fim varia conforme a região.",
+  "relations": {
+    "QVlmRV5-RFZyKw": "época das idades do gelo a que pertence a maior parte dele",
+    "QihfeWQuamhPbA": "veio depois, quando as pessoas passaram da caça e da recoleção para a agricultura; em muitas regiões houve pelo meio um Mesolítico",
+    "aEhQNTd6L21jTQ": "espécie primitiva de Homo com um uso de ferramentas mais avançado"
+  }
+}

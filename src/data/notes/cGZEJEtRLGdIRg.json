@@ -1,0 +1,41 @@
+{
+  "type": "person",
+  "name": "Francisco Pizarro",
+  "known_for": "Spanish conquistador who captured the Inca emperor with 168 men and founded Lima",
+  "date_start": "c. 1478",
+  "date_end": "26 June 1541",
+  "picture": "uh_francisco-pizarro.jpg",
+  "picture_alt": "Painting of Pizarro in armor with a dark beard and a black hat with a white feather",
+  "notes": "He grew up poor in Trujillo in Spain. In 1513 he was with Balboa when the first Europeans saw the Pacific from America. Followers of his rival Almagro murdered him in Lima.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Portrait_of_Francisco_Pizarro.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::15th_Century",
+    "UH::Period::16th_Century",
+    "UH::Region::Americas::South",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "UGpLakE8QkhzfQ",
+      "description": "Inca ruler whom he captured, held for ransom and had executed",
+      "important": true
+    },
+    {
+      "target": "cSE9LTdgdX5NOg",
+      "description": "conquest that he began with a small army",
+      "important": true
+    },
+    {
+      "target": "cVIxPmp3V2pbIQ",
+      "description": "distant relative, who had conquered the Aztecs a decade earlier",
+      "important": true
+    },
+    {
+      "target": "eVR1I115MVpFVQ",
+      "description": "period of expansion in which he conquered Peru",
+      "important": true
+    }
+  ]
+}

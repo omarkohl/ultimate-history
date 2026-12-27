@@ -1,0 +1,12 @@
+{
+  "guid": "OtN74Gf~;|",
+  "name": "Noventa y cinco tesis",
+  "summary": "lista de proposiciones de un profesor alemán contra la venta de indulgencias, considerada el inicio de la Reforma",
+  "picture_alt": "Hoja impresa con las tesis en dos columnas",
+  "notes": "Las indulgencias se vendían para acortar el castigo por los pecados después de la muerte. Ese día la lista se envió al arzobispo de Maguncia. No es seguro que también se clavara en la puerta de la iglesia de Wittenberg.",
+  "relations": {
+    "QjRScig_TWwrOQ": "asamblea que condenó a su autor pocos años después",
+    "ZGprOGd3Uzh8Nw": "profesor que las escribió",
+    "eSQuZSRdZkdecQ": "época y movimiento que iniciaron"
+  }
+}

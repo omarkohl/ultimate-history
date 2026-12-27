@@ -1,0 +1,22 @@
+{
+  "guid": "fBCbkuY4yA",
+  "name": "René Descartes",
+  "known_for": "filósofo e matemático francês, fundador da filosofia moderna («Penso, logo existo») e da geometria analítica",
+  "picture_alt": "Retrato de Descartes com cabelo escuro pelos ombros, bigode e gola branca",
+  "notes": "Viveu a maior parte da vida adulta na República dos Países Baixos. Morreu em Estocolmo, para onde fora ensinar a rainha Cristina da Suécia. Francês: [ʁəne dekaʁt]",
+  "relations": {
+    "RSxjfSY8Zkh9Og": "crítico que, como materialista, rejeitou a sua separação entre mente e corpo",
+    "RkNIZSEseCYyZQ": "astrónomo cujas ideias Descartes conheceu através de Isaac Beeckman em 1628",
+    "Zll2azJqNmdIMg": "racionalista posterior que corrigiu as suas leis do movimento e a sua separação entre mente e corpo",
+    "bD1AWyMhLW87JA": "guerra em que Descartes serviu o duque Maximiliano da Baviera; esteve presente na Batalha da Montanha Branca em 1620",
+    "bDpFNjBfNGgodQ": "empirista que mais tarde argumentou contra a teoria de Descartes das ideias inatas",
+    "bGNTXTBTJGBHZg": "condenação que levou Descartes a desistir de publicar o seu Tratado do Mundo",
+    "cCplLy1FeTBbeA": "movimento para o qual a ideia de Descartes de uma razão humana autónoma se tornou uma base",
+    "ektoeD0zZFhjXQ": "padre da Igreja que tinha usado um argumento semelhante sobre a dúvida e a existência"
+  },
+  "checked": {
+    "relations": {
+      "Zll2azJqNmdIMg": "e4b0c26d"
+    }
+  }
+}

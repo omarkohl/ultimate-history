@@ -1,0 +1,22 @@
+{
+  "type": "event",
+  "name": "First Battle of Panipat",
+  "summary": "Battle north of Delhi in which Babur defeated the sultan of Delhi with guns and cannon and founded the Mughal Empire",
+  "date_start": "21 April 1526",
+  "picture": "uh_first-battle-of-panipat.jpg",
+  "picture_alt": "Colorful miniature with horsemen and many fallen soldiers under trees",
+  "notes": "The sultan, Ibrahim Lodi, died in the battle. It was one of the first battles in India with gunpowder weapons. Babur came from Central Asia and ruled in Kabul before.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:The_battle_of_Panipat_and_the_death_of_Sultan_Ibr%C4%81h%C4%ABm,_the_last_of_the_L%C5%8Dd%C4%AB_Sultans_of_Delhi.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Asia::South",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RVFnI1c0YTE4Rw",
+      "description": "grandson of the winner, who made the new empire strong",
+      "important": true
+    }
+  ]
+}

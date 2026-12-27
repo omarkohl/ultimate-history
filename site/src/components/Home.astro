@@ -19,6 +19,7 @@ import Story, { type Look } from "../components/Story.astro";
 import { de } from "../home/de";
 import { en } from "../home/en";
 import { es } from "../home/es";
+import { pt } from "../home/pt";
 import { screen, sides } from "../home/pictures";
 import { findEntry, parseDeck, storyOf, type Translation } from "../lib/deck";
 import { appIn, LANGUAGES, pathIn, type Language } from "../lib/language";
@@ -30,7 +31,7 @@ interface Props {
 }
 
 const { language } = Astro.props;
-const text = { en, de, es }[language];
+const text = { en, de, es, pt }[language];
 const read = (path: string): unknown =>
   JSON.parse(readFileSync(resolve(path), "utf8"));
 const deck = parseDeck(
@@ -75,9 +76,12 @@ const numbers = {
   persons: deck.persons.length,
   events: deck.events.length,
   periods: deck.periods.length,
-  links: (Math.floor(deck.links / 100) * 100).toLocaleString(language, {
-    useGrouping: true,
-  }),
+  links: (Math.floor(deck.links / 100) * 100).toLocaleString(
+    language === "pt" ? "pt-PT" : language,
+    {
+      useGrouping: true,
+    },
+  ),
 };
 const description = text.description(numbers);
 const app = appIn(language);

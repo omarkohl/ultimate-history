@@ -80,6 +80,27 @@ _STYLES: dict[Language, _Style] = {
         bce=" a. C.",
         thousands=" ",
     ),
+    "pt": _Style(
+        months=(
+            "janeiro",
+            "fevereiro",
+            "março",
+            "abril",
+            "maio",
+            "junho",
+            "julho",
+            "agosto",
+            "setembro",
+            "outubro",
+            "novembro",
+            "dezembro",
+        ),
+        estimated="c. ",
+        day="{} de ",
+        month="{} de ",
+        bce=" a. C.",
+        thousands=" ",
+    ),
 }
 FORMATS = "1815, June 1815 or 18 June 1815, each also with c. before or BCE after"
 

@@ -1,0 +1,12 @@
+{
+  "guid": "cs!AgJ/YC*",
+  "name": "Terceira Guerra Púnica",
+  "summary": "guerra em que Roma destruiu a cidade de Cartago e escravizou os sobreviventes",
+  "picture_alt": "Pintura de soldados romanos com uma catapulta no cerco de Cartago",
+  "notes": "O senador Catão, o Velho, exigia há anos esta destruição; diz-se que terminava com ela todos os discursos. A história de que os romanos deitaram sal na terra é uma invenção moderna. O território tornou-se a província romana de África.",
+  "relations": {
+    "UHBiPk49MEh4KA": "vencedor de Zama, cujo neto adotivo, Cipião Emiliano, comandou a guerra no fim",
+    "dyRRLiR4cm5Qeg": "general cujas campanhas tinham deixado em Roma um medo que foi uma das razões da destruição de Cartago",
+    "eXk-TT5gbi5pcw": "guerra anterior que deixara Cartago sem frota e sem aliados"
+  }
+}

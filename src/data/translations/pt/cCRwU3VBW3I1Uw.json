@@ -1,0 +1,13 @@
+{
+  "guid": "m<77x|s:}J",
+  "name": "Publicação dos Principia de Newton",
+  "summary": "obra que expõe as leis do movimento e da gravitação universal, base da mecânica clássica",
+  "picture_alt": "Página de rosto da primeira edição, de 1687",
+  "notes": "Publicados a 5 de julho de 1687. Edmond Halley insistiu com Newton para que os escrevesse e pagou a impressão.",
+  "relations": {
+    "Zm8tZGF-VjNGQA": "livro anterior que pôs o Sol no centro",
+    "cCplLy1FeTBbeA": "movimento cujo início é muitas vezes datado desta publicação",
+    "cTg_fHo7dihAeA": "publicou esta obra em 1687",
+    "cTtkY0s9cSxLSw": "astrónomo cujas leis do movimento planetário a obra explicou com a gravitação universal"
+  }
+}

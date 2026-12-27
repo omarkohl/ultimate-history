@@ -1,0 +1,15 @@
+{
+  "guid": "x|q~feGp);",
+  "name": "Batalha de Waterloo",
+  "summary": "derrota final de Napoleão frente a Wellington e Blücher; pôs fim aos Cem Dias e às Guerras Napoleónicas",
+  "picture_alt": "Pintura do campo de batalha com infantaria, cavalaria e fumo",
+  "notes": "Travada a 18 de junho de 1815. Napoleão esperou que o terreno secasse, o que deu tempo aos reforços prussianos para chegar e selou a sua derrota.",
+  "relations": {
+    "T1RmRnJVXj93Vg": "guerras de que a Batalha de Waterloo foi a última batalha",
+    "ZEVRejNlODx-TQ": "negociações da ordem do pós-guerra, ainda em curso quando se travou Waterloo",
+    "ajZ6UipjKlpxdw": "comandante do exército prussiano cuja chegada virou a batalha",
+    "d3U4STx3Q2YkWA": "revolução de cuja França nasceram estas guerras",
+    "eW9LY15JaEpWbg": "comandante do exército aliado que derrotou Napoleão",
+    "enAhWWYkb2xRaQ": "comandante das forças francesas na sua última batalha antes da segunda abdicação e do exílio"
+  }
+}

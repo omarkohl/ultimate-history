@@ -138,7 +138,7 @@ test("a named period is a time filter", async ({ page }) => {
     /Edo period \(1603–1868\)/,
   );
   await expect(
-    page.getByRole("link", { name: "Tokugawa Ieyasu" }),
+    page.getByRole("link", { name: "Tokugawa Ieyasu", exact: true }),
   ).toBeVisible();
 });
 

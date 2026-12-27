@@ -1,0 +1,12 @@
+{
+  "guid": "IVEK{JpDAK",
+  "name": "Tomada da Bastilha",
+  "summary": "a multidão de Paris tomou a fortaleza da Bastilha a 14 de julho de 1789, o que marcou o início da Revolução Francesa",
+  "picture_alt": "Pintura do ataque à fortaleza com fumo e soldados",
+  "notes": "A Bastilha era uma fortaleza e prisão real que simbolizava a tirania do rei. A sua queda tornou-se o momento marcante da Revolução. Francês: Bastille [bastij]",
+  "relations": {
+    "Y0lMUCpVRioxXw": "comandante da Guarda Nacional a partir deste acontecimento",
+    "d3U4STx3Q2YkWA": "revolução de que a tomada se tornou o início simbólico",
+    "dzZ1cX1xJWV3UQ": "rei que demitira o ministro Necker a 11 de julho de 1789, três dias antes da tomada"
+  }
+}

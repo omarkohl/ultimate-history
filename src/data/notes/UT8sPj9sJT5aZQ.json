@@ -1,0 +1,23 @@
+{
+  "type": "event",
+  "name": "Battle of Lepanto",
+  "summary": "Naval battle off Greece in which a Catholic alliance destroyed nearly the whole Ottoman fleet",
+  "date_start": "7 October 1571",
+  "picture": "uh_battle-of-lepanto.jpg",
+  "picture_alt": "Painting of many galleys in the smoke of the battle",
+  "notes": "It was the last great sea battle between ships with oars in the West. The writer Miguel de Cervantes was wounded there. The Ottomans soon had a new fleet, but many experienced sailors were dead.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Laureys_a_Castro_-_The_Battle_of_Lepanto.jpeg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Europe::Southern",
+    "UH::Theme::Religion",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "dGQpfHk4Wz58SA",
+      "description": "king who paid for a large part of the fleet and whose half-brother commanded it",
+      "important": true
+    }
+  ]
+}

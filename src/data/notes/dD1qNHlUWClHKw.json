@@ -1,0 +1,30 @@
+{
+  "type": "person",
+  "name": "Tycho Brahe",
+  "known_for": "Danish astronomer who measured the positions of stars and planets more exactly than anyone before the telescope",
+  "date_start": "14 December 1546",
+  "date_end": "24 October 1601",
+  "picture": "uh_tycho-brahe.jpg",
+  "picture_alt": "Portrait of Brahe with a large mustache, a white ruff and a chain with a medal",
+  "notes": "He lost a part of his nose in a duel in 1566 and wore a metal one. In 1572 he saw a new star, a supernova: the sky was not unchangeable. The king of Denmark gave him the island of Hven for his observatory.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Tycho_Brahe.JPG\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Period::17th_Century",
+    "UH::Region::Europe::Central",
+    "UH::Region::Europe::Northern",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "bnowKzhVQGQwaA",
+      "description": "earlier astronomer whose moving Earth he did not accept",
+      "important": true
+    },
+    {
+      "target": "cTtkY0s9cSxLSw",
+      "description": "assistant in Prague, who found the laws of the planets in his data",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "guid": "KMh.VnCo4}",
+  "name": "Édito de Milão",
+  "summary": "acordo de dois imperadores romanos para permitir o cristianismo e todas as outras religiões",
+  "notes": "Também devolveu aos cristãos os bens confiscados. Não fez do cristianismo a religião do Estado. O outro imperador era Licínio, que governava no oriente.",
+  "relations": {
+    "SUkmJkNld3JmPA": "imperador do ocidente que fez o acordo",
+    "ZCloTVlpaTI9eQ": "imperador cuja perseguição, iniciada dez anos antes, o acordo terminou",
+    "ZkFfPlU3LUUwMw": "vitória que tornou possível o acordo",
+    "d3NaeUIhRHBtPA": "concílio em que os cristãos puderam reunir-se abertamente e discutir as suas diferenças, graças a este acordo"
+  }
+}

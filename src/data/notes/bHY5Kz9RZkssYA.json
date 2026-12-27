@@ -1,0 +1,33 @@
+{
+  "type": "qa",
+  "question": "What helped a few hundred Spaniards to defeat the Aztec and Inca empires?",
+  "answer": "Smallpox and other diseases from Europe, many indigenous allies, and conflicts inside the empires.",
+  "notes": "The Tlaxcalans fought with Cortés against the Aztecs. The Inca had just had a civil war. Horses, steel and guns also helped.",
+  "source_license": "Claude Opus 5.6<br><br>Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Spanish_colonization_of_the_Americas\">Spanish colonization of the Americas</a>",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Americas::Central",
+    "UH::Region::Americas::North",
+    "UH::Region::Americas::South",
+    "UH::Theme::Society",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "cGZEJEtRLGdIRg",
+      "important": true
+    },
+    {
+      "target": "cSE9LTdgdX5NOg",
+      "important": true
+    },
+    {
+      "target": "cVIxPmp3V2pbIQ",
+      "important": true
+    },
+    {
+      "target": "djIrcXFnRSNFOg",
+      "important": true
+    }
+  ]
+}

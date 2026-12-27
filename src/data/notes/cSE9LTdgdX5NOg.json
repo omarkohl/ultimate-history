@@ -1,0 +1,38 @@
+{
+  "type": "event",
+  "name": "Spanish conquest of the Inca Empire",
+  "summary": "Conquest of the largest state in South America, which began with the capture of its ruler at Cajamarca",
+  "date_start": "1532",
+  "date_end": "1572",
+  "picture": "uh_spanish-conquest-of-the-inca-empire.jpg",
+  "picture_alt": "Painting of the capture of Atahualpa in a crowd in the square of Cajamarca",
+  "notes": "A disease, probably smallpox, and a civil war had weakened the empire before. A small Inca state in the mountains of Vilcabamba held out until 1572, when the Spanish executed its last ruler, Túpac Amaru.",
+  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:La_Captura_de_Atahualpa_-_Juan_Lepiani_1920s.png\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::16th_Century",
+    "UH::Region::Americas::South",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "UGpLakE8QkhzfQ",
+      "description": "ruler whose capture at Cajamarca opened the way for the Spanish",
+      "important": true
+    },
+    {
+      "target": "cGZEJEtRLGdIRg",
+      "description": "Spanish leader of the first years of the conquest",
+      "important": true
+    },
+    {
+      "target": "djIrcXFnRSNFOg",
+      "description": "Spanish victory over the Aztecs a decade earlier",
+      "important": true
+    },
+    {
+      "target": "eVR1I115MVpFVQ",
+      "description": "period of European expansion that led to it",
+      "important": true
+    }
+  ]
+}

@@ -26,6 +26,11 @@
       "important": true
     },
     {
+      "target": "bnowKzhVQGQwaA",
+      "description": "astronomer whose Sun-centered system he defended and corrected",
+      "important": true
+    },
+    {
       "target": "cCRwU3VBW3I1Uw",
       "description": "work that explained his three laws with one general law of gravitation",
       "important": true
@@ -39,6 +44,10 @@
       "target": "d184W14tVlQ6Mw",
       "description": "ruler who drove the Protestants, and so also him, out of Graz, and whom he later served as imperial mathematician",
       "important": true
+    },
+    {
+      "target": "dD1qNHlUWClHKw",
+      "description": "employer in Prague, whose exact measurements he used for his laws"
     }
   ]
 }

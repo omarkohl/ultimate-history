@@ -14,6 +14,11 @@
   ],
   "relations": [
     {
+      "target": "Zm8tZGF-VjNGQA",
+      "description": "earlier book that put the Sun at the center",
+      "important": true
+    },
+    {
       "target": "cCplLy1FeTBbeA",
       "description": "movement whose beginning is often dated to this publication",
       "important": true
