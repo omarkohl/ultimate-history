@@ -1,4 +1,13 @@
 {
   "guid": "Hp|)T25mW}",
-  "name": "Helmuth von Moltke el Joven"
+  "name": "Helmuth von Moltke el Joven",
+  "known_for": "jefe del Estado Mayor alemán al estallar la Primera Guerra Mundial, que modificó el Plan Schlieffen y fue sustituido tras el Marne",
+  "notes": "Nació el 25 de mayo de 1848 en Gersdorff. Sobrino del mariscal de campo Helmuth von Moltke el Viejo. Fue jefe del Estado Mayor alemán en 1906, al retirarse Alfred von Schlieffen. Su nombramiento fue polémico: los críticos decían que debía el puesto a su apellido y a su amistad con el káiser. Modificó el Plan Schlieffen: debilitó el ala derecha para reforzar el flanco izquierdo que defendía Alsacia-Lorena. También trasladó tropas al este antes de la batalla de Tannenberg. Sus cambios y su incapacidad para controlar unos ejércitos que avanzaban con rapidez contribuyeron al fracaso en la primera batalla del Marne (septiembre de 1914). Fue sustituido por Erich von Falkenhayn el 14 de septiembre de 1914. Más tarde se le hizo chivo expiatorio de la «victoria desperdiciada» de Alemania. Murió el 18 de junio de 1916. Alemán: [ˈhɛlmuːt fɔn ˈmɔltkə]",
+  "relations": {
+    "I3NUckJ6KEpbVw": "general que, con Ludendorff, sucedió en 1916 a Falkenhayn, quien había sustituido a Moltke como jefe del Estado Mayor tras el Marne",
+    "NFRlK3R1PjJOPg": "batalla en la que su Plan Schlieffen modificado y su incapacidad para controlar unos ejércitos que avanzaban con rapidez llevaron al fracaso y a su sustitución por Falkenhayn",
+    "QnFLYUg4fSlwRg": "guerra a cuyo estallido era jefe del Estado Mayor alemán; aplicó su Plan Schlieffen modificado hasta que su fracaso en el Marne llevó a su sustitución",
+    "c1ZPNjBxKkgxSg": "sucesor como jefe del Estado Mayor tras el fracaso del Marne; Falkenhayn lo fue hasta su propia destitución después de Verdún",
+    "eixlNCRWRzpGVw": "tío cuyo legado militar y cargo de jefe del Estado Mayor heredó el joven Moltke en 1906"
+  }
 }

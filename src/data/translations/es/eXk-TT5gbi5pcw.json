@@ -1,4 +1,12 @@
 {
   "guid": "EW-)-{IXQp",
-  "name": "Segunda guerra púnica"
+  "name": "Segunda guerra púnica",
+  "summary": "guerra entre Roma y Cartago en la que un ejército extranjero luchó en Italia unos 15 años, pero no pudo tomar Roma",
+  "picture_alt": "Grabado de los elefantes de Aníbal cruzando el Ródano en balsas",
+  "notes": "Púnico viene de la palabra latina para fenicio: Cartago era una colonia fenicia en la actual Túnez. Tras la guerra Cartago perdió su flota y sus posesiones en Hispania, y Roma fue la principal potencia del Mediterráneo occidental.",
+  "relations": {
+    "UHBiPk49MEh4KA": "comandante que expulsó a Cartago de Hispania y ganó la última batalla en África",
+    "aDA_Lk01IXdjbg": "última guerra, en la que Roma destruyó a su debilitado enemigo",
+    "dyRRLiR4cm5Qeg": "general que casi llevó a Roma a la derrota"
+  }
 }

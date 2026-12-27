@@ -1,4 +1,16 @@
 {
   "guid": "xiQ!0}+Dot",
-  "name": "Johann Wolfgang von Goethe"
+  "name": "Johann Wolfgang von Goethe",
+  "known_for": "deutscher Schriftsteller und Universalgelehrter; Verfasser des <i>Faust</i>; führender Vertreter des Sturm und Drang und der Weimarer Klassik",
+  "picture_alt": "Porträt von Joseph Karl Stieler, 1828",
+  "notes": "Schrieb <i>Die Leiden des jungen Werthers</i> und <i>Faust</i>; leistete auch Beiträge zur Naturwissenschaft, besonders zur Farbenlehre und Morphologie. Deutsch: [ˈjoːhan ˈvɔlfɡaŋ fɔn ˈɡøːtə]",
+  "relations": {
+    "S0BHWCV1KDhWTQ": "antike Katastrophe, deren Spuren er 1787 auf seiner Italienischen Reise in Pompeji sah",
+    "UHUxS2psQzhUPA": "Zeitgenosse der Musik, der neben Goethe die Kultur der Zeit prägte",
+    "ZXBMNltBQUl2aw": "Komponist, dessen Werke Goethe bewunderte und mit dem er Briefe wechselte",
+    "cCplLy1FeTBbeA": "geistige Bewegung, die Goethes frühe Entwicklung und Weltsicht prägte",
+    "d3U4STx3Q2YkWA": "Umbruch, der das europäische Denken in Goethes reifen Jahren tief beeinflusste",
+    "dkB0WzNfdn5BRg": "englischer Dramatiker, der seinen frühen Dramen als Vorbild diente",
+    "enAhWWYkb2xRaQ": "Heerführer, den Goethe als Verkörperung großer geschichtlicher Kräfte bewunderte"
+  }
 }

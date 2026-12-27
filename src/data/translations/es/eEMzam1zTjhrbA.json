@@ -1,4 +1,21 @@
 {
   "guid": "NO9y_0+%n|",
-  "name": "Guerra de Crimea"
+  "name": "Guerra de Crimea",
+  "summary": "conflicto entre el Imperio ruso y una alianza del Imperio otomano, Gran Bretaña y Francia; Rusia salió muy debilitada",
+  "picture_alt": "Grabado de soldados franceses asaltando la fortificación de Malakoff en Sebastopol",
+  "notes": "Una de las primeras guerras modernas, con ferrocarriles, telégrafo y corresponsales de guerra.",
+  "relations": {
+    "Rm5YPXB4MypiLg": "comentó la guerra como periodista y crítico de la diplomacia europea",
+    "SjwlUS0pU19DLg": "monarca británica durante la guerra, que exigió un gran despliegue británico",
+    "Tk5lYWx2XkNNfA": "las rivalidades imperiales visibles en Crimea se extendieron después a la competencia colonial",
+    "Y2ktflBONnpuWQ": "guerra posterior para la que la participación de Cerdeña en Crimea había ganado aliados",
+    "ZEVRejNlODx-TQ": "congreso cuyo sistema de equilibrio de poder puso a prueba la guerra",
+    "ZjFybTRILHFxbw": "príncipe consorte que aconsejó a Victoria durante la guerra y contribuyó a las reformas de la administración militar",
+    "a2ozKiEyN1BbTA": "primer ministro sardo que se unió a los aliados y usó el congreso de paz de París de 1856 para plantear la cuestión italiana",
+    "bE1YLUB7VThYSw": "reforma provocada por la derrota, que había revelado el atraso de Rusia",
+    "bn1dbUE-VjxvIQ": "zar que heredó el conflicto y sus consecuencias para la reforma de Rusia",
+    "cC5pTD0jNlJoLw": "emperador francés que usó la guerra para reafirmar la influencia francesa en Europa",
+    "d01HKm4laDlUUw": "zar de un imperio cuyas debilidades militares y económicas reveló la guerra; murió antes de que acabara",
+    "dFozZShzT3dJWg": "el papel del Piamonte en la guerra elevó su prestigio internacional"
+  }
 }

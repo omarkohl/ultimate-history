@@ -1,4 +1,14 @@
 {
   "guid": "j.o6*mn^jt",
-  "name": "Caesars Bürgerkrieg"
+  "name": "Caesars Bürgerkrieg",
+  "summary": "Krieg zwischen Julius Caesar und den Anhängern des Senats, der die Macht der Römischen Republik zerstörte",
+  "picture_alt": "Stich: Pompeius flieht zu Pferd vom Schlachtfeld von Pharsalos",
+  "notes": "Er begann im Januar 49 v. Chr., als Caesar mit einer Legion den Fluss Rubikon nach Italien überschritt („der Würfel ist gefallen“). Er gewann 48 v. Chr. die Entscheidungsschlacht bei Pharsalos in Griechenland und 45 v. Chr. die letzte Schlacht bei Munda in Spanien.",
+  "relations": {
+    "RkRXdyNxLVBScA": "Feldherr, der die Heere des Senats bis zu seiner Niederlage bei Pharsalos führte",
+    "RnxOR2hHfSRTcw": "gab Caesar die erfahrenen Legionen, mit denen er in Italien einmarschierte",
+    "TXszaWB3IVZ0aw": "Königin, deren Kampf um den Thron Caesar entschied, als ihn der Krieg nach Ägypten führte",
+    "ZTdKI3oxOT5xZg": "Feldherr, der den Krieg mit der Überschreitung des Rubikon begann und gewann",
+    "bSFeeD1OeDFNSA": "Mord ein Jahr nach dem Ende des Krieges"
+  }
 }

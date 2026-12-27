@@ -1,4 +1,12 @@
 {
   "guid": "I]ZRxUg}}x",
-  "name": "Konstantín Pobedonóstsev"
+  "name": "Konstantín Pobedonóstsev",
+  "known_for": "estadista conservador ruso; tutor y consejero de Alejandro III y Nicolás II; defensor de la autocracia y la ortodoxia",
+  "notes": "Fue procurador jefe del Santo Sínodo (1880-1905), de hecho cabeza de la Iglesia ortodoxa rusa. Se opuso con ferocidad a las reformas constitucionales, el parlamentarismo y las ideas liberales. Su filosofía de autocracia, ortodoxia y nacionalidad marcó la política rusa durante décadas. Consideraba la democracia «la gran mentira de nuestro tiempo». Ruso: [kənstɐnʲˈtʲin pəbʲɪdɐˈnostsɨf]",
+  "relations": {
+    "SV5RIUQhNzdLSg": "zar a quien Pobedonóstsev educó desde la infancia y aconsejó al principio de su reinado",
+    "Tj0hR0tVbGNqKg": "zar a quien Pobedonóstsev educó e inclinó hacia políticas reaccionarias",
+    "bn1dbUE-VjxvIQ": "zar cuyo asesinato reforzó la fe de Pobedonóstsev en un gobierno autocrático fuerte",
+    "ejttfj0uYyozaQ": "acontecimiento que aumentó la influencia de Pobedonóstsev y marcó un giro hacia la reacción"
+  }
 }

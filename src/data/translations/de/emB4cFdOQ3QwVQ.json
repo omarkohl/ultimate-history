@@ -1,4 +1,13 @@
 {
   "guid": "c1(NN5ed&.",
-  "name": "Trajan"
+  "name": "Trajan",
+  "known_for": "römischer Kaiser, unter dem das Reich seine größte Ausdehnung erreichte",
+  "picture_alt": "Marmorbüste Trajans mit Kranz und einem Umhang über einer Schulter",
+  "notes": "Er war der erste Kaiser aus einer Provinz, geboren in Italica bei Sevilla. Seine Säule in Rom zeigt die Kriege gegen die Daker im heutigen Rumänien. Spätere Kaiser begrüßte man mit dem Wunsch, sie mögen „besser als Trajan“ sein. Der Tag seines Todes, der 8. oder 9. August, ist nicht sicher.",
+  "relations": {
+    "MSQwOTJyKThBMg": "Zeit, in der das Reich unter ihm am größten war",
+    "S0BHWCV1KDhWTQ": "Katastrophe, die Plinius der Jüngere beschrieb, der ihm später als Statthalter von Bithynien Briefe schrieb",
+    "Si8_ekBrX1JtVw": "Nachfolger und Verwandter, der seine Eroberungen in Mesopotamien aufgab",
+    "c0VSWGFPZDt-cg": "erster Kaiser, der von weiterer Expansion abgeraten hatte"
+  }
 }

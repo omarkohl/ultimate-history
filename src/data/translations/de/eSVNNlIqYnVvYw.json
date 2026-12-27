@@ -1,4 +1,14 @@
 {
   "guid": "jC,OpB-M.)",
-  "name": "William Tecumseh Sherman"
+  "name": "William Tecumseh Sherman",
+  "known_for": "Unionsgeneral; führte den Marsch zum Meer durch Georgia; Pionier der Strategie des totalen Krieges gegen die Infrastruktur der Konföderation",
+  "picture_alt": "Schwarz-Weiß-Fotografie Shermans in Uniform mit vor der Brust verschränkten Armen",
+  "notes": "Befehligte den Marsch zum Meer (1864), einen verheerenden Feldzug von Atlanta nach Savannah, der Nachschublinien der Konföderation und die Moral der Zivilbevölkerung zerstörte. Seine Theorie des totalen Krieges, die auf wirtschaftliche Mittel und Infrastruktur zielte, wurde zum Vorbild moderner Kriegführung. Nahm im April 1865 die Kapitulation der Konföderierten in North Carolina entgegen.",
+  "relations": {
+    "S3I9QVBfZGp1UA": "Präsident, der Sherman ein Kommando gab und dessen Siege von 1864 für seine Wiederwahl brauchte",
+    "SGo-K0JsWGQyeQ": "enger Freund und befehlshabender General, unter dem Sherman große Feldzüge führte",
+    "aWBHKX5TSkg2PA": "Außenminister, der mit Sherman an der Politik der Reconstruction nach dem Krieg arbeitete",
+    "dUQpM1ooXWc0": "Konflikt, in dem Shermans Feldzüge durch den Süden die Fähigkeit der Konföderation zur Kriegführung zerstörten",
+    "dmlqe31AanhmVA": "Belagerung unter Grant, in der Shermans Korps entscheidend half, der Union die Kontrolle über den Mississippi zu sichern"
+  }
 }

@@ -1,4 +1,13 @@
 {
   "guid": "EpQZ:nyMH(",
-  "name": "Aníbal"
+  "name": "Aníbal",
+  "known_for": "general cartaginés que cruzó los Alpes con elefantes y derrotó varias veces a los romanos en Italia",
+  "picture_alt": "Fotografía en blanco y negro de un busto de mármol de un hombre barbudo con casco y manto, identificado tradicionalmente como Aníbal",
+  "notes": "Su victoria en Cannas en 216 a. C., en la que rodeó a un ejército mayor, aún la estudian los oficiales. Se dice que de niño juró no ser nunca amigo de Roma. Se quitó la vida con veneno en Bitinia (actual Turquía) para evitar la captura. Algunas fuentes dan 182 o 181 a. C. como año de su muerte.",
+  "relations": {
+    "UHBiPk49MEh4KA": "general romano que aprendió de sus tácticas y lo derrotó en Zama",
+    "aDA_Lk01IXdjbg": "destrucción de su ciudad natal, una generación después de su muerte",
+    "eXk-TT5gbi5pcw": "guerra que llevó a Italia, pero que no pudo ganar",
+    "enAhWWYkb2xRaQ": "general que cruzó los Alpes en 1800 e hizo que el pintor David pusiera el nombre de Aníbal en una roca junto al suyo"
+  }
 }

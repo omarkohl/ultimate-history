@@ -1,4 +1,17 @@
 {
   "guid": "K]tv0Q9`uy",
-  "name": "Guillermo I"
+  "name": "Guillermo I",
+  "known_for": "rey de Prusia y primer emperador alemán",
+  "picture_alt": "Fotografía en blanco y negro de Guillermo anciano, calvo y con patillas",
+  "notes": "Su cooperación con Bismarck permitió la rápida unificación alemana.",
+  "relations": {
+    "Q2JhTkI_US9gIQ": "monarca rival durante la crisis de Schleswig-Holstein",
+    "RXRkKn1tLy4xJA": "guerra decisiva que dio lugar a la unificación alemana y a la coronación imperial de Guillermo",
+    "Tk5lYWx2XkNNfA": "reparto de África en el que, bajo Guillermo, empezaron las adquisiciones coloniales alemanas",
+    "YlpnWEh1cCRWdA": "unificación que hizo de Guillermo el primer emperador alemán",
+    "ZUx1MS5oTEVIZA": "su primer ministro y artífice de la estrategia política que llevó a la unificación alemana",
+    "cC5pTD0jNlJoLw": "emperador francés cuya derrota permitió la proclamación de Guillermo como emperador alemán",
+    "eixlNCRWRzpGVw": "general prusiano cuyos éxitos militares fortalecieron el reinado de Guillermo",
+    "eko0JXwxS1JONA": "conflicto que elevó el predominio de Prusia bajo el gobierno de Guillermo"
+  }
 }

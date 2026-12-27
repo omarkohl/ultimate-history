@@ -1,4 +1,21 @@
 {
   "guid": "zmf$-&FmAv",
-  "name": "Antigüedad clásica"
+  "name": "Antigüedad clásica",
+  "summary": "época del mundo griego y romano antiguo en torno al mar Mediterráneo",
+  "picture_alt": "Fotografía del Partenón de Atenas",
+  "notes": "Desde el siglo VIII a. C. hasta el siglo V.",
+  "relations": {
+    "QTxNWXBacGJMYA": "su última parte, en la que emperadores gobernaron el mundo mediterráneo",
+    "TUd1Nz45YzRAWA": "considerada a menudo como su final",
+    "TXszaWB3IVZ0aw": "última gobernante activa del reino ptolemaico de Egipto",
+    "Ty9kajNMWk1EJQ": "vino después en Europa, cuando el Imperio romano de Occidente había caído",
+    "YmVDIWZpVzhBTw": "época de Oriente Próximo que coincide en parte con su comienzo",
+    "ZTdKI3oxOT5xZg": "general que conquistó la Galia y fue dictador de Roma",
+    "ZTg2PUhhSHE_eA": "victoria sobre Antonio y Cleopatra que hizo de Octavio el señor del mundo romano",
+    "a2Z7fS5sKHBqfQ": "parte de ella en la que Roma se convirtió en la mayor potencia del Mediterráneo",
+    "c0VSWGFPZDt-cg": "primer emperador romano",
+    "d0J0QV1bOmE1Vg": "estadista cuyos discursos se convirtieron en modelo de la prosa latina",
+    "dyRRLiR4cm5Qeg": "general de Cartago que llevó un ejército con elefantes por los Alpes contra Roma",
+    "eXk-TT5gbi5pcw": "guerra en la que Roma derrotó a Cartago, su gran rival en el Mediterráneo occidental"
+  }
 }

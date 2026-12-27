@@ -1,4 +1,14 @@
 {
   "guid": "K:,%])OqK4",
-  "name": "Primera crisis marroquí"
+  "name": "Primera crisis marroquí",
+  "summary": "crisis desatada por la visita a Tánger del káiser Guillermo II, que reforzó la Entente anglo-francesa",
+  "picture_alt": "Fotografía de la multitud durante la visita de Guillermo II a Tánger",
+  "notes": "El 31 de marzo de 1905 el káiser Guillermo II desembarcó en Tánger y declaró su apoyo a la independencia de Marruecos, en desafío a la influencia francesa. El verdadero objetivo de Alemania era romper la nueva Entente anglo-francesa. La crisis fue contraproducente: la Conferencia de Algeciras (1906) confirmó las pretensiones francesas y aisló diplomáticamente a Alemania. Reforzó los lazos anglo-franceses en lugar de debilitarlos y demostró los peligros de las provocaciones alemanas.",
+  "relations": {
+    "KkRhK31oPX5NSQ": "acuerdo anglo-francés que demostró su fuerza cuando Gran Bretaña defendió a Francia en la crisis",
+    "NUNZOXBsJHJ5dQ": "acuerdo del año siguiente, del que la crisis puede verse como una de las razones",
+    "OSYwRU4qPnlAWQ": "segunda confrontación por Marruecos, en la que Guillermo II no quería volver a ceder",
+    "QnFLYUg4fSlwRg": "guerra a la que contribuyó la crisis al aumentar las tensiones entre la Triple Alianza y la futura Triple Entente",
+    "bVNSaHRZXUdHZA": "emperador alemán cuya visita a Tánger el 31 de marzo de 1905 inició la crisis"
+  }
 }

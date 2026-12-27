@@ -1,4 +1,17 @@
 {
   "guid": "d_Q9&_%[^z",
-  "name": "Guerra civil rusa"
+  "name": "Guerra civil rusa",
+  "summary": "guerra entre el Ejército Rojo bolchevique y las fuerzas blancas antibolcheviques; la victoria roja estableció el poder soviético",
+  "picture_alt": "Cartel soviético «Golpead a los blancos con la cuña roja»: un triángulo rojo penetra en un círculo blanco",
+  "notes": "Empezó a finales de 1917, tras la Revolución de Octubre. El Ejército Rojo (bolcheviques, dirigido por Trotski) luchó contra el Ejército Blanco (una coalición poco unida de monárquicos, liberales, socialistas moderados y nacionalistas). Potencias extranjeras (Gran Bretaña, Francia, EE. UU., Japón y otras) intervinieron del lado blanco con dinero, armas y tropas. Se combatió en el vasto territorio del antiguo Imperio ruso. Ambos bandos cometieron atrocidades; el hambre y las enfermedades mataron a millones de civiles. Trotski hizo del Ejército Rojo una fuerza de combate eficaz. La victoria roja era completa en 1922; la Unión Soviética se estableció formalmente en diciembre de 1922. La guerra causó, según las estimaciones, de 7 a 12 millones de muertes (sobre todo civiles, por hambre y enfermedades) y devastó la economía rusa.",
+  "relations": {
+    "K0VrU1syJn1MZQ": "toma del poder bolchevique que desató la guerra",
+    "MXpMd1t9fWYpNQ": "fundador y comandante del Ejército Rojo, que derrotó a los blancos y a la intervención extranjera",
+    "QnFLYUg4fSlwRg": "guerra de cuya retirada rusa, junto con la revolución bolchevique, surgió la guerra civil, con intervención de las potencias aliadas contra los rojos",
+    "TT03aS85W3k1Tw": "líder del Gobierno bolchevique durante toda la guerra",
+    "UUVGald9P2Y0PA": "bolchevique cuya rivalidad con Trotski empezó en esta guerra",
+    "XVg-XXpCPSUrUw": "tratado que anuló la derrota de Alemania en la Primera Guerra Mundial, aunque la guerra civil impidió a Rusia recuperar todos los territorios perdidos",
+    "ZCZGfDVkcWBrcg": "creación por los bolcheviques, que ganaron la guerra y después unieron las repúblicas soviéticas en un solo Estado",
+    "eF17eE1iPl54ZQ": "ejecución llevada a cabo porque los bolcheviques temían que el Ejército Blanco, que avanzaba, rescatara a la familia imperial"
+  }
 }

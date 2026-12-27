@@ -1,4 +1,14 @@
 {
   "guid": "Dvh3X_S]l-",
-  "name": "William Tecumseh Sherman"
+  "name": "William Tecumseh Sherman",
+  "known_for": "general de la Unión; dirigió la Marcha hacia el mar por Georgia; pionero de la estrategia de guerra total contra la infraestructura confederada",
+  "picture_alt": "Fotografía en blanco y negro de Sherman de uniforme con los brazos cruzados",
+  "notes": "Mandó la Marcha hacia el mar (1864), una campaña devastadora de Atlanta a Savannah que destruyó las líneas de suministro confederadas y la moral de los civiles. Su teoría de la guerra total, dirigida contra los recursos económicos y la infraestructura, se convirtió en modelo de la guerra moderna. Aceptó la rendición confederada en Carolina del Norte en abril de 1865.",
+  "relations": {
+    "S3I9QVBfZGp1UA": "presidente que ascendió a Sherman al mando y se apoyó en sus victorias de 1864 para la reelección",
+    "SGo-K0JsWGQyeQ": "amigo íntimo y general en jefe a cuyas órdenes Sherman realizó grandes campañas",
+    "aWBHKX5TSkg2PA": "secretario de Estado que trabajó con Sherman en las políticas de la Reconstrucción de posguerra",
+    "dUQpM1ooXWc0": "conflicto en el que las campañas de Sherman por el Sur devastaron la capacidad confederada para hacer la guerra",
+    "dmlqe31AanhmVA": "operación de sitio bajo Grant en la que el cuerpo de Sherman tuvo un papel crucial para asegurar a la Unión el control del río Misisipi"
+  }
 }

@@ -1,4 +1,15 @@
 {
   "guid": "khk&hK2:/8",
-  "name": "Jacobo VI y I"
+  "name": "Jacobo VI y I",
+  "known_for": "rey de Escocia que en 1603 fue también rey de Inglaterra y unió así las dos coronas",
+  "picture_alt": "Pintura de cuerpo entero de Jacobo con ropa blanca y una capa dorada forrada de piel",
+  "notes": "Era hijo de María Estuardo y sucedió en Inglaterra a Isabel I, que no tuvo hijos. La traducción inglesa de la Biblia de 1611, la Biblia del rey Jacobo, se hizo por orden suya. Las fechas son del calendario juliano.",
+  "relations": {
+    "aEBPTXg8RnN5Rw": "hijo que heredó su creencia en el derecho divino de los reyes, pero no su habilidad política",
+    "aWR-a1dFeEBeLQ": "atentado al que sobrevivió gracias a una carta anónima de aviso",
+    "bD1AWyMhLW87JA": "guerra que intentó evitar, aunque su hija fue reina de Bohemia durante un invierno",
+    "cVpVYjhjJng8eA": "emigración de protestantes que no aceptaban su Iglesia de Inglaterra",
+    "d184W14tVlQ6Mw": "emperador que expulsó de Bohemia a su yerno, el «Rey de Invierno»",
+    "dkB0WzNfdn5BRg": "dramaturgo cuya compañía tomó bajo su protección en 1603"
+  }
 }

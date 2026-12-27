@@ -1,4 +1,11 @@
 {
   "guid": "NgQIshXiC*",
-  "name": "Großer Brand von London"
+  "name": "Großer Brand von London",
+  "summary": "Brand, der in einer Bäckerei begann und den größten Teil der mittelalterlichen City of London zerstörte",
+  "picture_alt": "Gemälde des nachts brennenden London, von der Themse aus gesehen",
+  "notes": "Er zerstörte etwa 13.200 Häuser und die alte St Paul’s Cathedral, die Christopher Wren danach neu baute. Nur wenige Tote sind verzeichnet. Das Tagebuch von Samuel Pepys ist eine berühmte Quelle. Einige Quellen nennen den 6. September als Ende. Die Daten folgen dem julianischen Kalender.",
+  "relations": {
+    "Rn1CKm8pOXN4JQ": "Bruder des Königs, der als Herzog von York die Brandbekämpfung leitete",
+    "Z0VfRkhqJUouQg": "König, der Häuser abreißen ließ, um das Feuer aufzuhalten"
+  }
 }

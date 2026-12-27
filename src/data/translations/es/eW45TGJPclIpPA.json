@@ -1,4 +1,13 @@
 {
   "guid": "KC`CeGLG(i",
-  "name": "Rani de Jhansi"
+  "name": "Rani de Jhansi",
+  "known_for": "reina de Jhansi; figura destacada de la rebelión de la India de 1857; murió en combate contra las fuerzas británicas",
+  "picture_alt": "Retrato en blanco y negro de la rani de Jhansi con espada y fusta, y con joyas",
+  "notes": "Nació como Manikarnika Tambe, también conocida como Rani Lakshmibai. Fue regente de Jhansi por su hijo adoptivo menor de edad tras la muerte de su marido en 1853. Cuando los británicos se negaron a reconocer la adopción y quisieron anexionar Jhansi, se unió a la rebelión de 1857. Dirigió a sus tropas en la feroz defensa de Jhansi y siguió luchando tras su caída. Murió en combate en Gwalior en junio de 1858 y se convirtió en símbolo de la resistencia india y del heroísmo nacional. Las fuentes dan de 1827 a 1830, o 1835, como año de nacimiento, y algunas el 17 de junio de 1858 como fecha de su muerte.",
+  "relations": {
+    "SjwlUS0pU19DLg": "monarca británica contra cuyas fuerzas luchó Lakshmibai durante la rebelión",
+    "bWJqSG1PbGwoVA": "emperador mogol proclamado líder de la rebelión en la que Lakshmibai fue una comandante militar clave",
+    "bjBPeG0vJlldUw": "levantamiento contra el dominio británico en el que Lakshmibai dirigió la defensa de Jhansi y luchó hasta su muerte en combate",
+    "czo3L2NtPH1jcQ": "época durante la que la rebelión desafió el control británico de la India"
+  }
 }

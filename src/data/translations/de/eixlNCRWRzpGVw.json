@@ -1,4 +1,14 @@
 {
   "guid": "zcS@K[9G-V",
-  "name": "Helmuth von Moltke der Ältere"
+  "name": "Helmuth von Moltke der Ältere",
+  "known_for": "preußischer Feldmarschall; Architekt der Siege in den deutschen Einigungskriegen",
+  "notes": "Führte die moderne Stabsorganisation und die Mobilmachung per Eisenbahn ein. Deutsch: [ˈhɛlmuːt fɔn ˈmɔltkə]",
+  "relations": {
+    "RXRkKn1tLy4xJA": "großer Krieg, in dem Moltke die deutschen Truppen zum entscheidenden Sieg über Frankreich führte",
+    "YlpnWEh1cCRWdA": "Einigung, für die Moltkes preußische Feldzüge entscheidend waren",
+    "ZUx1MS5oTEVIZA": "politischer Partner, dessen Diplomatie und Staatskunst Moltkes militärische Strategie ergänzten",
+    "e291bnVaKE9FOA": "Neffe, der das Amt des Generalstabschefs übernahm, dem aber das strategische Genie seines Onkels fehlte, was zum Scheitern an der Marne führte",
+    "eDIwfj5rUX1keA": "Monarch, unter dem Moltke während der großen Kriege Preußens Generalstabschef war",
+    "eko0JXwxS1JONA": "Konflikt, in dem Moltkes operative Planung den raschen preußischen Sieg sicherte"
+  }
 }

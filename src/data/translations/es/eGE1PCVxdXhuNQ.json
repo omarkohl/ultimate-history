@@ -1,4 +1,11 @@
 {
   "guid": "GztM9%nMx&",
-  "name": "Lucy"
+  "name": "Lucy",
+  "known_for": "famoso fósil de Australopithecus afarensis; demostró el bipedismo de los primeros homininos",
+  "notes": "Australopithecus afarensis. Hallada en Hadar, en el este de Etiopía. De adulta medía alrededor de 1 m y pesaba algo menos de 30 kg. Caminaba habitualmente sobre dos piernas. Los humanos modernos no son descendientes directos de Lucy.<br><br>También conocida como Dinkʼinesh. Recibió su nombre de «Lucy in the Sky with Diamonds», que sonaba en la radio del campamento cuando la descubrieron.",
+  "relations": {
+    "ZjxaYWUjcWFzQQ": "hominino anterior en la línea temporal de la evolución humana",
+    "Zn1lLW87fTVgRw": "hominino de una especie emparentada, Australopithecus africanus, del sur de África",
+    "ayN2O3otI0BMIQ": "especie posterior de Australopithecus"
+  }
 }

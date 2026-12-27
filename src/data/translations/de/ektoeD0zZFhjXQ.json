@@ -1,4 +1,14 @@
 {
   "guid": "D9},&LCd7M",
-  "name": "Augustinus von Hippo"
+  "name": "Augustinus von Hippo",
+  "known_for": "christlicher Bischof in Nordafrika, dessen Bekenntnisse und Vom Gottesstaat die westliche Theologie und Philosophie prägten",
+  "picture_alt": "Gemälde des Augustinus als Bischof an seinem Schreibtisch, mit brennendem Herzen in der Hand und Licht, das vom Wort Wahrheit ausgeht",
+  "notes": "Geboren in Thagaste im heutigen Algerien. Er bekehrte sich in Mailand unter dem Einfluss von Bischof Ambrosius und seiner Mutter Monika. Er starb, während die Vandalen seine Stadt Hippo belagerten.",
+  "relations": {
+    "RH1DWG8yZS5Naw": "Stifter des Glaubens, zu dem er sich mit 31 Jahren bekehrte",
+    "RiNqTjk0QTY8cg": "Kaiser, den er im Gottesstaat lobte",
+    "c0w7KFtnPXV-cQ": "Philosoph, dessen „Ich denke, also bin ich“ seinem eigenen Argument „wenn ich mich irre, bin ich“ ähnelt",
+    "d0J0QV1bOmE1Vg": "Autor, dessen verlorener Dialog Hortensius mit 19 Jahren seine Liebe zur Philosophie weckte",
+    "dUR4PHhYb2xMWw": "Schock, auf den er mit seinem Hauptwerk Vom Gottesstaat antwortete"
+  }
 }

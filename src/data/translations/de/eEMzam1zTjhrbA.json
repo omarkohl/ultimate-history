@@ -1,4 +1,21 @@
 {
   "guid": "eAg!veSui6",
-  "name": "Krimkrieg"
+  "name": "Krimkrieg",
+  "summary": "Konflikt zwischen dem Russischen Reich und einem Bündnis aus Osmanischem Reich, Großbritannien und Frankreich; Russland ging deutlich geschwächt daraus hervor",
+  "picture_alt": "Druck französischer Soldaten, die die Festung Malakow bei Sewastopol stürmen",
+  "notes": "Einer der ersten modernen Kriege, mit Eisenbahnen, Telegrafen und Kriegsberichterstattung.",
+  "relations": {
+    "Rm5YPXB4MypiLg": "kommentierte den Krieg als Journalist und Kritiker der europäischen Diplomatie",
+    "SjwlUS0pU19DLg": "britische Monarchin während des Krieges, in dem viele britische Truppen eingesetzt wurden",
+    "Tk5lYWx2XkNNfA": "imperiale Rivalitäten, die auf der Krim sichtbar wurden, setzten sich später im kolonialen Wettlauf fort",
+    "Y2ktflBONnpuWQ": "späterer Krieg, für den Sardiniens Teilnahme auf der Krim Verbündete gewonnen hatte",
+    "ZEVRejNlODx-TQ": "Kongress, dessen System des Machtgleichgewichts der Krieg auf die Probe stellte",
+    "ZjFybTRILHFxbw": "Prinzgemahl, der Victoria während des Krieges beriet und zu Reformen der Militärverwaltung beitrug",
+    "a2ozKiEyN1BbTA": "sardischer Ministerpräsident, der sich den Alliierten anschloss und auf dem Friedenskongress in Paris 1856 die italienische Frage zur Sprache brachte",
+    "bE1YLUB7VThYSw": "Reform, die durch die Niederlage ausgelöst wurde, weil diese Russlands Rückständigkeit offengelegt hatte",
+    "bn1dbUE-VjxvIQ": "Zar, der den Konflikt und seine Folgen für die russischen Reformen erbte",
+    "cC5pTD0jNlJoLw": "französischer Kaiser, der mit dem Krieg den französischen Einfluss in Europa wieder geltend machte",
+    "d01HKm4laDlUUw": "Zar, dessen Reich der Krieg in seiner militärischen und wirtschaftlichen Schwäche zeigte; er starb vor dem Kriegsende",
+    "dFozZShzT3dJWg": "Piemonts Rolle im Krieg hob sein internationales Ansehen"
+  }
 }

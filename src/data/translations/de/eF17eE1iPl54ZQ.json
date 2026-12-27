@@ -1,4 +1,16 @@
 {
   "guid": "bZ`8h/Yzo~",
-  "name": "Ermordung der Zarenfamilie"
+  "name": "Ermordung der Zarenfamilie",
+  "summary": "Zar Nikolaus II. und seine Familie wurden in Jekaterinburg von Bolschewiki hingerichtet",
+  "picture_alt": "Fotografie des Kellerraums, in dem die Familie erschossen wurde, mit der beschädigten Wand",
+  "notes": "Am 17. Juli 1918 wurden Nikolaus II., seine Frau Alexandra, ihre fünf Kinder (Olga, Tatjana, Maria, Anastasia und Alexei) und vier Bedienstete im Keller des Ipatjew-Hauses in Jekaterinburg erschossen. Den Befehl gab der Uralsowjet aus Furcht, die vorrückende Weiße Armee könnte sie befreien. Die Leichen wurden verstümmelt und versteckt. Die Hinrichtung beendete die Dynastie der Romanows. Jahrzehntelang hielten sich Gerüchte, einzelne Familienmitglieder (vor allem Anastasia) seien entkommen. 1991 wurden die meisten Überreste geborgen und durch DNA-Tests identifiziert; die letzten beiden Leichen (Alexei und Maria) fand man 2007. Die Russisch-Orthodoxe Kirche sprach die Romanows 2000 als Märtyrer heilig.",
+  "relations": {
+    "K0VrU1syJn1MZQ": "Machtergreifung der Bolschewiki, durch die die Romanows unter immer strengere Kontrolle gerieten, bis zu ihrer Hinrichtung",
+    "MXpMd1t9fWYpNQ": "führender Bolschewik, der als Ankläger in einem öffentlichen Prozess gegen den Zaren vorgesehen war und die Hinrichtung später in seinem Tagebuch verteidigte",
+    "NzBnWWZsPGtdWA": "mit ihrem Mann Nikolaus II. und ihren fünf Kindern von Bolschewiki im Keller des Ipatjew-Hauses hingerichtet",
+    "SV5RIUQhNzdLSg": "Zar, der mit seiner Frau Alexandra, fünf Kindern und vier Bediensteten hingerichtet wurde",
+    "TT03aS85W3k1Tw": "Führer der bolschewistischen Regierung; kein schriftliches Dokument beweist, dass er die Hinrichtung befahl",
+    "cXE0JDNWKHlEVA": "Sturz Nikolaus’ II., der zur Gefangenschaft seiner Familie und damit letztlich zu ihrer Hinrichtung führte",
+    "ez5VQF1DJitAaA": "Bürgerkrieg, in dem die Bolschewiki fürchteten, die vorrückende Weiße Armee könnte die Zarenfamilie befreien und als Symbol nutzen"
+  }
 }

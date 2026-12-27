@@ -1,4 +1,17 @@
 {
   "guid": "eTRT3fUOk|",
-  "name": "Wilhelm I."
+  "name": "Wilhelm I.",
+  "known_for": "König von Preußen und erster deutscher Kaiser",
+  "picture_alt": "Schwarz-Weiß-Fotografie des alten Wilhelm, eines kahlen Mannes mit Backenbart",
+  "notes": "Seine Zusammenarbeit mit Bismarck ermöglichte die rasche deutsche Einigung.",
+  "relations": {
+    "Q2JhTkI_US9gIQ": "rivalisierender Monarch in der Krise um Schleswig-Holstein",
+    "RXRkKn1tLy4xJA": "entscheidender Krieg, der zur deutschen Einigung und zu Wilhelms Kaiserkrönung führte",
+    "Tk5lYWx2XkNNfA": "Aufteilung Afrikas, bei der unter Wilhelm der deutsche Kolonialerwerb begann",
+    "YlpnWEh1cCRWdA": "Einigung, die Wilhelm zum ersten deutschen Kaiser machte",
+    "ZUx1MS5oTEVIZA": "sein leitender Minister und Architekt der politischen Strategie, die zur deutschen Einigung führte",
+    "cC5pTD0jNlJoLw": "französischer Kaiser, dessen Niederlage Wilhelms Ausrufung zum deutschen Kaiser ermöglichte",
+    "eixlNCRWRzpGVw": "preußischer General, dessen militärische Erfolge Wilhelms Herrschaft stärkten",
+    "eko0JXwxS1JONA": "Konflikt, der die Vormachtstellung Preußens unter Wilhelms Herrschaft festigte"
+  }
 }

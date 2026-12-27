@@ -1,4 +1,18 @@
 {
   "guid": "O&HZd*|3r?",
-  "name": "Guerra austro-prusiana"
+  "name": "Guerra austro-prusiana",
+  "summary": "conflicto entre Austria y Prusia por el dominio en Alemania",
+  "picture_alt": "Pintura de la batalla de Königgrätz con el rey Guillermo I y su Estado Mayor a caballo",
+  "notes": "Allanó el camino para el liderazgo prusiano en la unificación alemana.",
+  "relations": {
+    "RHR5WnE1VTlScQ": "luchas anteriores que influyeron en las rivalidades nacionalistas entre Austria y Prusia",
+    "RXRkKn1tLy4xJA": "conflicto posterior que completó la unificación",
+    "YlpnWEh1cCRWdA": "despejó el camino para el liderazgo prusiano de Alemania",
+    "ZUx1MS5oTEVIZA": "provocó el conflicto para excluir a Austria de los asuntos alemanes",
+    "aytUfW9HfTBIPA": "guerra anterior por los ducados por cuyo control lucharon después Prusia y Austria",
+    "c1NQQUZeSW08bQ": "emperador cuya posición quedó debilitada por la derrota, que excluyó a Austria de los asuntos alemanes",
+    "cnF8azMpLWlmdA": "acuerdo con Hungría que se hizo necesario porque la derrota debilitó a Austria",
+    "eDIwfj5rUX1keA": "rey prusiano bajo el que la victoria allanó el camino hacia la unificación alemana",
+    "eixlNCRWRzpGVw": "planificó y ejecutó la estrategia militar prusiana en la guerra"
+  }
 }

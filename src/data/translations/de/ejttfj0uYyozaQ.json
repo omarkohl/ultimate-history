@@ -1,4 +1,15 @@
 {
   "guid": "kNN&@PH0IY",
-  "name": "Ermordung Alexanders II."
+  "name": "Ermordung Alexanders II.",
+  "summary": "revolutionäre Terroristen der Narodnaja Wolja ermordeten Zar Alexander II. mit Bomben in St. Petersburg; Höhepunkt des russischen revolutionären Terrorismus und Ende der Reformzeit",
+  "picture_alt": "Gemälde Alexanders II. auf dem Totenbett",
+  "notes": "Geschah am 13. März 1881 in St. Petersburg. Die erste Bombe, von Nikolai Ryssakow, beschädigte die kaiserliche Kutsche. Als Alexander ausstieg, um nach den Verwundeten zu sehen, warf ihm Ignacy Hryniewiecki die zweite Bombe vor die Füße, die ihn selbst und den Zaren tödlich verwundete. Sechs Verschwörer, darunter die Organisatorin Sofja Perowskaja, wurden am 15. April 1881 hingerichtet. Die revolutionäre Gruppe Narodnaja Wolja („Volkswille“) hatte das Attentat geplant und hoffte, eine Revolution auszulösen.",
+  "relations": {
+    "Tj0hR0tVbGNqKg": "Nachfolger, den das Attentat an die Macht brachte und dessen reaktionäre Politik es prägte",
+    "bE1YLUB7VThYSw": "seine große Reform, die die Revolutionäre nicht zufriedenstellte",
+    "bn1dbUE-VjxvIQ": "Zar, den die zweite Bombe tötete, nachdem er die beschädigte Kutsche verlassen hatte",
+    "czo3L2NtPH1jcQ": "gleichzeitige Epoche",
+    "dmlRTnRxPFVYXg": "konservativer Berater, dessen Einfluss nach dem Attentat wuchs, das eine Wende zur Reaktion markierte",
+    "eD5EXV95PWZeVw": "kurz zurückliegender Konflikt, in dem er Russland geführt hatte"
+  }
 }

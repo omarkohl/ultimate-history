@@ -1,4 +1,17 @@
 {
   "guid": "o,m.e5XR1q",
-  "name": "Münchner Abkommen"
+  "name": "Münchner Abkommen",
+  "summary": "Abkommen Deutschlands, Italiens, Großbritanniens und Frankreichs, das das tschechoslowakische Sudetenland Deutschland gab",
+  "picture_alt": "Fotografie von Chamberlain, Daladier, Hitler, Mussolini und Ciano nebeneinander",
+  "notes": "Die Tschechoslowakei durfte an den Verhandlungen nicht teilnehmen. Im März 1939 besetzte Deutschland den Rest der tschechischen Gebiete, was zeigte, dass das Abkommen gescheitert war.",
+  "relations": {
+    "QklhUS8uay48MA": "Krieg, den es nur um elf Monate hinauszögerte",
+    "R1deN1VWTCtLRg": "Premierminister, der dreimal nach Deutschland flog, um einen Krieg zu verhindern",
+    "RShgSmdBWTgqRQ": "Annexion Österreichs, auf die es ein halbes Jahr später als nächster Schritt der deutschen Expansion folgte",
+    "S2l0UGNLJE5RQw": "Konferenz, nach der der Staat Tschechoslowakei seine Grenzen erhielt",
+    "Tj54c1kxPSF3QA": "Diktator, der die deutschen Vorschläge als seinen eigenen Kompromiss vorlegte",
+    "ZFkyKmxAaTNLTA": "Diktator, der mit Krieg drohte und das Sudetenland erhielt",
+    "a25fbE4ubV1-Sg": "bekanntester Kritiker des Abkommens in Großbritannien",
+    "bTZbYElsbjN4Pg": "späterer Pakt; das ohne die Sowjetunion geschlossene Münchner Abkommen hatte Stalins Misstrauen gegen den Westen verstärkt"
+  }
 }

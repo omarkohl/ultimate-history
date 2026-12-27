@@ -1,4 +1,13 @@
 {
   "guid": "H&7T^W!#JY",
-  "name": "Trajano"
+  "name": "Trajano",
+  "known_for": "emperador romano bajo el que el Imperio alcanzó su mayor extensión",
+  "picture_alt": "Busto de mármol de Trajano con una corona y un manto sobre un hombro",
+  "notes": "Fue el primer emperador procedente de una provincia, nacido en Itálica, cerca de Sevilla. Su columna en Roma muestra las guerras contra los dacios en la actual Rumanía. A los emperadores posteriores se les saludaba con el deseo de que fueran «mejores que Trajano». El día de su muerte, 8 o 9 de agosto, no es seguro.",
+  "relations": {
+    "MSQwOTJyKThBMg": "período en el que el Imperio, bajo su mando, alcanzó su mayor tamaño",
+    "S0BHWCV1KDhWTQ": "desastre descrito por Plinio el Joven, que después le escribió cartas como gobernador de Bitinia",
+    "Si8_ekBrX1JtVw": "sucesor y pariente que renunció a sus conquistas en Mesopotamia",
+    "c0VSWGFPZDt-cg": "primer emperador, que había aconsejado no expandirse más"
+  }
 }

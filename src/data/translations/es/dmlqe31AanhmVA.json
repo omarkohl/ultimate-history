@@ -1,4 +1,14 @@
 {
   "guid": "l}F7wOP}8@",
-  "name": "Campaña de Vicksburg"
+  "name": "Campaña de Vicksburg",
+  "summary": "campaña de la Unión que culminó en el sitio y la toma de Vicksburg y le dio el control del río Misisipi; las fuerzas de Grant ganaron cinco batallas en tres semanas y después sitiaron la ciudad durante 40 días, hasta la rendición confederada el 4 de julio de 1863",
+  "picture_alt": "Grabado de barcos de vapor de la Unión que pasan de noche ante los cañones confederados de Vicksburg",
+  "notes": "La campaña empezó en 1862. Grant cruzó el Misisipi en Bruinsburg y ganó las batallas de Port Gibson, Raymond y Jackson (tomada el 14 de mayo de 1863). El sitio empezó el 25 de mayo de 1863 tras los asaltos fallidos del 19 y el 22 de mayo. El general confederado John C. Pemberton se rindió el 4 de julio de 1863, lo que dio a la Unión el control del río Misisipi. El historiador James McPherson la llamó «la campaña más brillante e innovadora de la guerra civil».",
+  "relations": {
+    "SGo-K0JsWGQyeQ": "mandó el Ejército del Tennessee de la Unión en la que se llamó «la campaña más brillante e innovadora de la guerra civil»",
+    "bFBRLTNtbDQkNw": "ocurrió en el mismo período",
+    "cTFgJWwjfEdIIw": "campaña posterior de Grant que puso fin a la guerra",
+    "dUQpM1ooXWc0": "guerra en la que la campaña fue un punto de inflexión decisivo",
+    "eSVNNlIqYnVvYw": "general a las órdenes de Grant cuyo cuerpo tuvo un papel crucial en la campaña"
+  }
 }
