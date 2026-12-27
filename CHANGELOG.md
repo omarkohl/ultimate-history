@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Links are readable in night mode, also on Android
 - Some relations described the wrong person, and Commodus was the only son of Faustina who survived to adulthood
+- Five, not six, conspirators were executed for the assassination of Alexander II
 
 ### Removed
 - The font file `_GentiumPlus-Regular.ttf` (0.9 MB): no card used it

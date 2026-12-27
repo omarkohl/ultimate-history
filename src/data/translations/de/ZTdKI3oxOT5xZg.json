@@ -15,5 +15,10 @@
     "dkB0WzNfdn5BRg": "Dramatiker, der den Mord an ihm zu einer Tragödie verarbeitete",
     "dkpObjgjZEZZYA": "Krieg, den er begann, weil er sein Heer nicht abgeben und als Privatmann zurückkehren wollte",
     "enAhWWYkb2xRaQ": "Feldherr, der seine Feldzüge studierte und auf St. Helena einen Kommentar dazu verfasste"
+  },
+  "checked": {
+    "relations": {
+      "dkB0WzNfdn5BRg": "20c0732c"
+    }
   }
 }

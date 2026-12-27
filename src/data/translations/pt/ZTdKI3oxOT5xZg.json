@@ -15,5 +15,10 @@
     "dkB0WzNfdn5BRg": "dramaturgo que fez do seu assassinato uma tragédia",
     "dkpObjgjZEZZYA": "guerra que iniciou porque não queria entregar o exército e regressar como simples cidadão",
     "enAhWWYkb2xRaQ": "general que estudou as suas campanhas e escreveu um comentário sobre elas em Santa Helena"
+  },
+  "checked": {
+    "relations": {
+      "dkB0WzNfdn5BRg": "20c0732c"
+    }
   }
 }
