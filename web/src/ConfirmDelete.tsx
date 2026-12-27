@@ -1,22 +1,17 @@
 import { Errors } from "./Errors";
 import { useDialogFocus } from "./hooks";
 import { cycleIndex } from "./lib/focus";
+import { messages } from "./lib/messages";
 
 interface Props {
-  title: string;
-  incoming: number;
+  text: string;
   errors: string[];
   onConfirm: () => void;
   onClose: () => void;
 }
 
-export function ConfirmDelete({
-  title,
-  incoming,
-  errors,
-  onConfirm,
-  onClose,
-}: Props) {
+export function ConfirmDelete({ text, errors, onConfirm, onClose }: Props) {
+  const m = messages();
   const dialog = useDialogFocus();
   return (
     <div className="overlay" onClick={onClose}>
@@ -26,7 +21,7 @@ export function ConfirmDelete({
         tabIndex={-1}
         role="alertdialog"
         aria-modal="true"
-        aria-label="Confirm delete"
+        aria-label={m.confirmDelete.title}
         aria-describedby="confirm-delete-text"
         onClick={(e) => {
           e.stopPropagation();
@@ -45,17 +40,13 @@ export function ConfirmDelete({
           }
         }}
       >
-        <p id="confirm-delete-text">
-          Delete &ldquo;{title}&rdquo;?
-          {incoming > 0 &&
-            ` ${String(incoming)} relation(s) from other notes to it are deleted too.`}
-        </p>
+        <p id="confirm-delete-text">{text}</p>
         <Errors messages={errors} />
         <button type="button" onClick={onConfirm}>
-          Delete
+          {m.delete}
         </button>{" "}
         <button type="button" onClick={onClose}>
-          Cancel
+          {m.cancel}
         </button>
       </div>
     </div>

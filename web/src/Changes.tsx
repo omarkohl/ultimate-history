@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { DraftChange } from "./lib/api";
 import { byNote, changeLabel, difference } from "./lib/draft";
 import { noteHash } from "./lib/route";
+import { messages } from "./lib/messages";
 
 interface Props {
   changes: DraftChange[];
@@ -50,10 +51,12 @@ function Texts({ change }: { change: DraftChange }) {
         {text.new !== "" && <ins>{text.new}</ins>}
         {text.end}
       </p>
-      {change.image !== null && <img src={change.image} alt="New picture" />}
+      {change.image !== null && (
+        <img src={change.image} alt={messages().changes.newPicture} />
+      )}
       {change.conflict !== null && (
         <p className="change-text conflict">
-          <strong>Published in the meantime:</strong> {change.conflict}
+          <strong>{messages().changes.meantime}</strong> {change.conflict}
         </p>
       )}
     </>

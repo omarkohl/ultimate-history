@@ -1,0 +1,13 @@
+{
+  "guid": "riWpQ{:A!4",
+  "name": "Widerruf des Edikts von Nantes",
+  "summary": "Ludwig XIV. beendete die gesetzliche Duldung der Protestanten in Frankreich, sodass viele Hugenotten ins Ausland flohen",
+  "picture_alt": "Das handgeschriebene Edikt von Fontainebleau mit seinem Siegel",
+  "notes": "Erlassen als Edikt von Fontainebleau am 18. Oktober 1685. Es hob das Edikt von Nantes auf, das Heinrich IV. 1598 erlassen hatte.",
+  "relations": {
+    "R01jLkZGJT13Iw": "früherer Erlass, der aufgehoben wurde",
+    "RSNnLWNXXzVgVA": "vom König beschlossen, der die religiöse Einheit Frankreichs anstrebte",
+    "SVVUTW9iST5ESQ": "Revolution drei Jahre später gegen Jakob II., dessen Forderung nach Toleranz für Katholiken nach dem Widerruf zur Unzeit kam",
+    "ZF9aYSgvYlNkYA": "beendete die Duldung, die dieser König 87 Jahre zuvor gewährt hatte"
+  }
+}

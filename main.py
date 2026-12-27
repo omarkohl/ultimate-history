@@ -4,9 +4,15 @@ import subprocess
 import sys
 from pathlib import Path
 
-from uh.app import create_store, openapi_json, serve_hosted
+from uh.app import create_store, new_anki_guid, openapi_json, serve_hosted
 from uh.app import serve as serve_app
-from uh.cli import anki_edits_command, sync_command, validate_command
+from uh.cli import (
+    anki_edits_command,
+    release_files_command,
+    sync_command,
+    translations_command,
+    validate_command,
+)
 
 COMMANDS = {
     "commit-messages": "uv run python -m tools.commit_messages",
@@ -17,7 +23,7 @@ COMMANDS = {
     "test": "uv run pytest -n auto",
     "validate": "uv run main.py validate",
     "web": "uv run python -m tools.check_web web",
-    "site": "uv run python -m tools.check_web site",
+    "site": "uv run main.py sync && uv run python -m tools.check_web site",
     "test-e2e": "uv run python -m tools.e2e",
     "check-apkg": "uv run python -m tools.check_apkg",
     "test-image": "uv run python -m tools.check_image",
@@ -50,7 +56,14 @@ def anki_edits() -> None:
 
 def validate() -> None:
     """Validate the data files; `--auto-fix` applies unambiguous fixes."""
-    sys.exit(validate_command(sys.argv[2:], Path(__file__).resolve().parent))
+    repo = Path(__file__).resolve().parent
+    sys.exit(validate_command(sys.argv[2:], repo, new_anki_guid))
+
+
+def translations() -> None:
+    """Report missing and old translations; never fails."""
+    repo = Path(__file__).resolve().parent
+    sys.exit(translations_command(sys.argv[2:], repo, create_store))
 
 
 def serve() -> None:
@@ -97,17 +110,26 @@ def sync() -> None:
     sys.exit(sync_command(create_store(Path(__file__).resolve().parent)))
 
 
+def release_files() -> None:
+    """Write the CrowdAnki files of a release to build/, one ZIP per language."""
+    store = create_store(Path(__file__).resolve().parent)
+    sys.exit(release_files_command(store))
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         print("Usage: python main.py <command>")
         print("\nAvailable commands:")
         print("  sync                Write the Anki deck to build/ and validate")
         print("  source-to-anki      The same as sync")
+        print("  release-files       sync, and one CrowdAnki ZIP per language")
         print("  anki-edits          List the edits made in Anki, from build/")
         print("                      Use [<deck.json>] [--base <deck.json>]")
         print("                      Use --apply all|1,3 to write them")
         print("  validate            Validate the data files")
         print("                      Use --auto-fix to automatically apply fixes")
+        print("  translations        Report missing and old translations")
+        print("                      Use --list to name the missing ones too")
         print("  commit-messages     Check commit messages")
         print("                      Use [<git range>], default: not on origin/main")
         print("  format, format-check, lint, typecheck, test, web, site, test-e2e")
@@ -121,6 +143,7 @@ def main() -> None:
         print("  check               Run all checks, stop at the first failure")
         print("  fix                 Format and fix lint errors")
         print("  check-apkg          Test a release file: <new .apkg> <old .apkg>...")
+        print("                      Use --language de [--beside <other .apkg>]")
         print("  test-image          Build the Docker image and test it")
         print("  bump-version        Bump version in description.html")
         print("                      Use [major|minor|patch] [--dev]")
@@ -130,8 +153,10 @@ def main() -> None:
     commands = {
         "sync": sync,
         "source-to-anki": sync,
+        "release-files": release_files,
         "anki-edits": anki_edits,
         "validate": validate,
+        "translations": translations,
         "serve": serve,
         "serve-hosted": hosted,
         "gen-api": gen_api,

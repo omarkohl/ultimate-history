@@ -1,7 +1,7 @@
 import { CommentButton } from "./CommentButton";
 import { Html } from "./Html";
 import type { Note, Relation } from "./lib/api";
-import { editFields, fieldLabel, fieldValue } from "./lib/editor";
+import { editFields, fieldLabel, fieldValue, shownValue } from "./lib/editor";
 import {
   isAbout,
   relationGroups,
@@ -13,18 +13,28 @@ import { RelationList, RelationsTitle } from "./RelationList";
 import { Way } from "./Way";
 import { noteHash } from "./lib/route";
 import { plainText, titleOf, withoutCloze } from "./lib/text";
+import type { TagNames } from "./lib/tags";
+import { messages } from "./lib/messages";
 
 interface Props {
   note: Note | null;
   relations: Relation[];
+  tagNames: TagNames;
   byGuid: Map<string, Note>;
   onFeedback: ((part: string | null) => void) | null;
 }
 
 /** The note for visitors: only what is filled in, and nothing to click by mistake. */
-export function NoteView({ note, relations, byGuid, onFeedback }: Props) {
+export function NoteView({
+  note,
+  relations,
+  tagNames,
+  byGuid,
+  onFeedback,
+}: Props) {
+  const m = messages();
   if (note === null) {
-    return <p>Select a note.</p>;
+    return <p>{m.selectNote}</p>;
   }
   const groups = relationGroups(relations, byGuid, note.guid);
   const way = (r: Relation | undefined) => {
@@ -62,7 +72,7 @@ export function NoteView({ note, relations, byGuid, onFeedback }: Props) {
     <article>
       <h2>{titleOf(note)}</h2>
       {note.picture && (
-        <section className="picture" aria-label="Picture">
+        <section className="picture" aria-label={m.picture}>
           <img
             src={`/media/${encodeURIComponent(note.picture)}?v=${note.version}`}
             alt={note.picture_alt}
@@ -86,21 +96,29 @@ export function NoteView({ note, relations, byGuid, onFeedback }: Props) {
                 )}
               </dt>
               <dd>
-                <Html html={withoutCloze(fieldValue(note, field))} />
+                <Html
+                  html={withoutCloze(
+                    shownValue(field, fieldValue(note, field)),
+                  )}
+                />
               </dd>
             </div>
           ))}
       </dl>
-      <div className="tag-editor" role="group" aria-label="Tags">
+      <div className="tag-editor" role="group" aria-label={m.tags}>
         <ul>
           {note.tags.map((t) => (
             <li key={t}>
-              {t.split("::").slice(1).join(" ").replaceAll("_", " ")}
+              {(tagNames.get(t) ?? t)
+                .split("::")
+                .slice(1)
+                .join(" ")
+                .replaceAll("_", " ")}
             </li>
           ))}
         </ul>
       </div>
-      <section aria-label="Relations" className="relations">
+      <section aria-label={m.relations} className="relations">
         <RelationsTitle />
         {groups.outgoing.map((g) => (
           <RelationList key={g.type} group={g}>
@@ -108,7 +126,7 @@ export function NoteView({ note, relations, byGuid, onFeedback }: Props) {
               <li key={r.target_guid}>
                 <span
                   className="lead star"
-                  title={r.important ? "Important: on the Anki card" : ""}
+                  title={r.important ? m.important : ""}
                 >
                   {r.important && "★"}
                 </span>
@@ -124,7 +142,7 @@ export function NoteView({ note, relations, byGuid, onFeedback }: Props) {
           </RelationList>
         ))}
         {cards.map(incoming)}
-        {others.length > 0 && <h3>One-way from other notes</h3>}
+        {others.length > 0 && <h3>{m.oneWayHeading}</h3>}
         {others.map(incoming)}
       </section>
       <div className="note-actions">
@@ -135,10 +153,10 @@ export function NoteView({ note, relations, byGuid, onFeedback }: Props) {
               onFeedback(null);
             }}
           >
-            Report a mistake
+            {m.reportMistake}
           </button>
         )}
-        <PreviewButton note={note} />
+        <PreviewButton note={note} title={titleOf(note)} />
       </div>
     </article>
   );

@@ -28,6 +28,7 @@ function note(guid: string, over: Partial<Note> = {}): Note {
     notes: "",
     source_license: "",
     tags: [],
+    translations: {},
     version: "v1",
     ...over,
   };
@@ -53,6 +54,7 @@ function relation(source: string, target: string): Relation {
     description: "d",
     important: false,
     one_way: false,
+    translations: {},
   };
 }
 

@@ -2,7 +2,8 @@ import { useId, useMemo, useState } from "react";
 import { Hint } from "./Hint";
 import { TOUCH, useMedia } from "./hooks";
 import { moved, optionId, Options } from "./Options";
-import { categoryOf, findTags, type TagGroup } from "./lib/tags";
+import { findTags, type TagGroup } from "./lib/tags";
+import { messages } from "./lib/messages";
 
 interface Props {
   groups: TagGroup[];
@@ -11,6 +12,7 @@ interface Props {
 }
 
 export function TagChooser({ groups, chosen, onToggle }: Props) {
+  const m = messages().filter;
   const list = useId();
   const touch = useMedia(TOUCH);
   const [query, setQuery] = useState("");
@@ -20,7 +22,6 @@ export function TagChooser({ groups, chosen, onToggle }: Props) {
       findTags(groups, query).map((t) => ({
         ...t,
         id: t.tag,
-        group: categoryOf(t.tag),
       })),
     [groups, query],
   );
@@ -37,13 +38,13 @@ export function TagChooser({ groups, chosen, onToggle }: Props) {
         <input
           autoFocus={!touch}
           role="combobox"
-          aria-label="Search tags"
+          aria-label={m.searchTags}
           aria-expanded="true"
           aria-controls={list}
           aria-activedescendant={
             current >= 0 ? optionId(list, current) : undefined
           }
-          placeholder="Search tags"
+          placeholder={m.searchTags}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -60,15 +61,15 @@ export function TagChooser({ groups, chosen, onToggle }: Props) {
             }
           }}
         />
-        <Hint label="About the choice of tags">
-          <p>Two tags of one group: notes with any of them.</p>
-          <p>Tags of different groups: notes with both.</p>
+        <Hint label={m.tagsHint}>
+          <p>{m.tagsHint1}</p>
+          <p>{m.tagsHint2}</p>
         </Hint>
       </div>
-      {options.length === 0 && <p className="popup-hint">No tag matches.</p>}
+      {options.length === 0 && <p className="popup-hint">{m.noTag}</p>}
       <Options
         id={list}
-        label="Tags"
+        label={messages().tags}
         options={options}
         chosen={chosen}
         active={current}

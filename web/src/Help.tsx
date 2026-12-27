@@ -1,5 +1,6 @@
 import { useDialogFocus } from "./hooks";
 import { helpRows, type Action } from "./lib/keymap";
+import { messages } from "./lib/messages";
 
 interface Props {
   allowed: (action: Action) => boolean;
@@ -16,7 +17,7 @@ export function Help({ allowed, onClose }: Props) {
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-label="Keyboard shortcuts"
+        aria-label={messages().keys.title}
       >
         <table>
           <tbody>

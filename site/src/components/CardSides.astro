@@ -1,4 +1,5 @@
 ---
+import { languageOf } from "../lib/language";
 import Shot from "./Shot.astro";
 
 interface Props {
@@ -10,15 +11,20 @@ interface Props {
 }
 
 const { name, question, answer } = Astro.props;
+const [questionTitle, answerTitle] = {
+  en: ["Question", "Answer"],
+  de: ["Frage", "Antwort"],
+  es: ["Pregunta", "Respuesta"],
+}[languageOf(Astro.currentLocale)];
 ---
 
 <div class="sides not-content">
   <figure>
-    <figcaption>Question</figcaption>
+    <figcaption>{questionTitle}</figcaption>
     <Shot name={`cards/${name}-question`} alt={question} width={340} />
   </figure>
   <figure>
-    <figcaption>Answer</figcaption>
+    <figcaption>{answerTitle}</figcaption>
     <Shot name={`cards/${name}-answer`} alt={answer} width={340} />
   </figure>
 </div>

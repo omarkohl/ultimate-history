@@ -25,6 +25,7 @@ function note(id: string, name: string, type: Note["type"] = "person"): Note {
     notes: "",
     source_license: "",
     tags: [],
+    translations: {},
     version: "v",
   };
 }

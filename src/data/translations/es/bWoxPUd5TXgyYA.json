@@ -1,0 +1,13 @@
+{
+  "guid": "N$GlEALE18",
+  "name": "Batalla del bosque de Teutoburgo",
+  "summary": "emboscada en la que tribus germánicas dirigidas por Arminio destruyeron tres legiones romanas",
+  "picture_alt": "Lápida del centurión Marco Celio, que cayó en la batalla",
+  "notes": "Ocurrió en septiembre del año 9. El comandante romano, Varo, se quitó la vida. Los romanos nunca volvieron a usar los números de las tres legiones perdidas (XVII, XVIII y XIX). El lugar estaba probablemente cerca de Kalkriese, en Baja Sajonia. Arminio había servido como oficial en el ejército romano.",
+  "relations": {
+    "RnxOR2hHfSRTcw": "conquista anterior que había hecho del Rin la frontera entre romanos y tribus germánicas",
+    "ZFVacDlMTyRhaA": "general que aseguró la frontera del Rin tras la derrota y que como emperador renunció a conquistar Germania",
+    "c0VSWGFPZDt-cg": "emperador que, según Suetonio, gritó: «¡Quintilio Varo, devuélveme mis legiones!»",
+    "fXE8Z1dTKSZebw": "guerras posteriores con pueblos germánicos, en el Danubio"
+  }
+}

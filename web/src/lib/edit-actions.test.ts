@@ -22,6 +22,7 @@ function server() {
     notes: "",
     source_license: "",
     tags: ["r"],
+    translations: {},
     version: "v0",
   };
   let revision = 0;
@@ -158,5 +159,27 @@ describe("saveField", () => {
 
     expect(outcome).toBeNull();
     expect(s.seen).toHaveLength(0);
+  });
+});
+
+describe("translations", () => {
+  it("saves one text of the language and marks one as still correct", async () => {
+    const s = server();
+    const store = createSnapshotStore(s.client);
+    await store.getState().load();
+    const actions = createEditActions(store);
+
+    await actions.saveField("a", "translations.de.name", " Adele ", "v0");
+    await actions.keepTranslation("a", "de", "name");
+    const same = await actions.saveField("a", "translations.de.name", "", "v0");
+
+    expect(same).toBeNull();
+    expect(s.seen.map((c) => c.ops[0])).toMatchObject([
+      { fields: {}, translations: { de: { name: "Adele" } }, version: "v0" },
+      { fields: {}, checked: { de: { name: true } }, version: "v1" },
+    ]);
+    expect((await actions.keepTranslation("gone", "de", "name")).ok).toBe(
+      false,
+    );
   });
 });

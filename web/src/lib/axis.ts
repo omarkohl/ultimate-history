@@ -1,20 +1,6 @@
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-const DATE = new RegExp(
-  `^(?:c\\. )?(?:(?:(\\d{1,2}) )?(${MONTHS.join("|")}) )?([1-9]\\d{0,2}(?:,\\d{3})+|[1-9]\\d*)( BCE)?$`,
-);
+import { DATE, MONTHS } from "./dates";
+import { languageStore, type Language } from "./language";
+
 const EDGE_PX = 24;
 /** Browsers cannot scroll an element of any width; CSS lengths lose precision. */
 const MAX_PX = 2_000_000;
@@ -49,7 +35,7 @@ export function yearOf(raw: string): number | null {
   if (!m) {
     return null;
   }
-  const [, day = "1", month = "January", digits = "", bce] = m;
+  const [, , day = "1", month = "January", digits = "", bce] = m;
   const year = Number(digits.replaceAll(",", ""));
   const part = MONTHS.indexOf(month) / 12 + (Number(day) - 1) / 372;
   return (bce ? -year : year) + part;
@@ -151,17 +137,48 @@ export function formatPeriod({ from, to }: Period): string {
   return first === last ? first : `${first}–${last}`;
 }
 
+interface YearStyle {
+  bce: string;
+  thousands: string;
+  /** From one million years on. */
+  scaled: (years: number) => string;
+}
+
+const comma = (n: number) => String(n).replace(".", ",");
+
+const YEARS: Record<Language, YearStyle> = {
+  en: {
+    bce: "BCE",
+    thousands: ",",
+    scaled: (n) => (n >= 1e9 ? `${String(n / 1e9)}B` : `${String(n / 1e6)}M`),
+  },
+  de: {
+    bce: "v. Chr.",
+    thousands: ".",
+    scaled: (n) =>
+      n >= 1e9 ? `${comma(n / 1e9)} Mrd.` : `${comma(n / 1e6)} Mio.`,
+  },
+  es: {
+    bce: "a. C.",
+    thousands: "\u00a0",
+    scaled: (n) => `${comma(n / 1e6)} M`,
+  },
+};
+
 export function formatYear(place: number): string {
   const year = Math.floor(place);
   if (year >= 0) {
     return String(Math.max(year, 1));
   }
+  const { bce, thousands, scaled } = YEARS[languageStore.getState().ui];
   const n = -year;
-  return n >= 1_000_000
-    ? n >= 1e9
-      ? `${String(n / 1e9)}B BCE`
-      : `${String(n / 1e6)}M BCE`
-    : `${n >= 10_000 ? n.toLocaleString("en-US") : String(n)} BCE`;
+  const number =
+    n >= 1_000_000
+      ? scaled(n)
+      : n >= 10_000
+        ? n.toLocaleString("en-US").replaceAll(",", thousands)
+        : String(n);
+  return `${number} ${bce}`;
 }
 
 function tickStep(scale: number, first = 0): number {

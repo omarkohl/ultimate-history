@@ -1,0 +1,15 @@
+{
+  "guid": "dxS:/l,g~u",
+  "name": "Desembarco de Normandía",
+  "summary": "desembarco aliado en el norte de Francia, llamado Día D, que abrió el frente occidental contra Alemania",
+  "picture_alt": "Fotografía desde una lancha de desembarco de soldados que vadean hacia la playa de Omaha",
+  "notes": "La mayor invasión por mar de la historia. Tropas estadounidenses, británicas y canadienses desembarcaron en cinco playas con los nombres en clave Utah, Omaha, Gold, Juno y Sword. El desembarco en sí fue la Operación Neptuno, parte de la Operación Overlord.",
+  "relations": {
+    "Q098LzBpLihQeg": "derrota cuatro años anterior, cuyo resultado empezó a revertir el desembarco",
+    "QklhUS8uay48MA": "guerra en la que abrió el segundo frente en Europa",
+    "SmN2USVbLDF5Ng": "comandante supremo que dio la orden de desembarcar pese a lo incierto del tiempo",
+    "UExfSj4kVWBfdQ": "líder de la Francia Libre, que solo fue informado poco antes del desembarco",
+    "UUVGald9P2Y0PA": "aliado que exigía un segundo frente en el oeste desde 1941",
+    "a25fbE4ubV1-Sg": "primer ministro que temía grandes pérdidas, pero apoyó el plan"
+  }
+}

@@ -1,0 +1,49 @@
+---
+title: Aprende con Ultimate History
+description: Cómo instalar, actualizar y estudiar el mazo Ultimate History en español para Anki.
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+import CardSides from "../../../../components/CardSides.astro";
+
+Ultimate History es un mazo gratuito para [Anki](https://apps.ankiweb.net/), un programa de tarjetas que te muestra cada una otra vez justo antes de que la olvides. El mazo ve la historia como una red: las tarjetas preguntan por personas, acontecimientos y épocas, y también por las relaciones entre ellos.
+
+<CardGrid>
+  <LinkCard
+    title="Instalar el mazo"
+    description="Para quien empieza de cero."
+    href="/es/docs/install/"
+  />
+  <LinkCard
+    title="Actualizar el mazo"
+    description="Consigue la última versión y conserva tu progreso."
+    href="/es/docs/update/"
+  />
+  <LinkCard
+    title="Consejos de estudio"
+    description="Ajustes que ayudan y cómo calificar tus respuestas."
+    href="/es/docs/study/"
+  />
+  <LinkCard
+    title="Elegir un tema"
+    description="Aprende primero una región o un siglo."
+    href="/es/docs/topics/"
+  />
+  <LinkCard
+    title="Proponer un cambio"
+    description="Corrige una tarjeta o añade una persona o un acontecimiento."
+    href="/es/docs/contribute/"
+  />
+</CardGrid>
+
+## Cómo es una tarjeta
+
+Esta tarjeta pide un acontecimiento relacionado con Beethoven. La respuesta da varios, cada uno con el motivo. Solo tienes que nombrar uno.
+
+<CardSides
+  name="person-name-to-related-event"
+  question="Tarjeta con el nombre y el retrato de Ludwig van Beethoven. Pide un acontecimiento relacionado."
+  answer="La respuesta: una lista de acontecimientos relacionados, por ejemplo la Revolución francesa, cada uno con un motivo"
+/>
+
+Mira [todos los tipos de tarjeta](/es/docs/cards/), o lee cada nota sin Anki en la [app web](https://app.ultimatehistory.org/?lang=es).

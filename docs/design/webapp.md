@@ -72,7 +72,7 @@ jj commit … && jj git push
   `validate --auto-fix`).
 - **Canonical output:** a write rewrites each touched file in canonical form. If a file was
   not canonical before (edit by hand), the diff also shows that normalization.
-- **Sync** (UI action, `POST /api/sync`, `main.py sync`): canonicalize all files (load + write), write `build/Ultimate_History/` for CrowdAnki, then validate. Shows the
+- **Sync** (UI action, `POST /api/sync`, `main.py sync`): canonicalize all files (load + write), write `build/Ultimate_History/` for CrowdAnki and one folder for each other language, then validate. Shows the
   validation result.
 - **Edits made in Anki** (`main.py anki-edits`): the difference between a CrowdAnki export and its release, as
   changeset operations. A person chooses the ones to write. The server reloads by itself.
@@ -110,8 +110,8 @@ Rejected:
 
   | Layer | Modules | May import |
   |---|---|---|
-  | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset`, `cards`, `anki_edits` | domain, stdlib without I/O, `pydantic` |
-  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `crowdanki` (writes the deck), `sync` and `publish` (git), `feedback` and `drafts` (one SQLite file), `mail` (SMTP), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
+  | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset`, `cards`, `anki_edits`, `translations`, `localize` | domain, stdlib without I/O, `pydantic` |
+  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `languages` (names and texts of the other decks), `crowdanki` (writes the deck), `sync`, `history` and `publish` (git), `feedback` and `drafts` (one SQLite file), `mail` (SMTP), `digest` (one mail for many messages), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
   | composition root | `app` | everything |
 
   The domain does no I/O and reads no clock, randomness or environment. The codec
@@ -134,6 +134,16 @@ Rejected:
 
 - Backend: Python 3.13, FastAPI, Pydantic, uvicorn, stdlib `sqlite3` (no ORM).
   FastAPI gives an OpenAPI schema for free: typed frontend client and agent-readable docs.
+- Texts of the app: one catalog for each language in `web/src/lib/messages/`. `en.ts` sets the keys, so
+  `tsc` fails if another language misses one. Components call `messages()`; a change of the language renders the app
+  again. Errors of the server are translated by their `code`. The first language is that of `?lang=` (the
+  decks link with it), the last choice, or that of the browser.
+- One choice of the language is for the app and the notes. The snapshot has the English texts and all translations;
+  `web/src/lib/content.ts` makes the notes that the lists, the search, the timeline and the graph show. An
+  editor sees and changes only the text in that language; a text without an English one is written in English.
+  To compare languages is another task: the section "Translations" of a note, closed until an editor opens it,
+  has each text next to the same text in another language, first English. `/api/translations/{language}` tells
+  which texts are missing or old, for the marks in this section and for the menu "To do". Filters and data have the English tags only.
 - Frontend (`web/`): React + TypeScript + Vite, npm. `openapi-typescript` for API types,
   zustand for state, fuse.js for fuzzy search, own SVG/HTML for the graph views
   (§7.1). No component library in v1.
@@ -261,6 +271,9 @@ address of the note in the app. `src/data/tags.json` is the tag vocabulary.
   git shows and merges single fields.
 - A relation is in the file of its source. Relations are sorted by target ID, tags by name: two branches
   that each add one seldom touch the same place.
+- Translations ([ADR 006](../adr/006-translations.md)) are in `src/data/translations/<language>/<id>.json`, with
+  the texts of the relations by target ID. Each note has a GUID for each language, also without a translation. The checks are those of the English text; the numbers of the hidden parts
+  of a cloze must be the same. When an English text becomes empty, its translations go too.
 - The name is not in the file name: a rename would move the file, and git would lose parallel edits.
 - An unknown field, a field that is there twice (a merge can do that), a target that does not exist and
   a sixth important relation of a type are load errors.
@@ -287,7 +300,7 @@ GET    /api/snapshot                     all notes, relations, tags, revision (+
 GET    /api/notes?q=&type=&tag=          fuzzy search: id, guid, type, name, dates
 GET    /api/notes/{id}                   all fields, outgoing + incoming relations
 GET    /api/notes/{id}/candidates        related candidates by time overlap + tags
-GET    /api/notes/{id}/cards             its Anki cards as HTML, from src/note_models, + CSS
+GET    /api/notes/{id}/cards?language=   its Anki cards as HTML, from src/note_models, + CSS
 POST   /api/notes                        create (wraps a changeset)
 PATCH  /api/notes/{id}                   update fields, needs "version"
 DELETE /api/notes/{id}                   409 if incoming relations exist, ?force=true
@@ -299,6 +312,7 @@ POST   /api/notes/{id}/picture           multipart image + alt (upload + set_pic
 DELETE /api/notes/{id}/picture
 GET    /api/validate                     full validation report
 GET    /api/tags                         vocabulary + usage counts
+GET    /api/translations/{language}      missing and old translations
 POST   /api/query                        {sql}, read-only, local mode only
 GET    /api/status                       revision, files valid / errors, last sync result
 POST   /api/sync                         canonicalize + write build/ + validate → report
@@ -313,12 +327,12 @@ earlier in the same changeset (`create_note` takes an optional `ref`).
 
 | Op | Fields |
 |---|---|
-| `create_note` | `ref?`, `type`, `fields`, `tags` → returns the new `guid` |
-| `update_note` | `note`, `version`, `fields?` (partial), `tags?` (full list) |
+| `create_note` | `ref?`, `type`, `fields`, `tags`, `translations?`, `checked?` → returns the new `guid` |
+| `update_note` | `note`, `version`, `fields?` (partial), `tags?` (full list), `translations?` (partial, `{"de": {"name": "…"}}`), `checked?` (`{"de": {"name": true}}`: still correct) |
 | `delete_note` | `note`, `version`, `force?` (also deletes incoming relations) |
-| `set_relation` | `source`, `target`, `description`, `important?`, `one_way?`, `reverse_description?` |
+| `set_relation` | `source`, `target`, `description`, `important?`, `one_way?`, `reverse_description?`, `translations?` (`{"de": "…"}`), `checked?` |
 | `delete_relation` | `source`, `target` |
-| `set_picture` | `note`, `upload_id`, `alt?` |
+| `set_picture` | `note`, `upload_id`, `alt?`, `alt_translations?` |
 | `remove_picture` | `note` |
 
 Agent-oriented properties:
@@ -526,6 +540,8 @@ Decision and alternatives: [ADR 003](../adr/003-hosted-version.md). Operation:
 - **`feedback`:** messages of visitors in one SQLite file, until an editor closes them. A message is about the
   site, a note or one part of a note. The contact is optional; the browser keeps it for the next message. No IP
   address or account is stored. It is off without an operator for the privacy notice, and in the local app.
+- **`digest`:** a thread that mails the new feedback together when no more comes. The database knows what is not
+  mailed yet, so a restart loses nothing.
 - **`mail`:** tells the editors by SMTP about new feedback and drafts for review, in a thread of its own. An error is
   only logged: the list in the app is what counts.
 

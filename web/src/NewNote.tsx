@@ -12,14 +12,19 @@ import {
   fieldProblem,
   splitErrors,
 } from "./lib/editor";
-import { isCard, NOTE_TYPES, TYPE_LABELS } from "./lib/filter";
+import { isCard, NOTE_TYPES } from "./lib/filter";
 import { snapshotStore } from "./lib/store";
 import { plainText, titleOf } from "./lib/text";
+import type { TagNames } from "./lib/tags";
+import { messages } from "./lib/messages";
 
 interface Props {
   type: NoteType;
   /** The note that a new question is about. */
   about: Note | null;
+  names: TagNames;
+  /** The notes are shown in another language than English. */
+  translated: boolean;
   onType: (type: NoteType) => void;
   vocabulary: Snapshot["tags"];
   onCreated: (guid: string) => void;
@@ -31,11 +36,14 @@ const REF = "new1";
 export function NewNote({
   type,
   about,
+  names,
+  translated,
   onType,
   vocabulary,
   onCreated,
   onCancel,
 }: Props) {
+  const m = messages();
   const [draft, setDraft] = useState(() => emptyDraft(type, about?.tags));
   const [errors, setErrors] = useState<ApiErrorItem[]>([]);
   const form = useRef<HTMLFormElement>(null);
@@ -87,15 +95,16 @@ export function NewNote({
   return (
     <form
       ref={form}
-      aria-label={`New ${type}`}
+      aria-label={m.newNote[type]}
       onSubmit={(e) => {
         e.preventDefault();
         void create();
       }}
     >
-      <h2>New {type}</h2>
-      {about && <p>About {plainText(titleOf(about))}</p>}
-      <div role="group" aria-label="Type of the new note" className="segmented">
+      <h2>{m.newNote[type]}</h2>
+      {about && <p>{m.aboutNote(plainText(titleOf(about)))}</p>}
+      {translated && <p className="hint">{m.translation.newNote}</p>}
+      <div role="group" aria-label={m.typeOfNew} className="segmented">
         {NOTE_TYPES.filter((t) => about === null || isCard(t)).map((t) => (
           <button
             key={t}
@@ -105,7 +114,7 @@ export function NewNote({
               onType(t);
             }}
           >
-            {TYPE_LABELS[t]}
+            {m.types[t]}
           </button>
         ))}
       </div>
@@ -128,6 +137,7 @@ export function NewNote({
       <TagEditor
         tags={draft.tags}
         vocabulary={vocabulary}
+        names={names}
         errors={byField.tags ?? []}
         onChange={(tags) => {
           clear("tags");
@@ -135,9 +145,9 @@ export function NewNote({
         }}
       />
       <p className="form-actions">
-        <button type="submit">Create</button>
+        <button type="submit">{m.create}</button>
         <button type="button" onClick={onCancel}>
-          Cancel
+          {m.cancel}
         </button>
       </p>
       <Errors messages={general} />

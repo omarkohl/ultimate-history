@@ -1,8 +1,9 @@
 import { memo, useEffect, useRef } from "react";
 import type { Note } from "./lib/api";
-import { NOTE_TYPES, TYPE_LABELS } from "./lib/filter";
+import { NOTE_TYPES } from "./lib/filter";
 import { noteHash } from "./lib/route";
 import { titleOf } from "./lib/text";
+import { messages } from "./lib/messages";
 
 const Row = memo(function Row({
   note,
@@ -39,13 +40,14 @@ interface Props {
 
 export function NoteList({ notes, currentId }: Props) {
   return (
-    <ul className="note-list" aria-label="Notes">
+    <ul className="note-list" aria-label={messages().app.notesLabel}>
       {NOTE_TYPES.map((type) => {
         const group = notes.filter((n) => n.type === type);
         return (
           group.length > 0 && [
             <li key={type} className="list-group">
-              {TYPE_LABELS[type]} <span className="count">{group.length}</span>
+              {messages().types[type]}{" "}
+              <span className="count">{group.length}</span>
             </li>,
             ...group.map((n) => (
               <Row key={n.id} note={n} current={n.id === currentId} />

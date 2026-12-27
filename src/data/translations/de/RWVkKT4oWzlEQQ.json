@@ -1,0 +1,13 @@
+{
+  "guid": "QAgqD3ZNT0",
+  "name": "Vertrag von Lausanne",
+  "summary": "Friedensvertrag, der den Vertrag von Sèvres ersetzte und die Grenzen der modernen Türkei anerkannte",
+  "picture_alt": "Karte der Grenzen der Türkei nach dem Vertrag",
+  "notes": "Der Vertrag von Sèvres (1920) hatte osmanische Gebiete unter den Alliierten aufgeteilt, wurde aber nie ratifiziert. Ein eigenes Abkommen vom Januar 1923 regelte einen erzwungenen Bevölkerungsaustausch zwischen Griechenland und der Türkei.",
+  "relations": {
+    "QCRVYXlMJmR9eA": "Führer, dessen Sieg den neuen Vertrag ermöglichte und der drei Monate später die Republik ausrief",
+    "QnFLYUg4fSlwRg": "Krieg, den der Vertrag zwischen den Alliierten und der Türkei formell beendete",
+    "S2l0UGNLJE5RQw": "Konferenz, deren geplante Aufteilung des Osmanischen Reiches der Vertrag ersetzte",
+    "a1FXJGtXK1R2MA": "durch den türkischen Sieg notwendig gewordener Friedensvertrag"
+  }
+}

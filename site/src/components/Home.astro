@@ -1,0 +1,245 @@
+---
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import "@fontsource/libre-caslon-condensed/latin-600.css";
+import "@fontsource-variable/instrument-sans/wght.css";
+import "../style.css";
+import haydn from "../../../src/media/uh_joseph-haydn.jpg";
+import beethoven from "../../../src/media/uh_ludwig-van-beethoven.jpg";
+import napoleon from "../../../src/media/uh_napoleon-bonaparte.jpg";
+import metternich from "../../../src/media/uh_klemens-von-metternich.jpeg";
+import bismarck from "../../../src/media/uh_otto-von-bismarck.jpg";
+import wilhelm from "../../../src/media/uh_wilhelm-ii.jpg";
+import offensive from "../../../src/media/uh_german-spring-offensive-kaiserschlacht.jpg";
+import Card from "../components/Card.astro";
+import Chart from "../components/Chart.astro";
+import Screen from "../components/Screen.astro";
+import Story, { type Look } from "../components/Story.astro";
+import { de } from "../home/de";
+import { en } from "../home/en";
+import { es } from "../home/es";
+import { screen, sides } from "../home/pictures";
+import { findEntry, parseDeck, storyOf, type Translation } from "../lib/deck";
+import { appIn, LANGUAGES, pathIn, type Language } from "../lib/language";
+import { REPOSITORY } from "../links";
+import { PREVIEW } from "../preview.mjs";
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const text = { en, de, es }[language];
+const read = (path: string): unknown =>
+  JSON.parse(readFileSync(resolve(path), "utf8"));
+const deck = parseDeck(
+  read("../build/Ultimate_History/deck.json") as Parameters<
+    typeof parseDeck
+  >[0],
+);
+const looks: Record<string, Look> = {
+  "Joseph Haydn": { picture: haydn, zoom: 1.3 },
+  "Ludwig van Beethoven": { picture: beethoven, zoom: 1.2 },
+  "Napoleon Bonaparte": { picture: napoleon, focus: "50% 6%", zoom: 2.6 },
+  "Klemens von Metternich": {
+    picture: metternich,
+    focus: "48% 10%",
+    zoom: 1.9,
+  },
+  "Otto von Bismarck": { picture: bismarck },
+  "Wilhelm II": { picture: wilhelm },
+  "German Spring Offensive (Kaiserschlacht)": {
+    picture: offensive,
+    focus: "50% 50%",
+    event: true,
+  },
+};
+const names = Object.keys(looks);
+const translationOf = (id: string) =>
+  read(`../src/data/translations/${language}/${id}.json`) as Translation;
+const story = storyOf(
+  deck,
+  names,
+  language === "en" ? undefined : translationOf,
+);
+const steps = Object.values(looks).map((look, i) => ({
+  ...look,
+  ...story[i]!,
+}));
+const credits = names.map((name, i) => ({
+  name: story[i]?.name,
+  html: findEntry(deck, name).source.split("Image: ").at(-1) ?? "",
+}));
+const numbers = {
+  persons: deck.persons.length,
+  events: deck.events.length,
+  periods: deck.periods.length,
+  links: (Math.floor(deck.links / 100) * 100).toLocaleString(language, {
+    useGrouping: true,
+  }),
+};
+const description = text.description(numbers);
+const app = appIn(language);
+const address = (l: Language) => new URL(pathIn(l, "/"), Astro.site);
+const languages = Object.entries(LANGUAGES) as [Language, string][];
+const cards = [
+  { file: "person-picture-to-name", ...text.cards.person },
+  { file: "person-related-event", ...text.cards.related },
+  { file: "qa", ...text.cards.question },
+];
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{text.title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={address(language)} />
+    {languages.map(([l]) => (
+      <link rel="alternate" hreflang={l} href={address(l)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={address("en")} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ultimate History" />
+    <meta property="og:locale" content={language} />
+    <meta property="og:title" content={text.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={address(language)} />
+    {Object.entries(PREVIEW).map(([property, content]) => (
+      <meta property={property} content={content} />
+    ))}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#152c66" />
+  </head>
+  <body>
+    <div class="hero">
+      <header>
+        <a class="brand" href={pathIn(language, "/")}>
+          <img src="/favicon.svg" alt="" width="32" height="32" />
+          Ultimate History
+        </a>
+        <nav aria-label={text.nav.main}>
+          <a href={pathIn(language, "/docs/")}>{text.nav.guide}</a>
+          <a href={app}>{text.nav.app}</a>
+          <a href={REPOSITORY}>GitHub</a>
+        </nav>
+        <nav class="languages" aria-label={text.nav.language}>
+          {languages.map(([l, name]) => (
+            <a
+              href={pathIn(l, "/")}
+              hreflang={l}
+              lang={l}
+              aria-current={l === language ? "page" : undefined}
+            >
+              {name}
+            </a>
+          ))}
+        </nav>
+      </header>
+      <div class="intro">
+        <h1>{text.heading}</h1>
+        <p>{text.intro(numbers)}</p>
+        <p class="actions">
+          <a class="button" href={text.deck}>
+            {text.getDeck}
+          </a>
+          <a class="button quiet" href={app}>
+            {text.explore}
+          </a>
+        </p>
+      </div>
+      <Chart deck={deck} bright={names} labels={text.chart} />
+    </div>
+
+    <main>
+      <section class="split" aria-labelledby="story">
+        <div class="lead">
+          <h2 id="story">{text.story.heading}</h2>
+          <p>{text.story.first}</p>
+          <p>{text.story.second}</p>
+        </div>
+        <Story language={language} steps={steps} />
+      </section>
+
+      <section aria-labelledby="cards">
+        <h2 id="cards">{text.cards.heading}</h2>
+        <p class="wide">{text.cards.text}</p>
+        <div class="cards">
+          {cards.map((c) => (
+            <Card
+              title={c.title}
+              {...sides(language, c.file)}
+              questionAlt={c.question}
+              answerAlt={c.answer}
+              showQuestion={text.cards.showQuestion}
+              showAnswer={text.cards.showAnswer}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="app">
+        <div class="app-text">
+          <h2 id="app">{text.app.heading}</h2>
+          <p class="wide">{text.app.text}</p>
+          <p>
+            <a class="button" href={app}>
+              {text.app.open}
+            </a>
+          </p>
+        </div>
+        <div class="screens">
+          <Screen
+            class="desktop"
+            {...screen(language, "timeline")}
+            alt={text.app.timeline}
+            widths={[720, 1360, 2200]}
+            sizes="(max-width: 72rem) 100vw, 1000px"
+          />
+          <Screen
+            class="phone"
+            {...screen(language, "phone")}
+            alt={text.app.phone}
+            widths={[272, 544, 780]}
+            sizes="272px"
+          />
+        </div>
+      </section>
+
+      <section class="split" aria-labelledby="start">
+        <div class="lead">
+          <h2 id="start">{text.start.heading}</h2>
+          <p>{text.start.text}</p>
+        </div>
+        <ol class="start">
+          {text.start.steps.map((step) => (
+            <li>
+              <h3>{step.heading}</h3>
+              <p set:html={step.textHtml} />
+            </li>
+          ))}
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <p set:html={text.footer.helpHtml} />
+        <p set:html={text.footer.licenseHtml} />
+        <details>
+          <summary>{text.footer.pictures}</summary>
+          <ul>
+            {credits.map((c) => (
+              <li>
+                {c.name}: <Fragment set:html={c.html} />
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "guid": "o-<N7>p]5",
+  "name": "Campaña de Egipto y Siria",
+  "summary": "expedición militar de Napoleón a Egipto y Siria; exitosa al principio con la victoria en las Pirámides, pero malograda por la derrota naval en la bahía de Abukir y el fallido sitio de Acre; dio lugar a descubrimientos científicos franceses como la piedra de Rosetta",
+  "picture_alt": "Pintura de la batalla de las Pirámides",
+  "notes": "La expedición zarpó de Tolón el 19 de mayo de 1798. Tomó Malta el 12 de junio. El 21 de julio derrotó a los mamelucos en la batalla de las Pirámides. Nelson destruyó la flota francesa en la batalla del Nilo (bahía de Abukir), del 1 al 3 de agosto de 1798, y dejó aislado al ejército francés. Napoleón avanzó hacia Siria, pero no logró tomar Acre tras dos meses de sitio (marzo-mayo de 1799). Dejó Egipto el 23 de agosto de 1799, con el general Kléber al mando. Las fuerzas francesas se rindieron finalmente a los británicos en septiembre de 1801. La Commission des Sciences et des Arts descubrió la piedra de Rosetta en 1799.",
+  "relations": {
+    "T1RmRnJVXj93Vg": "esta expedición fue precursora de las guerras napoleónicas",
+    "UXpmTSRhWW5QeA": "destruyó la flota francesa en la batalla del Nilo y dejó aislado en Egipto al ejército de Napoleón",
+    "ZEVRejNlODx-TQ": "acontecimiento posterior que se ocupó del legado de Napoleón",
+    "d3U4STx3Q2YkWA": "la expedición tuvo lugar durante el período revolucionario",
+    "enAhWWYkb2xRaQ": "mandó la expedición con el fin de amenazar la India británica y establecer la presencia francesa en Oriente"
+  }
+}

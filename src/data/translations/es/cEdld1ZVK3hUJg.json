@@ -1,0 +1,13 @@
+{
+  "guid": "i(LV[21e1W",
+  "name": "Primera guerra judeo-romana",
+  "summary": "levantamiento en Judea contra Roma que terminó con la destrucción de Jerusalén y su Templo",
+  "picture_alt": "Réplica del relieve del Arco de Tito: soldados romanos llevan la menorá del Templo de Jerusalén",
+  "notes": "El Templo fue destruido en el año 70; el Muro de las Lamentaciones es parte de su muralla exterior. La última fortaleza, Masada, cayó en 73 o 74. La fuente principal es Flavio Josefo, un comandante judío que se pasó a los romanos.",
+  "relations": {
+    "RkRXdyNxLVBScA": "general que había puesto Judea bajo control romano en 63 a. C.",
+    "Si8_ekBrX1JtVw": "emperador que sofocó la última gran revuelta judía y fundó una ciudad romana sobre las ruinas de Jerusalén",
+    "Si94RndLXj1vYw": "general que dirigió la guerra hasta que fue emperador y dejó el sitio de Jerusalén a su hijo Tito",
+    "c0wsd3NEe05EYw": "emperador en cuyo reinado empezó el levantamiento"
+  }
+}

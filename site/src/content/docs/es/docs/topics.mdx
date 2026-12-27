@@ -1,0 +1,46 @@
+---
+title: Elegir un tema
+description: Aprende una región, un siglo o un tema del mazo Ultimate History con un mazo filtrado de Anki. Con una lista de todas las etiquetas.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+import TagList from "../../../../components/TagList.astro";
+
+Cada nota tiene etiquetas para su región, su siglo y a menudo su tema. Con un **mazo filtrado** aprendes solo las tarjetas que tienen las etiquetas que quieres.
+
+<Steps>
+
+1. En Anki, selecciona **Herramientas > Crear mazo filtrado**.
+
+2. Escribe un nombre y una búsqueda. Esta búsqueda encuentra las tarjetas nuevas sobre Europa en el siglo XIX:
+
+   ```text
+   tag:UH::Época::Siglo_XIX tag:UH::Región::Europa is:new
+   ```
+
+3. Haz clic en **Construir**.
+
+   <Shot
+     name="anki/filtered-deck"
+     alt="Ventana para crear un mazo filtrado en Anki en inglés, con un nombre y la búsqueda para el mazo en inglés"
+     width={520}
+   />
+
+</Steps>
+
+Las tarjetas vuelven al mazo principal cuando las has aprendido. El [manual de Anki](https://docs.ankiweb.net/filtered-decks.html) (en inglés) explica más.
+
+## Más búsquedas
+
+| Quieres aprender                 | Búsqueda                                                           |
+| -------------------------------- | ------------------------------------------------------------------ |
+| Tarjetas nuevas sobre ciencia    | `tag:UH::Tema::Ciencia is:new`                                     |
+| Tarjetas nuevas sobre toda Asia  | `tag:UH::Región::Asia is:new`                                      |
+| Tarjetas nuevas sobre dos siglos | `(tag:UH::Época::Siglo_XVII or tag:UH::Época::Siglo_XVIII) is:new` |
+
+## Todas las etiquetas
+
+El número dice cuántas notas tienen la etiqueta. Una región incluye sus partes.
+
+<TagList />

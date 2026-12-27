@@ -29,10 +29,16 @@ For a new person or event, use the web app (above), Anki (below), or open an [is
 ### Option 3: Edit in Anki
 
 1. **Install [CrowdAnki](https://ankiweb.net/shared/info/1788670778)** plugin in Anki
-2. **Import** the deck from the `build/` directory in this repository
+2. **Download** `Ultimate_History_CrowdAnki.zip` from the [latest release](https://github.com/omarkohl/ultimate-history/releases/latest), extract it, and **import** the folder with CrowdAnki. For German and Spanish, take the file with `_DE` or `_ES`
 3. **Make your edits** in Anki
-4. **Export** using CrowdAnki to the `build/` directory
-5. **Fork and submit a pull request** with your changes (see above). The maintainers take your edits out of the export, so your personal fields and review data do not matter
+4. **Export** the deck with CrowdAnki
+5. **Open an [issue](https://github.com/omarkohl/ultimate-history/issues)** and attach the exported `deck.json` as a ZIP file. The maintainers take your edits out of it
+
+The export also contains the text in your personal fields, and an issue is public. To send only your edits, compare the export with the release, delete everything from the diff that is private, and attach the diff:
+
+```bash
+git diff --no-index release/deck.json export/deck.json > edits.diff
+```
 
 ## Guidelines
 

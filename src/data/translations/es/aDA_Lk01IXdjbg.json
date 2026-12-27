@@ -1,0 +1,12 @@
+{
+  "guid": "JGo1M%C{BB",
+  "name": "Tercera guerra púnica",
+  "summary": "guerra en la que Roma destruyó la ciudad de Cartago y esclavizó a los supervivientes",
+  "picture_alt": "Pintura de soldados romanos con una catapulta en el sitio de Cartago",
+  "notes": "El senador Catón el Viejo había exigido esta destrucción durante años; se dice que terminaba con ella todos sus discursos. La historia de que los romanos echaron sal en el suelo es una invención moderna. La zona pasó a ser la provincia romana de África.",
+  "relations": {
+    "UHBiPk49MEh4KA": "dirigida al final por Escipión Emiliano, nieto adoptivo del vencedor de Zama",
+    "dyRRLiR4cm5Qeg": "el miedo que sus campañas habían dejado en Roma fue una de las razones de la destrucción de Cartago",
+    "eXk-TT5gbi5pcw": "guerra anterior que había dejado a Cartago sin flota y sin aliados"
+  }
+}

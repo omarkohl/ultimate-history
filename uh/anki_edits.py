@@ -1,16 +1,19 @@
 """Finds the edits that a person made in Anki, in a CrowdAnki export of the deck."""
 
 from collections.abc import Iterator, Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from uh.changeset import CreateNote, NoteRef, Op, SetRelation, UpdateNote
-from uh.codec import KINDS, OWN_COLUMNS
-from uh.model import TARGET_KINDS, Dataset, NoteType, Relation
+from uh.codec import DATES, KINDS, OWN_COLUMNS, translatable
+from uh.dates import parse_date
+from uh.localize import localize
+from uh.model import TARGET_KINDS, Dataset, Language, NoteType, Relation
 from uh.references import parse_reference
 
 # Anki sets these itself, or the person for the own reviews.
 ANKI_TAGS = {"leech", "marked"}
+_NEEDS_ENGLISH = "add it in the app: it needs an English text"
 _COMMON = {"notes": "notes", "source & license": "source_license"}
 
 
@@ -52,31 +55,64 @@ class Found:
     questions: list[Question] = field(default_factory=list)
 
 
-def read_deck(deck: Mapping[str, Any]) -> dict[str, DeckNote]:
+@dataclass(frozen=True)
+class Names:
+    """What a deck in another language calls the things of the English deck."""
+
+    language: Language
+    note_types: Mapping[str, NoteType]
+    fields: Mapping[str, str]
+    tags: Mapping[str, str]
+
+
+def read_deck(
+    deck: Mapping[str, Any], names: Names | None = None
+) -> dict[str, DeckNote]:
+    """The notes with English field names, tags and dates, but their own GUIDs."""
+    kinds = {f"ultimate history | {k}": k for k in KINDS}
+    if names:
+        kinds = {name.lower(): kind for name, kind in names.note_types.items()}
     models: dict[str, tuple[NoteType, list[str]]] = {}
     for model in deck["note_models"]:
-        for kind in KINDS:
-            if model["name"].lower() == f"ultimate history | {kind}":
-                names = [f["name"].lower() for f in model["flds"]]
-                models[model["crowdanki_uuid"]] = (kind, names)
+        if kind := kinds.get(model["name"].lower()):
+            fields = [f["name"] for f in model["flds"]]
+            if names:
+                fields = [names.fields.get(f, f) for f in fields]
+            models[model["crowdanki_uuid"]] = (kind, [f.lower() for f in fields])
     notes: dict[str, DeckNote] = {}
     for note in deck["notes"]:
         if note["note_model_uuid"] in models:
-            kind, names = models[note["note_model_uuid"]]
+            kind, columns = models[note["note_model_uuid"]]
             values = [v.replace("&nbsp;", " ").strip() for v in note["fields"]]
-            notes[note["guid"]] = DeckNote(
-                note["guid"],
-                kind,
-                dict(zip(names, values, strict=True)),
-                frozenset(note["tags"]) - ANKI_TAGS,
-            )
+            cells = dict(zip(columns, values, strict=True))
+            tags = frozenset(note["tags"]) - ANKI_TAGS
+            if names:
+                tags = frozenset(names.tags.get(t, t) for t in tags)
+                for column, attr in OWN_COLUMNS[kind].items():
+                    if attr in DATES and column in cells:
+                        cells[column] = parse_date(cells[column], names.language)
+            notes[note["guid"]] = DeckNote(note["guid"], kind, cells, tags)
     return notes
 
 
 def find_edits(
-    release: Mapping[str, DeckNote], export: Mapping[str, DeckNote], dataset: Dataset
+    release: Mapping[str, DeckNote],
+    export: Mapping[str, DeckNote],
+    dataset: Dataset,
+    language: Language | None = None,
 ) -> Found:
-    return _Search(release, export, dataset).run()
+    if language:
+        found = ((n, n.translations.get(language)) for n in dataset.notes)
+        guids = {t.guid: n.guid for n, t in found if t}
+        release, export = (_with_guids(d, guids) for d in (release, export))
+    return _Search(release, export, dataset, language).run()
+
+
+def _with_guids(
+    deck: Mapping[str, DeckNote], guids: Mapping[str, str]
+) -> dict[str, DeckNote]:
+    notes = [replace(n, guid=guids.get(n.guid, n.guid)) for n in deck.values()]
+    return {n.guid: n for n in notes}
 
 
 class _Search:
@@ -85,25 +121,31 @@ class _Search:
         release: Mapping[str, DeckNote],
         export: Mapping[str, DeckNote],
         dataset: Dataset,
+        language: Language | None,
     ) -> None:
         self.release = release
         self.export = export
         self.dataset = dataset
+        self.language = language
+        self.shown = localize(dataset, language)
         self.found = Found()
         self.names: dict[tuple[str, str], str] = {}
         for guid, note in [*export.items(), *release.items()]:
             self.names[(note.kind, note.title)] = guid
-        for known in dataset.notes:
+        for known in self.shown.notes:
             self.names.setdefault((known.type, known.name), known.guid)
 
     def run(self) -> Found:
         for guid, note in self.export.items():
-            if guid not in self.release and self.dataset.note(guid) is None:
+            new = guid not in self.release and self.dataset.note(guid) is None
+            if new and not self.language:
                 self.create(note)
         for guid, note in self.export.items():
             old = self.release.get(guid)
             if self.dataset.note(guid) is None:
-                if old is None:
+                if old is None and self.language:
+                    self.ask(note.title, "new note", "", "", _NEEDS_ENGLISH)
+                elif old is None:
                     self.relations(note, {})
                 elif old != note:
                     self.ask(note.title, "note", "", "", "the app deleted this note")
@@ -137,7 +179,7 @@ class _Search:
             self.ask(note.title, "picture", "", note.fields["picture"], why)
 
     def compare(self, old: DeckNote, new: DeckNote) -> None:
-        current = self.dataset.note(new.guid)
+        current = self.shown.note(new.guid)
         assert current is not None
         ref, version = NoteRef(guid=new.guid), self.dataset.version(new.guid)
         for column, attr in _texts(new.kind):
@@ -149,9 +191,11 @@ class _Search:
                 why = f"the app has now: {now or '(empty)'}"
                 self.ask(new.title, attr, before, after, why)
                 continue
-            op = UpdateNote(
-                op="update_note", note=ref, version=version, fields={attr: after}
-            )
+            op = UpdateNote(op="update_note", note=ref, version=version)
+            if self.language and attr in translatable(new.kind):
+                op.translations = {self.language: {attr: after}}
+            else:
+                op.fields = {attr: after}
             self.found.edits.append(Edit(new.title, attr, before, after, op))
         pictures = [n.fields.get("picture", "") for n in (old, new)]
         if pictures[0] != pictures[1]:
@@ -168,7 +212,7 @@ class _Search:
         self.relations(new, old.fields)
 
     def relations(self, note: DeckNote, before: Mapping[str, str]) -> None:
-        stored = {r.target: r for r in self.dataset.outgoing(note.guid)}
+        stored = {r.target: r for r in self.shown.outgoing(note.guid)}
         for kind in TARGET_KINDS:
             old = dict(self.cells(kind, before, note.title, ask=False))
             new = dict(self.cells(kind, note.fields, note.title, ask=True))
@@ -187,6 +231,10 @@ class _Search:
                     why = f"the app has now: {rel.description or '(empty)'}"
                     texts = old[target][0], new[target][0]
                     self.ask(note.title, f"related {kind}", *texts, why)
+                    continue
+                if rel is None and self.language:
+                    field_name = f"related {kind}"
+                    self.ask(note.title, field_name, "", new[target][0], _NEEDS_ENGLISH)
                     continue
                 stored_text = rel.description if rel else ""
                 shown = old[target][0] if target in old else stored_text
@@ -209,8 +257,16 @@ class _Search:
             description=description,
             important=new != "",
         )
+        if self.language:
+            op.description, op.translations = self.english(rel), {}
+            if description != rel.description:
+                op.translations = {self.language: description}
         field_name = f"related {kind}" + ("" if new else ", not on the card now")
         self.found.edits.append(Edit(note.title, field_name, old, new, op))
+
+    def english(self, rel: Relation) -> str:
+        found = self.dataset.outgoing(rel.source)
+        return next(r.description for r in found if r.target == rel.target)
 
     def cells(
         self, kind: str, fields: Mapping[str, str], title: str, *, ask: bool

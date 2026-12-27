@@ -90,15 +90,19 @@ describe("getCards", () => {
       seen.push(url as string);
       return Promise.resolve(Response.json(body));
     };
-    expect(await getCards("abc", fetchFn)).toEqual(body);
-    expect(seen).toEqual(["/api/notes/abc/cards"]);
+    expect(await getCards("abc", "en", fetchFn)).toEqual(body);
+    await getCards("abc", "de", fetchFn);
+    expect(seen).toEqual([
+      "/api/notes/abc/cards",
+      "/api/notes/abc/cards?language=de",
+    ]);
   });
 
   it("carries the server error of a bad template", async () => {
     const errors = [{ code: "bad_template", message: "no field", field: "" }];
     const fetchFn = () =>
       Promise.resolve(Response.json({ errors }, { status: 409 }));
-    await expect(getCards("abc", fetchFn)).rejects.toMatchObject({
+    await expect(getCards("abc", "en", fetchFn)).rejects.toMatchObject({
       status: 409,
       errors,
     });

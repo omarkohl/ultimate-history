@@ -2,6 +2,7 @@ import { useMemo, useRef, type CSSProperties, type Ref } from "react";
 import { PHONE, useMedia } from "./hooks";
 import { buildLogAxis, formatYear, px, yearAt, type Period } from "./lib/axis";
 import { density, type TimelineItem } from "./lib/timeline";
+import { messages } from "./lib/messages";
 
 const PLACES = [
   -4e9, -1e9, -1e8, -1e7, -1e6, -100_000, -10_000, 1, 1000, 1500, 1800, 1900,
@@ -72,6 +73,9 @@ export function Overview({
   onResize,
 }: Props) {
   const phone = useMedia(PHONE);
+  const places = phone
+    ? PHONE_PLACES.filter((y) => y !== -1e8 || messages().time.shortYears)
+    : PLACES;
   const axis = useMemo(() => buildLogAxis(oldest, now), [oldest, now]);
   const parts = useMemo(() => density(shown, axis, PARTS), [shown, axis]);
   const most = Math.max(1, ...parts.map((p) => p.count));
@@ -135,7 +139,7 @@ export function Overview({
       <div
         className="tl-strip"
         role="group"
-        aria-label="All time"
+        aria-label={messages().time.allTime}
         onPointerDown={(e) => {
           if (e.button !== 0) {
             return;
@@ -186,7 +190,7 @@ export function Overview({
           />
         ))}
         <span ref={frame} className="tl-frame" />
-        {(phone ? PHONE_PLACES : PLACES).map((year) => (
+        {places.map((year) => (
           <span key={year} className="tl-place" style={at(year)}>
             {formatYear(year)}
           </span>

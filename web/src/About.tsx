@@ -1,16 +1,15 @@
 import { useDialogFocus } from "./hooks";
+import { messages } from "./lib/messages";
+import { Rich } from "./Rich";
 
 const REPOSITORY = "https://github.com/omarkohl/ultimate-history";
 
 const LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/";
 
-const Rights = () => (
-  <>
-    Source code and data on <a href={REPOSITORY}>GitHub</a>. Text:{" "}
-    <a href={LICENSE}>CC BY-SA 4.0</a>. Pictures: see “Source & license” of each
-    note.
-  </>
-);
+const link = (href: string) =>
+  function Link(content: string) {
+    return <a href={href}>{content}</a>;
+  };
 
 interface Props {
   onClose: () => void;
@@ -21,6 +20,7 @@ interface Props {
 
 export function AboutDialog({ onClose, onFeedback, onPrivacy }: Props) {
   const dialog = useDialogFocus();
+  const m = messages().aboutPage;
   return (
     <div
       className="overlay"
@@ -38,55 +38,62 @@ export function AboutDialog({ onClose, onFeedback, onPrivacy }: Props) {
         aria-modal="true"
         aria-labelledby="about-title"
       >
-        <h2 id="about-title">About Ultimate History</h2>
+        <h2 id="about-title">{m.title}</h2>
         <p>
-          History is easier to remember when you know how things connect. This
-          site shows persons, events and periods, and says in one sentence how
-          each one relates to the others. Start page of the project:{" "}
-          <a href="https://ultimatehistory.org/">ultimatehistory.org</a>.
+          <Rich
+            text={m.intro}
+            parts={{ home: link("https://ultimatehistory.org/") }}
+          />
         </p>
-        <h3>Look around</h3>
+        <h3>{m.look}</h3>
         <p>
-          The <strong>Timeline</strong> shows who lived when, and what happened.
-          Select a bar to see its relations. The <strong>List</strong> has the
-          full text of each note, with a graph of its neighbors. Use the filter
-          at the top to see only one region, century or topic.
+          <Rich text={m.lookText} />
         </p>
-        <h3>Learn it</h3>
+        <h3>{m.learn}</h3>
         <p>
-          All of this is also a free deck for{" "}
-          <a href="https://apps.ankiweb.net/">Anki</a>, a flashcard program that
-          shows you each card again just before you forget it.{" "}
-          <a href="https://ankiweb.net/shared/info/1816180599">Get the deck</a>.
+          <Rich
+            text={m.learnText}
+            parts={{
+              anki: link("https://apps.ankiweb.net/"),
+              deck: link("https://ankiweb.net/shared/info/1816180599"),
+            }}
+          />
         </p>
-        <h3>Found a mistake?</h3>
+        <h3>{m.mistake}</h3>
         <p>
           {onFeedback && (
-            <>
-              <button type="button" className="link" onClick={onFeedback}>
-                Tell us
-              </button>
-              , without an account, or sign in with GitHub and suggest a
-              correction.{" "}
-            </>
+            <Rich
+              text={m.tellUs}
+              parts={{
+                tell: (content) => (
+                  <button type="button" className="link" onClick={onFeedback}>
+                    {content}
+                  </button>
+                ),
+              }}
+            />
           )}
-          The project is open source: you can also{" "}
-          <a href={`${REPOSITORY}/issues`}>report it on GitHub</a>, or{" "}
-          <a href="https://ultimatehistory.org/docs/contribute/">
-            help to improve the content
-          </a>
-          .
+          <Rich
+            text={m.openSource}
+            parts={{
+              issues: link(`${REPOSITORY}/issues`),
+              help: link("https://ultimatehistory.org/docs/contribute/"),
+            }}
+          />
         </p>
         <p>
-          <Rights />{" "}
+          <Rich
+            text={m.rights}
+            parts={{ code: link(REPOSITORY), license: link(LICENSE) }}
+          />{" "}
           {onPrivacy && (
             <button type="button" className="link" onClick={onPrivacy}>
-              Privacy
+              {messages().privacy}
             </button>
           )}
         </p>
         <button type="button" onClick={onClose}>
-          Close
+          {messages().close}
         </button>
       </div>
     </div>

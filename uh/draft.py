@@ -4,13 +4,31 @@ from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass, field, replace
 from typing import Any
 
-from uh.changeset import Changeset, Result, editable, fields_of, steps_between
-from uh.model import Dataset, Note, Relation, guid_of, note_id
+from uh.changeset import (
+    Changeset,
+    Result,
+    editable,
+    fields_of,
+    steps_between,
+    without_alt,
+)
+from uh.codec import translatable
+from uh.model import (
+    LANGUAGES,
+    Dataset,
+    Language,
+    Note,
+    Relation,
+    Translation,
+    guid_of,
+    note_id,
+)
 from uh.validation import extension_of, image_name
 
 NOTE = "note"
 PICTURE = "picture"
 RELATION = "relation."
+TRANSLATED = ("translations", "checked")
 
 type HashOf = Callable[[Note], str]
 
@@ -68,24 +86,24 @@ def view_of(published: Dataset, changes: Changes) -> View:
             notes.pop(key.guid, None)
         elif key.field == NOTE:
             notes[key.guid] = _note_from(key.guid, change.new)
-    for key, change in changes.items():
+    # A new picture takes the description of the old one away, so it comes first.
+    for key, change in sorted(changes.items(), key=lambda c: c[0].field != PICTURE):
         note = notes.get(key.guid)
         if key.field in (NOTE, RELATION):
             continue
-        if note is None or (key.field == "picture_alt" and not note.picture):
+        if note is None or (key.field.endswith("picture_alt") and not note.picture):
             blocked.add(key)
         elif key.field == PICTURE and change.new is None:
-            notes[key.guid] = replace(note, picture="", picture_alt="")
+            notes[key.guid] = replace(without_alt(note), picture="")
         elif key.field == PICTURE:
             upload = change.new["upload"]
             uploads[key.guid] = upload
             hashes[key.guid] = change.new["hash"]
             notes[key.guid] = replace(
-                note, picture=upload, picture_alt=change.new["alt"]
+                without_alt(note), picture=upload, picture_alt=change.new["alt"]
             )
         else:
-            new = tuple(change.new) if key.field == "tags" else change.new
-            notes[key.guid] = replace(note, **dict[str, Any]({key.field: new}))
+            notes[key.guid] = _with(note, key.field, change.new)
     for guid in {k.guid for k in changes} & notes.keys():
         note = notes[guid]
         if note.picture:
@@ -144,8 +162,7 @@ def published_value(published: Dataset, key: Key, hash_of: HashOf) -> Any:
         return _record(published, note)
     if key.field == PICTURE:
         return _picture_value(note, hash_of)
-    value = getattr(note, key.field)
-    return sorted(value) if key.field == "tags" else value
+    return _value(note, key.field)
 
 
 def is_settled(change: Change, current: Any) -> bool:
@@ -195,12 +212,46 @@ def _differences(
 
 
 def _field_differences(before: Note, note: Note) -> Iterator[tuple[Key, Any, Any]]:
-    for name in fields_of(note.type):
-        old, new = getattr(before, name), getattr(note, name)
+    for name in (*fields_of(note.type), *_translated(note)):
+        old, new = _value(before, name), _value(note, name)
         if old != new:
             yield Key(note.guid, name), old, new
     if set(before.tags) != set(note.tags):
         yield Key(note.guid, "tags"), sorted(before.tags), sorted(note.tags)
+
+
+def _translated(note: Note) -> Iterator[str]:
+    for language in LANGUAGES:
+        for name in translatable(note.type):
+            yield from (f"{part}.{language}.{name}" for part in TRANSLATED)
+
+
+def _parts(name: str) -> tuple[str, Language, str]:
+    part, language, text = name.split(".")
+    return part, next(k for k in LANGUAGES if k == language), text
+
+
+def _value(note: Note, name: str) -> Any:
+    """`name` is a field, or a translation such as `translations.de.name`."""
+    if "." in name:
+        part, language, text = _parts(name)
+        found = note.translations.get(language, Translation())
+        return (found.texts if part == "translations" else found.checked).get(text, "")
+    value = getattr(note, name)
+    return sorted(value) if name == "tags" else value
+
+
+def _with(note: Note, name: str, value: Any) -> Note:
+    if "." not in name:
+        new = tuple(value) if name == "tags" else value
+        return replace(note, **dict[str, Any]({name: new}))
+    part, language, text = _parts(name)
+    found = note.translations.get(language, Translation())
+    attribute = "texts" if part == "translations" else "checked"
+    values = {**getattr(found, attribute), text: value}
+    filled = {k: v for k, v in values.items() if v}
+    changed = replace(found, **dict[str, Any]({attribute: filled}))
+    return replace(note, translations={**note.translations, language: changed})
 
 
 def _picture_difference(
@@ -223,7 +274,8 @@ def _picture_difference(
 
 def _plain(value: Any) -> Any:
     if isinstance(value, dict):
-        return {k: v for k, v in value.items() if k != "upload"}
+        gone = {"upload"} | {k for k in TRANSLATED if not value.get(k)}
+        return {k: v for k, v in value.items() if k not in gone}
     return value
 
 
@@ -238,12 +290,19 @@ def _relation_value(r: Relation) -> dict[str, Any]:
         "description": r.description,
         "important": r.important,
         "one_way": r.one_way,
+        "translations": r.translations,
+        "checked": r.checked,
     }
 
 
 def _note_value(note: Note) -> dict[str, Any]:
     fields = {f: v for f, v in editable(note).items() if f != "picture_alt"}
-    return {"type": note.type, **fields, "tags": sorted(note.tags)}
+    translations = {
+        k: {"guid": t.guid, "texts": t.texts, "checked": t.checked}
+        for k, t in note.translations.items()
+    }
+    value = {"type": note.type, **fields, "tags": sorted(note.tags)}
+    return {**value, "translations": translations}
 
 
 def _record(ds: Dataset, note: Note) -> dict[str, Any]:
@@ -255,4 +314,7 @@ def _record(ds: Dataset, note: Note) -> dict[str, Any]:
 
 def _note_from(guid: str, value: dict[str, Any]) -> Note:
     fields = {k: v for k, v in value.items() if k != "relations"}
-    return Note(guid=guid, **{**fields, "tags": tuple(value["tags"])})
+    fields["tags"] = tuple(value["tags"])
+    found = value.get("translations", {})
+    fields["translations"] = {k: Translation(**t) for k, t in found.items()}
+    return Note(guid=guid, **fields)

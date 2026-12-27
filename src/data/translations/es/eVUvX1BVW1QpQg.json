@@ -1,0 +1,11 @@
+{
+  "guid": "wTG}dG{d5=",
+  "name": "Gran incendio de Londres",
+  "summary": "incendio que empezó en una panadería y destruyó la mayor parte de la City medieval de Londres",
+  "picture_alt": "Pintura de Londres en llamas de noche, vista desde el Támesis",
+  "notes": "Destruyó unas 13 200 casas y la antigua catedral de San Pablo, que Christopher Wren reconstruyó después. Solo se registraron unas pocas muertes. El diario de Samuel Pepys es una fuente famosa. Algunas fuentes dan el 6 de septiembre como final. Las fechas son del calendario juliano.",
+  "relations": {
+    "Rn1CKm8pOXN4JQ": "hermano del rey, que dirigió la lucha contra el fuego como duque de York",
+    "Z0VfRkhqJUouQg": "rey que ordenó derribar casas para detener el fuego"
+  }
+}

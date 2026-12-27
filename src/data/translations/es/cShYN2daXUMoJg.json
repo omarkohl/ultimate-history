@@ -1,0 +1,17 @@
+{
+  "guid": "tg/pM:x~pT",
+  "name": "Crisis de julio",
+  "summary": "crisis diplomática tras el asesinato de Francisco Fernando, que en un mes llevó al estallido de la Primera Guerra Mundial",
+  "picture_alt": "Fotografía de una multitud en Berlín escuchando la orden de movilización el 1 de agosto de 1914",
+  "notes": "Tras el asesinato del archiduque Francisco Fernando el 28 de junio de 1914, Austria-Hungría presentó a Serbia el 23 de julio un ultimátum pensado para ser inaceptable. Alemania dio un «cheque en blanco» de apoyo. Serbia aceptó la mayoría de las exigencias, pero Austria-Hungría le declaró la guerra el 28 de julio. Rusia se movilizó en defensa de Serbia. Alemania declaró la guerra a Rusia (1 de agosto) y a Francia (3 de agosto) e invadió Bélgica. Gran Bretaña declaró la guerra a Alemania (4 de agosto) cuando se violó la neutralidad belga. En pocas semanas, el sistema de alianzas europeo había convertido un atentado en los Balcanes en una guerra mundial.",
+  "relations": {
+    "KSZzc2gwKTBeNg": "fin del sistema de alianzas de Bismarck, que permitió los bloques rígidos que convirtieron la crisis en una guerra mundial",
+    "MkJRNEYhXkorKQ": "canciller alemán que dio el «cheque en blanco» de apoyo incondicional a Austria-Hungría",
+    "N3cySjg-JkVuMw": "crisis anterior que humilló a Rusia y Serbia y las dejó decididas a no ceder en 1914",
+    "QnFLYUg4fSlwRg": "las obligaciones de las alianzas convirtieron el asesinato de Francisco Fernando en una guerra continental, al movilizarse Rusia por Serbia, Alemania por Austria y Francia por Rusia",
+    "Rk1dS2xvXjl3WA": "asesino del archiduque Francisco Fernando, cuyo acto desencadenó la crisis",
+    "YihRV1N9MEwtPw": "atentado que desencadenó directamente la crisis, cuando Austria-Hungría quiso castigar a Serbia",
+    "an5zXlc2XWsyRA": "guerras anteriores que prepararon el terreno para la crisis, con la creciente tensión entre Serbia y Austria-Hungría",
+    "bVNSaHRZXUdHZA": "emperador alemán que aseguró su apoyo a Austria-Hungría con el «cheque en blanco»"
+  }
+}

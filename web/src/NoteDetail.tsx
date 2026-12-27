@@ -1,16 +1,18 @@
 import { useState } from "react";
 import { PreviewButton } from "./PreviewButton";
 import { ConfirmDelete } from "./ConfirmDelete";
-import { Field } from "./Field";
+import { OwnField } from "./OwnField";
 import { Picture } from "./Picture";
 import { Relations } from "./Relations";
 import { TagEditor } from "./TagEditor";
+import { Translations, type Translating } from "./Translations";
 import type { Note, NoteType, Relation, Snapshot } from "./lib/api";
 import { deleteChangeset, editFields } from "./lib/editor";
 import { isCard } from "./lib/filter";
 import { createEditActions } from "./lib/edit-actions";
 import { snapshotStore, type ApplyOutcome } from "./lib/store";
-import { titleOf } from "./lib/text";
+import type { TagNames } from "./lib/tags";
+import { messages } from "./lib/messages";
 
 const edits = createEditActions(snapshotStore);
 
@@ -18,7 +20,11 @@ const messagesOf = (outcome: ApplyOutcome) =>
   outcome.ok ? [] : outcome.errors.map((e) => e.message);
 
 interface Props {
+  /** The English texts; `title` and all other notes are in the language of the notes. */
   note: Note | null;
+  title: string;
+  tagNames: TagNames;
+  translating: Translating;
   vocabulary: Snapshot["tags"];
   incoming: number;
   notes: Note[];
@@ -32,6 +38,9 @@ interface Props {
 
 export function NoteDetail({
   note,
+  title,
+  tagNames,
+  translating,
   vocabulary,
   incoming,
   notes,
@@ -47,10 +56,8 @@ export function NoteDetail({
   const [confirming, setConfirming] = useState(false);
 
   if (note === null) {
-    return <p>Select a note.</p>;
+    return <p>{messages().selectNote}</p>;
   }
-  const title = titleOf(note);
-
   const saveField = (field: string, value: string, opened: string) =>
     edits.saveField(note.guid, field, value, opened);
 
@@ -81,25 +88,25 @@ export function NoteDetail({
       )}
       <dl>
         {editFields(note.type).map((field) => (
-          <div key={field}>
-            <Field
-              note={note}
-              field={field}
-              onSave={saveField}
-              onLost={onLost}
-              onComment={
-                onFeedback &&
-                (() => {
-                  onFeedback(field);
-                })
-              }
-            />
-          </div>
+          <OwnField
+            key={field}
+            note={note}
+            field={field}
+            onSave={saveField}
+            onLost={onLost}
+            onComment={
+              onFeedback &&
+              (() => {
+                onFeedback(field);
+              })
+            }
+          />
         ))}
       </dl>
       <TagEditor
         tags={note.tags}
         vocabulary={vocabulary}
+        names={tagNames}
         errors={tagErrors}
         onChange={(tags) => void saveTags(tags)}
       />
@@ -111,6 +118,13 @@ export function NoteDetail({
         actions={edits}
         onNewCard={onNewCard}
       />
+      <Translations
+        note={note}
+        relations={relations}
+        actions={edits}
+        translating={translating}
+        onLost={onLost}
+      />
       <div className="note-actions">
         {onFeedback && (
           <button
@@ -119,10 +133,10 @@ export function NoteDetail({
               onFeedback(null);
             }}
           >
-            Report a mistake
+            {messages().reportMistake}
           </button>
         )}
-        <PreviewButton note={note} />
+        <PreviewButton note={note} title={title} />
         <button
           type="button"
           onClick={() => {
@@ -130,13 +144,15 @@ export function NoteDetail({
             setConfirming(true);
           }}
         >
-          Delete note
+          {messages().confirmDelete.deleteNote}
         </button>
       </div>
       {confirming && (
         <ConfirmDelete
-          title={title}
-          incoming={incoming}
+          text={
+            messages().confirmDelete.text(title) +
+            (incoming > 0 ? messages().confirmDelete.incoming(incoming) : "")
+          }
           errors={deleteErrors}
           onConfirm={() => void remove()}
           onClose={() => {

@@ -6,24 +6,27 @@ import { Errors } from "./Errors";
 import type { DraftChange } from "./lib/api";
 import { draftStore } from "./lib/draft";
 import { statusStore, summarize } from "./lib/status";
+import { messages } from "./lib/messages";
+import { Rich } from "./Rich";
 
 export function DraftButton({ onOpen }: { onOpen: () => void }) {
   const draft = useStore(draftStore, (s) => s.draft);
   const count = draft?.changes.length ?? 0;
+  const m = messages().draft;
   const news =
     draft?.sent_at != null
-      ? "in review"
+      ? m.inReview
       : draft?.outcome
-        ? "reviewed"
+        ? m.reviewed
         : count > 0 && String(count);
   return (
     <button
       type="button"
       className={count > 0 ? "primary" : undefined}
-      title="Your changes that are not published"
+      title={m.buttonTitle}
       onClick={onOpen}
     >
-      Draft {news !== false && <strong>{news}</strong>}
+      {m.draft} {news !== false && <strong>{news}</strong>}
     </button>
   );
 }
@@ -35,6 +38,7 @@ interface Props {
 }
 
 export function DraftDialog({ canPublish, onClose }: Props) {
+  const m = messages().draft;
   const { draft, error, busy, act } = useStore(draftStore);
   const status = useStore(statusStore, (s) => s.status);
   const [message, setMessage] = useState("");
@@ -66,7 +70,7 @@ export function DraftDialog({ canPublish, onClose }: Props) {
             disabled={busy}
             onClick={() => void act("keep", { keys: [change.key] })}
           >
-            Keep mine
+            {m.keepMine}
           </button>
         )}
         <button
@@ -74,18 +78,17 @@ export function DraftDialog({ canPublish, onClose }: Props) {
           disabled={busy}
           onClick={() => void act("discard", { keys: [change.key] })}
         >
-          {change.conflict === null ? "Discard" : "Discard mine"}
+          {change.conflict === null ? m.discard : m.discardMine}
         </button>
       </div>
     );
 
   return (
-    <Dialog title="Your draft" onClose={onClose}>
+    <Dialog title={m.title} onClose={onClose}>
       {outcome && (
-        <section className="review" aria-label="Decision of the editors">
+        <section className="review" aria-label={m.decision}>
           <p>
-            <strong>Reviewed:</strong> {outcome.accepted} published,{" "}
-            {outcome.rejected.length} not accepted. Thank you!
+            <Rich text={m.outcome(outcome.accepted, outcome.rejected.length)} />
           </p>
           {outcome.rejected.length > 0 && (
             <ul>
@@ -102,30 +105,24 @@ export function DraftDialog({ canPublish, onClose }: Props) {
             disabled={busy}
             onClick={() => void act("dismiss", null)}
           >
-            OK
+            {m.ok}
           </button>
         </section>
       )}
       {changes.length === 0 ? (
         <p role="status">
-          {done
-            ? "Published. Everybody can see your changes now."
-            : `There are no changes. What you edit is saved here, and only you can see it until you ${canPublish ? "publish it" : "send it to the editors"}.`}
+          {done ? m.published : canPublish ? m.noneEditor : m.noneGuest}
         </p>
       ) : (
         <>
-          <p role="status">
-            {sent
-              ? "The editors have your changes now. You see their decision here. To edit more, take the draft back."
-              : "Only you can see these changes."}
-          </p>
+          <p role="status">{sent ? m.sent : m.onlyYou}</p>
           <Changes changes={changes} onOpen={onClose} actions={actions} />
         </>
       )}
       {canPublish && <p className="hint">{summarize(status, false)}</p>}
       {conflicts > 0 && !sent && (
         <p className="conflict" role="status">
-          Somebody else changed the same. Decide each conflict first.
+          {m.conflicts}
         </p>
       )}
       <Errors messages={error === null ? [] : [error]} />
@@ -138,8 +135,7 @@ export function DraftDialog({ canPublish, onClose }: Props) {
       >
         {changes.length > 0 && !sent && (
           <label>
-            What did you change, and why?{" "}
-            {canPublish ? "(optional)" : "A source helps the editors."}
+            {m.why} {canPublish ? m.optional : m.source}
             <input
               type="text"
               maxLength={200}
@@ -153,11 +149,11 @@ export function DraftDialog({ canPublish, onClose }: Props) {
         <div className="dialog-actions">
           {changes.length > 0 && (
             <button type="submit" disabled={busy || (conflicts > 0 && !sent)}>
-              {sent ? "Take back" : canPublish ? "Publish" : "Send for review"}
+              {sent ? m.takeBack : canPublish ? m.publish : m.send}
             </button>
           )}
           <button type="button" onClick={onClose}>
-            Close
+            {messages().close}
           </button>
         </div>
       </form>

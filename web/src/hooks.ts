@@ -7,7 +7,9 @@ import {
   useSyncExternalStore,
   type RefObject,
 } from "react";
+import { useStore } from "zustand";
 import { resolveKey, type Action } from "./lib/keymap";
+import { languageStore } from "./lib/language";
 import { parseHash, type Route } from "./lib/route";
 
 function subscribeHash(cb: () => void): () => void {
@@ -30,6 +32,8 @@ export const TABLET =
   "(min-width: 700px) and (max-width: 900px) and (min-height: 501px)";
 /** No mouse, so also no hints about keys. */
 export const TOUCH = "(hover: none)";
+
+export const useLanguage = () => useStore(languageStore, (s) => s.ui);
 
 export function useMedia(query: string): boolean {
   const subscribe = useCallback(

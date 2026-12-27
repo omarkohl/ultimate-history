@@ -2,6 +2,7 @@ import { createStore, type StoreApi } from "zustand/vanilla";
 import { getDraft, postDraft, type Draft, type DraftChange } from "./api";
 import { fieldLabel } from "./editor";
 import { reasonOf } from "./feedback";
+import { messages } from "./messages";
 import { snapshotStore } from "./store";
 
 export interface Difference {
@@ -33,12 +34,18 @@ export function difference(old: string, now: string): Difference {
 export function changeLabel(change: DraftChange): string {
   switch (change.field) {
     case "relation":
-      return `Relation to ${change.target_title}`;
+      return messages().changes.relationTo(change.target_title);
     case "note":
-      return change.new === "" ? "Deleted note" : "New note";
+      return change.new === ""
+        ? messages().changes.deleted
+        : messages().changes.created;
     case "picture":
-      return "Picture";
+      return messages().picture;
     default:
+      if (change.field.startsWith("checked.")) {
+        const label = fieldLabel(change.field, change.note_type ?? undefined);
+        return `${label}: ${messages().translation.stillCorrect}`;
+      }
       return fieldLabel(change.field, change.note_type ?? undefined);
   }
 }

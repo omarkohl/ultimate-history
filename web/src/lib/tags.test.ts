@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { makeNote } from "../../test/notes";
-import { findTags, tagGroups } from "./tags";
+import { findTags, tagGroups, tagLabel, tagNames } from "./tags";
 
 describe("tagGroups", () => {
   it("groups the used tags and their parents, but not the periods: the time filter has them", () => {
@@ -14,11 +14,17 @@ describe("tagGroups", () => {
       {
         category: "Region",
         tags: [
-          { tag: "UH::Region::Asia", label: "Asia", count: 1 },
-          { tag: "UH::Region::Europe", label: "Europe", count: 1 },
+          { tag: "UH::Region::Asia", label: "Asia", group: "Region", count: 1 },
+          {
+            tag: "UH::Region::Europe",
+            label: "Europe",
+            group: "Region",
+            count: 1,
+          },
           {
             tag: "UH::Region::Europe::Western",
             label: "Europe › Western",
+            group: "Region",
             count: 1,
           },
         ],
@@ -45,5 +51,27 @@ describe("findTags", () => {
 
   it("counts the notes, with those of child tags", () => {
     expect(findTags(groups, "americas").map((t) => t.count)).toEqual([2, 1, 1]);
+  });
+});
+
+describe("tagNames", () => {
+  it("names tags and their parents in the language of the notes", () => {
+    const names = tagNames(
+      [
+        {
+          name: "UH::Region::Europe::Western",
+          description: "",
+          names: { de: "UH::Region::Europa::Westeuropa" },
+        },
+      ],
+      "de",
+    );
+    expect(tagLabel("UH::Region::Europe", names)).toBe("Europa");
+    const notes = [makeNote("a", { tags: ["UH::Region::Europe::Western"] })];
+    const found = findTags(tagGroups(notes, names), "westeuropa");
+    expect(found.map((t) => [t.tag, t.label])).toEqual([
+      ["UH::Region::Europe::Western", "Europa › Westeuropa"],
+    ]);
+    expect(tagLabel("UH::Theme::Other", names)).toBe("Other");
   });
 });

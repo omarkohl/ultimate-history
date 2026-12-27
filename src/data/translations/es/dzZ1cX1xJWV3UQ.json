@@ -1,0 +1,21 @@
+{
+  "guid": "H/WR-~H|FW",
+  "name": "Luis XVI",
+  "known_for": "último rey de Francia antes de la Revolución; ejecutado en la guillotina en 1793",
+  "notes": "Cerrajero aficionado con poco interés por la política. Su intento de fuga a Varennes en 1791 destruyó la confianza pública. Ejecutado el 21 de enero de 1793; se dice que sus últimas palabras fueron: «Muero inocente de todos los crímenes que se me imputan».",
+  "relations": {
+    "MCpueW81PWIxQA": "revolucionario que votó a favor de la ejecución de Luis",
+    "Nz10JjBxXS9GTA": "revolucionario que votó a favor de la ejecución de Luis",
+    "QCEmKGJ1KU0pQA": "período que empezó formalmente meses después de su ejecución",
+    "T2wrK2MhdXY_Og": "esposa de la familia imperial austriaca, cuya impopularidad dañó la monarquía",
+    "Y0lMUCpVRioxXw": "general que intentó salvar la monarquía por medio de una constitución",
+    "YWowTntkI0ZucA": "levantamiento en París tres días después de que Luis destituyera al ministro Necker",
+    "byR0SHg6MllzUQ": "guerra que apoyó para debilitar a Gran Bretaña, a costa de una crisis financiera",
+    "d3U4STx3Q2YkWA": "revolución que lo depuso en 1792 y lo ejecutó en enero de 1793"
+  },
+  "checked": {
+    "relations": {
+      "QCEmKGJ1KU0pQA": "aaf5971e"
+    }
+  }
+}

@@ -20,6 +20,7 @@ from fastapi import FastAPI
 
 from uh.api import build_api
 from uh.auth import Hosting, github_fetcher
+from uh.digest import QUIET_SECONDS, Digest
 from uh.drafts import Drafts
 from uh.feedback import Feedback
 from uh.mail import PORTS, Mailer, MailSettings
@@ -166,6 +167,7 @@ class HostedConfig:
     port: int
     database: Path
     mail: MailSettings | None = None
+    mail_wait: float = QUIET_SECONDS
 
 
 def mail_settings(env: Mapping[str, str]) -> MailSettings | None:
@@ -238,6 +240,7 @@ def hosted_config(env: Mapping[str, str]) -> HostedConfig:
         port=int(env.get("UH_PORT") or DEFAULT_PORT),
         database=clone.parent / "feedback.sqlite",
         mail=mail_settings(env),
+        mail_wait=60 * float(env.get("UH_MAIL_WAIT_MINUTES") or QUIET_SECONDS / 60),
     )
 
 
@@ -260,6 +263,10 @@ def serve_hosted() -> None:
         target=publisher.run, args=(UPSTREAM_CHECK_SECONDS,), daemon=True
     )
     worker.start()
+    if feedback:
+        url = config.hosting.public_url
+        digest = Digest(feedback, mailer, store, url, config.mail_wait)
+        threading.Thread(target=digest.run, daemon=True).start()
     try:
         Server(app, config.bind, config.port).serve_until_stopped()
     finally:

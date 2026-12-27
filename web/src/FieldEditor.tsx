@@ -4,6 +4,7 @@ import { Html } from "./Html";
 import { hide } from "./lib/cloze";
 import { fieldHint, isCloze, isSingleLine } from "./lib/editor";
 import { toHtml, toSimple } from "./lib/markup";
+import { messages } from "./lib/messages";
 
 interface Props {
   field: string;
@@ -26,6 +27,7 @@ export function FieldEditor({
   onSave,
   onCancel,
 }: Props) {
+  const m = messages().editor;
   const control = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
   useEffect(() => {
     if (autoFocus) {
@@ -71,11 +73,7 @@ export function FieldEditor({
   };
 
   const id = `edit-${field}`;
-  const hint =
-    fieldHint(field) ??
-    (raw
-      ? null
-      : "*italic*, **bold**, [link text](https://…), lines with - or 1. for a list");
+  const hint = fieldHint(field) ?? (raw ? null : m.simpleHint);
   const described = [
     ...(hint === null ? [] : [`${id}-hint`]),
     ...(errors.length > 0 ? [`${id}-errors`] : []),
@@ -112,27 +110,23 @@ export function FieldEditor({
       <div className="field-head">
         <label htmlFor={id}>{label}</label>
         {!single && (
-          <span role="group" aria-label="Edit as" className="segmented">
+          <span role="group" aria-label={m.editAs} className="segmented">
             <button
               type="button"
               aria-pressed={!raw}
               disabled={!canSimplify}
-              title={
-                canSimplify
-                  ? "Edit as plain text with line breaks"
-                  : "This HTML has parts that only the HTML editor keeps"
-              }
+              title={canSimplify ? m.asText : m.onlyHtml}
               onClick={() => {
                 setSimple(toSimple(value));
                 control.current?.focus();
               }}
             >
-              Text
+              {m.text}
             </button>
             <button
               type="button"
               aria-pressed={raw}
-              title="Edit the raw HTML"
+              title={m.asHtml}
               onClick={() => {
                 setSimple(null);
                 control.current?.focus();
@@ -147,25 +141,23 @@ export function FieldEditor({
         <p className="cloze-tools">
           <button
             type="button"
-            title="Hide the selected part on a new card (Ctrl+Shift+C)"
+            title={m.newClozeTitle}
             onClick={() => {
               hidePart(true);
             }}
           >
-            New cloze
+            {m.newCloze}
           </button>
           <button
             type="button"
-            title="Hide the selected part on the same card as the last one (Ctrl+Shift+Alt+C)"
+            title={m.sameClozeTitle}
             onClick={() => {
               hidePart(false);
             }}
           >
-            Same cloze
+            {m.sameCloze}
           </button>
-          <small>
-            Select a part, then click. With a hint: {"{{c1::Rome::a city}}"}
-          </small>
+          <small>{m.clozeHint}</small>
         </p>
       )}
       {single ? (
@@ -180,7 +172,7 @@ export function FieldEditor({
       )}
       <Errors id={`${id}-errors`} messages={errors} />
       {!single && /[<&]/.test(value) && (
-        <div className="preview" role="group" aria-label="Preview">
+        <div className="preview" role="group" aria-label={m.preview}>
           <Html html={value} />
         </div>
       )}

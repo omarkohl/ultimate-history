@@ -1,0 +1,132 @@
+---
+title: Alle Kartentypen
+description: Bilder von jedem Kartentyp des Ultimate-History-Decks, Frage und Antwort.
+---
+
+import CardSides from "../../../../components/CardSides.astro";
+
+Aus jeder Notiz entstehen mehrere Karten. Die Antworten gehen unter dem Rand dieser Bilder weiter. In Anki scrollst du.
+
+## Personen
+
+### Bild → Name
+
+<CardSides
+  name="person-picture-to-name"
+  question="Ein Porträt. Die Karte fragt nach dem Namen."
+  answer="Die Antwort: Ludwig van Beethoven, und wofür er bekannt ist"
+/>
+
+### Bekannt für → Name
+
+<CardSides
+  name="person-known-for-to-name"
+  question="Der Text: deutscher Komponist zwischen Klassik und Romantik. Die Karte fragt nach dem Namen."
+  answer="Die Antwort: Ludwig van Beethoven, mit seinem Porträt"
+/>
+
+### Name → Bekannt für
+
+<CardSides
+  name="person-name-to-known-for"
+  question="Name und Porträt von Ludwig van Beethoven. Die Karte fragt, wofür er bekannt ist."
+  answer="Die Antwort: deutscher Komponist zwischen Klassik und Romantik"
+/>
+
+### Name → Daten
+
+<CardSides
+  name="person-name-to-dates"
+  question="Name und Porträt von Ludwig van Beethoven. Die Karte fragt, wann er gelebt hat."
+  answer="Die Antwort: ca. 16. Dezember 1770 bis 26. März 1827"
+/>
+
+### Name → Person
+
+<CardSides
+  name="person-name-to-related-person"
+  question="Name und Porträt von Ludwig van Beethoven. Die Karte fragt nach einer Person mit Bezug zu ihm."
+  answer="Die Antwort: Personen, zum Beispiel Franz Schubert, jeweils mit einem Grund"
+/>
+
+### Name → Ereignis
+
+<CardSides
+  name="person-name-to-related-event"
+  question="Name und Porträt von Ludwig van Beethoven. Die Karte fragt nach einem Ereignis mit Bezug zu ihm."
+  answer="Die Antwort: Ereignisse, zum Beispiel die Französische Revolution, jeweils mit einem Grund"
+/>
+
+## Ereignisse
+
+### Name → Zusammenfassung
+
+<CardSides
+  name="event-name-to-summary"
+  question="Der Name Französische Revolution. Die Karte fragt nach einer Zusammenfassung."
+  answer="Die Antwort: politischer und gesellschaftlicher Umbruch, der die französische Monarchie beendete und Europa umgestaltete"
+/>
+
+### Zusammenfassung → Name
+
+<CardSides
+  name="event-summary-to-name"
+  question="Die Zusammenfassung eines Ereignisses. Die Karte fragt nach dem Namen."
+  answer="Die Antwort: Französische Revolution, mit einem Bild"
+/>
+
+### Name → Daten
+
+<CardSides
+  name="event-name-to-dates"
+  question="Der Name Französische Revolution. Die Karte fragt nach den Daten."
+  answer="Die Antwort: 1789 bis 9. November 1799"
+/>
+
+### Name → Person
+
+<CardSides
+  name="event-name-to-related-person"
+  question="Der Name Französische Revolution. Die Karte fragt nach einer Person mit Bezug dazu."
+  answer="Die Antwort: Personen, jeweils mit einem Grund"
+/>
+
+### Name → Ereignis
+
+<CardSides
+  name="event-name-to-related-event"
+  question="Der Name Französische Revolution. Die Karte fragt nach einem Ereignis mit Bezug dazu."
+  answer="Die Antwort: Ereignisse, jeweils mit einem Grund"
+/>
+
+## Epochen
+
+Epochen haben dieselben Karten wie Ereignisse und eine mehr:
+
+### Name → Epoche
+
+<CardSides
+  name="period-name-to-related-period"
+  question="Der Name Viktorianisches Zeitalter. Die Karte fragt nach einer Epoche davor, danach oder darum herum."
+  answer="Die Antwort: Epochen, zum Beispiel das lange 19. Jahrhundert, jeweils mit einem Grund"
+/>
+
+## Fragen und Lückentexte
+
+### Frage → Antwort
+
+<CardSides
+  name="qa-question-to-answer"
+  question="Wie trug der Siebenjährige Krieg zur Amerikanischen Revolution bei?"
+  answer="Die Antwort: Er hinterließ Großbritannien hohe Schulden. Um seine Truppen in Amerika zu bezahlen, besteuerte Großbritannien die Kolonien ohne deren Zustimmung."
+/>
+
+### Lückentext
+
+Ein Teil eines Satzes ist verdeckt.
+
+<CardSides
+  name="cloze-cloze-1"
+  question="Das Edikt von Nantes (1598) wurde von [...] erlassen und 1685 von Ludwig XIV. widerrufen."
+  answer="Das Edikt von Nantes (1598) wurde von Heinrich IV. erlassen und 1685 von Ludwig XIV. widerrufen."
+/>

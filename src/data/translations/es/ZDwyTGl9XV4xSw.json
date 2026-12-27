@@ -1,0 +1,12 @@
+{
+  "guid": "fx>RQ1=5MT",
+  "name": "Batalla de Tannenberg",
+  "summary": "victoria alemana decisiva sobre Rusia en Prusia Oriental, que hizo de Hindenburg un héroe nacional y destruyó el Segundo Ejército ruso",
+  "picture_alt": "Fotografía de prisioneros rusos y cañones capturados",
+  "notes": "Librada del 26 al 30 de agosto de 1914 en Prusia Oriental (hoy Polonia). El Segundo Ejército ruso, al mando del general Aleksandr Samsónov, invadió Prusia Oriental, pero fue cercado por el Octavo Ejército alemán de Hindenburg y Ludendorff. Fue clave el descuido ruso de enviar órdenes por radio sin cifrar, lo que permitió a los alemanes leer los planes rusos. Murieron más de 30 000 rusos y 92 000 fueron capturados; los alemanes perdieron 13 000 hombres. Samsónov se suicidó. Hindenburg dio a la batalla el nombre de Tannenberg para vengar la derrota de la Orden Teutónica de 1410 en la cercana Grunwald.",
+  "relations": {
+    "I3NUckJ6KEpbVw": "comandante de las fuerzas alemanas, a quien la victoria convirtió en héroe nacional",
+    "QnFLYUg4fSlwRg": "temprana victoria alemana en el frente oriental que forjó la reputación de Hindenburg y Ludendorff, aunque no pudo impedir la posterior movilización de Rusia",
+    "UFtiOShGKkQqRQ": "cocomandante y principal táctico, que usó mensajes de radio rusos sin cifrar para lograr el cerco"
+  }
+}

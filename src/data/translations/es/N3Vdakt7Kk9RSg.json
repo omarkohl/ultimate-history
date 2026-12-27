@@ -1,0 +1,12 @@
+{
+  "guid": "G$Dt;7cPXr",
+  "name": "Campaña de Galípoli",
+  "summary": "intento aliado fallido de tomar Constantinopla forzando los Dardanelos; victoria otomana que lanzó la carrera de Mustafa Kemal",
+  "picture_alt": "Pintura de barcas y soldados que desembarcan en la playa de la cala de Anzac",
+  "notes": "La campaña comenzó con un ataque naval el 19 de febrero de 1915 y desembarcos el 25 de abril de 1915. Los Aliados (sobre todo Gran Bretaña, Francia, Australia y Nueva Zelanda) querían sacar al Imperio otomano de la guerra y abrir una ruta de suministro a Rusia. La campaña fue un desastre: las fuerzas aliadas quedaron inmovilizadas en las playas frente a unos defensores otomanos decididos. Mustafa Kemal (más tarde Atatürk) se reveló como un héroe: ayudó a rechazar los desembarcos en la cala de Anzac y luego mandó en puntos cruciales. Las bajas aliadas superaron las 250 000; las otomanas fueron similares. La evacuación terminó el 9 de enero de 1916 y fue, irónicamente, la parte más exitosa de la operación. El 25 de abril se conmemora como Día de Anzac en Australia y Nueva Zelanda.",
+  "relations": {
+    "QCRVYXlMJmR9eA": "oficial otomano que se convirtió en héroe por su defensa en la cala de Anzac, con la que despegó su carrera",
+    "QnFLYUg4fSlwRg": "intento aliado fallido de abrir una ruta meridional a Rusia y sacar al Imperio otomano de la guerra; acabó en un costoso estancamiento y en la evacuación",
+    "a25fbE4ubV1-Sg": "campaña impulsada por Churchill, que perdió por ella su cargo en el Almirantazgo"
+  }
+}

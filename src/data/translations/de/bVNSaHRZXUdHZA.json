@@ -1,0 +1,25 @@
+{
+  "guid": "n^Fm[w(6[J",
+  "name": "Wilhelm II.",
+  "known_for": "letzter deutscher Kaiser, der Bismarck entließ, Weltpolitik betrieb und Deutschland in den Ersten Weltkrieg führte",
+  "notes": "Geboren am 27. Januar 1859 in Berlin. Ältester Enkel der britischen Königin Victoria. Sein linker Arm war von Geburt an verkümmert, was ihn seelisch belastete. Wurde 1888 Kaiser (im „Dreikaiserjahr“). Entließ 1890 Bismarck und betrieb „Weltpolitik“, um Deutschland zur Weltmacht zu machen. Unter ihm baute Tirpitz die Flotte gewaltig aus, was ein Wettrüsten mit Großbritannien auslöste. Sein sprunghafter Charakter und diplomatische Fehltritte trugen zu den Spannungen vor dem Krieg bei. Dankte am 9. November 1918 ab und floh in die Niederlande, wo er bis zu seinem Tod im Exil lebte. Die Niederländer lehnten seine Auslieferung für einen Kriegsverbrecherprozess ab. Deutsch: [ˈvɪlhɛlm]",
+  "relations": {
+    "I316anI9e2JIdA": "Offensive, deren Scheitern Deutschlands Niederlage besiegelte und zu Wilhelms Abdankung führte",
+    "I3NUckJ6KEpbVw": "General, dem er ab 1916 mit Ludendorff die deutsche Kriegführung überließ, wodurch er sich faktisch selbst von militärischen Entscheidungen ausschloss",
+    "KSZzc2gwKTBeNg": "entließ Bismarck 1890 und änderte damit die deutsche Außenpolitik grundlegend, von vorsichtiger Bündnisdiplomatie zu aggressiver Weltpolitik",
+    "MkJRNEYhXkorKQ": "ernannte ihn 1909 als Nachfolger Bülows zum Reichskanzler; Bethmann Hollweg amtierte bis 1917 und setzte in der Julikrise die Politik des Kaisers um",
+    "QnFLYUg4fSlwRg": "führte Deutschland als Kaiser in den Krieg; durch seine sprunghafte Diplomatie und die Unterstützung des österreichisch-ungarischen Ultimatums an Serbien trug er Verantwortung",
+    "ZUx1MS5oTEVIZA": "entließ ihn 1890, was Bismarcks vorsichtige Bündnisdiplomatie beendete und die aggressive Weltpolitik einleitete, die zu den Spannungen vor dem Krieg beitrug",
+    "ZXZ9QXRpQGF1Uw": "beauftragte Tirpitz mit dem Aufbau der Kaiserlichen Marine und unterstützte den gewaltigen Flottenausbau, der das Wettrüsten mit Großbritannien auslöste",
+    "c1ZPNjBxKkgxSg": "Generalstabschef, dessen Strategie Wilhelm trotz der ungeheuren Menschenverluste billigte",
+    "cShYN2daXUMoJg": "erteilte über Reichskanzler Bethmann Hollweg die „Blankovollmacht“, sicherte Österreich-Ungarn deutsche Unterstützung zu und machte den Krieg fast unvermeidlich",
+    "dV44cyRVJExRfQ": "Onkel; Wilhelms Mutter Victoria war Eduards Schwester; das gespannte Verhältnis der beiden spiegelte die wachsende deutsch-britische Rivalität",
+    "ejpEalt7MUs7dw": "Republik, die am 9. November 1918 seine Monarchie ablöste",
+    "fUFePlg8fUhyTw": "Krise, die Wilhelms Besuch in Tanger auslöste; der Ausgang demütigte Deutschland und verärgerte ihn"
+  },
+  "checked": {
+    "relations": {
+      "dV44cyRVJExRfQ": "e20af95c"
+    }
+  }
+}

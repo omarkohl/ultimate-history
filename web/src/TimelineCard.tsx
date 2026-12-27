@@ -1,9 +1,10 @@
 import { useStore } from "zustand";
 import { PHONE, useMedia } from "./hooks";
-import { GAP_LABELS, type Gaps } from "./lib/gaps";
+import { isOfNote, type Gaps } from "./lib/gaps";
 import { noteHash, viewHash } from "./lib/route";
 import type { Card, Link } from "./lib/timeline";
 import { setSmallCard, viewStore } from "./lib/view";
+import { messages } from "./lib/messages";
 
 /** What the card shows of a note; a question has no dates and no place. */
 export interface CardNote {
@@ -48,14 +49,15 @@ export function TimelineCard({
   only,
   onClose,
 }: Props) {
+  const m = messages().time;
   const phone = useMedia(PHONE);
   const smallCard = useStore(viewStore, (s) => s.smallCard);
   const close = (
     <button
       type="button"
       className="quiet"
-      aria-label="Close"
-      title="Clear the selection (Esc)"
+      aria-label={messages().close}
+      title={m.clear}
       onClick={onClose}
     >
       ✕
@@ -68,12 +70,8 @@ export function TimelineCard({
         key={way}
         type="button"
         className="step"
-        aria-label={
-          way === "next" ? "Next note in time" : "Previous note in time"
-        }
-        title={
-          way === "next" ? "Next note in time (→)" : "Previous note in time (←)"
-        }
+        aria-label={m[way]}
+        title={way === "next" ? m.nextTitle : m.previousTitle}
         disabled={steps[way] === null}
         onClick={() => {
           onStep(steps[way] ?? "");
@@ -86,7 +84,7 @@ export function TimelineCard({
     return (
       <aside
         className="timeline-card is-pinned is-small"
-        aria-label="Selected note"
+        aria-label={m.selected}
       >
         <button
           type="button"
@@ -95,7 +93,7 @@ export function TimelineCard({
             setSmallCard(false);
           }}
         >
-          <span className="sr-only">Show more about</span>
+          <span className="sr-only">{m.showMore}</span>
           <span aria-hidden="true">▴</span>
           <strong>{item.name}</strong> <small>{item.dates}</small>
         </button>
@@ -108,7 +106,7 @@ export function TimelineCard({
   return (
     <aside
       className={pinned ? "timeline-card is-pinned" : "timeline-card"}
-      aria-label="Selected note"
+      aria-label={m.selected}
     >
       <div className={item.dates === "" ? "card-head is-long" : "card-head"}>
         <strong title={item.name}>{item.name}</strong>
@@ -117,7 +115,7 @@ export function TimelineCard({
             <button
               type="button"
               className="quiet"
-              aria-label="Show less"
+              aria-label={m.showLess}
               onClick={() => {
                 setSmallCard(true);
               }}
@@ -135,7 +133,7 @@ export function TimelineCard({
         {item.dates !== "" && <small>{item.dates}</small>}
         <p>{item.text}</p>
         {item.cards.length > 0 && (
-          <ul aria-label="Questions about this note">
+          <ul aria-label={m.questionsAbout}>
             {item.cards.map((c) => (
               <li key={c.guid}>
                 <a href={viewHash(true, c.id)}>{c.title}</a>
@@ -146,18 +144,19 @@ export function TimelineCard({
         <p className="timeline-facts">
           {absent !== null && <span className="gap-badge">{absent}</span>}
           <span>
-            {links.length} related{oneWay > 0 && `, ${String(oneWay)} one-way`}
-            {hidden > 0 && `, ${String(hidden)} hidden by the filters`}
+            {m.related(links.length)}
+            {oneWay > 0 && m.oneWay(oneWay)}
+            {hidden > 0 && m.hidden(hidden)}
           </span>
-          {[...(gaps?.get(item.guid) ?? [])].map((kind) => (
+          {[...(gaps?.get(item.guid) ?? [])].filter(isOfNote).map((kind) => (
             <span key={kind} className="gap-badge">
-              {GAP_LABELS[kind]}
+              {messages().gaps[kind]}
             </span>
           ))}
         </p>
       </div>
       <div className="timeline-card-actions">
-        {!pinned && <p className="hint">Click the note to keep it here.</p>}
+        {!pinned && <p className="hint">{m.keep}</p>}
         {(stepButtons || onJump) && (
           <div className="steps">
             {stepButtons?.[0]}
@@ -165,8 +164,8 @@ export function TimelineCard({
               <button
                 type="button"
                 className="step"
-                aria-label="Jump to it"
-                title="Scroll the timeline to this note"
+                aria-label={m.jump}
+                title={m.jumpTitle}
                 onClick={onJump}
               >
                 <svg
@@ -187,18 +186,14 @@ export function TimelineCard({
           <button
             type="button"
             aria-pressed={only.on}
-            title="Filter the notes by the years of this period"
+            title={m.onlyPeriodTitle}
             onClick={only.toggle}
           >
-            Only this period
+            {m.onlyPeriod}
           </button>
         )}
-        <a
-          className="button"
-          href={noteHash(item.id)}
-          title="Open this note in the list (Enter or double-click)"
-        >
-          {gaps === null ? "Open" : "Edit"}
+        <a className="button" href={noteHash(item.id)} title={m.openTitle}>
+          {gaps === null ? messages().open : messages().edit}
         </a>
       </div>
     </aside>

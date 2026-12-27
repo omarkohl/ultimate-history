@@ -9,7 +9,7 @@ import pytest
 
 from tests.factories import dataset, event, make_repo, note_file, person
 from uh.app import create_store
-from uh.cli import anki_edits_command
+from uh.cli import anki_edits_command, release_files_command
 from uh.crowdanki import DECK_FOLDER
 from uh.model import Dataset, Relation
 from uh.store import Store
@@ -25,7 +25,7 @@ class Export:
 
     def __init__(self, tmp_path: Path, ds: Dataset | None = None) -> None:
         self.repo = make_repo(tmp_path, ds)
-        for folder in ("headers", "note_models"):
+        for folder in ("headers", "note_models", "languages"):
             shutil.copytree(ROOT / "src" / folder, self.repo / "src" / folder)
         description = self.repo / "src" / "headers" / "description.html"
         description.write_text(f"A deck\n<b>Version: </b>{VERSION}\n")
@@ -249,3 +249,36 @@ def test_the_release_can_be_a_file(
     assert export.run("--base", str(release)) == 0
 
     assert "+ corrected" in capsys.readouterr().out
+
+
+def test_a_release_that_is_not_in_git_is_downloaded_once(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    export = Export(tmp_path)
+    release_files_command(export.store())
+    published = (export.repo / "build" / "Ultimate_History_CrowdAnki.zip").read_bytes()
+    subprocess.run(["git", "tag", "-d", f"v{VERSION}"], cwd=export.repo, check=True)
+    export.set("p1", known_for="corrected")
+    asked = []
+
+    def download(url: str) -> bytes:
+        asked.append(url)
+        return published
+
+    for _ in range(2):
+        assert anki_edits_command([], export.store(), download) == 0
+        assert "+ corrected" in capsys.readouterr().out
+    (url,) = asked
+    assert url.endswith(f"/download/v{VERSION}/Ultimate_History_CrowdAnki.zip")
+
+
+def test_a_release_that_nobody_published_is_refused(
+    export: Export, capsys: pytest.CaptureFixture[str]
+) -> None:
+    subprocess.run(["git", "tag", "-d", f"v{VERSION}"], cwd=export.repo, check=True)
+
+    def download(url: str) -> bytes:
+        raise OSError("HTTP Error 404: Not Found")
+
+    assert anki_edits_command([], export.store(), download) == 1
+    assert "--base" in capsys.readouterr().out

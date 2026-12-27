@@ -56,6 +56,7 @@ test("a visitor comments on one field and leaves a contact", async ({
   page,
   browser,
 }) => {
+  await page.setExtraHTTPHeaders({ "X-Forwarded-For": "198.51.100.88" });
   const found = await page.request.get(`${URL}/api/notes?q=Franz Schubert`);
   const [note] = (await found.json()) as { id: string }[];
   await page.goto(`${URL}/#/note/${note?.id ?? ""}`);
@@ -101,6 +102,81 @@ test("a visitor comments on one field and leaves a contact", async ({
   await message.getByRole("button", { name: "Done" }).click();
   await expect(message).toHaveCount(0);
   await signedIn.close();
+});
+
+test("an editor filters messages and deletes many at once", async ({
+  page,
+  browser,
+}) => {
+  const found = await page.request.get(`${URL}/api/notes?q=Joseph Haydn`);
+  const [note] = (await found.json()) as { id: string }[];
+  for (const i of [1, 2, 3, 4]) {
+    const sent = await page.request.post(`${URL}/api/feedback`, {
+      data: { text: `bulk ${String(i)}`, note_id: i < 4 ? note?.id : null },
+      headers: { "X-Forwarded-For": `198.51.100.${String(i)}` },
+    });
+    expect(sent.status()).toBe(204);
+  }
+  const signedIn = await browser.newContext();
+  await signedIn.addCookies([
+    { name: "session", value: process.env.E2E_EDITOR_COOKIE ?? "", url: URL },
+  ]);
+  const editor = await signedIn.newPage();
+  await editor.goto(URL);
+  await editor.getByRole("button", { name: /^Feedback/ }).click();
+  const inbox = editor.getByRole("dialog", { name: /^Feedback and/ });
+  const items = inbox
+    .getByRole("list", { name: "Open messages" })
+    .getByRole("listitem");
+  const all = inbox.getByLabel("Select all");
+  await inbox.getByLabel("Search the messages").fill("bulk");
+  await expect(items).toHaveCount(4);
+  await items.nth(3).getByRole("checkbox").check();
+
+  await inbox.getByLabel("Note", { exact: true }).selectOption(note?.id ?? "");
+  await expect(items).toHaveCount(3);
+  await items.nth(0).getByRole("checkbox").click();
+  await items
+    .nth(2)
+    .getByRole("checkbox")
+    .click({ modifiers: ["Shift"] });
+  await expect(all).toBeChecked();
+  await inbox.getByRole("button", { name: "Delete selected (3)" }).click();
+  const confirm = editor.getByRole("alertdialog");
+  await expect(confirm).toContainText("Delete 3 messages?");
+  await confirm.getByRole("button", { name: "Cancel" }).click();
+  await expect(items).toHaveCount(3);
+  await inbox.getByRole("button", { name: "Delete selected (3)" }).click();
+  await confirm.getByRole("button", { name: "Delete" }).click();
+  await expect(confirm).toHaveCount(0);
+
+  // The message about no note was selected too, but the filter hid it.
+  await editor.reload();
+  await editor.getByRole("button", { name: /^Feedback/ }).click();
+  await expect(items.filter({ hasText: "bulk" })).toHaveText([/bulk 4/]);
+  await items
+    .filter({ hasText: "bulk 4" })
+    .getByRole("button", { name: "Done" })
+    .click();
+  await signedIn.close();
+});
+
+test("a visitor who is too fast keeps the text", async ({ page }) => {
+  await page.setExtraHTTPHeaders({ "X-Forwarded-For": "198.51.100.77" });
+  const first = await page.request.post(`${URL}/api/feedback`, {
+    data: { text: "first" },
+    headers: { "X-Forwarded-For": "198.51.100.77" },
+  });
+  expect(first.status()).toBe(204);
+  await page.goto(URL);
+  await page.getByRole("button", { name: "About", exact: true }).click();
+  await page.getByRole("button", { name: "Tell us" }).click();
+  const form = page.getByRole("dialog", { name: "Send feedback" });
+  const text = form.getByLabel("Your message");
+  await text.fill("second");
+  await form.getByRole("button", { name: "Send" }).click();
+  await expect(form).toContainText("please wait 10 seconds");
+  await expect(text).toHaveValue("second");
 });
 
 test("the privacy notice names the operator", async ({ page }) => {

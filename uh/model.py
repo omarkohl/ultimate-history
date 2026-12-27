@@ -8,8 +8,19 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 NoteType = Literal["person", "event", "qa", "cloze", "period"]
+Language = Literal["de", "es"]
+LANGUAGES: tuple[Language, ...] = ("de", "es")
 MAX_IMPORTANT = 5
 TARGET_KINDS: tuple[NoteType, ...] = ("person", "event", "period")
+
+
+@dataclass(frozen=True)
+class Translation:
+    """`checked` has a hash of each English text that it is still correct for."""
+
+    guid: str = ""
+    texts: dict[str, str] = field(default_factory=dict)
+    checked: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -29,6 +40,7 @@ class Note:
     notes: str = ""
     source_license: str = ""
     tags: tuple[str, ...] = ()
+    translations: dict[Language, Translation] = field(default_factory=dict, hash=False)
 
 
 @dataclass(frozen=True)
@@ -38,6 +50,8 @@ class Relation:
     description: str = ""
     important: bool = False
     one_way: bool = False
+    translations: dict[Language, str] = field(default_factory=dict, hash=False)
+    checked: dict[Language, str] = field(default_factory=dict, hash=False)
 
 
 @dataclass(frozen=True)
@@ -76,11 +90,22 @@ class Dataset:
 def note_version(note: Note, outgoing: Iterable[Relation]) -> str:
     """Hash of the note's content; targets are GUIDs, so target renames do not count."""
     payload = {
-        "note": {**note.__dict__, "tags": sorted(note.tags)},
-        "relations": sorted([r.target, r.description, r.important] for r in outgoing),
+        "note": {
+            **note.__dict__,
+            "tags": sorted(note.tags),
+            "translations": {k: t.__dict__ for k, t in note.translations.items()},
+        },
+        "relations": sorted(
+            [r.target, r.description, r.important, r.translations, r.checked]
+            for r in outgoing
+        ),
     }
     blob = json.dumps(payload, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(blob.encode()).hexdigest()[:16]
+
+
+def text_hash(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()[:8]
 
 
 def note_id(guid: str) -> str:
@@ -95,3 +120,7 @@ def guid_of(note_id_: str) -> str:
         return base64.urlsafe_b64decode(padded).decode()
     except ValueError as e:
         raise ValueError(f"invalid note id: {note_id_!r}") from e
+
+
+def title_of(note: Note) -> str:
+    return note.name or note.question or note.text

@@ -6,9 +6,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { DescriptionInput, DescriptionText } from "./DescriptionText";
 import { Errors } from "./Errors";
 import { RelationList, RelationsTitle } from "./RelationList";
-import { useClickOutside } from "./hooks";
+import { useLanguage } from "./hooks";
 import type { Note, NoteType, Relation } from "./lib/api";
 import { noteHash } from "./lib/route";
 import {
@@ -29,6 +30,8 @@ import type { createEditActions } from "./lib/edit-actions";
 import type { ApplyOutcome } from "./lib/store";
 import { plainText, titleOf } from "./lib/text";
 import { Way } from "./Way";
+import { englishLabel } from "./lib/content";
+import { messages } from "./lib/messages";
 
 type Actions = ReturnType<typeof createEditActions>;
 
@@ -81,17 +84,10 @@ export function Relations({
     return (
       <Description
         here={here}
-        other={plainText(outgoing ? r.target_title : r.source_title)}
+        relation={r}
         direction={outgoing ? "to" : "from"}
-        value={r.description}
-        onSave={async (text) =>
-          (
-            await report(
-              key,
-              actions.setRelation(r.source_guid, r.target_guid, text, {}),
-            )
-          ).ok
-        }
+        actions={actions}
+        onReport={(pending) => report(key, pending)}
       />
     );
   };
@@ -198,14 +194,14 @@ export function Relations({
   );
 
   return (
-    <section aria-label="Relations" className="relations">
+    <section aria-label={messages().relations} className="relations">
       <RelationsTitle />
       <Errors messages={withoutRow} />
       {groups.outgoing.map((g) => (
         <RelationList
           key={g.type}
           group={g}
-          note={`★ ${String(g.important)} of ${String(MAX_IMPORTANT)}`}
+          note={`★ ${messages().filter.of(g.important, MAX_IMPORTANT)}`}
         >
           {g.relations.map(row)}
         </RelationList>
@@ -229,14 +225,14 @@ export function Relations({
       {cards.map(incoming)}
       {canHaveReverse(note.type) && (
         <p className="new-card">
-          New question about this note:
+          {messages().relation.newQuestion}
           <button
             type="button"
             onClick={() => {
               onNewCard("qa");
             }}
           >
-            + QA
+            + {messages().types.qa}
           </button>
           <button
             type="button"
@@ -244,11 +240,11 @@ export function Relations({
               onNewCard("cloze");
             }}
           >
-            + Cloze
+            + {messages().types.cloze}
           </button>
         </p>
       )}
-      {others.length > 0 && <h3>One-way from other notes</h3>}
+      {others.length > 0 && <h3>{messages().oneWayHeading}</h3>}
       {others.map(incoming)}
     </section>
   );
@@ -272,15 +268,17 @@ function MissingReverse({
   onCreate,
   onOneWay,
 }: MissingReverseProps) {
+  const m = messages().relation;
   const [open, setOpen] = useState(false);
   if (oneWay) {
     return (
-      <span className="chip" title="One-way on purpose: no reverse is needed">
-        One-way
+      <span className="chip" title={m.oneWayTitle}>
+        {m.oneWay}
         <button
           type="button"
-          aria-label={`Remove the one-way mark: ${title}`}
-          title="Remove this mark"
+          className="removes"
+          aria-label={m.removeOneWay(title)}
+          title={m.removeMark}
           onClick={() => {
             onOneWay(false);
           }}
@@ -295,8 +293,8 @@ function MissingReverse({
       <div className="reverse-draft">
         <Way here={here} other={title} direction={direction}>
           <DescriptionInput
-            label={`Description of the reverse ${direction} ${title}`}
-            placeholder="Reverse description"
+            label={englishLabel(m.reverseLabel[direction](title))}
+            placeholder={englishLabel(m.reverse)}
             initial=""
             onSave={onCreate}
             onClose={() => {
@@ -311,127 +309,65 @@ function MissingReverse({
     <span className="row-actions">
       <button
         type="button"
-        aria-label={`Create reverse ${direction} ${title}`}
-        title={
-          direction === "to"
-            ? "Add the relation from this note back to that one"
-            : "Add the relation from that note back to this one"
-        }
+        aria-label={m.createLabel[direction](title)}
+        title={m.createTitle[direction]}
         onClick={() => {
           setOpen(true);
         }}
       >
-        Create reverse
+        {m.createReverse}
       </button>
       <button
         type="button"
-        aria-label={`Keep one-way: ${title}`}
-        title="No reverse relation is needed; do not list it as missing"
+        aria-label={m.keepLabel(title)}
+        title={m.keepTitle}
         onClick={() => {
           onOneWay(true);
         }}
       >
-        Keep one-way
+        {m.keepOneWay}
       </button>
     </span>
   );
 }
 
-interface DescriptionInputProps {
-  label: string;
-  placeholder?: string;
-  initial: string;
-  onSave: (description: string) => Promise<boolean>;
-  onClose: () => void;
-}
-
-/** `Enter` always saves; a click outside saves only a changed text. */
-function DescriptionInput({
-  label,
-  placeholder,
-  initial,
-  onSave,
-  onClose,
-}: DescriptionInputProps) {
-  const [draft, setDraft] = useState(initial);
-  const input = useRef<HTMLInputElement>(null);
-  const save = async () => {
-    if (await onSave(draft.trim())) {
-      onClose();
-    }
-  };
-  useClickOutside(input, true, () => {
-    if (draft.trim() === initial) {
-      onClose();
-    } else {
-      void save();
-    }
-  });
-  return (
-    <input
-      ref={input}
-      autoFocus
-      aria-label={label}
-      placeholder={placeholder}
-      value={draft}
-      onChange={(e) => {
-        setDraft(e.target.value);
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          void save();
-        } else if (e.key === "Escape") {
-          e.preventDefault();
-          e.stopPropagation();
-          onClose();
-        }
-      }}
-    />
-  );
-}
-
 interface DescriptionProps {
   here: string;
-  other: string;
+  relation: Relation;
   direction: "to" | "from";
-  value: string;
-  onSave: (description: string) => Promise<boolean>;
+  actions: Actions;
+  onReport: (pending: Promise<ApplyOutcome>) => Promise<ApplyOutcome>;
 }
 
+/** The description in the language of the app; a save changes only that one. */
 function Description({
   here,
-  other,
+  relation: r,
   direction,
-  value,
-  onSave,
+  actions,
+  onReport,
 }: DescriptionProps) {
-  const [editing, setEditing] = useState(false);
-  const name = `${direction === "to" ? "for" : "from"} ${other}`;
+  const m = messages();
+  const language = useLanguage();
+  const other = plainText(direction === "to" ? r.target_title : r.source_title);
+  const translated = language !== "en" && r.description !== "";
+  const label = m.relation.descriptionOf[direction](other);
+  const edit = m.relation.editDescription[direction](other);
   return (
     <Way here={here} other={other} direction={direction}>
-      {editing ? (
-        <DescriptionInput
-          label={`Description ${name}`}
-          initial={value}
-          onSave={async (text) => text === value || (await onSave(text))}
-          onClose={() => {
-            setEditing(false);
-          }}
-        />
-      ) : (
-        <button
-          type="button"
-          className="field-value inline"
-          data-edit="description"
-          aria-label={`Edit description ${name}`}
-          onClick={() => {
-            setEditing(true);
-          }}
-        >
-          {value || "(no description)"}
-        </button>
-      )}
+      <DescriptionText
+        label={translated ? label : englishLabel(label)}
+        edit={translated ? edit : englishLabel(edit)}
+        value={(translated && r.translations[language]) || r.description}
+        empty={m.noDescription}
+        onSave={async (text) => {
+          const { source_guid: source, target_guid: target } = r;
+          const saved = translated
+            ? actions.translateRelation(source, target, language, text)
+            : actions.setRelation(source, target, text, {});
+          return (await onReport(saved)).ok;
+        }}
+      />
     </Way>
   );
 }
@@ -455,14 +391,16 @@ function RelationRow({
   onToggle,
   onRemove,
 }: RowProps) {
+  const m = messages().relation;
   const title = plainText(relation.target_title);
   return (
     <li data-relation={relation.target_guid}>
       <button
         type="button"
         aria-pressed={relation.important}
-        aria-label={`Important: ${title}`}
-        title="Important relations are on the Anki card (at most 5 persons, 5 events and 5 periods)"
+        className="star-button"
+        aria-label={m.important(title)}
+        title={m.importantTitle}
         onClick={onToggle}
       >
         {relation.important ? "★" : "☆"}
@@ -474,13 +412,9 @@ function RelationRow({
       {reverse}
       <button
         type="button"
-        className="quiet"
-        title={
-          hasBack
-            ? "Remove the relation → from this note; the relation ← stays"
-            : "Remove this relation"
-        }
-        aria-label={`Remove relation to ${title}`}
+        className="quiet removes"
+        title={hasBack ? m.removeOnly : m.remove}
+        aria-label={m.removeLabel(title)}
         onClick={onRemove}
       >
         <TrashIcon />
@@ -519,6 +453,7 @@ function AddRelation({
   errors,
   onAdd,
 }: AddProps) {
+  const m = messages().relation;
   const id = useId();
   const [target, setTarget] = useState("");
   const [description, setDescription] = useState("");
@@ -578,7 +513,7 @@ function AddRelation({
 
   return (
     <form
-      aria-label="Add relation"
+      aria-label={m.add}
       onSubmit={(e) => {
         e.preventDefault();
         void submit();
@@ -590,7 +525,7 @@ function AddRelation({
         }
       }}
     >
-      <label htmlFor={`${id}-target`}>Add relation to</label>
+      <label htmlFor={`${id}-target`}>{m.addTo}</label>
       <input
         id={`${id}-target`}
         ref={inputRef}
@@ -609,7 +544,9 @@ function AddRelation({
           <option key={c.note.guid} value={c.label} />
         ))}
       </datalist>
-      <label htmlFor={`${id}-description`}>Description</label>
+      <label htmlFor={`${id}-description`}>
+        {englishLabel(messages().description)}
+      </label>
       <input
         id={`${id}-description`}
         value={description}
@@ -626,12 +563,12 @@ function AddRelation({
               setReverse(e.target.checked);
             }}
           />{" "}
-          Also add reverse
+          {m.alsoReverse}
         </label>
       )}
       {reverse && canHaveReverse(note.type) && (
         <>
-          <label htmlFor={`${id}-reverse`}>Reverse description</label>
+          <label htmlFor={`${id}-reverse`}>{englishLabel(m.reverse)}</label>
           <input
             id={`${id}-reverse`}
             value={reverseText}
@@ -642,7 +579,7 @@ function AddRelation({
         </>
       )}
       {notice !== null && <p role="status">{notice}</p>}
-      <button type="submit">Add relation</button>
+      <button type="submit">{m.add}</button>
       <Errors messages={errors} />
     </form>
   );

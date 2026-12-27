@@ -15,6 +15,7 @@ import { plainText, titleOf } from "./lib/text";
 import type { NamedPeriod } from "./lib/periods";
 import { buildTimeline, type Link } from "./lib/timeline";
 import { setFilter, setScaling, viewStore } from "./lib/view";
+import { messages } from "./lib/messages";
 
 const NO_LINKS: Link[] = [];
 const NEXT_YEAR = new Date().getFullYear() + 1;
@@ -153,11 +154,12 @@ export function Timeline({
   const at = items.findIndex((i) => i.guid === active);
   const onlyEra = era !== undefined && era.name === period?.name;
 
+  const m = messages().time;
   return (
-    <section className="timeline" aria-label="Timeline">
+    <section className="timeline" aria-label={messages().timeline}>
       <div className="timeline-view">
         {items.length === 0 && eras.length === 0 && (
-          <p className="timeline-empty">No note matches the filters.</p>
+          <p className="timeline-empty">{m.noMatch}</p>
         )}
         <TimeAxis
           key={scaling}
@@ -182,7 +184,7 @@ export function Timeline({
             className="timeline-undated"
             title={undated.map((n) => titleOf(n)).join("\n")}
           >
-            {undated.length} not shown: no date
+            {m.undated(undated.length)}
           </span>
         )}
         {activeItem && (
@@ -194,12 +196,12 @@ export function Timeline({
               placed
                 ? shown.has(placed.guid)
                   ? null
-                  : "Hidden by the filters"
+                  : m.hiddenByFilters
                 : era
                   ? null
                   : selected && isCard(selected.type)
-                    ? "Shown at its related notes"
-                    : "Not on the timeline: no date"
+                    ? m.atRelated
+                    : m.noDate
             }
             gaps={curating ? context.gaps : null}
             pinned={selected !== null}

@@ -5,6 +5,8 @@ import { InboxButton } from "./Inbox";
 import { Menu } from "./Menu";
 import type { Session } from "./lib/api";
 import { viewHash } from "./lib/route";
+import { messages } from "./lib/messages";
+import { LanguageChoice, LanguageMenu } from "./LanguageMenu";
 
 export type NoteScreen = "note" | "graph";
 
@@ -48,6 +50,7 @@ export function Header({
   onInbox,
   onDraft,
 }: Props) {
+  const m = messages();
   const visiting = session !== null && !session.can_edit;
   const phoneMenu = (
     <PhoneMenu
@@ -61,7 +64,7 @@ export function Header({
   );
   const mainTitle = (
     <h1>
-      <a href={viewHash(visiting, null)} title="Go to the main page">
+      <a href={viewHash(visiting, null)} title={m.app.toMain}>
         Ultimate History
       </a>
     </h1>
@@ -74,10 +77,11 @@ export function Header({
         ) : (
           <a className="back" href={viewHash(false, null)}>
             <span aria-hidden="true">‹ </span>
-            <span className="sr-only">Back to the </span>List
+            <span className="sr-only">{m.app.backTo}</span>
+            {m.list}
           </a>
         )}
-        <nav aria-label="View">
+        <nav aria-label={m.app.view}>
           {(["note", "graph"] as const).map((screen) => (
             <button
               key={screen}
@@ -87,10 +91,10 @@ export function Header({
                 onNoteScreen(screen);
               }}
             >
-              {screen === "note" ? "Note" : "Graph"}
+              {screen === "note" ? m.note : m.graph}
             </button>
           ))}
-          <a href={viewHash(true, noteId)}>Timeline</a>
+          <a href={viewHash(true, noteId)}>{m.timeline}</a>
         </nav>
         {phoneMenu}
       </header>
@@ -99,7 +103,7 @@ export function Header({
   return (
     <header>
       {mainTitle}
-      <nav aria-label="View" title="Switch the view (v)">
+      <nav aria-label={m.app.view} title={m.app.switchView}>
         {[false, true].map((timeline) => (
           <a
             key={String(timeline)}
@@ -107,7 +111,7 @@ export function Header({
             aria-current={timeline === onTimeline ? "page" : undefined}
             onClick={phone && !timeline ? onList : undefined}
           >
-            {timeline ? "Timeline" : "List"}
+            {timeline ? m.timeline : m.list}
           </a>
         ))}
       </nav>
@@ -115,7 +119,7 @@ export function Header({
         phoneMenu
       ) : (
         <>
-          <span>{revision === null ? "" : `Revision ${String(revision)}`}</span>
+          <span>{revision === null ? "" : m.app.revision(revision)}</span>
           {allowed("sync") && (
             <AnkiActions>
               <AnkiErrors />
@@ -126,9 +130,10 @@ export function Header({
           {session?.hosted && <Account session={session} />}
           {session && (
             <button type="button" className="about-button" onClick={onAbout}>
-              About
+              {m.about}
             </button>
           )}
+          <LanguageMenu />
           <button type="button" onClick={onHelp}>
             ?
           </button>
@@ -149,18 +154,26 @@ function PhoneMenu({
   Props,
   "session" | "allowed" | "onAbout" | "onUndo" | "onInbox" | "onDraft"
 >) {
+  const m = messages();
   const account =
     session?.hosted === true && (session.user !== null || session.can_login);
   if (session === null) {
     return null;
   }
   return (
-    <Menu label="Menu" title="Menu" icon="☰" chosen={0}>
+    <Menu label={m.app.menu} title={m.app.menu} icon="☰" chosen={0}>
       {(close) => (
-        <div className="phone-menu" onClick={close}>
+        <div
+          className="phone-menu"
+          onClick={(e) => {
+            if (!(e.target as Element).closest(".language-choice")) {
+              close();
+            }
+          }}
+        >
           {allowed("undo") && (
             <button type="button" onClick={onUndo}>
-              Undo last change
+              {m.app.undo}
             </button>
           )}
           {onDraft && <DraftButton onOpen={onDraft} />}
@@ -168,8 +181,9 @@ function PhoneMenu({
           {allowed("sync") && <AnkiActions />}
           {account && <Account session={session} />}
           <button type="button" onClick={onAbout}>
-            About
+            {m.about}
           </button>
+          <LanguageChoice />
         </div>
       )}
     </Menu>

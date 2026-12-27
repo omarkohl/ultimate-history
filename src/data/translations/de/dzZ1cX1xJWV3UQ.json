@@ -1,0 +1,21 @@
+{
+  "guid": "Hm+4T,3vpG",
+  "name": "Ludwig XVI.",
+  "known_for": "letzter König von Frankreich vor der Revolution; 1793 mit der Guillotine hingerichtet",
+  "notes": "Ein Hobbyschlosser mit wenig Interesse an Politik. Sein Fluchtversuch nach Varennes 1791 zerstörte das Vertrauen des Volkes. Am 21. Januar 1793 hingerichtet; seine letzten Worte sollen gewesen sein: „Ich sterbe unschuldig an allen Verbrechen, die man mir zur Last legt.“",
+  "relations": {
+    "MCpueW81PWIxQA": "Revolutionär, der für Ludwigs Hinrichtung stimmte",
+    "Nz10JjBxXS9GTA": "Revolutionär, der für Ludwigs Hinrichtung stimmte",
+    "QCEmKGJ1KU0pQA": "Zeit, die offiziell erst Monate nach seiner Hinrichtung begann",
+    "T2wrK2MhdXY_Og": "Ehefrau aus der österreichischen Kaiserfamilie, deren Unbeliebtheit der Monarchie schadete",
+    "Y0lMUCpVRioxXw": "General, der die Monarchie mit einer Verfassung retten wollte",
+    "YWowTntkI0ZucA": "Aufstand in Paris drei Tage, nachdem Ludwig den Minister Necker entlassen hatte",
+    "byR0SHg6MllzUQ": "Krieg, den er unterstützte, um Großbritannien zu schwächen, um den Preis einer Finanzkrise",
+    "d3U4STx3Q2YkWA": "Revolution, die ihn 1792 absetzte und im Januar 1793 hinrichtete"
+  },
+  "checked": {
+    "relations": {
+      "QCEmKGJ1KU0pQA": "aaf5971e"
+    }
+  }
+}

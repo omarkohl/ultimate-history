@@ -3,10 +3,13 @@ import { ApiError, type FeedbackMessage, type Review } from "./api";
 import { fieldLabel } from "./editor";
 import {
   createFeedbackStore,
+  filterMessages,
   mailLink,
+  notesOf,
   partsOf,
   readContact,
   saveContact,
+  select,
 } from "./feedback";
 
 const message = (id: number): FeedbackMessage => ({
@@ -65,14 +68,14 @@ describe("feedback store", () => {
     const store = createFeedbackStore({
       ...NO_REVIEWS,
       getFeedback: () => Promise.resolve(open),
-      deleteFeedback: (id) => {
-        open = open.filter((m) => m.id !== id);
+      deleteFeedback: (ids) => {
+        open = open.filter((m) => !ids.includes(m.id));
         return Promise.resolve();
       },
     });
     await store.getState().load();
     expect(store.getState().messages.map((m) => m.id)).toEqual([1, 2]);
-    await store.getState().close(1);
+    await store.getState().close([1]);
     expect(store.getState().messages.map((m) => m.id)).toEqual([2]);
     expect(store.getState().error).toBeNull();
   });
@@ -88,7 +91,7 @@ describe("feedback store", () => {
       },
     });
     await store.getState().load();
-    await store.getState().close(1);
+    await store.getState().close([1]);
     expect(store.getState()).toMatchObject({
       messages: [],
       error: "closed already",
@@ -168,5 +171,58 @@ describe("the contact", () => {
     for (const other of ["@ann", "ann on GitHub", "javascript:x@y.z:1 ", ""]) {
       expect(mailLink(other)).toBeNull();
     }
+  });
+});
+
+describe("many messages", () => {
+  const about = (id: number, note: string, over = {}): FeedbackMessage => ({
+    ...message(id),
+    note_id: note,
+    note_title: `<i>${note}</i>`,
+    ...over,
+  });
+  const all = [
+    about(1, "Rome"),
+    message(2),
+    about(3, "Berlin", { contact: "Ann@example.org" }),
+    about(4, "Rome", { text: "wrong year" }),
+  ];
+
+  it("filters by note and searches the text, the note and the contact", () => {
+    const ids = (note: string, text: string) =>
+      filterMessages(all, { note, text }).map((m) => m.id);
+    expect(ids("", "")).toEqual([1, 2, 3, 4]);
+    expect(ids("Rome", "")).toEqual([1, 4]);
+    expect(ids("Rome", "YEAR")).toEqual([4]);
+    expect(ids("", "ann@")).toEqual([3]);
+    expect(ids("", "berlin")).toEqual([3]);
+    expect(notesOf(all)).toEqual([
+      { id: "Berlin", title: "Berlin", count: 1 },
+      { id: "Rome", title: "Rome", count: 2 },
+    ]);
+  });
+
+  it("selects one message or the range from the last one", () => {
+    const shown = [1, 3, 4, 7];
+    const one = select(new Set<number>(), shown, 3, true, null);
+    expect([...one]).toEqual([3]);
+    expect([...select(one, shown, 7, true, 3)]).toEqual([3, 4, 7]);
+    expect([...select(new Set(shown), shown, 1, false, 4)]).toEqual([7]);
+    // The last one is hidden by a filter now.
+    expect([...select(one, shown, 7, true, 99)]).toEqual([3, 7]);
+  });
+
+  it("deletes them with one request", async () => {
+    const seen: number[][] = [];
+    const store = createFeedbackStore({
+      ...NO_REVIEWS,
+      getFeedback: () => Promise.resolve([]),
+      deleteFeedback: (ids) => {
+        seen.push(ids);
+        return Promise.resolve();
+      },
+    });
+    expect(await store.getState().close([1, 4])).toBe(true);
+    expect(seen).toEqual([[1, 4]]);
   });
 });

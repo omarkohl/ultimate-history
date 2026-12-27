@@ -1,6 +1,6 @@
 import pytest
 
-from uh.dates import is_before, short_date, year_of
+from uh.dates import format_date, is_before, parse_date, short_date, year_of
 
 
 @pytest.mark.parametrize(
@@ -98,3 +98,33 @@ def test_is_before_compares_the_common_precision(
     first: str, second: str, expected: bool
 ) -> None:
     assert is_before(first, second) is expected
+
+
+LOCAL = [
+    ("18 June 1815", "18. Juni 1815", "18 de junio de 1815"),
+    ("1 March 1815", "1. März 1815", "1 de marzo de 1815"),
+    ("c. June 1815", "ca. Juni 1815", "c. junio de 1815"),
+    ("1815", "1815", "1815"),
+    ("c. 1760", "ca. 1760", "c. 1760"),
+    ("15 March 44 BCE", "15. März 44 v. Chr.", "15 de marzo de 44 a. C."),
+    ("c. 1,700,000 BCE", "ca. 1.700.000 v. Chr.", "c. 1 700 000 a. C."),
+    ("4,540,000,000 BCE", "4.540.000.000 v. Chr.", "4 540 000 000 a. C."),
+    ("", "", ""),
+]
+
+
+@pytest.mark.parametrize(("raw", "german", "spanish"), LOCAL)
+def test_a_date_has_the_form_of_each_language(
+    raw: str, german: str, spanish: str
+) -> None:
+    assert format_date(raw, None) == raw
+    assert format_date(raw, "de") == german
+    assert format_date(raw, "es") == spanish
+    assert parse_date(german, "de") == raw
+    assert parse_date(spanish, "es") == raw
+
+
+def test_a_text_that_is_no_date_stays_as_it_is() -> None:
+    assert format_date("soon", "de") == "soon"
+    assert parse_date("bald", "de") == "bald"
+    assert parse_date("31. Juni 1815", "de") == "31. Juni 1815"

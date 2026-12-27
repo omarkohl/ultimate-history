@@ -1,0 +1,12 @@
+{
+  "guid": "ihOvrAFyPV",
+  "name": "Sturm auf die Bastille",
+  "summary": "Pariser Volksmenge stürmte am 14. Juli 1789 die Festung Bastille, was den Beginn der Französischen Revolution markiert",
+  "picture_alt": "Gemälde des Angriffs auf die Festung mit Rauch und Soldaten",
+  "notes": "Die Bastille war eine königliche Festung und ein Gefängnis und galt als Symbol der königlichen Tyrannei. Ihr Fall wurde zum prägenden Augenblick der Revolution. Französisch: Bastille [bastij]",
+  "relations": {
+    "Y0lMUCpVRioxXw": "Ereignis, nach dem La Fayette Befehlshaber der Nationalgarde wurde",
+    "d3U4STx3Q2YkWA": "Revolution, deren symbolischer Beginn der Sturm wurde",
+    "dzZ1cX1xJWV3UQ": "König, dessen Entlassung des Ministers Necker am 11. Juli 1789 dem Sturm um drei Tage vorausging"
+  }
+}

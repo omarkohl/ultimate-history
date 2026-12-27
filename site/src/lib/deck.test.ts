@@ -1,7 +1,13 @@
 import { describe, expect, test } from "vitest";
-import { linkBetween, parseDeck, yearOf } from "./deck";
+import { linkBetween, parseDeck, storyOf, yearOf } from "./deck";
 
-const FIELDS = ["Name", "Date of Birth", "Date of Death", "Related Person 1"];
+const FIELDS = [
+  "Name",
+  "Date of Birth",
+  "Date of Death",
+  "Related Person 1",
+  "ID",
+];
 const EVENT_FIELDS = ["Name", "Start Date", "End Date", "Source & License"];
 
 const model = (name: string, fields: string[]) => ({
@@ -21,11 +27,18 @@ const deck = parseDeck({
         "31 March 1732",
         "1809",
         "Ludwig van Beethoven (1770–1827): his &quot;best&quot; <i>student</i>",
+        "haydn",
       ],
     },
     {
       note_model_uuid: "Person",
-      fields: ["Ludwig van Beethoven", "c. 16 December 1770", "1827", ""],
+      fields: [
+        "Ludwig van Beethoven",
+        "c. 16 December 1770",
+        "1827",
+        "",
+        "beethoven",
+      ],
     },
     {
       note_model_uuid: "Event",
@@ -71,5 +84,40 @@ describe("linkBetween", () => {
     expect(() =>
       linkBetween(deck, "Ludwig van Beethoven", "Joseph Haydn"),
     ).toThrow("Ludwig van Beethoven → Joseph Haydn");
+  });
+});
+
+describe("storyOf", () => {
+  const names = ["Joseph Haydn", "Ludwig van Beethoven"];
+  const translations = {
+    haydn: { name: "José Haydn", relations: { beethoven: "su <i>alumno</i>" } },
+    beethoven: { name: "Luis", relations: {} },
+  };
+  const translationOf = (id: string) =>
+    translations[id as keyof typeof translations];
+
+  test("tells the links in English", () => {
+    expect(storyOf(deck, names)).toEqual([
+      { id: "haydn", name: "Joseph Haydn", dates: "1732–1809", link: null },
+      {
+        id: "beethoven",
+        name: "Ludwig van Beethoven",
+        dates: "1770–1827",
+        link: 'his "best" student',
+      },
+    ]);
+  });
+
+  test("tells them in another language", () => {
+    expect(storyOf(deck, names, translationOf)).toMatchObject([
+      { name: "José Haydn", link: null },
+      { name: "Luis", link: "su alumno" },
+    ]);
+  });
+
+  test("a link without a translation stops the build", () => {
+    expect(() => storyOf(deck, [...names].reverse(), translationOf)).toThrow(
+      "Ludwig van Beethoven → Joseph Haydn",
+    );
   });
 });

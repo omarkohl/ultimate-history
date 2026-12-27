@@ -1,0 +1,11 @@
+{
+  "guid": "G{ce)_*IJ!",
+  "name": "Neolítico",
+  "summary": "Edad de la piedra pulida: se pasó de la caza y la recolección a la agricultura, se criaron animales y se vivió en poblados",
+  "picture_alt": "Fotografía de casas de adobe reconstruidas en Aşıklı Höyük, Turquía",
+  "notes": "El comienzo y el final varían mucho según la región.",
+  "relations": {
+    "RnVIQyx0dyN-QA": "vino después en Oriente Próximo, con una Edad del Cobre entre ambas",
+    "T1tJQD5sRXV2PA": "fue anterior, cuando se vivía de la caza y la recolección"
+  }
+}

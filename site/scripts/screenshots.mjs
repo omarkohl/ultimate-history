@@ -1,7 +1,10 @@
-// Takes the pictures of the app again: npm run screenshots -- <address of the app>
+// Takes the pictures of the app again: npm run screenshots -- <address of the app> [de|es]
+import { mkdirSync } from "node:fs";
 import { chromium } from "@playwright/test";
+import sharp from "sharp";
 
 const app = process.argv[2] ?? "https://app.ultimatehistory.org";
+const language = process.argv[3];
 const BEETHOVEN = "ZXBMNltBQUl2aw";
 const NAPOLEON = "enAhWWYkb2xRaQ";
 const LINCOLN = "S3I9QVBfZGp1UA";
@@ -30,9 +33,17 @@ const SHOTS = [
   },
 ];
 
+// The home page of each language shows these two.
+const shots = language
+  ? SHOTS.filter((s) => ["timeline", "phone"].includes(s.name))
+  : SHOTS;
+if (language) {
+  mkdirSync(`src/assets/home/${language}`, { recursive: true });
+}
+
 const browser = await chromium.launch();
 await Promise.all(
-  SHOTS.flatMap((shot) =>
+  shots.flatMap((shot) =>
     (shot.themes ?? ["light", "dark"]).map(async (colorScheme) => {
       const page = await browser.newPage({
         viewport: { width: shot.width, height: shot.height },
@@ -46,7 +57,9 @@ await Promise.all(
           JSON.stringify({ graph: 700, closed: ["list"] }),
         );
       });
-      await page.goto(`${app}/#/${shot.route}/${shot.note ?? BEETHOVEN}`);
+      await page.goto(
+        `${app}/?lang=${language ?? "en"}#/${shot.route}/${shot.note ?? BEETHOVEN}`,
+      );
       if (shot.name === "phone") {
         const title = page.getByRole("heading", { level: 2 });
         await title.evaluate((e) => {
@@ -74,9 +87,13 @@ await Promise.all(
         await page.evaluate(() => document.activeElement?.blur());
       }
       await page.waitForTimeout(800);
-      await page.screenshot({
-        path: `${shot.folder ?? "src/assets"}/${shot.name}-${colorScheme}.png`,
-      });
+      const file = `${shot.name}-${colorScheme}`;
+      const png = await page.screenshot();
+      await (language
+        ? sharp(png)
+            .webp({ quality: 85 })
+            .toFile(`src/assets/home/${language}/${file}.webp`)
+        : sharp(png).toFile(`${shot.folder ?? "src/assets"}/${file}.png`));
     }),
   ),
 );

@@ -21,12 +21,13 @@ other people must be able to help without much work for either side.
 
 - **The source is one JSON file per note in git,** with the relations that start at this note. A relation
   has the ID of its target, not its name and dates.
-- **The app writes `deck.json` itself.** The CSV files, `recipes/` and brain-brew go. CrowdAnki reads
-  exactly one `deck.json` per folder, so `build/` stays in git, but it changes only at a release.
+- **The app writes `deck.json` itself.** The CSV files, `recipes/` and brain-brew go. `build/` is
+  not in git: each GitHub release has one CrowdAnki ZIP file for each language. (Until 0.5.0 it was in git. That made
+  each clone bigger with each language, and the files were older than the data between two releases.)
 - **All note types get the field `ID`,** so that a card can link to its note in the app. A card template
   can read the fields, but not the GUID. The export fills the field.
-- **Edits made in Anki come as a pull request that is never merged.** The contributor exports with
-  CrowdAnki into `build/`. A command compares this with the release it comes from and lists the real edits
+- **Edits made in Anki come as a CrowdAnki export or as a diff** between the release and the export, in an issue. A
+  command compares this with the release it comes from and lists the real edits
   as a changeset. A person selects the edits, and the app applies them.
 
 ### Contributions in the app
@@ -69,7 +70,8 @@ Two edits at the same time to the same note, to neighbors in the file or to link
 
 - The fields of the note types change with 0.5.0. We avoid later changes, because each one needs special
   steps from all users ([deck-updates.md](../deck-updates.md)).
-- `build/` is older than the data between two releases.
+- CrowdAnki users cannot update with `git pull`. They download the ZIP file of the release, or build the deck.
+- The comparison of an export needs the files of its release on GitHub, so a release must keep them.
 - Contributors who edit files edit JSON. A table in Excel is no longer possible.
 - The database needs a backup. Without it, only feedback and drafts are lost, never a published note.
 - Anonymous feedback needs a limit for the number and the size of messages, and a privacy notice.

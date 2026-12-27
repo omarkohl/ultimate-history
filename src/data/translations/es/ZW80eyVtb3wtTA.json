@@ -1,0 +1,14 @@
+{
+  "guid": "si%Y/l*L}R",
+  "name": "Bombardeos atómicos sobre Hiroshima y Nagasaki",
+  "summary": "primer y único uso de armas nucleares en una guerra",
+  "picture_alt": "Dos fotografías de las nubes en forma de hongo sobre Hiroshima y Nagasaki",
+  "notes": "Las bombas, llamadas Little Boy y Fat Man, se desarrollaron en el Proyecto Manhattan. Murieron entre 150 000 y 246 000 personas, la mayoría civiles. Aún se debate si los bombardeos fueron necesarios para acabar la guerra.",
+  "relations": {
+    "QklhUS8uay48MA": "guerra que terminó pocos días después con la rendición japonesa",
+    "REo4OS5ZM0Z1Wg": "presidente que aprobó el uso de las bombas",
+    "ZUt3RFQwdyh1Lg": "emperador que se decidió por la rendición tras las bombas y la declaración de guerra soviética",
+    "azlIM2ZVJENPOw": "ataque con el que había empezado la guerra entre los dos países",
+    "djVdTkxmWUBtJg": "presidente que había iniciado el proyecto para construir la bomba"
+  }
+}

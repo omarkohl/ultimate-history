@@ -1,0 +1,13 @@
+{
+  "guid": "L@AaiSJSbK",
+  "name": "Großer Nordischer Krieg",
+  "summary": "Krieg, in dem Russland Schweden als führende Macht in Nordosteuropa ablöste",
+  "picture_alt": "Gemälde der Schlacht bei Poltawa",
+  "notes": "Die Entscheidungsschlacht fand 1709 bei Poltawa in der heutigen Ukraine statt, wo das Heer des schwedischen Königs Karl XII. vernichtet wurde. Im Frieden von Nystad erhielt Russland Estland, Livland und weitere baltische Gebiete.",
+  "relations": {
+    "RHVmY3hdIXwlOw": "gleichzeitiger Krieg in Westeuropa, der die Großmächte davon abhielt, einer der beiden Seiten zu helfen",
+    "T2ZFaiRyaittOw": "König, der Schweden ein Jahrhundert zuvor zur Großmacht gemacht hatte",
+    "UCFnJl8laSpHJg": "späterer Einmarsch, der aus ähnlichen Gründen scheiterte: Entfernung, Kälte und verbrannte Erde",
+    "cCNtbzpBe0ZzKg": "Zar, der die erste Schlacht bei Narva verlor, sein Heer neu aufbaute und den Krieg gewann"
+  }
+}

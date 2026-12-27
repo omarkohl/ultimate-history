@@ -1,0 +1,14 @@
+{
+  "guid": "F-p2NiSHcH",
+  "name": "Holocausto",
+  "summary": "genocidio en el que la Alemania nazi y sus colaboradores asesinaron a unos seis millones de judíos europeos",
+  "picture_alt": "Fotografía de judíos húngaros en el andén de Auschwitz-Birkenau, donde las SS elegían a quienes serían asesinados de inmediato",
+  "notes": "Dos tercios de los judíos de Europa fueron asesinados, en fusilamientos masivos y en campos de exterminio como Auschwitz-Birkenau, Treblinka y Sobibor. La Conferencia de Wannsee del 20 de enero de 1942 coordinó las deportaciones. Algunos historiadores sitúan el comienzo en 1933. El nombre hebreo es Shoá («catástrofe»). Los nazis también asesinaron a gitanos, personas con discapacidad, prisioneros de guerra soviéticos y otros.",
+  "relations": {
+    "QklhUS8uay48MA": "guerra al amparo de la cual tuvo lugar el genocidio",
+    "RWVSKktnanQ4JA": "invasión tras la que unidades móviles de exterminio iniciaron los fusilamientos masivos de judíos",
+    "SXlkRT8_dmlKKg": "pogromo de 1938 que marcó el paso de la discriminación a la violencia abierta",
+    "SkxjL3IoKCosYA": "comienzo de la dictadura nazi, que excluyó a los judíos de la vida pública desde sus primeros meses",
+    "ZFkyKmxAaTNLTA": "dictador cuyo antisemitismo era el centro de su ideología y que anunció en público la destrucción de los judíos"
+  }
+}

@@ -1,10 +1,12 @@
-// Takes the pictures of the cards in the docs again: npm run cards -- <address of the app>
-import { readFileSync } from "node:fs";
+// Takes the pictures of the cards in the docs again: npm run cards -- <address of the app> [de|es]
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
 
 const app = process.argv[2] ?? "https://app.ultimatehistory.org";
+const language = process.argv[3];
+const folder = `src/assets/docs/${language ? `${language}/` : ""}cards`;
 const NOTES = {
   person: "ZXBMNltBQUl2aw",
   event: "d3U4STx3Q2YkWA",
@@ -68,8 +70,21 @@ async function open(id, viewport) {
     bypassCSP: true,
   });
   await page.goto(`${app}/api/status`);
-  const response = await page.request.get(`${app}/api/notes/${id}/cards`);
-  return { page, ...(await response.json()) };
+  const read = async (query) => {
+    const url = `${app}/api/notes/${id}/cards${query}`;
+    return (await page.request.get(url)).json();
+  };
+  const english = await read("");
+  if (!language) {
+    return { page, ...english };
+  }
+  // The files have the English names of the cards in each language.
+  const { css, cards } = await read(`?language=${language}`);
+  return {
+    page,
+    css,
+    cards: cards.map((c, i) => ({ ...c, name: english.cards[i].name })),
+  };
 }
 
 async function show(page, css, html, theme, extra = "") {
@@ -115,9 +130,7 @@ async function shoot(type, id, theme) {
       });
       await sharp(png)
         .webp({ quality: 85 })
-        .toFile(
-          `src/assets/docs/cards/${type}-${slug(card.name)}-${side}-${theme}.webp`,
-        );
+        .toFile(`${folder}/${type}-${slug(card.name)}-${side}-${theme}.webp`);
     }
   }
   await page.close();
@@ -142,19 +155,34 @@ async function shootExample(example, theme) {
     .long::after{border-radius:0 0 14px 14px}`;
   for (const side of sides) {
     await show(page, css, card[side], theme, frame);
-    await page.screenshot({
-      path: `../docs/imgs/${file}-${NUMBERS[side]}-${side}${theme === "dark" ? "-dark" : ""}.png`,
-      omitBackground: true,
-    });
+    const png = await page.screenshot({ omitBackground: true });
+    if (language) {
+      await sharp(png)
+        .webp({ quality: 85 })
+        .toFile(`src/assets/home/${language}/${file}-${side}-${theme}.webp`);
+    } else {
+      const dark = theme === "dark" ? "-dark" : "";
+      writeFileSync(
+        `../docs/imgs/${file}-${NUMBERS[side]}-${side}${dark}.png`,
+        png,
+      );
+    }
   }
   await page.close();
 }
+
+const HOME = ["person-picture-to-name", "person-related-event", "qa"];
+const examples = language
+  ? EXAMPLES.filter((e) => HOME.includes(e.file))
+  : EXAMPLES;
+mkdirSync(folder, { recursive: true });
+mkdirSync(`src/assets/home/${language ?? ""}`, { recursive: true });
 
 const THEMES = ["light", "dark"];
 await Promise.all(
   THEMES.flatMap((theme) => [
     ...Object.entries(NOTES).map(([type, id]) => shoot(type, id, theme)),
-    ...EXAMPLES.map((example) => shootExample(example, theme)),
+    ...examples.map((example) => shootExample(example, theme)),
   ]),
 );
 await browser.close();

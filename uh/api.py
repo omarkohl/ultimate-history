@@ -4,6 +4,7 @@ import re
 import threading
 import uuid
 from collections.abc import AsyncGenerator, Callable
+from dataclasses import replace
 from datetime import UTC, datetime
 from html import unescape
 from pathlib import Path
@@ -23,34 +24,48 @@ from fastapi import (
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
 from uh.auth import AccessMiddleware, Hosting, auth_router, user_of
-from uh.cards import TemplateError, cards_of
-from uh.changeset import Changeset, Errors, Result, fields_of
+from uh.cards import cards_of
+from uh.changeset import Changeset, Errors, Marks, Result, Texts, fields_of
 from uh.dates import year_of
 from uh.draft import PICTURE, Key
 from uh.drafts import DraftError, Drafts, Pending, Person
-from uh.feedback import MAX_CONTACT, MAX_TEXT, Feedback, TooManyError
+from uh.feedback import (
+    MAX_CONTACT,
+    MAX_MESSAGES,
+    MAX_TEXT,
+    Feedback,
+    FullError,
+    TooSoonError,
+)
+from uh.history import History
 from uh.index import QueryError
+from uh.languages import read_wording, tag_names
+from uh.localize import localize
 from uh.mail import Mailer
 from uh.middleware import SecurityMiddleware, error_body
 from uh.model import (
+    LANGUAGES,
     MAX_IMPORTANT,
     TARGET_KINDS,
     Dataset,
+    Language,
     Note,
     NoteType,
     Relation,
     guid_of,
     note_id,
+    title_of,
 )
 from uh.note_models import read_note_model
 from uh.publish import Publisher
 from uh.store import MAX_UPLOAD_BYTES, FilesInvalidError, Store, UploadError
 from uh.sync import SyncError, SyncResult, sync
+from uh.translations import Place, report
 from uh.validation import Error, check_files, period_mismatches
 
 MAX_JSON_BYTES = 1_000_000
@@ -67,6 +82,11 @@ CONFLICT_CODES = {
     "empty_draft",
     "needs_note",
 }
+
+
+class TranslationOut(BaseModel):
+    guid: str
+    texts: dict[str, str]
 
 
 class NoteOut(BaseModel):
@@ -86,6 +106,7 @@ class NoteOut(BaseModel):
     notes: str
     source_license: str
     tags: list[str]
+    translations: dict[Language, TranslationOut]
     version: str
 
 
@@ -99,11 +120,29 @@ class RelationOut(BaseModel):
     description: str
     important: bool
     one_way: bool
+    translations: dict[Language, str]
+
+
+class PlaceOut(BaseModel):
+    note_id: str
+    guid: str
+    title: str
+    field: str
+    target_id: str | None
+    target_guid: str | None
+    target_title: str
+
+
+class TranslationsOut(BaseModel):
+    total: int
+    missing: list[PlaceOut]
+    old: list[PlaceOut]
 
 
 class TagOut(BaseModel):
     name: str
     description: str
+    names: dict[Language, str]
 
 
 class TagUsageOut(TagOut):
@@ -241,6 +280,10 @@ class FeedbackIn(BaseModel):
     ] = ""
 
 
+class MessagesIn(BaseModel):
+    ids: Annotated[list[int], Field(max_length=MAX_MESSAGES)]
+
+
 class FeedbackOut(BaseModel):
     id: int
     at: str
@@ -350,6 +393,7 @@ class CreateIn(BaseModel):
     type: NoteType
     fields: dict[str, str] = {}
     tags: list[str] = []
+    translations: Texts = {}
     ref: str | None = None
 
 
@@ -357,7 +401,11 @@ class PatchIn(BaseModel):
     model_config = ConfigDict(
         json_schema_extra={
             "examples": [
-                {"version": "0123456789abcdef", "fields": {"notes": "A new note"}}
+                {
+                    "version": "0123456789abcdef",
+                    "fields": {"notes": "A new note"},
+                    "translations": {"de": {"notes": "Eine neue Notiz"}},
+                }
             ]
         }
     )
@@ -365,6 +413,8 @@ class PatchIn(BaseModel):
     version: str | None = None
     fields: dict[str, str] = {}
     tags: list[str] | None = None
+    translations: Texts = {}
+    checked: Marks = {}
 
 
 class RelationIn(BaseModel):
@@ -384,6 +434,8 @@ class RelationIn(BaseModel):
     important: bool | None = None
     one_way: bool | None = None
     reverse_description: str | None = None
+    translations: dict[Language, str] = {}
+    checked: dict[Language, bool] = {}
 
 
 FAILED: dict[int | str, dict[str, Any]] = {
@@ -433,10 +485,6 @@ def parts_of(note: Note) -> tuple[str, ...]:
     return (*fields_of(note.type), *picture, "tags", "relations")
 
 
-def title_of(note: Note) -> str:
-    return note.name or note.question or note.text
-
-
 def with_media_urls(html: str) -> str:
     return LOCAL_IMAGE.sub(
         lambda m: f"{m[1]}/media/{quote(unescape(m[2]))}",
@@ -462,6 +510,11 @@ def note_out(ds: Dataset, n: Note) -> NoteOut:
         notes=n.notes,
         source_license=n.source_license,
         tags=list(n.tags),
+        translations={
+            k: TranslationOut(guid=t.guid, texts=t.texts)
+            for k in LANGUAGES
+            if (t := n.translations.get(k))
+        },
         version=ds.version(n.guid),
     )
 
@@ -478,6 +531,20 @@ def relation_out(ds: Dataset, r: Relation) -> RelationOut:
         description=r.description,
         important=r.important,
         one_way=r.one_way,
+        translations={k: r.translations[k] for k in LANGUAGES if k in r.translations},
+    )
+
+
+def place_out(ds: Dataset, place: Place) -> PlaceOut:
+    note, target = ds.note(place.guid), ds.note(place.target)
+    return PlaceOut(
+        note_id=note_id(place.guid),
+        guid=place.guid,
+        title=title_of(note) if note else "",
+        field=place.field,
+        target_id=note_id(place.target) if target else None,
+        target_guid=place.target or None,
+        target_title=title_of(target) if target else "",
     )
 
 
@@ -584,9 +651,10 @@ def shown(value: Any) -> str:
     if "hash" in value:
         return f"Picture: {value['alt']}"
     if "description" in value:
-        marks = [m for m in ("important", "one_way") if value[m]]
-        return " · ".join([value["description"], *marks]).replace("_", "-")
-    hidden = ("type", "relations")
+        marks = [m.replace("_", "-") for m in ("important", "one_way") if value[m]]
+        texts = [f"{k}: {v}" for k, v in value.get("translations", {}).items()]
+        return "\n".join([" · ".join([value["description"], *marks]), *texts])
+    hidden = ("type", "relations", "translations")
     return "\n".join(
         f"{name.replace('_', ' ').capitalize()}: {shown(v)}"
         for name, v in value.items()
@@ -603,6 +671,11 @@ def change_out(
         note = mine.note(guid) or published.note(guid)
         return title_of(note) if note else "a deleted note"
 
+    def text(value: Any) -> str:
+        if p.key.field.startswith("checked."):
+            return "The translation is still correct" if value else ""
+        return shown(value)
+
     key, change = p.key, p.change
     note = mine.note(key.guid) or published.note(key.guid)
     picture = key.field == PICTURE and change.new
@@ -616,8 +689,8 @@ def change_out(
         note_type=note.type if note else None,
         field=key.field.rstrip("."),
         target_title=title(key.target) if key.target else "",
-        old=shown(change.old),
-        new=shown(change.new),
+        old=text(change.old),
+        new=text(change.new),
         image=f"/api/uploads/{change.new['upload']}" if picture else None,
         conflict=now if p.conflict or p.blocked else None,
         can_keep=not p.blocked,
@@ -705,6 +778,7 @@ def build_api(
         if hosting.client_id:
             app.include_router(auth_router(hosting))
     snapshots: dict[str, str] = {}
+    history = History(store.repo_dir)
 
     last_sync: list[LastSyncOut | None] = [None]
 
@@ -761,6 +835,13 @@ def build_api(
             inverse=result.inverse,
         )
 
+    def names_of_tags() -> dict[str, dict[Language, str]]:
+        names: dict[str, dict[Language, str]] = {}
+        for language in LANGUAGES:
+            for tag, name in tag_names(store.repo_dir, language).items():
+                names.setdefault(tag, {})[language] = name
+        return names
+
     @api.get("/snapshot", responses={200: {"model": SnapshotOut}})
     def snapshot(request: Request, person: Someone, view: View) -> Response:
         revision, ds = view
@@ -772,12 +853,20 @@ def build_api(
             return Response(status_code=304, headers={"ETag": etag})
         body = snapshots.get(etag)
         if body is None:
+            names = names_of_tags()
             body = SnapshotOut(
                 boot=boot,
                 revision=revision,
                 notes=[note_out(ds, n) for n in ds.notes],
                 relations=[relation_out(ds, r) for r in ds.relations],
-                tags=[TagOut(name=t.name, description=t.description) for t in ds.tags],
+                tags=[
+                    TagOut(
+                        name=t.name,
+                        description=t.description,
+                        names=names.get(t.name, {}),
+                    )
+                    for t in ds.tags
+                ],
             ).model_dump_json()
             snapshots.clear()
             snapshots[etag] = body
@@ -785,6 +874,16 @@ def build_api(
             body,
             media_type="application/json",
             headers={"ETag": etag},
+        )
+
+    @api.get("/translations/{language}")
+    def translations(language: Language, view: View) -> TranslationsOut:
+        ds = view[1]
+        found = report(ds, language, history.committed(language))
+        return TranslationsOut(
+            total=found.total,
+            missing=[place_out(ds, p) for p in found.missing],
+            old=[place_out(ds, p) for p in found.old],
         )
 
     @api.get("/notes")
@@ -813,15 +912,19 @@ def build_api(
         "/notes/{id}/cards",
         responses={404: {"model": ErrorsOut}, 409: {"model": ErrorsOut}},
     )
-    def get_cards(id: str, view: View) -> CardsOut:
-        ds = view[1]
+    def get_cards(id: str, view: View, language: Language | None = None) -> CardsOut:
+        ds = localize(view[1], language)
         guid = guid_param(id, ds)
         note = ds.note(guid)
         assert note is not None
         try:
             model = read_note_model(store.repo_dir, note.type)
-            cards = cards_of(note, ds, model)
-        except (TemplateError, OSError) as e:
+            if language:
+                wording = read_wording(store.repo_dir, language)
+                model = wording.note_model(model)
+                note = replace(note, tags=tuple(map(wording.tag, note.tags)))
+            cards = cards_of(note, ds, model, language)
+        except (ValueError, OSError) as e:
             message = f"the Anki templates cannot be used: {e}"
             raise ApiError(409, "bad_template", message) from e
         return CardsOut(
@@ -995,10 +1098,12 @@ def build_api(
     @api.get("/tags")
     def tags(view: View) -> list[TagUsageOut]:
         ds = view[1]
+        names = names_of_tags()
         return [
             TagUsageOut(
                 name=t.name,
                 description=t.description,
+                names=names.get(t.name, {}),
                 count=sum(1 for n in ds.notes if t.name in n.tags),
             )
             for t in ds.tags
@@ -1069,22 +1174,10 @@ def build_api(
             open_feedback().add(
                 address, guid, body.text, body.field or "", body.contact
             )
-        except TooManyError as e:
-            raise ApiError(429, "too_many", str(e)) from e
-        if mailer and hosting:
-            title = title_of(note) if note else ""
-            lines = [
-                body.text,
-                "",
-                f"Note: {title}" if note else "",
-                f"Field: {body.field.replace('_', ' ')}" if body.field else "",
-                f"Contact: {body.contact}" if body.contact else "",
-                f"{hosting.public_url}/#/note/{note_id(guid)}"
-                if note
-                else hosting.public_url,
-            ]
-            subject = f"Feedback: {title}" if note else "Feedback"
-            mailer.notify(subject, "\n".join(lines), body.contact)
+        except TooSoonError as e:
+            raise ApiError(429, "too_soon", str(e)) from e
+        except FullError as e:
+            raise ApiError(429, "inbox_full", str(e)) from e
 
     @api.get("/feedback")
     def get_feedback() -> list[FeedbackOut]:
@@ -1104,10 +1197,9 @@ def build_api(
             for note in [ds.note(m.note)]
         ]
 
-    @api.delete("/feedback/{message}", status_code=204, responses=FAILED)
-    def delete_feedback(message: int) -> None:
-        if not open_feedback().close(message):
-            raise ApiError(404, "not_found", "this message is closed already")
+    @api.post("/feedback/delete", status_code=204, responses=FAILED)
+    def delete_many(body: MessagesIn) -> None:
+        open_feedback().close(body.ids)
 
     @api.get("/draft")
     def get_draft(own: Own, view: View) -> DraftOut:

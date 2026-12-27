@@ -1,0 +1,19 @@
+{
+  "guid": "vze>3jw.=-",
+  "name": "Heinrich IV. von Frankreich",
+  "known_for": "erster französischer König aus dem Haus Bourbon, ein ehemaliger Protestant, der die Religionskriege in seinem Land beendete",
+  "picture_alt": "Gemälde Heinrichs mit grauem Bart, schwarzer Kleidung und großer weißer Halskrause",
+  "notes": "1593 wurde er katholisch, um von Paris anerkannt zu werden. Der berühmte Satz „Paris ist eine Messe wert“ stammt vielleicht nicht von ihm. Der katholische Fanatiker François Ravaillac erstach ihn in seiner Kutsche.",
+  "relations": {
+    "R01jLkZGJT13Iw": "Erlass, mit dem er nach Jahrzehnten des Bürgerkriegs seine früheren protestantischen Glaubensgenossen schützte",
+    "RSNnLWNXXzVgVA": "Enkel, der sein Werk der religiösen Duldung zerstörte",
+    "TVpDfF5uMUJWcA": "spätere Entscheidung, die die von ihm gewährte Duldung beendete",
+    "Y3p1bVdmUkZoLw": "Sohn, der ihm mit acht Jahren auf den Thron folgte",
+    "aEBPTXg8RnN5Rw": "Schwiegersohn, dem er nie begegnete"
+  },
+  "checked": {
+    "relations": {
+      "aEBPTXg8RnN5Rw": "c8b2d3ff"
+    }
+  }
+}

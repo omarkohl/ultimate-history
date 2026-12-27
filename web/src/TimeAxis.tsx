@@ -45,6 +45,8 @@ import {
   type Link,
   type TimelineItem,
 } from "./lib/timeline";
+import { messages } from "./lib/messages";
+import { Rich } from "./Rich";
 
 const START_SCALE = 5;
 const ROW = 26;
@@ -105,7 +107,7 @@ const Bar = memo(function Bar({
       data-guid={item.guid}
       tabIndex={tabbable ? 0 : -1}
       draggable={false}
-      aria-label={`${item.name}, ${item.dates}, ${item.type}${item.cards.length > 0 ? `, ${String(item.cards.length)} questions` : ""}`}
+      aria-label={`${item.name}, ${item.dates}, ${messages().type[item.type]}${item.cards.length > 0 ? `, ${messages().time.questions(item.cards.length)}` : ""}`}
     >
       <span className="tl-label" style={{ maxWidth: MAX_LABEL }}>
         {item.name}
@@ -136,7 +138,7 @@ const DotMark = memo(function DotMark({ dot, type, top, onZoom }: DotProps) {
       type="button"
       className={`tl-dot is-${type}`}
       style={placed(dot.at, dot.at, top)}
-      aria-label={`${String(dot.items.length)} ${type}s, zoom in`}
+      aria-label={messages().time.dot[type](dot.items.length)}
       onClick={(e) => {
         const box = e.currentTarget.getBoundingClientRect();
         onZoom(box.left + box.width / 2);
@@ -147,7 +149,7 @@ const DotMark = memo(function DotMark({ dot, type, top, onZoom }: DotProps) {
         {dot.items.slice(0, DOT_NAMES).map((i) => (
           <span key={i.guid}>{i.name}</span>
         ))}
-        {rest > 0 && <em>and {rest} more: click to zoom in</em>}
+        {rest > 0 && <em>{messages().time.more(rest)}</em>}
       </span>
     </button>
   );
@@ -202,8 +204,8 @@ function AxisHeader({ axis, scale, seen, period, onCenter }: AxisProps) {
     <div
       className="tl-axis"
       role="group"
-      aria-label="Years"
-      title="Click a year to center it, drag to move the timeline"
+      aria-label={messages().time.years}
+      title={messages().time.yearsTitle}
       style={{ height: HEADER }}
       onClick={(e) => {
         onCenter(e.clientX);
@@ -401,7 +403,7 @@ export function TimeAxis({
     );
     if (eras.length > 0) {
       const packed = packRows(eras, axis, packedFor, (e) => nameWidth(e.guid));
-      headings.push({ label: "Periods", top });
+      headings.push({ label: messages().types.period, top });
       for (const e of eras) {
         const r = packed.rows.get(e.guid) ?? 0;
         shownPeriods.push({ period: e.period, top: top + HEADING + r * ROW });
@@ -417,7 +419,7 @@ export function TimeAxis({
       const packed = packRows(crowd.bars, axis, packedFor, labelWidth);
       bars.push(...crowd.bars);
       headings.push({
-        label: type === "event" ? "Events" : "Persons",
+        label: messages().types[type],
         top,
       });
       for (const dot of crowd.dots) {
@@ -898,31 +900,18 @@ export function TimeAxis({
     e.preventDefault();
   };
 
+  const m = messages().time;
   return (
     <>
       {createPortal(
         <>
-          <Hint label="About the bar with all time">
+          <Hint label={m.barAbout}>
             <p>
-              <strong>All of time in one bar.</strong> Each step to the left
-              goes back 10 times further: 100 years ago, 1,000, 10,000, and so
-              on to the formation of the Earth. Each step has about the same
-              width, so recent centuries get much more room than their real
-              share.
+              <Rich text={m.bar1} />
             </p>
-            <p>
-              On a true scale, if the bar were 1 km long, the last 5,000 years
-              would be its last millimeter.
-            </p>
-            <p>
-              The blue window shows the years that you see below. Drag it to
-              move in time{touch ? "" : ", or drag its edges to zoom"}. For the
-              same number of years, it is narrower in older times.
-            </p>
-            <p>
-              The gray bars show where the notes are. Click near one to go to
-              its note.
-            </p>
+            <p>{m.bar2}</p>
+            <p>{touch ? m.bar3Touch : m.bar3}</p>
+            <p>{m.bar4}</p>
           </Hint>
           <Overview
             oldest={oldest}
@@ -936,12 +925,12 @@ export function TimeAxis({
             }}
             onResize={resize}
           />
-          <div className="timeline-zoom" role="group" aria-label="Zoom">
+          <div className="timeline-zoom" role="group" aria-label={m.zoom}>
             <button
               type="button"
               className="zoom-step"
-              aria-label="Zoom out"
-              title="Zoom out (-)"
+              aria-label={m.zoomOut}
+              title={m.zoomOutTitle}
               onClick={() => {
                 zoom(1 / ZOOM_STEP);
               }}
@@ -951,8 +940,8 @@ export function TimeAxis({
             <button
               type="button"
               className="zoom-step"
-              aria-label="Zoom in"
-              title="Zoom in (+, Ctrl+wheel)"
+              aria-label={m.zoomIn}
+              title={m.zoomInTitle}
               onClick={() => {
                 zoom(ZOOM_STEP);
               }}
@@ -963,14 +952,14 @@ export function TimeAxis({
               type="button"
               title={
                 period
-                  ? `Fit ${formatPeriod(period)} to the window (0)`
+                  ? m.fitPeriod(formatPeriod(period))
                   : whole.log
-                    ? "Show all time (0)"
-                    : "Show the recorded history of these notes (0)"
+                    ? m.fitAll
+                    : m.fitHistory
               }
               onClick={fitAll}
             >
-              Fit
+              {m.fit}
             </button>
           </div>
         </>,
@@ -980,7 +969,7 @@ export function TimeAxis({
         ref={scroller}
         className={`tl${activeItem ? " has-active" : ""}`}
         role="group"
-        aria-label="Time axis"
+        aria-label={m.axis}
         tabIndex={-1}
         onScroll={(e) => {
           syncView();

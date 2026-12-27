@@ -5,9 +5,11 @@ import { packRows } from "../lib/chart";
 interface Props {
   deck: Deck;
   bright: string[];
+  /** What the three colors mean. */
+  labels: { life: string; event: string; story: string };
 }
 
-const { deck, bright } = Astro.props;
+const { deck, bright, labels } = Astro.props;
 const FROM = 1540;
 const TO = 1960;
 const lives = packRows(deck.persons, { from: FROM, to: TO, gap: 6 });
@@ -52,13 +54,16 @@ const share = (year: number) => `${((year - FROM) / (TO - FROM)) * 100}%`;
   </div>
   <figcaption>
     <span>
-      <i class="key-life"></i>a life in the deck
+      <i class="key-life"></i>
+      {labels.life}
     </span>
     <span>
-      <i class="key-event"></i>an event
+      <i class="key-event"></i>
+      {labels.event}
     </span>
     <span>
-      <i class="key-bright"></i>the people in the story below
+      <i class="key-bright"></i>
+      {labels.story}
     </span>
   </figcaption>
 </figure>

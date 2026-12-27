@@ -1,0 +1,17 @@
+{
+  "guid": "z>o]r>.`l~",
+  "name": "Faustina die Jüngere",
+  "known_for": "römische Kaiserin; Ehefrau Mark Aurels; Mutter von Commodus und Lucilla",
+  "notes": "Sie gebar Mark Aurel mindestens 13 Kinder, von denen die meisten jung starben. Sie begleitete ihn auf seinen Feldzügen und erhielt dafür den Titel „Mutter des Feldlagers“. Antike Quellen warfen ihr Untreue und eine Beteiligung am Aufstand des Avidius Cassius vor, doch Mark Aurel verteidigte stets ihre Ehre. Einige Quellen nennen 176 als ihr Todesjahr.",
+  "relations": {
+    "K11MclVtIypsQw": "Ehemann seit 145, dem sie mindestens 13 Kinder gebar und den sie auf Feldzügen begleitete",
+    "Q35NZzBKQE51ew": "Vater, dessen Adoptivsohn und Nachfolger Mark Aurel sie heiratete",
+    "U09EITBXQEBAKg": "Sohn, der als einziger ihrer Söhne das Erwachsenenalter erreichte; sie hatte mindestens 13 Kinder",
+    "VF5BKkhQPiMpXg": "Tochter; Lucilla war ihre älteste überlebende Tochter"
+  },
+  "checked": {
+    "relations": {
+      "VF5BKkhQPiMpXg": "3df3eeb5"
+    }
+  }
+}

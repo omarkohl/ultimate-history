@@ -1,0 +1,67 @@
+---
+title: CrowdAnki verwenden
+description: Installiere und aktualisiere das Ultimate-History-Deck mit der Erweiterung CrowdAnki und behalte deine eigenen Felder.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+[CrowdAnki](https://ankiweb.net/shared/info/1788670778) ist eine Erweiterung für Anki auf dem Computer. Verwende sie, wenn du deinen Text in den eigenen Feldern behalten möchtest, Änderungen vor der Veröffentlichung bekommen möchtest oder [helfen möchtest, das Deck zu verbessern](https://github.com/omarkohl/ultimate-history/blob/main/CONTRIBUTING.md) (auf Englisch).
+
+:::caution
+Hast du das Deck schon aus einer `.apkg`-Datei? Dann verschiebt CrowdAnki alle deine Karten in ein zweites Deck, dessen Name mit `_2` endet, und das erste Deck ist leer. Du behältst deinen Fortschritt.
+:::
+
+## Installieren
+
+<Steps>
+
+1. Wähle in Anki **Extras > Erweiterungen > Erweiterungen herunterladen**, gib den Code `1788670778` ein und starte Anki neu.
+
+2. Öffne die [neueste Version auf GitHub](https://github.com/omarkohl/ultimate-history/releases/latest), lade `Ultimate_History_DE_CrowdAnki.zip` herunter und entpacke die Datei.
+
+3. Wähle in Anki **Datei > CrowdAnki: Import from disk** und dann den entpackten Ordner `Ultimate_History_DE`.
+
+</Steps>
+
+## Aktualisieren
+
+<Steps>
+
+1. Lade die neue Datei `Ultimate_History_DE_CrowdAnki.zip` aus der [neuesten Version](https://github.com/omarkohl/ultimate-history/releases/latest) herunter und entpacke sie.
+
+2. Wähle **Datei > CrowdAnki: Import from disk** und dann den Ordner `Ultimate_History_DE`.
+
+3. Wähle die [eigenen Felder](#deine-eigenen-felder-behalten), die du behalten möchtest, und klicke auf **OK**.
+
+</Steps>
+
+Das englische Deck ist in der Datei `Ultimate_History_CrowdAnki.zip`. Bei seiner Aktualisierung von 0.4.0 auf 0.5.0 zeigt CrowdAnki fünf Fenster „Notiztyp ändern“. Klicke in jedem auf **OK** und ändere nichts.
+
+## Deine eigenen Felder behalten
+
+Einige Notiztypen haben Felder für deinen eigenen Text:
+
+- Eigene Notizen
+- Eigener Bezug Person 1 bis 3
+- Eigener Bezug Ereignis 1 bis 3
+
+Jeder Import zeigt die Liste **Personal Fields**. Wähle für jeden Notiztyp die Felder aus, die du verwendest. CrowdAnki behält dann ihren Inhalt.
+
+<Shot
+  name="anki/crowdanki"
+  alt="Importfenster von CrowdAnki mit dem englischen Deck: In der Liste Personal Fields sind Personal Related Person 1 bis 3 ausgewählt"
+  width={560}
+/>
+
+## Änderungen vor einer neuen Version bekommen
+
+Erstelle das Deck selbst. Du brauchst [Git](https://git-scm.com/) und [uv](https://docs.astral.sh/uv/):
+
+```bash
+git clone https://github.com/omarkohl/ultimate-history.git
+cd ultimate-history
+uv run main.py sync
+```
+
+Importiere dann den Ordner `build/Ultimate_History_DE`. Führe später `git pull` und `uv run main.py sync` erneut aus.

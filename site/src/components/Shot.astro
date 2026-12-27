@@ -1,9 +1,10 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import { languageOf } from "../lib/language";
 
 interface Props {
-  /** File name in `assets/docs/` without `-light.png`. */
+  /** File name in `assets/docs/`, or in its folder of the language, without `-light.png`. */
   name: string;
   alt: string;
   width?: number;
@@ -14,10 +15,13 @@ const files = import.meta.glob<{ default: ImageMetadata }>(
   "../assets/docs/**/*.{png,webp}",
   { eager: true },
 );
-const find = (theme: string) => {
-  const file = Object.entries(files).find(([path]) =>
-    path.replace(/\.\w+$/, "").endsWith(`/docs/${name}-${theme}`),
+const language = languageOf(Astro.currentLocale);
+const read = (path: string) =>
+  Object.entries(files).find(
+    ([file]) => file.replace(/\.\w+$/, "") === `../assets/docs/${path}`,
   );
+const find = (theme: string) => {
+  const file = read(`${language}/${name}-${theme}`) ?? read(`${name}-${theme}`);
   if (!file) {
     throw new Error(`no picture ${name}-${theme}`);
   }

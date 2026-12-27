@@ -1,0 +1,12 @@
+{
+  "guid": "vs/-Jen*@3",
+  "name": "Paleolítico",
+  "summary": "Edad de la piedra tallada: se vivía en pequeños grupos de cazadores y recolectores y se fabricaban herramientas de piedra tallada",
+  "picture_alt": "Pintura rupestre de un uro y otros animales en Lascaux",
+  "notes": "El comienzo es la fecha de las primeras herramientas de piedra conocidas. El final varía según la región.",
+  "relations": {
+    "QVlmRV5-RFZyKw": "época de glaciaciones a la que pertenece la mayor parte",
+    "QihfeWQuamhPbA": "vino después, cuando se pasó de la caza y la recolección a la agricultura; en muchas regiones hubo un Mesolítico entre ambos",
+    "aEhQNTd6L21jTQ": "especie temprana de Homo con un uso más avanzado de herramientas"
+  }
+}

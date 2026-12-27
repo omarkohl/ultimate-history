@@ -1,0 +1,12 @@
+{
+  "guid": "L,k[buASAk",
+  "name": "Dritter Punischer Krieg",
+  "summary": "Krieg, in dem Rom die Stadt Karthago zerstörte und die überlebenden Einwohner versklavte",
+  "picture_alt": "Gemälde römischer Soldaten mit einem Katapult bei der Belagerung Karthagos",
+  "notes": "Der Senator Cato der Ältere hatte diese Zerstörung jahrelang gefordert; er soll jede Rede damit beendet haben. Die Geschichte, die Römer hätten Salz auf den Boden gestreut, ist eine moderne Erfindung. Das Gebiet wurde zur römischen Provinz Africa.",
+  "relations": {
+    "UHBiPk49MEh4KA": "am Ende von Scipio Aemilianus befehligt, dem Adoptivenkel des Siegers von Zama",
+    "dyRRLiR4cm5Qeg": "die Angst, die seine Feldzüge in Rom hinterlassen hatten, war ein Grund für die Zerstörung Karthagos",
+    "eXk-TT5gbi5pcw": "früherer Krieg, nach dem Karthago ohne Flotte und ohne Verbündete war"
+  }
+}

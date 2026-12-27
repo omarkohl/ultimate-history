@@ -1,0 +1,14 @@
+{
+  "guid": "^K&sY|Wsy",
+  "name": "Mijaíl Bakunin",
+  "known_for": "anarquista revolucionario ruso; rival de Marx en la Primera Internacional; defensor del colectivismo revolucionario",
+  "picture_alt": "Primer plano de Bakunin",
+  "notes": "Defendió el anarquismo revolucionario y la abolición del Estado. Participó en el levantamiento de Dresde, en la ola revolucionaria de 1848, y pasó seis años en prisión antes de ser desterrado a Siberia. Escapó y se unió a la Primera Internacional, donde su socialismo libertario chocó con el enfoque centralista de Marx. Fue expulsado de la Internacional en 1872. Sus ideas influyeron profundamente en los movimientos anarquistas de todo el mundo. Nació el 18 de mayo de 1814 según el calendario juliano.",
+  "relations": {
+    "RHR5WnE1VTlScQ": "ola de levantamientos en la que participó Bakunin, lo que llevó a su detención y finalmente al destierro",
+    "Rm5YPXB4MypiLg": "rival ideológico a cuyo socialismo autoritario se opuso Bakunin en la Primera Internacional",
+    "Z2dOKHR5Kjx0dg": "organización socialista en la que Bakunin y Marx chocaron por la estrategia y la filosofía, lo que llevó a su escisión",
+    "b2s3c2RubyEuMw": "colaborador de Marx que participó en la expulsión de Bakunin de la Internacional",
+    "bn1dbUE-VjxvIQ": "zar cuyo régimen quería derrocar Bakunin mediante la acción revolucionaria"
+  }
+}

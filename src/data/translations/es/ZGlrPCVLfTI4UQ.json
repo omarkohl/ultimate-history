@@ -1,0 +1,17 @@
+{
+  "guid": "K$,QY=G!%4",
+  "name": "Faustina la Menor",
+  "known_for": "emperatriz romana; esposa de Marco Aurelio; madre de Cómodo y Lucila",
+  "notes": "Dio a Marco Aurelio al menos 13 hijos, aunque la mayoría murieron jóvenes. Lo acompañó en sus campañas militares, por lo que los soldados le dieron el título de «Madre de los campamentos». Las fuentes antiguas la acusaron de infidelidad y de participar en la revuelta de Avidio Casio, pero Marco Aurelio siempre defendió su honor. Algunas fuentes dan 176 como año de su muerte.",
+  "relations": {
+    "K11MclVtIypsQw": "marido desde 145, a quien dio al menos 13 hijos y acompañó en campañas militares",
+    "Q35NZzBKQE51ew": "padre, con cuyo hijo adoptivo y sucesor, Marco Aurelio, se casó",
+    "U09EITBXQEBAKg": "hijo, el único de sus hijos varones que llegó a la edad adulta; ella tuvo al menos 13 hijos",
+    "VF5BKkhQPiMpXg": "hija; Lucila fue la mayor de sus hijas supervivientes"
+  },
+  "checked": {
+    "relations": {
+      "VF5BKkhQPiMpXg": "3df3eeb5"
+    }
+  }
+}

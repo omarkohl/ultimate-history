@@ -1,4 +1,5 @@
 import type { Changeset, Note } from "./api";
+import { messages } from "./messages";
 
 export const ACCEPT = "image/jpeg,image/png";
 export const MAX_BYTES = 10 * 1024 * 1024;
@@ -18,9 +19,9 @@ export function imageProblem(file: File): string | null {
       ? EXTENSIONS.has(extensionOf(file.name))
       : file.type in TYPES;
   if (!known) {
-    return "Only JPG or PNG pictures are allowed.";
+    return messages().pictures.format;
   }
-  return file.size > MAX_BYTES ? "The picture is larger than 10 MB." : null;
+  return file.size > MAX_BYTES ? messages().pictures.tooLarge : null;
 }
 
 /** The server takes the file type from the name; pasted images have none. */

@@ -1,12 +1,20 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CommentButton } from "./CommentButton";
 import { FieldEditor } from "./FieldEditor";
 import { Html } from "./Html";
 import { useClickOutside } from "./hooks";
 import type { Note } from "./lib/api";
-import { fieldLabel, fieldProblem, fieldValue, shorten } from "./lib/editor";
+import {
+  fieldLabel,
+  fieldProblem,
+  fieldValue,
+  shorten,
+  shownValue,
+  typedValue,
+} from "./lib/editor";
 import type { ApplyOutcome } from "./lib/store";
 import { plainText } from "./lib/text";
+import { messages } from "./lib/messages";
 
 interface Props {
   note: Note;
@@ -20,9 +28,24 @@ interface Props {
   onLost: (message: string) => void;
   /** Null where the site has no feedback. */
   onComment: (() => void) | null;
+  /** Stands next to the label. */
+  mark?: ReactNode;
+  label?: string;
+  /** Shown while the field has no text of its own. */
+  fallback?: string;
 }
 
-export function Field({ note, field, onSave, onLost, onComment }: Props) {
+export function Field({
+  note,
+  field,
+  onSave,
+  onLost,
+  onComment,
+  mark,
+  label = fieldLabel(field, note.type),
+  fallback = "",
+}: Props) {
+  const m = messages();
   const [draft, setDraft] = useState<{ value: string; opened: string } | null>(
     null,
   );
@@ -30,8 +53,7 @@ export function Field({ note, field, onSave, onLost, onComment }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const refocus = useRef(false);
-  const label = fieldLabel(field, note.type);
-  const value = fieldValue(note, field);
+  const value = shownValue(field, fieldValue(note, field) || fallback);
 
   useEffect(() => {
     if (draft === null && refocus.current) {
@@ -53,21 +75,29 @@ export function Field({ note, field, onSave, onLost, onComment }: Props) {
     if (draft === null) {
       return;
     }
+    if (draft.value === value) {
+      close();
+      return;
+    }
     const problem = fieldProblem(field, draft.value);
     if (problem !== null) {
       setErrors([problem]);
       return;
     }
-    const outcome = await onSave(field, draft.value, draft.opened);
+    const outcome = await onSave(
+      field,
+      typedValue(field, draft.value),
+      draft.opened,
+    );
     if (outcome === null || outcome.ok) {
       close();
       return;
     }
-    const messages = outcome.errors.map((e) => e.message);
+    const reasons = outcome.errors.map((e) => e.message);
     if (box.current === null) {
-      onLost(`${label} was not saved: ${messages.join("; ")}`);
+      onLost(m.notSaved(label, reasons.join("; ")));
     } else {
-      setErrors(messages);
+      setErrors(reasons);
     }
   };
   useClickOutside(box, draft !== null, () => void save());
@@ -89,10 +119,10 @@ export function Field({ note, field, onSave, onLost, onComment }: Props) {
         />
         <p className="field-actions touch-only">
           <button type="button" className="primary" onClick={() => void save()}>
-            Save
+            {m.save}
           </button>
           <button type="button" onClick={close}>
-            Cancel
+            {m.cancel}
           </button>
         </p>
       </div>
@@ -103,6 +133,7 @@ export function Field({ note, field, onSave, onLost, onComment }: Props) {
       <dt>
         {label}
         {onComment && <CommentButton label={label} onClick={onComment} />}
+        {mark}
       </dt>
       <dd
         className="field-value"
@@ -115,8 +146,8 @@ export function Field({ note, field, onSave, onLost, onComment }: Props) {
         }}
       >
         {value === "" ? (
-          <span className="hint">(empty)</span>
-        ) : field === "picture_alt" ? (
+          <span className="hint">{m.empty}</span>
+        ) : field.endsWith("picture_alt") ? (
           value
         ) : (
           <Html html={value} />
@@ -126,8 +157,8 @@ export function Field({ note, field, onSave, onLost, onComment }: Props) {
           type="button"
           className="edit-button"
           data-field={field}
-          aria-label={`Edit ${label}: ${shorten(plainText(value), 40)}`}
-          title={`Edit ${label}`}
+          aria-label={`${m.editField(label)}: ${shorten(plainText(value), 40)}`}
+          title={m.editField(label)}
           onClick={open}
         >
           ✎

@@ -1,6 +1,6 @@
 import re
 from collections import defaultdict
-from collections.abc import Collection, Sequence
+from collections.abc import Callable, Collection, Sequence
 from dataclasses import dataclass, replace
 
 from uh.codec import (
@@ -9,9 +9,18 @@ from uh.codec import (
     encode,
     readable_description,
     readable_name,
+    translatable,
 )
 from uh.dates import is_before, year_of
-from uh.model import MAX_IMPORTANT, TARGET_KINDS, Dataset, Note, NoteType
+from uh.model import (
+    LANGUAGES,
+    MAX_IMPORTANT,
+    TARGET_KINDS,
+    Dataset,
+    Note,
+    NoteType,
+    Translation,
+)
 
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png")
 ADULT_AGE = 20
@@ -79,6 +88,8 @@ def _period(year: int) -> str:
 
 
 def _bad_html(text: str) -> str | None:
+    if "<" not in text:
+        return None
     rest = _HTML.sub("", text)
     if "<" not in rest:
         return None
@@ -146,6 +157,7 @@ def validate_data(dataset: Dataset) -> list[Error]:
     vocabulary = {t.name for t in dataset.tags}
     for note in dataset.notes:
         errors += _note_errors(note, vocabulary)
+    errors += _translation_errors(dataset)
     errors += _relation_errors(dataset)
     errors += _duplicate_errors(dataset)
     errors += _image_name_errors(dataset)
@@ -193,16 +205,73 @@ def _note_errors(note: Note, vocabulary: set[str]) -> list[Error]:
             add("tags", "unknown_tag", f"tag {tag!r} is not in tags.json")
     if len(set(note.tags)) != len(note.tags):
         add("tags", "duplicate_tag", "a tag is listed twice")
-    if note.type == "cloze":
-        rest = _CLOZE.sub("", note.text)
-        if not _CLOZE.search(note.text) or "{{" in rest or "}}" in rest:
-            add("text", "bad_cloze", "cloze needs {{c1::...}} and balanced braces")
+    if note.type == "cloze" and not _is_cloze(note.text):
+        add("text", "bad_cloze", _BAD_CLOZE)
+    return out
+
+
+_BAD_CLOZE = "cloze needs {{c1::...}} and balanced braces"
+
+
+def _is_cloze(text: str) -> bool:
+    rest = _CLOZE.sub("", text)
+    return bool(_CLOZE.search(text)) and "{{" not in rest and "}}" not in rest
+
+
+def _cloze_numbers(text: str) -> set[str]:
+    return {m[0].split("::")[0] for m in _CLOZE.finditer(text)}
+
+
+def _text_error(note: Note, name: str, text: str) -> tuple[str, str] | None:
+    english: str = getattr(note, name)
+    if not english:
+        return "nothing_to_translate", "there is no English text"
+    if text != text.strip():
+        return "whitespace", "leading or trailing whitespace"
+    if name != "picture_alt" and (html := _bad_html(text)):
+        return "bad_html", html
+    if name == "text" and not _is_cloze(text):
+        return "bad_cloze", _BAD_CLOZE
+    if name == "text" and _cloze_numbers(text) != _cloze_numbers(english):
+        return "cloze_differs", "the numbers of the hidden parts differ from English"
+    if name == "name" and not readable_name(replace(note, name=text)):
+        return "ambiguous_name", "remove ':', '–' or '(' from the name"
+    return None
+
+
+def _translation_errors(dataset: Dataset) -> list[Error]:
+    out: list[Error] = []
+    guids = {n.guid for n in dataset.notes}
+    for language in LANGUAGES:
+        names: set[tuple[str, str]] = set()
+        for note in dataset.notes:
+            found = note.translations.get(language, Translation())
+            start = f"translations.{language}"
+            if not found.guid:
+                msg = f"no GUID for {language}: run validate --auto-fix"
+                out.append(Error(note.guid, f"{start}.guid", "missing_guid", msg))
+            elif found.guid in guids:
+                msg = f"the GUID {found.guid!r} is used twice"
+                out.append(Error(note.guid, f"{start}.guid", "duplicate_guid", msg))
+            guids.add(found.guid)
+            for field in translatable(note.type):
+                text = found.texts.get(field, "")
+                if text and (problem := _text_error(note, field, text)):
+                    out.append(Error(note.guid, f"{start}.{field}", *problem))
+            if name := found.texts.get("name"):
+                if (note.type, name) in names:
+                    msg = f"{name!r} is used twice"
+                    out.append(
+                        Error(note.guid, f"{start}.name", "duplicate_value", msg)
+                    )
+                names.add((note.type, name))
     return out
 
 
 def _relation_errors(dataset: Dataset) -> list[Error]:
     out: list[Error] = []
     important: dict[tuple[str, str], int] = defaultdict(int)
+    readable = {n.guid for n in dataset.notes if readable_name(n)}
     for rel in dataset.relations:
         source, target = dataset.note(rel.source), dataset.note(rel.target)
         if source is None or target is None:
@@ -222,22 +291,23 @@ def _relation_errors(dataset: Dataset) -> list[Error]:
             out.append(Error(rel.source, "relations", "bad_target_type", msg))
         elif rel.important:
             important[(rel.source, target.type)] += 1
-        if html := _bad_html(rel.description):
-            msg = f"description for {target.name}: {html}"
-            out.append(Error(rel.source, "relations", "bad_html", msg))
-        if rel.description != rel.description.strip():
-            msg = f"description for {target.name}: whitespace at the ends"
-            out.append(Error(rel.source, "relations", "whitespace", msg))
-        elif (
-            rel.important
-            and readable_name(target)
-            and not readable_description(target, rel.description)
-        ):
-            msg = (
-                f"description for {target.name} contains a date in "
-                "parentheses before ':' or '–'; rephrase it"
-            )
-            out.append(Error(rel.source, "relations", "ambiguous_description", msg))
+        for text in (rel.description, *rel.translations.values()):
+            if html := _bad_html(text):
+                msg = f"description for {target.name}: {html}"
+                out.append(Error(rel.source, "relations", "bad_html", msg))
+            if text != text.strip():
+                msg = f"description for {target.name}: whitespace at the ends"
+                out.append(Error(rel.source, "relations", "whitespace", msg))
+            elif (
+                rel.important
+                and target.guid in readable
+                and not readable_description(target, text)
+            ):
+                msg = (
+                    f"description for {target.name} contains a date in "
+                    "parentheses before ':' or '–'; rephrase it"
+                )
+                out.append(Error(rel.source, "relations", "ambiguous_description", msg))
     for (guid, kind), count in sorted(important.items()):
         if count > MAX_IMPORTANT:
             msg = f"{count} important {kind} relations, at most {MAX_IMPORTANT}"
@@ -322,8 +392,15 @@ def check_files(files: dict[str, bytes], media_files: Collection[str]) -> list[E
     return errors
 
 
+def with_guids(note: Note, new_guid: Callable[[], str]) -> Note:
+    """Each note has a GUID for the deck of each language from the start."""
+    found = {k: note.translations.get(k, Translation()) for k in LANGUAGES}
+    made = {k: t if t.guid else replace(t, guid=new_guid()) for k, t in found.items()}
+    return replace(note, translations=made)
+
+
 def autofix(
-    files: dict[str, bytes], media_files: Sequence[str]
+    files: dict[str, bytes], media_files: Sequence[str], new_guid: Callable[[], str]
 ) -> FixResult | list[Error]:
     dataset = decode(files)
     if isinstance(dataset, LoadErrors):
@@ -347,5 +424,5 @@ def autofix(
             moved.add(note.picture)
             taken.add(new)
             note = replace(note, picture=new)
-        notes.append(note)
+        notes.append(with_guids(note, new_guid))
     return FixResult(encode(replace(dataset, notes=tuple(notes))), tuple(renames))

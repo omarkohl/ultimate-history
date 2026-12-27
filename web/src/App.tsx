@@ -21,6 +21,7 @@ import {
   TABLET,
   saveScrollPlace,
   useKeymap,
+  useLanguage,
   useMedia,
   useRoute,
   useScrollPlace,
@@ -39,13 +40,7 @@ import { Splitter } from "./Splitter";
 import { StatusProblems } from "./StatusProblems";
 import type { Note, NoteType, Relation } from "./lib/api";
 import { actionNoteType, isAction, type Action } from "./lib/keymap";
-import {
-  filterContext,
-  filterNotes,
-  NOTE_TYPES,
-  toggled,
-  TYPE_LABELS,
-} from "./lib/filter";
+import { filterContext, filterNotes, NOTE_TYPES, toggled } from "./lib/filter";
 import { buildGraph } from "./lib/graph";
 import { stepId } from "./lib/list";
 import type { Panel } from "./lib/panels";
@@ -58,16 +53,25 @@ import { snapshotStore } from "./lib/store";
 import { titleOf } from "./lib/text";
 import { setFilter, viewStore } from "./lib/view";
 import { panelStore } from "./panel-store";
+import { messages } from "./lib/messages";
+import { localizeNotes, localizeRelations, translatedOf } from "./lib/content";
+import { tagNames } from "./lib/tags";
+import { isOfNote } from "./lib/gaps";
+import { firstOther, type Language } from "./lib/language";
+import { translationStore, withTranslationGaps } from "./lib/translations";
 
-const PALETTE_ACTIONS: PaletteAction[] = [
-  { id: "help", label: "Show keyboard help" },
-  { id: "timeline", label: "Switch between the timeline and the list (v)" },
-  { id: "sync", label: "Sync with Anki (Ctrl+S)" },
-  ...NOTE_TYPES.map((t) => ({
-    id: `type-${t}`,
-    label: `Show only ${TYPE_LABELS[t]}, or all again`,
-  })),
-];
+function paletteActions(): PaletteAction[] {
+  const { palette, types } = messages();
+  return [
+    { id: "help", label: palette.help },
+    { id: "timeline", label: palette.timeline },
+    { id: "sync", label: palette.sync },
+    ...NOTE_TYPES.map((t) => ({
+      id: `type-${t}`,
+      label: palette.onlyType(types[t]),
+    })),
+  ];
+}
 
 const TIMELINE_ACTIONS = new Set<Action>([
   "palette",
@@ -88,16 +92,36 @@ const NONE_CLOSED: Panel[] = [];
 const NO_RELATIONS: Relation[] = [];
 const THIS_YEAR = new Date().getFullYear();
 
+function placeOf(
+  onTimeline: boolean,
+  creating: NoteType | null,
+  current: Note | null,
+): string | null {
+  const m = messages();
+  return onTimeline
+    ? m.timeline
+    : creating !== null
+      ? m.newNote[creating]
+      : current && titleOf(current);
+}
+
 export function App() {
+  const m = messages();
   const status = useStore(snapshotStore, (s) => s.status);
   const error = useStore(snapshotStore, (s) => s.error);
   const snapshot = useStore(snapshotStore, (s) => s.snapshot);
-  const byId = useStore(snapshotStore, (s) => s.byId);
-  const byGuid = useStore(snapshotStore, (s) => s.byGuid);
+  const englishByGuid = useStore(snapshotStore, (s) => s.byGuid);
   const byType = useStore(snapshotStore, (s) => s.byType);
   const session = useStore(sessionStore, (s) => s.session);
   const canEdit = session?.can_edit === true;
   const canPublish = session?.can_publish === true;
+  const language = useLanguage();
+  const translated = language === "en" ? null : language;
+  const report = useStore(translationStore);
+  const [translator, setTranslator] = useState<{
+    open: boolean;
+    language: Language;
+  }>({ open: false, language: firstOther(language) });
   const { onTimeline, noteId: routeId } = useRoute();
   const listWidth = useStore(panelStore, (s) => s.list);
   const graphWidth = useStore(panelStore, (s) => s.graph);
@@ -140,7 +164,7 @@ export function App() {
       statusStore.subscribe(({ outcome }, before) => {
         if (outcome?.errors.length === 0 && outcome !== before.outcome) {
           setNotice((old) => ({
-            text: "Sync done: no validation errors",
+            text: messages().app.syncDone,
             n: old.n + 1,
           }));
         }
@@ -159,25 +183,59 @@ export function App() {
   );
 
   const notes = useMemo(
-    () => NOTE_TYPES.flatMap((type) => byType[type]),
-    [byType],
+    () =>
+      localizeNotes(
+        NOTE_TYPES.flatMap((type) => byType[type]),
+        language,
+      ),
+    [byType, language],
   );
-  const relations = snapshot?.relations ?? NO_RELATIONS;
-  const context = useMemo(
-    () => filterContext(notes, relations),
-    [notes, relations],
+  const byGuid = useMemo(() => new Map(notes.map((n) => [n.guid, n])), [notes]);
+  const byId = useMemo(() => new Map(notes.map((n) => [n.id, n])), [notes]);
+  const original = snapshot?.relations ?? NO_RELATIONS;
+  const relations = useMemo(
+    () => localizeRelations(original, byGuid, language),
+    [original, byGuid, language],
   );
-  const periods = useMemo(() => namedPeriods(notes, THIS_YEAR), [notes]);
+  /** Names in the language of the notes, descriptions in English. */
+  const editable = useMemo(
+    () => localizeRelations(original, byGuid, language, false),
+    [original, byGuid, language],
+  );
+  const names = useMemo(
+    () => tagNames(snapshot?.tags ?? [], language),
+    [snapshot?.tags, language],
+  );
+  const filtersTranslations = filter.gap !== null && !isOfNote(filter.gap);
+  const reportFor = !canEdit
+    ? null
+    : translator.open || filtersTranslations
+      ? translatedOf(translator.language, language)
+      : translated;
+  const revision = snapshot?.revision;
+  useEffect(() => {
+    if (revision !== undefined) {
+      void translationStore.getState().load(reportFor);
+    }
+  }, [reportFor, revision]);
+  const { missing, old } = report;
+  const context = useMemo(() => {
+    const found = filterContext(notes, relations);
+    return {
+      ...found,
+      gaps: withTranslationGaps(found.gaps, { missing, old }),
+    };
+  }, [notes, relations, missing, old]);
+  const periods = useMemo(
+    () => namedPeriods(notes, THIS_YEAR, names),
+    [notes, names],
+  );
   const visible = useMemo(
     () => filterNotes(notes, filter, context),
     [notes, filter, context],
   );
   const current = routeId === null ? null : (byId.get(routeId) ?? null);
-  const place = onTimeline
-    ? "Timeline"
-    : creating !== null
-      ? `New ${creating.type}`
-      : current && titleOf(current);
+  const place = placeOf(onTimeline, creating?.type ?? null, current);
   useEffect(() => {
     document.title = place ? `${place} – Ultimate History` : "Ultimate History";
   }, [place]);
@@ -283,10 +341,12 @@ export function App() {
           .then((outcome) => {
             const text =
               outcome === null
-                ? "Nothing to undo"
+                ? messages().app.nothingToUndo
                 : outcome.ok
-                  ? "Undone"
-                  : `Undo refused: ${outcome.errors.map((e) => e.message).join("; ")}`;
+                  ? messages().app.undone
+                  : messages().app.undoRefused(
+                      outcome.errors.map((e) => e.message).join("; "),
+                    );
             setNotice((old) => ({ text, n: old.n + 1 }));
           });
       } else if (action === "filter") {
@@ -438,11 +498,11 @@ export function App() {
                 void snapshotStore.getState().load();
               }}
             >
-              Retry
+              {m.retry}
             </button>
           </p>
         )}
-        {!ready && status !== "error" && <p>Loading...</p>}
+        {!ready && status !== "error" && <p>{m.loading}</p>}
         {ready && onTimeline && <div className="time-bar" ref={setTimeBar} />}
         {ready && (
           <FilterBar
@@ -452,6 +512,8 @@ export function App() {
             filter={filter}
             shown={visible.length}
             curating={canEdit}
+            tagNames={names}
+            translated={reportFor !== null}
             hidden={phone && !tablet && !onTimeline && screen !== "list"}
             onChange={setFilter}
           >
@@ -487,21 +549,22 @@ export function App() {
             }
           >
             <section
-              aria-label="List"
+              aria-label={m.list}
+              data-panel="list"
               className={closed.includes("list") ? "is-closed" : undefined}
             >
               <div className="list-head">
-                {!phone && <PanelToggle panel="list" label="List" />}
+                {!phone && <PanelToggle panel="list" label={m.list} />}
                 {!closed.includes("list") && (
                   <>
-                    <span>{visible.length} notes</span>
+                    <span>{m.app.notes(visible.length)}</span>
                     {allowed("new-note") && (
                       <button
                         type="button"
-                        title="New note (n)"
+                        title={m.app.newTitle}
                         onClick={newNote}
                       >
-                        + New
+                        {m.app.newButton}
                       </button>
                     )}
                   </>
@@ -514,10 +577,11 @@ export function App() {
             {closed.includes("list") ? (
               <div />
             ) : (
-              <Splitter panel="list" label="Resize the list" side="left" />
+              <Splitter panel="list" label={m.app.resizeList} side="left" />
             )}
             <section
-              aria-label="Detail"
+              aria-label={m.app.detail}
+              data-panel="detail"
               ref={detail}
               onScrollEnd={saveScrollPlace}
             >
@@ -525,6 +589,7 @@ export function App() {
                 <NoteView
                   note={current}
                   relations={relations}
+                  tagNames={names}
                   byGuid={byGuid}
                   onFeedback={sendFeedback}
                 />
@@ -537,6 +602,8 @@ export function App() {
                     setCreating({ ...creating, type });
                   }}
                   vocabulary={snapshot?.tags ?? []}
+                  names={names}
+                  translated={translated !== null}
                   onCreated={(guid) => {
                     setCreating(null);
                     const created = snapshotStore.getState().byGuid.get(guid);
@@ -551,14 +618,23 @@ export function App() {
               ) : (
                 <NoteDetail
                   key={current?.id}
-                  note={current}
+                  note={current && (englishByGuid.get(current.guid) ?? current)}
+                  title={current ? titleOf(current) : ""}
+                  tagNames={names}
+                  translating={{
+                    ...translator,
+                    old,
+                    onChange: (change) => {
+                      setTranslator((now) => ({ ...now, ...change }));
+                    },
+                  }}
                   vocabulary={snapshot?.tags ?? []}
                   incoming={
                     relations.filter((r) => r.target_guid === current?.guid)
                       .length
                   }
                   notes={notes}
-                  relations={relations}
+                  relations={editable}
                   byGuid={byGuid}
                   onFeedback={sendFeedback}
                   onNewCard={(type) => {
@@ -581,13 +657,14 @@ export function App() {
             {closed.includes("graph") ? (
               <div />
             ) : (
-              <Splitter panel="graph" label="Resize the graph" side="right" />
+              <Splitter panel="graph" label={m.app.resizeGraph} side="right" />
             )}
             <aside
-              aria-label="Graph"
+              aria-label={m.graph}
+              data-panel="graph"
               className={closed.includes("graph") ? "is-closed" : undefined}
             >
-              {!phone && <PanelToggle panel="graph" label="Relations" />}
+              {!phone && <PanelToggle panel="graph" label={m.relations} />}
               {!closed.includes("graph") &&
                 current !== null &&
                 creating === null && (
@@ -604,7 +681,7 @@ export function App() {
         {overlay === "palette" && (
           <Palette
             notes={notes}
-            actions={PALETTE_ACTIONS.filter((a) => allowed(a.id))}
+            actions={paletteActions().filter((a) => allowed(a.id))}
             onPick={pick}
             onClose={() => {
               setOverlay(null);

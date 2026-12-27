@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useStore } from "zustand";
 import type { ApiErrorItem } from "./lib/api";
 import { statusStore, summarize } from "./lib/status";
+import { errorText, messages } from "./lib/messages";
 
 const SHOWN_ERRORS = 20;
 
@@ -12,11 +13,11 @@ export function ApiErrorList({ errors }: { errors: ApiErrorItem[] }) {
       <ul>
         {errors.slice(0, SHOWN_ERRORS).map((e, i) => (
           <li key={i}>
-            {e.code}: {e.message}
+            {e.code}: {errorText(e)}
           </li>
         ))}
       </ul>
-      {more > 0 && <p>and {String(more)} more (GET /api/validate lists all)</p>}
+      {more > 0 && <p>{messages().sync.more(more)}</p>}
     </>
   );
 }
@@ -31,7 +32,7 @@ export function AnkiErrors() {
   return (
     <div className="anki-errors">
       <div role="alert">
-        <p>{failure ?? "Done, but the data has errors:"}</p>
+        <p>{failure ?? messages().sync.dataErrors}</p>
         {errors.length > 0 && <ApiErrorList errors={errors} />}
       </div>
       <button
@@ -40,7 +41,7 @@ export function AnkiErrors() {
           statusStore.getState().dismiss();
         }}
       >
-        Close
+        {messages().close}
       </button>
     </div>
   );
@@ -59,7 +60,7 @@ export function AnkiActions({ children }: { children?: ReactNode }) {
           void statusStore.getState().run();
         }}
       >
-        {running ? "Syncing..." : "Sync"}
+        {running ? messages().sync.syncing : messages().sync.sync}
       </button>
       {children}
     </div>

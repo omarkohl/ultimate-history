@@ -1,0 +1,11 @@
+{
+  "guid": "K*69;<Js5b",
+  "name": "Proceso a Galileo",
+  "summary": "la Inquisición romana declaró a Galileo «vehementemente sospechoso de herejía» por defender el heliocentrismo; se retractó y vivió bajo arresto domiciliario el resto de su vida",
+  "picture_alt": "Pintura de Galileo de pie ante la Inquisición",
+  "notes": "El juicio siguió a la publicación de su Diálogo sobre los dos máximos sistemas del mundo en 1632.",
+  "relations": {
+    "RkNIZSEseCYyZQ": "condenado por su defensa del heliocentrismo y sometido a arresto domiciliario",
+    "c0w7KFtnPXV-cQ": "filósofo que renunció a publicar su Tratado del mundo a causa de la condena de Galileo"
+  }
+}

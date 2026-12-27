@@ -1,0 +1,12 @@
+{
+  "guid": "QANClbU~Ew",
+  "name": "Toma de la Bastilla",
+  "summary": "una multitud parisina asaltó la fortaleza de la Bastilla el 14 de julio de 1789, lo que marcó el comienzo de la Revolución francesa",
+  "picture_alt": "Pintura del ataque a la fortaleza con humo y soldados",
+  "notes": "La Bastilla era una fortaleza y prisión real que simbolizaba la tiranía de la monarquía. Su caída se convirtió en el momento decisivo de la Revolución. Francés: Bastille [bastij]",
+  "relations": {
+    "Y0lMUCpVRioxXw": "acontecimiento tras el que La Fayette pasó a mandar la Guardia Nacional",
+    "d3U4STx3Q2YkWA": "revolución de la que el asalto se convirtió en comienzo simbólico",
+    "dzZ1cX1xJWV3UQ": "rey cuya destitución del ministro Necker el 11 de julio de 1789 precedió en tres días al asalto"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "guid": "LE6yCXVb$E",
+  "name": "Jüdischer Krieg",
+  "summary": "Aufstand in Judäa gegen Rom, der mit der Zerstörung Jerusalems und seines Tempels endete",
+  "picture_alt": "Nachbildung des Reliefs am Titusbogen: Römische Soldaten tragen die Menora aus dem Tempel von Jerusalem",
+  "notes": "Der Tempel wurde im Jahr 70 zerstört; die Klagemauer ist ein Teil seiner Außenmauer. Die letzte Festung, Masada, fiel 73 oder 74. Die Hauptquelle ist Flavius Josephus, ein jüdischer Befehlshaber, der zu den Römern überlief.",
+  "relations": {
+    "RkRXdyNxLVBScA": "Feldherr, der Judäa 63 v. Chr. unter römische Kontrolle gebracht hatte",
+    "Si8_ekBrX1JtVw": "Kaiser, der den letzten großen jüdischen Aufstand niederschlug und auf den Trümmern Jerusalems eine römische Stadt gründete",
+    "Si94RndLXj1vYw": "Feldherr, der den Krieg führte, bis er Kaiser wurde und die Belagerung Jerusalems seinem Sohn Titus überließ",
+    "c0wsd3NEe05EYw": "Kaiser, unter dessen Herrschaft der Aufstand begann"
+  }
+}

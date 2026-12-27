@@ -1,4 +1,6 @@
 import type { NoteType } from "./api";
+import { messages } from "./messages";
+import type { Messages } from "./messages/en";
 
 export type Action =
   | "palette"
@@ -38,7 +40,7 @@ interface Binding {
   combos: string[];
   action: Action;
   keys: string;
-  description: string;
+  text?: keyof Messages["keys"];
 }
 
 const BINDINGS: Binding[] = [
@@ -46,80 +48,79 @@ const BINDINGS: Binding[] = [
     combos: ["Ctrl+k"],
     action: "palette",
     keys: "Ctrl+K",
-    description: "Jump to a note or run an action",
+    text: "palette",
   },
   {
     combos: ["/"],
     action: "filter",
     keys: "/",
-    description: "Search and filter",
+    text: "filter",
   },
-  { combos: ["j"], action: "next", keys: "j", description: "Next in list" },
-  { combos: ["k"], action: "prev", keys: "k", description: "Previous in list" },
+  { combos: ["j"], action: "next", keys: "j", text: "next" },
+  { combos: ["k"], action: "prev", keys: "k", text: "prev" },
   {
     combos: ["1"],
     action: "type-person",
     keys: "1-5",
-    description:
-      "Show only a type, or all again (person, event, QA, cloze, period)",
+    text: "types",
   },
-  { combos: ["2"], action: "type-event", keys: "", description: "" },
-  { combos: ["3"], action: "type-qa", keys: "", description: "" },
-  { combos: ["4"], action: "type-cloze", keys: "", description: "" },
-  { combos: ["5"], action: "type-period", keys: "", description: "" },
+  { combos: ["2"], action: "type-event", keys: "" },
+  { combos: ["3"], action: "type-qa", keys: "" },
+  { combos: ["4"], action: "type-cloze", keys: "" },
+  { combos: ["5"], action: "type-period", keys: "" },
   {
     combos: ["e", "Enter"],
     action: "edit",
     keys: "e / Enter",
-    description: "Edit focused field",
+    text: "edit",
   },
   {
     combos: ["Ctrl+Enter"],
     action: "save",
     keys: "Ctrl+Enter",
-    description: "Save",
+    text: "save",
   },
-  { combos: ["Escape"], action: "cancel", keys: "Esc", description: "Cancel" },
+  { combos: ["Escape"], action: "cancel", keys: "Esc", text: "cancel" },
   {
     combos: ["r"],
     action: "add-relation",
     keys: "r",
-    description: "Add relation",
+    text: "addRelation",
   },
-  { combos: ["g"], action: "graph", keys: "g", description: "Focus graph" },
+  { combos: ["g"], action: "graph", keys: "g", text: "graph" },
   {
     combos: ["n"],
     action: "new-note",
     keys: "n",
-    description: "New note",
+    text: "newNote",
   },
   {
     combos: ["a"],
     action: "toggle-anki",
     keys: "a",
-    description: "Mark the focused relation as important",
+    text: "toggleAnki",
   },
-  { combos: ["u"], action: "undo", keys: "u", description: "Undo last change" },
+  { combos: ["u"], action: "undo", keys: "u", text: "undo" },
   {
     combos: ["v"],
     action: "timeline",
     keys: "v",
-    description: "Switch between the timeline and the list",
+    text: "timeline",
   },
   {
     combos: ["l"],
     action: "toggle-list",
     keys: "l",
-    description: "Hide or show the list",
+    text: "toggleList",
   },
   {
     combos: ["h"],
     action: "toggle-graph",
     keys: "h",
-    description: "Hide or show the graph",
+    text: "toggleGraph",
   },
-  { combos: ["Ctrl+s"], action: "sync", keys: "Ctrl+S", description: "Sync" },
-  { combos: ["?"], action: "help", keys: "?", description: "Show this help" },
+  { combos: ["Ctrl+s"], action: "sync", keys: "Ctrl+S", text: "sync" },
+  { combos: ["?"], action: "help", keys: "?", text: "help" },
 ];
 
 const BY_COMBO = new Map(
@@ -145,11 +146,10 @@ export function resolveKey(input: KeyInput): Action | null {
 export function helpRows(
   allowed: (action: Action) => boolean = () => true,
 ): { keys: string; description: string }[] {
-  return BINDINGS.filter((b) => b.keys !== "" && allowed(b.action)).map(
-    ({ keys, description }) => ({
-      keys,
-      description,
-    }),
+  return BINDINGS.flatMap(({ action, keys, text }) =>
+    text !== undefined && allowed(action)
+      ? [{ keys, description: messages().keys[text] }]
+      : [],
   );
 }
 

@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { PANELS, type Panel } from "./lib/panels";
 import { panelStore } from "./panel-store";
 import { useStore } from "zustand";
+import { messages } from "./lib/messages";
 
 const STEP = 24;
 
@@ -34,7 +35,7 @@ export function Splitter({ panel, label, side }: Props) {
       aria-valuemin={PANELS[panel].min}
       aria-valuemax={PANELS[panel].max}
       tabIndex={0}
-      title="Drag to resize, double-click to reset"
+      title={messages().app.resizeHint}
       onPointerDown={(e) => {
         if (e.button === 0) {
           e.preventDefault();

@@ -1,4 +1,15 @@
 import { clozeProblem } from "./cloze";
+import {
+  inLanguage,
+  isTranslatable,
+  parseTranslationField,
+  translationField,
+  type TranslationField,
+} from "./content";
+import { readDate, showDate } from "./dates";
+import { languageStore, type Language } from "./language";
+import { messages } from "./messages";
+import type { Messages } from "./messages/en";
 import type { ApiErrorItem, Changeset, Note, NoteType, Snapshot } from "./api";
 
 export interface Draft {
@@ -16,47 +27,42 @@ const TYPE_FIELDS: Record<NoteType, string[]> = {
 
 const COMMON_FIELDS = ["notes", "source_license"];
 
-const LABELS: Record<string, string> = {
-  known_for: "Known for",
-  date_start: "Start date",
-  date_end: "End date",
-  source_license: "Source & license",
-  picture_alt: "Picture description",
-};
-
 const SINGLE_LINE = new Set(["name", "date_start", "date_end", "picture_alt"]);
 
 export function editFields(type: NoteType): string[] {
   return [...TYPE_FIELDS[type], ...COMMON_FIELDS];
 }
 
-const PERSON_LABELS: Record<string, string> = {
-  date_start: "Birth",
-  date_end: "Death",
+const PERSON_LABELS: Record<string, keyof Messages["fields"]> = {
+  date_start: "birth",
+  date_end: "death",
 };
 
 export function fieldLabel(field: string, type?: NoteType): string {
-  const label =
-    (type === "person" ? PERSON_LABELS[field] : undefined) ??
-    LABELS[field] ??
-    field;
-  return label.charAt(0).toUpperCase() + label.slice(1);
+  const translated = parseTranslationField(field);
+  if (translated) {
+    const label = fieldLabel(translated.field, type);
+    return inLanguage(label, translated.language);
+  }
+  const labels: Record<string, string> = messages().fields;
+  const own = type === "person" ? PERSON_LABELS[field] : undefined;
+  return labels[own ?? field] ?? field;
 }
 
+const baseOf = (field: string) => parseTranslationField(field)?.field ?? field;
+
 export function isSingleLine(field: string): boolean {
-  return SINGLE_LINE.has(field);
+  return SINGLE_LINE.has(baseOf(field));
 }
 
 /** Only the text of a cloze note has parts to hide. */
-export const isCloze = (field: string) => field === "text";
+export const isCloze = (field: string) => baseOf(field) === "text";
 
 export function fieldHint(field: string): string | null {
-  if (field === "picture_alt") {
-    return "What the picture shows, for people who cannot see it (alt text)";
+  if (baseOf(field) === "picture_alt") {
+    return messages().altHint;
   }
-  return field.startsWith("date_")
-    ? "1815, June 1815, 18 June 1815 or 44 BCE; c. before an estimate: c. June 1815"
-    : null;
+  return isDate(field) ? messages().dateHint : null;
 }
 
 /** What the server would refuse in a field, known before it is saved. */
@@ -65,9 +71,30 @@ export function fieldProblem(field: string, value: string): string | null {
 }
 
 export function fieldValue(note: Note, field: string): string {
+  const translated = parseTranslationField(field);
+  if (translated) {
+    return (
+      note.translations[translated.language]?.texts[translated.field] ?? ""
+    );
+  }
   const value = (note as unknown as Record<string, unknown>)[field];
   return typeof value === "string" ? value : "";
 }
+
+/** The text that a reader of this language sees; a translation needs an English text. */
+export const editedField = (note: Note, field: string, language: Language) =>
+  language !== "en" && isTranslatable(field) && fieldValue(note, field) !== ""
+    ? translationField(language, field)
+    : field;
+
+const isDate = (field: string) => field.startsWith("date_");
+
+/** What a person sees and types; the data has English dates. */
+export const shownValue = (field: string, value: string) =>
+  isDate(field) ? showDate(value) : value;
+
+export const typedValue = (field: string, value: string) =>
+  isDate(field) ? readDate(value, languageStore.getState().ui) : value;
 
 export function draftOf(note: Note): Draft {
   return {
@@ -114,6 +141,28 @@ export function updateChangeset(
   ]);
 }
 
+/** One text in another language; `checked` says that it is still correct. */
+export function translationChangeset(
+  note: Note,
+  { part, language, field }: TranslationField,
+  value: string,
+  baseVersion: string = note.version,
+): Changeset {
+  const change =
+    part === "checked"
+      ? { checked: { [language]: { [field]: true } } }
+      : { translations: { [language]: { [field]: value.trim() } } };
+  return changeset([
+    {
+      op: "update_note",
+      note: { guid: note.guid },
+      version: baseVersion,
+      fields: {},
+      ...change,
+    },
+  ]);
+}
+
 export function createChangeset(
   type: NoteType,
   draft: Draft,
@@ -122,7 +171,7 @@ export function createChangeset(
 ): Changeset {
   const fields = Object.fromEntries(
     Object.entries(draft.fields)
-      .map(([f, v]) => [f, v.trim()] as const)
+      .map(([f, v]) => [f, typedValue(f, v.trim())] as const)
       .filter(([, v]) => v !== ""),
   );
   return changeset([

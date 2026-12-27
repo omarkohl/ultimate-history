@@ -6,6 +6,7 @@ import {
   createChangeset,
   deleteChangeset,
   draftOf,
+  editedField,
   editFields,
   emptyDraft,
   errorsByField,
@@ -34,10 +35,20 @@ function note(over: Partial<Note> = {}): Note {
     notes: "",
     source_license: "",
     tags: ["UH::Region::Europe"],
+    translations: {},
     version: "v1",
     ...over,
   };
 }
+
+describe("editedField", () => {
+  it("is the text in the own language, if there is an English one", () => {
+    expect(editedField(note(), "name", "en")).toBe("name");
+    expect(editedField(note(), "name", "es")).toBe("translations.es.name");
+    expect(editedField(note(), "date_start", "es")).toBe("date_start");
+    expect(editedField(note({ notes: "" }), "notes", "es")).toBe("notes");
+  });
+});
 
 describe("editFields", () => {
   it("lists the fields of each type, then the common ones", () => {
@@ -160,8 +171,8 @@ describe("errorsByField", () => {
 
 describe("availableTags", () => {
   const vocab = [
-    { name: "UH::Region::Europe", description: "" },
-    { name: "UH::Region::Asia", description: "" },
+    { name: "UH::Region::Europe", description: "", names: {} },
+    { name: "UH::Region::Asia", description: "", names: {} },
   ];
   it("leaves out chosen tags", () => {
     expect(availableTags(vocab, ["UH::Region::Asia"])).toEqual([

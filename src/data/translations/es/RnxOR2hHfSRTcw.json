@@ -1,0 +1,12 @@
+{
+  "guid": "x@LIH63^oA",
+  "name": "Guerra de las Galias",
+  "summary": "conquista romana del territorio de las actuales Francia y Bélgica, descrita por el propio comandante en un libro famoso",
+  "picture_alt": "Pintura de Vercingétorix a caballo ante Julio César, con las armas en el suelo",
+  "notes": "Los galos se unieron bajo Vercingétorix, pero fueron derrotados en Alesia en 52 a. C. El libro, Commentarii de Bello Gallico, sigue siendo un texto habitual en las clases de latín. Los principales combates terminaron en 51 a. C.",
+  "relations": {
+    "ZTdKI3oxOT5xZg": "comandante que conquistó la Galia en ocho años y usó la victoria para su carrera política",
+    "bWoxPUd5TXgyYA": "había llevado la frontera romana hasta el Rin, más allá del cual Roma fracasó 60 años después",
+    "dkpObjgjZEZZYA": "guerra civil que empezó porque el Senado ordenó al comandante victorioso que entregara su ejército"
+  }
+}

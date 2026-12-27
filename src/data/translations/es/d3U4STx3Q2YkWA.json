@@ -1,0 +1,37 @@
+{
+  "guid": "mt@%J&kSE`",
+  "name": "Revolución francesa",
+  "summary": "convulsión política y social que acabó con la monarquía francesa y remodeló Europa",
+  "picture_alt": "Pintura de los diputados que prestan el Juramento del Juego de Pelota, con los brazos en alto",
+  "notes": "Introdujo reformas radicales e inspiró movimientos revolucionarios en todo el mundo.",
+  "relations": {
+    "MCpueW81PWIxQA": "figura destacada del primer Gobierno revolucionario",
+    "Nz10JjBxXS9GTA": "líder de la facción radical jacobina que orquestó el Terror",
+    "QCEmKGJ1KU0pQA": "fase radical de la revolución",
+    "R30zJUw5PXdGNg": "más tarde interpretó la Revolución y escribió sobre ella en clave de justicia social",
+    "RChWKGF2SDoqNA": "líder a quien, junto con sus tropas, ganó para Francia la abolición de la esclavitud por la revolución en 1794",
+    "RkhlXW9IJmdOJQ": "voz radical que pidió purgas de contrarrevolucionarios",
+    "Rm5YPXB4MypiLg": "analizó la Revolución como un ejemplo clave de la lucha de clases",
+    "T1RmRnJVXj93Vg": "surgieron de los conflictos de la Francia revolucionaria",
+    "T2wrK2MhdXY_Og": "última reina de Francia antes de la caída de la monarquía durante la Revolución francesa; fue ejecutada",
+    "UHlETl9USEkmZg": "derrota final de Napoleón en las guerras que surgieron de la Francia revolucionaria",
+    "Y0lMUCpVRioxXw": "líder de los primeros tiempos, que mandó la Guardia Nacional, pero perdió influencia ante los radicales",
+    "Y1ZQR10-REhMRA": "filósofo cuyo Contrato social inspiró a muchos revolucionarios",
+    "YWowTntkI0ZucA": "comienzo simbólico de la revolución",
+    "ZEVRejNlODx-TQ": "pretendía restaurar el orden tras la época revolucionaria y napoleónica",
+    "ZGdpeUorQ2Q-eg": "movimiento radical parisino posterior que se apoyó en las tradiciones revolucionarias",
+    "b206aXQmPUc-VQ": "modelo estadounidense de la Declaración de los Derechos del Hombre y del Ciudadano francesa",
+    "bFdiQ01qJktFQg": "fase moderada de la revolución tras el Terror",
+    "byR0SHg6MllzUQ": "anterior guerra de independencia que inspiró a los reformistas y dejó al Estado francés enormes deudas",
+    "byk0cn4lbW5LQg": "revolución en la colonia francesa más valiosa, que obligó a preguntarse si los derechos humanos valían también para los esclavos",
+    "cCplLy1FeTBbeA": "movimiento intelectual cuya filosofía sobre los derechos y la razón inspiró los ideales revolucionarios",
+    "diNwPkg2c2B6QQ": "época que los historiadores hacen empezar con esta revolución",
+    "dzZ1cX1xJWV3UQ": "rey que fue depuesto y ejecutado durante la revolución",
+    "enAhWWYkb2xRaQ": "se hizo célebre como líder militar en las guerras revolucionarias"
+  },
+  "checked": {
+    "relations": {
+      "RChWKGF2SDoqNA": "8997c9c1"
+    }
+  }
+}

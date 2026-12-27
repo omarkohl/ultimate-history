@@ -1,0 +1,13 @@
+{
+  "guid": "s54ImnlWCy",
+  "name": "Edicto de Nantes",
+  "summary": "orden real que dio a los protestantes de Francia una libertad religiosa limitada e igualdad de derechos civiles",
+  "picture_alt": "El edicto manuscrito con su sello",
+  "notes": "Los protestantes franceses se llaman hugonotes. El edicto les dio también ciudades fortificadas para su seguridad. Las fuentes dan como día el 13 o el 30 de abril.",
+  "relations": {
+    "RFZqPFp1YjI6Kw": "ministro que quitó a los protestantes los derechos militares tras el sitio de La Rochelle, pero les dejó la libertad religiosa",
+    "RSNnLWNXXzVgVA": "rey que primero lo limitó y luego lo anuló",
+    "TVpDfF5uMUJWcA": "decisión de 1685 que le puso fin",
+    "ZF9aYSgvYlNkYA": "rey que lo promulgó, él mismo antiguo protestante"
+  }
+}

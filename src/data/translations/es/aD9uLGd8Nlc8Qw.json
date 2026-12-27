@@ -1,0 +1,12 @@
+{
+  "guid": "K/T<]<Ys;0",
+  "name": "Batalla de Lützen",
+  "summary": "batalla cerca de Leipzig que ganaron los suecos, pero en la que perdieron a su rey",
+  "picture_alt": "Pintura de la muerte del rey Gustavo Adolfo de Suecia en la batalla",
+  "notes": "El rey quedó separado de sus hombres entre la niebla y el humo. En el calendario juliano la fecha fue el 6 de noviembre de 1632.",
+  "relations": {
+    "T2ZFaiRyaittOw": "rey de Suecia que murió mientras dirigía una carga de caballería",
+    "YioqISE9YGQ5Yw": "comandante imperial, que tuvo que dejar el campo de batalla a los suecos",
+    "bD1AWyMhLW87JA": "guerra en la que privó de su líder al bando protestante"
+  }
+}

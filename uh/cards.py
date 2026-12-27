@@ -5,7 +5,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from uh.codec import row_of
-from uh.model import Dataset, Note, note_id
+from uh.model import Dataset, Language, Note, note_id
 
 _TOKEN = re.compile(r"\{\{([#^/]?)(.*?)\}\}", re.DOTALL)
 _CLOZE = re.compile(r"\{\{c(\d+)::(.*?)(?:::(.*?))?\}\}", re.DOTALL)
@@ -43,13 +43,17 @@ class _Side:
     shows_field: bool
 
 
-def anki_fields(note: Note, dataset: Dataset) -> dict[str, str]:
+def anki_fields(
+    note: Note, dataset: Dataset, language: Language | None = None
+) -> dict[str, str]:
     """The fields in Anki, with the `id`: a card template cannot read the GUID."""
-    return {**row_of(note, dataset), "id": note_id(note.guid)}
+    return {**row_of(note, dataset, language), "id": note_id(note.guid)}
 
 
-def cards_of(note: Note, dataset: Dataset, model: NoteModel) -> list[Card]:
-    row = anki_fields(note, dataset)
+def cards_of(
+    note: Note, dataset: Dataset, model: NoteModel, language: Language | None = None
+) -> list[Card]:
+    row = anki_fields(note, dataset, language)
     fields = {k: "" if _BLANK.fullmatch(v) else v for k, v in row.items()}
     fields["tags"] = " ".join(sorted(note.tags))
     if model.is_cloze:

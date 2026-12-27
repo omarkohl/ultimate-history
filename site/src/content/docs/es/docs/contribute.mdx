@@ -1,0 +1,61 @@
+---
+title: Proponer un cambio
+description: Cómo corregir una tarjeta o añadir una persona o un acontecimiento a Ultimate History en la app web, paso a paso.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+import Shot from "../../../../components/Shot.astro";
+
+Puedes editar las notas en la [app web](https://app.ultimatehistory.org/?lang=es). Necesitas una cuenta gratuita de [GitHub](https://github.com/signup), pero no hace falta saber usar Git. Para un comentario corto no necesitas cuenta: mira [Corregir un error](/es/docs/corrections/).
+
+**Tus cambios son un borrador que solo tú puedes ver. Tienes que enviarlo.** Después lo lee un editor.
+
+<Steps>
+
+1. Haz clic en **Inicia sesión con GitHub para editar**, arriba a la derecha. En el móvil está en el menú ☰. La app no pide acceso a tus repositorios.
+
+2. Busca la nota y haz clic en el texto que quieres cambiar. Pulsa `Ctrl+Enter` o haz clic fuera del campo para guardarlo. En el móvil, toca **Guardar**.
+
+   Para añadir una persona o un acontecimiento, haz clic en **+ Nueva**, encima de la lista.
+
+3. Cambia más notas si quieres. Todos los cambios van al mismo borrador. Una barra arriba dice cuántos hay.
+
+   <Shot
+     name="app/contribute-edit"
+     alt="La app después de una edición. Una barra debajo de la cabecera dice: Tienes 1 cambio que solo tú puedes ver. Al lado está el botón Revisar y enviar."
+     width={680}
+   />
+
+4. Haz clic en **Revisar y enviar** en la barra, o en **Borrador** en la cabecera. Ves el texto antiguo y el nuevo de cada cambio. **Descartar** quita un cambio que no quieres.
+
+5. Escribe qué cambiaste y por qué, con una fuente si puedes. Después haz clic en **Enviar a revisión**.
+
+   <Shot
+     name="app/contribute-send"
+     alt="El diálogo Tu borrador con el texto antiguo y el nuevo de un cambio, un campo para el motivo y el botón Enviar a revisión"
+     width={520}
+   />
+
+</Steps>
+
+## Solo cambias el texto en español
+
+Si la app está en español, solo cambias la versión en español. Con eso basta. Los editores deciden si las otras lenguas también necesitan una corrección. Las notas nuevas se escriben en inglés, porque de ahí salen las traducciones.
+
+## Qué pasa después
+
+- Un editor acepta o rechaza cada cambio. Mientras lo revisa, no puedes editar. Haz clic en **Borrador** y después en **Retirar** para cambiar algo.
+- La decisión está en la app en tu próxima visita, con un comentario si el editor escribió uno. No recibes ningún correo.
+- Un cambio aceptado está en la app enseguida. Llega a Anki con la próxima versión del mazo.
+- Tu nombre de GitHub queda junto al cambio en el historial público del proyecto.
+
+## Antes de escribir
+
+- Asegúrate de que cada dato es correcto y da una fuente.
+- Escribe frases cortas. Una tarjeta debe ser fácil de recordar.
+- Escribe las fechas así: `1815`, `junio de 1815`, `18 de junio de 1815` o `44 a. C.` Pon `c.` delante de una estimación: `c. 1760`.
+- Da a cada nota nueva al menos una etiqueta de región y una de época.
+- Relaciónala con las personas, los acontecimientos y las épocas con los que tiene que ver.
+- Usa solo imágenes de uso libre, por ejemplo de Wikimedia Commons, y escribe de dónde vienen.
+
+La [guía para colaborar](https://github.com/omarkohl/ultimate-history/blob/main/CONTRIBUTING.md) en GitHub (en inglés) tiene los detalles sobre las etiquetas. También explica cómo colaborar desde Anki o con los archivos.

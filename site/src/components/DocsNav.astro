@@ -1,8 +1,9 @@
 ---
-import { APP, REPOSITORY } from "../links";
+import { appIn, languageOf } from "../lib/language";
+import { REPOSITORY } from "../links";
 ---
 
-<a href={APP}>App</a>
+<a href={appIn(languageOf(Astro.currentLocale))}>App</a>
 <a href={REPOSITORY}>GitHub</a>
 
 <style>

@@ -1,4 +1,6 @@
+import type { Language } from "./language";
 import type { components } from "./api-types";
+import { localized } from "./messages";
 
 export type Status = components["schemas"]["StatusOut"];
 export type Session = components["schemas"]["SessionOut"];
@@ -6,9 +8,18 @@ export type Snapshot = components["schemas"]["SnapshotOut"];
 export type Note = components["schemas"]["NoteOut"];
 export type Relation = components["schemas"]["RelationOut"];
 export type NoteType = Note["type"];
-export type Changeset = components["schemas"]["Changeset"];
-export type ChangesetOp = Changeset["ops"][number];
-export type ChangesetResult = components["schemas"]["ResultOut"];
+type FullChangeset = components["schemas"]["Changeset"];
+type Added = "translations" | "checked" | "guids" | "alt_translations";
+/** The server has a default for these, but the generated types require them. */
+type WithDefaults<Op> = Op extends unknown
+  ? Omit<Op, Added> & Partial<Pick<Op, Added & keyof Op>>
+  : never;
+export type ChangesetOp = WithDefaults<FullChangeset["ops"][number]>;
+export type Changeset = Omit<FullChangeset, "ops"> & { ops: ChangesetOp[] };
+export type ChangesetResult = Omit<
+  components["schemas"]["ResultOut"],
+  "inverse"
+> & { inverse: Changeset };
 export type AnkiCards = components["schemas"]["CardsOut"];
 export type ApiErrorItem = components["schemas"]["ErrorOut"];
 
@@ -26,7 +37,7 @@ async function failure(response: Response): Promise<ApiError> {
     const body = (await response.json()) as Partial<
       components["schemas"]["ErrorsOut"]
     >;
-    return new ApiError(response.status, body.errors ?? []);
+    return new ApiError(response.status, localized(body.errors ?? []));
   } catch {
     return new ApiError(response.status);
   }
@@ -71,13 +82,28 @@ export async function getSnapshot(
 
 export async function getCards(
   id: string,
+  language: Language,
   fetchFn: typeof fetch = fetch,
 ): Promise<AnkiCards> {
-  const response = await fetchFn(`/api/notes/${id}/cards`);
+  const query = language === "en" ? "" : `?language=${language}`;
+  const response = await fetchFn(`/api/notes/${id}/cards${query}`);
   if (!response.ok) {
     throw await failure(response);
   }
   return (await response.json()) as AnkiCards;
+}
+
+export type TranslationReport = components["schemas"]["TranslationsOut"];
+
+export async function getTranslations(
+  language: string,
+  fetchFn: typeof fetch = fetch,
+): Promise<TranslationReport> {
+  const response = await fetchFn(`/api/translations/${language}`);
+  if (!response.ok) {
+    throw await failure(response);
+  }
+  return (await response.json()) as TranslationReport;
 }
 
 export async function postChangeset(
@@ -134,11 +160,13 @@ export async function getFeedback(
 }
 
 export async function deleteFeedback(
-  id: number,
+  ids: number[],
   fetchFn: typeof fetch = fetch,
 ): Promise<void> {
-  const response = await fetchFn(`/api/feedback/${String(id)}`, {
-    method: "DELETE",
+  const response = await fetchFn("/api/feedback/delete", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ids }),
   });
   if (!response.ok) {
     throw await failure(response);

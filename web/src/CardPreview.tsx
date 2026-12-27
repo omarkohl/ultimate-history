@@ -1,17 +1,20 @@
 import { useEffect, useState } from "react";
 import { Errors } from "./Errors";
-import { useDialogFocus } from "./hooks";
+import { useDialogFocus, useLanguage } from "./hooks";
 import { ApiError, getCards, type AnkiCards, type Note } from "./lib/api";
 import { cycleIndex } from "./lib/focus";
-import { titleOf } from "./lib/text";
+import { messages } from "./lib/messages";
 
 interface Props {
   note: Note;
+  title: string;
   onClose: () => void;
 }
 
 /** One step is one side: question 1, answer 1, question 2, ... */
-export function CardPreview({ note, onClose }: Props) {
+export function CardPreview({ note, title, onClose }: Props) {
+  const m = messages().cards;
+  const language = useLanguage();
   const dialog = useDialogFocus();
   const [deck, setDeck] = useState<AnkiCards | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
@@ -19,7 +22,7 @@ export function CardPreview({ note, onClose }: Props) {
 
   useEffect(() => {
     let open = true;
-    getCards(note.id).then(
+    getCards(note.id, language).then(
       (cards) => {
         if (open) {
           setDeck(cards);
@@ -31,7 +34,7 @@ export function CardPreview({ note, onClose }: Props) {
           setErrors(
             known.length > 0
               ? known.map((x) => x.message)
-              : ["The cards cannot be loaded."],
+              : [messages().cards.failed],
           );
         }
       },
@@ -39,7 +42,7 @@ export function CardPreview({ note, onClose }: Props) {
     return () => {
       open = false;
     };
-  }, [note.id]);
+  }, [note.id, language]);
 
   const last = (deck?.cards.length ?? 0) * 2 - 1;
   const go = (to: number) => {
@@ -58,7 +61,7 @@ export function CardPreview({ note, onClose }: Props) {
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
-        aria-label={`Anki cards of ${titleOf(note)}`}
+        aria-label={m.title(title)}
         onClick={(e) => {
           e.stopPropagation();
         }}
@@ -83,15 +86,15 @@ export function CardPreview({ note, onClose }: Props) {
         }}
       >
         <Errors messages={errors} />
-        {deck?.cards.length === 0 && <p>Anki makes no card from this note.</p>}
+        {deck?.cards.length === 0 && <p>{m.none}</p>}
         {deck && card && (
           <>
             <p aria-live="polite">
-              Card {at + 1} of {deck.cards.length}: <strong>{card.name}</strong>{" "}
-              ({side})
+              {m.count(at + 1, deck.cards.length)} <strong>{card.name}</strong>{" "}
+              ({m[side]})
             </p>
             <iframe
-              title="Card"
+              title={m.card}
               sandbox="allow-same-origin"
               srcDoc={`<!doctype html><style>body{margin:1rem}a{pointer-events:none}${deck.css}</style><body class="card">${card[side]}`}
             />
@@ -101,25 +104,25 @@ export function CardPreview({ note, onClose }: Props) {
           <button
             type="button"
             aria-disabled={step === 0}
-            title="Previous side (←)"
+            title={m.backTitle}
             onClick={() => {
               go(step - 1);
             }}
           >
-            ‹ Back
+            {m.back}
           </button>
           <button
             type="button"
             aria-disabled={step >= last}
-            title="Next side (→)"
+            title={m.nextTitle}
             onClick={() => {
               go(step + 1);
             }}
           >
-            {side === "question" ? "Show answer" : "Next card ›"}
+            {side === "question" ? m.showAnswer : m.next}
           </button>
           <button type="button" onClick={onClose}>
-            Close
+            {messages().close}
           </button>
         </div>
       </div>

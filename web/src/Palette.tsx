@@ -7,6 +7,7 @@ import {
   type PaletteAction,
   type PaletteEntry,
 } from "./lib/search";
+import { messages } from "./lib/messages";
 
 interface Props {
   notes: Note[];
@@ -18,6 +19,7 @@ interface Props {
 const optionId = (e: PaletteEntry) => `palette-${e.kind}-${e.id}`;
 
 export function Palette({ notes, actions, onPick, onClose }: Props) {
+  const m = messages().palette;
   const dialog = useDialogFocus();
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
@@ -51,7 +53,7 @@ export function Palette({ notes, actions, onPick, onClose }: Props) {
         ref={dialog}
         role="dialog"
         aria-modal="true"
-        aria-label="Command palette"
+        aria-label={m.title}
         onClick={(e) => {
           e.stopPropagation();
         }}
@@ -61,8 +63,8 @@ export function Palette({ notes, actions, onPick, onClose }: Props) {
           aria-expanded="true"
           aria-controls="palette-list"
           aria-activedescendant={active ? optionId(active) : undefined}
-          aria-label="Search notes and actions"
-          placeholder="Jump to a note or run an action"
+          aria-label={m.search}
+          placeholder={m.placeholder}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);

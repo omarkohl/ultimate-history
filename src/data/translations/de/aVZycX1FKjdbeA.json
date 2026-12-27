@@ -1,0 +1,17 @@
+{
+  "guid": "H]^cw#H(vp",
+  "name": "John J. Pershing",
+  "known_for": "Befehlshaber der amerikanischen Expeditionsstreitkräfte im Ersten Weltkrieg, der auf einem eigenen US-Kommando bestand",
+  "notes": "Geboren am 13. September 1860 bei Laclede, Missouri. Schloss West Point 1886 als First Captain ab. Diente in den Indianerkriegen, im Spanisch-Amerikanischen Krieg und auf den Philippinen. Roosevelt beförderte ihn 1906 vom Hauptmann zum Brigadegeneral und überging dabei 862 dienstältere Offiziere. Führte die Strafexpedition nach Mexiko (1916–1917) gegen Pancho Villa. Im Mai 1917 zum Befehlshaber der American Expeditionary Force (AEF) ernannt. Wies britische und französische Forderungen ab, amerikanische Truppen als Ersatzeinheiten einzugliedern, und bestand darauf, dass die AEF geschlossen unter seinem Befehl kämpfte. Führte erfolgreiche Offensiven bei Saint-Mihiel und Meuse-Argonne (September–November 1918). Förderte eine Generation von Generälen des Zweiten Weltkriegs, darunter Marshall, Eisenhower, Bradley, Patton und MacArthur. Generalstabschef der US-Armee (1921–1924). Seine Memoiren „My Experiences in the World War“ erhielten den Pulitzer-Preis (1932). Gestorben am 15. Juli 1948; auf dem Nationalfriedhof Arlington beigesetzt.",
+  "relations": {
+    "QnFLYUg4fSlwRg": "befehligte die amerikanischen Expeditionsstreitkräfte, widerstand dem Druck der Alliierten, US-Truppen als Ersatzeinheiten einzugliedern, und wahrte ein einheitliches amerikanisches Kommando",
+    "SmN2USVbLDF5Ng": "Untergebener, der als junger Offizier in den 1920er-Jahren für ihn arbeitete",
+    "TitYWWRXeytdQg": "Präsident, der ihn zum Befehlshaber der amerikanischen Expeditionsstreitkräfte ernannte und dessen Politik eines unabhängigen amerikanischen Kommandos er umsetzte",
+    "WzBnIX4oPkNDPQ": "Oberbefehlshaber der Alliierten, dem auch die amerikanischen Truppen unterstanden, wobei Pershing ein eigenständiges US-Kommando behielt"
+  },
+  "checked": {
+    "relations": {
+      "SmN2USVbLDF5Ng": "a6c8ccb8"
+    }
+  }
+}

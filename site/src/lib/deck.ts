@@ -110,3 +110,45 @@ export function linkBetween(deck: Deck, from: string, to: string): string {
   }
   return text;
 }
+
+/** A file of `src/data/translations/`. */
+export interface Translation {
+  name: string;
+  relations: Record<string, string>;
+}
+
+export interface Stop {
+  id: string;
+  name: string;
+  dates: string;
+  /** What the card of the stop before says about this one. */
+  link: string | null;
+}
+
+/** The notes with these English names, in the language of the translations. */
+export function storyOf(
+  deck: Deck,
+  names: string[],
+  translationOf?: (id: string) => Translation,
+): Stop[] {
+  return names.map((english, i) => {
+    const { id, name, dates } = findEntry(deck, english);
+    const before = names[i - 1];
+    if (!translationOf) {
+      const link = before ? linkBetween(deck, before, english) : null;
+      return { id, name, dates, link };
+    }
+    const link = before
+      ? translationOf(findEntry(deck, before).id).relations[id]
+      : null;
+    if (link === undefined) {
+      throw new Error(`no translated link: ${before ?? ""} → ${english}`);
+    }
+    return {
+      id,
+      name: plain(translationOf(id).name),
+      dates,
+      link: link && plain(link),
+    };
+  });
+}

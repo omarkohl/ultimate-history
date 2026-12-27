@@ -1,0 +1,132 @@
+---
+title: Todos los tipos de tarjeta
+description: Imágenes de cada tipo de tarjeta del mazo Ultimate History, pregunta y respuesta.
+---
+
+import CardSides from "../../../../components/CardSides.astro";
+
+De cada nota salen varias tarjetas. Las respuestas continúan por debajo del borde de estas imágenes. En Anki te desplazas hacia abajo.
+
+## Personas
+
+### Imagen → Nombre
+
+<CardSides
+  name="person-picture-to-name"
+  question="Un retrato. La tarjeta pide el nombre."
+  answer="La respuesta: Ludwig van Beethoven, y por qué es conocido"
+/>
+
+### Conocido por → Nombre
+
+<CardSides
+  name="person-known-for-to-name"
+  question="El texto: compositor alemán que tendió un puente entre el Clasicismo y el Romanticismo. La tarjeta pide el nombre."
+  answer="La respuesta: Ludwig van Beethoven, con su retrato"
+/>
+
+### Nombre → Conocido por
+
+<CardSides
+  name="person-name-to-known-for"
+  question="Nombre y retrato de Ludwig van Beethoven. La tarjeta pregunta por qué es conocido."
+  answer="La respuesta: compositor alemán que tendió un puente entre el Clasicismo y el Romanticismo"
+/>
+
+### Nombre → Fechas
+
+<CardSides
+  name="person-name-to-dates"
+  question="Nombre y retrato de Ludwig van Beethoven. La tarjeta pregunta cuándo vivió."
+  answer="La respuesta: del c. 16 de diciembre de 1770 al 26 de marzo de 1827"
+/>
+
+### Nombre → Persona
+
+<CardSides
+  name="person-name-to-related-person"
+  question="Nombre y retrato de Ludwig van Beethoven. La tarjeta pide una persona relacionada."
+  answer="La respuesta: personas relacionadas, por ejemplo Franz Schubert, cada una con un motivo"
+/>
+
+### Nombre → Acontecimiento
+
+<CardSides
+  name="person-name-to-related-event"
+  question="Nombre y retrato de Ludwig van Beethoven. La tarjeta pide un acontecimiento relacionado."
+  answer="La respuesta: acontecimientos relacionados, por ejemplo la Revolución francesa, cada uno con un motivo"
+/>
+
+## Acontecimientos
+
+### Nombre → Resumen
+
+<CardSides
+  name="event-name-to-summary"
+  question="El nombre Revolución francesa. La tarjeta pide un resumen."
+  answer="La respuesta: convulsión política y social que acabó con la monarquía francesa y remodeló Europa"
+/>
+
+### Resumen → Nombre
+
+<CardSides
+  name="event-summary-to-name"
+  question="El resumen de un acontecimiento. La tarjeta pide su nombre."
+  answer="La respuesta: Revolución francesa, con una imagen"
+/>
+
+### Nombre → Fechas
+
+<CardSides
+  name="event-name-to-dates"
+  question="El nombre Revolución francesa. La tarjeta pide las fechas."
+  answer="La respuesta: de 1789 al 9 de noviembre de 1799"
+/>
+
+### Nombre → Persona
+
+<CardSides
+  name="event-name-to-related-person"
+  question="El nombre Revolución francesa. La tarjeta pide una persona relacionada."
+  answer="La respuesta: personas relacionadas, cada una con un motivo"
+/>
+
+### Nombre → Acontecimiento
+
+<CardSides
+  name="event-name-to-related-event"
+  question="El nombre Revolución francesa. La tarjeta pide un acontecimiento relacionado."
+  answer="La respuesta: acontecimientos relacionados, cada uno con un motivo"
+/>
+
+## Épocas
+
+Las épocas tienen las mismas tarjetas que los acontecimientos, y una más:
+
+### Nombre → Época
+
+<CardSides
+  name="period-name-to-related-period"
+  question="El nombre Época victoriana. La tarjeta pide una época anterior, posterior o que la rodea."
+  answer="La respuesta: épocas relacionadas, por ejemplo el largo siglo XIX, cada una con un motivo"
+/>
+
+## Preguntas y huecos
+
+### Pregunta → Respuesta
+
+<CardSides
+  name="qa-question-to-answer"
+  question="¿Cómo contribuyó la guerra de los Siete Años a provocar la Revolución de las Trece Colonias?"
+  answer="La respuesta: dejó a Gran Bretaña con grandes deudas. Para pagar a sus tropas en América, Gran Bretaña impuso tributos a las colonias sin su consentimiento."
+/>
+
+### Huecos
+
+Una parte de una frase está oculta.
+
+<CardSides
+  name="cloze-cloze-1"
+  question="El Edicto de Nantes (1598) fue promulgado por [...] y revocado en 1685 por Luis XIV."
+  answer="El Edicto de Nantes (1598) fue promulgado por Enrique IV y revocado en 1685 por Luis XIV."
+/>

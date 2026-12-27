@@ -13,9 +13,19 @@ interface Props {
   answer: Themes;
   questionAlt: string;
   answerAlt: string;
+  showQuestion: string;
+  showAnswer: string;
 }
 
-const { title, question, answer, questionAlt, answerAlt } = Astro.props;
+const {
+  title,
+  question,
+  answer,
+  questionAlt,
+  answerAlt,
+  showQuestion,
+  showAnswer,
+} = Astro.props;
 const optimize = (src: ImageMetadata) =>
   getImage({ src, widths: [292, 584], format: "webp" });
 const sides = await Promise.all(
@@ -56,8 +66,13 @@ const sides = await Promise.all(
       </picture>
     ))}
   </div>
-  <button type="button" hidden>
-    Show answer
+  <button
+    type="button"
+    hidden
+    data-show-question={showQuestion}
+    data-show-answer={showAnswer}
+  >
+    {showAnswer}
   </button>
 </figure>
 
@@ -103,7 +118,8 @@ const sides = await Promise.all(
       for (const image of sides) {
         image.ariaHidden = String(image.dataset["side"] !== side);
       }
-      button.textContent = side === "answer" ? "Show question" : "Show answer";
+      const { showQuestion = "", showAnswer = "" } = button.dataset;
+      button.textContent = side === "answer" ? showQuestion : showAnswer;
     };
     card.querySelector(".sides")?.classList.add("turns");
     button.hidden = false;

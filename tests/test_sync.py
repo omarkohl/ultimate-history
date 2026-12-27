@@ -1,5 +1,6 @@
 import json
 import shutil
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -19,9 +20,9 @@ from tests.factories import (
     qa,
 )
 from uh.app import create_app, create_store
-from uh.cli import sync_command
+from uh.cli import release_files_command, sync_command
 from uh.codec import decode, encode
-from uh.model import Dataset, Relation, note_id
+from uh.model import LANGUAGES, Dataset, Relation, note_id
 from uh.sync import SyncError, sync
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,7 +39,7 @@ def repo(tmp_path: Path) -> Path:
 
 def small_repo(tmp_path: Path, ds: Dataset | None = None) -> Path:
     repo = make_repo(tmp_path, ds)
-    for folder in ("headers", "note_models"):
+    for folder in ("headers", "note_models", "languages"):
         shutil.copytree(ROOT / "src" / folder, repo / "src" / folder)
     return repo
 
@@ -152,7 +153,8 @@ def test_sync_makes_the_media_of_the_deck_equal_to_the_source(tmp_path: Path) ->
 
 def test_sync_does_not_export_files_that_cannot_be_loaded(tmp_path: Path) -> None:
     repo = small_repo(tmp_path)
-    note_file(repo, "p2").unlink()
+    for language in (None, *LANGUAGES):
+        note_file(repo, "p2", language).unlink()
     result = sync(create_store(repo))
     assert [e.code for e in result.errors] == ["unknown_reference"]
     assert not (repo / DECK).exists()
@@ -210,3 +212,30 @@ def test_sync_command_exit_codes(
     assert sync_command(create_store(repo)) == 0
     assert sync_command(create_store(make_repo(tmp_path / "bare"))) == 1
     assert "failed" in capsys.readouterr().out
+
+
+def test_a_release_has_one_crowdanki_file_for_each_language(tmp_path: Path) -> None:
+    ds = dataset(
+        person(
+            "p1", "Test Person A", picture="uh_test-person-a.jpg", picture_alt="A face"
+        )
+    )
+    repo = small_repo(tmp_path, ds)
+    (repo / "src" / "media" / "uh_test-person-a.jpg").write_bytes(b"x")
+    assert release_files_command(create_store(repo)) == 0
+    for end in ("", "_DE", "_ES"):
+        folder = f"Ultimate_History{end}"
+        with zipfile.ZipFile(repo / "build" / f"{folder}_CrowdAnki.zip") as file:
+            assert sorted(file.namelist()) == [
+                f"{folder}/deck.json",
+                f"{folder}/media/uh_test-person-a.jpg",
+            ]
+            deck = (repo / "build" / folder / "deck.json").read_bytes()
+            assert file.read(f"{folder}/deck.json") == deck
+
+
+def test_data_with_errors_makes_no_release_files(tmp_path: Path) -> None:
+    repo = small_repo(tmp_path)
+    next((repo / "src" / "data" / "notes").iterdir()).write_text("{")
+    assert release_files_command(create_store(repo)) == 1
+    assert not list(repo.glob("build/*.zip"))

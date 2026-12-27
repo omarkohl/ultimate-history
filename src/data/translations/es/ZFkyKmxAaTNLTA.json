@@ -1,0 +1,39 @@
+{
+  "guid": "sNZbXLEQuS",
+  "name": "Adolf Hitler",
+  "known_for": "dictador nazi de Alemania que inició la Segunda Guerra Mundial en Europa y fue responsable del Holocausto",
+  "picture_alt": "Fotografía en blanco y negro de Hitler con guerrera cruzada y bigote pequeño",
+  "notes": "Nació en Braunau am Inn, en Austria-Hungría; no obtuvo la ciudadanía alemana hasta 1932. En prisión, en 1924, escribió la primera parte de Mein Kampf. Se suicidó en su búnker de Berlín. Alemán: [ˈaːdɔlf ˈhɪtlɐ]",
+  "relations": {
+    "I3NUckJ6KEpbVw": "presidente que lo nombró canciller en 1933; tras la muerte de Hindenburg asumió también los poderes del presidente",
+    "MHpKTjYmKHoldg": "tratado que condenó en sus discursos y violó paso a paso desde 1933",
+    "Q098LzBpLihQeg": "victoria que lo hizo dueño de Europa occidental",
+    "QklhUS8uay48MA": "guerra que él inició y que terminó en Europa pocos días después de su suicidio",
+    "QnFLYUg4fSlwRg": "guerra en la que sirvió como soldado en un regimiento bávaro; la derrota marcó su política",
+    "R1deN1VWTCtLRg": "primer ministro que confió en sus promesas en 1938",
+    "RShgSmdBWTgqRQ": "anexión de su país natal",
+    "RWVSKktnanQ4JA": "invasión que consideraba su principal objetivo de guerra y que lo llevó a la derrota",
+    "SClySGE5fSVNZQ": "genocidio del que fue el principal responsable",
+    "SXlkRT8_dmlKKg": "pogromo que aprobó y que hizo abiertamente violenta la persecución de los judíos",
+    "SkxjL3IoKCosYA": "nombramiento que convirtió en dictadura en pocos meses",
+    "TTg7NE5VdFBbaA": "campaña aérea que no logró ganar, por lo que tuvo que aplazar la invasión de Gran Bretaña",
+    "Tj54c1kxPSF3QA": "dictador fascista que fue primero su modelo y luego su aliado más cercano en Europa",
+    "UFtiOShGKkQqRQ": "general de la Primera Guerra Mundial que fue su aliado en el intento de golpe de 1923",
+    "UUVGald9P2Y0PA": "socio en el pacto de 1939 y, desde 1941, el enemigo que lo derrotó",
+    "UXk2XjprSEg4Pg": "golpe fallido tras el que decidió tomar el poder por medios legales",
+    "YzIjO2VIWkY6Wg": "batalla en la que sacrificó un ejército porque prohibió la retirada",
+    "a25fbE4ubV1-Sg": "adversario que rechazó todas las ofertas de paz en 1940",
+    "azlIM2ZVJENPOw": "ataque tras el que declaró la guerra a Estados Unidos",
+    "bTZbYElsbjN4Pg": "tratado que le dejó las manos libres para atacar Polonia; lo rompió menos de dos años después",
+    "biVtSjN0SSpmQA": "dictador al que ayudó a vencer, pero al que no pudo convencer de entrar en la guerra en Hendaya en 1940",
+    "cU1KOj5sbSgkMQ": "acuerdos que violó cuando envió tropas a Renania en marzo de 1936",
+    "ckdpNWVWK1FwTw": "guerra en la que ayudó a Franco y probó su nueva fuerza aérea",
+    "eW9MX0gkb210Uw": "acuerdo que le dio los Sudetes sin una guerra",
+    "ejpEalt7MUs7dw": "democracia a la que primero atacó con un golpe y que después abolió como canciller en 1933"
+  },
+  "checked": {
+    "relations": {
+      "R1deN1VWTCtLRg": "b0ebf8d3"
+    }
+  }
+}

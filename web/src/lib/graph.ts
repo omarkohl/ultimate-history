@@ -4,6 +4,7 @@ import { yearOf } from "./axis";
 import { shorten } from "./editor";
 import { cycleIndex } from "./focus";
 import { titleOf } from "./text";
+import { dateRange } from "./dates";
 
 interface NodeAttrs {
   id: string;
@@ -45,7 +46,7 @@ export function buildGraph(notes: Note[], relations: Relation[]): NoteGraph {
       id: n.id,
       label: shorten(titleOf(n), 60),
       type: n.type,
-      dates: [n.date_start, n.date_end].filter((d) => d !== "").join("–"),
+      dates: dateRange(n),
       picture: n.picture,
       year: yearOf(n.date_start) ?? Infinity,
     });

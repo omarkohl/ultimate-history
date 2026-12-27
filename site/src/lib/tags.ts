@@ -37,3 +37,11 @@ export function countTags(
     .map(([tag, count]) => ({ tag, notes: count }))
     .sort((a, b) => order(a.tag) - order(b.tag) || (a.tag < b.tag ? -1 : 1));
 }
+
+/** The names of the tags in a file of `src/languages/`. */
+export const tagNames = (yaml: string): Map<string, string> =>
+  new Map(
+    [...yaml.matchAll(/^ {2}"(UH::[^"]+)": "(UH::[^"]+)"$/gm)].map(
+      ([, english = "", own = ""]) => [english, own],
+    ),
+  );

@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 from ruamel.yaml.error import YAMLError
 
-from uh.crowdanki import write_deck
+from uh.crowdanki import write_decks
 from uh.store import Store
 from uh.validation import Error, check_files
 
@@ -21,7 +21,7 @@ def sync(store: Store) -> SyncResult:
         store.canonicalize()
         if not store.file_errors:
             try:
-                write_deck(store)
+                write_decks(store)
             except (OSError, KeyError, ValueError, YAMLError) as e:
                 raise SyncError(f"export failed: {e!r}") from e
         return _check(store)
