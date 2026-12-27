@@ -47,11 +47,15 @@ export default defineConfig({
           ],
         },
         {
-          label: "Help",
+          label: "Contribute",
           items: [
             page("Correct a mistake", "docs/corrections"),
-            page("Solve problems", "docs/help"),
+            page("Suggest a change", "docs/contribute"),
           ],
+        },
+        {
+          label: "Help",
+          items: [page("Solve problems", "docs/help")],
         },
       ],
     }),

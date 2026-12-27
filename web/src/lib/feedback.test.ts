@@ -1,12 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { ApiError, type FeedbackMessage, type Review } from "./api";
-import { createFeedbackStore } from "./feedback";
+import { fieldLabel } from "./editor";
+import {
+  createFeedbackStore,
+  mailLink,
+  partsOf,
+  readContact,
+  saveContact,
+} from "./feedback";
 
 const message = (id: number): FeedbackMessage => ({
   id,
   at: "2027-01-15T08:00:00+00:00",
   note_id: null,
   note_title: "",
+  note_type: null,
+  field: null,
+  contact: "",
   text: `text ${String(id)}`,
 });
 
@@ -100,5 +110,63 @@ describe("feedback store", () => {
     await store.getState().load();
     expect(store.getState().messages).toHaveLength(1);
     expect(store.getState().error).toMatch(/does not answer/);
+  });
+});
+
+describe("what a message is about", () => {
+  it("can be each field and each other part of the note", () => {
+    expect(partsOf("person").map((p) => fieldLabel(p, "person"))).toEqual([
+      "Name",
+      "Known for",
+      "Birth",
+      "Death",
+      "Notes",
+      "Source & license",
+      "Picture",
+      "Tags",
+      "Relations",
+    ]);
+    expect(partsOf("qa")).not.toContain("picture");
+  });
+});
+
+describe("the contact", () => {
+  it("is there again for the next message, until it is removed", () => {
+    const data = new Map<string, string>();
+    const storage = {
+      getItem: (k: string) => data.get(k) ?? null,
+      setItem: (k: string, v: string) => {
+        data.set(k, v);
+      },
+      removeItem: (k: string) => {
+        data.delete(k);
+      },
+    };
+    expect(readContact(storage)).toBe("");
+    saveContact(storage, " ann@example.org ");
+    expect(readContact(storage)).toBe("ann@example.org");
+    saveContact(storage, " ");
+    expect(data.size).toBe(0);
+  });
+
+  it("does no harm when the storage is blocked", () => {
+    const blocked = () => {
+      throw new Error("blocked");
+    };
+    const storage = {
+      getItem: blocked,
+      setItem: blocked,
+      removeItem: blocked,
+    };
+    saveContact(storage, "ann@example.org");
+    expect(readContact(storage)).toBe("");
+  });
+
+  it("is a link only if it is an e-mail address", () => {
+    expect(mailLink("ann@example.org")).toBe("mailto:ann@example.org");
+    expect(mailLink("a@b.org?bcc=c@d.org")).toBeNull();
+    for (const other of ["@ann", "ann on GitHub", "javascript:x@y.z:1 ", ""]) {
+      expect(mailLink(other)).toBeNull();
+    }
   });
 });

@@ -1,4 +1,5 @@
 import { expect, test, type Browser } from "@playwright/test";
+import { mailAbout } from "./helpers";
 
 const URL = process.env.E2E_HOSTED_URL ?? "";
 
@@ -38,6 +39,9 @@ test("an editor collects edits in a draft and publishes them together", async ({
     await expect(editor.getByRole("textbox", { name })).toHaveCount(0);
   }
   await expect(draft).toHaveText("Draft 2");
+  await expect(
+    editor.getByRole("region", { name: "Your changes" }),
+  ).toHaveCount(0);
   await page.goto(address);
   await expect(
     page.getByRole("heading", { level: 2, name: "Abraham Lincoln" }),
@@ -89,12 +93,18 @@ test("a guest suggests edits and an editor decides about each field", async ({
   }
   const draft = guest.getByRole("button", { name: /^Draft/ });
   await expect(draft).toHaveText("Draft 2");
-  await draft.click();
+  const bar = guest.getByRole("region", { name: "Your changes" });
+  await expect(bar).toContainText("2 changes that only you can see");
+  await bar.getByRole("button", { name: "Review and send" }).click();
   const mine = guest.getByRole("dialog", { name: "Your draft" });
   await mine.getByRole("textbox").fill("found in a book");
   await mine.getByRole("button", { name: "Send for review" }).click();
   await expect(mine.getByRole("button", { name: "Take back" })).toBeVisible();
   await expect(draft).toHaveText("Draft in review");
+  await expect(bar).toHaveCount(0);
+  const mail = await mailAbout(page.request, "Suggestion of e2e-guest");
+  expect(mail.Text).toContain("found in a book");
+  expect(mail.Text).toContain(URL);
 
   await editor.goto(address);
   await editor.getByRole("button", { name: /^Feedback/ }).click();
@@ -119,7 +129,7 @@ test("a guest suggests edits and an editor decides about each field", async ({
 
   await guest.reload();
   await expect(draft).toHaveText("Draft reviewed");
-  await draft.click();
+  await bar.getByRole("button", { name: "See the decision" }).click();
   const decision = mine.getByRole("region", {
     name: "Decision of the editors",
   });

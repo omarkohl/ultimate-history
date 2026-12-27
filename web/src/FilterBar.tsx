@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { FilterStatus } from "./FilterStatus";
 import { PHONE, useMedia } from "./hooks";
 import { Menu } from "./Menu";
@@ -33,6 +33,8 @@ interface Props {
   /** Hidden, not removed: it keeps what is open. */
   hidden: boolean;
   onChange: (filter: NoteFilter) => void;
+  /** What stands at the end of the row, always visible. */
+  children?: ReactNode;
 }
 
 /** The same bar above the list and the timeline, so a filter looks and works the same. */
@@ -45,6 +47,7 @@ export function FilterBar({
   curating,
   hidden,
   onChange,
+  children,
 }: Props) {
   const phone = useMedia(PHONE);
   const [open, setOpen] = useState(false);
@@ -91,6 +94,7 @@ export function FilterBar({
             {open ? "▴" : "▾"}
           </button>
         )}
+        {phone && children}
         {(!phone || open) && (
           <>
             <div role="group" aria-label="Note types" className="type-buttons">
@@ -172,6 +176,7 @@ export function FilterBar({
             )}
           </>
         )}
+        {!phone && children}
       </div>
       {filtered && (
         <FilterStatus

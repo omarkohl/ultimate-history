@@ -6,7 +6,6 @@ import { Errors } from "./Errors";
 import type { DraftChange } from "./lib/api";
 import { draftStore } from "./lib/draft";
 import { statusStore, summarize } from "./lib/status";
-import { snapshotStore } from "./lib/store";
 
 export function DraftButton({ onOpen }: { onOpen: () => void }) {
   const draft = useStore(draftStore, (s) => s.draft);
@@ -17,10 +16,6 @@ export function DraftButton({ onOpen }: { onOpen: () => void }) {
       : draft?.outcome
         ? "reviewed"
         : count > 0 && String(count);
-  const revision = useStore(snapshotStore, (s) => s.snapshot?.revision);
-  useEffect(() => {
-    void draftStore.getState().load();
-  }, [revision]);
   return (
     <button
       type="button"

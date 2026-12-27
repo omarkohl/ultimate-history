@@ -9,6 +9,7 @@ import {
 import { useStore } from "zustand";
 import { AboutDialog } from "./About";
 import { AnkiErrors } from "./AnkiActions";
+import { DraftBar } from "./DraftBar";
 import { DraftDialog } from "./DraftDialog";
 import { FeedbackForm } from "./FeedbackForm";
 import { FilterBar } from "./FilterBar";
@@ -33,6 +34,7 @@ import { PrivacyDialog } from "./Privacy";
 import { NoteList } from "./NoteList";
 import { PanelToggle } from "./PanelToggle";
 import { Palette } from "./Palette";
+import { RulerSwitch } from "./RulerSwitch";
 import { Splitter } from "./Splitter";
 import { StatusProblems } from "./StatusProblems";
 import type { Note, NoteType, Relation } from "./lib/api";
@@ -100,6 +102,7 @@ export function App() {
   const listWidth = useStore(panelStore, (s) => s.list);
   const graphWidth = useStore(panelStore, (s) => s.graph);
   const phone = useMedia(PHONE);
+  const [timeBar, setTimeBar] = useState<HTMLElement | null>(null);
   const tablet = useMedia(TABLET);
   const savedClosed = useStore(panelStore, (s) => s.closed);
   /** A phone shows one panel at a time, so none of them is closed. */
@@ -120,6 +123,7 @@ export function App() {
     | "draft"
     | null
   >(null);
+  const [part, setPart] = useState<string | null>(null);
   const [notice, setNotice] = useState({ text: "", n: 0 });
   const focusListNext = useRef(false);
 
@@ -369,12 +373,25 @@ export function App() {
     setOverlay("about");
   };
   const privacy = session?.privacy ?? null;
-  const open = (dialog: "privacy" | "feedback" | "inbox") =>
+  const open = (dialog: "privacy" | "inbox") =>
     privacy === null
       ? null
       : () => {
           setOverlay(dialog);
         };
+  const sendFeedback =
+    privacy === null
+      ? null
+      : (about: string | null) => {
+          setPart(about);
+          setOverlay("feedback");
+        };
+  const openDraft =
+    canEdit && session.hosted
+      ? () => {
+          setOverlay("draft");
+        }
+      : null;
   const closeOverlay = () => {
     setOverlay(null);
   };
@@ -404,17 +421,12 @@ export function App() {
           }}
           onAbout={openAbout}
           onInbox={canPublish ? open("inbox") : null}
-          onDraft={
-            canEdit && session.hosted
-              ? () => {
-                  setOverlay("draft");
-                }
-              : null
-          }
+          onDraft={openDraft}
           onUndo={() => {
             run("undo");
           }}
         />
+        {openDraft && <DraftBar canPublish={canPublish} onOpen={openDraft} />}
         {canPublish && <StatusProblems />}
         {phone && allowed("sync") && <AnkiErrors />}
         {error !== null && (
@@ -431,6 +443,7 @@ export function App() {
           </p>
         )}
         {!ready && status !== "error" && <p>Loading...</p>}
+        {ready && onTimeline && <div className="time-bar" ref={setTimeBar} />}
         {ready && (
           <FilterBar
             notes={notes}
@@ -441,11 +454,14 @@ export function App() {
             curating={canEdit}
             hidden={phone && !tablet && !onTimeline && screen !== "list"}
             onChange={setFilter}
-          />
+          >
+            {onTimeline && <RulerSwitch />}
+          </FilterBar>
         )}
-        {ready && onTimeline && (
+        {ready && onTimeline && timeBar && (
           <main className="timeline-main">
             <Timeline
+              bar={timeBar}
               notes={notes}
               relations={relations}
               context={context}
@@ -510,7 +526,7 @@ export function App() {
                   note={current}
                   relations={relations}
                   byGuid={byGuid}
-                  onFeedback={open("feedback")}
+                  onFeedback={sendFeedback}
                 />
               ) : creating !== null ? (
                 <NewNote
@@ -544,6 +560,7 @@ export function App() {
                   notes={notes}
                   relations={relations}
                   byGuid={byGuid}
+                  onFeedback={sendFeedback}
                   onNewCard={(type) => {
                     setCreating({ type, about: current });
                   }}
@@ -597,7 +614,12 @@ export function App() {
         {overlay === "about" && (
           <AboutDialog
             onClose={closeOverlay}
-            onFeedback={open("feedback")}
+            onFeedback={
+              sendFeedback &&
+              (() => {
+                sendFeedback(null);
+              })
+            }
             onPrivacy={open("privacy")}
           />
         )}
@@ -607,6 +629,7 @@ export function App() {
         {overlay === "feedback" && privacy && (
           <FeedbackForm
             about={onTimeline ? null : current}
+            initialPart={part}
             privacy={privacy}
             onClose={closeOverlay}
           />

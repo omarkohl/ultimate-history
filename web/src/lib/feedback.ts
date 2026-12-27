@@ -7,8 +7,49 @@ import {
   postReview,
   type Decision,
   type FeedbackMessage,
+  type NoteType,
   type Review,
 } from "./api";
+import { editFields } from "./editor";
+import { isCard } from "./filter";
+
+const CONTACT_KEY = "uh-contact";
+
+/** The fields and the other parts of a note that a message can be about. */
+export function partsOf(type: NoteType): string[] {
+  const picture = isCard(type) ? [] : ["picture"];
+  return [...editFields(type), ...picture, "tags", "relations"];
+}
+
+export function readContact(storage: Pick<Storage, "getItem">): string {
+  try {
+    return storage.getItem(CONTACT_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export function saveContact(
+  storage: Pick<Storage, "setItem" | "removeItem">,
+  contact: string,
+): void {
+  try {
+    if (contact.trim() === "") {
+      storage.removeItem(CONTACT_KEY);
+    } else {
+      storage.setItem(CONTACT_KEY, contact.trim());
+    }
+  } catch {
+    // A blocked storage only means to type it again.
+  }
+}
+
+/** Anybody can write anything as the contact, so only a plain address is a link. */
+export function mailLink(contact: string): string | null {
+  return /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(contact)
+    ? `mailto:${contact}`
+    : null;
+}
 
 export interface FeedbackClient {
   getFeedback: () => Promise<FeedbackMessage[]>;

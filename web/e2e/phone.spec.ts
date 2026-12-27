@@ -161,10 +161,11 @@ test("the timeline keeps the selected note in view above its card", async ({
   expect((boxes[0]?.y ?? 0) + (boxes[0]?.height ?? 0)).toBeLessThanOrEqual(
     boxes[1]?.y ?? 0,
   );
-  const zoom = await page.getByRole("group", { name: "Zoom" }).boundingBox();
-  expect((boxes[0]?.y ?? 0) + (boxes[0]?.height ?? 0)).toBeLessThanOrEqual(
-    zoom?.y ?? 0,
-  );
+  await expectOnScreen(page.getByRole("group", { name: "All time" }));
+  await expectOnScreen(page.getByRole("button", { name: "Fit" }));
+  await expect(page.getByRole("button", { name: "Zoom in" })).toBeHidden();
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBe(WIDTH);
   expect(boxes[1]?.width).toBeGreaterThan(WIDTH * 0.9);
 
   await card.getByRole("link", { name: "Edit" }).tap();
@@ -185,7 +186,7 @@ test("the card on the timeline shrinks to one line and comes back", async ({
   await card.getByRole("button", { name: "Show less" }).tap();
   await expect(card).not.toContainText("is only a test");
   await expect(card).toContainText("Card Shrinker");
-  await expect(zoom).toBeHidden();
+  await expect(zoom).toBeVisible();
   expect((await card.boundingBox())?.height).toBeLessThan(60);
 
   await card.getByRole("button", { name: "Show more" }).tap();

@@ -15,8 +15,6 @@ const MONTHS = [
 const DATE = new RegExp(
   `^(?:c\\. )?(?:(?:(\\d{1,2}) )?(${MONTHS.join("|")}) )?([1-9]\\d{0,2}(?:,\\d{3})+|[1-9]\\d*)( BCE)?$`,
 );
-const BUCKET_YEARS = 25;
-const MIN_BUCKET_PX = 6;
 const EDGE_PX = 24;
 /** Browsers cannot scroll an element of any width; CSS lengths lose precision. */
 const MAX_PX = 2_000_000;
@@ -147,16 +145,6 @@ const roundStep = (years: number) =>
     .map((n) => n * 10 ** Math.floor(Math.log10(years)))
     .find((s) => s >= years) ??
   years;
-
-/** The years of one bar in the density of a linear axis. */
-export const bucketStep = (scale: number) =>
-  Math.max(BUCKET_YEARS, roundStep(MIN_BUCKET_PX / scale));
-
-/** The marks of the axis with both ends. */
-export function marksOf(axis: Axis, scale: number): number[] {
-  const inner = ticks(axis, scale).map((t) => t.year);
-  return [...new Set([axis.from, ...inner, axis.to])];
-}
 
 export function formatPeriod({ from, to }: Period): string {
   const [first, last] = [formatYear(from), formatYear(to - 1)];

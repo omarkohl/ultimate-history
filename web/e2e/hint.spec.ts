@@ -55,7 +55,12 @@ test("the filters, the relations and the timeline have a ? button", async ({
   }
   await page.goto("/#/timeline");
   await page.getByRole("button", { name: "About the timeline" }).click();
-  await expect(page.getByText("The strip at the top")).toBeInViewport({
+  await expect(page.getByText("Drag anywhere to move")).toBeInViewport({
     ratio: 1,
   });
+  await page.keyboard.press("Escape");
+  await page
+    .getByRole("button", { name: "About the bar with all time" })
+    .click();
+  await expect(page.getByText("10 times further")).toBeInViewport({ ratio: 1 });
 });

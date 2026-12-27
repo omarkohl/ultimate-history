@@ -112,23 +112,21 @@ export function TimelineCard({
     >
       <div className={item.dates === "" ? "card-head is-long" : "card-head"}>
         <strong title={item.name}>{item.name}</strong>
-        {pinned && (
-          <div className="card-corner">
-            {phone && (
-              <button
-                type="button"
-                className="quiet"
-                aria-label="Show less"
-                onClick={() => {
-                  setSmallCard(true);
-                }}
-              >
-                ▾
-              </button>
-            )}
-            {close}
-          </div>
-        )}
+        <div className="card-corner">
+          {phone && (
+            <button
+              type="button"
+              className="quiet"
+              aria-label="Show less"
+              onClick={() => {
+                setSmallCard(true);
+              }}
+            >
+              ▾
+            </button>
+          )}
+          {close}
+        </div>
       </div>
       {item.picture !== "" && (
         <img src={`/media/${encodeURIComponent(item.picture)}`} alt="" />
@@ -157,39 +155,52 @@ export function TimelineCard({
             </span>
           ))}
         </p>
-        {!pinned && <p className="hint">Click the note to keep it selected.</p>}
       </div>
-      {pinned && (
-        <div className="timeline-card-actions">
-          {stepButtons && <div className="steps">{stepButtons}</div>}
-          {only && (
-            <button
-              type="button"
-              aria-pressed={only.on}
-              title="Filter the notes by the years of this period"
-              onClick={only.toggle}
-            >
-              Only this period
-            </button>
-          )}
-          {onJump && (
-            <button
-              type="button"
-              title="Scroll the timeline to this note"
-              onClick={onJump}
-            >
-              Jump to it
-            </button>
-          )}
-          <a
-            className="button"
-            href={noteHash(item.id)}
-            title="Open this note in the list (Enter or double-click)"
+      <div className="timeline-card-actions">
+        {!pinned && <p className="hint">Click the note to keep it here.</p>}
+        {(stepButtons || onJump) && (
+          <div className="steps">
+            {stepButtons?.[0]}
+            {onJump && (
+              <button
+                type="button"
+                className="step"
+                aria-label="Jump to it"
+                title="Scroll the timeline to this note"
+                onClick={onJump}
+              >
+                <svg
+                  viewBox="0 0 16 16"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                >
+                  <circle cx="8" cy="8" r="4.5" />
+                  <path d="M8 1v4M8 11v4M1 8h4M11 8h4" />
+                </svg>
+              </button>
+            )}
+            {stepButtons?.[1]}
+          </div>
+        )}
+        {only && (
+          <button
+            type="button"
+            aria-pressed={only.on}
+            title="Filter the notes by the years of this period"
+            onClick={only.toggle}
           >
-            {gaps === null ? "Open" : "Edit"}
-          </a>
-        </div>
-      )}
+            Only this period
+          </button>
+        )}
+        <a
+          className="button"
+          href={noteHash(item.id)}
+          title="Open this note in the list (Enter or double-click)"
+        >
+          {gaps === null ? "Open" : "Edit"}
+        </a>
+      </div>
     </aside>
   );
 }

@@ -111,7 +111,7 @@ Rejected:
   | Layer | Modules | May import |
   |---|---|---|
   | domain (pure) | `model`, `dates`, `references`, `codec`, `validation`, `changeset`, `cards`, `anki_edits` | domain, stdlib without I/O, `pydantic` |
-  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `crowdanki` (writes the deck), `sync` and `publish` (git), `feedback` and `drafts` (one SQLite file), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
+  | adapters, lowest first | `index` (SQLite), `store` (files; builds the index) and `note_models` (Anki templates), `crowdanki` (writes the deck), `sync` and `publish` (git), `feedback` and `drafts` (one SQLite file), `mail` (SMTP), `api` with `auth` and `middleware` (HTTP), `cli` and `health` | domain, other adapters below them |
   | composition root | `app` | everything |
 
   The domain does no I/O and reads no clock, randomness or environment. The codec
@@ -457,17 +457,21 @@ client graph model. To do before about 2,000 notes: render only the visible rows
 
 **Two scales.** The linear axis is true to length: it does not shrink empty time, because that made 500 million
 years look like a century. It is the default: only there you can compare lengths. The logarithmic axis shows all
-time at once. True length needs much scrolling, so a strip above the linear axis shows all time in log scale: it
+time at once. True length needs much scrolling, so a strip shows all time in log scale: it
 marks the years on the screen, and a click goes there, or to a note near the click: between old notes
-is much empty time. The strip says only *where*; the zoom says *how much*. A
+is much empty time. A click says only *where*; the zoom buttons and the edges of the window say *how much*. A
 jump that also changed the zoom was tried first, and its result was a surprise each time.
+
+**The filters stand between the strip and the ruler.** Directly above each other, a log and a linear ruler looked
+like the same thing. The strip also shows where the notes are. Count bars on the ruler were visual noise, so they
+are gone, and with them the orange color for periods with few notes.
 
 **A click selects, it never filters.** This is the same for notes and periods. The card of a period has the
 button "Only this period" for the filter. "‹" and "›" on the card go to the previous and the next note in time,
 over any empty time between them. They step through the notes that match the filter, so they need no options.
 
 **First user: the curator.** A click keeps a note selected, its card opens the editor. The view shows data gaps: notes without
-relations, missing reverse relations, room on the card, periods with few or no notes.
+relations, missing reverse relations, room on the card.
 
 The neighborhood graph used React Flow first. Its fixed top handles made all arrows start at the top,
 and two columns by date read better than a circle, so it is own code too (`hoodLayout`).
@@ -509,6 +513,8 @@ Decision and alternatives: [ADR 003](../adr/003-hosted-version.md). Operation:
   - "Send for review" locks the draft until its author takes it back or an editor decides. The editor accepts or
     rejects each change (`/api/reviews`). The accepted ones are one commit with the contributor as author and
     the line `Reviewed-by`. The contributor sees the result and the comment in the draft dialog.
+  - A bar below the header tells a contributor that changes wait and only they can see them, with "Review and send".
+    A contributor did not find the "Draft" button. Editors have no bar.
   - A decision names the version that the editor saw. If the draft or the notes changed, it is refused.
   - Limits for people who are not editors: 1 MB for a draft, 500 MB for all uploads together.
   - New pictures stay in the uploads folder of the clone until then. Unused ones go after 7 days, at a start.
@@ -517,8 +523,11 @@ Decision and alternatives: [ADR 003](../adr/003-hosted-version.md). Operation:
 - **`GET /api/session`:** `{hosted, can_edit, can_publish, can_login, user, privacy}`. The UI shows visitors a read view
   without edit controls and data gaps, and starts on the time axis. `allows()` filters keys, help and
   palette.
-- **`feedback`:** messages of visitors in one SQLite file, until an editor closes them. No name, address or
-  account is stored. It is off without an operator for the privacy notice, and in the local app.
+- **`feedback`:** messages of visitors in one SQLite file, until an editor closes them. A message is about the
+  site, a note or one part of a note. The contact is optional; the browser keeps it for the next message. No IP
+  address or account is stored. It is off without an operator for the privacy notice, and in the local app.
+- **`mail`:** tells the editors by SMTP about new feedback and drafts for review, in a thread of its own. An error is
+  only logged: the list in the app is what counts.
 
 ## 10. Phases
 

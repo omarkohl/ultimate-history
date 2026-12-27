@@ -23,7 +23,6 @@
   --event-strong: #e0963a;
   --period: #ece3f8;
   --period-strong: #7c4dbd;
-  --view: rgb(93 102 117 / 0.18);
   --star: #b26a00;
   --backdrop: rgb(15 20 30 / 0.5);
   --shadow: 0 8px 28px rgb(15 20 30 / 0.2);
@@ -68,7 +67,6 @@
     --event-strong: #c98a3c;
     --period: #3a2d52;
     --period-strong: #b392e6;
-    --view: rgb(154 163 178 / 0.22);
     --star: #ffc857;
     --backdrop: rgb(0 0 0 / 0.6);
     --shadow: 0 8px 28px rgb(0 0 0 / 0.5);
@@ -593,6 +591,18 @@ main > .is-closed .list-head {
 .option .check {
   color: var(--accent);
 }
+.draft-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-4);
+  font-size: var(--fs-sm);
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+}
+.draft-bar button {
+  flex: none;
+}
 .filter-status {
   display: flex;
   flex-wrap: wrap;
@@ -723,6 +733,28 @@ dt {
 }
 dd {
   margin: 0;
+}
+.comment-button {
+  min-height: 0;
+  margin-left: var(--space-1);
+  padding: 0 0.25rem;
+  color: var(--text-muted);
+  vertical-align: middle;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  opacity: 0;
+}
+.comment-button svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+dl > div:hover > dt > .comment-button,
+.comment-button:focus-visible {
+  opacity: 1;
 }
 .field-value {
   position: relative;
@@ -1166,8 +1198,7 @@ textarea.raw {
   right: var(--space-3);
   bottom: var(--space-3);
 }
-.timeline-zoom > .hint-box {
-  align-self: center;
+.ruler-switch > .hint-box {
   margin-left: var(--space-1);
 }
 
@@ -1274,8 +1305,14 @@ div.errors,
   display: grid;
   gap: var(--space-2);
 }
-.feedback-form textarea {
+.feedback-form label + label {
+  margin-top: var(--space-3);
+}
+.feedback-form :is(input, select, textarea) {
+  padding: 0.35rem 0.6rem;
+  font-size: max(1rem, 16px);
   font-weight: 400;
+  color: var(--text);
 }
 .feedback-form .dialog-actions {
   margin-top: var(--space-3);
@@ -1612,7 +1649,7 @@ main > .timeline {
 .timeline-undated {
   position: absolute;
   right: var(--space-4);
-  bottom: 3.6rem;
+  bottom: var(--space-4);
   z-index: 3;
   padding: 0 var(--space-2);
   font-size: var(--fs-sm);
@@ -1621,12 +1658,17 @@ main > .timeline {
   border-radius: var(--radius);
 }
 .timeline-zoom {
-  position: absolute;
-  right: var(--space-4);
-  bottom: var(--space-4);
-  z-index: 4;
   display: flex;
-  gap: 2px;
+  gap: var(--space-1);
+}
+.ruler-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+.ruler-switch > span:first-child:not(.hint-box) {
+  color: var(--text-muted);
 }
 .timeline-card {
   position: absolute;
@@ -1669,7 +1711,25 @@ main > .timeline {
   padding-left: var(--space-4);
   font-size: var(--fs-sm);
 }
+.timeline-card:not(.is-pinned)
+  :is(.card-corner, .timeline-card-actions > :not(.hint)) {
+  visibility: hidden;
+}
+.timeline-card-actions > .hint {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  text-align: right;
+}
+.timeline-card .step svg {
+  display: block;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
 .timeline-card-actions {
+  position: relative;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -1753,33 +1813,47 @@ main > .timeline {
   overflow: auto;
   background: var(--bg);
   overscroll-behavior: contain;
-  scroll-padding: 70px 24px 24px;
+  scroll-padding: 40px 24px 24px;
 }
 .tl:focus-visible {
   outline: none;
 }
+.time-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4) 0;
+  background: var(--surface);
+}
 .tl-overview {
   --from: 0%;
   --to: 100%;
-  flex: none;
-  background: var(--surface);
+  flex: 1;
+  min-width: 0;
 }
 .tl-strip {
   position: relative;
-  height: 20px;
-  overflow: hidden;
-  background: var(--bg);
+  height: 32px;
+  background: var(--surface-2);
+  border-radius: 4px;
   cursor: pointer;
   touch-action: none;
   user-select: none;
 }
+.tl-strip[data-grip="middle"] {
+  cursor: grab;
+}
+.tl-strip[data-grip="middle"]:active {
+  cursor: grabbing;
+}
+.tl-strip:is([data-grip="from"], [data-grip="to"]) {
+  cursor: ew-resize;
+}
 .tl-strip > i {
   position: absolute;
   bottom: 0;
-  width: 2px;
-  height: 5px;
   background: var(--text-muted);
-  opacity: 0.5;
+  opacity: 0.55;
 }
 .tl-place {
   position: absolute;
@@ -1787,34 +1861,24 @@ main > .timeline {
   height: 16px;
   padding: 0 3px;
   font-size: 0.6875rem;
-  font-weight: 400;
-  line-height: 14px;
+  line-height: 15px;
   white-space: nowrap;
   color: var(--text-muted);
-  background: transparent;
-  border: 0;
-  border-left: 1px solid var(--border-strong);
-  border-radius: 0;
-  box-shadow: none;
 }
 .tl-frame {
+  --width: max(var(--to) - var(--from), 14px);
   position: absolute;
-  inset-block: 0;
-  left: min(var(--from), 100% - 4px);
-  width: max(var(--to) - var(--from), 4px);
-  background: var(--view);
-  border-inline: 1px solid var(--text-muted);
-  pointer-events: none;
-}
-.tl-lens {
-  height: 14px;
-  background: var(--view);
-  clip-path: polygon(
-    min(var(--from), 100% - 4px) 0,
-    max(var(--to), var(--from) + 4px) 0,
-    100% 100%,
-    0 100%
+  inset-block: -3px;
+  left: clamp(
+    0px,
+    (var(--from) + var(--to)) / 2 - var(--width) / 2,
+    100% - var(--width)
   );
+  width: var(--width);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  pointer-events: none;
 }
 .tl-content {
   position: relative;
@@ -1823,8 +1887,7 @@ main > .timeline {
 }
 .tl-item,
 .tl-named,
-.tl-tick,
-.tl-bucket {
+.tl-tick {
   position: absolute;
   left: calc((var(--u) * var(--k) + 24) * 1px);
   width: calc(var(--du) * var(--k) * 1px);
@@ -1872,16 +1935,6 @@ main > .timeline {
   white-space: nowrap;
   color: var(--text-muted);
   border-left: 1px solid var(--border-strong);
-}
-.tl-bucket {
-  bottom: 0;
-  background: var(--text-muted);
-  opacity: 0.45;
-  border-right: 1px solid var(--surface);
-}
-.tl-bucket.is-thin {
-  background: var(--warn);
-  opacity: 1;
 }
 .tl-heading {
   position: absolute;
@@ -2098,7 +2151,8 @@ main > .timeline {
     min-height: 0;
     padding-block: var(--space-2);
   }
-  .edit-button {
+  .edit-button,
+  .comment-button {
     min-width: 2.5rem;
     opacity: 1;
   }
@@ -2358,18 +2412,12 @@ main > .timeline {
     bottom: 4rem;
     max-width: none;
   }
-  .tl-strip {
-    height: 28px;
+  .time-bar {
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3) 0;
   }
-  .tl-place {
-    height: 24px;
-    line-height: 22px;
-  }
-  .timeline-zoom {
-    position: static;
-    align-self: flex-end;
-    height: 2.5rem;
-    margin: -3rem var(--space-2) var(--space-2) 0;
+  .zoom-step {
+    display: none;
   }
   .timeline-undated {
     right: auto;
@@ -2378,10 +2426,6 @@ main > .timeline {
   }
   .timeline-view:has(.timeline-card) .timeline-undated {
     display: none;
-  }
-  /* Room for the zoom buttons. */
-  .tl {
-    scroll-padding-bottom: 4rem;
   }
   .timeline-card small {
     display: block;
@@ -2465,9 +2509,6 @@ main > .timeline {
   .card-line > small {
     flex-shrink: 20;
   }
-  .timeline-view:has(.is-small) .timeline-zoom {
-    display: none;
-  }
 }
 @media (max-width: 359px) {
   .card-line > small {
@@ -2496,7 +2537,15 @@ main > .timeline {
 }
 
 @media (max-width: 900px) and (max-height: 500px) {
-  .tl-overview {
+  .time-bar {
+    position: fixed;
+    right: var(--space-3);
+    bottom: var(--space-3);
+    z-index: 5;
+    padding: 0;
+    background: none;
+  }
+  .time-bar > :not(.timeline-zoom) {
     display: none;
   }
   .timeline-card {

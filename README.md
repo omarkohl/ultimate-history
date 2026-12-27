@@ -6,12 +6,18 @@ The aim of this project is collaborating in the creation of high quality, free a
 
 The underlying idea of this project is to view history as a **graph of events and people** who are connected. The Anki cards not only query you about individual events and people but also about the **relationships** between them.
 
-<a href="https://app.ultimatehistory.org/#/note/enAhWWYkb2xRaQ">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/graph-dark.png">
-    <img src="docs/imgs/graph-light.png" width="100%" alt="The web app: Napoleon Bonaparte in the middle of a graph of related people and events, with his relation to Beethoven selected">
-  </picture>
-</a>
+<p>
+  <a href="https://app.ultimatehistory.org/#/timeline/S3I9QVBfZGp1UA"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/relations-dark.png">
+    <img src="docs/imgs/relations-light.png" width="70%" alt="The timeline of the web app with the filter Americas, North. Abraham Lincoln is selected, with lines to related people and events, for example Frederick Douglass and the American Civil War">
+  </picture></a>
+  <a href="https://ultimatehistory.org/docs/cards/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/person-related-person-02-answer-dark.png">
+    <img src="docs/imgs/person-related-person-02-answer.png" width="27%" alt="The Anki card about the same relations: Abraham Lincoln and his related people, each with a reason">
+  </picture></a>
+</p>
+
+Left: how Abraham Lincoln relates to other people and events in North America, in the [web app](https://app.ultimatehistory.org). Right: the same relations on an Anki card.
 
 Project site: [ultimatehistory.org](https://ultimatehistory.org) ([user guide](https://ultimatehistory.org/docs/))
 
@@ -52,7 +58,7 @@ A web app shows the deck as a graph and a timeline. See [docs/hosting.md](docs/h
 
 ## Contributing
 
-Want to add historical figures, events, or improve existing cards? See [CONTRIBUTING.md](CONTRIBUTING.md) for details on how to contribute.
+Want to add historical figures, events, or improve existing cards? You can [suggest a change in the web app](https://ultimatehistory.org/docs/contribute/). See [CONTRIBUTING.md](CONTRIBUTING.md) for the details and the other ways.
 
 ## Changelog
 

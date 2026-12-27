@@ -2,9 +2,6 @@ import type { Note, Relation } from "./api";
 import { plainText, titleOf } from "./text";
 import {
   axisSize,
-  bucketStep,
-  inPeriod,
-  marksOf,
   px,
   yearOf,
   yearWidth,
@@ -16,7 +13,6 @@ import { isCard } from "./filter";
 import type { NamedPeriod } from "./periods";
 
 const ROW_GAP_PX = 6;
-const THIN_COUNT = 2;
 /** Before this year, Period tags say only "Prehistory". */
 export const HISTORY_START = -4000;
 const MAX_SCALE = 40;
@@ -74,14 +70,10 @@ export interface Dot {
   at: number;
 }
 
-export interface Bucket {
-  year: number;
-  /** The first year after the bucket. */
-  to: number;
+export interface Part {
+  /** Where the part starts, as a share of the axis. */
+  share: number;
   count: number;
-  thin: boolean;
-  start: number;
-  end: number;
 }
 
 function buildLinks(
@@ -269,41 +261,21 @@ export function packRows<T extends Span & { guid: string }>(
   return { rows, count: ends.length };
 }
 
+/** How many notes start in each part of the axis; parts without notes are left out. */
 export function density(
   items: TimelineItem[],
   axis: Axis,
-  scale: number,
-): Bucket[] {
-  const bucket = (year: number, to: number, count: number, thin: boolean) => ({
-    year,
-    to,
-    count,
-    thin,
-    start: axis.position(year),
-    end: axis.position(to),
-  });
-  if (axis.log) {
-    const marks = marksOf(axis, scale);
-    return marks.slice(0, -1).map((year, i) => {
-      const to = marks[i + 1] ?? year;
-      const inside = items.filter((n) => inPeriod(n, { from: year, to }));
-      return bucket(year, to, inside.length, false);
-    });
-  }
-  const step = bucketStep(scale);
+  parts: number,
+): Part[] {
   const counts = new Map<number, number>();
-  for (const { start, end } of items.filter((i) => i.start < axis.to)) {
-    const last = Math.floor(Math.min(end ?? start, axis.to) / step);
-    const first = Math.floor(Math.max(start, axis.from) / step);
-    for (let n = first; n <= last; n++) {
-      counts.set(n, (counts.get(n) ?? 0) + 1);
-    }
+  for (const { start } of items) {
+    const n = Math.floor((axis.position(start) / axis.length) * parts);
+    const part = Math.min(n, parts - 1);
+    counts.set(part, (counts.get(part) ?? 0) + 1);
   }
   return [...counts]
     .sort(([a], [b]) => a - b)
-    .map(([n, count]) =>
-      bucket(n * step, (n + 1) * step, count, count <= THIN_COUNT),
-    );
+    .map(([n, count]) => ({ share: n / parts, count }));
 }
 
 /** The years of the notes without prehistory, whose empty time takes all room. */

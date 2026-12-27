@@ -11,6 +11,8 @@ import {
   type CSSProperties,
   type Ref,
 } from "react";
+import { createPortal } from "react-dom";
+import { TOUCH, useMedia } from "./hooks";
 import { Hint } from "./Hint";
 import { Overview, showView } from "./Overview";
 import {
@@ -31,7 +33,6 @@ import { noteHash } from "./lib/route";
 import {
   clampScale,
   clusterItems,
-  density,
   fitScale,
   HISTORY_START,
   layoutScale,
@@ -42,15 +43,13 @@ import {
   visiblePeriods,
   type Dot,
   type Link,
-  type Timeline,
   type TimelineItem,
 } from "./lib/timeline";
 
 const START_SCALE = 5;
 const ROW = 26;
-const HEADER = 58;
+const HEADER = 28;
 const HEADING = 30;
-const DENSITY_PX = 26;
 const MAX_LABEL = 230;
 const ZOOM_STEP = 1.4;
 const DOT_ZOOM = 6;
@@ -192,32 +191,13 @@ const PeriodBar = memo(function PeriodBar({
 interface AxisProps {
   axis: Axis;
   scale: number;
-  /** The scale of the density bars, which change less often. */
-  packed: number;
   /** The pixels that need marks. */
   seen: [number, number];
-  items: TimelineItem[];
-  filtered: boolean;
   period: Period | null;
   onCenter: (clientX: number) => void;
 }
 
-function AxisHeader({
-  axis,
-  scale,
-  packed,
-  seen,
-  items,
-  filtered,
-  period,
-  onCenter,
-}: AxisProps) {
-  const bucketScale = axis.log ? scale : packed;
-  const buckets = useMemo(
-    () => density(items, axis, bucketScale),
-    [items, axis, bucketScale],
-  );
-  const most = Math.max(1, ...buckets.map((b) => b.count));
+function AxisHeader({ axis, scale, seen, period, onCenter }: AxisProps) {
   return (
     <div
       className="tl-axis"
@@ -233,17 +213,6 @@ function AxisHeader({
         <span key={t.year} className="tl-tick" style={placed(t.at, t.at)}>
           {t.label}
         </span>
-      ))}
-      {buckets.map((b) => (
-        <span
-          key={b.year}
-          className={`tl-bucket${b.thin && !filtered ? " is-thin" : ""}`}
-          style={{
-            ...placed(b.start, b.end),
-            height: 2 + (DENSITY_PX * b.count) / most,
-          }}
-          title={`${formatPeriod({ from: b.year, to: b.to })}: ${String(b.count)} notes`}
-        />
       ))}
       {period && (
         <span
@@ -339,15 +308,14 @@ export interface TimeAxisHandle {
 
 interface Props {
   ref: Ref<TimeAxisHandle>;
-  timeline: Timeline;
+  /** The place above the filters for the strip and its buttons. */
+  bar: HTMLElement;
   oldest: number;
   now: number;
   periods: NamedPeriod[];
   scaling: Scaling;
   onScaling: (scaling: Scaling) => void;
   items: TimelineItem[];
-  /** The notes that match without the period, for the density bars. */
-  anyPeriod: TimelineItem[];
   selected: string | null;
   /** The selected note, else the one below the pointer. */
   active: string | null;
@@ -360,14 +328,13 @@ interface Props {
 
 export function TimeAxis({
   ref,
-  timeline,
+  bar,
   oldest,
   now,
   periods,
   scaling,
   onScaling,
   items,
-  anyPeriod,
   selected,
   active,
   related,
@@ -376,6 +343,7 @@ export function TimeAxis({
   onOpen,
   period,
 }: Props) {
+  const touch = useMedia(TOUCH);
   const scroller = useRef<HTMLDivElement>(null);
   const anchor = useRef<{ year: number; x: number } | null>(null);
   const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
@@ -545,6 +513,18 @@ export function TimeAxis({
 
   const goTo = (year: number, next = rendered.current) => {
     moveTo(next, year, (scroller.current?.clientWidth ?? 0) / 2);
+  };
+
+  const seenPeriod = () => {
+    const { scrollLeft = 0, clientWidth = 0 } = scroller.current ?? {};
+    const at = (x: number) => yearAt(axis, scrollLeft + x, rendered.current);
+    return { from: at(0), middle: at(clientWidth / 2), to: at(clientWidth) };
+  };
+
+  const resize = ({ from, to }: Period, fixed: "from" | "to") => {
+    const width = scroller.current?.clientWidth ?? 0;
+    const next = width / (whole.position(to) - whole.position(from));
+    moveTo(next, fixed === "from" ? from : to, fixed === "from" ? 0 : width);
   };
 
   const yearsAgo = (item: TimelineItem) =>
@@ -920,18 +900,81 @@ export function TimeAxis({
 
   return (
     <>
-      {!whole.log && (
-        <Overview
-          oldest={oldest}
-          now={now}
-          items={timeline.items}
-          shown={items}
-          view={overview}
-          onGo={(year) => {
-            jumped.current = true;
-            goTo(year);
-          }}
-        />
+      {createPortal(
+        <>
+          <Hint label="About the bar with all time">
+            <p>
+              <strong>All of time in one bar.</strong> Each step to the left
+              goes back 10 times further: 100 years ago, 1,000, 10,000, and so
+              on to the formation of the Earth. Each step has about the same
+              width, so recent centuries get much more room than their real
+              share.
+            </p>
+            <p>
+              On a true scale, if the bar were 1 km long, the last 5,000 years
+              would be its last millimeter.
+            </p>
+            <p>
+              The blue window shows the years that you see below. Drag it to
+              move in time{touch ? "" : ", or drag its edges to zoom"}. For the
+              same number of years, it is narrower in older times.
+            </p>
+            <p>
+              The gray bars show where the notes are. Click near one to go to
+              its note.
+            </p>
+          </Hint>
+          <Overview
+            oldest={oldest}
+            now={now}
+            shown={items}
+            view={overview}
+            seen={seenPeriod}
+            onGo={(year) => {
+              jumped.current = true;
+              goTo(year);
+            }}
+            onResize={resize}
+          />
+          <div className="timeline-zoom" role="group" aria-label="Zoom">
+            <button
+              type="button"
+              className="zoom-step"
+              aria-label="Zoom out"
+              title="Zoom out (-)"
+              onClick={() => {
+                zoom(1 / ZOOM_STEP);
+              }}
+            >
+              −
+            </button>
+            <button
+              type="button"
+              className="zoom-step"
+              aria-label="Zoom in"
+              title="Zoom in (+, Ctrl+wheel)"
+              onClick={() => {
+                zoom(ZOOM_STEP);
+              }}
+            >
+              +
+            </button>
+            <button
+              type="button"
+              title={
+                period
+                  ? `Fit ${formatPeriod(period)} to the window (0)`
+                  : whole.log
+                    ? "Show all time (0)"
+                    : "Show the recorded history of these notes (0)"
+              }
+              onClick={fitAll}
+            >
+              Fit
+            </button>
+          </div>
+        </>,
+        bar,
       )}
       <div
         ref={scroller}
@@ -1032,10 +1075,7 @@ export function TimeAxis({
           <AxisHeader
             axis={axis}
             scale={scale}
-            packed={packedFor}
             seen={[(page - 1) * PAGE_PX, (page + 4) * PAGE_PX]}
-            items={anyPeriod}
-            filtered={anyPeriod.length < timeline.items.length}
             period={period}
             onCenter={centerOn}
           />
@@ -1101,63 +1141,6 @@ export function TimeAxis({
             />
           ))}
         </div>
-      </div>
-      <div className="timeline-zoom" role="group" aria-label="Zoom">
-        <button
-          type="button"
-          aria-pressed={scaling === "log"}
-          title="All time since the formation of the Earth: each power of ten of years ago gets the same width. Lengths cannot be compared by eye. (l)"
-          onClick={() => {
-            onScaling(scaling === "log" ? "linear" : "log");
-          }}
-        >
-          Log scale
-        </button>
-        <button
-          type="button"
-          aria-label="Zoom out"
-          title="Zoom out (-)"
-          onClick={() => {
-            zoom(1 / ZOOM_STEP);
-          }}
-        >
-          −
-        </button>
-        <button
-          type="button"
-          title={
-            period
-              ? `Fit ${formatPeriod(period)} to the window (0)`
-              : whole.log
-                ? "Show all time (0)"
-                : "Show the recorded history of these notes (0)"
-          }
-          onClick={fitAll}
-        >
-          Fit
-        </button>
-        <button
-          type="button"
-          aria-label="Zoom in"
-          title="Zoom in (+, Ctrl+wheel)"
-          onClick={() => {
-            zoom(ZOOM_STEP);
-          }}
-        >
-          +
-        </button>
-        <Hint label="About the timeline">
-          <p>
-            The strip at the top shows all time. Click near a mark to go to that
-            note, or drag to move the timeline.
-          </p>
-          <p>
-            Click a year in the bar below the strip to center it. Drag anywhere
-            to move.
-          </p>
-          <p>Ctrl and the mouse wheel, or two fingers, change the zoom.</p>
-          <p>?2 on a note: there are 2 questions about it.</p>
-        </Hint>
       </div>
     </>
   );

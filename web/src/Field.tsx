@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { CommentButton } from "./CommentButton";
 import { FieldEditor } from "./FieldEditor";
 import { Html } from "./Html";
 import { useClickOutside } from "./hooks";
@@ -17,9 +18,11 @@ interface Props {
   ) => Promise<ApplyOutcome | null>;
   /** The save was refused after the user left the note. */
   onLost: (message: string) => void;
+  /** Null where the site has no feedback. */
+  onComment: (() => void) | null;
 }
 
-export function Field({ note, field, onSave, onLost }: Props) {
+export function Field({ note, field, onSave, onLost, onComment }: Props) {
   const [draft, setDraft] = useState<{ value: string; opened: string } | null>(
     null,
   );
@@ -97,7 +100,10 @@ export function Field({ note, field, onSave, onLost }: Props) {
   }
   return (
     <>
-      <dt>{label}</dt>
+      <dt>
+        {label}
+        {onComment && <CommentButton label={label} onClick={onComment} />}
+      </dt>
       <dd
         className="field-value"
         onClick={(e) => {

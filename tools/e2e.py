@@ -10,7 +10,9 @@ import tempfile
 import time
 import urllib.request
 from base64 import b64encode
+from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
 from typing import IO
 
@@ -37,6 +39,8 @@ SKIP = shutil.ignore_patterns(
 )
 STOP_SECONDS = 15
 SHARDS = 3
+MAILPIT = "axllent/mailpit:v1.35.1"
+MAIL_LOGIN = ("app", "only-for-the-tests")
 EDITOR = "e2e-editor"
 SESSION_SECRET = "only-for-the-tests-" * 2
 
@@ -47,16 +51,18 @@ def free_port() -> int:
         return int(s.getsockname()[1])
 
 
-def wait_until_up(url: str, server: subprocess.Popen[bytes]) -> None:
+def wait_for(
+    url: str, name: str, server: subprocess.Popen[bytes] | None = None
+) -> None:
     for _ in range(300):
-        if server.poll() is not None:
-            sys.exit("e2e: the server stopped")
+        if server and server.poll() is not None:
+            sys.exit(f"e2e: {name} stopped")
         try:
-            urllib.request.urlopen(f"{url}/api/status", timeout=1).close()
+            urllib.request.urlopen(url, timeout=1).close()
             return
         except OSError:
             time.sleep(0.2)
-    sys.exit("e2e: the server did not start")
+    sys.exit(f"e2e: {name} did not start")
 
 
 def start(
@@ -97,10 +103,67 @@ def make_remote(repo: Path) -> None:
         subprocess.run(["git", *args], cwd=repo, check=True)
 
 
+def docker(*args: str) -> str:
+    try:
+        done = subprocess.run(["docker", *args], capture_output=True, text=True)
+    except FileNotFoundError:
+        sys.exit("e2e: Docker is not installed, Mailpit needs it")
+    if done.returncode != 0:
+        sys.exit(f"e2e: docker {args[0]} failed: {done.stderr.strip()}")
+    return done.stdout.strip()
+
+
+def make_certificate(folder: Path) -> None:
+    options = "-x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=mailpit"
+    options += " -addext subjectAltName=IP:127.0.0.1"
+    files = ["-keyout", folder / "key.pem", "-out", folder / "cert.pem"]
+    subprocess.run(
+        ["openssl", "req", *options.split(), *files],
+        check=True,
+        capture_output=True,
+    )
+
+
+@contextmanager
+def mail_server(folder: Path) -> Iterator[tuple[dict[str, str], str]]:
+    """The mail settings of the hosted app, and the address of Mailpit."""
+    folder.mkdir()
+    make_certificate(folder)
+    user, password = MAIL_LOGIN
+    container = docker(
+        *("run", "--detach", "--rm", f"--volume={folder}:/tls:ro"),
+        *("--publish=127.0.0.1::1025", "--publish=127.0.0.1::8025"),
+        "--env=MP_SMTP_TLS_CERT=/tls/cert.pem",
+        "--env=MP_SMTP_TLS_KEY=/tls/key.pem",
+        "--env=MP_SMTP_REQUIRE_STARTTLS=true",
+        f"--env=MP_SMTP_AUTH={user}:{password}",
+        MAILPIT,
+    )
+    try:
+        smtp, web = (docker("port", container, port) for port in ("1025", "8025"))
+        wait_for(f"http://{web}/readyz", "Mailpit")
+        settings = {
+            "UH_SMTP_HOST": "127.0.0.1",
+            "UH_SMTP_PORT": smtp.rpartition(":")[2],
+            "UH_SMTP_SECURITY": "starttls",
+            "UH_SMTP_USER": user,
+            "UH_SMTP_PASSWORD": password,
+            "UH_MAIL_FROM": "app@example.org",
+            "UH_MAIL_TO": "editors@example.org",
+            "SSL_CERT_FILE": str(folder / "cert.pem"),
+        }
+        yield settings, f"http://{web}"
+    finally:
+        docker("rm", "--force", "--volumes", container)
+
+
 def run_suite(args: list[str], stdout: IO[bytes] | None = None) -> int:
     """Run Playwright against servers on their own copy of the repo."""
     web = ROOT / "web"
-    with tempfile.TemporaryDirectory(prefix="uh-e2e-") as tmp:
+    with (
+        tempfile.TemporaryDirectory(prefix="uh-e2e-") as tmp,
+        mail_server(Path(tmp) / "mail") as (mail_env, mail_url),
+    ):
         repo = Path(tmp) / "repo"
         shutil.copytree(ROOT, repo, ignore=SKIP)
         (repo / "web" / "node_modules").symlink_to(web / "node_modules")
@@ -120,6 +183,7 @@ def run_suite(args: list[str], stdout: IO[bytes] | None = None) -> int:
             "UH_PRIVACY_NAME": "E2E Operator",
             "UH_PRIVACY_CONTACT": "mail@example.org",
             "UH_PORT": str(hosted_port),
+            **mail_env,
         }
         servers = [
             start(repo, logs[0], ["serve", "--port", str(port)], {}),
@@ -127,7 +191,7 @@ def run_suite(args: list[str], stdout: IO[bytes] | None = None) -> int:
         ]
         try:
             for address, server in zip((url, hosted_url), servers, strict=True):
-                wait_until_up(address, server)
+                wait_for(f"{address}/api/status", "the server", server)
             env = {
                 **os.environ,
                 "E2E_URL": url,
@@ -135,6 +199,7 @@ def run_suite(args: list[str], stdout: IO[bytes] | None = None) -> int:
                 "E2E_EDITOR_COOKIE": cookie_of(EDITOR, 1),
                 "E2E_GUEST_COOKIE": cookie_of("e2e-guest", 2),
                 "E2E_REPO": str(repo),
+                "E2E_MAIL_URL": mail_url,
             }
             code = subprocess.run(
                 ["npx", "playwright", "test", *args],

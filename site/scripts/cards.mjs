@@ -1,4 +1,6 @@
 // Takes the pictures of the cards in the docs again: npm run cards -- <address of the app>
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
 
@@ -24,6 +26,12 @@ const EXAMPLES = [
     card: "Name to Related Event",
     file: "person-related-event",
   },
+  {
+    id: "S3I9QVBfZGp1UA",
+    card: "Name to Related Person",
+    file: "person-related-person",
+    sides: ["answer"],
+  },
   { id: "TldkUiNwK3lJTQ", card: "Question to Answer", file: "qa" },
   {
     id: NOTES.event,
@@ -32,10 +40,23 @@ const EXAMPLES = [
     sides: ["question"],
   },
 ];
-const EXAMPLE = { width: 440, height: 740 };
-const FONT = '"Noto Sans",Verdana,sans-serif';
-const WIDTH = 400;
-const MAX_HEIGHT = 700;
+const EXAMPLE = { width: 412, height: 732 };
+const WIDTH = 412;
+const MAX_HEIGHT = 760;
+
+// The cards use the font of the system. This is the one of Android, on each computer.
+const FONT = ["400", "400-italic", "700", "700-italic"]
+  .map((style) => {
+    const file = import.meta.resolve(`@fontsource/roboto/${style}.css`);
+    return readFileSync(fileURLToPath(file), "utf8").replace(
+      /url\((\S+?\.woff2)\)/g,
+      (_, name) => {
+        const data = readFileSync(fileURLToPath(new URL(name, file)), "base64");
+        return `url(data:font/woff2;base64,${data})`;
+      },
+    );
+  })
+  .join("\n");
 
 const slug = (name) => name.toLowerCase().replaceAll(" ", "-");
 const browser = await chromium.launch();
@@ -44,6 +65,7 @@ async function open(id, viewport) {
   const page = await browser.newPage({
     viewport,
     deviceScaleFactor: 2,
+    bypassCSP: true,
   });
   await page.goto(`${app}/api/status`);
   const response = await page.request.get(`${app}/api/notes/${id}/cards`);
@@ -53,16 +75,20 @@ async function open(id, viewport) {
 async function show(page, css, html, theme, extra = "") {
   const night = theme === "dark" ? "nightMode" : "";
   await page.setContent(
-    `<!doctype html><base href="${app}/"><style>${css}
-     body.card{margin:0;padding:16px 18px;font-family:${FONT};--card:#fff}
+    `<!doctype html><base href="${app}/"><style>${FONT}${css}
+     body.card{margin:0;padding:16px 18px;--card:#fff}
      body.nightMode{--card:#2c2c2c;background:var(--card);color:#fcfcfc}
      .long::after{content:"";position:fixed;inset:auto 0 0;height:90px;
        background:linear-gradient(transparent,var(--card))}
-     .nightMode a{color:#77ccff}${extra}</style>
+     ${extra}</style>
      <body class="card ${night}">${html}`,
     { waitUntil: "networkidle" },
   );
-  return page.evaluate(() => {
+  return page.evaluate(async () => {
+    await document.fonts.ready;
+    if (![...document.fonts].some((font) => font.status === "loaded")) {
+      throw new Error("Roboto is not loaded");
+    }
     const height = document.body.offsetHeight;
     document.body.classList.toggle("long", height > window.innerHeight);
     return height;

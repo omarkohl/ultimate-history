@@ -17,6 +17,7 @@
     "fix": "prettier --write .",
     "screenshots": "node scripts/screenshots.mjs",
     "cards": "node scripts/cards.mjs",
+    "contribute": "node scripts/contribute.mjs",
     "previews": "node scripts/previews.mjs"
   },
   "dependencies": {
@@ -27,6 +28,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@fontsource/roboto": "6.0.1",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "prettier": "3.10.3",

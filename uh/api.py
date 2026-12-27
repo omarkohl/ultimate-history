@@ -29,12 +29,13 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from uh.auth import AccessMiddleware, Hosting, auth_router, user_of
 from uh.cards import TemplateError, cards_of
-from uh.changeset import Changeset, Errors, Result
+from uh.changeset import Changeset, Errors, Result, fields_of
 from uh.dates import year_of
 from uh.draft import PICTURE, Key
 from uh.drafts import DraftError, Drafts, Pending, Person
-from uh.feedback import MAX_TEXT, Feedback, TooManyError
+from uh.feedback import MAX_CONTACT, MAX_TEXT, Feedback, TooManyError
 from uh.index import QueryError
+from uh.mail import Mailer
 from uh.middleware import SecurityMiddleware, error_body
 from uh.model import (
     MAX_IMPORTANT,
@@ -217,6 +218,7 @@ class StatusOut(BaseModel):
 class PrivacyOut(BaseModel):
     operator: str
     contact: str
+    mail: bool
 
 
 class SessionOut(BaseModel):
@@ -233,6 +235,10 @@ class FeedbackIn(BaseModel):
         str, StringConstraints(strip_whitespace=True, min_length=1, max_length=MAX_TEXT)
     ]
     note_id: str | None = None
+    field: str | None = None
+    contact: Annotated[
+        str, StringConstraints(strip_whitespace=True, max_length=MAX_CONTACT)
+    ] = ""
 
 
 class FeedbackOut(BaseModel):
@@ -240,7 +246,10 @@ class FeedbackOut(BaseModel):
     at: str
     note_id: str | None
     note_title: str
+    note_type: NoteType | None
+    field: str | None
     text: str
+    contact: str
 
 
 class ChangeOut(BaseModel):
@@ -416,6 +425,12 @@ def error_response(
     status: int, code: str, message: str, field: str = ""
 ) -> JSONResponse:
     return JSONResponse(error_body(code, message, field), status)
+
+
+def parts_of(note: Note) -> tuple[str, ...]:
+    """What a message can be about: a field or another part of the page."""
+    picture = () if note.type in ("qa", "cloze") else ("picture",)
+    return (*fields_of(note.type), *picture, "tags", "relations")
 
 
 def title_of(note: Note) -> str:
@@ -659,6 +674,7 @@ def build_api(
     publisher: Publisher | None = None,
     feedback: Feedback | None = None,
     drafts: Drafts | None = None,
+    mailer: Mailer | None = None,
 ) -> FastAPI:
     if hosting and drafts is None:
         raise ValueError("a public site needs drafts: nobody writes directly")
@@ -1027,7 +1043,11 @@ def build_api(
             can_publish=hosting.may_edit(user),
             can_login=hosting.client_id != "",
             user=user.login if user else None,
-            privacy=PrivacyOut(operator=hosting.operator, contact=hosting.contact)
+            privacy=PrivacyOut(
+                operator=hosting.operator,
+                contact=hosting.contact,
+                mail=mailer is not None,
+            )
             if hosting.operator
             else None,
         )
@@ -1040,12 +1060,31 @@ def build_api(
     @api.post("/feedback", status_code=204, responses=FAILED)
     def post_feedback(body: FeedbackIn, request: Request, view: View) -> None:
         guid = guid_param(body.note_id, view[1]) if body.note_id else ""
+        note = view[1].note(guid)
+        if body.field and (note is None or body.field not in parts_of(note)):
+            raise ApiError(422, "unknown_field", f"no field {body.field!r}", "field")
         peer = request.client.host if request.client else ""
         address = request.headers.get("x-forwarded-for", peer).split(",")[-1].strip()
         try:
-            open_feedback().add(address, guid, body.text)
+            open_feedback().add(
+                address, guid, body.text, body.field or "", body.contact
+            )
         except TooManyError as e:
             raise ApiError(429, "too_many", str(e)) from e
+        if mailer and hosting:
+            title = title_of(note) if note else ""
+            lines = [
+                body.text,
+                "",
+                f"Note: {title}" if note else "",
+                f"Field: {body.field.replace('_', ' ')}" if body.field else "",
+                f"Contact: {body.contact}" if body.contact else "",
+                f"{hosting.public_url}/#/note/{note_id(guid)}"
+                if note
+                else hosting.public_url,
+            ]
+            subject = f"Feedback: {title}" if note else "Feedback"
+            mailer.notify(subject, "\n".join(lines), body.contact)
 
     @api.get("/feedback")
     def get_feedback() -> list[FeedbackOut]:
@@ -1056,7 +1095,10 @@ def build_api(
                 at=m.at,
                 note_id=note_id(m.note) if note else None,
                 note_title=title_of(note) if note else "",
+                note_type=note.type if note else None,
+                field=m.field or None,
                 text=m.text,
+                contact=m.contact,
             )
             for m in open_feedback().messages()
             for note in [ds.note(m.note)]
@@ -1092,6 +1134,9 @@ def build_api(
     @api.post("/draft/send", status_code=204, responses=FAILED)
     def send_draft(body: PublishIn, own: Own) -> None:
         own[0].send(own[1], commit_message(body.message))
+        if mailer and hosting:
+            text = f"{body.message}\n\nReview it: {hosting.public_url}"
+            mailer.notify(f"Suggestion of {own[1].login}", text)
 
     @api.post("/draft/take-back", status_code=204, responses=FAILED)
     def take_back_draft(own: Own) -> None:

@@ -27,6 +27,7 @@ interface Props {
   onNewCard: (type: NoteType) => void;
   onDeleted: () => void;
   onLost: (message: string) => void;
+  onFeedback: ((part: string | null) => void) | null;
 }
 
 export function NoteDetail({
@@ -39,6 +40,7 @@ export function NoteDetail({
   onNewCard,
   onDeleted,
   onLost,
+  onFeedback,
 }: Props) {
   const [tagErrors, setTagErrors] = useState<string[]>([]);
   const [deleteErrors, setDeleteErrors] = useState<string[]>([]);
@@ -85,6 +87,12 @@ export function NoteDetail({
               field={field}
               onSave={saveField}
               onLost={onLost}
+              onComment={
+                onFeedback &&
+                (() => {
+                  onFeedback(field);
+                })
+              }
             />
           </div>
         ))}
@@ -104,6 +112,16 @@ export function NoteDetail({
         onNewCard={onNewCard}
       />
       <div className="note-actions">
+        {onFeedback && (
+          <button
+            type="button"
+            onClick={() => {
+              onFeedback(null);
+            }}
+          >
+            Report a mistake
+          </button>
+        )}
         <PreviewButton note={note} />
         <button
           type="button"

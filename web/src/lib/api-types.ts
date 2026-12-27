@@ -762,6 +762,13 @@ export interface components {
             text: string;
             /** Note Id */
             note_id?: string | null;
+            /** Field */
+            field?: string | null;
+            /**
+             * Contact
+             * @default
+             */
+            contact: string;
         };
         /** FeedbackOut */
         FeedbackOut: {
@@ -773,8 +780,14 @@ export interface components {
             note_id: string | null;
             /** Note Title */
             note_title: string;
+            /** Note Type */
+            note_type: ("person" | "event" | "qa" | "cloze" | "period") | null;
+            /** Field */
+            field: string | null;
             /** Text */
             text: string;
+            /** Contact */
+            contact: string;
         };
         /** FreeSlotsOut */
         FreeSlotsOut: {
@@ -993,6 +1006,8 @@ export interface components {
             operator: string;
             /** Contact */
             contact: string;
+            /** Mail */
+            mail: boolean;
         };
         /** PublishIn */
         PublishIn: {

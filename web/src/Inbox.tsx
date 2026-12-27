@@ -2,8 +2,10 @@ import { useEffect } from "react";
 import { useStore } from "zustand";
 import { Dialog } from "./Dialog";
 import { Errors } from "./Errors";
+import { fieldLabel } from "./lib/editor";
 import { feedbackStore } from "./lib/feedback";
 import { noteHash } from "./lib/route";
+import { MailAddress } from "./Privacy";
 import { ReviewForm } from "./ReviewForm";
 
 export function InboxButton({ onOpen }: { onOpen: () => void }) {
@@ -49,11 +51,19 @@ export function InboxDialog({ onClose }: { onClose: () => void }) {
                   {" · "}
                   <a href={noteHash(m.note_id)} onClick={onClose}>
                     {m.note_title}
+                    {m.field !== null &&
+                      m.note_type !== null &&
+                      `, ${fieldLabel(m.field, m.note_type)}`}
                   </a>
                 </>
               )}
             </p>
             <p className="inbox-text">{m.text}</p>
+            {m.contact !== "" && (
+              <p>
+                Contact: <MailAddress address={m.contact} />
+              </p>
+            )}
             <button
               type="button"
               title="Deletes this message"

@@ -72,7 +72,7 @@ export function AboutDialog({ onClose, onFeedback, onPrivacy }: Props) {
           )}
           The project is open source: you can also{" "}
           <a href={`${REPOSITORY}/issues`}>report it on GitHub</a>, or{" "}
-          <a href={`${REPOSITORY}/blob/main/CONTRIBUTING.md`}>
+          <a href="https://ultimatehistory.org/docs/contribute/">
             help to improve the content
           </a>
           .

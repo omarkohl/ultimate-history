@@ -127,7 +127,7 @@ Named periods ("Bronze Age", "Edo period", `lib/periods.ts`) are choices in the 
 notes (type `period`, [ADR 004](adr/004-periods-are-notes.md)) that need a region tag and a source for the dates.
 
 They are also bars on the timeline, if they are not too short to see and not many screens long; a click
-filters and selects the period, so its card has the "Edit" button. The periods related to the active note have a thick border. "Log scale" (`buildLogAxis`) shows all time since the formation of the Earth: each power of ten of
+filters and selects the period, so its card has the "Edit" button. The periods related to the active note have a thick border. The ruler "Log" (`RulerSwitch.tsx`, `buildLogAxis`) shows all time since the formation of the Earth: each power of ten of
 years ago has the same width. Notes that are too near to each other become a dot with a number
 (`clusterItems`); hover shows the names, a click zooms in. Each scale keeps its own place.
 
@@ -148,14 +148,16 @@ applies the filter and shows the relations of the active note and its card;
 `TimeAxis.tsx` draws the axis. `lib/view.ts` keeps the
 position while the list is open. `lib/axis.ts` maps years to places. The linear axis is true to length. A browser
 cannot scroll billions of pixels, so a near view covers only the time around one year (`MAX_PX`, `around`); near its
-end, or after a jump, the axis is built again around the new year. `Overview.tsx`, the strip with all time, only
-moves the view: a click or a drag there never changes the zoom. A click near a note goes to the note. Blue is for persons, orange for events, violet for
-periods, gray for the years on the screen. `lib/timeline.ts` packs the rows. Only CSS
+end, or after a jump, the axis is built again around the new year. `Overview.tsx`, the strip with all time,
+stands above the filters with the zoom buttons (`TimeAxis.tsx` puts them there with a portal). A click or a drag of its
+blue window moves the view and never changes the zoom; a drag of an edge of the window does (not by touch). A click near
+a note goes to the note. Gray bars show how many of the matching notes start there (`density`). Blue is for persons, orange for events, violet for
+periods; the accent color frames the years on the screen. `lib/timeline.ts` packs the rows. Only CSS
 (`--k`) computes the item positions, so a zoom step does not render the items again. Keys there:
-arrows, `Home`, `End`, `+`, `-`, `0` (the selected period, else the notes after 4000 BCE; on the log scale all time), `l` (log scale), `Enter` (editor); `Ctrl`+wheel zooms, drag pans.
+arrows, `Home`, `End`, `+`, `-`, `0` (the selected period, else the notes after 4000 BCE; on the log scale all time), `l` (linear or log ruler), `Enter` (editor); `Ctrl`+wheel zooms, drag pans.
 A click on the time bar centers that year; it never filters (the Time menu and the search field do). A click keeps a note selected while you scroll (`Esc`,
 `✕` or a click on an empty place ends it); its card has the "Edit" button, and "Jump to it" scrolls the axis back to the note. A double-click or `Enter` opens it at
-once. Without a click, the note below the pointer is active. The active note has lines to its relations; an arrow in a circle marks a one-way relation, as in the
+once. Without a click, the note below the pointer is active; its card keeps the place for the buttons, so that a click moves nothing. The active note has lines to its relations; an arrow in a circle marks a one-way relation, as in the
 neighborhood graph.
 
 Undo (`u`): the store keeps a stack of the `inverse` changesets of successful changes (edits,
@@ -188,20 +190,29 @@ npm run --prefix site dev      # http://localhost:4321
 uv run main.py site            # all checks: format, types, tests, build, browser tests
 ```
 
-Take the pictures of the app again after a visible change (also the graph in the README):
+Take the pictures of the app again after a visible change (also the timeline in the README):
 `npm run --prefix site screenshots -- http://127.0.0.1:8765` (address of a [read-only copy](hosting.md#try-it)).
 
 `npm run --prefix site previews` makes the pictures that show when somebody shares a link to the site or the app
 (`site/public/preview*.png`). The app takes its picture from the site, so publish the site before the app.
 
-**User guide** (`/docs/`): how to install, update and study. The pages are in `site/src/content/docs/docs/`, the
+The pictures of "Suggest a change" need a signed-in contributor. Start `serve-hosted` with a new `UH_CLONE_DIR`,
+`UH_PRIVACY_NAME`, `UH_PRIVACY_CONTACT` and the `SESSION_SECRET` of `tools/e2e.py` as `UH_SESSION_SECRET`, then:
+
+```bash
+export UH_SESSION=$(uv run python -c 'from tools.e2e import cookie_of; print(cookie_of("history-fan", 2))')
+npm run --prefix site contribute -- http://127.0.0.1:8765
+```
+
+**User guide** (`/docs/`): how to install, update, study and contribute. The pages are in `site/src/content/docs/docs/`, the
 navigation is in `site/astro.config.mjs` ([Starlight](https://starlight.astro.build) makes the search and the theme).
 The search works in a build only, not in `dev`: `npm run --prefix site build`, then `npx --prefix site astro preview
 --root site`. Links between the pages are tested. Update the guide in the same commit as the behavior it describes.
 
 After a change of the card templates, take the pictures of the cards again:
 `npm run --prefix site cards -- http://127.0.0.1:8765` (address of the local app). This also makes the cards in
-`docs/imgs/` for the home page, the README and AnkiWeb. Install the font Noto Sans first. The pictures of Anki itself
+`docs/imgs/` for the home page, the README and AnkiWeb. The pictures show
+the cards as an Android phone does: 412 px wide, with Roboto. The pictures of Anki itself
 (`site/src/assets/docs/anki/`) are made by hand, one for the light and one for the dark theme.
 
 **Publish:** a push to `main` publishes the site if it changes a file that the site uses (`site/`, the deck in
@@ -220,7 +231,8 @@ After a change of the card templates, take the pictures of the cards again:
 read-only `serve-hosted` there and runs Playwright (`web/e2e/`, Chromium) against it, so nothing touches `src/data/`. Extra
 arguments go to Playwright (`-g name`). Without arguments it runs three groups of tests at the same time, each with
 its own copy and servers, and then `speed.spec.ts` alone. Install the browser once with
-`npx --prefix web playwright install chromium`. Tests seed their notes through the API, navigate
+`npx --prefix web playwright install chromium`. The tests need Docker: the hosted app sends its e-mails to
+[Mailpit](https://mailpit.axllent.org/), with STARTTLS and a login, and `mailAbout` in `web/e2e/helpers.ts` reads them. Tests seed their notes through the API, navigate
 with clicks and keys (palette, never URLs with ids) and find elements by role, label or text.
 `speed.spec.ts` checks the budget of design section 7 (key action < 50 ms, save < 200 ms, medians).
 
