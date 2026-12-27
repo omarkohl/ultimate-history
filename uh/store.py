@@ -84,7 +84,7 @@ class Store:
         self.uploads_dir = repo_dir / ".cache" / "uploads"
         self.new_guid = new_guid
         self.dataset = Dataset()
-        self.index = Index(self.dataset)
+        self._index: tuple[Dataset, Index] | None = None
         self.file_errors: tuple[Error, ...] = ()
         self.revision = 0
         self.on_write: Callable[[Result, str, str], None] | None = None
@@ -99,6 +99,14 @@ class Store:
     def view(self) -> tuple[int, Dataset]:
         with self._lock:
             return self.revision, self.dataset
+
+    @property
+    def index(self) -> Index:
+        """Made for the first query after a change, because a save must be fast."""
+        with self._lock:
+            if self._index is None or self._index[0] is not self.dataset:
+                self._index = self.dataset, Index(self.dataset)
+            return self._index[1]
 
     def read_files(self) -> dict[str, bytes]:
         return read_data_files(self.data_dir)
@@ -202,7 +210,6 @@ class Store:
             self.file_errors = tuple(load_errors(loaded))
         else:
             self.dataset, self.file_errors = loaded, ()
-            self.index = Index(loaded)
             self._encoded = encode(loaded)
         self._signature = signature
 
@@ -230,7 +237,6 @@ class Store:
         for step in finish:
             step()
         self.dataset, self._encoded = result.dataset, new
-        self.index = Index(result.dataset)
         fresh = _signature(self.data_dir)
         for name in removed:
             self._signature.pop(name, None)

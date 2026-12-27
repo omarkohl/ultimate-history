@@ -670,14 +670,16 @@ def _tidy(note: Note) -> Note:
     for language, t in note.translations.items():
         texts = {f: v for f, v in t.texts.items() if v and getattr(note, f)}
         marks = {f: h for f, h in t.checked.items() if f in texts}
-        out[language] = replace(t, texts=texts, checked=marks)
-    return replace(note, translations=out)
+        same = texts == t.texts and marks == t.checked
+        out[language] = t if same else replace(t, texts=texts, checked=marks)
+    return note if out == note.translations else replace(note, translations=out)
 
 
 def _tidy_relation(r: Relation) -> Relation:
     texts = {k: v for k, v in r.translations.items() if v and r.description}
     marks = {k: h for k, h in r.checked.items() if k in texts}
-    return replace(r, translations=texts, checked=marks)
+    same = texts == r.translations and marks == r.checked
+    return r if same else replace(r, translations=texts, checked=marks)
 
 
 def _text_changes(now: Note, goal: Note, *, alt: bool) -> tuple[Texts, Marks]:
@@ -740,7 +742,7 @@ def steps_between(
             )
     for note in goal.notes:
         current = start.note(note.guid)
-        if current is None:
+        if current is None or current == note:
             continue
         texts, marks = _text_changes(current, note, alt=note.guid not in uploads)
         now = editable(current)

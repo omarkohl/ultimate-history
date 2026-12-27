@@ -88,6 +88,8 @@ def _period(year: int) -> str:
 
 
 def _bad_html(text: str) -> str | None:
+    if "<" not in text:
+        return None
     rest = _HTML.sub("", text)
     if "<" not in rest:
         return None
@@ -269,6 +271,7 @@ def _translation_errors(dataset: Dataset) -> list[Error]:
 def _relation_errors(dataset: Dataset) -> list[Error]:
     out: list[Error] = []
     important: dict[tuple[str, str], int] = defaultdict(int)
+    readable = {n.guid for n in dataset.notes if readable_name(n)}
     for rel in dataset.relations:
         source, target = dataset.note(rel.source), dataset.note(rel.target)
         if source is None or target is None:
@@ -297,7 +300,7 @@ def _relation_errors(dataset: Dataset) -> list[Error]:
                 out.append(Error(rel.source, "relations", "whitespace", msg))
             elif (
                 rel.important
-                and readable_name(target)
+                and target.guid in readable
                 and not readable_description(target, text)
             ):
                 msg = (
