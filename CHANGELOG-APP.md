@@ -1,0 +1,31 @@
+# Changelog of the App
+
+What is different for the people who use or host the [app](https://app.ultimatehistory.org). The deck has
+[its own changelog](https://github.com/omarkohl/ultimate-history/blob/main/CHANGELOG.md).
+
+## Unreleased
+
+### New
+- The app and the notes are also in German and Spanish. The language is that of the browser, and everybody can change it
+- Editors correct one language without a change of the others. The section "Translations" of a note compares two languages; "To do" shows what is not translated
+- Visitors can send feedback about one field, and leave a contact
+- Editors can filter, select and delete many messages at the same time
+- The app can send an e-mail to the editors about feedback and drafts for review
+
+### Changed
+- A visitor can send one message every 10 seconds, not 5 per hour. The app keeps 2,000 open messages at most
+- The bar with all of time is above the filters
+- Contributors see that their changes are not sent yet, also on a phone
+
+### Fixed
+- The card on the timeline does not move when a click keeps a note
+
+### Update from 0.3.1
+- Update soon: the notes now have translations, and 0.3.1 does not show changes made after that
+- For e-mails, set `UH_SMTP_HOST`, `UH_MAIL_FROM` and `UH_MAIL_TO`
+  ([settings](https://github.com/omarkohl/ultimate-history/blob/main/docs/hosting.md#e-mail-to-the-editors)). Without
+  them, the app sends none
+
+## 0.3.1 - 2026-12-25
+
+- This and older versions are only in the [list of releases](https://github.com/omarkohl/ultimate-history/releases)

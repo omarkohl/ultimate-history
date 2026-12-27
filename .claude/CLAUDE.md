@@ -85,6 +85,8 @@ Exceptions: pure styling, refactors already covered by tests.
 - Self-review the diff (`jj diff`) before you report done.
 - Never push without explicit permission, each time.
 - Docs, ADRs and the skill change in the same commit as the behavior they describe.
+- A change that users notice adds a line to "Unreleased" in the same commit: `CHANGELOG.md` for the deck,
+  `CHANGELOG-APP.md` for the app. Say what is different for the reader, not how it is made.
 
 ## Python Code Standards
 

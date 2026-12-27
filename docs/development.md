@@ -346,15 +346,26 @@ Read [deck-updates.md](deck-updates.md) first: it says which changes break the u
 ## Releasing the App
 
 The app has its own version and the tag `app/v<version>`. Deck releases have the tag `v<version>` and publish no
-image. The version of the app is only in the tag. Tag a commit on `main` that is on GitHub:
+image. The version of the app is only in the tag and in [CHANGELOG-APP.md](../CHANGELOG-APP.md).
 
-```bash
-jj tag set app/v1.2.3 -r main
-git push origin app/v1.2.3
-```
+Each change that users or hosts of the app notice adds a line to "Unreleased", in the same commit: what is different
+for them, not how it is made. If a host must do something (settings, data), write it below "Update from <last version>".
+Use full URLs, because relative links do not work in a GitHub release. No check finds a missing line.
+
+1. Compare "Unreleased" with the commits since the last release: `jj log -r 'app/v0.3.1..main'`
+2. Rename "Unreleased" to `0.4.0 - <date>`. Commit: `chore: release app 0.4.0`.
+   `uv run main.py app-notes app/v0.4.0` shows the text of the release
+3. Add a new, empty "Unreleased" above it. Commit: `chore: start the next app changelog`
+4. Push `main` and wait until CI passes
+5. Tag the commit of step 2, not `main`, and push the tag:
+   ```bash
+   jj tag set app/v0.4.0 -r <commit>
+   git push origin app/v0.4.0
+   ```
 
 If all CI jobs pass, `.github/workflows/check.yml` publishes the [Docker image](hosting.md#images) (job
-`publish-image`) and makes a GitHub release (job `release-app`). "Latest" on GitHub stays the deck release. The
+`publish-image`) and makes a GitHub release with the text of the changelog (job `release-app`). A tag without a
+section in the changelog publishes nothing. "Latest" on GitHub stays the deck release. The
 server gets the new image with the update command in [hosting.md](hosting.md#operation). After a
 change of the data format on `main`, release the app soon: an old app keeps its old data.
 

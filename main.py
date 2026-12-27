@@ -27,6 +27,7 @@ COMMANDS = {
     "test-e2e": "uv run python -m tools.e2e",
     "check-apkg": "uv run python -m tools.check_apkg",
     "test-image": "uv run python -m tools.check_image",
+    "app-notes": "uv run python -m tools.app_notes",
 }
 CHECK_ORDER = [
     "commit-messages",
@@ -145,6 +146,7 @@ def main() -> None:
         print("  check-apkg          Test a release file: <new .apkg> <old .apkg>...")
         print("                      Use --language de [--beside <other .apkg>]")
         print("  test-image          Build the Docker image and test it")
+        print("  app-notes           Print the release text of app/v<version>")
         print("  bump-version        Bump version in description.html")
         print("                      Use [major|minor|patch] [--dev]")
         sys.exit(1)
