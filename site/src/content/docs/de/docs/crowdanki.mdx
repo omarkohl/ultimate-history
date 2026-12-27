@@ -14,21 +14,13 @@ Hast du das Deck schon aus einer `.apkg`-Datei? Dann verschiebt CrowdAnki alle d
 
 ## Installieren
 
-Das deutsche Deck liegt nicht fertig im Projekt. Du erzeugst es mit einem Befehl auf deinem Computer. Dafür brauchst du [Git](https://git-scm.com/) und [uv](https://docs.astral.sh/uv/).
-
 <Steps>
 
 1. Wähle in Anki **Extras > Erweiterungen > Erweiterungen herunterladen**, gib den Code `1788670778` ein und starte Anki neu.
 
-2. Hol dir die Dateien und erzeuge die Decks:
+2. Öffne die [neueste Version auf GitHub](https://github.com/omarkohl/ultimate-history/releases/latest), lade `Ultimate_History_DE_CrowdAnki.zip` herunter und entpacke die Datei.
 
-   ```bash
-   git clone https://github.com/omarkohl/ultimate-history.git
-   cd ultimate-history
-   uv run main.py sync
-   ```
-
-3. Wähle in Anki **Datei > CrowdAnki: Import from disk** und dann den Ordner `build/Ultimate_History_DE`.
+3. Wähle in Anki **Datei > CrowdAnki: Import from disk** und dann den entpackten Ordner `Ultimate_History_DE`.
 
 </Steps>
 
@@ -36,20 +28,15 @@ Das deutsche Deck liegt nicht fertig im Projekt. Du erzeugst es mit einem Befehl
 
 <Steps>
 
-1. Hol dir die Änderungen und erzeuge die Decks neu:
+1. Lade die neue Datei `Ultimate_History_DE_CrowdAnki.zip` aus der [neuesten Version](https://github.com/omarkohl/ultimate-history/releases/latest) herunter und entpacke sie.
 
-   ```bash
-   git pull
-   uv run main.py sync
-   ```
+2. Wähle **Datei > CrowdAnki: Import from disk** und dann den Ordner `Ultimate_History_DE`.
 
-2. Wähle **Datei > CrowdAnki: Import from disk** und wieder den Ordner `build/Ultimate_History_DE`.
-
-3. Wähle die [eigenen Felder](#deine-eigenen-felder-behalten) aus, die du behalten möchtest, und klicke auf **OK**.
+3. Wähle die [eigenen Felder](#deine-eigenen-felder-behalten), die du behalten möchtest, und klicke auf **OK**.
 
 </Steps>
 
-Das englische Deck ist im Ordner `build/Ultimate_History`. Bei seiner Aktualisierung von 0.4.0 auf 0.5.0 zeigt CrowdAnki fünf Fenster „Notiztyp ändern“. Klicke in jedem auf **OK** und ändere nichts.
+Das englische Deck ist in der Datei `Ultimate_History_CrowdAnki.zip`. Bei seiner Aktualisierung von 0.4.0 auf 0.5.0 zeigt CrowdAnki fünf Fenster „Notiztyp ändern“. Klicke in jedem auf **OK** und ändere nichts.
 
 ## Deine eigenen Felder behalten
 
@@ -66,3 +53,15 @@ Jeder Import zeigt die Liste **Personal Fields**. Wähle für jeden Notiztyp die
   alt="Importfenster von CrowdAnki mit dem englischen Deck: In der Liste Personal Fields sind Personal Related Person 1 bis 3 ausgewählt"
   width={560}
 />
+
+## Änderungen vor einer neuen Version bekommen
+
+Erstelle das Deck selbst. Du brauchst [Git](https://git-scm.com/) und [uv](https://docs.astral.sh/uv/):
+
+```bash
+git clone https://github.com/omarkohl/ultimate-history.git
+cd ultimate-history
+uv run main.py sync
+```
+
+Importiere dann den Ordner `build/Ultimate_History_DE`. Führe später `git pull` und `uv run main.py sync` erneut aus.

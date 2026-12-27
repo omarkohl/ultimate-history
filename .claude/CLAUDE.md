@@ -24,13 +24,14 @@ These rules override consistency with surrounding (legacy) code.
 - `main.py` - Task runner for common commands
 - `src/data/` - Raw data used to generate Anki decks (edit these)
 - `src/note_models/` - Note type and card type templates (HTML, CSS)
-- `build/` - Generated Anki decks for CrowdAnki plugin (DO NOT edit manually or read it)
+- `build/` - Generated Anki decks for CrowdAnki plugin, not in Git (DO NOT edit manually or read it)
 
 ## Common Commands
 
 Use `uv run main.py <command>`:
 - `sync` - Write the deck to `build/` and validate the data
-- `anki-edits` - List the edits of a CrowdAnki export in `build/`; `--apply 1,3` writes them
+- `release-files` - `sync`, then one CrowdAnki ZIP file per language for the GitHub release
+- `anki-edits <deck.json>` - List the edits of a CrowdAnki export; `--apply 1,3` writes them
 
 ## Development Workflow
 

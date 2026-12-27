@@ -1,7 +1,10 @@
 import argparse
+import io
 import json
 import re
 import subprocess
+import urllib.request
+import zipfile
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -9,14 +12,16 @@ from typing import Any
 from uh.anki_edits import DeckNote, Edit, Names, Question, find_edits, read_deck
 from uh.changeset import Changeset, Errors
 from uh.codec import source_label
-from uh.crowdanki import DECK_FOLDER, deck_folder
+from uh.crowdanki import DECK_FOLDER, deck_folder, release_file, zip_decks
 from uh.history import History
 from uh.languages import read_wording
-from uh.model import LANGUAGES
+from uh.model import LANGUAGES, Language
 from uh.store import FilesInvalidError, Store, read_data_files, write_data_file
 from uh.sync import SyncError, sync
 from uh.translations import Place, report
 from uh.validation import Error, FixResult, autofix, check_files
+
+RELEASES = "https://github.com/omarkohl/ultimate-history/releases/download"
 
 
 def _print_errors(errors: list[Error]) -> None:
@@ -110,6 +115,13 @@ def sync_command(store: Store) -> int:
     return 0
 
 
+def release_files_command(store: Store) -> int:
+    if (code := sync_command(store)) == 0:
+        for path in zip_decks(store.repo_dir):
+            print(path.relative_to(store.repo_dir))
+    return code
+
+
 def _show(prefix: str, item: Edit | Question) -> None:
     print(f"{prefix} {item.title}, {item.field}")
     for sign, text in (("-", item.old), ("+", item.new)):
@@ -132,8 +144,44 @@ def _names(repo: Path, deck: dict[str, Any]) -> Names | None:
     return None
 
 
+def _download(url: str) -> bytes:
+    with urllib.request.urlopen(url, timeout=60) as answer:
+        content: bytes = answer.read()
+    return content
+
+
+def _published(
+    repo: Path,
+    version: str,
+    language: Language | None,
+    download: Callable[[str], bytes],
+) -> bytes:
+    """The deck.json of a release: in git up to 0.5.0, then a file on GitHub."""
+    folder = deck_folder(language)
+    shown = subprocess.run(
+        ["git", "show", f"v{version}:{(folder / 'deck.json').as_posix()}"],
+        cwd=repo,
+        capture_output=True,
+        check=False,
+    )
+    if shown.returncode == 0:
+        return shown.stdout
+    name = release_file(language)
+    kept = repo / ".cache" / "releases" / f"v{version}" / name
+    if not kept.is_file():
+        content = download(f"{RELEASES}/v{version}/{name}")
+        kept.parent.mkdir(parents=True, exist_ok=True)
+        kept.write_bytes(content)
+    with zipfile.ZipFile(io.BytesIO(kept.read_bytes())) as file:
+        return file.read(f"{folder.name}/deck.json")
+
+
 def _release(
-    repo: Path, export: dict[str, Any], base: Path | None, names: Names | None
+    repo: Path,
+    export: dict[str, Any],
+    base: Path | None,
+    names: Names | None,
+    download: Callable[[str], bytes],
 ) -> dict[str, DeckNote]:
     """The deck that the export comes from: its description has the version."""
     if base is not None:
@@ -141,17 +189,12 @@ def _release(
     version = re.search(r"Version:\s*</b>\s*([\w.-]+)", export.get("desc", ""))
     if version is None:
         raise ValueError("the export has no version of the deck")
-    folder = deck_folder(names.language if names else None)
-    path = (folder / "deck.json").as_posix()
-    shown = subprocess.run(
-        ["git", "show", f"v{version[1]}:{path}"],
-        cwd=repo,
-        capture_output=True,
-        check=False,
-    )
-    if shown.returncode != 0:
-        raise ValueError(f"git has no release v{version[1]}")
-    return read_deck(json.loads(shown.stdout), names)
+    language = names.language if names else None
+    try:
+        deck = _published(repo, version[1], language, download)
+    except (OSError, zipfile.BadZipFile) as e:
+        raise ValueError(f"no release v{version[1]} ({e})") from e
+    return read_deck(json.loads(deck), names)
 
 
 def _chosen(text: str, count: int) -> list[int]:
@@ -163,7 +206,9 @@ def _chosen(text: str, count: int) -> list[int]:
     return sorted({n - 1 for n in numbers})
 
 
-def anki_edits_command(argv: list[str], store: Store) -> int:
+def anki_edits_command(
+    argv: list[str], store: Store, download: Callable[[str], bytes] = _download
+) -> int:
     parser = argparse.ArgumentParser(prog="main.py anki-edits")
     default = store.repo_dir / DECK_FOLDER / "deck.json"
     parser.add_argument("export", type=Path, nargs="?", default=default)
@@ -173,7 +218,7 @@ def anki_edits_command(argv: list[str], store: Store) -> int:
     try:
         deck = json.loads(args.export.read_text(encoding="utf-8"))
         names = _names(store.repo_dir, deck)
-        release = _release(store.repo_dir, deck, args.base, names)
+        release = _release(store.repo_dir, deck, args.base, names, download)
         export = read_deck(deck, names)
     except (OSError, ValueError, KeyError) as e:
         print(f"cannot compare: {e}. Give the deck.json of the release with --base.")

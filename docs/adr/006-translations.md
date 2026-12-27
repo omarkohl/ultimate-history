@@ -76,6 +76,6 @@ English stays the source language.
 - A change of an English text and its translation is in two files, and the text of a relation is not next to its
   description in English. The app shows both together in the section "Translations" of a note.
 - The report needs the full git history. A shallow clone reports less.
-- `build/` has the pictures once per deck. Git stores them only once.
+- A release has the pictures once per deck. `build/` is not in git ([ADR 005](005-json-files-drafts-and-feedback.md)).
 - A new language needs one file in `src/languages/`, the GUIDs of all notes, the texts of the app and the
   pages of the website.

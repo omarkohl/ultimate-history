@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A German and a Spanish deck. They can be next to the English one in a collection
 
 ### Changed
+- The files for CrowdAnki are a ZIP file of each release. They are no longer in the Git repository
 - The cards use the normal font of each system instead of Verdana
 
 ### Fixed

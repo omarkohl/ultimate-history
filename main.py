@@ -8,6 +8,7 @@ from uh.app import create_store, new_anki_guid, openapi_json, serve_hosted
 from uh.app import serve as serve_app
 from uh.cli import (
     anki_edits_command,
+    release_files_command,
     sync_command,
     translations_command,
     validate_command,
@@ -22,7 +23,7 @@ COMMANDS = {
     "test": "uv run pytest -n auto",
     "validate": "uv run main.py validate",
     "web": "uv run python -m tools.check_web web",
-    "site": "uv run python -m tools.check_web site",
+    "site": "uv run main.py sync && uv run python -m tools.check_web site",
     "test-e2e": "uv run python -m tools.e2e",
     "check-apkg": "uv run python -m tools.check_apkg",
     "test-image": "uv run python -m tools.check_image",
@@ -109,12 +110,19 @@ def sync() -> None:
     sys.exit(sync_command(create_store(Path(__file__).resolve().parent)))
 
 
+def release_files() -> None:
+    """Write the CrowdAnki files of a release to build/, one ZIP per language."""
+    store = create_store(Path(__file__).resolve().parent)
+    sys.exit(release_files_command(store))
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         print("Usage: python main.py <command>")
         print("\nAvailable commands:")
         print("  sync                Write the Anki deck to build/ and validate")
         print("  source-to-anki      The same as sync")
+        print("  release-files       sync, and one CrowdAnki ZIP per language")
         print("  anki-edits          List the edits made in Anki, from build/")
         print("                      Use [<deck.json>] [--base <deck.json>]")
         print("                      Use --apply all|1,3 to write them")
@@ -145,6 +153,7 @@ def main() -> None:
     commands = {
         "sync": sync,
         "source-to-anki": sync,
+        "release-files": release_files,
         "anki-edits": anki_edits,
         "validate": validate,
         "translations": translations,

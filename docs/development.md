@@ -7,7 +7,7 @@ This guide covers the technical details for developing and maintaining the Ultim
 The app writes the deck in the CrowdAnki format (`uh/crowdanki.py`) and finds the edits that somebody made in
 Anki (`uh/anki_edits.py`). Why: [ADR 005](adr/005-json-files-drafts-and-feedback.md).
 
-- `build/` - CrowdAnki files, one folder for each language (generated, do not edit manually)
+- `build/` - CrowdAnki files, one folder for each language (generated, not in Git)
 - `src/data/` - the notes, one JSON file each, and the tags (format: [design 5.2](design/webapp.md#52-files))
 - `src/note_models/` - Note types and card templates
 - `src/languages/` - what the decks in other languages call the tags, fields, cards and texts on the cards
@@ -18,9 +18,9 @@ Anki (`uh/anki_edits.py`). Why: [ADR 005](adr/005-json-files-drafts-and-feedback
 # Most common workflow: canonicalize the data files, write the deck to build/, validate
 uv run main.py sync
 
-# List the edits made in Anki, from a CrowdAnki export in build/, then write some of them
-uv run main.py anki-edits
-uv run main.py anki-edits --apply 1,3
+# List the edits made in Anki, from a CrowdAnki export, then write some of them
+uv run main.py anki-edits <deck.json>
+uv run main.py anki-edits <deck.json> --apply 1,3
 
 # Verify and fix data
 uv run main.py validate
@@ -36,20 +36,22 @@ The CI job `translations` shows the same and never fails. A note that somebody a
 
 ### Edits made in Anki
 
-A pull request with a CrowdAnki export is never merged: a collection in use changes thousands of lines
-without any edit. Take the edits out of it:
+Somebody sends a CrowdAnki export (`deck.json`) or a diff between the release and the export. An export in use changes
+thousands of lines without any edit. Take the edits out of it:
 
 ```bash
-git fetch origin pull/<number>/head
-git show FETCH_HEAD:build/Ultimate_History/deck.json > /tmp/deck.json
-uv run main.py anki-edits /tmp/deck.json
-uv run main.py anki-edits /tmp/deck.json --apply all
+uv run main.py anki-edits deck.json
+uv run main.py anki-edits deck.json --apply all
 ```
 
-The command compares the export with the release that its deck description names (tag `v<version>`; for another
-base use `--base <deck.json>`). It ignores the personal fields, the tags `leech` and `marked`, the order and
+For a diff, make the export first: extract the `_CrowdAnki.zip` file of that release and run
+`patch Ultimate_History/deck.json edits.diff`.
+
+The command compares the export with the release that its deck description names. It takes this release from the tag
+`v<version>` up to 0.5.0, and later from the GitHub release (kept in `.cache/`). For another base, for example a deck
+of your own with a `-dev` version, use `--base <deck.json>`. It ignores the personal fields, the tags `leech` and `marked`, the order and
 the study options. Pictures, deleted notes, unknown names and fields that changed in the app too are only
-listed: a person decides. An export of the German or Spanish deck (`build/Ultimate_History_DE`) works the same way:
+listed: a person decides. An export of the German or Spanish deck (`Ultimate_History_DE`) works the same way:
 its texts become translations, its dates and tags change the shared ones. New notes and relations are only listed,
 because they need an English text.
 
@@ -191,7 +193,7 @@ fails on a sample. ESLint disables need a reason: `// eslint-disable-next-line r
 
 The static page at <https://ultimatehistory.org>, built with [Astro](https://astro.build). It links to the deck on
 AnkiWeb and to the app. The numbers, the chart and the sentences come from `build/Ultimate_History/deck.json` at
-build time; if a link of the story is no longer in the deck, the build fails. The credits of the pictures come from
+build time, so run `uv run main.py sync` first; if a link of the story is no longer in the deck, the build fails. The credits of the pictures come from
 "Source & License".
 
 The site is in English (`/`), German (`/de/`) and Spanish (`/es/`), the home page and the guide. The texts of the home
@@ -232,8 +234,9 @@ After a change of the card templates, take the pictures of the cards again:
 the cards as an Android phone does: 412 px wide, with Roboto. The pictures of Anki itself
 (`site/src/assets/docs/anki/`) are made by hand, one for the light and one for the dark theme.
 
-**Publish:** a push to `main` publishes the site if it changes a file that the site uses (`site/`, the deck in
-`build/`, the translations, `src/media/`, `docs/imgs/`). The numbers can thus be newer than the deck on AnkiWeb. To publish by hand:
+**Publish:** a push to `main` publishes the site if it changes `site/`, `src/media/` or `docs/imgs/`. A change
+of the notes alone does not, so publish by hand after a release of the deck. The site always shows the notes on `main`,
+which can be newer than the deck on AnkiWeb. By hand:
 `gh workflow run site.yml`. Set up, one time only:
 
 1. GitHub, "Settings", "Pages": Source "GitHub Actions", Custom domain `ultimatehistory.org`.
@@ -299,7 +302,7 @@ Read [deck-updates.md](deck-updates.md) first: it says which changes break the u
 
 2. Update [CHANGELOG.md](../CHANGELOG.md) with the release notes and update [ankiweb-description.md](ankiweb-description.md) with the new version and a summary of changes, then commit
 
-3. Run `uv run main.py sync`
+3. Run `uv run main.py release-files`. It writes the deck and one CrowdAnki ZIP file for each language to `build/`
 
 4. Tag the release:
    ```bash
@@ -329,13 +332,16 @@ Read [deck-updates.md](deck-updates.md) first: it says which changes break the u
 
     For the other languages add `--language de --beside <new English .apkg>`.
 
-11. Publish a new release on GitHub and upload the `.apkg` files. Rename them to
-    `Ultimate_History.apkg`, `Ultimate_History_DE.apkg` and `Ultimate_History_ES.apkg`. Copy the relevant changelog parts from
+11. Publish a new release on GitHub and upload the `.apkg` files and the three `build/*_CrowdAnki.zip`
+    files. Rename the `.apkg` files to `Ultimate_History.apkg`, `Ultimate_History_DE.apkg` and
+    `Ultimate_History_ES.apkg`. Do not rename the ZIP files: `anki-edits` looks for them. Copy the relevant changelog parts from
     [CHANGELOG.md](../CHANGELOG.md).
 
 12. Go to https://ankiweb.net/decks and share the deck. Copy the description from [ankiweb-description.md](ankiweb-description.md) (update it first with the latest version and changes); [German](ankiweb-description.de.md), [Spanish](ankiweb-description.es.md).
 
-13. Bump the version to the next `-dev` by repeating steps 1-3.
+13. Publish the site: `gh workflow run site.yml`.
+
+14. Bump the version to the next `-dev` by repeating steps 1-2.
 
 ## Releasing the App
 

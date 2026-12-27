@@ -7,6 +7,7 @@ __pycache__
 .pytest_cache/
 .claude/run/ACTIVE
 .cache/
+build/
 web/node_modules/
 web/dist/
 web/coverage/

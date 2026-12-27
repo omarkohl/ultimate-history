@@ -1,14 +1,11 @@
 name: site
 
-# The paths are all the files that the build of the site reads.
+# Not for each change of the notes: run it by hand after a release of the deck.
 on:
   push:
     branches: [main]
     paths:
       - site/**
-      - build/*/deck.json
-      - src/data/translations/**
-      - src/languages/**
       - src/media/**
       - docs/imgs/**
       - .github/workflows/site.yml
@@ -31,12 +28,15 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: npm ci --prefix site
+      - run: uv sync --locked
+      - run: uv run main.py sync
       - run: npm run --prefix site build
       - uses: actions/upload-pages-artifact@v5
         with:

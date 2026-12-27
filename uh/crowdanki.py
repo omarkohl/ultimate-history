@@ -4,6 +4,7 @@ import json
 import os
 import re
 import shutil
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +30,23 @@ def write_decks(store: Store) -> None:
     decks = {k: deck_of(store, k) for k in (None, *LANGUAGES)}
     for language, deck in decks.items():
         _write(store, store.repo_dir / deck_folder(language), deck)
+
+
+def release_file(language: Language | None) -> str:
+    return f"{deck_folder(language).name}_CrowdAnki.zip"
+
+
+def zip_decks(repo_dir: Path) -> list[Path]:
+    """One file per language, with the folder that CrowdAnki imports."""
+    made = []
+    for language in (None, *LANGUAGES):
+        folder = repo_dir / deck_folder(language)
+        path = folder.with_name(release_file(language))
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as file:
+            for part in (folder / "deck.json", *sorted(folder.glob("media/*"))):
+                file.write(part, part.relative_to(folder.parent))
+        made.append(path)
+    return made
 
 
 def _write(store: Store, folder: Path, deck: dict[str, Any]) -> None:

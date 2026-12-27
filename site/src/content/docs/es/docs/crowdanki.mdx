@@ -14,21 +14,13 @@ import Shot from "../../../../components/Shot.astro";
 
 ## Instalar
 
-El mazo en español no está ya hecho en el proyecto. Lo creas con un comando en tu ordenador. Para eso necesitas [Git](https://git-scm.com/) y [uv](https://docs.astral.sh/uv/).
-
 <Steps>
 
 1. En Anki, selecciona **Herramientas > Complementos > Descargar complementos**, introduce el código `1788670778` y reinicia Anki.
 
-2. Descarga los archivos y crea los mazos:
+2. Abre la [última versión en GitHub](https://github.com/omarkohl/ultimate-history/releases/latest), descarga `Ultimate_History_ES_CrowdAnki.zip` y descomprime el archivo.
 
-   ```bash
-   git clone https://github.com/omarkohl/ultimate-history.git
-   cd ultimate-history
-   uv run main.py sync
-   ```
-
-3. En Anki, selecciona **Archivo > CrowdAnki: Import from disk** y elige la carpeta `build/Ultimate_History_ES`.
+3. En Anki, selecciona **Archivo > CrowdAnki: Import from disk** y elige la carpeta descomprimida `Ultimate_History_ES`.
 
 </Steps>
 
@@ -36,20 +28,15 @@ El mazo en español no está ya hecho en el proyecto. Lo creas con un comando en
 
 <Steps>
 
-1. Descarga los cambios y vuelve a crear los mazos:
+1. Descarga y descomprime el nuevo archivo `Ultimate_History_ES_CrowdAnki.zip` de la [última versión](https://github.com/omarkohl/ultimate-history/releases/latest).
 
-   ```bash
-   git pull
-   uv run main.py sync
-   ```
-
-2. Selecciona **Archivo > CrowdAnki: Import from disk** y elige otra vez `build/Ultimate_History_ES`.
+2. Selecciona **Archivo > CrowdAnki: Import from disk** y elige la carpeta `Ultimate_History_ES`.
 
 3. Selecciona los [campos propios](#conservar-tus-campos-propios) que quieres conservar y haz clic en **OK**.
 
 </Steps>
 
-El mazo en inglés está en la carpeta `build/Ultimate_History`. Al actualizarlo de 0.4.0 a 0.5.0, CrowdAnki muestra cinco ventanas «Cambiar tipo de nota». Haz clic en **OK** en cada una y no cambies nada.
+El mazo en inglés está en el archivo `Ultimate_History_CrowdAnki.zip`. Al actualizarlo de 0.4.0 a 0.5.0, CrowdAnki muestra cinco ventanas «Cambiar tipo de nota». Haz clic en **OK** en cada una y no cambies nada.
 
 ## Conservar tus campos propios
 
@@ -66,3 +53,15 @@ Cada importación muestra la lista **Personal Fields**. Selecciona los que usas,
   alt="Ventana de importación de CrowdAnki con el mazo en inglés: en la lista Personal Fields están seleccionados Personal Related Person 1 a 3"
   width={560}
 />
+
+## Recibir cambios antes de una versión nueva
+
+Crea el mazo tú mismo. Necesitas [Git](https://git-scm.com/) y [uv](https://docs.astral.sh/uv/):
+
+```bash
+git clone https://github.com/omarkohl/ultimate-history.git
+cd ultimate-history
+uv run main.py sync
+```
+
+Después importa la carpeta `build/Ultimate_History_ES`. Más adelante, ejecuta otra vez `git pull` y `uv run main.py sync`.

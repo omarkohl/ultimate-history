@@ -18,15 +18,9 @@ Do you have the deck from an `.apkg` file already? CrowdAnki then moves all your
 
 1. In Anki, select **Tools > Add-ons > Get Add-ons**, enter the code `1788670778`, and restart Anki.
 
-2. Get the files of the deck:
+2. Open the [latest release on GitHub](https://github.com/omarkohl/ultimate-history/releases/latest), download `Ultimate_History_CrowdAnki.zip`, and extract it.
 
-   ```bash
-   git clone https://github.com/omarkohl/ultimate-history.git
-   ```
-
-   Without Git, [download the ZIP file](https://github.com/omarkohl/ultimate-history/archive/refs/heads/main.zip) and extract it.
-
-3. In Anki, select **File > CrowdAnki: Import from disk** and choose the folder `build/Ultimate_History`.
+3. In Anki, select **File > CrowdAnki: Import from disk** and choose the extracted folder `Ultimate_History`.
 
 </Steps>
 
@@ -34,9 +28,9 @@ Do you have the deck from an `.apkg` file already? CrowdAnki then moves all your
 
 <Steps>
 
-1. Get the changes with `git pull`, or download the ZIP file again.
+1. Download and extract the new `Ultimate_History_CrowdAnki.zip` from the [latest release](https://github.com/omarkohl/ultimate-history/releases/latest).
 
-2. Select **File > CrowdAnki: Import from disk** and choose `build/Ultimate_History` again.
+2. Select **File > CrowdAnki: Import from disk** and choose the folder `Ultimate_History`.
 
 3. Select the [personal fields](#keep-your-personal-fields) that you want to keep, and click **OK**.
 
@@ -59,3 +53,15 @@ Each import shows the list **Personal Fields**. Select the ones that you use, fo
   alt="Import window of CrowdAnki: Personal Related Person 1 to 3 are selected in the list Personal Fields"
   width={560}
 />
+
+## Get changes before a release
+
+Make the deck yourself. You need [Git](https://git-scm.com/) and [uv](https://docs.astral.sh/uv/):
+
+```bash
+git clone https://github.com/omarkohl/ultimate-history.git
+cd ultimate-history
+uv run main.py sync
+```
+
+Then import the folder `build/Ultimate_History`. Later, run `git pull` and `uv run main.py sync` again.
