@@ -205,7 +205,7 @@ export const en = {
       "You need no account. There are no cookies for readers, no statistics and no content from other servers. The width of the panels, the language and the contact that you write in a message are saved in your browser. Your browser sends its IP address, because the server needs it for the answer. The app does not store it.",
     feedback: "When you send feedback",
     feedbackText:
-      "The server stores your text, the time, the note that it is about, and your contact if you write one. The contact is optional; the editors use it only to answer you. The server does not store your IP address. The address stays in memory for about an hour, to limit the number of messages. Only the editors of this site read your message. They delete it when they are done with it, at the latest after 12 months.",
+      "The server stores your text, the time, the note that it is about, and your contact if you write one. The contact is optional; the editors use it only to answer you. The server does not store your IP address. The address stays in memory for about a minute, so that nobody can send many messages at once. Only the editors of this site read your message. They delete it when they are done with it, at the latest after 12 months.",
     feedbackMail:
       "They also get it by e-mail, and delete that copy at the same time.",
     backups:
@@ -304,6 +304,19 @@ export const en = {
   },
 
   inbox: {
+    filter: "Filter the messages",
+    note: "Note",
+    allNotes: "All notes",
+    search: "Search the messages",
+    selectAll: "Select all",
+    select: "Select this message",
+    selectHint: "Shift + click selects a range.",
+    noMatch: "No message matches.",
+    deleteSelected: (count: number) => `Delete selected (${n(count)})`,
+    confirm: (count: number) =>
+      count === 1
+        ? "Delete this message? You cannot undo it."
+        : `Delete ${n(count)} messages? You cannot undo it.`,
     button: "Feedback",
     title: "Feedback and suggestions",
     none: "Nothing is open.",

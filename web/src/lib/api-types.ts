@@ -299,7 +299,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/feedback/{message}": {
+    "/api/feedback/delete": {
         parameters: {
             query?: never;
             header?: never;
@@ -308,9 +308,9 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post?: never;
-        /** Delete Feedback */
-        delete: operations["delete_feedback_api_feedback__message__delete"];
+        /** Delete Many */
+        post: operations["delete_many_api_feedback_delete_post"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -875,6 +875,11 @@ export interface components {
             upload_id: string;
             /** Keep As */
             keep_as: string;
+        };
+        /** MessagesIn */
+        MessagesIn: {
+            /** Ids */
+            ids: number[];
         };
         /** NoteDetailOut */
         NoteDetailOut: {
@@ -2262,16 +2267,18 @@ export interface operations {
             };
         };
     };
-    delete_feedback_api_feedback__message__delete: {
+    delete_many_api_feedback_delete_post: {
         parameters: {
             query?: never;
             header?: never;
-            path: {
-                message: number;
-            };
+            path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MessagesIn"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             204: {

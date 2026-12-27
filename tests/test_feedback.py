@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 
 from tests.factories import make_repo
 from tests.test_hosted import ENV, URL, client_for, codes, hosting, login
+from uh import feedback
 from uh.api import build_api
 from uh.app import create_store, hosted_config
 from uh.drafts import Drafts
@@ -26,6 +27,8 @@ class Clock:
 
 
 class Site:
+    sent = 0
+
     def __init__(self, tmp_path: Path) -> None:
         self.db = tmp_path / "feedback.sqlite"
         self.clock = Clock()
@@ -46,14 +49,17 @@ class Site:
         )
         login(self.editor)
 
-    def send(
-        self, text: str = "a mistake", ip: str = "203.0.113.1", **more: str
-    ) -> Any:
+    def send(self, text: str = "a mistake", ip: str = "", **more: str) -> Any:
+        """Without `ip`, each message comes from another address."""
+        self.sent += 1
         return self.visitor.post(
             "/api/feedback",
             json={"text": text, **more},
-            headers={"X-Forwarded-For": ip},
+            headers={"X-Forwarded-For": ip or f"198.18.0.{self.sent}"},
         )
+
+    def close(self, *ids: int) -> Any:
+        return self.editor.post("/api/feedback/delete", json={"ids": ids})
 
     def texts(self) -> list[str]:
         return [i["text"] for i in self.editor.get("/api/feedback").json()]
@@ -75,8 +81,8 @@ def test_a_visitor_sends_feedback_and_an_editor_closes_it(site: Site) -> None:
     assert first["note_id"] == note_id("p1")
     assert first["at"] == "2027-01-15T08:00:00+00:00"
     assert (second["note_id"], second["note_title"]) == (None, "")
-    assert site.editor.delete(f"/api/feedback/{first['id']}").status_code == 204
-    assert codes(site.editor.delete(f"/api/feedback/{first['id']}")) == ["not_found"]
+    for _ in range(2):
+        assert site.close(first["id"]).status_code == 204
     assert site.texts() == ["nice site"]
 
 
@@ -93,8 +99,12 @@ def test_feedback_on_a_note_that_is_gone_stays(site: Site) -> None:
 def test_only_editors_read_and_close_feedback(site: Site) -> None:
     site.send()
     assert codes(site.visitor.get("/api/feedback")) == ["login_required"]
-    assert codes(site.visitor.delete("/api/feedback/1")) == ["login_required"]
+    body = {"ids": [1]}
+    closed = site.visitor.post("/api/feedback/delete", json=body)
+    assert codes(closed) == ["login_required"]
     login(site.visitor, "guest")
+    closed = site.visitor.post("/api/feedback/delete", json=body)
+    assert codes(closed) == ["not_an_editor"]
     assert codes(site.visitor.get("/api/feedback")) == ["not_an_editor"]
     assert site.send("from a guest").status_code == 204
 
@@ -117,28 +127,43 @@ def test_an_unknown_note_is_refused(site: Site) -> None:
     assert codes(site.send(note_id=note_id("nope"))) == ["not_found"]
 
 
-def test_one_address_can_send_five_messages_an_hour(site: Site) -> None:
-    for _ in range(5):
-        assert site.send().status_code == 204
-    refused = site.send()
-    assert (refused.status_code, codes(refused)) == (429, ["too_many"])
+def test_one_address_can_send_a_message_every_ten_seconds(site: Site) -> None:
+    assert site.send(ip="203.0.113.1").status_code == 204
+    refused = site.send(ip="203.0.113.1")
+    assert (refused.status_code, codes(refused)) == (429, ["too_soon"])
     assert site.send(ip="203.0.113.2").status_code == 204
     # The proxy adds the real address at the end; the client can write the rest.
     assert site.send(ip="198.51.100.9, 203.0.113.1").status_code == 429
-    site.clock.now += HOUR
-    assert site.send().status_code == 204
+    site.clock.now += 10
+    assert site.send(ip="203.0.113.1").status_code == 204
 
 
 def test_all_addresses_of_one_ipv6_network_count_as_one(site: Site) -> None:
-    for i in range(5):
-        assert site.send(ip=f"2001:db8:1:2::{i}").status_code == 204
+    assert site.send(ip="2001:db8:1:2::1").status_code == 204
     assert site.send(ip="2001:db8:1:2:ffff::1").status_code == 429
     assert site.send(ip="2001:db8:1:3::1").status_code == 204
 
 
-def test_many_addresses_together_have_a_limit_too(site: Site) -> None:
-    sent = [site.send(ip=f"203.0.113.{i}").status_code for i in range(101)]
-    assert sent == [204] * 100 + [429]
+def test_a_full_inbox_takes_messages_again_after_a_deletion(
+    site: Site, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(feedback, "MAX_MESSAGES", 2)
+    for i in range(2):
+        assert site.send(ip=f"203.0.113.{i}").status_code == 204
+    refused = site.send(ip="203.0.113.9")
+    assert (refused.status_code, codes(refused)) == (429, ["inbox_full"])
+    oldest = site.editor.get("/api/feedback").json()[0]["id"]
+    site.close(oldest)
+    # The refused message does not count, so nobody has to wait for nothing.
+    assert site.send(ip="203.0.113.9").status_code == 204
+
+
+def test_an_editor_deletes_many_messages_at_once(site: Site) -> None:
+    for i in range(4):
+        site.send(f"text {i}", ip=f"203.0.113.{i}")
+    ids = [m["id"] for m in site.editor.get("/api/feedback").json()]
+    assert site.close(*ids[1:3], 999).status_code == 204
+    assert site.texts() == ["text 0", "text 3"]
 
 
 def test_old_feedback_is_deleted_after_a_year(site: Site) -> None:
@@ -155,7 +180,7 @@ def test_the_address_is_not_in_the_database(site: Site) -> None:
     assert b"203.0.113" not in site.db.read_bytes()
     with closing(sqlite3.connect(site.db)) as db:
         columns = [row[1] for row in db.execute("PRAGMA table_info(feedback)")]
-    assert columns == ["id", "at", "note", "text", "field", "contact"]
+    assert columns == ["id", "at", "note", "text", "field", "contact", "mailed"]
 
 
 def test_feedback_can_name_a_field_and_a_contact(site: Site) -> None:

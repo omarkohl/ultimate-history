@@ -160,11 +160,13 @@ export async function getFeedback(
 }
 
 export async function deleteFeedback(
-  id: number,
+  ids: number[],
   fetchFn: typeof fetch = fetch,
 ): Promise<void> {
-  const response = await fetchFn(`/api/feedback/${String(id)}`, {
-    method: "DELETE",
+  const response = await fetchFn("/api/feedback/delete", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ids }),
   });
   if (!response.ok) {
     throw await failure(response);

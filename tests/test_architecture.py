@@ -53,7 +53,9 @@ LAYERS = (
     Layer("index", ("index",)),
     Layer("store", ("store", "note_models", "languages")),
     Layer("crowdanki", ("crowdanki",)),
-    Layer("sync", ("sync", "history", "publish", "feedback", "drafts", "mail")),
+    Layer(
+        "sync", ("sync", "history", "publish", "feedback", "drafts", "mail", "digest")
+    ),
     Layer("api", ("api", "auth", "middleware")),
     Layer("adapters", ("cli", "health")),
     Layer("root", ("app",)),

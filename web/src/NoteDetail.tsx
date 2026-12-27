@@ -155,8 +155,10 @@ export function NoteDetail({
       </div>
       {confirming && (
         <ConfirmDelete
-          title={title}
-          incoming={incoming}
+          text={
+            messages().confirmDelete.text(title) +
+            (incoming > 0 ? messages().confirmDelete.incoming(incoming) : "")
+          }
           errors={deleteErrors}
           onConfirm={() => void remove()}
           onClose={() => {

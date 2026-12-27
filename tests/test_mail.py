@@ -13,14 +13,19 @@ from fastapi.testclient import TestClient
 
 from tests.factories import make_repo
 from tests.test_drafts import edit
+from tests.test_feedback import Clock
 from tests.test_hosted import ENV, URL, hosting, login
-from uh import mail
+from uh import digest, mail
 from uh.api import build_api
 from uh.app import create_store, hosted_config
+from uh.digest import Digest
 from uh.drafts import Drafts
 from uh.feedback import Feedback
 from uh.mail import Mailer, MailSettings
 from uh.model import note_id
+
+HALF_HOUR = 30 * 60
+DAY = 24 * 3600
 
 
 class Inbox(socketserver.ThreadingTCPServer):
@@ -83,24 +88,35 @@ class Site:
     def __init__(self, tmp_path: Path, port: int) -> None:
         store = create_store(make_repo(tmp_path / "repo"))
         db = tmp_path / "f.sqlite"
+        self.clock = Clock()
+        self.feedback = Feedback(db, self.clock)
+        mailer = mailer_to(port)
+        self.digest = Digest(self.feedback, mailer, store, URL)
         app = build_api(
             store,
             8765,
             hosting=hosting(operator="Test Operator", contact="mail@example.org"),
-            feedback=Feedback(db),
+            feedback=self.feedback,
             drafts=Drafts(db, store),
-            mailer=mailer_to(port),
+            mailer=mailer,
         )
         self.client = TestClient(app, base_url=URL, follow_redirects=False)
 
     def send(self, **body: Any) -> int:
+        """One minute after the last message, and looks if a mail is due."""
+        self.wait(60)
         return self.client.post("/api/feedback", json=body).status_code
+
+    def wait(self, seconds: float) -> None:
+        self.clock.now += seconds
+        self.digest.send_due()
 
 
 def test_editors_get_a_mail_about_feedback(tmp_path: Path, inbox: Inbox) -> None:
     site = Site(tmp_path, inbox.server_address[1])
     about = {"note_id": note_id("p1"), "field": "date_start"}
     assert site.send(text="wrong year", contact="ann@example.org", **about) == 204
+    site.wait(HALF_HOUR)
 
     to, message = inbox.next()
 
@@ -115,12 +131,77 @@ def test_editors_get_a_mail_about_feedback(tmp_path: Path, inbox: Inbox) -> None
     assert f"{URL}/#/note/{note_id('p1')}" in text
 
 
+def test_many_messages_are_one_mail_after_the_last_one(
+    tmp_path: Path, inbox: Inbox
+) -> None:
+    site = Site(tmp_path, inbox.server_address[1])
+    about = {"note_id": note_id("p1")}
+    site.send(text="first", contact="ann@example.org", **about)
+    site.wait(HALF_HOUR - 120)
+    site.send(text="second", contact="bob@example.org")
+    site.wait(HALF_HOUR - 60)
+    assert inbox.received.empty()
+    site.wait(60)
+
+    _, message = inbox.next()
+    assert message["Subject"] == "Feedback: 2 new messages"
+    assert message["Reply-To"] is None
+    text = message.get_content()
+    assert text.index("first") < text.index("second")
+    assert "Contact: ann@example.org" in text
+    assert "Contact: bob@example.org" in text
+    assert f"{URL}/#/note/{note_id('p1')}" in text
+
+    site.wait(DAY)
+    with pytest.raises(Empty):
+        inbox.received.get(timeout=0.3)
+
+
+def test_a_mail_comes_after_a_day_when_the_messages_do_not_stop(
+    tmp_path: Path, inbox: Inbox
+) -> None:
+    site = Site(tmp_path, inbox.server_address[1])
+    for _ in range(24 * 4 + 1):
+        site.wait(14 * 60)
+        site.send(text="again")
+    inbox.next()
+    assert inbox.received.empty()
+
+
+def test_a_closed_message_is_not_mailed_and_a_long_list_is_cut(
+    tmp_path: Path, inbox: Inbox, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(digest, "MAX_IN_MAIL", 2)
+    site = Site(tmp_path, inbox.server_address[1])
+    for i in range(4):
+        site.send(text=f"text {i}")
+    site.feedback.close([1])
+    site.wait(HALF_HOUR)
+    text = inbox.next()[1].get_content()
+    assert "text 0" not in text
+    assert "text 2" in text
+    assert "text 3" not in text
+    assert "1 more" in text
+
+
+def test_messages_from_before_a_restart_are_mailed_once(
+    tmp_path: Path, inbox: Inbox
+) -> None:
+    site = Site(tmp_path, inbox.server_address[1])
+    site.send(text="hello")
+    again = Feedback(tmp_path / "f.sqlite", site.clock)
+    site.clock.now += HALF_HOUR
+    assert [m.text for m in again.take_due(HALF_HOUR)] == ["hello"]
+    assert again.take_due(HALF_HOUR) == []
+
+
 @pytest.mark.parametrize("contact", ["", "@ann", "a@b.org, c@d.org", "a@b.org\nBcc: x"])
 def test_only_one_address_is_an_address_for_the_answer(
     tmp_path: Path, inbox: Inbox, contact: str
 ) -> None:
     site = Site(tmp_path, inbox.server_address[1])
     assert site.send(text="hello", contact=contact) == 204
+    site.wait(HALF_HOUR)
     to, message = inbox.next()
     assert to == ["one@example.org", "two@example.org"]
     assert message["Subject"] == "Feedback"
@@ -144,6 +225,7 @@ def test_editors_get_a_mail_about_a_draft_for_review(
 def test_feedback_is_kept_when_the_mail_server_is_down(tmp_path: Path) -> None:
     site = Site(tmp_path, 1)
     assert site.send(text="hello") == 204
+    site.wait(HALF_HOUR)
     login(site.client)
     assert [m["text"] for m in site.client.get("/api/feedback").json()] == ["hello"]
 

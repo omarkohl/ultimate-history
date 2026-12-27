@@ -205,7 +205,7 @@ export const es: Messages = {
       "No necesitas cuenta. No hay cookies para lectores, ni estadísticas, ni contenido de otros servidores. El ancho de los paneles, el idioma y el contacto que escribes en un mensaje se guardan en tu navegador. Tu navegador envía su dirección IP, porque el servidor la necesita para responder. La aplicación no la guarda.",
     feedback: "Cuando envías comentarios",
     feedbackText:
-      "El servidor guarda tu texto, la hora, la nota de la que trata y tu contacto, si escribes uno. El contacto es opcional; los editores solo lo usan para responderte. El servidor no guarda tu dirección IP. La dirección permanece en memoria alrededor de una hora, para limitar el número de mensajes. Solo los editores de este sitio leen tu mensaje. Lo borran cuando han terminado con él, a más tardar después de 12 meses.",
+      "El servidor guarda tu texto, la hora, la nota de la que trata y tu contacto, si escribes uno. El contacto es opcional; los editores solo lo usan para responderte. El servidor no guarda tu dirección IP. La dirección permanece en memoria alrededor de un minuto, para que nadie pueda enviar muchos mensajes a la vez. Solo los editores de este sitio leen tu mensaje. Lo borran cuando han terminado con él, a más tardar después de 12 meses.",
     feedbackMail:
       "También lo reciben por correo electrónico y borran esa copia al mismo tiempo.",
     backups:
@@ -306,6 +306,19 @@ export const es: Messages = {
   },
 
   inbox: {
+    filter: "Filtrar los mensajes",
+    note: "Nota",
+    allNotes: "Todas las notas",
+    search: "Buscar en los mensajes",
+    selectAll: "Seleccionar todos",
+    select: "Seleccionar este mensaje",
+    selectHint: "Mayús + clic selecciona un rango.",
+    noMatch: "Ningún mensaje coincide.",
+    deleteSelected: (count) => `Borrar los seleccionados (${n(count)})`,
+    confirm: (count) =>
+      count === 1
+        ? "¿Borrar este mensaje? No se puede deshacer."
+        : `¿Borrar ${n(count)} mensajes? No se puede deshacer.`,
     button: "Comentarios",
     title: "Comentarios y sugerencias",
     none: "No hay nada pendiente.",
@@ -634,6 +647,8 @@ export const es: Messages = {
     self_relation: "Una nota no puede tener una relación consigo misma",
     sync_failed: "La sincronización ha fallado",
     too_large: "El archivo es demasiado grande",
+    too_soon: "Espera 10 segundos entre dos mensajes y envía otra vez",
+    inbox_full: "Hay demasiados mensajes pendientes; inténtalo más tarde",
     too_many: "Demasiados a la vez; inténtalo más tarde",
     too_many_important: "Como máximo 5 relaciones importantes de cada tipo",
     unknown_note: "Esta nota ya no existe",

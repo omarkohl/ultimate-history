@@ -206,7 +206,7 @@ export const de: Messages = {
       "Du brauchst kein Konto. Es gibt keine Cookies für Leser, keine Statistik und keine Inhalte von anderen Servern. Die Breite der Bereiche, die Sprache und der Kontakt, den du in einer Nachricht angibst, werden in deinem Browser gespeichert. Dein Browser sendet seine IP-Adresse, weil der Server sie für die Antwort braucht. Die App speichert sie nicht.",
     feedback: "Wenn du Feedback sendest",
     feedbackText:
-      "Der Server speichert deinen Text, die Uhrzeit, die Notiz, um die es geht, und deinen Kontakt, falls du einen angibst. Der Kontakt ist freiwillig; die Redaktion nutzt ihn nur, um dir zu antworten. Der Server speichert deine IP-Adresse nicht dauerhaft. Sie bleibt etwa eine Stunde im Arbeitsspeicher, um die Zahl der Nachrichten zu begrenzen. Nur die Redaktion dieser Seite liest deine Nachricht. Sie löscht sie, wenn sie erledigt ist, spätestens nach 12 Monaten.",
+      "Der Server speichert deinen Text, die Uhrzeit, die Notiz, um die es geht, und deinen Kontakt, falls du einen angibst. Der Kontakt ist freiwillig; die Redaktion nutzt ihn nur, um dir zu antworten. Der Server speichert deine IP-Adresse nicht dauerhaft. Sie bleibt etwa eine Minute im Arbeitsspeicher, damit niemand viele Nachrichten auf einmal senden kann. Nur die Redaktion dieser Seite liest deine Nachricht. Sie löscht sie, wenn sie erledigt ist, spätestens nach 12 Monaten.",
     feedbackMail:
       "Sie bekommt sie auch per E-Mail und löscht diese Kopie zur gleichen Zeit.",
     backups:
@@ -306,6 +306,19 @@ export const de: Messages = {
   },
 
   inbox: {
+    filter: "Nachrichten filtern",
+    note: "Notiz",
+    allNotes: "Alle Notizen",
+    search: "Nachrichten durchsuchen",
+    selectAll: "Alle auswählen",
+    select: "Diese Nachricht auswählen",
+    selectHint: "Umschalt + Klick wählt einen Bereich aus.",
+    noMatch: "Keine Nachricht passt.",
+    deleteSelected: (count) => `Ausgewählte löschen (${n(count)})`,
+    confirm: (count) =>
+      count === 1
+        ? "Diese Nachricht löschen? Das lässt sich nicht rückgängig machen."
+        : `${n(count)} Nachrichten löschen? Das lässt sich nicht rückgängig machen.`,
     button: "Feedback",
     title: "Feedback und Vorschläge",
     none: "Nichts ist offen.",
@@ -638,6 +651,10 @@ export const de: Messages = {
     self_relation: "Eine Notiz kann keine Beziehung zu sich selbst haben",
     sync_failed: "Der Sync ist fehlgeschlagen",
     too_large: "Die Datei ist zu groß",
+    too_soon:
+      "Bitte warte 10 Sekunden zwischen zwei Nachrichten und sende noch einmal",
+    inbox_full:
+      "Es sind zu viele Nachrichten offen; versuche es später noch einmal",
     too_many: "Zu viele auf einmal; versuche es später noch einmal",
     too_many_important: "Höchstens 5 wichtige Beziehungen je Typ",
     unknown_note: "Diese Notiz gibt es nicht mehr",

@@ -150,6 +150,7 @@ def mail_server(folder: Path) -> Iterator[tuple[dict[str, str], str]]:
             "UH_SMTP_PASSWORD": password,
             "UH_MAIL_FROM": "app@example.org",
             "UH_MAIL_TO": "editors@example.org",
+            "UH_MAIL_WAIT_MINUTES": "0.01",
             "SSL_CERT_FILE": str(folder / "cert.pem"),
         }
         yield settings, f"http://{web}"

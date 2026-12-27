@@ -120,3 +120,7 @@ def guid_of(note_id_: str) -> str:
         return base64.urlsafe_b64decode(padded).decode()
     except ValueError as e:
         raise ValueError(f"invalid note id: {note_id_!r}") from e
+
+
+def title_of(note: Note) -> str:
+    return note.name or note.question or note.text

@@ -24,7 +24,7 @@ from fastapi import (
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
@@ -34,7 +34,14 @@ from uh.changeset import Changeset, Errors, Marks, Result, Texts, fields_of
 from uh.dates import year_of
 from uh.draft import PICTURE, Key
 from uh.drafts import DraftError, Drafts, Pending, Person
-from uh.feedback import MAX_CONTACT, MAX_TEXT, Feedback, TooManyError
+from uh.feedback import (
+    MAX_CONTACT,
+    MAX_MESSAGES,
+    MAX_TEXT,
+    Feedback,
+    FullError,
+    TooSoonError,
+)
 from uh.history import History
 from uh.index import QueryError
 from uh.languages import read_wording, tag_names
@@ -52,6 +59,7 @@ from uh.model import (
     Relation,
     guid_of,
     note_id,
+    title_of,
 )
 from uh.note_models import read_note_model
 from uh.publish import Publisher
@@ -272,6 +280,10 @@ class FeedbackIn(BaseModel):
     ] = ""
 
 
+class MessagesIn(BaseModel):
+    ids: Annotated[list[int], Field(max_length=MAX_MESSAGES)]
+
+
 class FeedbackOut(BaseModel):
     id: int
     at: str
@@ -471,10 +483,6 @@ def parts_of(note: Note) -> tuple[str, ...]:
     """What a message can be about: a field or another part of the page."""
     picture = () if note.type in ("qa", "cloze") else ("picture",)
     return (*fields_of(note.type), *picture, "tags", "relations")
-
-
-def title_of(note: Note) -> str:
-    return note.name or note.question or note.text
 
 
 def with_media_urls(html: str) -> str:
@@ -1166,22 +1174,10 @@ def build_api(
             open_feedback().add(
                 address, guid, body.text, body.field or "", body.contact
             )
-        except TooManyError as e:
-            raise ApiError(429, "too_many", str(e)) from e
-        if mailer and hosting:
-            title = title_of(note) if note else ""
-            lines = [
-                body.text,
-                "",
-                f"Note: {title}" if note else "",
-                f"Field: {body.field.replace('_', ' ')}" if body.field else "",
-                f"Contact: {body.contact}" if body.contact else "",
-                f"{hosting.public_url}/#/note/{note_id(guid)}"
-                if note
-                else hosting.public_url,
-            ]
-            subject = f"Feedback: {title}" if note else "Feedback"
-            mailer.notify(subject, "\n".join(lines), body.contact)
+        except TooSoonError as e:
+            raise ApiError(429, "too_soon", str(e)) from e
+        except FullError as e:
+            raise ApiError(429, "inbox_full", str(e)) from e
 
     @api.get("/feedback")
     def get_feedback() -> list[FeedbackOut]:
@@ -1201,10 +1197,9 @@ def build_api(
             for note in [ds.note(m.note)]
         ]
 
-    @api.delete("/feedback/{message}", status_code=204, responses=FAILED)
-    def delete_feedback(message: int) -> None:
-        if not open_feedback().close(message):
-            raise ApiError(404, "not_found", "this message is closed already")
+    @api.post("/feedback/delete", status_code=204, responses=FAILED)
+    def delete_many(body: MessagesIn) -> None:
+        open_feedback().close(body.ids)
 
     @api.get("/draft")
     def get_draft(own: Own, view: View) -> DraftOut:

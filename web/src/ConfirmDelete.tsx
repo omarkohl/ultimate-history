@@ -4,20 +4,13 @@ import { cycleIndex } from "./lib/focus";
 import { messages } from "./lib/messages";
 
 interface Props {
-  title: string;
-  incoming: number;
+  text: string;
   errors: string[];
   onConfirm: () => void;
   onClose: () => void;
 }
 
-export function ConfirmDelete({
-  title,
-  incoming,
-  errors,
-  onConfirm,
-  onClose,
-}: Props) {
+export function ConfirmDelete({ text, errors, onConfirm, onClose }: Props) {
   const m = messages();
   const dialog = useDialogFocus();
   return (
@@ -47,10 +40,7 @@ export function ConfirmDelete({
           }
         }}
       >
-        <p id="confirm-delete-text">
-          {m.confirmDelete.text(title)}
-          {incoming > 0 && m.confirmDelete.incoming(incoming)}
-        </p>
+        <p id="confirm-delete-text">{text}</p>
         <Errors messages={errors} />
         <button type="button" onClick={onConfirm}>
           {m.delete}
