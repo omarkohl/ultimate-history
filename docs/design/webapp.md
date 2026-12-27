@@ -140,7 +140,8 @@ Rejected:
   decks link with it), the last choice, or that of the browser.
 - One choice of the language is for the app and the notes. The snapshot has the English texts and all translations;
   `web/src/lib/content.ts` makes the notes that the lists, the search, the timeline and the graph show. An
-  editor sees and changes only the text in that language; a text without an English one is written in English.
+  editor sees, writes and changes only the text in that language, also in new notes and relations. A text that is
+  not there is shown in English, else in any other language.
   To compare languages is another task: the section "Translations" of a note, closed until an editor opens it,
   has each text next to the same text in another language, first English. `/api/translations/{language}` tells
   which texts are missing or old, for the marks in this section and for the menu "To do". Filters and data have the English tags only.
@@ -273,7 +274,7 @@ address of the note in the app. `src/data/tags.json` is the tag vocabulary.
   that each add one seldom touch the same place.
 - Translations ([ADR 006](../adr/006-translations.md)) are in `src/data/translations/<language>/<id>.json`, with
   the texts of the relations by target ID. Each note has a GUID for each language, also without a translation. The checks are those of the English text; the numbers of the hidden parts
-  of a cloze must be the same. When an English text becomes empty, its translations go too.
+  of a cloze must be the same. When somebody empties an English text, its translations go too. A name, question or cloze text is needed in one language only.
 - The name is not in the file name: a rename would move the file, and git would lose parallel edits.
 - An unknown field, a field that is there twice (a merge can do that), a target that does not exist and
   a sixth important relation of a type are load errors.

@@ -52,8 +52,8 @@ The command compares the export with the release that its deck description names
 of your own with a `-dev` version, use `--base <deck.json>`. It ignores the personal fields, the tags `leech` and `marked`, the order and
 the study options. Pictures, deleted notes, unknown names and fields that changed in the app too are only
 listed: a person decides. An export of the German or Spanish deck (`Ultimate_History_DE`) works the same way:
-its texts become translations, its dates and tags change the shared ones. New notes and relations are only listed,
-because they need an English text.
+its texts become translations, its dates and tags change the shared ones. New notes and relations need no
+English text; somebody can translate them later.
 
 ## Local web app and API
 
@@ -302,7 +302,8 @@ Read [deck-updates.md](deck-updates.md) first: it says which changes break the u
 
 2. Update [CHANGELOG.md](../CHANGELOG.md) with the release notes and update [ankiweb-description.md](ankiweb-description.md) with the new version and a summary of changes, then commit
 
-3. Run `uv run main.py release-files`. It writes the deck and one CrowdAnki ZIP file for each language to `build/`
+3. Run `uv run main.py release-files`. It writes the deck and one CrowdAnki ZIP file for each language to `build/`.
+   If it warns about texts without English, translate them first: `uv run main.py translations` lists them
 
 4. Tag the release:
    ```bash

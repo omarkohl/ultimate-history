@@ -7,7 +7,8 @@ What is different for the people who use or host the [app](https://app.ultimateh
 
 ### New
 - The app and the notes are also in German and Spanish. The language is that of the browser, and everybody can change it
-- Editors correct one language without a change of the others. The section "Translations" of a note compares two languages; "To do" shows what is not translated
+- Editors correct one language without a change of the others, and write new notes and relations in their own
+  language. The section "Translations" of a note compares two languages; "To do" shows what is not translated
 - Visitors can send feedback about one field, and leave a contact
 - Editors can filter, select and delete many messages at the same time
 - The app can send an e-mail to the editors about feedback and drafts for review

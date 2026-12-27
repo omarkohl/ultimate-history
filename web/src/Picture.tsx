@@ -9,7 +9,7 @@ import { Errors } from "./Errors";
 import type { Field } from "./Field";
 import { OwnField } from "./OwnField";
 import { TOUCH, useLanguage, useMedia } from "./hooks";
-import { editedField, fieldValue } from "./lib/editor";
+import { shownText } from "./lib/content";
 import type { ApiErrorItem } from "./lib/api";
 import {
   ACCEPT,
@@ -30,7 +30,7 @@ type Props = Pick<ComponentProps<typeof Field>, "note" | "onLost"> & {
 
 export function Picture({ note, onSaveField, onLost }: Props) {
   const m = messages().pictures;
-  const alt = editedField(note, "picture_alt", useLanguage());
+  const language = useLanguage();
   const [errors, setErrors] = useState<ApiErrorItem[]>([]);
   const [busy, setBusy] = useState(false);
   const [over, setOver] = useState(false);
@@ -115,7 +115,7 @@ export function Picture({ note, onSaveField, onLost }: Props) {
       {note.picture ? (
         <img
           src={`/media/${encodeURIComponent(note.picture)}?v=${note.version}-${String(bust)}`}
-          alt={fieldValue(note, alt) || note.picture_alt}
+          alt={shownText(note, "picture_alt", language)}
         />
       ) : (
         <p>{touch ? m.none : m.drop}</p>

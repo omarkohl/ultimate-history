@@ -16,6 +16,7 @@ import {
   splitErrors,
   updateChangeset,
 } from "./editor";
+import { languageStore } from "./language";
 
 function note(over: Partial<Note> = {}): Note {
   return {
@@ -42,11 +43,10 @@ function note(over: Partial<Note> = {}): Note {
 }
 
 describe("editedField", () => {
-  it("is the text in the own language, if there is an English one", () => {
-    expect(editedField(note(), "name", "en")).toBe("name");
-    expect(editedField(note(), "name", "es")).toBe("translations.es.name");
-    expect(editedField(note(), "date_start", "es")).toBe("date_start");
-    expect(editedField(note({ notes: "" }), "notes", "es")).toBe("notes");
+  it("is the text in the own language", () => {
+    expect(editedField("name", "en")).toBe("name");
+    expect(editedField("name", "es")).toBe("translations.es.name");
+    expect(editedField("date_start", "es")).toBe("date_start");
   });
 });
 
@@ -138,6 +138,26 @@ describe("createChangeset", () => {
       target: { guid: "a" },
       description: "",
     });
+  });
+
+  it("has the texts in the language of the app, and errors at their fields", () => {
+    languageStore.setState({ ui: "es" });
+    const draft = emptyDraft("event");
+    draft.fields.name = "Batalla";
+    draft.fields.date_start = "3 de mayo de 1815";
+    expect(createChangeset("event", draft, "new1").ops[0]).toMatchObject({
+      fields: { date_start: "3 May 1815" },
+      translations: { es: { name: "Batalla" } },
+    });
+    languageStore.setState({ ui: "en" });
+    const error = {
+      op: 0,
+      field: "translations.es.name",
+      code: "whitespace",
+      message: "bad",
+      guid: "",
+    };
+    expect(splitErrors([error], ["name"]).byField).toEqual({ name: ["bad"] });
   });
 
   it("starts with every editable field empty", () => {

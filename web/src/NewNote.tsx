@@ -23,8 +23,6 @@ interface Props {
   /** The note that a new question is about. */
   about: Note | null;
   names: TagNames;
-  /** The notes are shown in another language than English. */
-  translated: boolean;
   onType: (type: NoteType) => void;
   vocabulary: Snapshot["tags"];
   onCreated: (guid: string) => void;
@@ -37,7 +35,6 @@ export function NewNote({
   type,
   about,
   names,
-  translated,
   onType,
   vocabulary,
   onCreated,
@@ -103,7 +100,6 @@ export function NewNote({
     >
       <h2>{m.newNote[type]}</h2>
       {about && <p>{m.aboutNote(plainText(titleOf(about)))}</p>}
-      {translated && <p className="hint">{m.translation.newNote}</p>}
       <div role="group" aria-label={m.typeOfNew} className="segmented">
         {NOTE_TYPES.filter((t) => about === null || isCard(t)).map((t) => (
           <button

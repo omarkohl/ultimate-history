@@ -20,6 +20,8 @@ from uh.model import (
     Translation,
     guid_of,
     note_id,
+    title_of,
+    titled,
 )
 from uh.references import Reference, format_reference, parse_reference
 
@@ -137,7 +139,13 @@ def _snippet(note: Note) -> str:
 
 
 def source_label(note: Note) -> str:
+    note = titled(note)
     return _label(note) if note.name else _snippet(note)
+
+
+def short_label(note: Note) -> str:
+    """Like `source_label`, but without the dates."""
+    return titled(note).name or source_label(note)
 
 
 def decode(files: dict[str, bytes]) -> Dataset | LoadErrors:
@@ -180,7 +188,7 @@ def decode(files: dict[str, bytes]) -> Dataset | LoadErrors:
         replace(r, one_way=r.one_way and (r.target, r.source) not in pairs)
         for r in relations
     ]
-    notes.sort(key=lambda n: (KINDS.index(n.type), _title(n).lower(), n.guid))
+    notes.sort(key=lambda n: (KINDS.index(n.type), title_of(n).lower(), n.guid))
     place = {n.guid: i for i, n in enumerate(notes)}
     relations.sort(key=lambda r: (not r.important, place[r.source], place[r.target]))
     return Dataset(tuple(notes), tuple(relations), tuple(tags))
@@ -472,10 +480,6 @@ def _filled(value: dict[str, Any]) -> dict[str, Any]:
 
 def _json(value: dict[str, Any]) -> bytes:
     return (json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode()
-
-
-def _title(note: Note) -> str:
-    return note.name or note.question or note.text
 
 
 def _ends(rel: Relation, dataset: Dataset) -> tuple[Note, Note]:

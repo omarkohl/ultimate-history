@@ -8,6 +8,7 @@ import {
   updateChangeset,
 } from "./editor";
 import { parseTranslationField, type Translated } from "./content";
+import type { Language } from "./language";
 import {
   deleteRelationChangeset,
   setRelationChangeset,
@@ -103,15 +104,34 @@ export function createEditActions(store: StoreApi<SnapshotState>) {
     });
   }
 
-  function setRelation(
+  /** Makes the relation if there is none; changes only the text in `language`. */
+  function describeRelation(
     source: string,
     target: string,
-    description: string,
-    options: { important?: boolean; reverse?: string },
+    language: Language,
+    text: string,
+    reverse?: string,
   ): Promise<ApplyOutcome> {
-    return enqueue(() =>
-      send(setRelationChangeset(source, target, description, options)),
-    );
+    const describe = (from: string, to: string, own: string) => {
+      const old = store
+        .getState()
+        .snapshot?.relations.find(
+          (r) => r.source_guid === from && r.target_guid === to,
+        );
+      return language === "en"
+        ? setRelationChangeset(from, to, own, {})
+        : setRelationChangeset(from, to, old?.description ?? "", {
+            translations: { [language]: own },
+          });
+    };
+    return enqueue(() => {
+      const there = describe(source, target, text.trim());
+      const back =
+        reverse === undefined
+          ? []
+          : describe(target, source, reverse.trim()).ops;
+      return send({ ...there, ops: [...there.ops, ...back] });
+    });
   }
 
   function change(
@@ -137,18 +157,6 @@ export function createEditActions(store: StoreApi<SnapshotState>) {
   const markOneWay = (source: string, target: string, oneWay: boolean) =>
     change(source, target, (r) =>
       setRelationChangeset(source, target, r.description, { oneWay }),
-    );
-
-  const translateRelation = (
-    source: string,
-    target: string,
-    language: Translated,
-    text: string,
-  ) =>
-    change(source, target, (r) =>
-      setRelationChangeset(source, target, r.description, {
-        translations: { [language]: text.trim() },
-      }),
     );
 
   /** The English text changed, but the translation is still correct. */
@@ -191,10 +199,9 @@ export function createEditActions(store: StoreApi<SnapshotState>) {
   return {
     saveField,
     saveTags,
-    setRelation,
+    describeRelation,
     toggleAnki,
     markOneWay,
-    translateRelation,
     keepTranslation,
     keepRelationTranslation,
     removeRelation,

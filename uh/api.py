@@ -574,7 +574,7 @@ def search(
     words = q.lower().split()
     found: list[Note] = []
     for n in ds.notes:
-        text = f"{n.name} {n.question} {n.text}".lower()
+        text = title_of(n).lower()
         if (kind and n.type != kind) or (tag and not has_tag(n, tag)):
             continue
         if all(w in text for w in words):
@@ -653,12 +653,19 @@ def shown(value: Any) -> str:
     if "description" in value:
         marks = [m.replace("_", "-") for m in ("important", "one_way") if value[m]]
         texts = [f"{k}: {v}" for k, v in value.get("translations", {}).items()]
-        return "\n".join([" · ".join([value["description"], *marks]), *texts])
+        first = " · ".join(filter(None, [value["description"], *marks]))
+        return "\n".join(filter(None, [first, *texts]))
     hidden = ("type", "relations", "translations")
+    lines = [(name, "", v) for name, v in value.items() if name not in hidden]
+    lines += [
+        (name, f" ({language})", text)
+        for language, t in value.get("translations", {}).items()
+        for name, text in t["texts"].items()
+    ]
     return "\n".join(
-        f"{name.replace('_', ' ').capitalize()}: {shown(v)}"
-        for name, v in value.items()
-        if v and name not in hidden
+        f"{name.replace('_', ' ').capitalize()}{language}: {shown(v)}"
+        for name, language, v in lines
+        if v
     )
 
 

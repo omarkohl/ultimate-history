@@ -118,7 +118,7 @@ export const es: Messages = {
 
   language: {
     title: "Idioma",
-    missingNote: "Los textos sin traducción están en inglés.",
+    missingNote: "Los textos sin traducción quedan en su idioma original.",
   },
 
   palette: {
@@ -418,6 +418,7 @@ export const es: Messages = {
     "no-relations": "Sin relaciones",
     "missing-reverse": "Falta la relación inversa",
     "free-slots": "Espacio en la tarjeta",
+    "missing-english": "Falta el texto en inglés",
     "missing-translation": "Falta la traducción",
     "old-translation": "Traducción antigua",
   },
@@ -427,13 +428,14 @@ export const es: Messages = {
       "Otra nota tiene una relación con estas notas, pero no hay ninguna de vuelta y no está marcada como unilateral",
     "free-slots":
       "Una tarjeta de Anki muestra como máximo 5 personas, 5 acontecimientos y 5 épocas importantes. Estas notas tienen espacio libre y relaciones guardadas que podrían ocuparlo: márcalas con una estrella.",
+    "missing-english":
+      "Notas con un texto que solo está en otro idioma. El mazo en inglés muestra ese texto hasta que alguien lo traduzca",
     "missing-translation":
       "Notas con un texto sin traducción al idioma de las notas",
     "old-translation": "El texto inglés cambió después de su traducción",
   },
 
   translation: {
-    newNote: "Escribe la nota nueva en inglés. Después puedes traducirla.",
     title: "Traducciones",
     missing: "sin traducir",
     old: "el texto inglés ha cambiado",
@@ -640,7 +642,6 @@ export const es: Messages = {
     no_picture: "La nota no tiene imagen",
     not_an_editor: "Inicia sesión para editar",
     not_found: "No encontrado",
-    nothing_to_translate: "No hay texto inglés que traducir",
     self_relation: "Una nota no puede tener una relación consigo misma",
     sync_failed: "La sincronización ha fallado",
     too_large: "El archivo es demasiado grande",

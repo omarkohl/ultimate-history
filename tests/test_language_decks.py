@@ -164,19 +164,23 @@ def test_tags_of_a_translated_deck_are_stored_in_english(export: Export) -> None
     assert "UH::Region::Asia" in stored(export, "p1")["tags"]
 
 
-def test_new_things_in_a_translated_deck_are_left_to_a_person(
-    export: Export, capsys: pytest.CaptureFixture[str]
+def test_new_things_in_a_translated_deck_need_no_english_text(
+    export: Export,
 ) -> None:
-    export.set("p1-de", bezug_person_1="Testperson A (1815–1850): kennt sich")
-
     def add(deck: dict[str, Any]) -> None:
-        deck["notes"].append({**deck["notes"][0], "guid": "new"})
+        old = next(n for n in deck["notes"] if n["guid"] == "p1-de")
+        fields = ["Neue Person", "neu", *old["fields"][2:]]
+        deck["notes"].append({**old, "guid": "new", "fields": fields})
 
     export.change(add)
-    assert run(export) == 0
-    out = capsys.readouterr().out
-    assert "1." not in out.split("Decide these")[0]
-    assert out.count("add it in the app: it needs an English text") == 2
+    export.set("p1-de", bezug_person_1="Neue Person (1815–1850): kennt sich")
+    assert run(export, "--apply", "all") == 0
+    notes = create_store(export.repo).dataset.notes
+    made = next(n for n in notes if n.translations["de"].guid == "new")
+    assert (made.name, made.guid != "new") == ("", True)
+    assert made.translations["de"].texts["name"] == "Neue Person"
+    assert note_id(made.guid) in stored(export, "p1", "de")["relations"]
+    assert "" in [r.get("description", "") for r in stored(export, "p1")["relations"]]
 
 
 def test_the_release_of_a_translated_deck_has_its_version(export: Export) -> None:

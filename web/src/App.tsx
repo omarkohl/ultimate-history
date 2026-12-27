@@ -54,7 +54,12 @@ import { titleOf } from "./lib/text";
 import { setFilter, viewStore } from "./lib/view";
 import { panelStore } from "./panel-store";
 import { messages } from "./lib/messages";
-import { localizeNotes, localizeRelations, translatedOf } from "./lib/content";
+import {
+  localizeNotes,
+  localizeRelations,
+  translatedOf,
+  withoutEnglish,
+} from "./lib/content";
 import { tagNames } from "./lib/tags";
 import { isOfNote } from "./lib/gaps";
 import { firstOther, type Language } from "./lib/language";
@@ -197,7 +202,7 @@ export function App() {
     () => localizeRelations(original, byGuid, language),
     [original, byGuid, language],
   );
-  /** Names in the language of the notes, descriptions in English. */
+  /** Names in the language of the notes, descriptions as they are stored. */
   const editable = useMemo(
     () => localizeRelations(original, byGuid, language, false),
     [original, byGuid, language],
@@ -219,13 +224,17 @@ export function App() {
     }
   }, [reportFor, revision]);
   const { missing, old } = report;
+  const untold = useMemo(
+    () => withoutEnglish([...englishByGuid.values()], original),
+    [englishByGuid, original],
+  );
   const context = useMemo(() => {
     const found = filterContext(notes, relations);
     return {
       ...found,
-      gaps: withTranslationGaps(found.gaps, { missing, old }),
+      gaps: withTranslationGaps(found.gaps, { missing, old, untold }),
     };
-  }, [notes, relations, missing, old]);
+  }, [notes, relations, missing, old, untold]);
   const periods = useMemo(
     () => namedPeriods(notes, THIS_YEAR, names),
     [notes, names],
@@ -603,7 +612,6 @@ export function App() {
                   }}
                   vocabulary={snapshot?.tags ?? []}
                   names={names}
-                  translated={translated !== null}
                   onCreated={(guid) => {
                     setCreating(null);
                     const created = snapshotStore.getState().byGuid.get(guid);

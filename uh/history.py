@@ -101,5 +101,6 @@ def _translation(stem: str, language: Language) -> str:
 def _add(known: Texts, note: Dataset, language: Language) -> None:
     for place, text in texts_of(note, language):
         before = known.get(place)
-        if before is None or before.translated != text.translated:
+        # An English text that comes later is the translation, so nothing is old.
+        if before is None or not before.english or before.translated != text.translated:
             known[place] = text

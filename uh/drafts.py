@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from uh.changeset import Changeset, Errors, Result
-from uh.codec import source_label
+from uh.codec import short_label
 from uh.draft import (
     NOTE,
     PICTURE,
@@ -267,7 +267,7 @@ class Drafts:
     def _label(self, dataset: Dataset, key: Key) -> str:
         def name(guid: str) -> str:
             note = dataset.note(guid) or self._store.dataset.note(guid)
-            return (note.name or source_label(note)) if note else "a deleted note"
+            return short_label(note) if note else "a deleted note"
 
         what = f"relation to {name(key.target)}" if key.target else key.field
         return f"{name(key.guid)}: {what.replace('_', ' ')}"

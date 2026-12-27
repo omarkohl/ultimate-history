@@ -378,7 +378,8 @@ class _Run:
             return
         if op.tags is not None:
             note = replace(note, tags=tuple(op.tags))
-        note = replace(note, **dict[str, Any](op.fields))
+        cleared = {f for f, v in op.fields.items() if not v and getattr(note, f)}
+        note = replace(without_texts(note, cleared), **dict[str, Any](op.fields))
         if (done := self.translate(note, op.translations, op.checked)) is None:
             return
         self.notes[guid] = done
@@ -426,6 +427,7 @@ class _Run:
         target = self.resolve(op.target, "target")
         if source is None or target is None:
             return
+        before = self.rels.get((source, target))
         ok = self.put_relation(
             source, target, op.description, op.important, ("target", "important")
         )
@@ -434,13 +436,15 @@ class _Run:
             self.rels[(source, target)] = replace(rel, one_way=op.one_way)
         if ok:
             rel = self.rels[(source, target)]
+            cleared = before and before.description and not op.description
+            texts = {} if cleared else rel.translations
             marks = {k: h for k, h in rel.checked.items() if k not in op.translations}
             for language, on in op.checked.items():
                 marks.pop(language, None)
                 if on:
                     marks[language] = text_hash(rel.description)
             self.rels[(source, target)] = replace(
-                rel, translations={**rel.translations, **op.translations}, checked=marks
+                rel, translations={**texts, **op.translations}, checked=marks
             )
         if ok and op.one_way:
             back = (target, source) in self.rels or op.reverse_description is not None
@@ -644,17 +648,22 @@ def editable(note: Note) -> dict[str, str]:
     return {f: getattr(note, f) for f in (*fields_of(note.type), *picture)}
 
 
-def without_alt(note: Note) -> Note:
-    """A description belongs to one picture, and so do its translations."""
+def without_texts(note: Note, fields: set[str]) -> Note:
+    """Without the translations of these fields."""
 
     def rest(texts: dict[str, str]) -> dict[str, str]:
-        return {f: t for f, t in texts.items() if f != "picture_alt"}
+        return {f: t for f, t in texts.items() if f not in fields}
 
     left = {
         k: replace(t, texts=rest(t.texts), checked=rest(t.checked))
         for k, t in note.translations.items()
     }
-    return replace(note, picture_alt="", translations=left)
+    return replace(note, translations=left)
+
+
+def without_alt(note: Note) -> Note:
+    """A description belongs to one picture, and so do its translations."""
+    return replace(without_texts(note, {"picture_alt"}), picture_alt="")
 
 
 def alt_translations(note: Note) -> dict[Language, str]:
@@ -665,19 +674,19 @@ def alt_translations(note: Note) -> dict[Language, str]:
 
 
 def _tidy(note: Note) -> Note:
-    """Without translations of an empty text, and without marks of no translation."""
+    """Without empty translations, and without marks that compare with nothing."""
     out: dict[Language, Translation] = {}
     for language, t in note.translations.items():
-        texts = {f: v for f, v in t.texts.items() if v and getattr(note, f)}
-        marks = {f: h for f, h in t.checked.items() if f in texts}
+        texts = {f: v for f, v in t.texts.items() if v}
+        marks = {f: h for f, h in t.checked.items() if f in texts and getattr(note, f)}
         same = texts == t.texts and marks == t.checked
         out[language] = t if same else replace(t, texts=texts, checked=marks)
     return note if out == note.translations else replace(note, translations=out)
 
 
 def _tidy_relation(r: Relation) -> Relation:
-    texts = {k: v for k, v in r.translations.items() if v and r.description}
-    marks = {k: h for k, h in r.checked.items() if k in texts}
+    texts = {k: v for k, v in r.translations.items() if v}
+    marks = {k: h for k, h in r.checked.items() if k in texts and r.description}
     same = texts == r.translations and marks == r.checked
     return r if same else replace(r, translations=texts, checked=marks)
 
@@ -692,7 +701,8 @@ def _text_changes(now: Note, goal: Note, *, alt: bool) -> tuple[Texts, Marks]:
         for f in translatable(goal.type):
             if f == "picture_alt" and not alt:
                 continue
-            if a.texts.get(f, "") != b.texts.get(f, ""):
+            cleared = getattr(now, f) and not getattr(goal, f)
+            if a.texts.get(f, "") != b.texts.get(f, "") or cleared:
                 texts.setdefault(language, {})[f] = b.texts.get(f, "")
             on = b.checked.get(f) == text_hash(getattr(goal, f))
             again = on and f in texts.get(language, {})

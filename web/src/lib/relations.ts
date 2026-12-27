@@ -135,7 +135,6 @@ export function setRelationChangeset(
   options: {
     important?: boolean;
     oneWay?: boolean;
-    reverse?: string;
     translations?: Record<string, string>;
     checked?: Record<string, boolean>;
   },
@@ -150,9 +149,6 @@ export function setRelationChangeset(
         ? {}
         : { important: options.important }),
       ...(options.oneWay === undefined ? {} : { one_way: options.oneWay }),
-      ...(options.reverse === undefined
-        ? {}
-        : { reverse_description: options.reverse }),
       ...(options.translations && { translations: options.translations }),
       ...(options.checked && { checked: options.checked }),
     },

@@ -173,6 +173,10 @@ export function FilterBar({
                   <ul className="gap-options">
                     {[
                       ...GAP_KINDS,
+                      ...(gaps["missing-english"] > 0 ||
+                      gap === "missing-english"
+                        ? (["missing-english"] as const)
+                        : []),
                       ...(translated ? TRANSLATION_GAPS : []),
                     ].map((kind) => (
                       <li key={kind}>

@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from typing import NamedTuple
 
 from uh.codec import translatable
-from uh.model import Dataset, Language, Translation, text_hash
+from uh.model import LANGUAGES, Dataset, Language, Translation, text_hash
 
 
 class Place(NamedTuple):
@@ -36,14 +36,20 @@ def texts_of(dataset: Dataset, language: Language) -> Iterator[tuple[Place, Text
     for note in dataset.notes:
         t = note.translations.get(language, Translation())
         for name in translatable(note.type):
-            if english := getattr(note, name):
+            english = getattr(note, name)
+            if english or any(o.texts.get(name) for o in note.translations.values()):
                 text = Text(english, t.texts.get(name, ""), t.checked.get(name, ""))
                 yield Place(note.guid, name), text
         for r in dataset.outgoing(note.guid):
-            if r.description:
+            if r.description or any(r.translations.values()):
                 there = r.translations.get(language, ""), r.checked.get(language, "")
                 place = Place(note.guid, "relation", r.target)
                 yield place, Text(r.description, *there)
+
+
+def without_english(dataset: Dataset) -> list[Place]:
+    places = (p for k in LANGUAGES for p, t in texts_of(dataset, k) if not t.english)
+    return list(dict.fromkeys(places))
 
 
 def report(
@@ -59,6 +65,7 @@ def report(
         then = committed.get(place)
         if (
             then is not None
+            and then.english
             and then.translated == now.translated
             and then.english != now.english
             and now.checked != text_hash(now.english)

@@ -6,13 +6,17 @@ import { useLanguage } from "./hooks";
 import { Html } from "./Html";
 import type { Note, Relation } from "./lib/api";
 import {
+  bestText,
+  descriptionOf,
   inLanguage,
   isTranslatable,
+  shownDescription,
+  shownText,
+  textOf,
   translatedOf,
-  translationField,
 } from "./lib/content";
 import type { createEditActions } from "./lib/edit-actions";
-import { editedField, editFields, fieldLabel, fieldValue } from "./lib/editor";
+import { editedField, editFields, fieldLabel } from "./lib/editor";
 import { LANGUAGE_NAMES, otherLanguages, type Language } from "./lib/language";
 import { messages } from "./lib/messages";
 import type { ApplyOutcome } from "./lib/store";
@@ -55,18 +59,22 @@ export function Translations({
     setErrors(outcome.ok ? [] : outcome.errors.map((e) => e.message));
     return outcome.ok;
   };
-  const mark = (value: string, place: string, keep: () => void) =>
-    value === "" ? (
+  const mark = (
+    textIn: (l: Language) => string,
+    place: string,
+    keep: () => void,
+  ) =>
+    textIn(language) === "" || textIn(translated) === "" ? (
       <span className="badge">{m.translation.missing}</span>
     ) : old.has(place) ? (
       <OldMark onKeep={keep} />
     ) : null;
 
   const fields = [...editFields(note.type), "picture_alt"].filter(
-    (f) => isTranslatable(f) && fieldValue(note, f) !== "",
+    (f) => isTranslatable(f) && shownText(note, f, own) !== "",
   );
   const described = relations.filter(
-    (r) => r.source_guid === note.guid && r.description !== "",
+    (r) => r.source_guid === note.guid && shownDescription(r, own) !== "",
   );
   return (
     <details
@@ -96,15 +104,11 @@ export function Translations({
           <Errors messages={errors} />
           <dl key={language}>
             {fields.map((field) => {
-              const other = editedField(note, field, language);
-              const translation = translationField(translated, field);
+              const other = editedField(field, language);
+              const textIn = (l: Language) => textOf(note, field, l);
               return (
                 <div key={field}>
-                  <Reference
-                    language={own}
-                    text={fieldValue(note, editedField(note, field, own))}
-                    english={fieldValue(note, field)}
-                  />
+                  <Reference {...bestText(textIn, own)} />
                   <Field
                     note={note}
                     field={other}
@@ -115,7 +119,7 @@ export function Translations({
                     onLost={onLost}
                     onComment={null}
                     mark={mark(
-                      fieldValue(note, translation),
+                      textIn,
                       placeKey(note.guid, field),
                       () =>
                         void report(
@@ -127,29 +131,22 @@ export function Translations({
               );
             })}
             {described.map((r) => {
-              const textIn = (l: Language) =>
-                l === "en" ? r.description : (r.translations[l] ?? "");
+              const textIn = (l: Language) => descriptionOf(r, l);
               const save = (text: string) =>
-                language === "en"
-                  ? actions.setRelation(note.guid, r.target_guid, text, {})
-                  : actions.translateRelation(
-                      note.guid,
-                      r.target_guid,
-                      language,
-                      text,
-                    );
+                actions.describeRelation(
+                  note.guid,
+                  r.target_guid,
+                  language,
+                  text,
+                );
               const title = plainText(r.target_title);
               return (
                 <div key={r.target_guid}>
-                  <Reference
-                    language={own}
-                    text={textIn(own)}
-                    english={r.description}
-                  />
+                  <Reference {...bestText(textIn, own)} />
                   <dt>
                     → {title}
                     {mark(
-                      textIn(translated),
+                      textIn,
                       placeKey(note.guid, "relation", r.target_guid),
                       () =>
                         void report(
@@ -189,13 +186,12 @@ export function Translations({
 interface ReferenceProps {
   language: Language;
   text: string;
-  english: string;
 }
 
-function Reference({ language, text, english }: ReferenceProps) {
+function Reference({ language, text }: ReferenceProps) {
   return (
-    <div className="reference" lang={text === "" ? "en" : language}>
-      <Html html={text || english} />
+    <div className="reference" lang={language}>
+      <Html html={text} />
     </div>
   );
 }
