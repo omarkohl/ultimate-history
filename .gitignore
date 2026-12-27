@@ -2,6 +2,7 @@ __pycache__
 .~lock.*#
 .env
 .coverage
+.coverage.*
 .mypy_cache/
 .pytest_cache/
 .claude/run/ACTIVE

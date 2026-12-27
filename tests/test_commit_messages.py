@@ -123,5 +123,5 @@ def test_make_lists_every_target() -> None:
     listed = subprocess.run(
         ["make"], cwd=ROOT, check=True, capture_output=True, text=True
     ).stdout
-    assert targets == {line.split()[0] for line in listed.splitlines()}
+    assert targets == set(re.findall(r"^  ([a-z0-9-]+) ", listed, re.MULTILINE))
     assert targets >= {*main.COMMANDS, "check", "commit-messages"}

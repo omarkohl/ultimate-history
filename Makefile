@@ -6,13 +6,38 @@ ARGS =
 .PHONY: $(shell sed -n 's/^\([a-z0-9-]*\):.*/\1/p' $(firstword $(MAKEFILE_LIST)))
 
 help: ## List all targets
-	@awk -F': ## ' '/^[a-z0-9-]+: ## / {printf "%-16s %s\n", $$1, $$2}' $(firstword $(MAKEFILE_LIST))
+	@if [ -t 1 ]; then bold=$$(tput bold); plain=$$(tput sgr0); fi; \
+	awk -F': ## ' -v bold="$$bold" -v plain="$$plain" ' \
+	  /^##@ / {printf "\n%s%s%s\n", bold, substr($$0, 5), plain} \
+	  /^[a-z0-9-]+: ## / {printf "  %-16s %s\n", $$1, $$2}' $(firstword $(MAKEFILE_LIST))
+	@printf '\nPass arguments with ARGS: make test ARGS="-k name"\n'
+
+##@ Run
+
+serve: ## Start the local web app and API (ARGS="--port 8766")
+	$(RUN) serve $(ARGS)
+
+serve-hosted: ## Start the public server, set up by UH_* variables
+	$(RUN) serve-hosted
+
+##@ Deck
+
+sync: ## Write the Anki deck to build/ and validate
+	$(RUN) sync
+
+source-to-anki: ## The same as sync
+	$(RUN) source-to-anki
+
+validate: ## Validate the data files (ARGS=--auto-fix)
+	$(RUN) validate $(ARGS)
+
+anki-edits: ## List the edits made in Anki, from build/ (ARGS="--apply 1,3")
+	$(RUN) anki-edits $(ARGS)
+
+##@ Checks
 
 check: ## Run all checks, stop at the first failure
 	$(RUN) check
-
-commit-messages: ## Check commit messages (ARGS=<git range>, default: not on origin/main)
-	$(RUN) commit-messages $(ARGS)
 
 format-check: ## Check the Python format
 	$(RUN) format-check
@@ -26,17 +51,19 @@ typecheck: ## Check the Python types
 test: ## Run the Python tests (ARGS="-k name")
 	$(RUN) test $(ARGS)
 
-validate: ## Validate the data files (ARGS=--auto-fix)
-	$(RUN) validate $(ARGS)
+web: ## Run all checks of the web app
+	$(RUN) web
 
 site: ## Check and build the project site
 	$(RUN) site
 
-web: ## Run all checks of the web app
-	$(RUN) web
-
 test-e2e: ## Run the browser tests (ARGS="-g name")
 	$(RUN) test-e2e $(ARGS)
+
+commit-messages: ## Check commit messages (ARGS=<git range>, default: not on origin/main)
+	$(RUN) commit-messages $(ARGS)
+
+##@ Write code
 
 fix: ## Format and fix lint errors
 	$(RUN) fix
@@ -47,26 +74,13 @@ format: ## Format the Python code
 gen-api: ## Write the API schema and the TypeScript types
 	$(RUN) gen-api
 
-serve: ## Start the local web app and API (ARGS="--port 8766")
-	$(RUN) serve $(ARGS)
+##@ Release
 
-serve-hosted: ## Start the public server, set up by UH_* variables
-	$(RUN) serve-hosted
-
-sync: ## Write the Anki deck to build/ and validate
-	$(RUN) sync
-
-source-to-anki: ## The same as sync
-	$(RUN) source-to-anki
-
-anki-edits: ## List the edits made in Anki, from build/ (ARGS="--apply 1,3")
-	$(RUN) anki-edits $(ARGS)
+bump-version: ## Bump the version (ARGS="[major|minor|patch] [--dev]")
+	$(RUN) bump-version $(ARGS)
 
 check-apkg: ## Test a release file (ARGS="<new .apkg> <old .apkg>...")
 	$(RUN) check-apkg $(ARGS)
 
 test-image: ## Build the Docker image and test it
 	$(RUN) test-image
-
-bump-version: ## Bump the version (ARGS="[major|minor|patch] [--dev]")
-	$(RUN) bump-version $(ARGS)
