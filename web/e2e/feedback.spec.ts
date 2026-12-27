@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { mailAbout } from "./helpers";
 
 const URL = process.env.E2E_HOSTED_URL ?? "";
 
@@ -69,6 +70,12 @@ test("a visitor comments on one field and leaves a contact", async ({
   await contact.fill("ann@example.org");
   await form.getByRole("button", { name: "Send" }).click();
   await expect(form).toContainText("Thank you!");
+  const mail = await mailAbout(page.request, "Feedback: Franz Schubert");
+  expect(mail.From.Address).toBe("app@example.org");
+  expect(mail.To.map((to) => to.Address)).toEqual(["editors@example.org"]);
+  expect(mail.ReplyTo.map((to) => to.Address)).toEqual(["ann@example.org"]);
+  expect(mail.Text).toContain("wrong month");
+  expect(mail.Text).toContain(`${URL}/#/note/${note?.id ?? ""}`);
   await page.reload();
   await page.getByRole("button", { name: "Report a mistake" }).click();
   await expect(contact).toHaveValue("ann@example.org");

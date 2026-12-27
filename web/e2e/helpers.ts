@@ -17,6 +17,31 @@ export function noteFile(name: string): string {
   );
 }
 
+interface Mail {
+  From: { Address: string };
+  To: { Address: string }[];
+  ReplyTo: { Address: string }[];
+  Text: string;
+}
+
+/** The e-mail with this subject, as Mailpit got it from the hosted app. */
+export async function mailAbout(
+  request: APIRequestContext,
+  subject: string,
+): Promise<Mail> {
+  const mailpit = process.env.E2E_MAIL_URL ?? "";
+  const query = encodeURIComponent(`subject:"${subject}"`);
+  let id = "";
+  await expect(async () => {
+    const found = await request.get(`${mailpit}/api/v1/search?query=${query}`);
+    const { messages } = (await found.json()) as { messages: { ID: string }[] };
+    expect(messages).toHaveLength(1);
+    id = messages[0]?.ID ?? "";
+  }).toPass({ timeout: 10_000 });
+  const mail = await request.get(`${mailpit}/api/v1/message/${id}`);
+  return (await mail.json()) as Mail;
+}
+
 export interface Seeded {
   id: string;
   guid: string;

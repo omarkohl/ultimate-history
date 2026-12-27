@@ -1,4 +1,5 @@
 import { expect, test, type Browser } from "@playwright/test";
+import { mailAbout } from "./helpers";
 
 const URL = process.env.E2E_HOSTED_URL ?? "";
 
@@ -101,6 +102,9 @@ test("a guest suggests edits and an editor decides about each field", async ({
   await expect(mine.getByRole("button", { name: "Take back" })).toBeVisible();
   await expect(draft).toHaveText("Draft in review");
   await expect(bar).toHaveCount(0);
+  const mail = await mailAbout(page.request, "Suggestion of e2e-guest");
+  expect(mail.Text).toContain("found in a book");
+  expect(mail.Text).toContain(URL);
 
   await editor.goto(address);
   await editor.getByRole("button", { name: /^Feedback/ }).click();

@@ -231,7 +231,8 @@ the cards as an Android phone does: 412 px wide, with Roboto. The pictures of An
 read-only `serve-hosted` there and runs Playwright (`web/e2e/`, Chromium) against it, so nothing touches `src/data/`. Extra
 arguments go to Playwright (`-g name`). Without arguments it runs three groups of tests at the same time, each with
 its own copy and servers, and then `speed.spec.ts` alone. Install the browser once with
-`npx --prefix web playwright install chromium`. Tests seed their notes through the API, navigate
+`npx --prefix web playwright install chromium`. The tests need Docker: the hosted app sends its e-mails to
+[Mailpit](https://mailpit.axllent.org/), with STARTTLS and a login, and `mailAbout` in `web/e2e/helpers.ts` reads them. Tests seed their notes through the API, navigate
 with clicks and keys (palette, never URLs with ids) and find elements by role, label or text.
 `speed.spec.ts` checks the budget of design section 7 (key action < 50 ms, save < 200 ms, medians).
 
