@@ -1,12 +1,10 @@
-# AnkiWeb Deck Description
-
-This file contains the description for the AnkiWeb deck listing. Copy this content when publishing updates to AnkiWeb.
-
----
-
 Learn about human history.
 
 The underlying idea of this project is to view history as a **graph of events and people** who are connected. The Anki cards not only query you about individual events and people but also about the **relationships** between them.
+
+Explore the deck as a timeline and a graph in the [web app](https://app.ultimatehistory.org). You need no account.
+
+<a href="https://app.ultimatehistory.org"><img src="https://github.com/omarkohl/ultimate-history/blob/main/docs/imgs/relations-light.png?raw=true" width="800" alt="The timeline of the web app with the relations of Abraham Lincoln"></a>
 
 ## Update from 0.4.0 or Older, One Time Only
 

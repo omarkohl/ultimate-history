@@ -343,7 +343,7 @@ Read [deck-updates.md](deck-updates.md) first: it says which changes break the u
     `Ultimate_History_ES.apkg` and `Ultimate_History_PT.apkg`. Do not rename the ZIP files: `anki-edits` looks for them. Copy the relevant changelog parts from
     [CHANGELOG.md](../CHANGELOG.md).
 
-12. Go to https://ankiweb.net/decks and share the deck. Copy the description from [ankiweb-description.md](ankiweb-description.md) (update it first with the latest version and changes); [German](ankiweb-description.de.md), [Portuguese](ankiweb-description.pt.md), [Spanish](ankiweb-description.es.md).
+12. Go to https://ankiweb.net/decks and share the deck. Paste the whole content of [ankiweb-description.md](ankiweb-description.md) as the description (update it first with the latest version and changes); [German](ankiweb-description.de.md), [Portuguese](ankiweb-description.pt.md), [Spanish](ankiweb-description.es.md).
 
 13. Publish the site: `gh workflow run site.yml`.
 
