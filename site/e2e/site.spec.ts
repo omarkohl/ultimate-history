@@ -204,6 +204,15 @@ for (const [language, id] of [
   });
 }
 
+for (const path of ["", "/de", "/es", "/pt"]) {
+  test(`${path}/docs/help/ offers support by e-mail`, async ({ page }) => {
+    await page.goto(`${path}/docs/help/`);
+    await expect(
+      page.getByRole("link", { name: "support@ultimatehistory.org" }),
+    ).toHaveAttribute("href", "mailto:support@ultimatehistory.org");
+  });
+}
+
 for (const path of ["/", "/es/", "/de/docs/study/", "/pt/docs/"]) {
   test(`${path} names its other languages for search engines`, async ({
     page,
