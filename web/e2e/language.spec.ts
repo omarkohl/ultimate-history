@@ -228,3 +228,17 @@ test.describe("a Spanish browser on a phone", () => {
     expect(over).toBeLessThanOrEqual(0);
   });
 });
+
+test("About leads to the deck of the language", async ({ page }) => {
+  for (const [language, about, deck, id] of [
+    ["de", "Über", "Zum Stapel", "276109397"],
+    ["es", "Acerca de", "Consigue el mazo", "339058990"],
+    ["pt", "Acerca", "Obtém o baralho", "427613789"],
+  ] as const) {
+    await page.goto(`${process.env.E2E_HOSTED_URL ?? ""}/?lang=${language}`);
+    await page.getByRole("button", { name: about, exact: true }).click();
+    await expect(
+      page.getByRole("dialog").getByRole("link", { name: deck }),
+    ).toHaveAttribute("href", `https://ankiweb.net/shared/info/${id}`);
+  }
+});

@@ -1,4 +1,4 @@
-import { REPOSITORY } from "../links";
+import { ANKIWEB_ES, REPOSITORY } from "../links";
 import type { HomeText } from "./en";
 
 export const es: HomeText = {
@@ -10,7 +10,7 @@ export const es: HomeText = {
   intro: (n) =>
     `Ultimate History es un mazo gratuito de Anki con ${String(n.persons)} personas, ${String(n.events)} acontecimientos y ${String(n.periods)} épocas. Más de ${n.links} relaciones explican, con una frase cada una, qué tienen que ver entre sí.`,
   getDeck: "Conseguir el mazo",
-  deck: "/es/docs/install/",
+  deck: ANKIWEB_ES,
   explore: "Explorar la cronología",
   chart: {
     life: "una vida en el mazo",
@@ -70,8 +70,7 @@ export const es: HomeText = {
       },
       {
         heading: "Añade el mazo",
-        textHtml:
-          'La guía explica <a href="/es/docs/install/">cómo instalar el mazo en español</a>. ¿Ya tienes una versión anterior? Lee primero <a href="/es/docs/update/">cómo actualizarlo</a>.',
+        textHtml: `Descárgalo <a href="${ANKIWEB_ES}">de AnkiWeb</a> y abre el archivo. ¿Ya tienes una versión anterior? Lee primero <a href="/es/docs/update/">cómo actualizarlo</a>.`,
       },
       {
         heading: "Elige un lugar y un siglo",

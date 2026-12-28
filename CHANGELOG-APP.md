@@ -5,6 +5,9 @@ What is different for the people who use or host the [app](https://app.ultimateh
 
 ## Unreleased
 
+### Changed
+- "About" leads to the deck on AnkiWeb in the language of the app
+
 ## 0.5.0 - 2026-12-27
 
 ### New

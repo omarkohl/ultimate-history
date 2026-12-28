@@ -36,8 +36,11 @@ anki-edits: ## List the edits made in Anki, from build/ (ARGS="--apply 1,3")
 
 ##@ Checks
 
-check: ## Run all checks, stop at the first failure
+check: ## Run all checks, stop after a group that fails
 	$(RUN) check
+
+check-release: ## Short check for a commit of only a deck version
+	$(RUN) check-release
 
 format-check: ## Check the Python format
 	$(RUN) format-check

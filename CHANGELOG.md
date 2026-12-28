@@ -13,7 +13,7 @@ A normal import updates the notes of 0.5.0. From 0.4.0 or older, follow the
 [steps for this update](https://ultimatehistory.org/docs/update-to-0-5/), one time only.
 
 ### Added
-- A German, a Portuguese and a Spanish deck. They can be next to the English one in a collection
+- A German, a Portuguese and a Spanish deck, also on AnkiWeb. They can be next to the English one in a collection
 - The 16th century: 24 persons, 19 events, 3 periods and 5 questions, from Martin Luther to the fall of the Aztecs and the
   unification of Japan
 

@@ -1,12 +1,10 @@
-# Descrição do baralho em português para o AnkiWeb
-
-O texto para a página do baralho em português no AnkiWeb. Copia-o em cada publicação.
-
----
-
 Aprende a história da humanidade.
 
 Este projeto vê a história como uma **rede de acontecimentos e pessoas** ligados entre si. As fichas não perguntam apenas por acontecimentos e pessoas concretos, mas também pelas **relações** entre eles.
+
+Explora o baralho como cronologia e grafo na [aplicação web](https://app.ultimatehistory.org/?lang=pt). Não precisas de conta.
+
+<a href="https://app.ultimatehistory.org/?lang=pt"><img src="https://github.com/omarkohl/ultimate-history/blob/main/docs/imgs/relations-light.png?raw=true" width="800" alt="A cronologia da aplicação web com as relações de Abraham Lincoln"></a>
 
 Esta é a edição em português europeu do [Ultimate History](https://ankiweb.net/shared/info/1816180599). Os dois baralhos podem estar juntos numa coleção. O progresso de aprendizagem não passa de um baralho para o outro.
 

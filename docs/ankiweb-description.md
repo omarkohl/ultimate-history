@@ -1,12 +1,10 @@
-# AnkiWeb Deck Description
-
-This file contains the description for the AnkiWeb deck listing. Copy this content when publishing updates to AnkiWeb.
-
----
-
 Learn about human history.
 
 The underlying idea of this project is to view history as a **graph of events and people** who are connected. The Anki cards not only query you about individual events and people but also about the **relationships** between them.
+
+Explore the deck as a timeline and a graph in the [web app](https://app.ultimatehistory.org). You need no account.
+
+<a href="https://app.ultimatehistory.org"><img src="https://github.com/omarkohl/ultimate-history/blob/main/docs/imgs/relations-light.png?raw=true" width="800" alt="The timeline of the web app with the relations of Abraham Lincoln"></a>
 
 ## Update from 0.4.0 or Older, One Time Only
 
@@ -26,7 +24,7 @@ You keep your learning progress. The import overwrites your own changes, also in
 
 The deck grows from 400 to 451 notes:
 - **The 16th century**: 24 persons, 19 events, 3 periods and 5 questions, from Martin Luther to the fall of the Aztecs and the unification of Japan
-- **Three more languages**: there is also a German, a Portuguese and a Spanish deck, on the [release page](https://github.com/omarkohl/ultimate-history/releases/latest). They can be next to this one in your collection
+- **Three more languages**: there is also a [German](https://ankiweb.net/shared/info/276109397), a [Portuguese](https://ankiweb.net/shared/info/427613789) and a [Spanish](https://ankiweb.net/shared/info/339058990) deck. They can be next to this one in your collection
 - **Corrections**: some relations described the wrong person, and links are readable in night mode
 
 See the [changelog](https://github.com/omarkohl/ultimate-history/blob/main/CHANGELOG.md) for full details.

@@ -1,4 +1,4 @@
-import { REPOSITORY } from "../links";
+import { ANKIWEB_DE, REPOSITORY } from "../links";
 import type { HomeText } from "./en";
 
 export const de: HomeText = {
@@ -15,7 +15,7 @@ export const de: HomeText = {
   intro: (n) =>
     `Ultimate History ist ein kostenloses Anki-Deck mit ${String(n.persons)} Personen, ${String(n.events)} Ereignissen und ${String(n.periods)} Epochen. Mehr als ${n.links} Verbindungen sagen in je einem Satz, was sie miteinander zu tun haben.`,
   getDeck: "Deck holen",
-  deck: "/de/docs/install/",
+  deck: ANKIWEB_DE,
   explore: "Zeitleiste ansehen",
   chart: {
     life: "ein Leben im Deck",
@@ -74,8 +74,7 @@ export const de: HomeText = {
       },
       {
         heading: "Deck hinzufügen",
-        textHtml:
-          'Die Anleitung zeigt, <a href="/de/docs/install/">wie du das deutsche Deck installierst</a>. Hast du schon eine ältere Version? Lies zuerst, <a href="/de/docs/update/">wie du sie aktualisierst</a>.',
+        textHtml: `Lade es <a href="${ANKIWEB_DE}">von AnkiWeb</a> herunter und öffne die Datei. Hast du schon eine ältere Version? Lies zuerst, <a href="/de/docs/update/">wie du sie aktualisierst</a>.`,
       },
       {
         heading: "Einen Ort und ein Jahrhundert wählen",

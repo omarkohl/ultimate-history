@@ -1,12 +1,10 @@
-# AnkiWeb-Beschreibung des deutschen Decks
-
-Der Text für die Seite des deutschen Decks auf AnkiWeb. Kopiere ihn bei jeder Veröffentlichung.
-
----
-
 Lerne die Geschichte der Menschheit.
 
 Dieses Projekt sieht Geschichte als **Netz von Ereignissen und Personen**, die miteinander verbunden sind. Die Karten fragen nicht nur nach einzelnen Ereignissen und Personen, sondern auch nach den **Beziehungen** zwischen ihnen.
+
+Erkunde das Deck als Zeitleiste und Graph in der [Web-App](https://app.ultimatehistory.org/?lang=de). Du brauchst kein Konto.
+
+<a href="https://app.ultimatehistory.org/?lang=de"><img src="https://github.com/omarkohl/ultimate-history/blob/main/docs/imgs/relations-light.png?raw=true" width="800" alt="Die Zeitleiste der Web-App mit den Verbindungen von Abraham Lincoln"></a>
 
 Das ist die deutsche Ausgabe von [Ultimate History](https://ankiweb.net/shared/info/1816180599). Beide Decks können zusammen in einer Sammlung sein. Der Lernfortschritt geht nicht von einem Deck auf das andere über.
 

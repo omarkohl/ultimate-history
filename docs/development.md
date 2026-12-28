@@ -199,8 +199,8 @@ build time, so run `uv run main.py sync` first; if a link of the story is no lon
 The site is in English (`/`), German (`/de/`), Portuguese (`/pt/`) and Spanish (`/es/`), the home page and the guide. The texts of the home
 page are in `site/src/home/<language>.ts`, the guide is in `site/src/content/docs/<language>/docs/`. Change a page in
 all languages in the same commit. The names of menus and buttons of Anki come from
-[its own translations](https://github.com/ankitects/anki-core-i18n). The German, the Portuguese and the Spanish deck are not on AnkiWeb
-yet, so their pages link to the GitHub release; change `deck` in `site/src/home/` and `install.mdx` when they are.
+[its own translations](https://github.com/ankitects/anki-core-i18n). Each language has its own deck on
+AnkiWeb; the addresses are in `site/src/links.ts`, the guide and `web/src/About.tsx`.
 
 ```bash
 npm ci --prefix site
@@ -259,12 +259,14 @@ with clicks and keys (palette, never URLs with ids) and find elements by role, l
 ## Checks
 
 ```bash
-uv run main.py check         # all checks, stops at the first failure
+uv run main.py check         # all checks, stops after a group that fails
 uv run main.py fix           # format + lint fix
 uv run main.py format-check  # or: format, lint, typecheck, test, validate, web, site, test-e2e
 uv run main.py commit-messages  # or with a git range: HEAD~3..HEAD
 ```
 
+`check` runs the checks in groups (`CHECK_GROUPS` in `main.py`), those of a group at the same time.
+Only a failed check shows its output. `test-e2e` measures speed: other heavy programs can make it fail.
 `test` uses all processor cores (`pytest -n auto`). `web` runs `npm ci` only if `package-lock.json` changed.
 
 `make` lists the same commands as short targets (`make check`, `make test ARGS="-k name"`).
@@ -272,7 +274,8 @@ uv run main.py commit-messages  # or with a git range: HEAD~3..HEAD
 CI runs each target as its own job. A Claude Code hook
 (`.claude/hooks/check-before-commit.sh`) runs `check` before `git commit`, `jj commit` and
 `jj squash`. For a `jj commit` that changes only `src/data/` and `src/media/` it runs only
-`validate`; for one that changes only `docs/` and `*.md` files, only the test of the links.
+`validate`; for one that changes only `docs/` and `*.md` files, only the test of the links. If the version of the
+deck (`src/headers/description.html`) changes too, it runs `check-release`: `validate`, the links and `anki-edits`.
 The hook runs before the command, so edit and commit in separate commands: it stops a `jj commit`
 without changes.
 
@@ -340,7 +343,7 @@ Read [deck-updates.md](deck-updates.md) first: it says which changes break the u
     `Ultimate_History_ES.apkg` and `Ultimate_History_PT.apkg`. Do not rename the ZIP files: `anki-edits` looks for them. Copy the relevant changelog parts from
     [CHANGELOG.md](../CHANGELOG.md).
 
-12. Go to https://ankiweb.net/decks and share the deck. Copy the description from [ankiweb-description.md](ankiweb-description.md) (update it first with the latest version and changes); [German](ankiweb-description.de.md), [Portuguese](ankiweb-description.pt.md), [Spanish](ankiweb-description.es.md).
+12. Go to https://ankiweb.net/decks and share the deck. Paste the whole content of [ankiweb-description.md](ankiweb-description.md) as the description (update it first with the latest version and changes); [German](ankiweb-description.de.md), [Portuguese](ankiweb-description.pt.md), [Spanish](ankiweb-description.es.md).
 
 13. Publish the site: `gh workflow run site.yml`.
 
