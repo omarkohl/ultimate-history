@@ -172,7 +172,11 @@ test("a language leads to its own guide, deck and app", async ({ page }) => {
     page.getByRole("link", { name: /^Napoleón Bonaparte/ }),
   ).toHaveAttribute("href", /\/\?lang=es#\/note\//);
 
-  await page.getByRole("link", { name: "Conseguir el mazo" }).click();
+  await expect(
+    page.getByRole("link", { name: "Conseguir el mazo" }),
+  ).toHaveAttribute("href", "https://ankiweb.net/shared/info/339058990");
+
+  await page.goto("/es/docs/install/");
   await expect(page.getByRole("main")).toContainText(
     "Ultimate_History_ES.apkg",
   );
@@ -184,6 +188,21 @@ test("a language leads to its own guide, deck and app", async ({ page }) => {
     "Ultimate_History_DE.apkg",
   );
 });
+
+for (const [language, id] of [
+  ["de", "276109397"],
+  ["es", "339058990"],
+  ["pt", "427613789"],
+]) {
+  test(`the ${language} guide gets its deck from AnkiWeb`, async ({ page }) => {
+    for (const path of ["install", "update"]) {
+      await page.goto(`/${language}/docs/${path}/`);
+      await expect(
+        page.getByRole("main").getByRole("link", { name: /AnkiWeb/ }),
+      ).toHaveAttribute("href", `https://ankiweb.net/shared/info/${id}`);
+    }
+  });
+}
 
 for (const path of ["/", "/es/", "/de/docs/study/", "/pt/docs/"]) {
   test(`${path} names its other languages for search engines`, async ({

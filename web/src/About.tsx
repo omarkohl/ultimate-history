@@ -1,10 +1,18 @@
 import { useDialogFocus } from "./hooks";
+import { languageStore } from "./lib/language";
 import { messages } from "./lib/messages";
 import { Rich } from "./Rich";
 
 const REPOSITORY = "https://github.com/omarkohl/ultimate-history";
 
 const LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/";
+
+const DECKS = {
+  en: "https://ankiweb.net/shared/info/1816180599",
+  de: "https://ankiweb.net/shared/info/276109397",
+  es: "https://ankiweb.net/shared/info/339058990",
+  pt: "https://ankiweb.net/shared/info/427613789",
+};
 
 const link = (href: string) =>
   function Link(content: string) {
@@ -62,7 +70,7 @@ export function AboutDialog({
             text={m.learnText}
             parts={{
               anki: link("https://apps.ankiweb.net/"),
-              deck: link("https://ankiweb.net/shared/info/1816180599"),
+              deck: link(DECKS[languageStore.getState().ui]),
             }}
           />
         </p>

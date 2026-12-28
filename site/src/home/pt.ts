@@ -1,4 +1,4 @@
-import { REPOSITORY } from "../links";
+import { ANKIWEB_PT, REPOSITORY } from "../links";
 import type { HomeText } from "./en";
 
 export const pt: HomeText = {
@@ -10,7 +10,7 @@ export const pt: HomeText = {
   intro: (n) =>
     `O Ultimate History é um baralho gratuito do Anki com ${String(n.persons)} pessoas, ${String(n.events)} acontecimentos e ${String(n.periods)} épocas. Mais de ${n.links} relações explicam, com uma frase cada uma, o que têm a ver entre si.`,
   getDeck: "Obter o baralho",
-  deck: "/pt/docs/install/",
+  deck: ANKIWEB_PT,
   explore: "Explorar a cronologia",
   chart: {
     life: "uma vida no baralho",
@@ -70,8 +70,7 @@ export const pt: HomeText = {
       },
       {
         heading: "Adiciona o baralho",
-        textHtml:
-          'O guia explica <a href="/pt/docs/install/">como instalar o baralho em português</a>. Já tens uma versão anterior? Lê primeiro <a href="/pt/docs/update/">como a atualizar</a>.',
+        textHtml: `Descarrega-o <a href="${ANKIWEB_PT}">do AnkiWeb</a> e abre o ficheiro. Já tens uma versão anterior? Lê primeiro <a href="/pt/docs/update/">como a atualizar</a>.`,
       },
       {
         heading: "Escolhe um lugar e um século",

@@ -199,8 +199,8 @@ build time, so run `uv run main.py sync` first; if a link of the story is no lon
 The site is in English (`/`), German (`/de/`), Portuguese (`/pt/`) and Spanish (`/es/`), the home page and the guide. The texts of the home
 page are in `site/src/home/<language>.ts`, the guide is in `site/src/content/docs/<language>/docs/`. Change a page in
 all languages in the same commit. The names of menus and buttons of Anki come from
-[its own translations](https://github.com/ankitects/anki-core-i18n). The German, the Portuguese and the Spanish deck are not on AnkiWeb
-yet, so their pages link to the GitHub release; change `deck` in `site/src/home/` and `install.mdx` when they are.
+[its own translations](https://github.com/ankitects/anki-core-i18n). Each language has its own deck on
+AnkiWeb; the addresses are in `site/src/links.ts`, the guide and `web/src/About.tsx`.
 
 ```bash
 npm ci --prefix site
