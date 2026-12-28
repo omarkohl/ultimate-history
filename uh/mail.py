@@ -73,7 +73,7 @@ class Mailer:
         if self._settings.security == "starttls":
             try:
                 server.starttls(context=context)
-            except (OSError, smtplib.SMTPException):
+            except OSError, smtplib.SMTPException:
                 server.close()
                 raise
         return server

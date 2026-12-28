@@ -49,7 +49,7 @@ class NoteRef(BaseModel):
     ref: str | None = None
 
     @model_validator(mode="after")
-    def exactly_one(self) -> "NoteRef":
+    def exactly_one(self) -> NoteRef:
         if (self.guid is None) == (self.ref is None):
             raise ValueError("a note reference needs exactly one of guid and ref")
         return self

@@ -14,7 +14,7 @@ def main() -> int:
     try:
         with urllib.request.urlopen(request, timeout=5) as response:
             return 0 if json.load(response)["files_valid"] else 1
-    except (OSError, ValueError):
+    except OSError, ValueError:
         return 1
 
 

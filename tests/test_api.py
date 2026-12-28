@@ -511,7 +511,7 @@ def test_serve_command_listens_on_loopback_only(tmp_path: Path) -> None:
                 with urllib.request.urlopen(url, timeout=1) as response:
                     assert response.status == 200
                     break
-            except (urllib.error.URLError, ConnectionError):
+            except urllib.error.URLError, ConnectionError:
                 time.sleep(0.1)
         else:
             pytest.fail("server did not start")
@@ -621,7 +621,7 @@ def test_serve_stops_cleanly_with_an_open_event_stream(tmp_path: Path) -> None:
             try:
                 stream = urllib.request.urlopen(url, timeout=2)
                 break
-            except (urllib.error.URLError, ConnectionError):
+            except urllib.error.URLError, ConnectionError:
                 time.sleep(0.1)
         assert stream is not None
         assert stream.readline().startswith(b"data:")
