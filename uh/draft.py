@@ -46,7 +46,7 @@ class Key:
         return f"{note_id(self.guid)}.{end}"
 
     @classmethod
-    def parse(cls, text: str) -> "Key":
+    def parse(cls, text: str) -> Key:
         note, _, name = text.partition(".")
         if name.startswith(RELATION):
             target = guid_of(name.removeprefix(RELATION))

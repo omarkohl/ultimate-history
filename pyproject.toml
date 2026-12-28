@@ -3,7 +3,7 @@ name = "ultimate-history"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.15"
 dependencies = [
     "fastapi>=0.155.0",
     "itsdangerous>=2.2.0",
