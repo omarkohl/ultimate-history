@@ -70,6 +70,11 @@ test("a note opens at its start, and the way back keeps the place", async ({
   const before = await place();
   await related.tap();
   await expect.poll(place).toBe(0);
+  // A slow picture must not move the place on the way back.
+  await page.route("**/media/**", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await route.continue();
+  });
 
   await page.goBack();
   await expect
