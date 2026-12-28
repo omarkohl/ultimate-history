@@ -12,7 +12,7 @@ Die Übersetzung ist mit Hilfe von KI entstanden. Hast du einen Fehler gefunden?
 
 ## Mitmachen
 
-Auf [github.com/omarkohl/ultimate-history](https://github.com/omarkohl/ultimate-history) findest du mehr Informationen und kannst Fehler melden und Verbesserungen einreichen. Alle können mithelfen.
+Hast du einen Fehler gefunden oder eine Idee? Schick sie in der [Web-App](https://app.ultimatehistory.org/?lang=de): ohne Konto als Feedback, oder melde dich mit GitHub an und schlage die Änderung selbst vor. Alle können mithelfen. Das Projekt ist Open Source: [github.com/omarkohl/ultimate-history](https://github.com/omarkohl/ultimate-history).
 
 Die [Anleitung](https://ultimatehistory.org/de/docs/) hat Lerntipps und zeigt, wie du ein Thema auswählst.
 

@@ -12,7 +12,7 @@ A tradução foi feita com a ajuda de IA. Encontraste um erro? Cada ficha tem um
 
 ## Colabora
 
-Em [github.com/omarkohl/ultimate-history](https://github.com/omarkohl/ultimate-history) há mais informação, e podes comunicar erros e propor melhorias. Toda a gente pode colaborar.
+Encontraste um erro ou tens uma ideia? Envia-a na [aplicação web](https://app.ultimatehistory.org/?lang=pt): sem conta, como comentário, ou inicia sessão com o GitHub e propõe tu a alteração. Toda a gente pode colaborar. O projeto é de código aberto: [github.com/omarkohl/ultimate-history](https://github.com/omarkohl/ultimate-history).
 
 O [guia](https://ultimatehistory.org/pt/docs/) tem conselhos de estudo e explica como escolher um tema.
 

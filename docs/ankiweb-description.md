@@ -31,7 +31,7 @@ See the [changelog](https://github.com/omarkohl/ultimate-history/blob/main/CHANG
 
 ## Get Involved
 
-See [github.com/omarkohl/ultimate-history](https://github.com/omarkohl/ultimate-history) for more information and to submit bug reports and your own improvements! Everyone can collaborate on improving this deck.
+Did you find a mistake, or do you have an idea? Send it in the [web app](https://app.ultimatehistory.org): without an account as feedback, or sign in with GitHub and suggest the change yourself. Everyone can help to improve this deck. The project is open source: [github.com/omarkohl/ultimate-history](https://github.com/omarkohl/ultimate-history).
 
 You can use CrowdAnki to update this deck with maximum flexibility. See the [instructions](https://ultimatehistory.org/docs/crowdanki/).
 

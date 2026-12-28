@@ -12,7 +12,7 @@ La traducción se ha hecho con ayuda de IA. ¿Has encontrado un error? Cada tarj
 
 ## Participa
 
-En [github.com/omarkohl/ultimate-history](https://github.com/omarkohl/ultimate-history) hay más información, y puedes informar de errores y proponer mejoras. Todo el mundo puede colaborar.
+¿Has encontrado un error o tienes una idea? Envíala desde la [aplicación web](https://app.ultimatehistory.org/?lang=es): sin cuenta, como comentario, o inicia sesión con GitHub y propón tú el cambio. Todo el mundo puede colaborar. El proyecto es de código abierto: [github.com/omarkohl/ultimate-history](https://github.com/omarkohl/ultimate-history).
 
 La [guía](https://ultimatehistory.org/es/docs/) tiene consejos de estudio y explica cómo elegir un tema.
 
