@@ -8,6 +8,9 @@ What is different for the people who use or host the [app](https://app.ultimateh
 ### Changed
 - "About" leads to the deck on AnkiWeb in the language of the app
 
+### Fixed
+- The way back to a note keeps your place, also when its picture loads slowly
+
 ## 0.5.0 - 2026-12-27
 
 ### New

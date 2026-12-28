@@ -1193,8 +1193,9 @@ textarea.raw {
 }
 .picture img {
   max-width: 100%;
-  max-height: 14rem;
-  object-fit: contain;
+  /* Fixed, so that a late picture does not move the text below it. */
+  height: 14rem;
+  object-fit: scale-down;
   border-radius: var(--radius);
 }
 .picture label {
