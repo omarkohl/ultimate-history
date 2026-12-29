@@ -10,6 +10,8 @@ Manage historical entities (persons, events, QA, cloze) through the HTTP API of 
 
 **Accuracy is fundamental.** Never invent facts, dates or relations. If in doubt, check Wikipedia or ask the user. Leave a field empty rather than guess. Cross-check everything you write.
 
+Wikipedia is enough for uncontested facts (names, dates, offices). Contested facts (death tolls, figures of campaigns, who was responsible) need a named scholarly source and go in `notes` as a range ("Estimates range from X to Y"), above all for the history of the CCP and the PRC.
+
 **NEVER read the `.env` file.** Do not read or edit the files in `src/data/` directly: read through the API, write through changesets.
 
 ## Start the server
@@ -234,6 +236,10 @@ Use notes to include:
 - Explanations of unusual names, terms, or dating systems
 - Key dates and specific facts worth remembering
 - **Pronunciation guides** for names not intuitive to English speakers
+
+#### East Asian names
+
+For Chinese, Taiwanese and other East Asian notes, `notes` starts with the name in traditional characters and its romanizations, then the rest: `毛澤東 (Pinyin: Máo Zédōng; Wade–Giles: Mao Tse-tung). He ...`. Pinyin with tone marks always; Wade–Giles where it is the established or historical form; Taiwanese Hokkien (Pe̍h-ōe-jī), Hakka, Indigenous or Japanese forms where they matter. `name` stays the established English name. Check every form against the English and the Chinese Wikipedia (Taiwan variant) and leave out what you cannot verify. Translations keep the same line. These notes need no IPA.
 
 #### Pronunciation Guidelines
 

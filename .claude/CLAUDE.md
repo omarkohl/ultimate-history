@@ -17,6 +17,9 @@ These rules override consistency with surrounding (legacy) code.
 **Accuracy is absolutely fundamental.** When adding or editing any historical data:
 - Never invent or hallucinate facts, dates, relationships, or details
 - If in doubt, search Wikipedia or ask the user to research
+- Wikipedia is enough for uncontested facts (names, dates, offices). Contested facts (death tolls,
+  figures of campaigns, who was responsible) need a named scholarly source and go in as a range,
+  above all for the history of the CCP and the PRC
 - Prefer leaving a field empty over guessing
 
 ## Project Structure
