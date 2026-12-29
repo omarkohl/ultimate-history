@@ -20,6 +20,7 @@ import {
   buildLinearAxis,
   buildLogAxis,
   formatPeriod,
+  formatSeen,
   hasRoom,
   px,
   ticks,
@@ -470,6 +471,7 @@ export function TimeAxis({
     : layout.bars[0]?.guid;
 
   const overview = useRef<HTMLDivElement>(null);
+  const seenYears = useRef<HTMLSpanElement>(null);
   const syncView = useCallback(() => {
     const el = scroller.current;
     if (!el) {
@@ -483,8 +485,12 @@ export function TimeAxis({
       top: el.scrollTop,
     });
     setPage(Math.floor(el.scrollLeft / PAGE_PX));
+    const years = yearsOn(el, axis, k);
     if (overview.current) {
-      showView(overview.current, [oldest, now], yearsOn(el, axis, k));
+      showView(overview.current, [oldest, now], years);
+    }
+    if (seenYears.current) {
+      seenYears.current.textContent = formatSeen(years);
     }
   }, [around, axis, now, oldest, scaling]);
 
@@ -627,6 +633,18 @@ export function TimeAxis({
     }
     syncView();
   }, [scale, axis, syncView]);
+
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) {
+      return;
+    }
+    const observer = new ResizeObserver(syncView);
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+    };
+  }, [syncView]);
 
   const tops = useRef(layout.tops);
   useLayoutEffect(() => {
@@ -919,6 +937,7 @@ export function TimeAxis({
     <>
       {createPortal(
         <>
+          <span ref={seenYears} className="seen-years" />
           <Hint label={m.barAbout}>
             <p>
               <Rich text={m.bar1} />

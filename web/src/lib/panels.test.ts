@@ -50,11 +50,29 @@ describe("panels", () => {
     expect(later.list).toBe(500);
   });
 
+  it("keeps the small header across reloads, apart from the panels", () => {
+    const storage = memory();
+    const store = createPanelStore(storage);
+    expect(store.getState().smallHead).toBe(false);
+    store.getState().toggle("list");
+    store.getState().toggleHead();
+    const later = createPanelStore(storage).getState();
+    expect(later.smallHead).toBe(true);
+    expect(later.closed).toEqual(["list"]);
+    later.toggleHead();
+    expect(createPanelStore(storage).getState().smallHead).toBe(false);
+  });
+
   it("ignores broken or blocked storage", () => {
-    for (const bad of ["{", "null", '{"graph":"x","closed":"list"}']) {
+    for (const bad of [
+      "{",
+      "null",
+      '{"graph":"x","closed":"list","smallHead":"x"}',
+    ]) {
       const store = createPanelStore(memory({ "uh-panels": bad }));
       expect(store.getState().graph).toBe(PANELS.graph.initial);
       expect(store.getState().closed).toEqual([]);
+      expect(store.getState().smallHead).toBe(false);
     }
     const blocked = createPanelStore({
       getItem: () => {

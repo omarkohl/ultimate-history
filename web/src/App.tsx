@@ -6,6 +6,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
+import { flushSync } from "react-dom";
 import { useStore } from "zustand";
 import { AboutDialog } from "./About";
 import { AnkiErrors } from "./AnkiActions";
@@ -15,6 +16,7 @@ import { FeedbackForm } from "./FeedbackForm";
 import { FilterBar } from "./FilterBar";
 import { Graph } from "./Graph";
 import { Header } from "./Header";
+import { HeadToggle } from "./HeadToggle";
 import { Help } from "./Help";
 import {
   PHONE,
@@ -40,7 +42,13 @@ import { Splitter } from "./Splitter";
 import { StatusProblems } from "./StatusProblems";
 import type { Note, NoteType, Relation } from "./lib/api";
 import { actionNoteType, isAction, type Action } from "./lib/keymap";
-import { filterContext, filterNotes, NOTE_TYPES, toggled } from "./lib/filter";
+import {
+  filterContext,
+  filterNotes,
+  isFiltered,
+  NOTE_TYPES,
+  toggled,
+} from "./lib/filter";
 import { buildGraph } from "./lib/graph";
 import { stepId } from "./lib/list";
 import type { Panel } from "./lib/panels";
@@ -136,6 +144,9 @@ export function App() {
   const savedClosed = useStore(panelStore, (s) => s.closed);
   /** A phone shows one panel at a time, so none of them is closed. */
   const closed = phone ? NONE_CLOSED : savedClosed;
+  const savedSmallHead = useStore(panelStore, (s) => s.smallHead);
+  const ready = status === "ready" && session !== null;
+  const smallHead = ready && phone && onTimeline && savedSmallHead;
   const [graphShown, setGraphShown] = useState(false);
   const filter = useStore(viewStore, (s) => s.filter);
   const [creating, setCreating] = useState<{
@@ -359,6 +370,9 @@ export function App() {
             setNotice((old) => ({ text, n: old.n + 1 }));
           });
       } else if (action === "filter") {
+        if (smallHead) {
+          flushSync(panelStore.getState().toggleHead);
+        }
         document.querySelector<HTMLElement>("[data-filter]")?.focus();
       } else if (action === "timeline") {
         toggleTimeline();
@@ -412,13 +426,12 @@ export function App() {
       overlay,
       routeId,
       newNote,
+      smallHead,
       toggleTimeline,
       visible,
     ],
   );
   useKeymap(run);
-
-  const ready = status === "ready" && session !== null;
 
   const pick = (entry: PaletteEntry) => {
     setOverlay(null);
@@ -468,34 +481,40 @@ export function App() {
   return (
     <>
       <div className="app">
-        <Header
-          phone={phone}
-          tablet={tablet}
-          onTimeline={onTimeline}
-          noteId={routeId}
-          noteScreen={
-            screen === "list" || onTimeline || creating !== null ? null : screen
-          }
-          onNoteScreen={(next) => {
-            setGraphShown(next === "graph");
-          }}
-          onList={() => {
-            setCreating(null);
-          }}
-          session={session}
-          revision={snapshot && canEdit ? snapshot.revision : null}
-          allowed={allowed}
-          onHelp={() => {
-            setOverlay("help");
-          }}
-          onAbout={openAbout}
-          onInbox={canPublish ? open("inbox") : null}
-          onDraft={openDraft}
-          onUndo={() => {
-            run("undo");
-          }}
-        />
-        {openDraft && <DraftBar canPublish={canPublish} onOpen={openDraft} />}
+        {!smallHead && (
+          <Header
+            phone={phone}
+            tablet={tablet}
+            onTimeline={onTimeline}
+            noteId={routeId}
+            noteScreen={
+              screen === "list" || onTimeline || creating !== null
+                ? null
+                : screen
+            }
+            onNoteScreen={(next) => {
+              setGraphShown(next === "graph");
+            }}
+            onList={() => {
+              setCreating(null);
+            }}
+            session={session}
+            revision={snapshot && canEdit ? snapshot.revision : null}
+            allowed={allowed}
+            onHelp={() => {
+              setOverlay("help");
+            }}
+            onAbout={openAbout}
+            onInbox={canPublish ? open("inbox") : null}
+            onDraft={openDraft}
+            onUndo={() => {
+              run("undo");
+            }}
+          />
+        )}
+        {openDraft && !smallHead && (
+          <DraftBar canPublish={canPublish} onOpen={openDraft} />
+        )}
         {canPublish && <StatusProblems />}
         {phone && allowed("sync") && <AnkiErrors />}
         {error !== null && (
@@ -512,7 +531,22 @@ export function App() {
           </p>
         )}
         {!ready && status !== "error" && <p>{m.loading}</p>}
-        {ready && onTimeline && <div className="time-bar" ref={setTimeBar} />}
+        {ready && onTimeline && (
+          <div
+            className={smallHead ? "time-bar is-small" : "time-bar"}
+            ref={setTimeBar}
+          >
+            {smallHead && isFiltered(filter) && (
+              <span
+                className="gap-badge"
+                title={m.filter.status(visible.length, notes.length)}
+              >
+                {m.filter.of(visible.length, notes.length)}
+              </span>
+            )}
+            {phone && <HeadToggle small={smallHead} />}
+          </div>
+        )}
         {ready && (
           <FilterBar
             notes={notes}
@@ -523,7 +557,10 @@ export function App() {
             curating={canEdit}
             tagNames={names}
             translated={reportFor !== null}
-            hidden={phone && !tablet && !onTimeline && screen !== "list"}
+            hidden={
+              smallHead ||
+              (phone && !tablet && !onTimeline && screen !== "list")
+            }
             onChange={setFilter}
           >
             {onTimeline && <RulerSwitch />}

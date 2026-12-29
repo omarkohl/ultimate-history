@@ -205,6 +205,64 @@ test("the card on the timeline shrinks to one line and comes back", async ({
   await expect(zoom).toBeVisible();
 });
 
+test("the header of the timeline can be hidden and stays hidden", async ({
+  page,
+  request,
+}) => {
+  await seedPerson(request, "Header Hider");
+  await openNote(page, "Header Hider");
+  await page.getByRole("link", { name: "Timeline" }).tap();
+  const card = page.getByRole("complementary", { name: "Selected note" });
+  const axis = page.getByRole("group", { name: "Time axis" });
+  const search = page.getByRole("combobox", { name: "Search and filter" });
+  const hide = page.getByRole("button", { name: "Hide the header" });
+  const show = page.getByRole("button", { name: "Show the header" });
+  const views = page.getByRole("navigation", { name: "View" });
+  const height = async () => (await axis.boundingBox())?.height ?? 0;
+  await expect(card).toContainText("is only a test");
+  const before = await height();
+
+  await hide.tap();
+  await expect(views).toHaveCount(0);
+  await expect(search).toBeHidden();
+  await expect(page.getByRole("group", { name: "All time" })).toBeHidden();
+  await expect(page.getByRole("button", { name: "Fit" })).toBeHidden();
+  expect((await axis.boundingBox())?.y).toBeLessThan(40);
+  expect(await height()).toBeGreaterThan(before + 120);
+  const years = page.locator(".seen-years");
+  await expectOnScreen(years);
+  const seen = await years.textContent();
+  await axis.evaluate((el) => {
+    el.scrollLeft -= 300;
+  });
+  await expect(years).not.toHaveText(seen ?? "");
+  await expect(card).toContainText("is only a test");
+  // It must stay clear that a filter hides notes.
+  await expectOnScreen(page.getByTitle(/^Filter on: 1 of/));
+
+  await page.reload();
+  await expect(show).toBeVisible();
+  await expect(views).toHaveCount(0);
+  await card.getByRole("link", { name: "Edit" }).tap();
+  await expect(views).toBeVisible();
+  await page.goBack();
+  await expect(views).toHaveCount(0);
+
+  await show.tap();
+  await expect(views).toBeVisible();
+  await expect(search).toBeVisible();
+  await hide.tap();
+  await expect(views).toHaveCount(0);
+  const upright = (await years.textContent()) ?? "";
+  await page.setViewportSize({ width: 780, height: 360 });
+  await expect(years).not.toHaveText(upright);
+  await expect(show).toBeInViewport();
+  await expect(years).toBeInViewport();
+
+  await page.keyboard.press("/");
+  await expect(search).toBeFocused();
+});
+
 test("a long name on the card leaves room for its buttons", async ({
   page,
   request,

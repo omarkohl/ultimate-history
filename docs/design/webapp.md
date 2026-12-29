@@ -376,6 +376,8 @@ Layout: list (left) · detail/editor (center) · 1-hop neighborhood graph (right
 On a phone these are three screens, one at a time, and every action has a button: no keys, no hover.
 An upright tablet (from 700 px) shows the list next to the note or the graph.
 The card on the timeline can shrink to one line there, which also hides the zoom buttons (two fingers zoom).
+Apart from that, all above the timeline can shrink to a thin bar there: the years on the screen, the number of notes if
+a filter hides some, and the button to open it again.
 Help that is not needed all the time is behind a small "?" (`Hint.tsx`): hover, click or `Enter`.
 URLs: `#/note/<id>` and `#/timeline/<id>`, so browser back/forward work and both views have the same
 selected note.

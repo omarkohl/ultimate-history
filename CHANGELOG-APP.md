@@ -5,6 +5,10 @@ What is different for the people who use or host the [app](https://app.ultimateh
 
 ## Unreleased
 
+### New
+- On a phone, the button ▴ above the timeline hides all above it, except a thin bar with the years on the
+  screen. The browser remembers it
+
 ### Changed
 - "About" leads to the deck on AnkiWeb in the language of the app
 

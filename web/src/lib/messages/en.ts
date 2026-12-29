@@ -113,6 +113,8 @@ export const en = {
     hideList: "Hide the list",
     showGraph: "Show the graph",
     hideGraph: "Hide the graph",
+    showHeader: "Show the header",
+    hideHeader: "Hide the header",
     lost: "Lost connection to the server; retrying.",
     loadFailed: (reason: string) => `Could not load data: ${reason}`,
   },
@@ -202,7 +204,7 @@ export const en = {
     responsible: "Responsible for this site:",
     read: "When you read",
     readText:
-      "You need no account. There are no cookies for readers, no statistics and no content from other servers. The width of the panels, the language and the contact that you write in a message are saved in your browser. Your browser sends its IP address, because the server needs it for the answer. The app does not store it.",
+      "You need no account. There are no cookies for readers, no statistics and no content from other servers. The layout of the page, the language and the contact that you write in a message are saved in your browser. Your browser sends its IP address, because the server needs it for the answer. The app does not store it.",
     feedback: "When you send feedback",
     feedbackText:
       "The server stores your text, the time, the note that it is about, and your contact if you write one. The contact is optional; the editors use it only to answer you. The server does not store your IP address. The address stays in memory for about a minute, so that nobody can send many messages at once. Only the editors of this site read your message. They delete it when they are done with it, at the latest after 12 months.",
