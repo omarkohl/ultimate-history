@@ -4,6 +4,7 @@ import {
   buildLinearAxis,
   buildLogAxis,
   formatPeriod,
+  formatSeen,
   formatYear,
   hasRoom,
   px,
@@ -163,6 +164,18 @@ describe("formatPeriod", () => {
     expect(formatPeriod({ from: 1800, to: 1825 })).toBe("1800–1824");
     expect(formatPeriod({ from: -25, to: 25 })).toBe("25 BCE–24");
     expect(formatPeriod({ from: 1848, to: 1849 })).toBe("1848");
+  });
+});
+
+describe("formatSeen", () => {
+  it.each([
+    [1766.4, 1843.2, "1766–1843"],
+    [1950, 2027, "1950–2026"],
+    [-43.8, 24.5, "44 BCE–24"],
+    [-4_123_456_789, 2027, "4.123B BCE–2026"],
+    [-1_000_000_038, -999_999_960, "1.000000038B BCE–999.999961M BCE"],
+  ])("rounds %d to %d only as far as the view is wide", (from, to, text) => {
+    expect(formatSeen({ from, to })).toBe(text);
   });
 });
 

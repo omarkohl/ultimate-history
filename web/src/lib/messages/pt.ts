@@ -113,6 +113,8 @@ export const pt: Messages = {
     hideList: "Ocultar a lista",
     showGraph: "Mostrar o grafo",
     hideGraph: "Ocultar o grafo",
+    showHeader: "Mostrar o cabeçalho",
+    hideHeader: "Ocultar o cabeçalho",
     lost: "Perdeu-se a ligação ao servidor; a tentar novamente.",
     loadFailed: (reason) => `Não foi possível carregar os dados: ${reason}`,
   },
@@ -201,7 +203,7 @@ export const pt: Messages = {
     responsible: "Responsável por este site:",
     read: "Quando lês",
     readText:
-      "Não precisas de conta. Não há cookies para leitores, nem estatísticas, nem conteúdo de outros servidores. A largura dos painéis, o idioma e o contacto que escreves numa mensagem ficam guardados no teu navegador. O teu navegador envia o seu endereço IP, porque o servidor precisa dele para responder. A aplicação não o guarda.",
+      "Não precisas de conta. Não há cookies para leitores, nem estatísticas, nem conteúdo de outros servidores. A disposição da página, o idioma e o contacto que escreves numa mensagem ficam guardados no teu navegador. O teu navegador envia o seu endereço IP, porque o servidor precisa dele para responder. A aplicação não o guarda.",
     feedback: "Quando envias comentários",
     feedbackText:
       "O servidor guarda o teu texto, a hora, a nota a que se refere e o teu contacto, se escreveres um. O contacto é opcional; os editores só o usam para te responder. O servidor não guarda o teu endereço IP. O endereço fica em memória durante cerca de um minuto, para que ninguém possa enviar muitas mensagens de uma vez. Só os editores deste site leem a tua mensagem. Apagam-na quando já não precisam dela, o mais tardar após 12 meses.",

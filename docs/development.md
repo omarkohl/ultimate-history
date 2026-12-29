@@ -147,7 +147,8 @@ Phone (`PHONE` in `hooks.ts`, at most 900 px wide): one screen at a time, the li
 (`data-screen` in `App.tsx`). An open note has "‹ List", "Note", "Graph" and "Timeline" in the header (`Header.tsx`);
 Undo, Sync and the account are in the menu ☰. "Filters" opens the types and menus, and each menu is a sheet from the
 bottom (`Menu.tsx`). The card of the timeline stands below the axis. The closed panels and widths of the desktop have no
-effect. Without a mouse (`TOUCH`, `.touch-only`), an edit has "Save" and "Cancel", a first tap in the graph shows the
+effect. ▴ next to the strip with all time shrinks all above the timeline to a thin bar with the years on the
+screen (`HeadToggle.tsx`, `smallHead` in `lib/panels.ts`). Without a mouse (`TOUCH`, `.touch-only`), an edit has "Save" and "Cancel", a first tap in the graph shows the
 relation and the next one opens the note, and two fingers zoom the timeline. A note opens at its top; the way back in
 the history keeps the place (`useScrollPlace`).
 

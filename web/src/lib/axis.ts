@@ -137,6 +137,19 @@ export function formatPeriod({ from, to }: Period): string {
   return first === last ? first : `${first}–${last}`;
 }
 
+/** Only as exact as the view: nobody reads single years in a view of millions. */
+export function formatSeen({ from, to }: Period): string {
+  const rounded = (year: number) => {
+    const size = Math.max(Math.min(to - from, Math.abs(year)), 1);
+    const step = Math.max(10 ** (Math.floor(Math.log10(size)) - 3), 1);
+    return Math.round(Math.floor(year) / step) * step;
+  };
+  return formatPeriod({
+    from: rounded(from),
+    to: rounded(Math.ceil(to) - 1) + 1,
+  });
+}
+
 interface YearStyle {
   bce: string;
   thousands: string;

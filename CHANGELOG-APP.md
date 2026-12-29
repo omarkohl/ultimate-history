@@ -5,11 +5,16 @@ What is different for the people who use or host the [app](https://app.ultimateh
 
 ## Unreleased
 
+### New
+- On a phone, the button ▴ above the timeline hides all above it, except a thin bar with the years on the
+  screen. The browser remembers it
+
 ### Changed
 - "About" leads to the deck on AnkiWeb in the language of the app
 
 ### Fixed
 - The way back to a note keeps your place, also when its picture loads slowly
+- Timeline: the blue window on the strip with all time no longer gets narrower when you scroll past the present
 
 ## 0.5.0 - 2026-12-27
 

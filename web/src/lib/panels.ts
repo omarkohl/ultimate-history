@@ -14,12 +14,15 @@ const KEY = "uh-panels";
 
 interface Saved extends Record<Panel, number> {
   closed: Panel[];
+  /** On a phone, only a thin bar stands above the timeline. */
+  smallHead: boolean;
 }
 
 interface PanelState extends Saved {
   resize: (panel: Panel, width: number) => void;
   reset: (panel: Panel) => void;
   toggle: (panel: Panel) => void;
+  toggleHead: () => void;
 }
 
 function clamp(panel: Panel, width: number): number {
@@ -46,6 +49,7 @@ function read(storage: Pick<Storage, "getItem">): Saved {
     list: width("list"),
     graph: width("graph"),
     closed: (["list", "graph"] as const).filter((p) => closed.includes(p)),
+    smallHead: saved.smallHead === true,
   };
 }
 
@@ -55,9 +59,12 @@ export function createPanelStore(
   return createStore<PanelState>((set, get) => {
     const save = (change: Partial<Saved>) => {
       set(change);
-      const { list, graph, closed } = get();
+      const { list, graph, closed, smallHead } = get();
       try {
-        storage.setItem(KEY, JSON.stringify({ list, graph, closed }));
+        storage.setItem(
+          KEY,
+          JSON.stringify({ list, graph, closed, smallHead }),
+        );
       } catch {
         // A blocked storage only loses the layout at the next visit.
       }
@@ -78,6 +85,9 @@ export function createPanelStore(
             ? closed.filter((p) => p !== panel)
             : [...closed, panel],
         });
+      },
+      toggleHead: () => {
+        save({ smallHead: !get().smallHead });
       },
     };
   });

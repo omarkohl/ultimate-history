@@ -1924,6 +1924,9 @@ main > .timeline {
   padding: var(--space-2) var(--space-4) 0;
   background: var(--surface);
 }
+.time-bar:not(.is-small) > .seen-years {
+  display: none;
+}
 .tl-overview {
   --from: 0%;
   --to: 100%;
@@ -2515,6 +2518,42 @@ main > .timeline {
     gap: var(--space-2);
     padding: var(--space-2) var(--space-3) 0;
   }
+  .time-bar.is-small {
+    min-height: 1.75rem;
+    padding-block: 0;
+    font-size: var(--fs-sm);
+    border-bottom: 1px solid var(--border);
+  }
+  .time-bar.is-small > :not(.seen-years, .gap-badge, .head-toggle) {
+    display: none;
+  }
+  .seen-years {
+    flex: 1;
+    font-weight: 600;
+  }
+  .time-bar > .gap-badge {
+    order: 1;
+  }
+  /* The strip and its buttons come later, through a portal. */
+  .head-toggle {
+    order: 1;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    border-color: var(--border-strong);
+  }
+  .is-small > .head-toggle {
+    position: relative;
+    z-index: 4;
+    min-height: 0;
+    padding-block: 0;
+    border-color: transparent;
+  }
+  /* The bar is thinner than a finger. */
+  .is-small > .head-toggle::after {
+    content: "";
+    position: absolute;
+    inset: -0.4rem -0.75rem;
+  }
   .zoom-step {
     display: none;
   }
@@ -2636,7 +2675,7 @@ main > .timeline {
 }
 
 @media (max-width: 900px) and (max-height: 500px) {
-  .time-bar {
+  .time-bar:not(.is-small) {
     position: fixed;
     right: var(--space-3);
     bottom: var(--space-3);
@@ -2644,7 +2683,7 @@ main > .timeline {
     padding: 0;
     background: none;
   }
-  .time-bar > :not(.timeline-zoom) {
+  .time-bar:not(.is-small) > :not(.timeline-zoom, .head-toggle) {
     display: none;
   }
   .timeline-card {
