@@ -401,6 +401,67 @@ test("the window on the strip can be dragged and does not jump when pressed", as
   await page.mouse.up();
 });
 
+test("the window on the strip never shrinks on the way to the present", async ({
+  page,
+}) => {
+  await openApp(page);
+  await page.getByRole("link", { name: "Timeline" }).click();
+  await expect(axis(page)).toBeFocused();
+  await clickYear(page, "1800");
+  const zoomIn = page
+    .getByRole("group", { name: "Zoom" })
+    .getByRole("button", { name: "Zoom in" });
+  const log = page.getByRole("button", { name: "Log", exact: true });
+  const widthsToTheEnd = () =>
+    axis(page).evaluate(async (el) => {
+      const seen: number[] = [];
+      const end = el.scrollWidth - el.clientWidth;
+      for (let left = Math.max(0, end - 800); left <= end; left += 40) {
+        el.scrollLeft = left;
+        await new Promise(requestAnimationFrame);
+        const frame = document.querySelector(".tl-frame");
+        seen.push(Math.round(frame?.getBoundingClientRect().width ?? 0));
+      }
+      return seen;
+    });
+  for (const step of [null, zoomIn, log, zoomIn]) {
+    await step?.click();
+    const widths = await widthsToTheEnd();
+    expect(widths.length).toBeGreaterThan(0);
+    // One pixel is rounding.
+    widths.slice(1).forEach((width, i) => {
+      expect(width).toBeGreaterThanOrEqual((widths[i] ?? 0) - 1);
+    });
+  }
+});
+
+test("an edge of the window follows the mouse also at the end of time", async ({
+  page,
+}) => {
+  await openApp(page);
+  await page.getByRole("link", { name: "Timeline" }).click();
+  await expect(axis(page)).toBeFocused();
+  await clickYear(page, "1800");
+  await axis(page).evaluate((el) => {
+    el.scrollLeft = el.scrollWidth;
+  });
+  const frame = page
+    .getByRole("group", { name: "All time" })
+    .locator(".tl-frame");
+  const width = async () => (await frame.boundingBox())?.width ?? 0;
+  await expect.poll(width).toBeGreaterThan(100);
+  const { x, y } = (await frame.boundingBox()) ?? { x: 0, y: 0 };
+  await page.mouse.move(x, y + 10);
+  await page.mouse.down();
+  await page.mouse.move(x - 40, y + 10, { steps: 4 });
+  await page.mouse.up();
+  await expect
+    .poll(async () =>
+      Math.abs(((await frame.boundingBox())?.x ?? 0) - (x - 40)),
+    )
+    .toBeLessThan(3);
+});
+
 test("an edge of the window on the strip changes the zoom, the other edge stays", async ({
   page,
 }) => {

@@ -282,6 +282,19 @@ function Edges({ source, axis, items, related, tops, scale }: EdgeProps) {
   );
 }
 
+/** The years on the screen; past the end, those of the last full screen. */
+function yearsOn(
+  { scrollLeft, clientWidth }: HTMLElement,
+  axis: Axis,
+  scale: number,
+): Period {
+  const left = Math.min(scrollLeft, px(axis.length, scale) - clientWidth);
+  return {
+    from: yearAt(axis, left, scale),
+    to: yearAt(axis, left + clientWidth, scale),
+  };
+}
+
 const barOf = (el: HTMLElement, guid: string) =>
   el.querySelector<HTMLElement>(`[data-guid="${CSS.escape(guid)}"]`);
 
@@ -471,10 +484,7 @@ export function TimeAxis({
     });
     setPage(Math.floor(el.scrollLeft / PAGE_PX));
     if (overview.current) {
-      showView(overview.current, [oldest, now], {
-        from: yearAt(axis, el.scrollLeft, k),
-        to: yearAt(axis, el.scrollLeft + el.clientWidth, k),
-      });
+      showView(overview.current, [oldest, now], yearsOn(el, axis, k));
     }
   }, [around, axis, now, oldest, scaling]);
 
@@ -518,9 +528,13 @@ export function TimeAxis({
   };
 
   const seenPeriod = () => {
-    const { scrollLeft = 0, clientWidth = 0 } = scroller.current ?? {};
-    const at = (x: number) => yearAt(axis, scrollLeft + x, rendered.current);
-    return { from: at(0), middle: at(clientWidth / 2), to: at(clientWidth) };
+    const el = scroller.current;
+    if (!el) {
+      return { from: oldest, middle: now, to: now };
+    }
+    const k = rendered.current;
+    const middle = yearAt(axis, el.scrollLeft + el.clientWidth / 2, k);
+    return { ...yearsOn(el, axis, k), middle };
   };
 
   const resize = ({ from, to }: Period, fixed: "from" | "to") => {
