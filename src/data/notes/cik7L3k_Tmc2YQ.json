@@ -1,0 +1,56 @@
+{
+  "type": "event",
+  "name": "Treaty of Shimonoseki",
+  "summary": "Peace treaty in which China, defeated by Japan, gave up Taiwan and recognized Korea's independence",
+  "date_start": "17 April 1895",
+  "notes": "馬關條約 (Pinyin: Mǎguān Tiáoyuē; Taiwanese Hokkien: Má-koan Tiâu-iok); in Japanese Shimonoseki Jōyaku (下関条約). The Chinese name comes from an older name of the port. The treaty ended the First Sino-Japanese War (1894–1895), which had begun over Korea, and came into force on 8 May. China also ceded the Pescadores and the Liaodong Peninsula and had to pay 200 million taels of silver. Russia, Germany and France soon forced Japan to return Liaodong for another 30 million taels (Triple Intervention). Li Hongzhang, who negotiated for China, at first refused to give up Taiwan. During the talks a Japanese extremist shot and wounded him.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RGEhOE4hS08hPw",
+      "description": "end of the Japanese rule over Taiwan that the treaty had begun",
+      "important": true
+    },
+    {
+      "target": "SlpvO1VlcGQ3JQ",
+      "description": "period of lost wars and lost lands to which the treaty belongs; officials already saw it as a national humiliation at the time",
+      "important": true
+    },
+    {
+      "target": "TlhaNihDQV4hRQ",
+      "description": "revolutionary who saw his chance in the lost war and planned his first uprising for half a year later; it was betrayed",
+      "important": true
+    },
+    {
+      "target": "UV0lUkpNRzgmPQ",
+      "description": "Allied statement that counted Taiwan among the lands that Japan had \"stolen\" from China",
+      "important": true
+    },
+    {
+      "target": "V3ZLOHNEKkVrTw",
+      "description": "later war, to which Japanese anger contributed: Russia had made Japan return the Liaodong Peninsula and then leased it itself",
+      "important": true
+    },
+    {
+      "target": "Zl5oPSVCcEFlZg",
+      "description": "state proclaimed on Taiwan five weeks later to stop the handover to Japan",
+      "important": true
+    },
+    {
+      "target": "bWJkdF0qbE5YeQ",
+      "description": "start of the modernization that made Japan's victory over China possible",
+      "important": true
+    },
+    {
+      "target": "dTtxZ0E0Ql5qOQ",
+      "description": "emperor in whose reign Japan won the war against China and took Taiwan as a colony",
+      "important": true
+    }
+  ]
+}

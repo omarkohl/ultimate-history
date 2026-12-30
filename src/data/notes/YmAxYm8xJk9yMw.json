@@ -1,0 +1,42 @@
+{
+  "type": "person",
+  "name": "Lee Teng-hui",
+  "known_for": "First president of Taiwan born there and first elected by the people; led the change from one-party rule to democracy",
+  "date_start": "15 January 1923",
+  "date_end": "30 July 2020",
+  "notes": "李登輝 (Pinyin: Lǐ Dēnghuī; Wade–Giles: Li Teng-hui; Taiwanese Hokkien: Lí Teng-hui). Under Japanese rule he took the name 岩里政男 (Iwasato Masao), and in 1944 he volunteered for the Japanese army. As a student he belonged to a secret communist group until 1948; whether he also joined the Communist Party is disputed, and his own accounts differ. He was president from 1988 to 2000. Before the first direct presidential election in March 1996, China fired missiles into the sea off Taiwan; he won with 54 percent. In 1999 he spoke of \"special state-to-state relations\" with China, which Beijing saw as a step to independence. The Kuomintang, which he had led, expelled him in 2001 because he supported a new pro-independence party.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Period::21st_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "T1JUZ2lgKU5yMA",
+      "description": "massacre in his student days in Taipei, for which he apologized as president",
+      "important": true
+    },
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "description": "emergency rule whose last laws against dissidents were repealed or changed under him",
+      "important": true
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "war against the Communists whose state of emergency he ended only in 1991",
+      "important": true
+    },
+    {
+      "target": "azU8fnZtUUJUQQ",
+      "description": "founding of the opposition party whose candidate he beat in 1996 and which won the presidency after him",
+      "important": true
+    },
+    {
+      "target": "d1FKc3AtZj96fQ",
+      "description": "predecessor who made him vice president in 1984 and at whose death he became president",
+      "important": true
+    }
+  ]
+}

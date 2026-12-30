@@ -1,0 +1,35 @@
+{
+  "type": "event",
+  "name": "Founding of the Democratic Progressive Party",
+  "summary": "Opposition politicians in Taiwan ignored the ban on new parties and founded the later main rival of the Kuomintang",
+  "date_start": "28 September 1986",
+  "notes": "民主進步黨 (Pinyin: Mínzhǔ Jìnbù Dǎng; Taiwanese Hokkien: Bîn-chú Chìn-pō͘ Tóng), in short 民進黨 (Pinyin: Mínjìndǎng). The 132 people at the Grand Hotel in Taipei had officially been invited only to choose candidates for the next election. The law did not allow new parties until January 1989. The first program wanted all residents to decide the future of Taiwan, but did not call for independence; some members even favored unification with China. In 1991 the party added the goal of a Republic of Taiwan, to be decided by referendum. In 1999 it declared that Taiwan was already independent, under the name Republic of China.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RVNseSFBYHNgew",
+      "description": "crackdown on the opposition seven years earlier, whose defendants and lawyers later led the party",
+      "important": true
+    },
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "description": "emergency rule under which new parties were banned; it ended less than a year later",
+      "important": true
+    },
+    {
+      "target": "YmAxYm8xJk9yMw",
+      "description": "president from the Kuomintang who beat the party's candidate in 1996; four years later the party won the presidency",
+      "important": true
+    },
+    {
+      "target": "d1FKc3AtZj96fQ",
+      "description": "president who let the party exist and nine days later spoke in an interview of an end of martial law",
+      "important": true
+    }
+  ]
+}

@@ -8,8 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Modern China and Taiwan: 40 notes in all four languages, from Yuan Shikai and the May Fourth Movement to the Chinese
-  Civil War, martial law in Taiwan and Nixon's visit to China, with questions about Chinese and Taiwanese nationalism
+- Modern China and Taiwan: 44 notes in all four languages, from the Treaty of Shimonoseki and the May Fourth Movement to
+  the Chinese Civil War, martial law in Taiwan and Lee Teng-hui, with questions about Chinese and Taiwanese nationalism
 - Chinese names in traditional characters with their romanizations, in the new notes and for Chiang Kai-shek
   and Sun Yat-sen
 
