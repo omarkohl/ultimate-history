@@ -212,6 +212,8 @@ uv run main.py site            # all checks: format, types, tests, build, browse
 Take the pictures of the app again after a visible change (also the timeline in the README):
 `npm run --prefix site screenshots -- http://127.0.0.1:8765` (address of a [read-only copy](hosting.md#try-it)).
 Add `de`, `es` or `pt` after the address for the pictures of that language. This also works for `cards` and `contribute`.
+The timeline with the relations is a lossless WebP in `docs/imgs/` (other languages: `docs/imgs/<language>/`), for the
+AnkiWeb pages and, in English, the README.
 
 `npm run --prefix site previews` makes the pictures that show when somebody shares a link to the site or the app
 (`site/public/preview*.png`). The app takes its picture from the site, so publish the site before the app.

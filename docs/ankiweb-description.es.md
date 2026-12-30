@@ -4,7 +4,7 @@ Este proyecto ve la historia como una **red de acontecimientos y personas** cone
 
 Explora el mazo como cronología y grafo en la [aplicación web](https://app.ultimatehistory.org/?lang=es). No necesitas una cuenta.
 
-<a href="https://app.ultimatehistory.org/?lang=es"><img src="https://github.com/omarkohl/ultimate-history/blob/main/docs/imgs/relations-light.png?raw=true" width="800" alt="La cronología de la aplicación web con las relaciones de Abraham Lincoln"></a>
+<a href="https://app.ultimatehistory.org/?lang=es"><img src="https://github.com/omarkohl/ultimate-history/blob/main/docs/imgs/es/relations-light.webp?raw=true" width="800" alt="La cronología de la aplicación web con las relaciones de Abraham Lincoln"></a>
 
 Esta es la edición en español de [Ultimate History](https://ankiweb.net/shared/info/1816180599). Los dos mazos pueden estar juntos en una colección. El progreso de aprendizaje no pasa de un mazo al otro.
 
