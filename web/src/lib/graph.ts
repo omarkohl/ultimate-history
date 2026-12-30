@@ -4,7 +4,7 @@ import { yearOf } from "./axis";
 import { shorten } from "./editor";
 import { cycleIndex } from "./focus";
 import { titleOf } from "./text";
-import { dateRange } from "./dates";
+import { dateRange } from "./spans";
 
 interface NodeAttrs {
   id: string;
@@ -39,14 +39,18 @@ export interface Neighborhood {
   right: Neighbor[];
 }
 
-export function buildGraph(notes: Note[], relations: Relation[]): NoteGraph {
+export function buildGraph(
+  notes: Note[],
+  relations: Relation[],
+  thisYear: number,
+): NoteGraph {
   const graph: NoteGraph = new Graph({ type: "directed" });
   for (const n of notes) {
     graph.addNode(n.guid, {
       id: n.id,
       label: shorten(titleOf(n), 60),
       type: n.type,
-      dates: dateRange(n),
+      dates: dateRange(n, thisYear),
       picture: n.picture,
       year: yearOf(n.date_start) ?? Infinity,
     });

@@ -54,6 +54,7 @@ import { stepId } from "./lib/list";
 import type { Panel } from "./lib/panels";
 import { viewHash } from "./lib/route";
 import { namedPeriods } from "./lib/periods";
+import { THIS_YEAR } from "./lib/spans";
 import type { PaletteAction, PaletteEntry } from "./lib/search";
 import { allows, sessionStore } from "./lib/session";
 import { statusStore } from "./lib/status";
@@ -103,7 +104,6 @@ const TIMELINE_ACTIONS = new Set<Action>([
 const CLOSED_WIDTH = "2.4rem";
 const NONE_CLOSED: Panel[] = [];
 const NO_RELATIONS: Relation[] = [];
-const THIS_YEAR = new Date().getFullYear();
 
 function placeOf(
   onTimeline: boolean,
@@ -240,7 +240,7 @@ export function App() {
     [englishByGuid, original],
   );
   const context = useMemo(() => {
-    const found = filterContext(notes, relations);
+    const found = filterContext(notes, relations, THIS_YEAR);
     return {
       ...found,
       gaps: withTranslationGaps(found.gaps, { missing, old, untold }),
@@ -297,7 +297,10 @@ export function App() {
       document.querySelector<HTMLElement>(".note-list a")?.focus();
     }
   });
-  const graph = useMemo(() => buildGraph(notes, relations), [notes, relations]);
+  const graph = useMemo(
+    () => buildGraph(notes, relations, THIS_YEAR),
+    [notes, relations],
+  );
   const go = useCallback((id: string | null) => {
     if (id !== null) {
       window.location.hash = viewHash(false, id);

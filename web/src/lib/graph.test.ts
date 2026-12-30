@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { makeNote, makeRelation } from "../../test/notes";
 import { buildGraph, hoodLayout, moveSelection, neighborhood } from "./graph";
 
+const THIS_YEAR = 2026;
 const notes = [
   makeNote("A", { name: "Test Person A" }),
   makeNote("B", { name: "Test Person B", date_start: "1820" }),
@@ -26,7 +27,7 @@ const relations = [
 ];
 
 describe("neighborhood", () => {
-  const graph = buildGraph(notes, relations);
+  const graph = buildGraph(notes, relations, THIS_YEAR);
 
   it("puts persons left, events and cards right, both by date", () => {
     const hood = neighborhood(graph, "A");
@@ -56,10 +57,19 @@ describe("neighborhood", () => {
     expect(a).toMatchObject({ important: false, importantBack: true });
   });
 
+  it("says when a living person was born", () => {
+    const living = makeNote("L", { date_start: "1956" });
+    const g = buildGraph([living, ...notes], [], THIS_YEAR);
+    expect(neighborhood(g, "L")?.center.dates).toBe("born 1956");
+    expect(neighborhood(g, "D")?.center.dates).toBe("1700");
+    expect(neighborhood(g, "C")?.center.dates).toBe("1815");
+  });
+
   it("ignores self-relations and relations to unknown notes", () => {
     const g = buildGraph(
       [makeNote("A")],
       [makeRelation("A", "A"), makeRelation("A", "gone")],
+      THIS_YEAR,
     );
     expect(neighborhood(g, "A")).toMatchObject({ left: [], right: [] });
   });
@@ -70,13 +80,13 @@ describe("neighborhood", () => {
       type: "cloze",
       text: "<b>Test</b> {{c1::answer::hint}} and {{c2::more}}",
     });
-    expect(neighborhood(buildGraph([cloze], []), "K")?.center.label).toBe(
-      "Test answer and more",
-    );
+    expect(
+      neighborhood(buildGraph([cloze], [], THIS_YEAR), "K")?.center.label,
+    ).toBe("Test answer and more");
   });
 
   it("is null for an unknown guid", () => {
-    expect(neighborhood(buildGraph([], []), "missing")).toBeNull();
+    expect(neighborhood(buildGraph([], [], THIS_YEAR), "missing")).toBeNull();
   });
 });
 

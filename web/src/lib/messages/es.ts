@@ -582,6 +582,7 @@ export const es: Messages = {
     hiddenByFilters: "Oculta por los filtros",
     atRelated: "Se muestra en sus notas relacionadas",
     noDate: "No está en la cronología: sin fecha",
+    born: (date) => `nació: ${date}`,
     died: (date) => `murió: ${date}`,
     until: (date) => `hasta ${date}`,
     clear: "Quitar la selección (Esc)",

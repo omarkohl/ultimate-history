@@ -479,6 +479,11 @@ marks the years on the screen, and a click goes there, or to a note near the cli
 is much empty time. A click says only *where*; the zoom buttons and the edges of the window say *how much*. A
 jump that also changed the zoom was tried first, and its result was a surprise each time.
 
+**A missing end means different things** (`lib/spans.ts`). A person born less than 120 years ago is alive: the bar and
+the time filter go on to the end of this year, and the dates say "born 1956". An older person (a fossil such as Lucy)
+and an event have only one date, so they are a point. A period goes on until today
+([ADR 004](../adr/004-periods-are-notes.md)). The age limit avoids a field "alive", which nobody would keep up to date.
+
 **The filters stand between the strip and the ruler.** Directly above each other, a log and a linear ruler looked
 like the same thing. The strip also shows where the notes are. Count bars on the ruler were visual noise, so they
 are gone, and with them the orange color for periods with few notes.

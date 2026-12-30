@@ -1,6 +1,7 @@
 import type { Note, NoteType, Relation } from "./api";
 import { inPeriod, yearOf, type Period, type Span } from "./axis";
 import { findGaps, type GapKind, type Gaps } from "./gaps";
+import { endOf } from "./spans";
 import { categoryOf } from "./tags";
 
 /** The one filter of the app: the list and the timeline both use it. */
@@ -50,11 +51,12 @@ export interface FilterContext {
 export function filterContext(
   notes: Note[],
   relations: Relation[],
+  thisYear: number,
 ): FilterContext {
   const spans = new Map<string, Span[]>();
   for (const n of notes) {
     const start = yearOf(n.date_start);
-    const end = yearOf(n.date_end);
+    const end = endOf(n, thisYear);
     const first = start ?? end;
     if (first !== null) {
       const last = n.type === "period" ? (end ?? Infinity) : end;

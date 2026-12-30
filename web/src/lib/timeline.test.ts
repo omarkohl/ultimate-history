@@ -1,6 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { makeNote, makeRelation } from "../../test/notes";
 import { axisSize, buildLinearAxis, buildLogAxis, inPeriod, px } from "./axis";
+import { languageStore } from "./language";
 import {
   buildTimeline,
   clusterItems,
@@ -17,7 +18,8 @@ import {
 
 const label = () => 100;
 
-const NOW = 2027;
+const THIS_YEAR = 2026;
+const NOW = THIS_YEAR + 1;
 const FIRST = -4_567_000_000;
 const near = buildLinearAxis(1, NOW, 5);
 
@@ -49,6 +51,7 @@ describe("buildTimeline", () => {
         makeNote("question", { type: "qa" }),
       ],
       [],
+      THIS_YEAR,
     );
     expect(t.items.map((i) => i.guid)).toEqual(["early", "late"]);
     expect(t.undated.map((n) => n.guid)).toEqual(["undated"]);
@@ -58,6 +61,7 @@ describe("buildTimeline", () => {
     const t = buildTimeline(
       [makeNote("p", { date_start: "", date_end: "71 BCE" })],
       [],
+      THIS_YEAR,
     );
     expect(t.undated).toEqual([]);
     expect(t.items[0]).toMatchObject({
@@ -74,6 +78,7 @@ describe("buildTimeline", () => {
         makeNote("e", { type: "event", summary: "a battle" }),
       ],
       [],
+      THIS_YEAR,
     );
     const text = Object.fromEntries(t.items.map((i) => [i.guid, i.text]));
     expect(text).toEqual({ p: "a deed", e: "a battle" });
@@ -84,6 +89,7 @@ describe("buildTimeline", () => {
     const t = buildTimeline(
       [makeNote("a", { name: "The <i>Test</i>", known_for: "<b>x</b> & y" })],
       [],
+      THIS_YEAR,
     );
     expect(t.items[0]?.name).toBe("The Test");
     expect(t.items[0]?.text).toBe("x & y");
@@ -104,6 +110,7 @@ describe("buildTimeline", () => {
         makeRelation("a", "d"),
         makeRelation("a", "a"),
       ],
+      THIS_YEAR,
     );
     expect(t.links.get("a")).toEqual([
       { guid: "b", important: true, oneWay: null },
@@ -116,6 +123,61 @@ describe("buildTimeline", () => {
   });
 });
 
+describe("a note with only a start date", () => {
+  const build = () =>
+    buildTimeline(
+      [
+        makeNote("living", { date_start: "31 August 1956" }),
+        makeNote("newborn", { date_start: "June 2026" }),
+        makeNote("lucy", { date_start: "c. 3,200,000 BCE" }),
+        makeNote("too old", { date_start: "1906" }),
+        makeNote("event", { type: "event", date_start: "1956" }),
+      ],
+      [],
+      THIS_YEAR,
+    ).items;
+  const only = (guid: string) => build().filter((i) => i.guid === guid);
+
+  afterEach(() => {
+    languageStore.setState({ ui: "en" });
+  });
+
+  it("goes on to the end of this year only for a living person", () => {
+    const ends = Object.fromEntries(build().map((i) => [i.guid, i.end]));
+    expect(ends).toEqual({
+      living: NOW,
+      newborn: NOW,
+      lucy: null,
+      "too old": null,
+      event: null,
+    });
+  });
+
+  it("is in a later time span only for a living person", () => {
+    const inside = (from: number, to: number) =>
+      build()
+        .filter((i) => inPeriod(i, { from, to }))
+        .map((i) => i.guid);
+    expect(inside(2000, 2001)).toEqual(["living"]);
+    expect(inside(1950, 1956)).toEqual([]);
+  });
+
+  it.each([
+    ["en", "born 31 August 1956"],
+    ["de", "geboren 31. August 1956"],
+    ["es", "nació: 31 de agosto de 1956"],
+    ["pt", "nascimento: 31 de agosto de 1956"],
+  ] as const)("says in %s that a living person was born", (ui, dates) => {
+    languageStore.setState({ ui });
+    expect(only("living")[0]?.dates).toBe(dates);
+  });
+
+  it("shows the bare date of a fossil and an event", () => {
+    expect(only("lucy")[0]?.dates).toBe("c. 3,200,000 BCE");
+    expect(only("event")[0]?.dates).toBe("1956");
+  });
+});
+
 describe("cards on the timeline", () => {
   const t = buildTimeline(
     [
@@ -125,6 +187,7 @@ describe("cards on the timeline", () => {
       makeNote("alone", { type: "cloze", name: "", text: "x", date_start: "" }),
     ],
     [makeRelation("q", "e", { important: true }), makeRelation("e", "other")],
+    THIS_YEAR,
   );
   const item = (guid: string) => t.items.find((i) => i.guid === guid);
 
@@ -151,6 +214,7 @@ describe("packRows", () => {
       }),
     ),
     [],
+    THIS_YEAR,
   );
 
   it("never lets two items of a row overlap, up to the next layout scale", () => {
@@ -180,6 +244,7 @@ describe("density", () => {
     buildTimeline(
       dates.map((date_start, i) => makeNote(String(i), { date_start })),
       [],
+      THIS_YEAR,
     ).items;
 
   it("counts the notes that start in each part of the axis", () => {
@@ -203,6 +268,7 @@ describe("fitting", () => {
       makeNote("b", { date_start: "1900", date_end: "1950" }),
     ],
     [],
+    THIS_YEAR,
   );
 
   it("shows all time in the given width", () => {
@@ -229,6 +295,7 @@ describe("a selected period", () => {
       makeNote("c", { date_start: "1700", date_end: "1750" }),
     ],
     [],
+    THIS_YEAR,
   );
 
   it("has every note that was there for a part of it", () => {
@@ -254,6 +321,7 @@ describe("neighborItem", () => {
       makeNote("c", { date_start: "1852", date_end: "1870" }),
     ],
     [],
+    THIS_YEAR,
   );
   const rows = new Map([
     ["a", 0],
@@ -287,6 +355,7 @@ describe("the timeline on a logarithmic axis", () => {
       makeNote("c", { date_start: "1703", date_end: "1770" }),
     ],
     [],
+    THIS_YEAR,
   );
   const names = (scale: number, kept: string | null = null) => {
     const { dots, bars } = clusterItems(t.items, axis, scale, kept);
@@ -312,6 +381,7 @@ describe("the timeline on a logarithmic axis", () => {
     const linear = buildTimeline(
       ["1701", "1702", "1703"].map((y) => makeNote(y, { date_start: y })),
       [],
+      THIS_YEAR,
     );
     const dots = (scale: number) =>
       clusterItems(linear.items, near, scale, null).dots;

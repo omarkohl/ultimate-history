@@ -578,6 +578,7 @@ export const en = {
     hiddenByFilters: "Hidden by the filters",
     atRelated: "Shown at its related notes",
     noDate: "Not on the timeline: no date",
+    born: (date: string) => `born ${date}`,
     died: (date: string) => `died ${date}`,
     until: (date: string) => `until ${date}`,
     clear: "Clear the selection (Esc)",
