@@ -4,8 +4,10 @@
   "known_for": "Communist leader who founded the People's Republic of China and whose policies cost tens of millions of lives",
   "date_start": "26 December 1893",
   "date_end": "9 September 1976",
+  "picture": "uh_mao-zedong.jpg",
+  "picture_alt": "Portrait of Mao Zedong in 1950",
   "notes": "毛澤東 (Pinyin: Máo Zédōng; Wade–Giles: Mao Tse-tung). One of the founders of the Communist Party in 1921, he built the revolution on the peasants rather than the city workers. The dead of his Great Leap Forward of 1958 and of the famine that followed are put at 18 million (Shujie Yao), 36 million (Yang Jisheng) or at least 45 million (Frank Dikötter). In 1966 he started the Cultural Revolution, which ended only after his death; Andrew Walder estimates 1.1 to 1.6 million dead by 1971.",
-  "source_license": "Claude",
+  "source_license": "Claude<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Mao_Zedong_1950_Portrait_(3x4_cropped)(2).jpg\">Wikimedia Commons</a> (Public domain)",
   "tags": [
     "UH::Period::20th_Century",
     "UH::Region::Asia::East",

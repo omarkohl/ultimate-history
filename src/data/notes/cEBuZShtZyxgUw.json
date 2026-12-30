@@ -4,8 +4,10 @@
   "summary": "Retreat of the Communist Red Army from Jiangxi to Shaanxi, during which Mao Zedong began his rise to the leadership of the party",
   "date_start": "October 1934",
   "date_end": "19 October 1935",
+  "picture": "uh_long-march.png",
+  "picture_alt": "Map of the routes of the Red Armies on the Long March from southern China to Shaanxi",
   "notes": "長征 (Pinyin: Chángzhēng; Wade–Giles: Ch'ang-cheng). Only about one in ten of the soldiers from Jiangxi arrived; other Red Armies followed in October 1936. Mao spoke of 25,000 li (12,500 km); Ed Jocelyn and Andrew McEwen, who walked the route in 384 days, estimated about 6,000 km. Before the march the Communists had promised the minorities the right to leave China; to win those they met on the way, they called it a state of several peoples, not of one.",
-  "source_license": "Claude",
+  "source_license": "Claude<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Map_of_the_Long_March_1934-1935-en.svg\">Wikimedia Commons</a> by Guimard and Rowanwindwhistler (<a href=\"https://creativecommons.org/licenses/by-sa/3.0\">CC BY-SA 3.0</a>)",
   "tags": [
     "UH::Period::20th_Century",
     "UH::Region::Asia::East",

@@ -4,8 +4,10 @@
   "known_for": "General who arranged the abdication of the last Qing emperor, became president and then made himself emperor",
   "date_start": "16 September 1859",
   "date_end": "6 June 1916",
+  "picture": "uh_yuan-shikai.jpg",
+  "picture_alt": "Photograph of Yuan Shikai as president of China in 1915",
   "notes": "袁世凱 (Pinyin: Yuán Shìkǎi; Wade–Giles: Yüan Shih-k'ai). He built the Beiyang Army, the best-trained army of the late Qing. As president he outlawed the Kuomintang and dissolved parliament. In 1915 he accepted part of Japan's Twenty-One Demands. His empire lasted only 83 days, and after his death China fell apart among warlords.",
-  "source_license": "Claude",
+  "source_license": "Claude<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:YuanShikaiPresidente1915.jpg\">Wikimedia Commons</a> (Public domain)",
   "tags": [
     "UH::Period::19th_Century",
     "UH::Period::20th_Century",
