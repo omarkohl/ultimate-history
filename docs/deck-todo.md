@@ -23,9 +23,8 @@ nationalism in both, five persons of Taiwan and its relations with the US and Ch
   Morris Chang until it has TSMC. Before that they have almost nothing to link to
 - **Smaller ideas:** the First United Front, the Indigenous leaders executed in the White Terror
 
-Pictures are missing for the Xi'an Incident, the Taiwan Relations Act, the founding of the Democratic Progressive Party,
-the 1992 Consensus, Taiwan under Japanese rule, the Musha Incident, the Nanjing decade, the democratization of Taiwan,
-its first direct presidential election and the Third Taiwan Strait Crisis.
+Pictures are missing for the Xi'an Incident, the Taiwan Relations Act, the founding of the Democratic Progressive Party
+and the 1992 Consensus.
 
 ## Whole deck
 
