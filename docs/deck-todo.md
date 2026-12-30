@@ -21,9 +21,8 @@ from 1979 to 1992 (58 notes). Left, about 25 notes:
   Morris Chang until it has TSMC. Before that they have almost nothing to link to
 - **Smaller ideas:** the First United Front, the Indigenous leaders executed in the White Terror
 
-Pictures are missing for the Xi'an Incident, the Taiwan Relations Act, the founding of the Democratic Progressive Party,
-the US recognition of the People's Republic, the 1992 Consensus, Peng Ming-min, Lin Hsien-tang, Chiang Wei-shui,
-Chen Shui-bian and Tsai Ing-wen.
+Pictures are missing for the Xi'an Incident, the Taiwan Relations Act, the founding of the Democratic Progressive Party
+and the 1992 Consensus.
 
 ## Whole deck
 
