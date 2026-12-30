@@ -1,0 +1,42 @@
+{
+  "type": "person",
+  "name": "Yuan Shikai",
+  "known_for": "General who arranged the abdication of the last Qing emperor, became president and then made himself emperor",
+  "date_start": "16 September 1859",
+  "date_end": "6 June 1916",
+  "notes": "袁世凱 (Pinyin: Yuán Shìkǎi; Wade–Giles: Yüan Shih-k'ai). He built the Beiyang Army, the best-trained army of the late Qing. As president he outlawed the Kuomintang and dissolved parliament. In 1915 he accepted part of Japan's Twenty-One Demands. His empire lasted only 83 days, and after his death China fell apart among warlords.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "war during which Japan took the German colony at Qingdao and presented him with its Twenty-One Demands",
+      "important": true
+    },
+    {
+      "target": "SlpvO1VlcGQ3JQ",
+      "description": "period in whose memory the day on which he gave in to Japan became a day of national shame",
+      "important": true
+    },
+    {
+      "target": "TlhaNihDQV4hRQ",
+      "description": "revolutionary leader who gave up the provisional presidency to him and later led a revolt against him",
+      "important": true
+    },
+    {
+      "target": "Z21daUE9OCkzag",
+      "description": "revolution against which the court recalled him; he negotiated the emperor's abdication in return for the presidency",
+      "important": true
+    },
+    {
+      "target": "aFR3eXZULSxUaQ",
+      "description": "campaign ten years after his death against the warlords who had divided China since then",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "type": "event",
+  "name": "First Taiwan Strait Crisis",
+  "summary": "Communist shelling of Nationalist-held islands off the mainland, which led to US threats of nuclear weapons",
+  "date_start": "3 September 1954",
+  "date_end": "1 May 1955",
+  "notes": "第一次臺灣海峽危機 (Pinyin: Dì-yī Cì Táiwān Hǎixiá Wéijī). Shortly before the shelling, the Nationalists had moved tens of thousands of troops to Kinmen and Matsu. In January 1955 the People's Liberation Army took the Yijiangshan Islands; in February the Nationalists left the Dachen Islands with the help of the US Navy. Congress passed the Formosa Resolution, which allowed Eisenhower to use US forces to defend Taiwan. In April 1955 Zhou Enlai offered talks with the United States in Bandung; some scholars say that the nuclear threats had made Beijing back down.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QSl7RDA4fmNTOg",
+      "description": "alliance that the United States signed with Taipei during the crisis",
+      "important": true
+    },
+    {
+      "target": "SmN2USVbLDF5Ng",
+      "description": "president who threatened to use nuclear weapons against targets on the mainland",
+      "important": true
+    },
+    {
+      "target": "Sy5XKX5ufnxQPQ",
+      "description": "second crisis over the same islands, four years later",
+      "important": true
+    },
+    {
+      "target": "Y3oqM1o-PW5obA",
+      "description": "failed Communist landing on Kinmen five years earlier",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "leader whose forces held Kinmen and Matsu but gave up the Dachen Islands",
+      "important": true
+    },
+    {
+      "target": "cHY6YCUvMy8vQQ",
+      "description": "premier who offered the United States talks at the Bandung Conference as the crisis eased",
+      "important": true
+    },
+    {
+      "target": "enBCVkF2flctVw",
+      "description": "Communist leader who decided during the crisis to build a Chinese atomic bomb",
+      "important": true
+    }
+  ]
+}

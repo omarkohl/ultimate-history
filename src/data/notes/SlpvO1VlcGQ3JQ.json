@@ -1,0 +1,50 @@
+{
+  "type": "period",
+  "name": "Century of humiliation",
+  "summary": "Time when foreign powers defeated, occupied and dominated China, as Chinese nationalism remembers it",
+  "date_start": "1839",
+  "date_end": "1949",
+  "notes": "百年國恥 (Pinyin: Bǎinián Guóchǐ), \"hundred years of national shame\". The term is a political one, and the dates are a convention: from the First Opium War to the People's Republic. Some begin it in 1842, at the end of that war. From 1915 schools kept 9 May as National Humiliation Day, and in 1927 the Kuomintang made such a day an official holiday. After the army had crushed the Tiananmen protests of 1989, the Communist Party made the idea a core of its campaign for patriotic education.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QjdXQF4-RypsMw",
+      "description": "longest and deadliest of the foreign attacks; some see the end of the period in its end in 1945",
+      "important": true
+    },
+    {
+      "target": "Zl5oPSVCcEFlZg",
+      "description": "state that tried in vain to keep Taiwan from Japan after a lost war"
+    },
+    {
+      "target": "aXAuYF48M25zQA",
+      "description": "protest against one more loss: Germany's old rights in Shandong went to Japan, not back to China",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "leader under whom the United States and Britain gave up their unequal treaties with China in 1943",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "cTJ7dlEkZWNsYA",
+      "description": "president who accepted demands from Japan on 9 May 1915, the day that schools then kept as National Humiliation Day",
+      "important": true
+    },
+    {
+      "target": "cXhrSXRVSFJbWA",
+      "description": "founding of the state that says it ended the time of foreign domination",
+      "important": true
+    },
+    {
+      "target": "cn4hNzRhRCxUeQ",
+      "description": "attack with which Japan took the whole northeast of China in a few months",
+      "important": true
+    }
+  ]
+}

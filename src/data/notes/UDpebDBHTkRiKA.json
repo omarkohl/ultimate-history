@@ -1,0 +1,20 @@
+{
+  "type": "qa",
+  "question": "How did the answers change between 1992 and 2023 when people in Taiwan were asked if they are Taiwanese, Chinese or both?",
+  "answer": "Only Taiwanese: from 18 to 62 percent. Only Chinese: from 26 to 2 percent. Both: from 46 to 32 percent.",
+  "notes": "Survey of the Election Study Center of National Chengchi University in Taipei; the rest gave no answer. Since about 2008 \"only Taiwanese\" has been ahead of \"both\". This is not a vote for formal independence: in the same survey more than 80 percent wanted to keep the status quo for now, 3.8 percent independence and 1.2 percent unification as soon as possible. Part of the change may lie in the word: 中國人 (Pinyin: Zhōngguórén), \"Chinese\", points more and more to the People's Republic.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Period::21st_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "important": true
+    }
+  ]
+}

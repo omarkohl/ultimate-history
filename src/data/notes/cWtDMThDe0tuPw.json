@@ -1,0 +1,23 @@
+{
+  "type": "event",
+  "name": "Qing Conquest of Xinjiang",
+  "summary": "War in which the Qing destroyed the Dzungars, a Mongol people, and won the land they named \"new territory\"",
+  "date_start": "1755",
+  "date_end": "1759",
+  "notes": "新疆 (Pinyin: Xīnjiāng; Wade–Giles: Hsin-chiang), \"new territory\". After a revolt the Qianlong Emperor ordered his generals to show no mercy and to spare only the old and weak. War and smallpox emptied the north, and Han, Hui, Uyghurs and others were settled there. Michael Clarke puts the dead at 70 to 80 percent of about 600,000 Dzungars; Sergey Skobelev puts all losses, including epidemics and Kazakh raids, at 650,000 or more out of at least a million. Jürgen Osterhammel and Mark Levene call it a genocide. The oases of the south fell in 1759.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Asia::Central",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Z21daUE9OCkzag",
+      "description": "revolution after which the Republic of China claimed all lands of the Qing, including Xinjiang",
+      "important": true
+    }
+  ]
+}

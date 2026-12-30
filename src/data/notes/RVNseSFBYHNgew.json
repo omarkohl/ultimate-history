@@ -1,0 +1,26 @@
+{
+  "type": "event",
+  "name": "Kaohsiung Incident",
+  "summary": "Clash at a banned human-rights rally in southern Taiwan, after which the government arrested nearly all opposition leaders",
+  "date_start": "10 December 1979",
+  "notes": "美麗島事件 (Pinyin: Měilìdǎo Shìjiàn; Taiwanese Hokkien: Bí-lē-tó Sū-kiāⁿ), \"Formosa Incident\", after the opposition magazine Formosa (Meilidao) that called the rally on Human Rights Day. A military court sentenced the eight main leaders to 12 years to life in prison. Many defendants and defense lawyers later led the Democratic Progressive Party, which grew out of this opposition in 1986, among them President Chen Shui-bian (a lawyer) and his vice president Annette Lu (a defendant).",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "description": "martial law, under which civilians like the defendants were tried by military courts",
+      "important": true
+    },
+    {
+      "target": "d1FKc3AtZj96fQ",
+      "description": "president who used the clash for a broad crackdown on the opposition",
+      "important": true
+    }
+  ]
+}

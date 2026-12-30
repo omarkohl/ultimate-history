@@ -1,0 +1,55 @@
+{
+  "type": "event",
+  "name": "Korean War",
+  "summary": "War that began when North Korea invaded the South; China and the Soviet Union backed the North, a US-led UN force the South",
+  "date_start": "25 June 1950",
+  "date_end": "27 July 1953",
+  "notes": "韓戰 (Pinyin: Hán Zhàn), the name in Taiwan; in the People's Republic it is the War to Resist America and Aid Korea, 抗美援朝戰爭 (Pinyin: Kàngměi Yuáncháo Zhànzhēng). In January 1950 Truman had refused military aid to the Nationalists on Taiwan; two days after the invasion he sent the Seventh Fleet into the Taiwan Strait, which kept Mao from the invasion of Taiwan he was preparing. In October 1950 China sent regular army units into the war under the name \"People's Volunteers\". The Peace Research Institute Oslo puts the dead at about 3 million, most of them civilians. Chinese military dead: 183,000 to 198,000 by official Chinese counts, about 400,000 by a US estimate, 900,000 according to Bruce Cumings.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QSl7RDA4fmNTOg",
+      "description": "later alliance by which the United States went on protecting Taiwan"
+    },
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war after which Korea was split into a Soviet and an American zone",
+      "one_way": true
+    },
+    {
+      "target": "REo4OS5ZM0Z1Wg",
+      "description": "president who sent US troops to Korea and the Seventh Fleet into the Taiwan Strait",
+      "important": true
+    },
+    {
+      "target": "SiZ-MV9kQjYpKw",
+      "description": "later resolution on China's seat; over this seat the Soviet Union boycotted the Security Council in 1950 and so did not veto the UN force",
+      "important": true
+    },
+    {
+      "target": "SmN2USVbLDF5Ng",
+      "description": "US president who went to Korea after his election to find a way to end the war; the armistice followed in 1953",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "leader of the Soviet Union who approved North Korea's plan to invade the South",
+      "important": true
+    },
+    {
+      "target": "ZzkhQ19qYmxtVg",
+      "description": "rivalry in which the United States fought here and the Soviet Union backed the other side",
+      "important": true
+    },
+    {
+      "target": "enBCVkF2flctVw",
+      "description": "Chinese leader who sent troops in October 1950, when North Korea's army was in full retreat",
+      "important": true
+    }
+  ]
+}

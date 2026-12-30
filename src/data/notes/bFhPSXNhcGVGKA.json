@@ -1,0 +1,39 @@
+{
+  "type": "event",
+  "name": "Shanghai massacre",
+  "summary": "Attack by Chiang Kai-shek's troops and gangsters on the Communists in Shanghai, which broke the alliance of the two parties",
+  "date_start": "12 April 1927",
+  "notes": "四一二事件 (Pinyin: Sìyī'èr Shìjiàn; Wade–Giles: Ssu-i-erh Shih-chien). Kuomintang histories call it a purge, Communist ones a counter-revolutionary coup. The gangsters came from the Green Gang of Du Yuesheng. How many died in Shanghai was never established: the foreign-run police counted nearly 400 on the first day, later accounts speak of 5,000 or more. For the whole purge that Chiang ordered, S. C. M. Paine gives 3,000 to 4,000 Communists executed and 25,000 arrested; the persecution went on for years.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "civil war that followed, in which the two former allies fought each other for two decades",
+      "important": true
+    },
+    {
+      "target": "aFR3eXZULSxUaQ",
+      "description": "campaign that had brought Chiang's army to Shanghai",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "commander who ordered the attack and set up his own government in Nanjing six days later",
+      "important": true
+    },
+    {
+      "target": "cHY6YCUvMy8vQQ",
+      "description": "Communist organizer in Shanghai who was arrested but released, and escaped",
+      "important": true
+    },
+    {
+      "target": "d1FKc3AtZj96fQ",
+      "description": "son of Chiang Kai-shek, who denounced the purge in public from Moscow"
+    }
+  ]
+}

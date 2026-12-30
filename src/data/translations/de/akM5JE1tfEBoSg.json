@@ -3,12 +3,30 @@
   "name": "Chiang Kai-shek",
   "known_for": "Führer Nationalchinas im Krieg gegen Japan, der den Bürgerkrieg gegen die Kommunisten verlor und sich nach Taiwan zurückzog",
   "picture_alt": "Schwarz-Weiß-Fotografie des lächelnden, kahlen Chiang mit Schnurrbart in einer Jacke mit Stehkragen",
-  "notes": "Beim Zwischenfall von Xi’an im Dezember 1936 entführten ihn seine eigenen Generäle, damit er mit den Kommunisten eine gemeinsame Front gegen Japan bildete. Er regierte Taiwan bis zu seinem Tod. Auf Mandarin lautet sein Name Jiang Jieshi.",
+  "notes": "蔣介石 (Pinyin: Jiǎng Jièshí; Wade–Giles: Chiang Chieh-shih; Taiwanisch: Chiúⁿ Kài-se̍k). „Chiang Kai-shek“ ist die kantonesische Form. Er nannte sich auch 蔣中正 (Pinyin: Jiǎng Zhōngzhèng), was in Taiwan üblich ist. Auf Taiwan regierte er bis zu seinem Tod unter Kriegsrecht, beanspruchte, die Regierung ganz Chinas zu führen, und plante die Rückeroberung des Festlands.",
   "relations": {
+    "QSl7RDA4fmNTOg": "Bündnis, in dem die USA versprachen, Taiwan zu verteidigen",
     "QjdXQF4-RypsMw": "Krieg, in dem er China führte, aber viel von der Stärke verlor, die er später gegen die Kommunisten brauchte",
     "QklhUS8uay48MA": "Krieg, in dem China unter seiner Führung einer der wichtigsten Alliierten war",
+    "SiZ-MV9kQjYpKw": "UN-Abstimmung, die seine Vertreter ausschloss und den Sitz Chinas der Volksrepublik gab",
+    "Sy5XKX5ufnxQPQ": "Krise, in der seine Truppen auf Kinmen dem kommunistischen Beschuss standhielten",
+    "T1JUZ2lgKU5yMA": "Aufstand in Taiwan, den von ihm geschickte Truppen niederschlugen",
+    "TUtiZjs9NHNeZQ": "Notstandsherrschaft in Taiwan, die über seinen Tod hinaus andauerte",
+    "TkJsOFZaS35KKQ": "Krise, in der ihn zwei seiner Generäle in Xi’an festhielten",
     "TlhaNihDQV4hRQ": "Gründer der Partei, dessen Nachfolger er wurde",
+    "Tyo-fmVCfkA6UQ": "Besuch des US-Präsidenten in Peking, den er als Verrat seines Verbündeten empfand",
+    "UHt1T1BzPldFQw": "Krieg gegen die Kommunisten, der nach der Kapitulation Japans wieder aufflammte und den er bis 1949 verlor",
+    "UV0lUkpNRzgmPQ": "Erklärung, die aus seinem Treffen mit Roosevelt und Churchill hervorging, mit dem Versprechen der Rückgabe Taiwans an China",
     "Z21daUE9OCkzag": "Revolution, für die er von seiner militärischen Ausbildung in Japan zurückkehrte",
-    "cn4hNzRhRCxUeQ": "Invasion, der er sich nicht mit Gewalt widersetzte, weil er zuerst die Kommunisten besiegen wollte"
+    "aChhaHR0fV0mTw": "Gouverneur Taiwans, den er später hinrichten ließ, weil er zu den Kommunisten überlaufen wollte",
+    "aFR3eXZULSxUaQ": "Feldzug gegen die Kriegsherren, den er als Oberbefehlshaber führte",
+    "aylkXzxFcWAyaw": "Krise, in der seine Truppen Kinmen und Matsu hielten, die Dachen-Inseln aber räumten",
+    "bFhPSXNhcGVGKA": "Angriff auf die Kommunisten, den er befahl, um das Bündnis mit ihnen zu brechen",
+    "cEBuZShtZyxgUw": "Rückzug der Kommunisten, die seine Armeen nicht vernichten konnten",
+    "cHY6YCUvMy8vQQ": "Kommunist, der die politische Abteilung seiner Whampoa-Akademie geleitet hatte und während seiner Gefangenschaft in Xi’an mit ihm verhandelte",
+    "cXhrSXRVSFJbWA": "Ausrufung des kommunistischen Staates, zwei Monate bevor seine Regierung nach Taiwan ging",
+    "cn4hNzRhRCxUeQ": "Invasion, der er sich nicht mit Gewalt widersetzte, weil er zuerst die Kommunisten besiegen wollte",
+    "d1FKc3AtZj96fQ": "Sohn, der auf Taiwan seine Sicherheitsdienste leitete und drei Jahre nach seinem Tod Präsident wurde",
+    "enBCVkF2flctVw": "kommunistischer Rivale, mit dem er nach dem Zwischenfall von Xi’an einen Waffenstillstand gegen Japan schließen musste und der ihm später das Festland abnahm"
   }
 }

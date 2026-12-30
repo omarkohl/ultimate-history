@@ -1,0 +1,35 @@
+{
+  "type": "person",
+  "name": "Chen Yi",
+  "known_for": "First Nationalist governor of Taiwan after Japanese rule, whose misrule led to the February 28 Incident",
+  "date_start": "3 May 1883",
+  "date_end": "18 June 1950",
+  "notes": "陳儀 (Pinyin: Chén Yí). Not the Communist marshal Chen Yi (陳毅). On 25 October 1945 he took over Taiwan from Japan, which had ruled it for fifty years. He had studied at military schools in Japan, but would not speak Japanese with the Taiwanese, many of whom knew no Mandarin. In March 1947 he pretended to negotiate with them while he secretly called in troops from the mainland. In 1949, as governor of Zhejiang, he urged a Nationalist general to go over to the Communists; the general reported him, and Chiang had him executed.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war at whose end he accepted the surrender of the Japanese in Taiwan",
+      "one_way": true
+    },
+    {
+      "target": "T1JUZ2lgKU5yMA",
+      "description": "uprising against his administration, after which he called in troops from the mainland",
+      "important": true
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "war near whose end he tried to go over to the Communists"
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "leader who made him governor of Taiwan and later had him executed",
+      "important": true
+    }
+  ]
+}

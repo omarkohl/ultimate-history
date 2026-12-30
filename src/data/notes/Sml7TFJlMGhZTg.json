@@ -1,0 +1,45 @@
+{
+  "type": "event",
+  "name": "Treaty of San Francisco",
+  "summary": "Peace treaty of Japan with most of the Allies, in which Japan gave up Taiwan without naming a new owner",
+  "date_start": "8 September 1951",
+  "notes": "舊金山和約 (Pinyin: Jiùjīnshān Héyuē). Neither Chinese government was invited, because the United States recognized the Republic of China and Britain the People's Republic. The Soviet Union, Poland and Czechoslovakia did not sign. It came into force on 28 April 1952, the day Japan signed a separate peace with the Republic of China, the Treaty of Taipei. The People's Republic calls the treaty illegal. The United States held that it left Taiwan's status unsettled, and supporters of Taiwan independence say so today.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Region::Global",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war that the treaty formally ended for Japan and most of the Allies",
+      "important": true
+    },
+    {
+      "target": "RSpdb0FVbi9aXQ",
+      "description": "later case about the sea around the Spratly Islands, which the treaty had left without a named owner",
+      "important": true
+    },
+    {
+      "target": "UV0lUkpNRzgmPQ",
+      "description": "Allied declaration of 1943 that had promised Taiwan to China",
+      "important": true
+    },
+    {
+      "target": "Zl5oPSVCcEFlZg",
+      "description": "short-lived state that had tried to stop Japan from taking Taiwan in the first place"
+    },
+    {
+      "target": "ZzkhQ19qYmxtVg",
+      "description": "rivalry during which the Soviet Union refused to sign the treaty",
+      "one_way": true
+    },
+    {
+      "target": "cXhrSXRVSFJbWA",
+      "description": "founding of the state whose government, like that in Taipei, was not invited",
+      "one_way": true
+    }
+  ]
+}

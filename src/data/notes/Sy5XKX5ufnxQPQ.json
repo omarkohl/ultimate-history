@@ -1,0 +1,51 @@
+{
+  "type": "event",
+  "name": "Second Taiwan Strait Crisis",
+  "summary": "Communist shelling of the Nationalist-held islands Kinmen and Matsu, which tested how far the US would defend Taiwan",
+  "date_start": "23 August 1958",
+  "date_end": "2 December 1958",
+  "notes": "八二三砲戰 (Pinyin: Bā'èrsān Pàozhàn; Taiwanese Hokkien: Pat-jī-sam Phàu-chiàn), \"the 23 August artillery battle\". US warships escorted the supply convoys to Kinmen, and Nationalist pilots shot down Communist MiGs with American Sidewinder missiles, the first kills by air-to-air missiles in combat. From October 1958 the Communists fired on Kinmen only on odd-numbered days, and both sides fired mostly propaganda leaflets, until 1 January 1979.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QSl7RDA4fmNTOg",
+      "description": "treaty under which the US helped Taipei, although it did not name Kinmen and Matsu",
+      "important": true
+    },
+    {
+      "target": "SmN2USVbLDF5Ng",
+      "description": "US president who reinforced the Seventh Fleet and had American warships escort the supply convoys",
+      "important": true
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "civil war that never formally ended, of which the crisis was a continuation",
+      "important": true
+    },
+    {
+      "target": "ZzkhQ19qYmxtVg",
+      "description": "period in which US military leaders were ready to defend the islands even with nuclear weapons",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "leader whose garrisons on Kinmen and Matsu held out with American help",
+      "important": true
+    },
+    {
+      "target": "aylkXzxFcWAyaw",
+      "description": "first crisis over the same islands, four years earlier",
+      "important": true
+    },
+    {
+      "target": "enBCVkF2flctVw",
+      "description": "leader who ordered the bombardment and, when the islands held out, reduced it to shelling on odd days",
+      "important": true
+    }
+  ]
+}

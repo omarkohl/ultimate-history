@@ -1,0 +1,31 @@
+{
+  "type": "event",
+  "name": "Battle of Guningtou",
+  "summary": "Failed Communist landing on Kinmen, an island just off the mainland coast, which delayed an invasion of Taiwan until the Korean War prevented it",
+  "date_start": "25 October 1949",
+  "date_end": "27 October 1949",
+  "notes": "古寧頭戰役 (Pinyin: Gǔníngtóu Zhànyì), also spelled Kuningtou; in mainland China it is called the Battle of Kinmen, 金門戰役 (Pinyin: Jīnmén Zhànyì). About 9,000 Communist soldiers crossed in hundreds of wooden fishing boats. The falling tide stranded the boats, and the Nationalists had just reinforced the island, also with tanks. Nearly all who landed were killed or captured; the Nationalists reported 1,267 dead of their own. Kinmen has stayed under the Republic of China ever since.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "civil war in which it was the last big defeat of the Communists",
+      "important": true
+    },
+    {
+      "target": "aylkXzxFcWAyaw",
+      "description": "later crisis in which the Communists shelled Kinmen",
+      "important": true
+    },
+    {
+      "target": "enBCVkF2flctVw",
+      "description": "Communist leader whose plans to invade Taiwan the defeat delayed",
+      "important": true
+    }
+  ]
+}

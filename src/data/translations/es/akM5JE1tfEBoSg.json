@@ -3,12 +3,30 @@
   "name": "Chiang Kai-shek",
   "known_for": "líder de la China nacionalista en la guerra contra Japón, que perdió la guerra civil ante los comunistas y se retiró a Taiwán",
   "picture_alt": "Fotografía en blanco y negro de Chiang sonriente, calvo y con bigote, con guerrera de cuello alto",
-  "notes": "En el incidente de Xi'an, en diciembre de 1936, sus propios generales lo secuestraron para obligarlo a formar un frente común con los comunistas contra Japón. Gobernó Taiwán hasta su muerte. En mandarín su nombre es Jiang Jieshi.",
+  "notes": "蔣介石 (Pinyin: Jiǎng Jièshí; Wade–Giles: Chiang Chieh-shih; Taiwanés: Chiúⁿ Kài-se̍k). «Chiang Kai-shek» es la forma cantonesa. También usó el nombre 蔣中正 (Pinyin: Jiǎng Zhōngzhèng), habitual en Taiwán. En Taiwán gobernó bajo la ley marcial hasta su muerte, afirmaba dirigir el gobierno de toda China y planeaba reconquistar el continente.",
   "relations": {
+    "QSl7RDA4fmNTOg": "alianza en la que Estados Unidos prometió defender Taiwán",
     "QjdXQF4-RypsMw": "guerra en la que dirigió China, pero perdió gran parte de la fuerza que después necesitó contra los comunistas",
     "QklhUS8uay48MA": "guerra en la que China fue uno de los principales Aliados bajo su liderazgo",
+    "SiZ-MV9kQjYpKw": "votación de la ONU que expulsó a sus representantes y dio el puesto de China a la República Popular",
+    "Sy5XKX5ufnxQPQ": "crisis en la que sus tropas en Kinmen resistieron el bombardeo comunista",
+    "T1JUZ2lgKU5yMA": "levantamiento en Taiwán que aplastaron tropas enviadas por él",
+    "TUtiZjs9NHNeZQ": "régimen de excepción en Taiwán que duró más allá de su muerte",
+    "TkJsOFZaS35KKQ": "crisis en la que dos de sus generales lo retuvieron en Xi'an",
     "TlhaNihDQV4hRQ": "fundador del partido, de quien fue sucesor",
+    "Tyo-fmVCfkA6UQ": "visita del presidente de EE. UU. a Pekín, que vio como una traición de su aliado",
+    "UHt1T1BzPldFQw": "guerra contra los comunistas, que se reanudó tras la rendición de Japón y que en 1949 ya había perdido",
+    "UV0lUkpNRzgmPQ": "declaración que salió de su reunión con Roosevelt y Churchill, con la promesa de devolver Taiwán a China",
     "Z21daUE9OCkzag": "revolución por la que volvió de su formación militar en Japón",
-    "cn4hNzRhRCxUeQ": "invasión a la que no se resistió por la fuerza, porque quería derrotar primero a los comunistas"
+    "aChhaHR0fV0mTw": "gobernador de Taiwán al que más tarde hizo ejecutar por intentar pasarse a los comunistas",
+    "aFR3eXZULSxUaQ": "campaña contra los señores de la guerra que dirigió como comandante en jefe",
+    "aylkXzxFcWAyaw": "crisis en la que sus fuerzas conservaron Kinmen y Matsu, pero dejaron las islas Dachen",
+    "bFhPSXNhcGVGKA": "ataque contra los comunistas que ordenó para romper su alianza con ellos",
+    "cEBuZShtZyxgUw": "retirada de los comunistas, a los que sus ejércitos no lograron destruir",
+    "cHY6YCUvMy8vQQ": "comunista que había dirigido el departamento político de su academia de Whampoa y negoció con él durante su cautiverio en Xi'an",
+    "cXhrSXRVSFJbWA": "proclamación del Estado comunista, dos meses antes de que su gobierno se trasladara a Taiwán",
+    "cn4hNzRhRCxUeQ": "invasión a la que no se resistió por la fuerza, porque quería derrotar primero a los comunistas",
+    "d1FKc3AtZj96fQ": "hijo que dirigió sus servicios de seguridad en Taiwán y fue presidente tres años después de su muerte",
+    "enBCVkF2flctVw": "rival comunista con el que tuvo que pactar una tregua contra Japón tras el incidente de Xi'an y que más tarde le arrebató el continente"
   }
 }

@@ -1,0 +1,40 @@
+{
+  "type": "event",
+  "name": "Martial Law in Taiwan",
+  "summary": "Kuomintang emergency rule with military courts and a ban on new parties, the time of the White Terror",
+  "date_start": "20 May 1949",
+  "date_end": "15 July 1987",
+  "notes": "戒嚴時期 (Pinyin: Jièyán Shíqí; Taiwanese Hokkien: Kài-giâm Sî-kî). The persecution of this time is called the White Terror, 白色恐怖 (Pinyin: Báisè Kǒngbù; Taiwanese Hokkien: Pe̍h-sek Khióng-pò͘). The Taiwan Garrison Command arrested people as communist spies or separatists, often on baseless denunciations; many victims were mainlanders. Steven Phillips estimates 100,000 to 200,000 arrests. Military courts had many people executed; Taiwan's Transitional Justice Commission counted 1,153 death sentences. Some date the end of the White Terror to 1991 or 1992, when the last laws used against dissidents were repealed or changed.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "RVNseSFBYHNgew",
+      "description": "crackdown on the opposition that became a turning point toward democracy"
+    },
+    {
+      "target": "T1JUZ2lgKU5yMA",
+      "description": "massacre that could not be discussed in public while martial law lasted",
+      "important": true
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "war against the Communists on which its legal basis rested"
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "leader who took part in 970 of the 1,153 death sentences of the military courts; in 259 of these cases a milder verdict had been changed to death",
+      "important": true
+    },
+    {
+      "target": "d1FKc3AtZj96fQ",
+      "description": "president who lifted martial law in 1987 after he had long enforced it as head of security",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "guid": "xE{C;2[F4N",
+  "name": "Expedición del Norte",
+  "summary": "campaña del ejército del Kuomintang desde Cantón contra los señores de la guerra, que reunificó nominalmente China bajo un gobierno en Nankín",
+  "notes": "北伐 (Pinyin: Běifā; Wade–Giles: Pei-fa). Los comunistas participaron como aliados hasta que Chiang se volvió contra ellos en abril de 1927. Eso dividió al Kuomintang entre Chiang, en Nankín, y su ala izquierda, en Wuhan. Tras una derrota, y por exigencia de Wuhan, Chiang dimitió en agosto de 1927 y se fue a Japón, pero retomó el mando en enero de 1928. Cuando el ejército se acercaba a Pekín en junio de 1928, el Ejército de Kwantung japonés mató al señor de la guerra de Manchuria Zhang Zuolin con una bomba bajo su tren. Su hijo Zhang Xueliang reconoció después al gobierno de Nankín.",
+  "relations": {
+    "TlhaNihDQV4hRQ": "fundador del Kuomintang, que había planeado la campaña pero murió antes de que empezara",
+    "ZCZGfDVkcWBrcg": "Estado cuyos asesores, entre ellos Mijaíl Borodín, ayudaron a planear la campaña",
+    "akM5JE1tfEBoSg": "comandante en jefe que dirigió la campaña y salió de ella como líder de China",
+    "bFhPSXNhcGVGKA": "ataque contra los comunistas durante la campaña, que dividió al Kuomintang y rompió su alianza con ellos",
+    "cTJ7dlEkZWNsYA": "presidente tras cuya muerte China quedó dividida entre los señores de la guerra a los que combatió la campaña"
+  }
+}

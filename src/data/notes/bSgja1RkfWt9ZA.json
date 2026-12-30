@@ -1,0 +1,24 @@
+{
+  "type": "qa",
+  "question": "When was Taiwan ruled from mainland China before 1945?",
+  "answer": "Only under the Qing dynasty, from 1683 until it ceded Taiwan to Japan in 1895, and never the whole island: the Indigenous peoples of the mountains stayed outside its control.",
+  "notes": "臺灣清治時期 (Pinyin: Táiwān Qīngzhì Shíqí), \"Taiwan under Qing rule\". When his troops took the island, the Kangxi Emperor called it no bigger than \"a ball of mud\", and officials wanted to bring all settlers back to the mainland and give it up. Admiral Shi Lang persuaded the court to keep it, so that neither rebels nor the Dutch could use it. In 1684 it became part of Fujian, and only in the 1880s a province of its own.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "UV0lUkpNRzgmPQ",
+      "important": true
+    },
+    {
+      "target": "Zl5oPSVCcEFlZg",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "qa",
+  "question": "What is the difference between benshengren and waishengren in Taiwan?",
+  "answer": "Benshengren are the families who lived on Taiwan before 1945, mostly Hoklo and Hakka. Waishengren came from the mainland after 1945, most of them with the Nationalists around 1949; their children count too.",
+  "notes": "本省人 (Pinyin: běnshěngrén), \"people of this province\"; 外省人 (Pinyin: wàishěngrén), \"people from other provinces\". The newcomers were a small part of the population; estimates run from 950,000 to two million (Dominic Yang). Many were poor soldiers and refugees who hoped to go home soon, and until 1987 they could not visit their families on the mainland. But for decades most of the high posts went to people from this group. Hoklo and Hakka are Han groups whose ancestors came from Fujian and Guangdong; Indigenous people are usually counted separately.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "T1JUZ2lgKU5yMA",
+      "important": true
+    },
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "important": true
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "important": true
+    },
+    {
+      "target": "d1FKc3AtZj96fQ",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "type": "event",
+  "name": "February 28 Incident",
+  "summary": "Uprising of Taiwanese against the corrupt Nationalist administration; troops from the mainland crushed it and killed thousands",
+  "date_start": "27 February 1947",
+  "date_end": "16 May 1947",
+  "notes": "二二八事件 (Pinyin: Èr'èrbā Shìjiàn; Taiwanese Hokkien: Jī-jī-pat Sū-kiāⁿ). It began in Taipei on 27 February, when monopoly agents beat a woman who sold contraband cigarettes and fatally shot a bystander. Taiwanese took control of much of the island, and crowds also beat and killed mainlanders. Local leaders demanded self-government, but troops landed on 8 March, shot people at random in the streets and then killed many of the Taiwanese elite. Steven Phillips calls about 10,000 dead a rough consensus; a government report of 1992 estimated 18,000 to 28,000. In 1995 President Lee Teng-hui apologized.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war after whose end the Republic of China took over Taiwan from Japan",
+      "one_way": true
+    },
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "description": "emergency rule under which the massacre could not be discussed in public",
+      "important": true
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "war on the mainland to which the administration shipped goods from Taiwan, causing shortages"
+    },
+    {
+      "target": "aChhaHR0fV0mTw",
+      "description": "governor whose administration provoked the uprising; he called in troops and was recalled soon after",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "leader who sent troops from the mainland; a research report of 2006 named him the most responsible",
+      "important": true
+    }
+  ]
+}

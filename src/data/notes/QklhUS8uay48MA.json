@@ -58,6 +58,10 @@
       "description": "war in which he commanded the Western Allies on the way to Germany"
     },
     {
+      "target": "Sml7TFJlMGhZTg",
+      "description": "peace treaty of Japan with most of the Allies"
+    },
+    {
       "target": "TTg7NE5VdFBbaA",
       "description": "air campaign that was the first major failure of Germany in the war"
     },
@@ -83,6 +87,10 @@
       "target": "UUVGald9P2Y0PA",
       "description": "Soviet dictator who first made a pact with Hitler and then led the country that carried the main burden of the land war",
       "important": true
+    },
+    {
+      "target": "UV0lUkpNRzgmPQ",
+      "description": "Allied statement on the aims of the war against Japan"
     },
     {
       "target": "Y0JWWV16PGZDVA",

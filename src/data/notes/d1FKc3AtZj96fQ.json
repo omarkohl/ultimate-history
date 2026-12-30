@@ -1,0 +1,41 @@
+{
+  "type": "person",
+  "name": "Chiang Ching-kuo",
+  "known_for": "Son of Chiang Kai-shek who ran the security services of the White Terror and as president lifted martial law in Taiwan",
+  "date_start": "27 April 1910",
+  "date_end": "13 January 1988",
+  "notes": "蔣經國 (Pinyin: Jiǎng Jīngguó; Wade–Giles: Chiang Ching-kuo; Taiwanese Hokkien: Chiúⁿ Keng-kok). He studied in Moscow from 1925, where Deng Xiaoping was a fellow student, and could only leave the Soviet Union in 1937. He was premier from 1972 and president from 1978 until his death. Partly under pressure from the opposition and the United States, he let the Democratic Progressive Party be founded in 1986, although new parties were still banned, and lifted martial law in 1987. He brought more people from families that had lived in Taiwan before 1945 into power, among them his successor Lee Teng-hui.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RVNseSFBYHNgew",
+      "description": "clash after which his government put the main opposition leaders before a military court",
+      "important": true
+    },
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "description": "martial law, which he lifted in July 1987, half a year before his death",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "father, whom he followed as leader of the Kuomintang in 1975",
+      "important": true
+    },
+    {
+      "target": "bFhPSXNhcGVGKA",
+      "description": "purge of the Communists by his father, which he denounced in public as a student in Moscow",
+      "important": true
+    },
+    {
+      "target": "c0Nia3dSczlkVw",
+      "description": "US law that kept up unofficial ties and arms sales after the US broke with his government",
+      "important": true
+    }
+  ]
+}

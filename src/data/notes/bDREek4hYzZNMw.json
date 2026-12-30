@@ -1,0 +1,31 @@
+{
+  "type": "qa",
+  "question": "Why did the new Republic of China count Manchus, Mongols, Tibetans and Muslims as part of one Chinese nation?",
+  "answer": "To claim all the lands of the Qing empire. Many revolutionaries had wanted a state of the Han alone, but that would have given up Mongolia, Tibet and Xinjiang. In fact the Republic never fully controlled them.",
+  "notes": "中華民族 (Pinyin: Zhōnghuá Mínzú), \"Chinese nation\". The reformer Liang Qichao coined the term in 1902, at first for the Han alone. The Republic's first flag had five stripes for five peoples. Sun Yat-sen, who complained that the Chinese were \"loose sand\" without national feeling, soon spoke of a single people instead, and the flag was dropped in 1928. Chiang Kai-shek taught that all five peoples descended from the mythical Yellow Emperor.",
+  "source_license": "Claude",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "TlhaNihDQV4hRQ",
+      "important": true
+    },
+    {
+      "target": "Z21daUE9OCkzag",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "important": true
+    },
+    {
+      "target": "cWtDMThDe0tuPw",
+      "important": true
+    }
+  ]
+}
