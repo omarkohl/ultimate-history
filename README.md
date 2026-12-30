@@ -8,8 +8,8 @@ The underlying idea of this project is to view history as a **graph of events an
 
 <p>
   <a href="https://app.ultimatehistory.org/#/timeline/S3I9QVBfZGp1UA"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/relations-dark.png">
-    <img src="docs/imgs/relations-light.png" width="70%" alt="The timeline of the web app with the filter Americas, North. Abraham Lincoln is selected, with lines to related people and events, for example Frederick Douglass and the American Civil War">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/relations-dark.webp">
+    <img src="docs/imgs/relations-light.webp" width="70%" alt="The timeline of the web app with the filter Americas, North. Abraham Lincoln is selected, with lines to related people and events, for example Frederick Douglass and the American Civil War">
   </picture></a>
   <a href="https://ultimatehistory.org/docs/cards/"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/person-related-person-02-answer-dark.png">

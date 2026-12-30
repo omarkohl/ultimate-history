@@ -8,6 +8,34 @@ const language = process.argv[3];
 const BEETHOVEN = "ZXBMNltBQUl2aw";
 const NAPOLEON = "enAhWWYkb2xRaQ";
 const LINCOLN = "S3I9QVBfZGp1UA";
+// The names in the app: the tag of North America and the controls to choose it.
+const UI = {
+  en: {
+    region: ["Americas", "North"],
+    tags: "Tags",
+    search: "Search tags",
+    zoom: "Zoom in",
+  },
+  de: {
+    region: ["Amerika", "Nordamerika"],
+    tags: "Schlagwörter",
+    search: "Schlagwörter suchen",
+    zoom: "Hineinzoomen",
+  },
+  es: {
+    region: ["América", "América del Norte"],
+    tags: "Etiquetas",
+    search: "Buscar etiquetas",
+    zoom: "Acercar",
+  },
+  pt: {
+    region: ["América", "América do Norte"],
+    tags: "Etiquetas",
+    search: "Procurar etiquetas",
+    zoom: "Ampliar",
+  },
+};
+const ui = UI[language ?? "en"];
 const SHOTS = [
   { name: "timeline", width: 1360, height: 850, route: "timeline" },
   { name: "phone", width: 390, height: 700, route: "note" },
@@ -28,17 +56,20 @@ const SHOTS = [
     height: 830,
     route: "timeline",
     note: LINCOLN,
-    region: ["Americas", "North"],
-    folder: "../docs/imgs",
+    region: ui.region,
+    folder: `../docs/imgs${language ? `/${language}` : ""}`,
+    // The AnkiWeb pages of the other languages show only the light one.
+    themes: language ? ["light"] : undefined,
   },
 ];
 
-// The home page of each language shows these two.
+// The home page of each language shows the first two, its AnkiWeb page the last.
 const shots = language
-  ? SHOTS.filter((s) => ["timeline", "phone"].includes(s.name))
+  ? SHOTS.filter((s) => ["timeline", "phone", "relations"].includes(s.name))
   : SHOTS;
 if (language) {
   mkdirSync(`src/assets/home/${language}`, { recursive: true });
+  mkdirSync(`../docs/imgs/${language}`, { recursive: true });
 }
 
 const browser = await chromium.launch();
@@ -74,26 +105,35 @@ await Promise.all(
           .hover();
       }
       if (shot.region) {
-        await page.getByRole("button", { name: /^Tags/ }).click();
         await page
-          .getByRole("combobox", { name: "Search tags" })
+          .getByRole("button", { name: new RegExp(`^${ui.tags}`) })
+          .click();
+        await page
+          .getByRole("combobox", { name: ui.search })
           .fill(shot.region[1]);
         await page
           .getByRole("option")
           .filter({ hasText: shot.region.join(" › ") })
           .click();
         await page.keyboard.press("Escape");
-        await page.getByRole("button", { name: "Zoom in" }).click();
+        await page.getByRole("button", { name: ui.zoom }).click();
         await page.evaluate(() => document.activeElement?.blur());
       }
       await page.waitForTimeout(800);
       const file = `${shot.name}-${colorScheme}`;
       const png = await page.screenshot();
-      await (language
-        ? sharp(png)
-            .webp({ quality: 85 })
-            .toFile(`src/assets/home/${language}/${file}.webp`)
-        : sharp(png).toFile(`${shot.folder ?? "src/assets"}/${file}.png`));
+      if (shot.name === "relations") {
+        // Lossless keeps the text sharp, at half the size of a PNG.
+        await sharp(png)
+          .webp({ lossless: true })
+          .toFile(`${shot.folder}/${file}.webp`);
+      } else if (language) {
+        await sharp(png)
+          .webp({ quality: 85 })
+          .toFile(`src/assets/home/${language}/${file}.webp`);
+      } else {
+        await sharp(png).toFile(`${shot.folder ?? "src/assets"}/${file}.png`);
+      }
     }),
   ),
 );
