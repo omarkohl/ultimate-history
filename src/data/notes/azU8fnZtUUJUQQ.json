@@ -32,6 +32,11 @@
       "important": true
     },
     {
+      "target": "a3BVQjV9VTFeNA",
+      "description": "vote of 1996 in which the party's candidate came second",
+      "important": true
+    },
+    {
       "target": "bTo1ejhUZlI4Zw",
       "description": "first president from the party, elected in 2000",
       "important": true
@@ -49,6 +54,11 @@
     {
       "target": "dyVYK29fe3BsdA",
       "description": "returned exile who became the party's first presidential candidate",
+      "important": true
+    },
+    {
+      "target": "encyZzMpajVGcA",
+      "description": "change to free elections for which the party had fought",
       "important": true
     }
   ]

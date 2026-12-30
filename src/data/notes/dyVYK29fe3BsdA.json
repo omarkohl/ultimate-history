@@ -30,6 +30,11 @@
       "important": true
     },
     {
+      "target": "a3BVQjV9VTFeNA",
+      "description": "vote in which he ran for the opposition and lost to Lee Teng-hui",
+      "important": true
+    },
+    {
       "target": "akM5JE1tfEBoSg",
       "description": "ruler who made him an adviser and whose overthrow he then demanded",
       "important": true
@@ -38,6 +43,10 @@
       "target": "azU8fnZtUUJUQQ",
       "description": "founding of the party whose first presidential candidate he became",
       "important": true
+    },
+    {
+      "target": "encyZzMpajVGcA",
+      "description": "reforms that let him return from exile"
     }
   ]
 }

@@ -1,0 +1,53 @@
+{
+  "type": "period",
+  "name": "Taiwan under Japanese rule",
+  "summary": "An island's fifty years as Tokyo's first colony, with new railways, but also severe discrimination and repression",
+  "date_start": "1895",
+  "date_end": "1945",
+  "notes": "日治時期 (Pinyin: Rìzhì Shíqí), \"time of Japanese rule\". In the 1950s the Kuomintang government ordered newspapers to write 日據 (Pinyin: Rìjù), \"Japanese occupation\". Today 日治 (Pinyin: Rìzhì), \"Japanese rule\", is more common.<br><br>China lost a war against Japan and gave up Taiwan in 1895. Many Taiwanese resisted. By its own count, the Japanese administration killed almost 12,000 of these \"bandits\" from 1898 to 1902 alone.<br><br>The Japanese built railways, hospitals and factories. But until about 1920 they lived apart from the Taiwanese, with separate schools, unequal pay and a ban on mixed marriages.<br><br>In 1919 a new governor-general set out to turn the Taiwanese into Japanese. But just then educated people began to call themselves Taiwanese and asked for their own parliament, in vain.<br><br>During the war with China from 1937, the Taiwanese had to prove their loyalty to the emperor. More than 200,000 served in the Japanese forces, and at least 30,000 did not return. According to the writer Stephan Thome, 1,000 to 2,000 Taiwanese women were forced into military brothels. In 1945 Japan lost the war and Taiwan.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 204–211; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Taiwan_under_Japanese_rule\">Taiwan under Japanese rule</a>, <a href=\"https://zh.wikipedia.org/wiki/%E5%8F%B0%E7%81%A3%E6%97%A5%E6%B2%BB%E6%99%82%E6%9C%9F\">台灣日治時期</a>, <a href=\"https://en.wikipedia.org/wiki/Taiwanese_Imperial_Japan_Serviceman\">Taiwanese Imperial Japan Serviceman</a>; for the number of killed \"bandits\": Yanaihara Tadao, 日本帝國主義下之台灣, cited in the Chinese article",
+  "tags": [
+    "UH::Region::Asia::East"
+  ],
+  "relations": [
+    {
+      "target": "QjdXQF4-RypsMw",
+      "description": "war during which Taiwanese had to prove their loyalty to the emperor",
+      "important": true
+    },
+    {
+      "target": "RGEhOE4hS08hPw",
+      "description": "handover to China that ended colonial rule",
+      "important": true
+    },
+    {
+      "target": "YmAxYm8xJk9yMw",
+      "description": "future president who grew up in this time, took a Japanese name and volunteered for the Japanese army"
+    },
+    {
+      "target": "Zl5oPSVCcEFlZg",
+      "description": "state that was founded to prevent this rule and fell within five months",
+      "important": true
+    },
+    {
+      "target": "bF40K1Fqam84Uw",
+      "description": "last large armed uprising against the Japanese",
+      "important": true
+    },
+    {
+      "target": "cUI5SkFZcmY-WQ",
+      "description": "landowner who asked Tokyo for a Taiwanese parliament for 14 years, in vain",
+      "important": true
+    },
+    {
+      "target": "cik7L3k_Tmc2YQ",
+      "description": "treaty in which China gave up the island",
+      "important": true
+    },
+    {
+      "target": "dypKJW92e3o0Xg",
+      "description": "doctor who co-founded the Taiwanese Cultural Association and Taiwan's first political party",
+      "important": true
+    }
+  ]
+}

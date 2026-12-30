@@ -8,8 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Modern China and Taiwan: 58 notes in all four languages, from the Treaty of Shimonoseki and the May Fourth Movement to
-  the Chinese Civil War, martial law in Taiwan, the "1992 Consensus" and Tsai Ing-wen, with questions about Chinese and
+- Modern China and Taiwan: 64 notes in all four languages, from the Treaty of Shimonoseki and Taiwan under Japanese rule to
+  the Chinese Civil War, martial law in Taiwan, its democratization and Tsai Ing-wen, with questions about Chinese and
   Taiwanese nationalism
 - Chinese names in traditional characters with their romanizations, in the new notes and for Chiang Kai-shek
   and Sun Yat-sen

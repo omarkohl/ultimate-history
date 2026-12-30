@@ -1,0 +1,53 @@
+{
+  "type": "period",
+  "name": "Nanjing decade",
+  "summary": "Years in which the Kuomintang ruled China alone from a new capital, which it lost in the war with Japan",
+  "date_start": "1927",
+  "date_end": "1937",
+  "notes": "南京十年 (Pinyin: Nánjīng Shí Nián), \"ten years of Nanjing\". Some say 黃金十年 (Pinyin: Huángjīn Shí Nián), \"golden decade\".<br><br>In April 1927, during the campaign against the warlords, the Kuomintang's commander Chiang Kai-shek made Nanjing the capital. From 1928 the Kuomintang ruled as the only party. Its late founder Sun Yat-sen had planned that it would first prepare the people for democracy.<br><br>The economy grew, and roads and schools were built. But corruption was common, and critics were silenced.<br><br>When Japan took Manchuria in 1931, Chiang did not go to war. China was weak, and he wanted to defeat the Communists and rival generals first. In 1936 two of his own generals kidnapped him to make him fight Japan. The war came in 1937, and in November the government fled from Nanjing.",
+  "source_license": "Claude<br><br>Sources: Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Nanjing_decade\">Nanjing decade</a>, <a href=\"https://zh.wikipedia.org/wiki/%E5%8D%97%E4%BA%AC%E5%8D%81%E5%B9%B4\">南京十年</a>",
+  "tags": [
+    "UH::Region::Asia::East"
+  ],
+  "relations": [
+    {
+      "target": "QjdXQF4-RypsMw",
+      "description": "war that drove the government out of its capital",
+      "important": true
+    },
+    {
+      "target": "TkJsOFZaS35KKQ",
+      "description": "kidnapping that was meant to make Chiang fight Japan instead of the Communists",
+      "important": true
+    },
+    {
+      "target": "TlhaNihDQV4hRQ",
+      "description": "late founder of the party, whose plan served to justify its rule without elections",
+      "important": true
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "war against the Communists that began in the same year, 1927"
+    },
+    {
+      "target": "aFR3eXZULSxUaQ",
+      "description": "campaign against the warlords that brought the party to power",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "commander of the army, who held most of the power",
+      "important": true
+    },
+    {
+      "target": "bFhPSXNhcGVGKA",
+      "description": "bloody break with the Communists, six days before Nanjing became the capital",
+      "important": true
+    },
+    {
+      "target": "cn4hNzRhRCxUeQ",
+      "description": "attack in the northeast to which Chiang did not answer with war",
+      "important": true
+    }
+  ]
+}
