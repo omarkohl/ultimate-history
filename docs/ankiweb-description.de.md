@@ -16,4 +16,11 @@ Hast du einen Fehler gefunden oder eine Idee? Schick sie in der [Web-App](https:
 
 Die [Anleitung](https://ultimatehistory.org/de/docs/) hat Lerntipps und zeigt, wie du ein Thema auswählst.
 
+<div class="grid" markdown>
+    <img src="https://github.com/omarkohl/ultimate-history/blob/main/site/src/assets/home/de/person-picture-to-name-question-light.webp?raw=true" width="400" alt="Beispiel einer Personenkarte - Frage">
+    <img src="https://github.com/omarkohl/ultimate-history/blob/main/site/src/assets/home/de/person-picture-to-name-answer-light.webp?raw=true" width="400" alt="Beispiel einer Personenkarte - Antwort">
+</div>
+
+[Alle Kartentypen ansehen](https://ultimatehistory.org/de/docs/cards/)
+
 **Version: 0.6.0** ([alle Änderungen](https://github.com/omarkohl/ultimate-history/blob/main/CHANGELOG.md), auf Englisch)

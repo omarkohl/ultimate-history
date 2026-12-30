@@ -16,4 +16,11 @@ La traducción se ha hecho con ayuda de IA. ¿Has encontrado un error? Cada tarj
 
 La [guía](https://ultimatehistory.org/es/docs/) tiene consejos de estudio y explica cómo elegir un tema.
 
+<div class="grid" markdown>
+    <img src="https://github.com/omarkohl/ultimate-history/blob/main/site/src/assets/home/es/person-picture-to-name-question-light.webp?raw=true" width="400" alt="Ejemplo de tarjeta de persona - Pregunta">
+    <img src="https://github.com/omarkohl/ultimate-history/blob/main/site/src/assets/home/es/person-picture-to-name-answer-light.webp?raw=true" width="400" alt="Ejemplo de tarjeta de persona - Respuesta">
+</div>
+
+[Ver todos los tipos de tarjeta](https://ultimatehistory.org/es/docs/cards/)
+
 **Versión: 0.6.0** ([todos los cambios](https://github.com/omarkohl/ultimate-history/blob/main/CHANGELOG.md), en inglés)

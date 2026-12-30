@@ -16,4 +16,11 @@ Encontraste um erro ou tens uma ideia? Envia-a na [aplicação web](https://app.
 
 O [guia](https://ultimatehistory.org/pt/docs/) tem conselhos de estudo e explica como escolher um tema.
 
+<div class="grid" markdown>
+    <img src="https://github.com/omarkohl/ultimate-history/blob/main/site/src/assets/home/pt/person-picture-to-name-question-light.webp?raw=true" width="400" alt="Exemplo de ficha de pessoa - Pergunta">
+    <img src="https://github.com/omarkohl/ultimate-history/blob/main/site/src/assets/home/pt/person-picture-to-name-answer-light.webp?raw=true" width="400" alt="Exemplo de ficha de pessoa - Resposta">
+</div>
+
+[Ver todos os tipos de ficha](https://ultimatehistory.org/pt/docs/cards/)
+
 **Versão: 0.6.0** ([todas as alterações](https://github.com/omarkohl/ultimate-history/blob/main/CHANGELOG.md), em inglês)
