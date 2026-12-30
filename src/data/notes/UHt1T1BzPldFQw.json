@@ -16,6 +16,10 @@
   ],
   "relations": [
     {
+      "target": "QTU5dHdObkhgQQ",
+      "description": "talks and letters decades later that left open which government stands for China"
+    },
+    {
       "target": "QjdXQF4-RypsMw",
       "description": "war against Japan, during which the two sides were nominal allies from 1937 to 1945",
       "important": true
