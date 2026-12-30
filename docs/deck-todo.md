@@ -4,9 +4,12 @@ Plans for the content of the deck that nobody works on now. Delete a line when i
 
 ## China and Taiwan
 
-The deck goes from the Treaty of Shimonoseki in 1895 to Tsai Ing-wen, but has almost nothing on what happened inside
-the People's Republic after 1949. Still missing:
+The deck goes from the Treaty of Shimonoseki in 1895 to Tsai Ing-wen. It has nothing on China before 1755, very little
+until 1895, and almost nothing on what happened inside the People's Republic after 1949. Still missing:
 
+- **China before the Qing:** more than 3,000 years, best as one period for each dynasty with its main persons and events:
+  the Shang and the Zhou, Confucius, the Qin and the First Emperor, the Han and the Silk Road, the Tang, the Song,
+  the Mongols with Genghis and Kublai Khan, the Ming, Zheng He and the Great Wall
 - **Qing China and early Taiwan:** Dutch Formosa and the Ming–Qing transition, together with Koxinga, who has almost
   nothing to link to without them; the Kangxi and the Qianlong Emperor, the First and the Second Opium War,
   the Taiping Rebellion, Empress Dowager Cixi, the Sino-French War, the First Sino-Japanese War, the Boxer Rebellion
@@ -14,7 +17,7 @@ the People's Republic after 1949. Still missing:
 - **Republic of China:** the Warlord Era, the First United Front
 - **People's Republic:** the land reform, the Anti-Rightist Campaign, the Great Leap Forward and its famine,
   the Sino-Soviet split, the Cultural Revolution, Deng Xiaoping, reform and opening up, Tiananmen 1989,
-  the handover of Hong Kong, Xi Jinping
+  the handover of Hong Kong, Xi Jinping. Agree first on scholarly books as sources, because Wikipedia is not enough here
 - **Taiwan since 1949:** the Indigenous leaders executed in the White Terror, the economic rise, TSMC together with
   Morris Chang, the Sunflower Movement
 - **Question and cloze cards:** all rulers of Taiwan from the Dutch to today, the three Strait crises, one-China policy
