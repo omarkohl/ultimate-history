@@ -4,7 +4,7 @@
   "known_for": "Communist leader who founded the People's Republic of China and whose policies cost tens of millions of lives",
   "date_start": "26 December 1893",
   "date_end": "9 September 1976",
-  "notes": "毛澤東 (Pinyin: Máo Zédōng; Wade–Giles: Mao Tse-tung). One of the founders of the Communist Party in 1921, he built the revolution on the peasants rather than the city workers. The dead of his Great Leap Forward of 1958 and of the famine that followed are put at 18 million (Shujie Yao), 36 million (Yang Jisheng) or at least 45 million (Frank Dikötter). In 1966 he started the Cultural Revolution, which ended only after his death.",
+  "notes": "毛澤東 (Pinyin: Máo Zédōng; Wade–Giles: Mao Tse-tung). One of the founders of the Communist Party in 1921, he built the revolution on the peasants rather than the city workers. The dead of his Great Leap Forward of 1958 and of the famine that followed are put at 18 million (Shujie Yao), 36 million (Yang Jisheng) or at least 45 million (Frank Dikötter). In 1966 he started the Cultural Revolution, which ended only after his death; Andrew Walder estimates 1.1 to 1.6 million dead by 1971.",
   "source_license": "Claude",
   "tags": [
     "UH::Period::20th_Century",
@@ -20,7 +20,8 @@
     },
     {
       "target": "SVE4S3laZy5KeQ",
-      "description": "war into which he sent Chinese troops in October 1950"
+      "description": "war into which he sent Chinese troops in October 1950",
+      "important": true
     },
     {
       "target": "Sy5XKX5ufnxQPQ",
@@ -36,7 +37,7 @@
     },
     {
       "target": "UHt1T1BzPldFQw",
-      "description": "war that he won with an army built on the peasants of the countryside",
+      "description": "war that he won with an army built on the peasantry",
       "important": true
     },
     {
