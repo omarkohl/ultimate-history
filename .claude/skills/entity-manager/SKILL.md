@@ -239,7 +239,7 @@ Use notes to include:
 
 #### East Asian names
 
-For Chinese, Taiwanese and other East Asian notes, `notes` starts with the name in traditional characters and its romanizations, then the rest: `毛澤東 (Pinyin: Máo Zédōng; Wade–Giles: Mao Tse-tung). He ...`. Pinyin with tone marks always; Wade–Giles where it is the established or historical form; Taiwanese Hokkien (Pe̍h-ōe-jī), Hakka, Indigenous or Japanese forms where they matter. `name` stays the established English name. Check every form against the English and the Chinese Wikipedia (Taiwan variant) and leave out what you cannot verify. Translations keep the same line. These notes need no IPA.
+For Chinese, Taiwanese and other East Asian notes, `notes` starts with the name in Chinese characters and its romanizations, then the rest: `毛澤東 (Pinyin: Máo Zédōng; Wade–Giles: Mao Tse-tung). He ...`. The characters are traditional for now; a choice between traditional and simplified is planned ([deck-todo.md](../../../docs/deck-todo.md)). Pinyin with tone marks always: in notes on Taiwan with the readings of Taiwan's Ministry of Education (期 qí, 危 wéi), in all others with those of mainland China (北伐 Běifá). Wade–Giles where it is the established or historical form; Taiwanese Hokkien (Pe̍h-ōe-jī), Hakka, Indigenous or Japanese forms where they matter. `name` stays the established English name. Check every form against the English and the Chinese Wikipedia (Taiwan variant) and leave out what you cannot verify. Translations keep the same line. These notes need no IPA.
 
 #### Pronunciation Guidelines
 
@@ -267,16 +267,17 @@ Examples of notes with context and pronunciation:
 
 ### Picture and Source Fields (Persons and Events)
 
-Images, source URLs, and licenses are provided by the user. Do not add these fields unless the user provides the information.
+Images and their licenses are provided or approved by the user. Do not add a picture without that. The sources of the text are your task: name them for every note you write.
 
 For an image file from the user: `curl -s -F file=@image.jpg $API/api/uploads` returns an `upload_id`; then send a `set_picture` op (`note`, `upload_id`, optional `alt`), or `POST $API/api/notes/<id>/picture` (multipart image + alt). Allowed: jpg, jpeg, png. Change only the description of an existing picture with `update_note` and the field `picture_alt`. The server names the file in `src/media/` and renames it with the note.
 
-`source_license` has two parts separated by `<br><br>`:
-1. **Data source**: Who created/verified the entity data (e.g., "Claude Sonnet 4.5")
-2. **Image attribution**: Link to source and license provided by user
+`source_license` has three parts separated by `<br><br>`:
+1. **Author**: Who wrote the text (e.g., "Claude")
+2. **Sources**: What the facts of the text were checked against: books, papers, Wikipedia pages with links. Name only what you or the user read. For a work that you know only through another source, add "cited by" or "cited in"
+3. **Image attribution**: Link to source and license provided by user
 
 ```
-Claude Sonnet 4.5<br><br>Image: <a href="https://en.wikipedia.org/wiki/...">Wikipedia</a> (Public domain)
+Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href="https://en.wikipedia.org/wiki/...">Korean War</a><br><br>Image: <a href="https://commons.wikimedia.org/wiki/File:...">Wikimedia Commons</a> (Public domain)
 ```
 
 ### QA (Question & Answer)
