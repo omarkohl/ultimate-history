@@ -16,6 +16,10 @@
   ],
   "relations": [
     {
+      "target": "QTU5dHdObkhgQQ",
+      "description": "talks and letters between Taipei and Beijing during his presidency"
+    },
+    {
       "target": "T1JUZ2lgKU5yMA",
       "description": "massacre in his student days in Taipei, for which he apologized as president",
       "important": true
@@ -36,8 +40,23 @@
       "important": true
     },
     {
+      "target": "bTo1ejhUZlI4Zw",
+      "description": "successor from the opposition, who ended the rule of the Kuomintang for the first time",
+      "important": true
+    },
+    {
+      "target": "cSx2KzFJcCpwNQ",
+      "description": "adviser on his \"two-state theory\" who later became president herself",
+      "important": true
+    },
+    {
       "target": "d1FKc3AtZj96fQ",
       "description": "predecessor who made him vice president in 1984 and at whose death he became president",
+      "important": true
+    },
+    {
+      "target": "dyVYK29fe3BsdA",
+      "description": "returned exile whom he beat in the first direct presidential election",
       "important": true
     }
   ]

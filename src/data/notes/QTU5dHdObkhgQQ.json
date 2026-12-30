@@ -1,0 +1,36 @@
+{
+  "type": "event",
+  "name": "1992 Consensus",
+  "summary": "Talks and letters in which Taipei and Beijing left aside what \"one China\" means; whether they reached an agreement is disputed",
+  "date_start": "October 1992",
+  "date_end": "3 December 1992",
+  "notes": "九二共識 (Pinyin in Taiwan: Jiǔ'èr Gòngshì; Taiwanese Hokkien: Kiú-jī Kiōng-sek). Semi-official bodies met in Hong Kong about documents and registered mail. The talks broke off, and letters followed. There is no joint document. The Kuomintang sums the letters up as \"one China, different interpretations\" (一中各表, Pinyin: Yīzhōng Gèbiǎo), with the Republic of China as the one China. Beijing rejects this reading and makes its own, the one-China principle, a condition for official talks. The Democratic Progressive Party says that there were talks, but no consensus. Su Chi, the minister for China policy in Taipei, coined the name only in 2000. According to Stephan Thome, both sides left out a question that they could not solve. But they agreed, without asking the people of Taiwan, that Taiwan and China belong together.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 123–125; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/1992_Consensus\">1992 Consensus</a>, <a href=\"https://zh.wikipedia.org/wiki/%E4%B9%9D%E4%BA%8C%E5%85%B1%E8%AD%98\">九二共識</a>, <a href=\"https://zh.wikipedia.org/wiki/%E8%BE%9C%E6%B1%AA%E6%9C%83%E8%AB%87\">辜汪會談</a>; reading of 識: <a href=\"https://dict.concised.moe.edu.tw/dictView.jsp?ID=17898\">Ministry of Education, Taiwan</a>",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "war that left two governments, each of which claimed to be the only legal government of China",
+      "important": true
+    },
+    {
+      "target": "YmAxYm8xJk9yMw",
+      "description": "president in Taipei during the talks, who later denied that there had been a consensus",
+      "important": true
+    },
+    {
+      "target": "azU8fnZtUUJUQQ",
+      "description": "founding of the party that denies that there was a consensus",
+      "important": true
+    },
+    {
+      "target": "cSx2KzFJcCpwNQ",
+      "description": "president who did not accept the consensus, whereupon Beijing broke off official contacts",
+      "important": true
+    }
+  ]
+}

@@ -27,8 +27,23 @@
       "important": true
     },
     {
+      "target": "bTo1ejhUZlI4Zw",
+      "description": "first president from the party, elected in 2000",
+      "important": true
+    },
+    {
+      "target": "cSx2KzFJcCpwNQ",
+      "description": "second president from the party, from 2016 to 2024",
+      "important": true
+    },
+    {
       "target": "d1FKc3AtZj96fQ",
       "description": "president who let the party exist and nine days later spoke in an interview of an end of martial law",
+      "important": true
+    },
+    {
+      "target": "dyVYK29fe3BsdA",
+      "description": "returned exile who became the party's first presidential candidate",
       "important": true
     }
   ]

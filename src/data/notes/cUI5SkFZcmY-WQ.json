@@ -1,0 +1,41 @@
+{
+  "type": "person",
+  "name": "Lin Hsien-tang",
+  "known_for": "Taiwanese landowner who led the peaceful campaign for a Taiwanese parliament under Japanese rule",
+  "date_start": "13 December 1881",
+  "date_end": "8 September 1956",
+  "notes": "林獻堂 (Pinyin: Lín Xiàntáng; Wade–Giles: Lin Hsien-tang; Taiwanese Hokkien: Lîm Hiàn-tông). In 1907 the Chinese reformer Liang Qichao told him that China could not help Taiwan in the next thirty years, and that the Taiwanese should learn from the Irish struggle for self-government. From 1921 Lin's movement petitioned the parliament in Tokyo for 14 years, always without success. In 1936 he called China his fatherland, and a Japanese nationalist slapped him in public for it.<br><br>When China took over Taiwan in 1945, Lin joined the Kuomintang, but the provincial council in which he sat had no real power. In the crackdown after the February 28 Incident of 1947, a close companion was arrested and never seen again. Lin also opposed the government's land reform, which hit his family's estate. In 1949 he left for Japan, officially for medical treatment, and never returned. Taiwan, he said, had no law, only Chiang Kai-shek's power over life and death.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 209–212; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Lin_Hsien-tang\">Lin Hsien-tang</a>, <a href=\"https://zh.wikipedia.org/wiki/%E6%9E%97%E7%8D%BB%E5%A0%82\">林獻堂</a>",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "RGEhOE4hS08hPw",
+      "description": "change of rule from which he hoped for more self-government, in vain",
+      "important": true
+    },
+    {
+      "target": "T1JUZ2lgKU5yMA",
+      "description": "uprising after which one of his companions disappeared",
+      "important": true
+    },
+    {
+      "target": "aChhaHR0fV0mTw",
+      "description": "governor whom he welcomed at the airport in 1945"
+    },
+    {
+      "target": "cik7L3k_Tmc2YQ",
+      "description": "treaty that put him under Japanese rule at the age of 13",
+      "important": true
+    },
+    {
+      "target": "dypKJW92e3o0Xg",
+      "description": "fellow founder of the Taiwanese Cultural Association, who later took a more radical course",
+      "important": true
+    }
+  ]
+}
