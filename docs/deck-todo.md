@@ -4,7 +4,7 @@ Plans for the content of the deck that nobody works on now. Delete a line when i
 
 ## China and Taiwan
 
-Done: China 1895–1949, Taiwan 1945–1987 and nationalism in both (44 notes). Left, about 30 notes:
+Done: China 1895–1949, Taiwan 1945–1987 and nationalism in both (50 notes). Left, about 30 notes:
 
 - **Qing China and early Taiwan:** Dutch Formosa, Koxinga, the Ming–Qing transition, the Kangxi and the Qianlong Emperor,
   the First and the Second Opium War, the Taiping Rebellion, Empress Dowager Cixi, the Sino-French War,

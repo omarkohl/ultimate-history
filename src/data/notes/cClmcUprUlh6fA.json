@@ -1,0 +1,24 @@
+{
+  "type": "qa",
+  "question": "On what does the new Taiwanese nationalism begin to build the nation, in contrast to Greater Chinese nationalism, according to Stephan Thome?",
+  "answer": "On shared experience and the wish to belong, instead of common descent.",
+  "notes": "So the nation can include Hoklo, Hakka, mainlanders and Indigenous peoples. Thome compares Taiwan with the United States and Australia, which have a British heritage but became nations of their own. The price is a clear line against China, which offended many mainlanders who held on to their Chinese roots.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 217–219",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Period::21st_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "important": true
+    },
+    {
+      "target": "YmAxYm8xJk9yMw",
+      "important": true
+    }
+  ]
+}

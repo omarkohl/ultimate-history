@@ -3,8 +3,10 @@
   "name": "United Nations General Assembly Resolution 2758",
   "summary": "UN decision that gave China's seat to the People's Republic and expelled the government in Taipei, \"the representatives of Chiang Kai-shek\"",
   "date_start": "25 October 1971",
+  "picture": "uh_united-nations-general-assembly-resolution-2758.png",
+  "picture_alt": "World map of the vote on the resolution: in favour (green), against (red), abstaining (yellow) or not voting (blue)",
   "notes": "聯合國大會第2758號決議 (Pinyin: Liánhéguó Dàhuì Dì 2758 Hào Juéyì). Until then the Republic of China, a founding member of the UN, had held China's seat, although since 1949 it ruled only Taiwan and some small islands. Albania and 22 other states proposed the resolution; it passed by 76 votes to 35. The People's Republic also took China's permanent seat in the Security Council. The text names neither Taiwan nor the Republic of China. Beijing now says it confirmed the one-China principle; the US and the EU reject this reading.",
-  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/United_Nations_General_Assembly_Resolution_2758_(XXVI)\">United Nations General Assembly Resolution 2758 (XXVI)</a>, <a href=\"https://zh.wikipedia.org/wiki/%E8%81%AF%E5%90%88%E5%9C%8B%E5%A4%A7%E6%9C%83%E7%AC%AC2758%E8%99%9F%E6%B1%BA%E8%AD%B0\">聯合國大會第2758號決議</a>",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/United_Nations_General_Assembly_Resolution_2758_(XXVI)\">United Nations General Assembly Resolution 2758 (XXVI)</a>, <a href=\"https://zh.wikipedia.org/wiki/%E8%81%AF%E5%90%88%E5%9C%8B%E5%A4%A7%E6%9C%83%E7%AC%AC2758%E8%99%9F%E6%B1%BA%E8%AD%B0\">聯合國大會第2758號決議</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Voting_res_2758.svg\">Wikimedia Commons</a> by AltendoYT (<a href=\"https://creativecommons.org/licenses/by-sa/4.0\">CC BY-SA 4.0</a>)",
   "tags": [
     "UH::Period::20th_Century",
     "UH::Region::Asia::East",

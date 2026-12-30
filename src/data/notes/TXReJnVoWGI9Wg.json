@@ -1,0 +1,24 @@
+{
+  "type": "qa",
+  "question": "Beijing insists on Taiwan, but not on far larger lands that Russia took in the 19th century. What does this show, according to Stephan Thome?",
+  "answer": "How arbitrary the claim is. Russia is a partner today, while Taiwan is strategically placed, was once ruled by Japan and is protected by the United States.",
+  "notes": "Outer Manchuria, with today's Vladivostok, is at least 25 times as large as Taiwan. Russia took it in 1858 and 1860, and China settled the border by treaty in 1991 and 2004. The claim to Taiwan is also younger than Beijing says: neither the Kuomintang nor the Communists demanded the island in public before the early 1940s.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 185–191, 194; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Outer_Manchuria\">Outer Manchuria</a>, <a href=\"https://en.wikipedia.org/wiki/1991_Sino-Soviet_Border_Agreement\">1991 Sino-Soviet Border Agreement</a>",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Period::21st_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "SlpvO1VlcGQ3JQ",
+      "important": true
+    },
+    {
+      "target": "cik7L3k_Tmc2YQ",
+      "important": true
+    }
+  ]
+}
