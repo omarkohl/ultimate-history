@@ -4,8 +4,10 @@
   "summary": "Communist bombardment of Kinmen and Matsu that the Nationalists withstood with US naval escorts and that in the end went on only on odd-numbered days",
   "date_start": "23 August 1958",
   "date_end": "2 December 1958",
+  "picture": "uh_second-taiwan-strait-crisis.jpg",
+  "picture_alt": "Photograph of the US aircraft carrier Lexington with a supply ship and a destroyer off Taiwan during the crisis",
   "notes": "八二三砲戰 (Pinyin: Bā'èrsān Pàozhàn; Taiwanese Hokkien: Pat-jī-sam Phàu-chiàn), \"the 23 August artillery battle\". US warships escorted the supply convoys to Kinmen, and Nationalist pilots shot down Communist MiGs with American Sidewinder missiles, the first kills by air-to-air missiles in combat. From October 1958 the Communists fired on Kinmen only on odd-numbered days, and both sides fired mostly propaganda leaflets, until 1 January 1979.",
-  "source_license": "Claude",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Second_Taiwan_Strait_Crisis\">Second Taiwan Strait Crisis</a>, <a href=\"https://zh.wikipedia.org/wiki/%E5%85%AB%E4%BA%8C%E4%B8%89%E7%A0%B2%E6%88%B0\">八二三砲戰</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:USS_Lexington_(CVA-16)_underway_during_1958_Taiwan_Strait_Crisis.JPG\">Wikimedia Commons</a> (Public domain)",
   "tags": [
     "UH::Period::20th_Century",
     "UH::Region::Asia::East",

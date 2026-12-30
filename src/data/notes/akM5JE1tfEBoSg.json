@@ -26,8 +26,7 @@
     },
     {
       "target": "QklhUS8uay48MA",
-      "description": "war in which China was one of the main Allies under his leadership",
-      "important": true
+      "description": "war in which China was one of the main Allies under his leadership"
     },
     {
       "target": "RGEhOE4hS08hPw",
@@ -73,8 +72,7 @@
     },
     {
       "target": "Z21daUE9OCkzag",
-      "description": "revolution for which he returned from his military training in Japan",
-      "important": true
+      "description": "revolution for which he returned from his military training in Japan"
     },
     {
       "target": "aChhaHR0fV0mTw",
@@ -82,7 +80,8 @@
     },
     {
       "target": "aFR3eXZULSxUaQ",
-      "description": "campaign against the warlords that he led as commander-in-chief"
+      "description": "campaign against the warlords that he led as commander-in-chief",
+      "important": true
     },
     {
       "target": "aylkXzxFcWAyaw",
@@ -90,7 +89,8 @@
     },
     {
       "target": "bFhPSXNhcGVGKA",
-      "description": "attack on the Communists that he ordered to break his alliance with them"
+      "description": "attack on the Communists that he ordered to break his alliance with them",
+      "important": true
     },
     {
       "target": "cEBuZShtZyxgUw",

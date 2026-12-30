@@ -1,11 +1,11 @@
 {
   "type": "period",
   "name": "Century of humiliation",
-  "summary": "Time when foreign powers defeated, occupied and dominated China, as Chinese nationalism remembers it",
+  "summary": "Name in Chinese nationalism for the time when foreign powers defeated China, occupied parts of it and forced unequal treaties on it",
   "date_start": "1839",
   "date_end": "1949",
-  "notes": "百年國恥 (Pinyin: Bǎinián Guóchǐ), \"hundred years of national shame\". The term is a political one, and the dates are a convention: from the First Opium War to the People's Republic. Some begin it in 1842, at the end of that war. From 1915 schools kept 9 May as National Humiliation Day, and in 1927 the Kuomintang made such a day an official holiday. After the army had crushed the Tiananmen protests of 1989, the Communist Party made the idea a core of its campaign for patriotic education.",
-  "source_license": "Claude",
+  "notes": "百年國恥 (Pinyin: Bǎinián Guóchǐ), \"hundred years of national shame\". Britain, France, Russia, Japan and others won wars against China, took land and ran parts of its cities. But the name is also political: it goes with a story in which China is only a victim and the conquests of the Qing themselves are passed over. The dates, from the First Opium War to the People's Republic, are a convention; some begin in 1842. From 1915 schools kept 9 May as National Humiliation Day, and in 1927 the Kuomintang made such a day an official day of remembrance. The Communists used the idea too from the 1920s, according to William Callahan; they made it a core of patriotic education after the army had crushed the Tiananmen protests of 1989.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Century_of_humiliation\">Century of humiliation</a>, <a href=\"https://en.wikipedia.org/wiki/Patriotic_education_in_China\">Patriotic education in China</a>, <a href=\"https://en.wikipedia.org/wiki/Twenty-One_Demands\">Twenty-One Demands</a>, <a href=\"https://en.wikipedia.org/wiki/Sino-British_Treaty_for_the_Relinquishment_of_Extra-Territorial_Rights_in_China\">Sino-British Treaty for the Relinquishment of Extra-Territorial Rights in China</a>, <a href=\"https://zh.wikipedia.org/wiki/%E7%99%BE%E5%B9%B4%E5%9C%8B%E6%81%A5\">百年國恥</a>, <a href=\"https://zh.wikipedia.org/wiki/%E4%BA%94%E4%B9%9D%E5%9C%8B%E6%81%A5\">五九國恥</a>; William Callahan (2008), cited in Wikipedia",
   "tags": [
     "UH::Region::Asia::East",
     "UH::Theme::Politics"
@@ -27,13 +27,13 @@
     },
     {
       "target": "akM5JE1tfEBoSg",
-      "description": "leader under whom the United States and Britain gave up their unequal treaties with China in 1943",
+      "description": "leader under whom the United States and Britain gave up their special rights in China in 1943, though Britain kept Hong Kong",
       "important": true,
       "one_way": true
     },
     {
       "target": "cTJ7dlEkZWNsYA",
-      "description": "president who accepted demands from Japan on 9 May 1915, the day that schools then kept as National Humiliation Day",
+      "description": "president who gave in to an ultimatum from Japan on 9 May 1915, the day that schools then kept as National Humiliation Day",
       "important": true
     },
     {

@@ -4,7 +4,7 @@
   "summary": "Peace treaty in which China, defeated by Japan, gave up Taiwan and recognized Korea's independence",
   "date_start": "17 April 1895",
   "notes": "馬關條約 (Pinyin: Mǎguān Tiáoyuē; Taiwanese Hokkien: Má-koan Tiâu-iok); in Japanese Shimonoseki Jōyaku (下関条約). The Chinese name comes from an older name of the port. The treaty ended the First Sino-Japanese War (1894–1895), which had begun over Korea, and came into force on 8 May. China also ceded the Pescadores and the Liaodong Peninsula and had to pay 200 million taels of silver. Russia, Germany and France soon forced Japan to return Liaodong for another 30 million taels (Triple Intervention). Li Hongzhang, who negotiated for China, at first refused to give up Taiwan. During the talks a Japanese extremist shot and wounded him.",
-  "source_license": "Claude",
+  "source_license": "Claude<br><br>Sources: Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Treaty_of_Shimonoseki\">Treaty of Shimonoseki</a>, <a href=\"https://en.wikipedia.org/wiki/Triple_Intervention\">Triple Intervention</a>, <a href=\"https://zh.wikipedia.org/wiki/%E9%A6%AC%E9%97%9C%E6%A2%9D%E7%B4%84\">馬關條約</a>",
   "tags": [
     "UH::Period::19th_Century",
     "UH::Region::Asia::East",

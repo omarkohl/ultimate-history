@@ -4,8 +4,10 @@
   "summary": "War between the Nationalists (Kuomintang) and the Communists, which ended with Communist rule over mainland China",
   "date_start": "1 August 1927",
   "date_end": "7 December 1949",
+  "picture": "uh_chinese-civil-war.jpg",
+  "picture_alt": "Photograph of Communist troops driving past crowds as they enter Beijing in January 1949",
   "notes": "國共內戰 (Pinyin: Guó-Gòng Nèizhàn). It was fought in two phases, 1927–1937 and 1945–1949. The Nationalists lost Manchuria in 1948 and, through hyperinflation and corruption, much of their support. The Communists won over many poor peasants with a land reform that gave them land and in which landlords were beaten and killed. In April 1949 they took the capital Nanjing. In December the government of the Republic of China withdrew to Taiwan, where that state still exists. No armistice or peace treaty was ever signed.",
-  "source_license": "Claude",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Chinese_Civil_War\">Chinese Civil War</a>, <a href=\"https://en.wikipedia.org/wiki/Land_Reform_Movement\">Land Reform Movement</a>, <a href=\"https://zh.wikipedia.org/wiki/%E5%9C%8B%E5%85%B1%E5%85%A7%E6%88%B0\">國共內戰</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:PLA_Enters_Peking.jpg\">Wikimedia Commons</a> (Public domain)",
   "tags": [
     "UH::Period::20th_Century",
     "UH::Region::Asia::East",
