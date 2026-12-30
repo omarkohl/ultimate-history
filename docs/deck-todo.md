@@ -17,6 +17,8 @@ Done: China 1895–1949, Taiwan 1945–1987 and nationalism in both (50 notes). 
 - **Question and cloze cards:** who ruled Taiwan and when, the three communiqués and the Taiwan Relations Act, the three
   Strait crises, one-China policy and one-China principle, the disputed "1992 Consensus", why most people in Taiwan want
   to keep the status quo
+- **Persons that wait for their events:** Koxinga until the deck has Dutch Formosa and the Ming–Qing transition,
+  Morris Chang until it has TSMC. Before that they have almost nothing to link to
 - **Smaller ideas:** the First United Front, the Indigenous leaders executed in the White Terror
 
 Pictures are missing for the Xi'an Incident, the Taiwan Relations Act and the founding of the Democratic Progressive Party.
