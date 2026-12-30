@@ -2,5 +2,8 @@
   "guid": "k8,*OXDOXN",
   "question": "¿Cómo convierte la versión de la historia de Pekín las conquistas de los Qing en una unificación nacional, según Stephan Thome?",
   "answer": "Proyecta la nación actual en el pasado. Si el Tíbet, Xinjiang y Taiwán siempre fueron chinos, no se podían conquistar, solo unir a China.",
-  "notes": "Thome llama colonialismo a esas conquistas, igual que el historiador Peter Perdue. Si Pekín estuviera de acuerdo, la República Popular sería la heredera de un imperio colonial que nunca se disolvió, y la independencia parecería una liberación en lugar de separatismo. Algunos historiadores en China rechazan la comparación con los imperios europeos."
+  "notes": "Thome llama colonialismo a esas conquistas, igual que el historiador Peter Perdue. Si Pekín estuviera de acuerdo, la República Popular sería la heredera de un imperio colonial que nunca se disolvió, y la independencia parecería una liberación en lugar de separatismo. Algunos historiadores en China rechazan la comparación con los imperios europeos.",
+  "relations": {
+    "UURRfGYuYHpMOQ": "una de las conquistas que Pekín presenta como unificación"
+  }
 }

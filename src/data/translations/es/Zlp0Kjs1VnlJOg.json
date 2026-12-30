@@ -1,0 +1,15 @@
+{
+  "guid": "ldksh/d#i2",
+  "name": "Taiwán se convierte en provincia de China",
+  "summary": "decisión de Pekín de dar a una isla un gobernador propio tras un ataque francés",
+  "picture_alt": "Retrato de Liu Mingchuan, primer gobernador de la provincia",
+  "notes": "臺灣建省 (Pinyin: Táiwān Jiànshěng), «Taiwán se convierte en provincia». Bajo la dinastía Qing, Taiwán había formado parte de la provincia de Fujian, y desde 1874 los funcionarios discutían si necesitaba un gobernador propio. La respuesta vino de una guerra con Francia por la influencia en Vietnam. En 1884 los franceses atacaron el norte de Taiwán y bloquearon la isla para presionar a Pekín. Tomaron el puerto de Keelung, pero fueron derrotados en Tamsui, y se marcharon tras la paz de 1885. Unos meses después, la corte hizo de Taiwán una provincia. La nueva administración quedó completa en 1888.<br><br>El primer gobernador, Liu Mingchuan (劉銘傳, Pinyin: Liú Míngchuán), había dirigido la defensa. Construyó fuertes y líneas de telégrafo, empezó un ferrocarril e hizo medir las tierras para recaudar más impuestos, lo que contribuyó a desencadenar una revuelta. También envió decenas de expediciones contra los pueblos indígenas de las montañas, donde crecían los valiosos alcanforeros. Se quemaron aldeas enteras y murieron cientos de soldados, pero las montañas siguieron fuera del control de los Qing. Liu se marchó en 1891, y dos años después su sucesor, falto de dinero, detuvo la construcción del ferrocarril.",
+  "relations": {
+    "R1FQXkhDRUNRdg": "época de gobierno Qing, durante la mayor parte de la cual la isla fue solo una parte de Fujian",
+    "SlpvO1VlcGQ3JQ": "época de ataques extranjeros contra China, uno de los cuales llevó a esta decisión",
+    "Y1AjOGNDLEFwSg": "ataque extranjero anterior, tras el cual los funcionarios empezaron a discutir sobre un gobernador para la isla",
+    "ZChHVktDZmdpew": "dominio posterior bajo el que siguieron la construcción del ferrocarril y las guerras en las montañas",
+    "Zl5oPSVCcEFlZg": "república cuyo presidente fue el último gobernador de la provincia",
+    "cik7L3k_Tmc2YQ": "tratado que dio la provincia a Japón después de solo diez años"
+  }
+}

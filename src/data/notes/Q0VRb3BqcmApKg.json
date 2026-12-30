@@ -1,0 +1,49 @@
+{
+  "type": "person",
+  "name": "Morris Chang",
+  "known_for": "Engineer who founded the Taiwanese chip maker TSMC after a career in the United States",
+  "date_start": "10 July 1931",
+  "picture": "uh_morris-chang.jpg",
+  "picture_alt": "Photograph of Morris Chang speaking into a microphone, 2018",
+  "notes": "張忠謀 (Pinyin: Zhāng Zhōngmóu). Born in Ningbo in eastern China, he grew up in several cities, as his family fled first from the war with Japan and then from the civil war. He wanted to be a writer, but in 1949 he went to the US and studied engineering. After failing the exam for doctoral students at MIT twice, he took a job at a chip maker because it paid one dollar a month more than Ford. In 1958 he joined Texas Instruments, which paid for his doctorate at Stanford and in 1972 put him in charge of its whole chip business. Later he was sidelined, and he left in 1983.<br><br>In 1985, when he was 54, Taiwan's government brought him to the island to head a state research institute, and then asked him to plan a chip company. He was chairman of TSMC from its founding in 1987 until 2018, when he was 86.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), p. 266; <a href=\"https://archive.computerhistory.org/resources/access/text/2013/05/102658129-05-01-acc.pdf\">Oral History of Morris Chang</a> (Computer History Museum, 2007), pp. 2–3, 8; Tekla S. Perry, <a href=\"https://spectrum.ieee.org/morris-chang-foundry-father\">Morris Chang: Foundry Father</a>, <i>IEEE Spectrum</i>, 2011; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Morris_Chang\">Morris Chang</a>, <a href=\"https://zh.wikipedia.org/wiki/%E5%BC%B5%E5%BF%A0%E8%AC%80\">張忠謀</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Morris_Chang_2018-11-12.jpg\">Wikimedia Commons</a> (Mori / Office of the President, CC BY 2.0)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Period::21st_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Economy",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "QjdXQF4-RypsMw",
+      "description": "war that drove his family to Hong Kong and later to Chongqing",
+      "important": true
+    },
+    {
+      "target": "Ty13Smp5Mn0qVQ",
+      "description": "boom that gave him an island ready for more than cheap assembly work",
+      "important": true
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "war that made his family leave Shanghai for Hong Kong in 1948",
+      "important": true
+    },
+    {
+      "target": "bTo1ejhUZlI4Zw",
+      "description": "president who sent him to the APEC summit of 2006 as Taiwan's envoy",
+      "important": true
+    },
+    {
+      "target": "bUI_R180UzAyUA",
+      "description": "his life's work, founded when he was 55",
+      "important": true
+    },
+    {
+      "target": "cSx2KzFJcCpwNQ",
+      "description": "president who sent him to the summits of Asian and Pacific economies (APEC) as Taiwan's envoy",
+      "important": true
+    }
+  ]
+}

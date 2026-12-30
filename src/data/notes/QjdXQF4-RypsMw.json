@@ -15,6 +15,10 @@
   ],
   "relations": [
     {
+      "target": "Q0VRb3BqcmApKg",
+      "description": "later founder of a chip company in Taiwan, whose family fled from this war"
+    },
+    {
       "target": "QklhUS8uay48MA",
       "description": "merged into the world war after the attack on Pearl Harbor",
       "important": true

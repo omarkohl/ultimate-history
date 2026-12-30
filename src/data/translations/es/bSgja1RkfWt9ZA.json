@@ -2,5 +2,12 @@
   "guid": "hN@RNw3s+c",
   "question": "¿Cuándo se gobernó Taiwán desde la China continental antes de 1945?",
   "answer": "Solo bajo la dinastía Qing, desde 1683 hasta que cedió Taiwán a Japón en 1895, y nunca la isla entera: los pueblos indígenas de las montañas quedaron fuera de su control.",
-  "notes": "臺灣清治時期 (Pinyin: Táiwān Qīngzhì Shíqí), «Taiwán bajo el gobierno Qing». Cuando sus tropas tomaron la isla, el emperador Kangxi dijo que no era mayor que «una bola de barro», y hubo funcionarios que querían devolver a todos los colonos al continente y abandonarla. El almirante Shi Lang convenció a la corte de conservarla, para que no la usaran ni los rebeldes ni los neerlandeses. En 1684 pasó a formar parte de Fujian y solo en la década de 1880 fue una provincia propia."
+  "notes": "臺灣清治時期 (Pinyin: Táiwān Qīngzhì Shíqí), «Taiwán bajo el gobierno Qing». Cuando sus tropas tomaron la isla, el emperador Kangxi dijo que no era mayor que «una bola de barro», y hubo funcionarios que querían devolver a todos los colonos al continente y abandonarla. El almirante Shi Lang convenció a la corte de conservarla, para que no la usaran ni los rebeldes ni los neerlandeses. En 1684 pasó a formar parte de Fujian y solo en la década de 1880 fue una provincia propia.",
+  "relations": {
+    "Q2orZ1pSKFhIcA": "dominio europeo sobre parte de la isla, antes de cualquier gobierno de China",
+    "R1FQXkhDRUNRdg": "la época de la respuesta: colonos, revueltas y pueblos indígenas marcaron la isla en este tiempo",
+    "UURRfGYuYHpMOQ": "la campaña con la que empezó este gobierno",
+    "Zlp0Kjs1VnlJOg": "la decisión de la década de 1880 que hizo de la isla una provincia propia",
+    "cWNjdU1hfiNAbg": "Estado chino en Taiwán anterior a los Qing, que no se gobernaba desde la China continental"
+  }
 }

@@ -1,7 +1,7 @@
 {
   "type": "event",
   "name": "Musha Incident",
-  "summary": "Uprising of six Indigenous villages in the mountains of Taiwan, which Japan crushed with aircraft, artillery and gas",
+  "summary": "Indigenous uprising against Japanese rule in the mountains of Taiwan",
   "date_start": "27 October 1930",
   "date_end": "December 1930",
   "picture": "uh_musha-incident.jpg",
@@ -15,6 +15,11 @@
     "UH::Theme::War"
   ],
   "relations": [
+    {
+      "target": "SG9NSmV3dT1nZw",
+      "description": "later blow against Indigenous leaders, by a different government",
+      "important": true
+    },
     {
       "target": "ZChHVktDZmdpew",
       "description": "colonial rule against which the villages rose up",

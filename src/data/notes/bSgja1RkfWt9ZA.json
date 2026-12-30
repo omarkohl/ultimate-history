@@ -13,11 +13,36 @@
   ],
   "relations": [
     {
+      "target": "Q2orZ1pSKFhIcA",
+      "description": "European rule over part of the island, before any government from China",
+      "important": true
+    },
+    {
+      "target": "R1FQXkhDRUNRdg",
+      "description": "the period of the answer: settlers, revolts and Indigenous peoples shaped the island in this time",
+      "important": true
+    },
+    {
+      "target": "UURRfGYuYHpMOQ",
+      "description": "the campaign with which this rule began",
+      "important": true
+    },
+    {
       "target": "UV0lUkpNRzgmPQ",
       "important": true
     },
     {
       "target": "Zl5oPSVCcEFlZg",
+      "important": true
+    },
+    {
+      "target": "Zlp0Kjs1VnlJOg",
+      "description": "the decision of the 1880s that made the island a province of its own",
+      "important": true
+    },
+    {
+      "target": "cWNjdU1hfiNAbg",
+      "description": "Chinese state on Taiwan before the Qing, which was not ruled from mainland China",
       "important": true
     },
     {

@@ -1,0 +1,38 @@
+{
+  "type": "event",
+  "name": "Founding of TSMC",
+  "summary": "Start of the Taiwanese company that became the world's leading maker of advanced computer chips",
+  "date_start": "21 February 1987",
+  "picture": "uh_founding-of-tsmc.jpg",
+  "picture_alt": "Photograph of a TSMC factory in Hsinchu, 2010",
+  "notes": "台灣積體電路製造 (Pinyin: Táiwān Jītǐ Diànlù Zhìzào), \"Taiwan Integrated Circuit Manufacturing\", for short 台積電 (Pinyin: Táijīdiàn). In 1985 Taiwan's government asked the engineer Morris Chang for a plan for a chip company. As he later told it, the island was weak in research, design and sales, and only manufacturing could become a strength. So TSMC became a foundry: it makes only chips designed by other companies and sells none of its own, so customers need not fear it as a rival. The state paid almost half of the capital and the Dutch company Philips over a quarter. This allowed many new firms to design chips without paying for a factory.<br><br>In 2022, 69 percent of the world's capacity for the most advanced processors was in Taiwan. President Tsai Ing-wen has called the industry a \"silicon shield\", and many in Taiwan believe that nobody will risk a war that destroys the factories. It is contested whether this would stop a Chinese attack (Stephan Thome).",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 262, 266–271; <a href=\"https://archive.computerhistory.org/resources/access/text/2013/05/102658129-05-01-acc.pdf\">Oral History of Morris Chang</a> (Computer History Museum, 2007), pp. 9–14; <a href=\"https://investor.tsmc.com/static/annualReports/2016/english/annual2016e.pdf\">TSMC Annual Report 2016</a>; share of Taiwan in 2022: Semiconductor Industry Association and Boston Consulting Group, <a href=\"https://www.semiconductors.org/wp-content/uploads/2024/05/Report_Emerging-Resilience-in-the-Semiconductor-Supply-Chain.pdf\"><i>Emerging Resilience in the Semiconductor Supply Chain</i></a> (2024), Exhibit 6; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/TSMC\">TSMC</a>, <a href=\"https://zh.wikipedia.org/wiki/%E5%8F%B0%E7%A9%8D%E9%9B%BB\">台積電</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:TSMC_Fab5.JPG\">Wikimedia Commons</a> (Peellden, CC BY-SA 3.0)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Economy",
+    "UH::Theme::Science"
+  ],
+  "relations": [
+    {
+      "target": "Q0VRb3BqcmApKg",
+      "description": "founder and chairman for its first 31 years",
+      "important": true
+    },
+    {
+      "target": "Ty13Smp5Mn0qVQ",
+      "description": "boom that created the engineers and part of the capital that a chip company needed",
+      "important": true
+    },
+    {
+      "target": "ZjIyR2Z8SywpLA",
+      "description": "break after which Taiwan looked for other ties to the US, such as the chip industry",
+      "important": true
+    },
+    {
+      "target": "cSx2KzFJcCpwNQ",
+      "description": "president who made the term \"silicon shield\" for the chip industry widely known",
+      "important": true
+    }
+  ]
+}

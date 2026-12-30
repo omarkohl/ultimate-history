@@ -1,7 +1,7 @@
 {
   "type": "person",
   "name": "Tsai Ing-wen",
-  "known_for": "First female president of Taiwan; led the Democratic Progressive Party back to power, after which Beijing broke off official contacts",
+  "known_for": "First female president of Taiwan, who led the Democratic Progressive Party back to power",
   "date_start": "31 August 1956",
   "picture": "uh_tsai-ing-wen.png",
   "picture_alt": "Official portrait photograph of Tsai Ing-wen",
@@ -15,8 +15,18 @@
   ],
   "relations": [
     {
+      "target": "Q0VRb3BqcmApKg",
+      "description": "chip maker who was her envoy to the APEC summits from 2018 to 2023",
+      "important": true
+    },
+    {
       "target": "QTU5dHdObkhgQQ",
       "description": "disputed formula on China that she did not accept as president",
+      "important": true
+    },
+    {
+      "target": "UTJxI1NUX345aw",
+      "description": "mass protest against the China policy of the government before hers",
       "important": true
     },
     {
@@ -32,6 +42,16 @@
     {
       "target": "bTo1ejhUZlI4Zw",
       "description": "president under whom she was in charge of China policy",
+      "important": true
+    },
+    {
+      "target": "bUI_R180UzAyUA",
+      "description": "leading company of the chip industry that she called a \"silicon shield\"",
+      "important": true
+    },
+    {
+      "target": "eWJnZG5LWU16Kg",
+      "description": "rival who beat her in the presidential election of 2012, and whom she later followed",
       "important": true
     }
   ]

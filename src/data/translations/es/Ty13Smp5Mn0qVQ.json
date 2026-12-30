@@ -1,0 +1,17 @@
+{
+  "guid": "E0NrsL4?Qr",
+  "name": "Milagro taiwanés",
+  "summary": "rápido crecimiento que convirtió una isla agrícola pobre en una rica economía industrial",
+  "picture_alt": "Gráfico de líneas de la producción económica por persona en Taiwán de 1820 a 2016, que sube con fuerza a partir de 1960",
+  "notes": "臺灣奇蹟 (Pinyin: Táiwān Qíjī), «milagro de Taiwán». Hacia 1950 Taiwán era una isla agrícola pobre y dañada por la guerra, a la que el gobierno del Kuomintang acababa de huir desde China. Pero el dominio japonés le había dejado ferrocarriles y algo de industria, y EE. UU. envió mucha ayuda. En 1958 el gobierno devaluó la moneda y bajó los impuestos a los exportadores. En cinco años, el azúcar y el arroz pasaron de representar tres cuartas partes de las exportaciones a menos de una cuarta parte. Empresas en su mayoría pequeñas, muchas de ellas familiares, vendieron al extranjero ropa y más tarde productos electrónicos. El Estado creó una industria pesada y un parque científico.<br><br>De 1960 a 1990, los ingresos por persona se multiplicaron aproximadamente por siete. El auge empezó con salarios bajos, que después subieron deprisa, pero tuvo un precio: las fábricas contaminaron la isla y, hasta 1987, los huelguistas podían ser condenados a muerte en virtud de la ley marcial. Los economistas discrepan sobre la causa principal: Douglas Irwin destaca la reforma de 1958; Dani Rodrik, las inversiones que el Estado subvencionó y coordinó.",
+  "relations": {
+    "Q0VRb3BqcmApKg": "ingeniero cuya empresa llevó la joven industria de chips de Taiwán a la cima mundial",
+    "SVE4S3laZy5KeQ": "guerra que trajo de vuelta la ayuda de EE. UU. a la isla",
+    "TUtiZjs9NHNeZQ": "régimen de excepción que prohibió las huelgas y los sindicatos libres mientras crecían las fábricas",
+    "ZChHVktDZmdpew": "época anterior que dejó ferrocarriles y algo de industria, aunque se discute cuánto ayudaron",
+    "a2Ixd1JRWC1TPw": "huida que trajo al gobierno del auge posterior y a alrededor de un millón de refugiados",
+    "bUI_R180UzAyUA": "empresa que ayudó a la isla a pasar de los productos baratos en masa a la alta tecnología",
+    "d1FKc3AtZj96fQ": "primer ministro que puso en marcha un programa de diez grandes proyectos de transporte e industria pesada",
+    "encyZzMpajVGcA": "libertad política, que no llegó hasta que la isla ya era próspera"
+  }
+}

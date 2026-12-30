@@ -12,6 +12,10 @@
   ],
   "relations": [
     {
+      "target": "Q2orZ1pSKFhIcA",
+      "description": "Dutch colony that sold more than 600,000 deerskins to Japan in ten years"
+    },
+    {
       "target": "RSFoR3hvd0lJRw",
       "description": "victory that gave Tokugawa Ieyasu control over Japan and led to this period",
       "important": true

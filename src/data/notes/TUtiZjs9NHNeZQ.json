@@ -1,13 +1,13 @@
 {
   "type": "event",
   "name": "Martial Law in Taiwan",
-  "summary": "Kuomintang emergency rule with military courts and a ban on new parties, the time of the White Terror",
+  "summary": "Decades of Kuomintang emergency rule in Taiwan, with military courts and a ban on new parties",
   "date_start": "20 May 1949",
   "date_end": "15 July 1987",
   "picture": "uh_martial-law-in-taiwan.jpg",
   "picture_alt": "Notice of the Taiwan Provincial Government and the Taiwan Garrison Command declaring martial law, 20 May 1949",
-  "notes": "戒嚴時期 (Pinyin: Jièyán Shíqí; Taiwanese Hokkien: Kài-giâm Sî-kî). The persecution of this time is called the White Terror, 白色恐怖 (Pinyin: Báisè Kǒngbù; Taiwanese Hokkien: Pe̍h-sek Khióng-pò͘). The Taiwan Garrison Command arrested people as communist spies or separatists, often on baseless denunciations; many victims were mainlanders. Steven Phillips estimates 100,000 to 200,000 arrests. Military courts had many people executed; Taiwan's Transitional Justice Commission counted 1,153 death sentences in the verdicts that it examined; higher estimates of the executions are also common. Some date the end of the White Terror to 1991 or 1992, when the last laws used against dissidents were repealed or changed.",
-  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Martial_law_in_Taiwan\">Martial law in Taiwan</a>, <a href=\"https://en.wikipedia.org/wiki/White_Terror_(Taiwan)\">White Terror (Taiwan)</a>, <a href=\"https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E7%99%BD%E8%89%B2%E6%81%90%E6%80%96%E6%99%82%E6%9C%9F\">臺灣白色恐怖時期</a>; Steven Phillips, <i>Between Assimilation and Independence</i> (2003), cited by Thome<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Martial_law_order_taiwan_may_1949.jpg\">Wikimedia Commons</a> (Public domain)",
+  "notes": "戒嚴時期 (Pinyin: Jièyán Shíqí; Taiwanese Hokkien: Kài-giâm Sî-kî), \"martial law period\". The governor of Taiwan, Chen Cheng, declared martial law when the Kuomintang was losing the civil war and feared that communists would come to the island among the refugees. Strikes and demonstrations were forbidden, travel was restricted, and the number of newspapers was strictly limited. Chiang Ching-kuo ended martial law under pressure from a growing opposition. Other emergency rules stayed in force until 1991, and on the islands of Kinmen and Matsu martial law itself lasted until 1992.",
+  "source_license": "Claude<br><br>Sources: Order of 20 May 1949 (臺灣省警備總司令部佈告戒字第壹號), Chinese Wikisource; <a href=\"https://www.taipeitimes.com/News/feat/archives/2016/05/15/2003646284\"><i>Taipei Times</i>, 15 May 2016</a>; Transitional Justice Commission (促進轉型正義委員會), <a href=\"https://themefile.culture.tw/file/2022-05-26/5e2aff28-25ee-4f0e-a2e7-178750360ed2/%E4%BB%BB%E5%8B%99%E6%8E%A8%E5%8B%95%E5%8F%8A%E8%AA%BF%E6%9F%A5%E7%B5%90%E6%9E%9C%E5%A0%B1%E5%91%8A%E6%9B%B8%EF%BC%BF%E6%91%98%E8%A6%81%E7%89%88(%E4%BF%83%E9%80%B2%E8%BD%89%E5%9E%8B%E6%AD%A3%E7%BE%A9%E5%A7%94%E5%93%A1%E6%9C%83110%E5%B9%B45%E6%9C%8826%E6%97%A5%E7%AC%AC76%E6%AC%A1%E5%A7%94%E5%93%A1%E6%9C%83%E6%B1%BA%E8%AD%B0%E9%80%9A%E9%81%8E).pdf\">任務推動及調查結果報告書 摘要版</a> (2021), pp. 30, 53; Dominic Meng-Hsuan Yang, <i>The Great Exodus from China</i> (Cambridge University Press, 2021), p. 180; US State Department, human rights report for 1987 (limit on newspapers); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Martial_law_in_Taiwan\">Martial law in Taiwan</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Martial_law_order_taiwan_may_1949.jpg\">Wikimedia Commons</a> (Public domain)",
   "tags": [
     "UH::Period::20th_Century",
     "UH::Region::Asia::East",
@@ -22,6 +22,11 @@
     {
       "target": "T1JUZ2lgKU5yMA",
       "description": "massacre that could not be discussed in public while martial law lasted",
+      "important": true
+    },
+    {
+      "target": "Ty13Smp5Mn0qVQ",
+      "description": "boom that took place mostly under emergency rule, without the right to strike",
       "important": true
     },
     {
@@ -40,7 +45,7 @@
     },
     {
       "target": "akM5JE1tfEBoSg",
-      "description": "leader who took part in 970 of the 1,153 death sentences of the military courts; in 259 of these cases a milder verdict had been changed to death",
+      "description": "leader who kept it in force until his death",
       "important": true
     },
     {
@@ -51,6 +56,11 @@
     {
       "target": "d1FKc3AtZj96fQ",
       "description": "president who lifted martial law in 1987 after he had long enforced it as head of security",
+      "important": true
+    },
+    {
+      "target": "dFtnJEFIeGZmPQ",
+      "description": "persecution of real and supposed opponents that this emergency rule made possible",
       "important": true
     },
     {

@@ -1,0 +1,49 @@
+{
+  "type": "period",
+  "name": "Dutch Formosa",
+  "summary": "Trading colony in southwest Taiwan that drew in large numbers of Chinese settlers",
+  "date_start": "1624",
+  "date_end": "1662",
+  "picture": "uh_dutch-formosa.jpg",
+  "picture_alt": "Drawing of an assembly of Dutch officials and Indigenous village leaders on Taiwan, by Caspar Schmalkalden, 1652",
+  "notes": "臺灣荷蘭統治時期 (Pinyin: Táiwān Hélán Tǒngzhì Shíqí), \"period of Dutch rule in Taiwan\". \"Formosa\" comes from the Portuguese <i>Ilha Formosa</i>, \"beautiful island\". In 1624 the Dutch East India Company settled in the southwest, in today's Tainan, to trade with China and Japan. It built Fort Zeelandia there, and in 1642 it drove the Spanish from their base in the north. It demanded deerskins or rice from many Indigenous villages and sold the skins to Japan. After the people of the small island of Lamey had killed Dutch sailors, the Company sent soldiers in 1636, who filled a cave with smoke while islanders were hiding inside. By the Company's own count, 405 islanders died in all and 697 were deported.<br><br>To grow rice and sugar, the Company attracted farmers from China, and the number of Chinese on the island rose from at most 2,000 to 15,000 or more by 1650. Thousands of the settlers rebelled in 1652; an estimated 2,600 to 3,000 died, most of them at the hands of the Company's Indigenous allies.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 23–26; Chiu Hsin-hui, <a href=\"https://hdl.handle.net/1887/11953\"><i>The Colonial \"Civilizing Process\" in Dutch Formosa, 1624–1662</i></a> (PhD thesis, Leiden University, 2007), pp. 4–5, 49, 65–66, 73–74, 77, 142, 152–153, 170–172, 259; Marné Strydom, Pride and Prejudice, <i>Itinerario</i> 27/2 (2003), only the online extract; Dominic Meng-Hsuan Yang, <i>The Great Exodus from China</i> (Cambridge University Press, 2021), p. 12; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Dutch_Formosa\">Dutch Formosa</a>, <a href=\"https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%8D%B7%E8%98%AD%E7%B5%B1%E6%B2%BB%E6%99%82%E6%9C%9F\">臺灣荷蘭統治時期</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Landdag.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Economy",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "R1FQXkhDRUNRdg",
+      "description": "later period in which far more settlers came from China",
+      "important": true
+    },
+    {
+      "target": "S0w8Qld-VVN8aQ",
+      "description": "commander who ended the colony after a siege of nine months",
+      "important": true
+    },
+    {
+      "target": "Yy56Zmc7N3VUXw",
+      "description": "war of the Dutch against Spain, which the Company carried to Asia",
+      "important": true
+    },
+    {
+      "target": "b010ZFZjUUxFYw",
+      "description": "time when Japan bought deerskins from the island and its ban on voyages abroad removed rivals of the Dutch",
+      "important": true
+    },
+    {
+      "target": "cWNjdU1hfiNAbg",
+      "description": "came after it: first Chinese state on the island",
+      "important": true
+    },
+    {
+      "target": "dFVBXmRnazA2WA",
+      "description": "defeat that ended the colony",
+      "important": true
+    }
+  ]
+}

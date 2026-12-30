@@ -1,13 +1,15 @@
 {
   "guid": "Jp/t(sps2d",
   "name": "República de Formosa",
-  "summary": "Estado proclamado en Taiwán para que la isla no pasara a Japón; las tropas japonesas la conquistaron en cinco meses de guerra",
+  "summary": "Estado efímero proclamado en Taiwán para impedir que la isla pasara a Japón",
   "picture_alt": "Bandera de la República de Formosa: un tigre amarillo sobre fondo azul",
   "notes": "臺灣民主國 (Pinyin: Táiwān Mínzhǔguó; Taiwanés: Tâi-oân Bîn-chú-kok). Los Qing acababan de ceder Taiwán a Japón. Unos notables locales encabezados por el letrado Qiu Fengjia proclamaron el Estado y convencieron al último gobernador Qing, Tang Jingsong, de que fuera su presidente. Tang huyó a China en menos de dos semanas, pero soldados Qing y milicias hakka siguieron luchando, y el general Liu Yongfu asumió el mando en Tainan. La bandera mostraba un tigre amarillo. El nombre de la era, 永清 (Yǒngqīng), «Qing para siempre», muestra que el Estado quería seguir con China, no separarse de ella. Ninguna potencia extranjera lo reconoció.",
   "relations": {
+    "R1FQXkhDRUNRdg": "época de gobierno chino que la república intentó salvar",
     "SlpvO1VlcGQ3JQ": "época de guerras y tierras perdidas en la que los nacionalistas chinos incluyen la entrega de Taiwán",
     "Sml7TFJlMGhZTg": "tratado de paz en el que Japón renunció a Taiwán medio siglo después",
     "ZChHVktDZmdpew": "dominio colonial que este Estado debía impedir",
+    "Zlp0Kjs1VnlJOg": "decisión que había creado el cargo de gobernador, cuyo último titular fue presidente de la república",
     "cik7L3k_Tmc2YQ": "tratado de paz que entregó Taiwán a Japón y llevó así a la proclamación de la república"
   }
 }

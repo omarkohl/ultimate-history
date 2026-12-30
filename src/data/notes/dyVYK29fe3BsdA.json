@@ -1,7 +1,7 @@
 {
   "type": "person",
   "name": "Peng Ming-min",
-  "known_for": "Taiwanese law professor who called for the overthrow of Chiang Kai-shek's regime and in exile became the best-known voice of Taiwan independence",
+  "known_for": "Taiwanese law professor who in exile became the best-known voice of Taiwan independence",
   "date_start": "15 August 1923",
   "date_end": "8 April 2022",
   "picture": "uh_peng-ming-min.jpg",
@@ -42,6 +42,11 @@
     {
       "target": "azU8fnZtUUJUQQ",
       "description": "founding of the party whose first presidential candidate he became",
+      "important": true
+    },
+    {
+      "target": "dFtnJEFIeGZmPQ",
+      "description": "persecution that led to his arrest and exile",
       "important": true
     },
     {

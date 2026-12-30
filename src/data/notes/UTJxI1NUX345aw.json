@@ -1,0 +1,39 @@
+{
+  "type": "event",
+  "name": "Sunflower Movement",
+  "summary": "Occupation of Taiwan's parliament by students and activists against a trade agreement with China",
+  "date_start": "18 March 2014",
+  "date_end": "10 April 2014",
+  "picture": "uh_sunflower-movement.jpg",
+  "picture_alt": "Photograph of protesters with sunflowers at the rally of 30 March 2014 in Taipei",
+  "notes": "太陽花學運 (Pinyin: Tàiyánghuā Xuéyùn; Taiwanese Hokkien: Thài-iông-hoe Ha̍k-ūn), \"Sunflower student movement\", after the flowers that a florist sent to the protesters. In 2013 the government of President Ma Ying-jeou signed an agreement with China to open many service industries on both sides. Supporters expected gains from the larger market; opponents feared harm to small firms and more Chinese influence. The parties had agreed to review the text article by article. But on 17 March 2014, while opposition lawmakers blocked the podium, a lawmaker of Ma's party took thirty seconds to declare the review finished, arguing that the time limit had passed. The next evening protesters broke into the parliament.<br><br>On 23 March another group of protesters occupied the cabinet building, and the police drove them out with batons and water cannons. Between 150 and more than 500 protesters were injured, depending on the source, as well as police officers. The protesters left the parliament after its speaker had promised to keep the agreement off the agenda until there was a law on supervising such agreements. The trade agreement never took effect.",
+  "source_license": "Claude<br><br>Sources: Ming-sho Ho, \"Occupy Congress in Taiwan\", <i>Journal of East Asian Studies</i> 15 (2015), pp. 69–70, 78–79, 82, 85, 89–91, 94; Ian Rowen, \"Inside Taiwan's Sunflower Movement\", <i>Journal of Asian Studies</i> 74/1 (2015); JoAnn Fan, <a href=\"https://www.brookings.edu/articles/the-economics-of-the-cross-strait-services-agreement/\">The Economics of the Cross-Strait Services Agreement</a> (Brookings, 2014), for the view of the supporters; on the injured police: Wikipedia: <a href=\"https://zh.wikipedia.org/wiki/323%E4%BD%94%E9%A0%98%E8%A1%8C%E6%94%BF%E9%99%A2%E4%BA%8B%E4%BB%B6\">323佔領行政院事件</a>; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Sunflower_Student_Movement\">Sunflower Student Movement</a>, <a href=\"https://en.wikipedia.org/wiki/Cross-Strait_Service_Trade_Agreement\">Cross-Strait Service Trade Agreement</a>, <a href=\"https://zh.wikipedia.org/wiki/%E5%A4%AA%E9%99%BD%E8%8A%B1%E5%AD%B8%E9%81%8B\">太陽花學運</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E9%99%BD%E8%8A%B1%E5%AD%B8%E9%81%8B_2014-03-30_(13511817955).jpg\">Wikimedia Commons</a> (othree, CC BY 2.0)",
+  "tags": [
+    "UH::Period::21st_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "azU8fnZtUUJUQQ",
+      "description": "origin of the party, then in opposition, that gained most when voters turned away from the Kuomintang",
+      "important": true
+    },
+    {
+      "target": "cSx2KzFJcCpwNQ",
+      "description": "politician whose party won the presidency and its first majority in parliament two years later",
+      "important": true
+    },
+    {
+      "target": "eWJnZG5LWU16Kg",
+      "description": "president whose policy of closer ties with China set off the protest",
+      "important": true
+    },
+    {
+      "target": "encyZzMpajVGcA",
+      "description": "time of an earlier student protest named after a flower, the Wild Lily movement of 1990",
+      "important": true
+    }
+  ]
+}

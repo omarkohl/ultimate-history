@@ -1,7 +1,7 @@
 {
   "type": "event",
   "name": "1992 Consensus",
-  "summary": "Talks and letters in which Taipei and Beijing left aside what \"one China\" means; whether they reached an agreement is disputed",
+  "summary": "Understanding on \"one China\" between Taipei and Beijing whose very existence is disputed",
   "date_start": "October 1992",
   "date_end": "3 December 1992",
   "notes": "九二共識 (Pinyin in Taiwan: Jiǔ'èr Gòngshì; Taiwanese Hokkien: Kiú-jī Kiōng-sek). Semi-official bodies met in Hong Kong about documents and registered mail. The talks broke off, and letters followed. There is no joint document. The Kuomintang sums the letters up as \"one China, different interpretations\" (一中各表, Pinyin: Yīzhōng Gèbiǎo), with the Republic of China as the one China. Beijing rejects this reading and makes its own, the one-China principle, a condition for official talks. The Democratic Progressive Party says that there were talks, but no consensus. Su Chi, the minister for China policy in Taipei, coined the name only in 2000. According to Stephan Thome, both sides left out a question that they could not solve. But they agreed, without asking the people of Taiwan, that Taiwan and China belong together.",
@@ -35,6 +35,11 @@
     {
       "target": "cSx2KzFJcCpwNQ",
       "description": "president who did not accept the consensus, whereupon Beijing broke off official contacts",
+      "important": true
+    },
+    {
+      "target": "eWJnZG5LWU16Kg",
+      "description": "president whose government used it as the basis for new talks with Beijing from 2008",
       "important": true
     }
   ]

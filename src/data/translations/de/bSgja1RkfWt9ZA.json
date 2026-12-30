@@ -2,5 +2,12 @@
   "guid": "fG,**?RM1l",
   "question": "Wann wurde Taiwan vor 1945 vom chinesischen Festland aus regiert?",
   "answer": "Nur unter der Qing-Dynastie, von 1683 bis zur Abtretung an Japan 1895, und nie die ganze Insel: Die indigenen Völker der Berge blieben außerhalb ihrer Kontrolle.",
-  "notes": "臺灣清治時期 (Pinyin: Táiwān Qīngzhì Shíqí), „Taiwan unter der Herrschaft der Qing“. Als seine Truppen die Insel eroberten, nannte Kaiser Kangxi sie „nicht größer als ein Klumpen Dreck“, und Beamte wollten alle Siedler auf das Festland zurückholen und sie aufgeben. Admiral Shi Lang überzeugte den Hof, sie zu behalten, damit weder Rebellen noch die Niederländer sie nutzen konnten. 1684 wurde sie Teil von Fujian und erst in den 1880er Jahren eine eigene Provinz."
+  "notes": "臺灣清治時期 (Pinyin: Táiwān Qīngzhì Shíqí), „Taiwan unter der Herrschaft der Qing“. Als seine Truppen die Insel eroberten, nannte Kaiser Kangxi sie „nicht größer als ein Klumpen Dreck“, und Beamte wollten alle Siedler auf das Festland zurückholen und sie aufgeben. Admiral Shi Lang überzeugte den Hof, sie zu behalten, damit weder Rebellen noch die Niederländer sie nutzen konnten. 1684 wurde sie Teil von Fujian und erst in den 1880er Jahren eine eigene Provinz.",
+  "relations": {
+    "Q2orZ1pSKFhIcA": "europäische Herrschaft über einen Teil der Insel, noch vor der ersten Regierung aus China",
+    "R1FQXkhDRUNRdg": "die Zeit, um die es in der Antwort geht: Siedler, Aufstände und indigene Völker prägten damals die Insel",
+    "UURRfGYuYHpMOQ": "der Feldzug, mit dem diese Herrschaft begann",
+    "Zlp0Kjs1VnlJOg": "der Beschluss aus den 1880er-Jahren, der die Insel zu einer eigenen Provinz machte",
+    "cWNjdU1hfiNAbg": "chinesischer Staat auf Taiwan vor den Qing, der nicht vom chinesischen Festland aus regiert wurde"
+  }
 }

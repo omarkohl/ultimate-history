@@ -1,7 +1,7 @@
 {
   "type": "period",
   "name": "Taiwan under Japanese rule",
-  "summary": "An island's fifty years as Tokyo's first colony, with new railways, but also severe discrimination and repression",
+  "summary": "Colonial rule that modernized Taiwan but violently suppressed the local population",
   "date_start": "1895",
   "date_end": "1945",
   "picture": "uh_taiwan-under-japanese-rule.jpg",
@@ -18,9 +18,32 @@
       "important": true
     },
     {
+      "target": "R1FQXkhDRUNRdg",
+      "description": "earlier period from which Japan took over the division of the population into ethnic groups",
+      "important": true
+    },
+    {
       "target": "RGEhOE4hS08hPw",
       "description": "handover to China that ended colonial rule",
       "important": true
+    },
+    {
+      "target": "S0w8Qld-VVN8aQ",
+      "description": "conqueror with a Japanese mother, whom the colonial government used as a symbol of old ties to Japan",
+      "important": true
+    },
+    {
+      "target": "SG9NSmV3dT1nZw",
+      "description": "death of men whom colonial schools had trained"
+    },
+    {
+      "target": "Ty13Smp5Mn0qVQ",
+      "description": "later boom that built on railways and industry from this time, though how much they helped is disputed",
+      "important": true
+    },
+    {
+      "target": "Y1AjOGNDLEFwSg",
+      "description": "first Japanese campaign on the island, two decades before the colony"
     },
     {
       "target": "YmAxYm8xJk9yMw",
@@ -30,6 +53,10 @@
       "target": "Zl5oPSVCcEFlZg",
       "description": "state that was founded to prevent this rule and fell within five months",
       "important": true
+    },
+    {
+      "target": "Zlp0Kjs1VnlJOg",
+      "description": "earlier Chinese program with a railway and wars in the mountains, which the Japanese continued"
     },
     {
       "target": "bF40K1Fqam84Uw",

@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Taiwan before 1895 and since 1949: 19 notes in all four languages, from Dutch Formosa, Koxinga and the Mudan Incident to the
+  White Terror, the Taiwan Miracle, TSMC and the Sunflower Movement, with questions about the rulers of Taiwan, the three
+  Strait crises, "one China" and the status quo
 - Modern China and Taiwan: 64 notes in all four languages, from the Treaty of Shimonoseki and Taiwan under Japanese rule to
   the Chinese Civil War, martial law in Taiwan, its democratization and Tsai Ing-wen, with questions about Chinese and
   Taiwanese nationalism

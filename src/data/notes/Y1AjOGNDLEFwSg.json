@@ -1,0 +1,44 @@
+{
+  "type": "event",
+  "name": "Mudan Incident",
+  "summary": "Japanese attack on Indigenous villages, officially to punish the killing of shipwrecked islanders",
+  "date_start": "6 May 1874",
+  "date_end": "3 December 1874",
+  "picture": "uh_mudan-incident.jpg",
+  "picture_alt": "Photograph of the Japanese commander Saigo Tsugumichi with leaders of Indigenous villages, 1874",
+  "notes": "牡丹社事件 (Pinyin: Mǔdānshè Shìjiàn), \"Mudan Village Incident\"; Japanese: 台湾出兵 (Taiwan Shuppei), \"sending troops to Taiwan\". The name Mudan Incident is used for the killing of shipwrecked islanders in 1871 and for the Japanese expedition of 1874 that it led to; the dates here are those of the expedition. In 1871 a ship from the Ryukyu Islands, a kingdom that paid tribute to China but was also under Japanese control, was wrecked on Taiwan's southeast coast. Paiwan villagers killed 54 of the survivors, for reasons that are still disputed. When Japan complained, officials of China's Qing dynasty replied, according to the Japanese record, that these Indigenous people were beyond their jurisdiction. Japan took this to mean that the land belonged to no state. The historian Robert Eskildsen argues that Japan's more important aim was to found colonies there.<br><br>In May 1874 about 3,500 soldiers landed and burned Mudan and other villages. Only about a dozen soldiers died in the fighting, but more than 500 died of disease. They left after China had agreed to pay compensation. The agreement called the victims people of Japan, and in 1879 Japan annexed the Ryukyus. To hold Taiwan more firmly, the Qing now let people from China move there freely and had roads built through the mountains, which led to new fighting with Indigenous peoples.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), p. 28 and note 13; Norihito Mizuno, <a href=\"http://chinajapan.org/articles/16/8\">Qing China's Reaction to the 1874 Japanese Expedition</a>, <i>Sino-Japanese Studies</i> 16 (2009), pp. 101–104, 113, 121–122; Robert Eskildsen, <a href=\"https://icu.repo.nii.ac.jp/record/2903/files/ACS38_04Eskildsen.pdf\">Suitable Ships and the Hard Work of Imperialism</a>, <i>Asian Cultural Studies</i> 38 (2012), pp. 47–58; Nikolaos Mavropoulos, <a href=\"https://www.athensjournals.gr/history/2018-4-4-4-Mavropoulos.pdf\">The First Japanese Effort to Colonize Taiwan</a>, <i>Athens Journal of History</i> 4/4 (2018), pp. 317–324 (cites Kim for the dead); Agreement of 31 October 1874, in <a href=\"https://history.state.gov/historicaldocuments/frus1875v01/d133\">Foreign Relations of the United States, 1875</a>; Lien Heng, <i>臺灣通史</i>, vol. 15, Chinese Wikisource; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Japanese_invasion_of_Taiwan_(1874)\">Japanese invasion of Taiwan (1874)</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Soldiers_of_the_Japanese_expedition_in_Taiwan.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "R1FQXkhDRUNRdg",
+      "description": "period in which the Qing never controlled the island's mountains and east coast",
+      "important": true
+    },
+    {
+      "target": "ZChHVktDZmdpew",
+      "description": "later colonial rule; Sakuma Samata, an officer of the expedition, became its governor-general in 1906",
+      "important": true
+    },
+    {
+      "target": "Zlp0Kjs1VnlJOg",
+      "description": "decision about the island eleven years later, after a second foreign attack",
+      "important": true
+    },
+    {
+      "target": "cik7L3k_Tmc2YQ",
+      "description": "treaty with which Japan gained the whole island 21 years later",
+      "important": true
+    },
+    {
+      "target": "dTtxZ0E0Ql5qOQ",
+      "description": "emperor in whose reign Japan sent its new army overseas for the first time",
+      "important": true
+    }
+  ]
+}

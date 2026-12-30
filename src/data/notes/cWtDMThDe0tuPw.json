@@ -17,6 +17,11 @@
   ],
   "relations": [
     {
+      "target": "UURRfGYuYHpMOQ",
+      "description": "earlier expansion of the same empire, by sea instead of by land",
+      "important": true
+    },
+    {
       "target": "Z21daUE9OCkzag",
       "description": "revolution after which the Republic of China claimed all lands of the Qing, including Xinjiang",
       "important": true

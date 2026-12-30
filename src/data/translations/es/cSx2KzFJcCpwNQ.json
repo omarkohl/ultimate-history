@@ -1,13 +1,17 @@
 {
   "guid": "ua{*/#d1Lp",
   "name": "Tsai Ing-wen",
-  "known_for": "primera presidenta de Taiwán; llevó de nuevo al poder al Partido Democrático Progresista, tras lo cual Pekín rompió los contactos oficiales",
+  "known_for": "primera presidenta de Taiwán, que llevó de nuevo al poder al Partido Democrático Progresista",
   "picture_alt": "Fotografía oficial de Tsai Ing-wen",
   "notes": "蔡英文 (Pinyin: Cài Yīngwén; Taiwanés: Chhòa Eng-bûn). Los caracteres 英文 significan también «lengua inglesa». Una de sus abuelas pertenecía a los paiwán, un pueblo indígena. Como profesora de Derecho ayudó a redactar la fórmula de Lee Teng-hui de las «relaciones especiales de Estado a Estado» con China. Con Chen Shui-bian estuvo a cargo de la política hacia China, y en 2004 ingresó en el Partido Democrático Progresista.<br><br>Cuando llegó a la presidencia en 2016, Pekín rompió todos los contactos oficiales porque ella no aceptaba el «Consenso de 1992». En los años siguientes, diez países pasaron de reconocer a Taipéi a reconocer a Pekín. En 2019, tras una sentencia del Tribunal Constitucional, Taiwán fue el primer país de Asia en permitir el matrimonio entre personas del mismo sexo.<br><br>En enero de 2020, durante las protestas de Hong Kong, fue reelegida con un récord de 8,17 millones de votos. Después dijo que Taiwán no necesitaba declarar la independencia porque ya era un país independiente llamado República de China (Taiwán). Su presidencia terminó en 2024.",
   "relations": {
+    "Q0VRb3BqcmApKg": "fabricante de chips que fue su enviado a las cumbres de la APEC de 2018 a 2023",
     "QTU5dHdObkhgQQ": "fórmula controvertida sobre China que ella no aceptó como presidenta",
+    "UTJxI1NUX345aw": "protesta masiva contra la política hacia China del gobierno anterior al suyo",
     "YmAxYm8xJk9yMw": "presidente al que asesoró sobre el estatus jurídico de Taiwán",
     "azU8fnZtUUJUQQ": "fundación del partido en el que ingresó en 2004 y al que después llevó a la victoria",
-    "bTo1ejhUZlI4Zw": "presidente bajo el que estuvo a cargo de la política hacia China"
+    "bTo1ejhUZlI4Zw": "presidente bajo el que estuvo a cargo de la política hacia China",
+    "bUI_R180UzAyUA": "principal empresa de la industria de los chips, a la que ella llamó «escudo de silicio»",
+    "eWJnZG5LWU16Kg": "rival que la venció en las elecciones presidenciales de 2012 y al que ella sucedió más tarde"
   }
 }

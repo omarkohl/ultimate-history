@@ -15,6 +15,11 @@
   ],
   "relations": [
     {
+      "target": "R1FQXkhDRUNRdg",
+      "description": "period that ended with it, ten years after the court had decided to make Taiwan a province",
+      "important": true
+    },
+    {
       "target": "RGEhOE4hS08hPw",
       "description": "end of the Japanese rule over Taiwan that the treaty had begun",
       "important": true
@@ -40,6 +45,10 @@
       "important": true
     },
     {
+      "target": "Y1AjOGNDLEFwSg",
+      "description": "earlier Japanese attack on the island, which ended with a payment instead of a colony"
+    },
+    {
       "target": "ZChHVktDZmdpew",
       "description": "fifty years of colonial rule that began with the treaty",
       "important": true
@@ -48,6 +57,10 @@
       "target": "Zl5oPSVCcEFlZg",
       "description": "state proclaimed on Taiwan five weeks later to stop the handover to Japan",
       "important": true
+    },
+    {
+      "target": "Zlp0Kjs1VnlJOg",
+      "description": "decision that had made the island a province only ten years before China gave it up"
     },
     {
       "target": "bWJkdF0qbE5YeQ",

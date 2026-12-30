@@ -1,7 +1,7 @@
 {
   "type": "event",
   "name": "Republic of Formosa",
-  "summary": "State proclaimed on Taiwan to keep the island from Japan; Japanese troops conquered it in five months of war",
+  "summary": "Short-lived state proclaimed on Taiwan to prevent a Japanese takeover",
   "date_start": "23 May 1895",
   "date_end": "21 October 1895",
   "picture": "uh_republic-of-formosa.png",
@@ -16,6 +16,11 @@
   ],
   "relations": [
     {
+      "target": "R1FQXkhDRUNRdg",
+      "description": "period of Chinese rule that the republic tried to save",
+      "important": true
+    },
+    {
       "target": "SlpvO1VlcGQ3JQ",
       "description": "period of lost wars and lost lands to which Chinese nationalists count the handover of Taiwan",
       "important": true
@@ -28,6 +33,11 @@
     {
       "target": "ZChHVktDZmdpew",
       "description": "colonial rule that the state was founded to prevent",
+      "important": true
+    },
+    {
+      "target": "Zlp0Kjs1VnlJOg",
+      "description": "decision that had created the office of governor, whose last holder became president of the republic",
       "important": true
     },
     {

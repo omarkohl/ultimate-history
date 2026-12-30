@@ -1,0 +1,43 @@
+{
+  "type": "person",
+  "name": "Ma Ying-jeou",
+  "known_for": "President of Taiwan who sought closer ties with Beijing and met Xi Jinping",
+  "date_start": "13 July 1950",
+  "picture": "uh_ma-ying-jeou.jpg",
+  "picture_alt": "Official portrait photograph of Ma Ying-jeou, 2008",
+  "notes": "馬英九 (Pinyin: Mǎ Yīngjiǔ; Taiwanese Hokkien: Má Eng-kiú). Born in Hong Kong to a family from mainland China, he came to Taiwan as a small child, studied law in Taipei and the US, and in 1981 became the interpreter of President Chiang Ching-kuo. He was mayor of Taipei from 1998 to 2006 and president from 2008 to 2016 for the Kuomintang, under the formula \"no unification, no independence, no use of force\". Regular direct flights to China began, and a trade agreement followed in 2010. Another one stalled when students and activists occupied the parliament in 2014, and never took effect. When he met Xi Jinping in Singapore in 2015, it was the first meeting of the leaders of both sides since the civil war.<br><br>He was charged over his expenses as mayor in 2007 and in two more cases after his presidency, but acquitted each time. In 2023 he became the first former president to visit mainland China since 1949.",
+  "source_license": "Claude<br><br>Sources: Dominic Meng-Hsuan Yang, <i>The Great Exodus from China</i> (Cambridge University Press, 2021), p. 188; <a href=\"https://udn.com/news/story/7321/9616268\">United Daily News, 9 July 2026</a>; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Ma_Ying-jeou\">Ma Ying-jeou</a>, <a href=\"https://en.wikipedia.org/wiki/Economic_Cooperation_Framework_Agreement\">Economic Cooperation Framework Agreement</a>, <a href=\"https://zh.wikipedia.org/wiki/%E9%A6%AC%E8%8B%B1%E4%B9%9D\">馬英九</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Ma_Ying-jeou_MOFA_Presidential_Portrait_2008.png\">Wikimedia Commons</a> (Ministry of Foreign Affairs, open data license of Taiwan's government)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Period::21st_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QTU5dHdObkhgQQ",
+      "description": "formula on which he based his talks with Beijing",
+      "important": true
+    },
+    {
+      "target": "UTJxI1NUX345aw",
+      "description": "protest that weakened him and his party in his second term",
+      "important": true
+    },
+    {
+      "target": "bTo1ejhUZlI4Zw",
+      "description": "rival whom he beat in Taipei in 1998 and followed as president ten years later",
+      "important": true
+    },
+    {
+      "target": "cSx2KzFJcCpwNQ",
+      "description": "rival who lost to him in 2012, but followed him as president in 2016",
+      "important": true
+    },
+    {
+      "target": "d1FKc3AtZj96fQ",
+      "description": "president who gave him his first post in politics",
+      "important": true
+    }
+  ]
+}

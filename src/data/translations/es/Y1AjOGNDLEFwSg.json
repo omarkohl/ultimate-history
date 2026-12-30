@@ -1,0 +1,14 @@
+{
+  "guid": "mj`t|g2+.%",
+  "name": "Incidente de Mudan",
+  "summary": "ataque japonés a aldeas indígenas, oficialmente para castigar la matanza de isleños náufragos",
+  "picture_alt": "Fotografía del comandante japonés Saigo Tsugumichi con jefes de aldeas indígenas, 1874",
+  "notes": "牡丹社事件 (Pinyin: Mǔdānshè Shìjiàn), «incidente de la aldea de Mudan»; en japonés, 台湾出兵 (Taiwan Shuppei), «envío de tropas a Taiwán». El nombre de Incidente de Mudan se usa tanto para la matanza de isleños náufragos en 1871 como para la expedición japonesa de 1874 a la que dio lugar; las fechas que se dan aquí son las de la expedición. En 1871 naufragó en la costa sureste de Taiwán un barco de las islas Ryukyu, un reino que pagaba tributo a China pero estaba también bajo control japonés. Aldeanos paiwán mataron a 54 de los supervivientes, por motivos que aún se discuten. Cuando Japón protestó, funcionarios de la dinastía Qing de China respondieron, según el acta japonesa, que estos indígenas estaban fuera de su jurisdicción. Japón lo interpretó en el sentido de que la tierra no pertenecía a ningún Estado. El historiador Robert Eskildsen sostiene que el objetivo más importante de Japón era fundar allí colonias.<br><br>En mayo de 1874 desembarcaron unos 3500 soldados, que quemaron Mudan y otras aldeas. En los combates murieron solo alrededor de una docena de soldados, pero más de 500 murieron de enfermedades. Se marcharon después de que China aceptara pagar una indemnización. El acuerdo llamaba a las víctimas súbditos de Japón, y en 1879 Japón se anexionó las Ryukyu. Para afianzar su dominio sobre Taiwán, los Qing permitieron entonces que la gente de China se trasladara allí libremente e hicieron construir caminos a través de las montañas, lo que llevó a nuevos combates con los pueblos indígenas.",
+  "relations": {
+    "R1FQXkhDRUNRdg": "época en la que los Qing nunca controlaron las montañas ni la costa oriental de la isla",
+    "ZChHVktDZmdpew": "dominio colonial posterior; Sakuma Samata, oficial de la expedición, fue su gobernador general desde 1906",
+    "Zlp0Kjs1VnlJOg": "decisión sobre la isla once años después, tras un segundo ataque extranjero",
+    "cik7L3k_Tmc2YQ": "tratado con el que Japón obtuvo toda la isla 21 años después",
+    "dTtxZ0E0Ql5qOQ": "emperador en cuyo reinado Japón envió por primera vez su nuevo ejército a ultramar"
+  }
+}

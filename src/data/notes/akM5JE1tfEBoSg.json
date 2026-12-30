@@ -1,7 +1,7 @@
 {
   "type": "person",
   "name": "Chiang Kai-shek",
-  "known_for": "Leader of Nationalist China in the war against Japan, who lost the civil war to the Communists and withdrew to Taiwan",
+  "known_for": "Leader of Nationalist China who lost the civil war to the Communists and withdrew to Taiwan",
   "date_start": "31 October 1887",
   "date_end": "5 April 1975",
   "picture": "uh_chiang-kai-shek.png",
@@ -31,6 +31,10 @@
     {
       "target": "RGEhOE4hS08hPw",
       "description": "handover of Taiwan to his government, which had publicly demanded the island since 1942"
+    },
+    {
+      "target": "SG9NSmV3dT1nZw",
+      "description": "case in which he let prison terms be turned into death sentences"
     },
     {
       "target": "SiZ-MV9kQjYpKw",
@@ -121,6 +125,11 @@
     {
       "target": "d1FKc3AtZj96fQ",
       "description": "son who ran his security services on Taiwan and became president three years after his death",
+      "important": true
+    },
+    {
+      "target": "dFtnJEFIeGZmPQ",
+      "description": "persecution in Taiwan under his rule, in which he personally reviewed thousands of verdicts",
       "important": true
     },
     {

@@ -1,7 +1,7 @@
 {
   "type": "event",
   "name": "US recognition of the People's Republic of China",
-  "summary": "Step by which Washington recognized Beijing as the only legal government of China and broke off diplomatic relations with Taiwan",
+  "summary": "Washington's switch of diplomatic relations from Taipei to Beijing",
   "date_start": "1 January 1979",
   "picture": "uh_us-recognition-of-the-peoples-republic-of-china.jpg",
   "picture_alt": "Jimmy Carter, Richard Nixon and Deng Xiaoping at the state dinner in Washington in January 1979",
@@ -33,6 +33,10 @@
       "target": "ZzkhQ19qYmxtVg",
       "description": "period in which China and the US moved closer together against the Soviet Union",
       "important": true
+    },
+    {
+      "target": "bUI_R180UzAyUA",
+      "description": "company that was meant to give Taiwan a new tie to the US after the official ones were cut"
     },
     {
       "target": "c0Nia3dSczlkVw",

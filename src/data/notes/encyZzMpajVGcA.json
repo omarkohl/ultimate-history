@@ -1,7 +1,7 @@
 {
   "type": "event",
   "name": "Democratization of Taiwan",
-  "summary": "Peaceful change from the one-party rule of the Kuomintang to free elections, within ten years of the end of martial law",
+  "summary": "Peaceful change from the one-party rule of the Kuomintang to free elections",
   "date_start": "1987",
   "date_end": "1996",
   "picture": "uh_democratization-of-taiwan.jpg",
@@ -26,6 +26,16 @@
       "important": true
     },
     {
+      "target": "Ty13Smp5Mn0qVQ",
+      "description": "boom that brought prosperity first, while political freedom came only near its end",
+      "important": true
+    },
+    {
+      "target": "UTJxI1NUX345aw",
+      "description": "later student protest with a flower as its symbol, now against a freely elected government",
+      "important": true
+    },
+    {
       "target": "YmAxYm8xJk9yMw",
       "description": "president who received the protesting students and carried out the reforms",
       "important": true
@@ -43,6 +53,11 @@
     {
       "target": "d1FKc3AtZj96fQ",
       "description": "president who ended martial law, but died before the free elections",
+      "important": true
+    },
+    {
+      "target": "dFtnJEFIeGZmPQ",
+      "description": "persecution that ended with this change",
       "important": true
     },
     {

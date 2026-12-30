@@ -2,8 +2,8 @@
   "type": "qa",
   "question": "What is the difference between benshengren and waishengren in Taiwan?",
   "answer": "Benshengren are the families who lived on Taiwan before 1945, mostly Hoklo and Hakka. Waishengren came from the mainland after 1945, most of them with the Nationalists around 1949; their children count too.",
-  "notes": "本省人 (Pinyin: běnshěngrén), \"people of this province\"; 外省人 (Pinyin: wàishěngrén), \"people from other provinces\". The newcomers were a small part of the population; estimates run from 950,000 to two million (Dominic Yang). Many were poor soldiers and refugees who hoped to go home soon, and until 1987 they could not visit their families on the mainland. But for decades most of the high posts went to people from this group. Hoklo and Hakka are Han groups whose ancestors came from Fujian and Guangdong; Indigenous people are usually counted separately.",
-  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Benshengren\">Benshengren</a>, <a href=\"https://en.wikipedia.org/wiki/Waishengren\">Waishengren</a>, <a href=\"https://zh.wikipedia.org/wiki/%E6%9C%AC%E7%9C%81%E4%BA%BA\">本省人</a>, <a href=\"https://zh.wikipedia.org/wiki/%E5%A4%96%E7%9C%81%E4%BA%BA\">外省人</a>; Dominic Yang (2021), cited in Wikipedia",
+  "notes": "本省人 (Pinyin: běnshěngrén), \"people of this province\"; 外省人 (Pinyin: wàishěngrén), \"people from other provinces\". The newcomers were a small part of the population; estimates run from just under one million (Dominic Yang) and about 1.2 million (Lin Tongfa) to about two million (Joshua Fan, Mahlon Meyer). Many were poor soldiers and refugees who hoped to go home soon. Until 1987 they were not allowed to visit their families in China, but once travel abroad was allowed in 1979, over 10,000 a year went in secret, as officials admitted. But the newcomers also profited from unfair discrimination against benshengren: for decades they held most of the high posts, in the 1950s quotas favored them in the national exams for officials (Luoh Ming-ching), and children were punished for speaking Taiwanese at school. Hoklo and Hakka are Han groups whose ancestors came from Fujian and Guangdong; Indigenous people are usually counted separately.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Dominic Meng-Hsuan Yang, <i>The Great Exodus from China</i> (Cambridge University Press, 2021), pp. 63–65, 178; Luoh Ming-ching (駱明慶), <a href=\"https://doi.org/10.6277/ter.2003.311.4\">The Ethnic Bias in Recruitment Examinations for the Civil Service in Taiwan</a>, <i>經濟論文叢刊</i> 31/1 (2003), abstract; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Benshengren\">Benshengren</a>, <a href=\"https://en.wikipedia.org/wiki/Waishengren\">Waishengren</a>, <a href=\"https://en.wikipedia.org/wiki/Language_policy_in_Taiwan_during_martial_law\">Language policy in Taiwan during martial law</a>, <a href=\"https://zh.wikipedia.org/wiki/%E6%9C%AC%E7%9C%81%E4%BA%BA\">本省人</a>, <a href=\"https://zh.wikipedia.org/wiki/%E5%A4%96%E7%9C%81%E4%BA%BA\">外省人</a>",
   "tags": [
     "UH::Period::20th_Century",
     "UH::Region::Asia::East",
@@ -11,6 +11,11 @@
     "UH::Theme::Society"
   ],
   "relations": [
+    {
+      "target": "R1FQXkhDRUNRdg",
+      "description": "time when the ancestors of many benshengren came",
+      "important": true
+    },
     {
       "target": "RGEhOE4hS08hPw",
       "important": true
@@ -33,6 +38,11 @@
     },
     {
       "target": "d1FKc3AtZj96fQ",
+      "important": true
+    },
+    {
+      "target": "dFtnJEFIeGZmPQ",
+      "description": "persecution of both groups, in which mainlanders were hit more often than their share of the population",
       "important": true
     }
   ]

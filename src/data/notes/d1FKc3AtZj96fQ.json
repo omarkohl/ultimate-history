@@ -1,7 +1,7 @@
 {
   "type": "person",
   "name": "Chiang Ching-kuo",
-  "known_for": "Son of Chiang Kai-shek who ran the security services of the White Terror and as president lifted martial law in Taiwan",
+  "known_for": "Son of Chiang Kai-shek who led Taiwan's security services and later, as president, ended martial law",
   "date_start": "27 April 1910",
   "date_end": "13 January 1988",
   "picture": "uh_chiang-ching-kuo.jpg",
@@ -22,6 +22,11 @@
     {
       "target": "TUtiZjs9NHNeZQ",
       "description": "martial law, which he lifted in July 1987, half a year before his death",
+      "important": true
+    },
+    {
+      "target": "Ty13Smp5Mn0qVQ",
+      "description": "boom that got new ports, railways and heavy industry from his building program as premier",
       "important": true
     },
     {
@@ -51,6 +56,16 @@
     {
       "target": "c0Nia3dSczlkVw",
       "description": "US law that kept up unofficial ties and arms sales after the US broke with his government",
+      "important": true
+    },
+    {
+      "target": "dFtnJEFIeGZmPQ",
+      "description": "persecution that he directed for years as head of the security services",
+      "important": true
+    },
+    {
+      "target": "eWJnZG5LWU16Kg",
+      "description": "his young interpreter, who became president twenty years after his death",
       "important": true
     },
     {
