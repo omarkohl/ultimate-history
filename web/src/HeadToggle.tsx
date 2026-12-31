@@ -1,3 +1,4 @@
+import { Chevron } from "./Icons";
 import { messages } from "./lib/messages";
 import { panelStore } from "./panel-store";
 
@@ -16,7 +17,7 @@ export function HeadToggle({ small }: { small: boolean }) {
         panelStore.getState().toggleHead();
       }}
     >
-      {small ? "▾" : "▴"}
+      <Chevron to={small ? "down" : "up"} />
     </button>
   );
 }
