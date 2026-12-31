@@ -1,0 +1,28 @@
+{
+  "type": "event",
+  "name": "Nanjing Massacre",
+  "summary": "Mass murder of prisoners and civilians and mass rape by Japanese troops after they took the Chinese capital",
+  "date_start": "13 December 1937",
+  "date_end": "January 1938",
+  "picture": "uh_nanjing-massacre.jpg",
+  "picture_alt": "General Iwane Matsui riding into Nanjing",
+  "notes": "南京大屠殺 (Pinyin: Nánjīng Dàtúshā; Japanese: 南京大虐殺, Nankin Daigyakusatsu). Also called the Rape of Nanking: the Tokyo tribunal estimated about 20,000 rapes in the first month. It found more than 200,000 killed; a Chinese tribunal in 1947 found more than 300,000, still the official Chinese figure. Historians' estimates run from about 40,000 (Ikuhiko Hata), for Bob Wakabayashi the lowest reasonable figure, to between 100,000 and 200,000 for the city and its surroundings (Tokushi Kasahara, Wakabayashi). John Rabe, a German Nazi party member, led a safety zone for refugees.",
+  "source_license": "Claude<br><br>Sources: Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Nanjing_Massacre\">Nanjing Massacre</a>, <a href=\"https://en.wikipedia.org/wiki/Death_toll_of_the_Nanjing_Massacre\">Death toll of the Nanjing Massacre</a>; the works of Hata, Kasahara and Wakabayashi cited there<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Iwane_Matsui_rides_into_Nanjing.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QjdXQF4-RypsMw",
+      "description": "war in which Japan took the Chinese capital five months after the fighting began",
+      "important": true
+    },
+    {
+      "target": "ZUt3RFQwdyh1Lg",
+      "description": "emperor whose family member Prince Asaka was the senior officer in the city and was given immunity after the war",
+      "important": true
+    }
+  ]
+}

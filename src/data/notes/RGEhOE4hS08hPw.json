@@ -1,0 +1,67 @@
+{
+  "type": "event",
+  "name": "Retrocession of Taiwan",
+  "summary": "Handover of Taiwan from Japan to the Republic of China after World War II",
+  "date_start": "25 October 1945",
+  "picture": "uh_retrocession-of-taiwan.jpg",
+  "picture_alt": "Photograph of a crowd in front of the public hall in Taipei on the day of the handover",
+  "notes": "臺灣光復 (Pinyin: Táiwān Guāngfù; Taiwanese Hokkien: Tâi-oân Kong-ho̍k). 光復 means the recovery of lost land, so the name itself takes the Chinese side. In Taipei, Chen Yi accepted the Japanese surrender for Chiang Kai-shek, the Allied commander in China, and declared Taiwan Chinese again. What this meant in law is disputed. Both Chinese governments have held that China got Taiwan back in 1945. The US State Department in 1950 and Britain in 1955 held that sovereignty had not formally passed to China, and supporters of Taiwan independence agree. The jurist Hungdah Chiu, a former minister in Taipei, argued that Taiwan has legally belonged to the Republic of China since its peace treaty with Japan in 1952.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Retrocession_of_Taiwan\">Retrocession of Taiwan</a>, <a href=\"https://en.wikipedia.org/wiki/Political_status_of_Taiwan\">Political status of Taiwan</a>, <a href=\"https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E5%85%89%E5%BE%A9\">臺灣光復</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Retrocession_day_1945.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war whose end brought the surrender of the Japanese troops in Taiwan",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "Sml7TFJlMGhZTg",
+      "description": "peace treaty six years later in which Japan formally gave up Taiwan",
+      "important": true
+    },
+    {
+      "target": "T1JUZ2lgKU5yMA",
+      "description": "uprising sixteen months later, when relief at the end of Japanese rule had turned into anger at the new rulers",
+      "important": true
+    },
+    {
+      "target": "UV0lUkpNRzgmPQ",
+      "description": "Allied statement in which China had been promised the return of the island",
+      "important": true
+    },
+    {
+      "target": "Y3oqM1o-PW5obA",
+      "description": "battle that began on the same day in 1949; since 2025 one holiday in Taiwan has honored both"
+    },
+    {
+      "target": "ZChHVktDZmdpew",
+      "description": "colonial rule that ended with the handover",
+      "important": true
+    },
+    {
+      "target": "aChhaHR0fV0mTw",
+      "description": "general who accepted the handover and then governed the island",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "leader of China in whose name the Japanese surrender in Taiwan was accepted",
+      "important": true
+    },
+    {
+      "target": "cUI5SkFZcmY-WQ",
+      "description": "leader of the Taiwanese elite who first welcomed the new rulers and later went into exile",
+      "important": true
+    },
+    {
+      "target": "cik7L3k_Tmc2YQ",
+      "description": "peace treaty with which Japan's rule over Taiwan had begun",
+      "important": true
+    }
+  ]
+}

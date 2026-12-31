@@ -1,0 +1,66 @@
+{
+  "type": "person",
+  "name": "Zhou Enlai",
+  "known_for": "First premier of the People's Republic of China, from 1949 until his death, and its leading diplomat",
+  "date_start": "5 March 1898",
+  "date_end": "8 January 1976",
+  "picture": "uh_zhou-enlai.jpg",
+  "picture_alt": "Premier Zhou Enlai at the state dinner in the Great Hall of the People in Beijing, February 1972",
+  "notes": "周恩來 (Pinyin: Zhōu Ēnlái; Wade–Giles: Chou En-lai). From about 1928 he controlled the party's secret service. When one of its leaders, Gu Shunzhang, defected in 1931, it murdered more than fifteen members of his family (Barnouin and Yu). Zhou was also foreign minister until 1958 and represented China at the conferences of Geneva and Bandung. Historians dispute whether he restrained or helped the persecution in the Cultural Revolution. The public mourning after his death turned into a mass protest in Beijing, the Tiananmen Incident of 1976.",
+  "source_license": "Claude<br><br>Sources: Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Zhou_Enlai\">Zhou Enlai</a>, <a href=\"https://en.wikipedia.org/wiki/Gu_Shunzhang\">Gu Shunzhang</a>, <a href=\"https://zh.wikipedia.org/wiki/%E5%91%A8%E6%81%A9%E4%BE%86\">周恩來</a>; the biography by Barnouin and Yu cited there<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Premier_Chou_En-Lai_in_the_Great_Hall_of_the_People%27s_Banquet_Hall_-_DPLA_-_a40021a8100507bc7a244420481bf488.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "Q2FbPj0pM3hBSw",
+      "description": "US president whom he invited to China and with whom he negotiated in Beijing",
+      "important": true
+    },
+    {
+      "target": "TkJsOFZaS35KKQ",
+      "description": "crisis in which he flew to Xi'an as chief Communist negotiator and met the captive Chiang",
+      "important": true
+    },
+    {
+      "target": "Tyo-fmVCfkA6UQ",
+      "description": "visit that he prepared in secret talks with Henry Kissinger in 1971",
+      "important": true
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "war in which he negotiated in 1946 with the US envoy George Marshall for a ceasefire that did not last",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "commandant of the Whampoa Military Academy, where he headed the political department, and his counterpart in the talks at Xi'an",
+      "important": true
+    },
+    {
+      "target": "aylkXzxFcWAyaw",
+      "description": "crisis that eased after he offered talks with the United States"
+    },
+    {
+      "target": "bFhPSXNhcGVGKA",
+      "description": "purge in which he was arrested and released, after which he fled the city"
+    },
+    {
+      "target": "cEBuZShtZyxgUw",
+      "description": "retreat whose breakout from Jiangxi he organized in secret",
+      "important": true
+    },
+    {
+      "target": "cXhrSXRVSFJbWA",
+      "description": "founding of the state, on whose day he became premier and foreign minister",
+      "important": true
+    },
+    {
+      "target": "enBCVkF2flctVw",
+      "description": "chairman to whom he was subordinate after the Long March and whom he served as premier",
+      "important": true
+    }
+  ]
+}

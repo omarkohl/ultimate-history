@@ -1,0 +1,13 @@
+{
+  "guid": "rXFlvY|GzC",
+  "name": "Gründung von TSMC",
+  "summary": "Anfang des taiwanischen Unternehmens, das zum weltweit führenden Hersteller modernster Computerchips wurde",
+  "picture_alt": "Fotografie einer TSMC-Fabrik in Hsinchu, 2010",
+  "notes": "台灣積體電路製造 (Pinyin: Táiwān Jītǐ Diànlù Zhìzào), „Taiwanische Herstellung integrierter Schaltkreise“, kurz 台積電 (Pinyin: Táijīdiàn). 1985 bat Taiwans Regierung den Ingenieur Morris Chang um einen Plan für ein Chipunternehmen. Wie er später erzählte, war die Insel in Forschung, Entwurf und Vertrieb schwach, und nur die Fertigung konnte zu einer Stärke werden. So wurde TSMC ein Auftragsfertiger: Es stellt nur Chips her, die andere Firmen entworfen haben, und verkauft keine eigenen, sodass die Kunden es nicht als Konkurrenten fürchten müssen. Der Staat brachte fast die Hälfte des Kapitals auf, das niederländische Unternehmen Philips über ein Viertel. So konnten viele neue Firmen Chips entwerfen, ohne eine Fabrik bezahlen zu müssen.<br><br>2022 befanden sich 69 Prozent der weltweiten Kapazität für die modernsten Prozessoren in Taiwan. Präsidentin Tsai Ing-wen hat die Branche einen „Silizium-Schild“ genannt, und viele in Taiwan glauben, dass niemand einen Krieg riskieren wird, der die Fabriken zerstört. Ob das einen chinesischen Angriff verhindern würde, ist umstritten (Stephan Thome).",
+  "relations": {
+    "Q0VRb3BqcmApKg": "Gründer und Vorstandsvorsitzender in den ersten 31 Jahren",
+    "Ty13Smp5Mn0qVQ": "Aufschwung, der die Ingenieure und einen Teil des Kapitals hervorbrachte, die ein Chipunternehmen brauchte",
+    "ZjIyR2Z8SywpLA": "Bruch, nach dem Taiwan andere Bindungen an die USA suchte, etwa die Chipindustrie",
+    "cSx2KzFJcCpwNQ": "Präsidentin, die den Begriff „Silizium-Schild“ für die Chipindustrie weithin bekannt machte"
+  }
+}

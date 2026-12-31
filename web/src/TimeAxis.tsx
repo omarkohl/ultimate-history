@@ -646,17 +646,32 @@ export function TimeAxis({
     };
   }, [syncView]);
 
+  const selectedTop =
+    layout.periods.find(({ period: p }) => p.guid === selected)?.top ?? null;
+  const shownSelected = useRef({ guid: selected, top: selectedTop });
   const tops = useRef(layout.tops);
   useLayoutEffect(() => {
     const el = scroller.current;
     const before = tops.current;
+    const era = shownSelected.current;
     tops.current = layout.tops;
+    shownSelected.current = { guid: selected, top: selectedTop };
     if (!el || before === layout.tops) {
       return;
     }
     if (jumped.current) {
       jumped.current = false;
       el.scrollTop = 0;
+      return;
+    }
+    if (
+      era.guid === selected &&
+      era.top !== null &&
+      selectedTop !== null &&
+      era.top >= el.scrollTop &&
+      era.top < el.scrollTop + el.clientHeight
+    ) {
+      el.scrollTop += selectedTop - era.top;
       return;
     }
     const middle = el.scrollTop + el.clientHeight / 2;
@@ -687,7 +702,7 @@ export function TimeAxis({
     if (from !== undefined && to !== undefined) {
       el.scrollTop += to - from;
     }
-  }, [layout, active, byGuid, axis]);
+  }, [layout, active, byGuid, axis, selected, selectedTop]);
 
   const bringBack = useEffectEvent(() => {
     const el = scroller.current;

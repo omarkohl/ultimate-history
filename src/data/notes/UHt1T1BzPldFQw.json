@@ -1,0 +1,104 @@
+{
+  "type": "event",
+  "name": "Chinese Civil War",
+  "summary": "War between the Nationalists (Kuomintang) and the Communists, which ended with Communist rule over mainland China",
+  "date_start": "1 August 1927",
+  "date_end": "7 December 1949",
+  "picture": "uh_chinese-civil-war.jpg",
+  "picture_alt": "Photograph of Communist troops driving past crowds as they enter Beijing in January 1949",
+  "notes": "國共內戰 (Pinyin: Guó-Gòng Nèizhàn). It was fought in two phases, 1927–1937 and 1945–1949. The Nationalists lost Manchuria in 1948 and, through hyperinflation and corruption, much of their support. The Communists won over many poor peasants with a land reform that gave them land and in which landlords were beaten and killed. In April 1949 they took the capital Nanjing. In December the government of the Republic of China withdrew to Taiwan, where that state still exists. No armistice or peace treaty was ever signed.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Chinese_Civil_War\">Chinese Civil War</a>, <a href=\"https://en.wikipedia.org/wiki/Land_Reform_Movement\">Land Reform Movement</a>, <a href=\"https://zh.wikipedia.org/wiki/%E5%9C%8B%E5%85%B1%E5%85%A7%E6%88%B0\">國共內戰</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:PLA_Enters_Peking.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Q0VRb3BqcmApKg",
+      "description": "later founder of a chip company in Taiwan, whose family fled Shanghai"
+    },
+    {
+      "target": "QTU5dHdObkhgQQ",
+      "description": "talks and letters decades later that left open which government stands for China"
+    },
+    {
+      "target": "QjdXQF4-RypsMw",
+      "description": "war against Japan, during which the two sides were nominal allies from 1937 to 1945",
+      "important": true
+    },
+    {
+      "target": "REo4OS5ZM0Z1Wg",
+      "description": "US president who sent George Marshall to mediate between the two sides, without success",
+      "important": true
+    },
+    {
+      "target": "Sy5XKX5ufnxQPQ",
+      "description": "fighting over the offshore islands that continued the war after 1949"
+    },
+    {
+      "target": "T1JUZ2lgKU5yMA",
+      "description": "uprising in Taiwan, fed by shortages after goods were shipped to the mainland for the war"
+    },
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "description": "emergency rule in Taiwan, justified by the unfinished war"
+    },
+    {
+      "target": "TkJsOFZaS35KKQ",
+      "description": "kidnapping of Chiang in December 1936 that led to the end of the first phase",
+      "important": true
+    },
+    {
+      "target": "Y3oqM1o-PW5obA",
+      "description": "failed Communist attempt to take Kinmen in October 1949, which delayed the advance toward Taiwan"
+    },
+    {
+      "target": "YmAxYm8xJk9yMw",
+      "description": "president in Taipei who in 1991 officially ended the mobilization against the Communists"
+    },
+    {
+      "target": "ZGZjVC1Tc3ZwOw",
+      "description": "years in which the Kuomintang ruled alone, but could not destroy the Communists"
+    },
+    {
+      "target": "a2Ixd1JRWC1TPw",
+      "description": "flight of the losing side to the island, where its state still exists"
+    },
+    {
+      "target": "aChhaHR0fV0mTw",
+      "description": "governor for the Nationalists who tried to go over to the Communists and was executed for it"
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "Nationalist leader who lost the mainland and moved his government to Taipei",
+      "important": true
+    },
+    {
+      "target": "bFhPSXNhcGVGKA",
+      "description": "purge of Communists in April 1927 that broke the alliance of the two parties a few months before the fighting began",
+      "important": true
+    },
+    {
+      "target": "cEBuZShtZyxgUw",
+      "description": "retreat of the Communists in the first phase, during which Mao's rise to party leader began",
+      "important": true
+    },
+    {
+      "target": "cHY6YCUvMy8vQQ",
+      "description": "Communist negotiator in the failed peace talks with the Nationalists and the US envoy George Marshall",
+      "important": true
+    },
+    {
+      "target": "cXhrSXRVSFJbWA",
+      "description": "proclamation of the Communist state, while the fighting still went on in the southwest",
+      "important": true
+    },
+    {
+      "target": "enBCVkF2flctVw",
+      "description": "Communist leader since the mid-1930s, whose armies held most of the mainland by the end of 1949",
+      "important": true
+    }
+  ]
+}

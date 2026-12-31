@@ -1,0 +1,52 @@
+{
+  "type": "cloze",
+  "text": "Main rulers of Taiwan since 1624: {{c1::the Dutch}} (1624–1662), {{c2::the Zheng family (Koxinga and his heirs)}} (1662–1683), {{c3::the Qing dynasty}} (1683–1895), {{c4::Japan}} (1895–1945), {{c5::the Republic of China}} (since 1945).",
+  "notes": "For most of this time, no ruler controlled the whole island. The Dutch East India Company and the Zheng family held only parts of it, and Spain had a base in the north from 1626 to 1642. The Qing ruled neither the east coast nor the mountains, where the Indigenous peoples governed themselves until Japan brought them under its control after decades of war.<br><br>The Republic of China, 中華民國 (Pinyin: Zhōnghuá Mínguó), was founded in China in 1912 and took over Taiwan in 1945. After it had lost the civil war, its government fled to the island in 1949. The People's Republic of China, 中華人民共和國 (Pinyin: Zhōnghuá Rénmín Gònghéguó), founded in Beijing in the same year, has never ruled Taiwan.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 18, 24–27, 204; on the end of the wars in the mountains: Han Cheung, <a href=\"https://www.taipeitimes.com/News/feat/archives/2026/05/10/2003857056\">The last Indigenous mountain stronghold</a>, <i>Taipei Times</i>, 10 May 2026; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Spanish_Formosa\">Spanish Formosa</a>, <a href=\"https://en.wikipedia.org/wiki/Kingdom_of_Tungning\">Kingdom of Tungning</a>, <a href=\"https://en.wikipedia.org/wiki/Truku_War\">Truku War</a>, <a href=\"https://en.wikipedia.org/wiki/Political_status_of_Taiwan\">Political status of Taiwan</a>",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Period::20th_Century",
+    "UH::Period::21st_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "Q2orZ1pSKFhIcA",
+      "description": "first of the five, a trading company that brought in Chinese settlers as workers",
+      "important": true
+    },
+    {
+      "target": "R1FQXkhDRUNRdg",
+      "description": "time of the third ruler, who never controlled the mountains",
+      "important": true
+    },
+    {
+      "target": "RGEhOE4hS08hPw",
+      "description": "change from the fourth ruler to the fifth, whose legal meaning is disputed",
+      "important": true
+    },
+    {
+      "target": "S0w8Qld-VVN8aQ",
+      "description": "founder of the second regime, who drove out the first",
+      "important": true
+    },
+    {
+      "target": "UURRfGYuYHpMOQ",
+      "description": "change from the second ruler to the third, and the first time that a government in Beijing held part of the island",
+      "important": true
+    },
+    {
+      "target": "ZChHVktDZmdpew",
+      "description": "time of the fourth ruler, the first outside power to control the mountains",
+      "important": true
+    },
+    {
+      "target": "cWNjdU1hfiNAbg",
+      "description": "state of the second rulers, the first Chinese one on the island",
+      "important": true
+    }
+  ]
+}

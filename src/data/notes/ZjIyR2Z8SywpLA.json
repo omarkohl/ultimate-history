@@ -1,0 +1,57 @@
+{
+  "type": "event",
+  "name": "US recognition of the People's Republic of China",
+  "summary": "Washington's switch of diplomatic relations from Taipei to Beijing",
+  "date_start": "1 January 1979",
+  "picture": "uh_us-recognition-of-the-peoples-republic-of-china.jpg",
+  "picture_alt": "Jimmy Carter, Richard Nixon and Deng Xiaoping at the state dinner in Washington in January 1979",
+  "notes": "In China: 中美建交 (Pinyin: Zhōng-Měi Jiànjiāo), \"China and the US take up relations\". In Taiwan: 中美斷交 (Zhōng-Měi Duànjiāo), \"China and the US break off relations\", because China here means the Republic of China. President Carter announced the step on 15 December 1978. Chiang Ching-kuo was woken at night, a few hours earlier, and postponed the coming elections. In the joint communiqué the US \"recognizes\" the government in Beijing, but only \"acknowledges\" the Chinese position that Taiwan is part of China. The Chinese text says 承認 (chéngrèn) for both, as if the US had accepted this position too. Beijing did not promise to use only peaceful means against Taiwan. The US promised no end of its arms sales, only a pause of one year.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 98–102; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Joint_Communiqu%C3%A9_on_the_Establishment_of_Diplomatic_Relations\">Joint Communiqué on the Establishment of Diplomatic Relations</a>, <a href=\"https://zh.wikipedia.org/wiki/%E4%B8%AD%E7%BE%8E%E4%B8%89%E4%B8%AA%E8%81%94%E5%90%88%E5%85%AC%E6%8A%A5\">中美三个联合公报</a>, <a href=\"https://zh.wikipedia.org/wiki/%E4%B8%AD%E7%BE%8E%E5%BB%BA%E4%BA%A4%E8%B0%88%E5%88%A4\">中美建交谈判</a>, <a href=\"https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E8%88%87%E7%BE%8E%E5%9C%8B%E6%96%B7%E4%BA%A4\">中華民國與美國斷交</a>, <a href=\"https://en.wikipedia.org/wiki/Kaohsiung_Incident\">Kaohsiung Incident</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Jimmy_Carter,_Richard_Nixon_and_Deng_Xiaoping_during_the_state_dinner_for_the_Vice_Premier_of_China._-_NARA_-_183214.tif\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Americas::North",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QSl7RDA4fmNTOg",
+      "description": "defense treaty with Taipei that the US ended, as Beijing had demanded",
+      "important": true
+    },
+    {
+      "target": "RVNseSFBYHNgew",
+      "description": "clash with the opposition at the end of the same year, after the national elections had been postponed",
+      "important": true
+    },
+    {
+      "target": "Tyo-fmVCfkA6UQ",
+      "description": "visit that began the rapprochement almost seven years earlier",
+      "important": true
+    },
+    {
+      "target": "ZzkhQ19qYmxtVg",
+      "description": "period in which China and the US moved closer together against the Soviet Union",
+      "important": true
+    },
+    {
+      "target": "bUI_R180UzAyUA",
+      "description": "company that was meant to give Taiwan a new tie to the US after the official ones were cut"
+    },
+    {
+      "target": "c0Nia3dSczlkVw",
+      "description": "law with which Congress answered three months later and kept up unofficial ties with Taipei",
+      "important": true
+    },
+    {
+      "target": "cXhrSXRVSFJbWA",
+      "description": "founding of the state that the US recognized only 29 years later",
+      "important": true
+    },
+    {
+      "target": "d1FKc3AtZj96fQ",
+      "description": "president in Taipei who learned of the step only a few hours before the announcement",
+      "important": true
+    }
+  ]
+}

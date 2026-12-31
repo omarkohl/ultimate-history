@@ -1,0 +1,52 @@
+{
+  "type": "event",
+  "name": "Treaty of San Francisco",
+  "summary": "Postwar peace treaty in which Japan gave up Taiwan without saying to whom",
+  "date_start": "8 September 1951",
+  "picture": "uh_treaty-of-san-francisco.jpg",
+  "picture_alt": "Photograph of Prime Minister Shigeru Yoshida and the Japanese delegation signing the treaty, 8 September 1951",
+  "notes": "舊金山和約 (Pinyin: Jiùjīnshān Héyuē). Neither Chinese government was invited, because the United States recognized the Republic of China and Britain the People's Republic. The Soviet Union, Poland and Czechoslovakia did not sign. It came into force on 28 April 1952, the day Japan signed a separate peace with the Republic of China, the Treaty of Taipei. The People's Republic calls the treaty illegal. The United States held that it left Taiwan's status unsettled, and supporters of Taiwan independence say so today.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Treaty_of_San_Francisco\">Treaty of San Francisco</a>, <a href=\"https://en.wikipedia.org/wiki/Theory_of_the_Undetermined_Status_of_Taiwan\">Theory of the Undetermined Status of Taiwan</a>, <a href=\"https://zh.wikipedia.org/wiki/%E8%88%8A%E9%87%91%E5%B1%B1%E5%92%8C%E7%B4%84\">舊金山和約</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Yoshida_signs_San_Francisco_Peace_Treaty.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Region::Global",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war that the treaty formally ended for Japan and most of the Allies",
+      "important": true
+    },
+    {
+      "target": "RGEhOE4hS08hPw",
+      "description": "handover of Taiwan six years earlier; both Chinese governments have held that it had already returned the island to China",
+      "important": true
+    },
+    {
+      "target": "RSpdb0FVbi9aXQ",
+      "description": "later case about the sea around the Spratly Islands, which the treaty had left without a named owner",
+      "important": true
+    },
+    {
+      "target": "UV0lUkpNRzgmPQ",
+      "description": "Allied declaration of 1943 that had promised Taiwan to China",
+      "important": true
+    },
+    {
+      "target": "Zl5oPSVCcEFlZg",
+      "description": "short-lived state that had tried to stop Japan from taking Taiwan in the first place"
+    },
+    {
+      "target": "ZzkhQ19qYmxtVg",
+      "description": "rivalry during which the Soviet Union refused to sign the treaty",
+      "one_way": true
+    },
+    {
+      "target": "cXhrSXRVSFJbWA",
+      "description": "founding of the state whose government, like that in Taipei, was not invited",
+      "one_way": true
+    }
+  ]
+}

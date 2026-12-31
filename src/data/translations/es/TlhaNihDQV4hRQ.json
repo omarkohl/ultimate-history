@@ -3,11 +3,16 @@
   "name": "Sun Yat-sen",
   "known_for": "revolucionario chino que fue el primer presidente provisional de la República de China y fundó el Kuomintang",
   "picture_alt": "Fotografía en blanco y negro de Sun con pelo corto y bigote, con chaqueta de cuello alto",
-  "notes": "Médico de profesión. Vivió muchos años en el exilio y estaba en Estados Unidos cuando empezó la revolución. Sus Tres Principios del Pueblo son el nacionalismo, la democracia y el bienestar del pueblo. Lo honran tanto la República Popular China como Taiwán. En mandarín se le conoce como Sun Zhongshan.",
+  "notes": "孫中山 (Pinyin: Sūn Zhōngshān; Wade–Giles: Sun Chung-shan; Taiwanés: Sun Tiong-san), su nombre habitual en chino. «Sun Yat-sen» es la forma cantonesa de otro de sus nombres, 孫逸仙 (Pinyin: Sūn Yìxiān). Médico de profesión. Vivió muchos años en el exilio y estaba en Estados Unidos cuando empezó la revolución. Sus Tres Principios del Pueblo son el nacionalismo, la democracia y el bienestar del pueblo. Lo honran tanto la República Popular China como Taiwán.",
   "relations": {
     "S3I9QVBfZGp1UA": "presidente cuyas palabras «del pueblo, por el pueblo, para el pueblo» relacionó con sus Tres Principios",
     "Z21daUE9OCkzag": "revolución que acabó con la dinastía contra la que había luchado durante años y lo hizo presidente provisional",
     "ZCZGfDVkcWBrcg": "Estado que apoyó a su partido con dinero y asesores desde 1923",
-    "akM5JE1tfEBoSg": "seguidor que dirigió su academia militar y asumió el liderazgo del partido tras su muerte"
+    "ZGZjVC1Tc3ZwOw": "años posteriores a su muerte en los que el partido usó su plan para justificar un gobierno sin elecciones",
+    "aFR3eXZULSxUaQ": "campaña para reunificar China que él planeó y que Chiang llevó a cabo tras su muerte",
+    "akM5JE1tfEBoSg": "seguidor que dirigió su academia militar y asumió el liderazgo del partido tras su muerte",
+    "cTJ7dlEkZWNsYA": "general al que entregó la presidencia en 1912 y contra el que encabezó en 1913 la fracasada Segunda Revolución",
+    "cik7L3k_Tmc2YQ": "tratado de paz tras una guerra perdida que mostró la debilidad de los Qing, medio año antes de su primer levantamiento planeado",
+    "dypKJW92e3o0Xg": "admirador en Taiwán que creó un movimiento de masas contra el dominio japonés"
   }
 }

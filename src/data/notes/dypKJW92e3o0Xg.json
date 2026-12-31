@@ -1,0 +1,48 @@
+{
+  "type": "person",
+  "name": "Chiang Wei-shui",
+  "known_for": "Taiwanese doctor and activist who co-founded the island's first political party under Japanese rule",
+  "date_start": "6 August 1890",
+  "date_end": "5 August 1931",
+  "picture": "uh_chiang-wei-shui.jpg",
+  "picture_alt": "Black and white portrait photograph of Chiang Wei-shui in a suit",
+  "notes": "蔣渭水 (Pinyin: Jiǎng Wèishuǐ; Taiwanese Hokkien: Chiúⁿ Ūi-súi). Born in Yilan in the northeast of Taiwan, he studied medicine in Taipei. There he collected money for the revolution in China and secretly joined Sun Yat-sen's revolutionary league. He became a doctor, and in 1921 he wrote a satirical medical report on a patient named Taiwan. The diagnosis was \"a feeble-minded child of world culture\", the cause \"malnutrition of knowledge\". The prescription was schools, libraries and newspaper reading groups, all in the maximum dose.<br><br>The Japanese authorities arrested him more than ten times, and he went to prison twice. When the left took over the Cultural Association in 1927, he co-founded the Taiwanese People's Party. The colonial government banned the party in 1931. Chiang died of typhoid in the same year, and about 5,000 people came to his funeral. His birth date is uncertain: his school record says 1888, other sources 1891.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 207–208; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Chiang_Wei-shui\">Chiang Wei-shui</a>, <a href=\"https://zh.wikipedia.org/wiki/%E8%94%A3%E6%B8%AD%E6%B0%B4\">蔣渭水</a>, <a href=\"https://zh.wikipedia.org/wiki/%E7%BF%81%E4%BF%8A%E6%98%8E\">翁俊明</a>; <a href=\"https://www.cw.com.tw/article/5117198\">CommonWealth Magazine (天下雜誌)</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Chiang_Wei-shui.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "TlhaNihDQV4hRQ",
+      "description": "model whose revolution he supported from Taiwan",
+      "important": true
+    },
+    {
+      "target": "Z21daUE9OCkzag",
+      "description": "revolution in China for which he collected money as a student"
+    },
+    {
+      "target": "ZChHVktDZmdpew",
+      "description": "colonial rule under which he was arrested more than ten times",
+      "important": true
+    },
+    {
+      "target": "bF40K1Fqam84Uw",
+      "description": "uprising in the mountains; his party protested at the League of Nations when it was put down with gas",
+      "important": true
+    },
+    {
+      "target": "cUI5SkFZcmY-WQ",
+      "description": "president of the Taiwanese Cultural Association that they founded together, who later left Chiang's party for a more moderate group",
+      "important": true
+    },
+    {
+      "target": "cik7L3k_Tmc2YQ",
+      "description": "start of the Japanese rule that he fought with peaceful means",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "type": "person",
+  "name": "Chen Shui-bian",
+  "known_for": "First president of Taiwan from the Democratic Progressive Party, later convicted of corruption",
+  "date_start": "12 October 1950",
+  "picture": "uh_chen-shui-bian.jpg",
+  "picture_alt": "Official portrait photograph of Chen Shui-bian",
+  "notes": "陳水扁 (Pinyin: Chén Shuǐbiǎn; Taiwanese Hokkien: Tân Chúi-píⁿ), called A-Bian (阿扁). The son of a poor tenant farmer, he became a lawyer. He entered politics in 1980, when he defended an opposition leader after the Kaohsiung Incident. In 2000 he won the presidency for the Democratic Progressive Party with only 39 percent, because the Kuomintang camp was split. His victory brought Taiwan's first peaceful change of power.<br><br>At first he promised not to declare independence as long as China did not plan to use force. But in 2002 he spoke of \"one country on each side\" of the strait. On the day before the election of 2004 he was shot and wounded, and then he narrowly won again. His opponents called the shooting staged, but lost in court.<br><br>After his presidency ended in 2008, he was convicted, mainly of bribery, and acquitted of other charges. His life sentence was reduced to 20 years, and since 2015 he has been out of prison on medical parole. His supporters call the trials political, and some legal scholars criticized how they were conducted.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 105, 134; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Chen_Shui-bian\">Chen Shui-bian</a>, <a href=\"https://zh.wikipedia.org/wiki/%E9%99%B3%E6%B0%B4%E6%89%81\">陳水扁</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:%E9%99%B3%E6%B0%B4%E6%89%81%E7%B8%BD%E7%B5%B1_1.jpg\">Wikimedia Commons</a> by Office of the President, Republic of China (Taiwan) (<a href=\"https://english.president.gov.tw/Page/18\">Government Website Open Information Announcement</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Period::21st_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "Q0VRb3BqcmApKg",
+      "description": "chip maker who was his envoy to the APEC summit of 2006",
+      "important": true
+    },
+    {
+      "target": "RVNseSFBYHNgew",
+      "description": "case in which he defended an opposition leader, the start of his political career",
+      "important": true
+    },
+    {
+      "target": "YmAxYm8xJk9yMw",
+      "description": "predecessor, whose quarrel with a party colleague split the Kuomintang and helped Chen win",
+      "important": true
+    },
+    {
+      "target": "azU8fnZtUUJUQQ",
+      "description": "founding of the party that he was the first to lead to power",
+      "important": true
+    },
+    {
+      "target": "cSx2KzFJcCpwNQ",
+      "description": "head of his China policy, later the second president from his party",
+      "important": true
+    },
+    {
+      "target": "eWJnZG5LWU16Kg",
+      "description": "rival who took the city hall of Taipei from him in 1998 and followed him as president in 2008",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "type": "person",
+  "name": "Chen Yi",
+  "known_for": "First Nationalist governor of Taiwan after Japanese rule, whose misrule led to the February 28 Incident",
+  "date_start": "3 May 1883",
+  "date_end": "18 June 1950",
+  "picture": "uh_chen-yi.jpg",
+  "picture_alt": "Photograph of Chen Yi, published in Japan in 1941",
+  "notes": "陳儀 (Pinyin: Chén Yí). Not the Communist marshal Chen Yi (陳毅). On 25 October 1945 he took over Taiwan from Japan, which had ruled it for fifty years. Despite having studied at military schools in Japan and speaking fluent Japanese, he refused to use the language with the Taiwanese, many of whom knew no Mandarin. In March 1947 he pretended to negotiate with them while he secretly called in troops from the mainland. In 1949, as governor of Zhejiang, he urged a Nationalist general to go over to the Communists; the general reported him, and Chiang had him executed.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Chen_Yi_(Kuomintang)\">Chen Yi (Kuomintang)</a>, <a href=\"https://en.wikipedia.org/wiki/February_28_incident\">February 28 incident</a>, <a href=\"https://zh.wikipedia.org/wiki/%E9%99%B3%E5%84%80\">陳儀</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Chen_Yi.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war at whose end he accepted the surrender of the Japanese in Taiwan",
+      "one_way": true
+    },
+    {
+      "target": "RGEhOE4hS08hPw",
+      "description": "handover of Taiwan by the last Japanese governor-general, which he accepted in Taipei",
+      "important": true
+    },
+    {
+      "target": "T1JUZ2lgKU5yMA",
+      "description": "uprising against his administration, against which he secretly called in troops from the mainland",
+      "important": true
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "war near whose end he tried to go over to the Communists"
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "leader who made him governor of Taiwan and later had him executed",
+      "important": true
+    },
+    {
+      "target": "cUI5SkFZcmY-WQ",
+      "description": "campaigner for a Taiwanese parliament under Japanese rule, who welcomed him at the airport in 1945"
+    }
+  ]
+}

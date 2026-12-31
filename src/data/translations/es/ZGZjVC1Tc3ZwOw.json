@@ -1,0 +1,17 @@
+{
+  "guid": "pYjL7ox=3@",
+  "name": "Década de Nankín",
+  "summary": "años en los que el Kuomintang gobernó China en solitario desde una nueva capital, que perdió en la guerra contra Japón",
+  "picture_alt": "Mapa de China de 1928 a 1937: una pequeña zona bajo dominio directo del Kuomintang (azul), zonas de grandes señores de la guerra (rosa) y zonas en disputa o de señores de la guerra menores (blanco)",
+  "notes": "南京十年 (Pinyin: Nánjīng Shí Nián), «diez años de Nankín». Algunos dicen 黃金十年 (Pinyin: Huángjīn Shí Nián), «década dorada».<br><br>En abril de 1927, durante la campaña contra los señores de la guerra, Chiang Kai-shek, el comandante del Kuomintang, hizo de Nankín la capital. Desde 1928, el Kuomintang gobernó como partido único, pero de forma directa solo en torno a Nankín: la mayoría de las demás provincias estaba en manos de señores de la guerra. Su difunto fundador, Sun Yat-sen, había previsto que el partido preparara primero al pueblo para la democracia.<br><br>La economía creció y se construyeron carreteras y escuelas. Pero la corrupción era habitual y se silenciaba a los críticos.<br><br>Cuando Japón ocupó Manchuria en 1931, Chiang no entró en guerra. China era débil, y él quería derrotar primero a los comunistas y a los generales rivales. En 1936, dos de sus propios generales lo secuestraron para que luchara contra Japón. La guerra llegó en 1937, y en noviembre el gobierno huyó de Nankín.",
+  "relations": {
+    "QjdXQF4-RypsMw": "guerra que expulsó al gobierno de su capital",
+    "TkJsOFZaS35KKQ": "secuestro para obligar a Chiang a luchar contra Japón y no contra los comunistas",
+    "TlhaNihDQV4hRQ": "difunto fundador del partido, cuyo plan sirvió para justificar un gobierno sin elecciones",
+    "UHt1T1BzPldFQw": "guerra contra los comunistas que empezó el mismo año, 1927",
+    "aFR3eXZULSxUaQ": "campaña contra los señores de la guerra que llevó al partido al poder",
+    "akM5JE1tfEBoSg": "comandante del ejército, que tenía la mayor parte del poder",
+    "bFhPSXNhcGVGKA": "ruptura sangrienta con los comunistas, seis días antes de que Nankín pasara a ser la capital",
+    "cn4hNzRhRCxUeQ": "ataque en el nordeste al que Chiang no respondió con la guerra"
+  }
+}

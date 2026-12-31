@@ -1,0 +1,74 @@
+{
+  "type": "person",
+  "name": "Chiang Ching-kuo",
+  "known_for": "Son of Chiang Kai-shek who led Taiwan's security services and later, as president, ended martial law",
+  "date_start": "27 April 1910",
+  "date_end": "13 January 1988",
+  "picture": "uh_chiang-ching-kuo.jpg",
+  "picture_alt": "Official portrait of Chiang Ching-kuo as president",
+  "notes": "蔣經國 (Pinyin: Jiǎng Jīngguó; Wade–Giles: Chiang Ching-kuo; Taiwanese Hokkien: Chiúⁿ Keng-kok). He studied in Moscow from 1925, where Deng Xiaoping was a fellow student, and could only leave the Soviet Union in 1937. He was premier from 1972 and president from 1978 until his death. Partly under pressure from the opposition and the United States, he let the Democratic Progressive Party be founded in 1986, although new parties were still banned, and lifted martial law in 1987. He brought more people from families that had lived in Taiwan before 1945 into power, among them his successor Lee Teng-hui.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Chiang_Ching-kuo\">Chiang Ching-kuo</a>, <a href=\"https://zh.wikipedia.org/wiki/%E8%94%A3%E7%B6%93%E5%9C%8B\">蔣經國</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:%E8%94%A3%E7%B6%93%E5%9C%8B%E7%B8%BD%E7%B5%B1_1.jpg\">Wikimedia Commons</a> by Office of the President, Republic of China (Taiwan) (<a href=\"https://english.president.gov.tw/Page/18\">Government Website Open Information Announcement</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RVNseSFBYHNgew",
+      "description": "clash after which his government put the main opposition leaders before a military court",
+      "important": true
+    },
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "description": "martial law, which he lifted in July 1987, half a year before his death",
+      "important": true
+    },
+    {
+      "target": "Ty13Smp5Mn0qVQ",
+      "description": "boom that got new ports, railways and heavy industry from his building program as premier"
+    },
+    {
+      "target": "YmAxYm8xJk9yMw",
+      "description": "vice president who succeeded him at his death and brought in free elections of parliament and president",
+      "important": true
+    },
+    {
+      "target": "ZjIyR2Z8SywpLA",
+      "description": "break with his most important ally, of which he learned at night"
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "father, whom he followed as leader of the Kuomintang in 1975",
+      "important": true
+    },
+    {
+      "target": "azU8fnZtUUJUQQ",
+      "description": "founding of an opposition party that he tolerated, although it broke the law",
+      "important": true
+    },
+    {
+      "target": "bFhPSXNhcGVGKA",
+      "description": "purge of the Communists by his father, which he denounced in public as a student in Moscow"
+    },
+    {
+      "target": "c0Nia3dSczlkVw",
+      "description": "US law that kept up unofficial ties and arms sales after the US broke with his government",
+      "important": true
+    },
+    {
+      "target": "dFtnJEFIeGZmPQ",
+      "description": "persecution that he directed for years as head of the security services",
+      "important": true
+    },
+    {
+      "target": "eWJnZG5LWU16Kg",
+      "description": "his young interpreter, who became president twenty years after his death",
+      "important": true
+    },
+    {
+      "target": "encyZzMpajVGcA",
+      "description": "change to free elections that he made possible in his last years"
+    }
+  ]
+}

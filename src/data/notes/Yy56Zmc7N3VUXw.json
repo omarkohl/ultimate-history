@@ -18,6 +18,10 @@
   ],
   "relations": [
     {
+      "target": "Q2orZ1pSKFhIcA",
+      "description": "colony from which the Dutch drove out the Spanish in 1642, during this war"
+    },
+    {
       "target": "bz1QajNgWXdPaw",
       "description": "treaties during which Spain accepted Dutch independence",
       "important": true

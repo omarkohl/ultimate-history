@@ -1,0 +1,38 @@
+{
+  "type": "event",
+  "name": "Siege of Fort Zeelandia",
+  "summary": "Koxinga's victory over the Dutch, which ended their rule on Taiwan",
+  "date_start": "30 April 1661",
+  "date_end": "1 February 1662",
+  "picture": "uh_siege-of-fort-zeelandia.jpg",
+  "picture_alt": "Engraving of the Dutch surrender of Fort Zeelandia, by Jan van Baden, 1675",
+  "notes": "熱蘭遮城包圍戰 (Pinyin: Rèlánzhē Chéng Bāowéi Zhàn), \"siege of Fort Zeelandia\". The fort, the center of Dutch rule on Taiwan, stood in today's Tainan. The Chinese commander Koxinga, who was at war with the new Qing dynasty in China, needed Taiwan as a safe base. He landed in April 1661 with at least 11,000 men; other estimates say 25,000. When his first assault on the fort failed with heavy losses, he decided to starve the Dutch out. But his own army went hungry too, and when it took food from Indigenous villages, the villagers rose up and killed more than 2,000 of his soldiers.<br><br>A Dutch fleet with about 700 men failed to break the siege. According to European accounts, a German sergeant who had changed sides then showed Koxinga the weak point: a small outer fort on a hill. He took it in January 1662 and could now fire down on Fort Zeelandia. The Dutch surrendered and were allowed to leave with their weapons and flags.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), p. 26; Xing Hang, <a href=\"https://escholarship.org/uc/item/133829bz\"><i>Between Trade and Legitimacy, Maritime and Continent</i></a> (PhD thesis, UC Berkeley, 2010), pp. 156–157, 161–166, 176–177; Chiu Hsin-hui, <a href=\"https://hdl.handle.net/1887/11953\"><i>The Colonial \"Civilizing Process\" in Dutch Formosa, 1624–1662</i></a> (PhD thesis, Leiden University, 2007), pp. 4, 77, 259, 261; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Siege_of_Fort_Zeelandia\">Siege of Fort Zeelandia</a>, <a href=\"https://zh.wikipedia.org/wiki/%E9%84%AD%E6%88%90%E5%8A%9F%E6%94%BB%E8%87%BA%E4%B9%8B%E5%BD%B9\">鄭成功攻臺之役</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Surrender_of_Zeelandia.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Q2orZ1pSKFhIcA",
+      "description": "colony that was lost with the fort, after 38 years",
+      "important": true
+    },
+    {
+      "target": "S0w8Qld-VVN8aQ",
+      "description": "commander of the siege, who needed the island as a base for his war in China",
+      "important": true
+    },
+    {
+      "target": "UURRfGYuYHpMOQ",
+      "description": "next conquest of the island, 21 years later, decided by a sea battle instead of a siege",
+      "important": true
+    },
+    {
+      "target": "cWNjdU1hfiNAbg",
+      "description": "state that Koxinga's family built on the conquered land",
+      "important": true
+    }
+  ]
+}

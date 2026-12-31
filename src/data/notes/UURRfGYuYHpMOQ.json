@@ -1,0 +1,43 @@
+{
+  "type": "event",
+  "name": "Qing conquest of Taiwan",
+  "summary": "Naval campaign that defeated Koxinga's heirs and put part of Taiwan under Beijing's rule",
+  "date_start": "8 July 1683",
+  "date_end": "8 October 1683",
+  "picture": "uh_qing-conquest-of-taiwan.jpg",
+  "picture_alt": "Painting of Shi Lang with dignitaries at a well by the sea, 18th century",
+  "notes": "The decisive battle is called 澎湖海戰 (Pinyin: Pénghú Hǎizhàn), \"Naval Battle of Penghu\", after the islands between Taiwan and China. The Qing dynasty had ruled in Beijing since 1644, but on Taiwan the family of the commander Koxinga still resisted in the name of the preceding Ming dynasty. The Qing admiral Shi Lang (施琅, Pinyin: Shī Láng) had once served Koxinga himself; when he went over to the Qing, Koxinga had Shi's father and brother killed. Shi's first two attempts to reach Taiwan, in 1664 and 1665, failed, partly because of bad weather.<br><br>He got another chance in 1681, the year in which Koxinga's son died and a boy of about ten came to power on Taiwan. In July 1683 Shi sailed with about 20,000 men and destroyed the enemy fleet at Penghu. The boy and his court surrendered and in October shaved their heads in the Manchu style, as a sign of submission. In 1684 Taiwan became part of the province of Fujian.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 26–27; Xing Hang, <a href=\"https://escholarship.org/uc/item/133829bz\"><i>Between Trade and Legitimacy, Maritime and Continent</i></a> (PhD thesis, UC Berkeley, 2010), pp. 75, 235–236, 269–270; Dahpon David Ho, <a href=\"https://escholarship.org/uc/item/3pk3t096\"><i>Sealords Live in Vain</i></a> (PhD thesis, UC San Diego, 2011), pp. 241, 311; Ronald C. Po, <a href=\"https://researchonline.lse.ac.uk/id/eprint/81309/\">Hero or Villain? The Evolving Legacy of Shi Lang in China and Taiwan</a>, <i>Modern Asian Studies</i> 53/5 (2019), pp. 2–3 of the accepted version; Wikipedia: <a href=\"https://zh.wikipedia.org/wiki/%E6%BE%8E%E6%B9%96%E6%B5%B7%E6%88%B0\">澎湖海戰</a>, <a href=\"https://zh.wikipedia.org/wiki/%E9%84%AD%E5%85%8B%E5%A1%BD\">鄭克塽</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Generaal_Shi_Lang_met_een_gezelschap_hoogwaardigheidsbekleders_bij_een_waterput_aan_zee.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "R1FQXkhDRUNRdg",
+      "description": "more than two centuries of Qing rule that began with this victory",
+      "important": true
+    },
+    {
+      "target": "S0w8Qld-VVN8aQ",
+      "description": "founder of the hostile power on Taiwan, who had killed the father and brother of the Qing admiral",
+      "important": true
+    },
+    {
+      "target": "cWNjdU1hfiNAbg",
+      "description": "state on Taiwan that kept the calendar of the Ming dynasty until its surrender",
+      "important": true
+    },
+    {
+      "target": "cWtDMThDe0tuPw",
+      "description": "later expansion of the same empire, in Central Asia",
+      "important": true
+    },
+    {
+      "target": "dFVBXmRnazA2WA",
+      "description": "earlier conquest of the island, by the family that the Qing now defeated",
+      "important": true
+    }
+  ]
+}

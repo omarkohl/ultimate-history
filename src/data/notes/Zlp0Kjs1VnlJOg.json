@@ -1,0 +1,47 @@
+{
+  "type": "event",
+  "name": "Taiwan becomes a province of China",
+  "summary": "Beijing's decision to give an island its own governor after a French attack",
+  "date_start": "12 October 1885",
+  "picture": "uh_taiwan-becomes-a-province-of-china.jpg",
+  "picture_alt": "Portrait of Liu Mingchuan, first governor of the province",
+  "notes": "臺灣建省 (Pinyin: Táiwān Jiànshěng), \"Taiwan is made a province\". Under the Qing dynasty Taiwan had been part of the province of Fujian, and since 1874 officials had discussed whether it needed a governor of its own. The answer came from a war with France over influence in Vietnam. In 1884 the French attacked northern Taiwan and blockaded the island to put pressure on Beijing. They took the port of Keelung but were beaten at Tamsui, and left after the peace of 1885. A few months later the court made Taiwan a province. The new administration was complete in 1888.<br><br>The first governor, Liu Mingchuan (劉銘傳, Pinyin: Liú Míngchuán), had commanded the defense. He built forts and telegraph lines, began a railway, and had the land surveyed to collect more taxes, which helped set off a revolt. He also sent dozens of expeditions against Indigenous peoples in the mountains, where the valuable camphor trees grew. Whole villages were burned and hundreds of soldiers died, but the mountains stayed outside Qing control. Liu left in 1891, and two years later his successor, short of money, stopped the building of the railway.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), p. 28; James W. Davidson, <i>The Island of Formosa, Past and Present</i> (1903), pp. 243–254; Lin Wen-kai (林文凱), <a href=\"https://doi.org/10.18910/60267\">article on land reforms in Taiwan</a> (2015), pp. 99–103, and article in <i>漢學研究</i> 32/2 (2014), pp. 155–156, 167 (cites Hsu Hsueh-chi on the finances); Toulouse-Antonin Roy, <a href=\"https://escholarship.org/uc/item/6fd784p3\">PhD thesis</a> (UCLA, 2020), pp. 80–85 (cites Emma Teng for \"over forty\" expeditions); Chen Yue (陳躍), <a href=\"https://www.aisixiang.com/data/100660.html\">article on Xinjiang and Taiwan as provinces</a>; Hsu Hsueh-chi (許雪姬) and Hsu Yu-liang (許毓良), in the volume of the Tamsui Historical Museum on the 130th anniversary of the Battle of Tamsui, pp. 143, 174–177; Wikipedia: <a href=\"https://zh.wikipedia.org/wiki/%E7%A6%8F%E5%BB%BA%E8%87%BA%E7%81%A3%E7%9C%81\">福建臺灣省</a>, <a href=\"https://en.wikipedia.org/wiki/Liu_Mingchuan\">Liu Mingchuan</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:%E5%8A%89%E9%8A%98%E5%82%B3%E8%82%96%E5%83%8F.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "R1FQXkhDRUNRdg",
+      "description": "period of Qing rule, during most of which the island was only a part of Fujian",
+      "important": true
+    },
+    {
+      "target": "SlpvO1VlcGQ3JQ",
+      "description": "period of foreign attacks on China, one of which led to this decision",
+      "important": true
+    },
+    {
+      "target": "Y1AjOGNDLEFwSg",
+      "description": "earlier foreign attack, after which officials began to discuss a governor for the island",
+      "important": true
+    },
+    {
+      "target": "ZChHVktDZmdpew",
+      "description": "later rule under which railway building and the wars in the mountains went on",
+      "important": true
+    },
+    {
+      "target": "Zl5oPSVCcEFlZg",
+      "description": "republic whose president was the last governor of the province",
+      "important": true
+    },
+    {
+      "target": "cik7L3k_Tmc2YQ",
+      "description": "treaty that gave the province to Japan after only ten years",
+      "important": true
+    }
+  ]
+}

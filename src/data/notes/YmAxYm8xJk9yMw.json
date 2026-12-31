@@ -1,0 +1,80 @@
+{
+  "type": "person",
+  "name": "Lee Teng-hui",
+  "known_for": "Taiwan-born president who led the island from one-party rule to democracy",
+  "date_start": "15 January 1923",
+  "date_end": "30 July 2020",
+  "picture": "uh_lee-teng-hui.jpg",
+  "picture_alt": "Official portrait photograph of Lee Teng-hui",
+  "notes": "李登輝 (Pinyin: Lǐ Dēnghuī; Wade–Giles: Li Teng-hui; Taiwanese Hokkien: Lí Teng-hui). Under Japanese rule he took the name 岩里政男 (Iwasato Masao), and in 1944 he volunteered for the Japanese army. As a student he belonged to a secret communist group until 1948; whether he also joined the Communist Party is disputed, and his own accounts differ.<br><br>He became president in 1988, the first one born in Taiwan, and in 1996 the first to be elected directly by the people. In 1999 he spoke of \"special state-to-state relations\" with China, which Beijing saw as a step to independence. He left office in 2000. A year later the Kuomintang, which he had led, expelled him because he supported a new pro-independence party.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Lee_Teng-hui\">Lee Teng-hui</a>, <a href=\"https://en.wikipedia.org/wiki/Third_Taiwan_Strait_Crisis\">Third Taiwan Strait Crisis</a>, <a href=\"https://zh.wikipedia.org/wiki/%E6%9D%8E%E7%99%BB%E8%BC%9D\">李登輝</a>, <a href=\"https://zh.wikipedia.org/wiki/%E7%89%B9%E6%AE%8A%E7%9A%84%E5%9C%8B%E8%88%87%E5%9C%8B%E9%97%9C%E4%BF%82\">特殊的國與國關係</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E7%99%BB%E8%BC%9D%E7%B8%BD%E7%B5%B1%E7%8E%89%E7%85%A7_001_cropped.jpg\">Wikimedia Commons</a> by Academia Historica, Taiwan (<a href=\"https://www.drnh.gov.tw/var/file/3/1003/img/10/305653380.pdf\">Government Website Open Information Announcement</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Period::21st_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QTU5dHdObkhgQQ",
+      "description": "talks and letters between Taipei and Beijing during his presidency"
+    },
+    {
+      "target": "SDYuOV9EQndOZQ",
+      "description": "missile tests with which Beijing answered his visit to the US",
+      "important": true
+    },
+    {
+      "target": "T1JUZ2lgKU5yMA",
+      "description": "massacre in his student days in Taipei, for which he apologized as president"
+    },
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "description": "emergency rule whose last laws against dissidents were repealed or changed under him",
+      "important": true
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "war against the Communists whose state of emergency he ended only in 1991"
+    },
+    {
+      "target": "ZChHVktDZmdpew",
+      "description": "colonial rule under which he grew up and learned Japanese"
+    },
+    {
+      "target": "a3BVQjV9VTFeNA",
+      "description": "vote of 1996 that he won although China fired missiles",
+      "important": true
+    },
+    {
+      "target": "azU8fnZtUUJUQQ",
+      "description": "founding of the opposition party whose candidate he beat in 1996 and which won the presidency after him",
+      "important": true
+    },
+    {
+      "target": "bTo1ejhUZlI4Zw",
+      "description": "successor from the opposition, who ended the rule of the Kuomintang for the first time",
+      "important": true
+    },
+    {
+      "target": "cSx2KzFJcCpwNQ",
+      "description": "adviser on his \"two-state theory\" who later became president herself",
+      "important": true
+    },
+    {
+      "target": "d1FKc3AtZj96fQ",
+      "description": "predecessor who made him vice president in 1984 and at whose death he became president",
+      "important": true
+    },
+    {
+      "target": "dyVYK29fe3BsdA",
+      "description": "returned exile whom he beat in the first direct presidential election",
+      "important": true
+    },
+    {
+      "target": "encyZzMpajVGcA",
+      "description": "change to free elections that he led as president",
+      "important": true
+    }
+  ]
+}

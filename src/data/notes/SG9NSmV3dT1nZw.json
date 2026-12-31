@@ -1,0 +1,43 @@
+{
+  "type": "event",
+  "name": "Execution of Indigenous leaders in Taiwan",
+  "summary": "Killing of six men from Taiwan's mountain peoples after a military trial under Chiang Kai-shek",
+  "date_start": "17 April 1954",
+  "picture": "uh_execution-of-indigenous-leaders-in-taiwan.jpg",
+  "picture_alt": "Photograph of Uyongu Yata'uyungana and Tang Shou-jen sitting side by side",
+  "notes": "湯守仁案 (Pinyin: Tāng Shǒurén Àn), \"Tang Shou-jen case\", after one of the six. Better known today are Uyongu Yata'uyungana (高一生, Pinyin: Gāo Yīshēng; Wade–Giles: Kao Yi-sheng), a teacher and songwriter of the Tsou people, and Losin Watan, a doctor of the Atayal people. During the uprising against the Kuomintang government in 1947, Tang led Tsou men who helped to besiege an airfield. Afterwards Uyongu called for self-government of the mountain peoples, and Losin Watan asked for land that the Atayal had lost under Japan.<br><br>Later, Communist agents sought out these leaders. Uyongu let them work in his area, but there is no evidence that he joined them. Losin Watan reported their invitation to a meeting to the secret police, who told him to attend; the court held it against him all the same. In 1953 the judges sentenced Tang to death for rebellion and Uyongu for embezzlement, and the other four to prison. Military leaders demanded death for them too, and President Chiang Kai-shek approved. In 2018 a state commission annulled the verdicts.",
+  "source_license": "Claude<br><br>Sources: Fu Chi-yi (傅琪貽), <a href=\"http://www.japanresearch.org.tw/assets/doc/Fujii_20171013.pdf\">戰後臺灣原住民的白色恐怖(1950年代)</a> (conference paper, 2017), pp. 3–4, 7–9, 14–16, 26–28; Transitional Justice Commission (促進轉型正義委員會), <a href=\"https://themefile.culture.tw/file/2022-05-26/5e2aff28-25ee-4f0e-a2e7-178750360ed2/%E4%BB%BB%E5%8B%99%E6%8E%A8%E5%8B%95%E5%8F%8A%E8%AA%BF%E6%9F%A5%E7%B5%90%E6%9E%9C%E5%A0%B1%E5%91%8A%E6%9B%B8%EF%BC%BF%E6%91%98%E8%A6%81%E7%89%88(%E4%BF%83%E9%80%B2%E8%BD%89%E5%9E%8B%E6%AD%A3%E7%BE%A9%E5%A7%94%E5%93%A1%E6%9C%83110%E5%B9%B45%E6%9C%8826%E6%97%A5%E7%AC%AC76%E6%AC%A1%E5%A7%94%E5%93%A1%E6%9C%83%E6%B1%BA%E8%AD%B0%E9%80%9A%E9%81%8E).pdf\">任務推動及調查結果報告書 摘要版</a> (2021), pp. 176–180; Han Cheung, <a href=\"https://www.taipeitimes.com/News/feat/archives/2022/04/10/2003776325\">White Terror's lesser-known victims</a>, <i>Taipei Times</i>, 10 April 2022; Memorial Foundation of 228, <a href=\"https://www.228.org.tw/onlineexhibittwnativee/13\">Highland Indigenous Autonomy</a>; on the annulment: Newtalk, <a href=\"https://newtalk.tw/news/view/2018-12-07/177436\">7</a> and <a href=\"https://newtalk.tw/news/view/2018-12-09/178084\">9 December 2018</a>; Wu Rwei-ren (吳叡人), <a href=\"http://www.taiwantrc.org/images/images_read_article/read_article25_1.pdf\">臺灣高山族殺人事件</a> (conference paper, 2007, read in the Internet Archive), pp. 7, 12–14, 36–37; Kikuchi Kazutaka (菊池一隆), <a href=\"https://agu.repo.nii.ac.jp/record/818/files/\">一九五〇年代台湾「白色テロ」と原住民</a>, <i>人間文化</i> 30, PDF pp. 16–18 (sentences of the court); <a href=\"https://newtalk.tw/news/view/2020-08-24/455195\">Newtalk, 24 August 2020</a> (annulment); Wikipedia: <a href=\"https://zh.wikipedia.org/wiki/%E9%AB%98%E4%B8%80%E7%94%9F\">高一生</a>, <a href=\"https://zh.wikipedia.org/wiki/%E6%A8%82%E4%BF%A1%C2%B7%E7%93%A6%E6%97%A6\">樂信·瓦旦</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:%E8%87%BA%E7%81%A3%E5%8E%9F%E4%BD%8F%E6%B0%91%E9%84%92%E6%97%8F%E9%A0%98%E8%A2%96%E9%AB%98%E4%B8%80%E7%94%9F(%E5%90%BE%E9%9B%8D%EF%BC%8E%E9%9B%85%E9%81%94%E7%83%8F%E7%8C%B6%E5%8D%A1%E9%82%A3)%E8%88%87%E6%B9%AF%E5%AE%88%E4%BB%81(%E6%B9%AF%E5%B7%9D%E4%B8%80%E4%B8%B8)_Indigenous_Taiwanese_Leaders_Kao_Yi-shen_and_Tang_Shou-jen_who_Killed_by_Brutal_Regime_from_China_in_1954.jpg\">Wikimedia Commons</a> (Public domain in Taiwan)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "T1JUZ2lgKU5yMA",
+      "description": "uprising after which the state kept the Tsou under close watch",
+      "important": true
+    },
+    {
+      "target": "ZChHVktDZmdpew",
+      "description": "time whose schools trained an early generation of Indigenous teachers and doctors",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "president who approved four death sentences that the court had not passed",
+      "important": true
+    },
+    {
+      "target": "bF40K1Fqam84Uw",
+      "description": "armed revolt against Japan in 1930, when these leaders were young",
+      "important": true
+    },
+    {
+      "target": "dFtnJEFIeGZmPQ",
+      "description": "persecution that also reached Indigenous leaders who had asked for self-government and land",
+      "important": true
+    }
+  ]
+}

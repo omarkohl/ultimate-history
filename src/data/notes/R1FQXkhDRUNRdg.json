@@ -1,0 +1,61 @@
+{
+  "type": "period",
+  "name": "Taiwan under Qing rule",
+  "summary": "Two centuries under China's last dynasty, in which settlers took over Indigenous land",
+  "date_start": "1683",
+  "date_end": "1895",
+  "picture": "uh_taiwan-under-qing-rule.jpg",
+  "picture_alt": "Painting of Qing warships returning from Taiwan after a rebellion there was put down, 1788",
+  "notes": "臺灣清治時期 (Pinyin: Táiwān Qīngzhì Shíqí), \"period of Qing rule in Taiwan\". The Qing took part of the island to defeat an enemy, not to settle it. For fear of new rebels they limited migration, but many settlers came illegally. Most were Hoklo or Hakka, two Chinese groups with their own languages, who often rebelled and also fought each other. The settlers took land from the Indigenous peoples of the plains, who over time lost their languages as well; the historian Dominic Yang calls the forced assimilation \"cultural genocide\". From 1722 a border marked with stones was meant to keep settlers and Indigenous peoples apart, but settlers kept crossing it.<br><br>The court took the island more seriously after attacks by Japan in 1874 and France in 1884, and in 1885 decided to make it a province.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 26–28, 201–204; Dominic Meng-Hsuan Yang, <i>The Great Exodus from China</i> (Cambridge University Press, 2021), p. 12; Wu Tsong-min, draft textbook on the economic history of Taiwan (2025), ch. 6, pp. 1–3; Lin Yu-ju, <a href=\"https://eah.anu.edu.au/42/LinYu-ju/index.html\">Conflict and the Aboriginal-boundary Policy of the Qing Empire</a>, <i>East Asian History</i> 42 (2018); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Taiwan_under_Qing_rule\">Taiwan under Qing rule</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Crossing_the_ocean_and_triumphant_return.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Period::18th_Century",
+    "UH::Period::19th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "Q2orZ1pSKFhIcA",
+      "description": "earlier period in which settlers from China first came in large numbers",
+      "important": true
+    },
+    {
+      "target": "UURRfGYuYHpMOQ",
+      "description": "war that began this period, meant to defeat a rival and not to settle the island",
+      "important": true
+    },
+    {
+      "target": "Y1AjOGNDLEFwSg",
+      "description": "Japanese attack that led the court to end its limits on migration and to open the mountains",
+      "important": true
+    },
+    {
+      "target": "ZChHVktDZmdpew",
+      "description": "later period in which Japan took over the division of the population into ethnic groups and conquered the mountains by force",
+      "important": true
+    },
+    {
+      "target": "Zl5oPSVCcEFlZg",
+      "description": "republic with which officials tried to keep the island from Japan",
+      "important": true
+    },
+    {
+      "target": "Zlp0Kjs1VnlJOg",
+      "description": "decision that gave the island a governor of its own, 200 years after the conquest",
+      "important": true
+    },
+    {
+      "target": "cWNjdU1hfiNAbg",
+      "description": "came before it: Chinese state on the island that was an enemy of the Qing",
+      "important": true
+    },
+    {
+      "target": "cik7L3k_Tmc2YQ",
+      "description": "treaty that ended the period, when China had to give the island to Japan",
+      "important": true
+    }
+  ]
+}

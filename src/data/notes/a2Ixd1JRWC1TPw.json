@@ -1,0 +1,61 @@
+{
+  "type": "event",
+  "name": "Retreat to Taiwan",
+  "summary": "Flight of China's defeated Nationalist government from the mainland at the end of the civil war",
+  "date_start": "7 December 1949",
+  "picture": "uh_retreat-to-taiwan.jpg",
+  "picture_alt": "Photograph of soldiers of the Republic of China boarding a ship for Taiwan in 1949",
+  "notes": "中華民國政府遷臺 (Pinyin: Zhōnghuá Mínguó Zhèngfǔ Qiāntái), also 大撤退 (Dà Chètuì), \"the great retreat\". From December 1948 Chiang Kai-shek had China's gold reserves and countless art treasures shipped to Taiwan. In 1949 the government fled from Nanjing to Guangzhou, Chongqing and Chengdu, and at last to Taipei. Estimates of the newcomers run from just under one million (Dominic Yang) and about 1.2 million (Lin Tongfa) to about two million (Joshua Fan, Mahlon Meyer); about six million people lived on the island. Chiang planned to retake the mainland, but never could.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Dominic Meng-Hsuan Yang, <i>The Great Exodus from China</i> (Cambridge University Press, 2021), pp. 63–65; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Retreat_of_the_government_of_the_Republic_of_China_to_Taiwan\">Retreat of the government of the Republic of China to Taiwan</a>, <a href=\"https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E6%94%BF%E5%BA%9C%E6%92%AD%E9%81%B7%E8%87%BA%E7%81%A3\">中華民國政府播遷臺灣</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Members_of_the_Republic_of_China_Army_board_a_ship_bound_for_Taiwan_in_1949.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "S0w8Qld-VVN8aQ",
+      "description": "loyalist who had also used Taiwan as a base to win back China, and a model for the Kuomintang",
+      "important": true
+    },
+    {
+      "target": "SVE4S3laZy5KeQ",
+      "description": "war that brought the US fleet to the Taiwan Strait and saved the refuge"
+    },
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "description": "emergency rule under which the newcomers governed the island",
+      "important": true
+    },
+    {
+      "target": "Ty13Smp5Mn0qVQ",
+      "description": "later boom under the government that had fled to the island",
+      "important": true
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "war whose loss forced the retreat",
+      "important": true
+    },
+    {
+      "target": "Y3oqM1o-PW5obA",
+      "description": "victory that kept Kinmen for the retreating Nationalists"
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "leader who prepared the retreat and ruled Taiwan until his death",
+      "important": true
+    },
+    {
+      "target": "cXhrSXRVSFJbWA",
+      "description": "founding of the Communist state two months earlier; two governments have claimed to be China since",
+      "important": true
+    },
+    {
+      "target": "dFtnJEFIeGZmPQ",
+      "description": "persecution that hit many of the newcomers as well",
+      "important": true
+    }
+  ]
+}

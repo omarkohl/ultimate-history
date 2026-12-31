@@ -1,0 +1,88 @@
+{
+  "type": "person",
+  "name": "Mao Zedong",
+  "known_for": "Communist leader who founded the People's Republic of China and whose policies cost tens of millions of lives",
+  "date_start": "26 December 1893",
+  "date_end": "9 September 1976",
+  "picture": "uh_mao-zedong.jpg",
+  "picture_alt": "Portrait of Mao Zedong in 1950",
+  "notes": "毛澤東 (Pinyin: Máo Zédōng; Wade–Giles: Mao Tse-tung). One of the founders of the Communist Party in 1921, he built the revolution on the peasants rather than the city workers. The dead of his Great Leap Forward of 1958 and of the famine that followed are put at 18 million (Shujie Yao), 36 million (Yang Jisheng) or at least 45 million (Frank Dikötter). In 1966 he started the Cultural Revolution, which ended only after his death; Andrew Walder estimates 1.1 to 1.6 million dead by 1971.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Mao_Zedong\">Mao Zedong</a>, <a href=\"https://en.wikipedia.org/wiki/Great_Chinese_Famine\">Great Chinese Famine</a>, <a href=\"https://en.wikipedia.org/wiki/Cultural_Revolution\">Cultural Revolution</a>, <a href=\"https://zh.wikipedia.org/wiki/%E6%AF%9B%E6%BE%A4%E6%9D%B1\">毛澤東</a>; Andrew Walder, “Rebellion and Repression in China, 1966–1971”, <i>Social Science History</i> 38 (2014), abstract<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Mao_Zedong_1950_Portrait_(3x4_cropped)(2).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Q2FbPj0pM3hBSw",
+      "description": "US president whom he received in Beijing after two decades of hostility",
+      "important": true
+    },
+    {
+      "target": "SVE4S3laZy5KeQ",
+      "description": "war into which he sent Chinese troops in October 1950",
+      "important": true
+    },
+    {
+      "target": "Sy5XKX5ufnxQPQ",
+      "description": "bombardment of Kinmen and Matsu with which he tested the US and, some historians say, stirred up support for the Great Leap Forward"
+    },
+    {
+      "target": "TkJsOFZaS35KKQ",
+      "description": "crisis that ended the civil war for a time and made his party an ally of the Kuomintang"
+    },
+    {
+      "target": "Tyo-fmVCfkA6UQ",
+      "description": "visit of the US president that began the rapprochement between China and the United States"
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "war that he won with an army built on the peasantry",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "Soviet dictator who supported his rise to party leader and with whom he made a treaty in Moscow in the winter of 1949–1950",
+      "important": true
+    },
+    {
+      "target": "Y3oqM1o-PW5obA",
+      "description": "defeat on Kinmen that delayed his invasion of Taiwan, before the Korean War prevented it"
+    },
+    {
+      "target": "ZzkhQ19qYmxtVg",
+      "description": "period in which he first allied with the Soviet Union, then broke with it and moved closer to the United States",
+      "important": true
+    },
+    {
+      "target": "aXAuYF48M25zQA",
+      "description": "protest movement during which he organized students in Hunan and started the weekly Xiang River Review"
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "Nationalist rival whom he fought for more than twenty years and drove from the mainland in 1949",
+      "important": true
+    },
+    {
+      "target": "aylkXzxFcWAyaw",
+      "description": "crisis with US nuclear threats, during which he decided to build a Chinese atomic bomb"
+    },
+    {
+      "target": "cEBuZShtZyxgUw",
+      "description": "retreat during which he began his rise to the leadership of the party at the Zunyi Conference",
+      "important": true
+    },
+    {
+      "target": "cHY6YCUvMy8vQQ",
+      "description": "premier who ran his government and foreign policy from 1949 and died eight months before him",
+      "important": true
+    },
+    {
+      "target": "cXhrSXRVSFJbWA",
+      "description": "ceremony at which he proclaimed the new Central People's Government, with himself as its chairman",
+      "important": true
+    }
+  ]
+}

@@ -6,8 +6,8 @@
   "date_end": "September 1945",
   "picture": "uh_second-sino-japanese-war.jpg",
   "picture_alt": "Photograph of Japanese soldiers with gas masks in the ruins of Shanghai",
-  "notes": "It began with a clash at the Marco Polo Bridge near Beijing. In the Nanjing Massacre, which began in December 1937, Japanese troops murdered a very large number of civilians and prisoners; estimates vary from tens of thousands to 300,000.",
-  "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Japanese_Special_Naval_Landing_Forces_in_Battle_of_Shanghai_1937.jpg\">Wikimedia Commons</a> (Public domain)",
+  "notes": "It began with a clash at the Marco Polo Bridge near Beijing. By the end of 1938 Japan had taken Shanghai, the capital Nanjing and Wuhan, but Chiang Kai-shek's government held out in Chongqing, far inland. In the stalemate that followed, Communist guerrillas fought behind the Japanese lines.",
+  "source_license": "Claude Opus 5.6<br><br>Sources: Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Second_Sino-Japanese_War\">Second Sino-Japanese War</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Japanese_Special_Naval_Landing_Forces_in_Battle_of_Shanghai_1937.jpg\">Wikimedia Commons</a> (Public domain)",
   "tags": [
     "UH::Period::20th_Century",
     "UH::Region::Asia::East",
@@ -15,8 +15,44 @@
   ],
   "relations": [
     {
+      "target": "Q0VRb3BqcmApKg",
+      "description": "later founder of a chip company in Taiwan, whose family fled from this war"
+    },
+    {
       "target": "QklhUS8uay48MA",
       "description": "merged into the world war after the attack on Pearl Harbor",
+      "important": true
+    },
+    {
+      "target": "SlpvO1VlcGQ3JQ",
+      "description": "period of foreign attacks that ended, in one common view, with the victory over Japan",
+      "important": true
+    },
+    {
+      "target": "TkJsOFZaS35KKQ",
+      "description": "crisis that stopped the fighting between Nationalists and Communists and led to their alliance against Japan"
+    },
+    {
+      "target": "TmtOTkQoSk9oOA",
+      "description": "massacre after the Japanese took the capital in December 1937",
+      "important": true
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "civil war that was mostly on hold during the war against Japan and resumed after it",
+      "important": true
+    },
+    {
+      "target": "UV0lUkpNRzgmPQ",
+      "description": "Allied statement of 1943 that Japan must return Manchuria, Taiwan and the Pescadores to China"
+    },
+    {
+      "target": "ZChHVktDZmdpew",
+      "description": "colonial rule over an island that became harsher because of the war"
+    },
+    {
+      "target": "ZGZjVC1Tc3ZwOw",
+      "description": "years of Kuomintang rule that the war brought to an end",
       "important": true
     },
     {

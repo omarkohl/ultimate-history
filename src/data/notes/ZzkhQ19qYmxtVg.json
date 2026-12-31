@@ -12,6 +12,10 @@
   ],
   "relations": [
     {
+      "target": "Q2FbPj0pM3hBSw",
+      "description": "US president of détente with the Soviet Union, who also opened the way to China"
+    },
+    {
       "target": "QklhUS8uay48MA",
       "description": "war that left the United States and the Soviet Union as the two strongest powers",
       "important": true
@@ -22,9 +26,18 @@
       "important": true
     },
     {
+      "target": "SVE4S3laZy5KeQ",
+      "description": "war in which US-led forces fought North Korea and China, backed by the Soviet Union",
+      "important": true
+    },
+    {
       "target": "SmN2USVbLDF5Ng",
       "description": "US president during the arms race of the 1950s",
       "important": true
+    },
+    {
+      "target": "Sy5XKX5ufnxQPQ",
+      "description": "crisis over Kinmen and Matsu in which US military leaders were ready to use nuclear weapons"
     },
     {
       "target": "TDItZ2sjO09oSw",
@@ -34,6 +47,11 @@
     {
       "target": "TU5nN3l1Zm9jZQ",
       "description": "conference of the Allies whose agreements on Eastern Europe soon caused disputes",
+      "important": true
+    },
+    {
+      "target": "Tyo-fmVCfkA6UQ",
+      "description": "visit that brought the US and China together against the Soviet Union",
       "important": true
     },
     {
@@ -47,8 +65,17 @@
       "important": true
     },
     {
+      "target": "ZjIyR2Z8SywpLA",
+      "description": "step with which the US and China sealed their rapprochement against the Soviet Union"
+    },
+    {
       "target": "a25fbE4ubV1-Sg",
       "description": "British statesman who made the term Iron Curtain famous",
+      "important": true
+    },
+    {
+      "target": "enBCVkF2flctVw",
+      "description": "Chinese Communist leader who allied with the Soviet Union, broke with it and in 1972 received Nixon",
       "important": true
     }
   ]

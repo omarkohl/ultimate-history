@@ -1,0 +1,44 @@
+{
+  "type": "period",
+  "name": "Kingdom of Tungning",
+  "summary": "State in which Koxinga's heirs held out against the Qing dynasty",
+  "date_start": "1662",
+  "date_end": "1683",
+  "picture": "uh_kingdom-of-tungning.jpg",
+  "picture_alt": "Photograph of the Confucius Temple in Tainan, founded under Zheng Jing",
+  "notes": "東寧 (Pinyin: Dōngníng; Wade–Giles: Tung-ning), \"Eastern Pacification\". Koxinga took southwest Taiwan from the Dutch in 1662 but died in the same year. His son Zheng Jing lost the family's last bases in China in 1664 and moved to the island, where his soldiers worked as farmers. Settlers took Indigenous land, and when villages rose up, the army nearly wiped one of them out.<br><br>In talks with the Qing in 1669, Zheng Jing offered to pay tribute like the king of Korea, but not to shave his head in the Manchu style. The Qing refused: Korea was a foreign country, whereas he was a man of China. After he had joined a revolt in China in 1674, the Qing accepted his old offer on condition that he withdraw to Taiwan. He refused to give up the land that he had taken in China, lost it all the same, and died in 1681. Two years later his young son surrendered.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 25–27; Xing Hang, <a href=\"https://escholarship.org/uc/item/133829bz\"><i>Between Trade and Legitimacy, Maritime and Continent</i></a> (PhD thesis, UC Berkeley, 2010), pp. 194–195, 209–210, 252–257, 265–270; Adam Clulow, <a href=\"https://escholarship.org/uc/item/12k9m30c\">review of Hang's book of 2016</a>, p. 104; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Kingdom_of_Tungning\">Kingdom of Tungning</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:TaiwanConfuciusTempleTainan.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Q2orZ1pSKFhIcA",
+      "description": "came before it: European colony whose land and Chinese settlers it took over",
+      "important": true
+    },
+    {
+      "target": "R1FQXkhDRUNRdg",
+      "description": "came after it: first time that Taiwan was ruled from mainland China",
+      "important": true
+    },
+    {
+      "target": "S0w8Qld-VVN8aQ",
+      "description": "conqueror who made the state possible, but died before it took shape",
+      "important": true
+    },
+    {
+      "target": "UURRfGYuYHpMOQ",
+      "description": "war that ended the state after its fleet was destroyed at Penghu",
+      "important": true
+    },
+    {
+      "target": "dFVBXmRnazA2WA",
+      "description": "victory that cleared the way for this state",
+      "important": true
+    }
+  ]
+}

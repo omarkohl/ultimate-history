@@ -1,0 +1,62 @@
+{
+  "type": "event",
+  "name": "Nixon's visit to China",
+  "summary": "First trip by a US president to the People's Republic, which began to normalize relations",
+  "date_start": "21 February 1972",
+  "date_end": "28 February 1972",
+  "picture": "uh_nixons-visit-to-china.jpg",
+  "picture_alt": "Nixon and Mao Zedong shaking hands in Beijing",
+  "notes": "尼克森訪華 (Pinyin: Níkèsēn Fǎng Huá). Kissinger had prepared it on a secret trip to Beijing in July 1971. In the Shanghai Communiqué (上海公報, Pinyin: Shànghǎi Gōngbào), issued in Shanghai on 27 February, the US \"acknowledges\" that all Chinese on either side of the Taiwan Strait maintain there is but one China and that Taiwan is a part of China, and \"does not challenge that position\". This US one-China policy takes note of the claim without endorsing it. It differs from Beijing's one-China principle: Taiwan is part of China, and the People's Republic is its only legal government. In secret, Nixon went further than the communiqué. He told Zhou Enlai that there is one China and that Taiwan is part of China, and he promised to try to stop US statements that Taiwan's status was undetermined.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 85, 90, 92–93; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/1972_visit_by_Richard_Nixon_to_China\">1972 visit by Richard Nixon to China</a>, <a href=\"https://en.wikipedia.org/wiki/Shanghai_Communiqu%C3%A9\">Shanghai Communiqué</a>, <a href=\"https://zh.wikipedia.org/wiki/%E4%B8%AD%E7%BE%8E%E4%B8%89%E5%80%8B%E8%81%AF%E5%90%88%E5%85%AC%E5%A0%B1\">中美三個聯合公報</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:President_Richard_Nixon_and_Mao_Zedong.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Americas::North",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "Q2FbPj0pM3hBSw",
+      "description": "US president who called his trip \"the week that changed the world\"",
+      "important": true
+    },
+    {
+      "target": "SiZ-MV9kQjYpKw",
+      "description": "UN vote of the previous October that gave China's seat to the People's Republic",
+      "important": true
+    },
+    {
+      "target": "ZjIyR2Z8SywpLA",
+      "description": "step that completed the rapprochement almost seven years later",
+      "important": true
+    },
+    {
+      "target": "ZzkhQ19qYmxtVg",
+      "description": "period whose balance the visit changed by bringing the US and China together against the Soviet Union",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "president in Taipei who saw the visit as a betrayal",
+      "important": true
+    },
+    {
+      "target": "c0Nia3dSczlkVw",
+      "description": "law with which Congress kept up ties with Taiwan after the US recognized Beijing"
+    },
+    {
+      "target": "cHY6YCUvMy8vQQ",
+      "description": "premier who had invited Nixon and prepared the visit with Kissinger",
+      "important": true
+    },
+    {
+      "target": "dyVYK29fe3BsdA",
+      "description": "Taiwanese dissident in exile, about whose escape Zhou Enlai complained in the talks"
+    },
+    {
+      "target": "enBCVkF2flctVw",
+      "description": "Chinese leader who received Nixon on the day of his arrival",
+      "important": true
+    }
+  ]
+}

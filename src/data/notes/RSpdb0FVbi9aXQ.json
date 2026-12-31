@@ -1,0 +1,41 @@
+{
+  "type": "event",
+  "name": "South China Sea Arbitration",
+  "summary": "Case of the Philippines against China, in which a tribunal found no legal basis for historic rights inside the nine-dash line",
+  "date_start": "22 January 2013",
+  "date_end": "12 July 2016",
+  "picture": "uh_south-china-sea-arbitration.png",
+  "picture_alt": "Map of the South China Sea with the nine-dash line of China in green, on a CIA map of 1988",
+  "notes": "南海仲裁案 (Pinyin: Nánhǎi Zhòngcái'àn). Five arbitrators decided under the UN Convention on the Law of the Sea; the Permanent Court of Arbitration in The Hague only served as their office. They did not decide who owns the islands. China took no part and rejects the ruling; Taiwan rejects it too. The line goes back to a map of the Republic of China of 1947 with eleven dashes. The People's Republic took it over and dropped two dashes in the early 1950s.",
+  "source_license": "Claude<br><br>Sources: Wikipedia: <a href=\"https://en.wikipedia.org/wiki/South_China_Sea_Arbitration\">South China Sea Arbitration</a>, <a href=\"https://en.wikipedia.org/wiki/Nine-dash_line\">Nine-dash line</a>, <a href=\"https://zh.wikipedia.org/wiki/%E5%8D%97%E6%B5%B7%E4%BB%B2%E8%A3%81%E6%A1%88\">南海仲裁案</a>, <a href=\"https://zh.wikipedia.org/wiki/%E4%B9%9D%E6%AE%B5%E7%B7%9A\">九段線</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:9_dotted_line.png\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::21st_Century",
+    "UH::Region::Asia::East",
+    "UH::Region::Asia::Southeast",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "SlpvO1VlcGQ3JQ",
+      "description": "period of lost lands whose old \"maps of national shame\" are used today to support China's claims at sea",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "Sml7TFJlMGhZTg",
+      "description": "peace treaty in which Japan gave up the Spratly and Paracel Islands without naming a new owner, as with Taiwan",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "leader of the government that published the first official map with the line in 1947",
+      "important": true,
+      "one_way": true
+    },
+    {
+      "target": "cXhrSXRVSFJbWA",
+      "description": "founding of the state that took over the line from the Republic of China",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "qa",
+  "question": "Which mistake of Greater Chinese nationalism does Taiwanese nationalism sometimes repeat, according to Stephan Thome?",
+  "answer": "It invents a timeless essence of the nation. For this it denies or plays down what came to Taiwan from China.",
+  "notes": "Some nationalists do not only want to undo the sinicization that the Kuomintang forced on Taiwan, but deny Chinese influence altogether. Thome finds this historically wrong and a dead end, because it copies the thinking that leaves no room for a Taiwanese nation. He prefers a story in which the Taiwanese became a people over time, by making something of their own out of Chinese, Japanese and other influences. Such a people is never finished.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 219–220",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Period::21st_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "important": true
+    },
+    {
+      "target": "azU8fnZtUUJUQQ",
+      "important": true
+    }
+  ]
+}

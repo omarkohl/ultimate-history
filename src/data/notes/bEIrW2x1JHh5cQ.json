@@ -1,0 +1,32 @@
+{
+  "type": "qa",
+  "question": "Who are the \"New Taiwanese\" that President Lee Teng-hui spoke of in the 1990s?",
+  "answer": "Everyone who feels at home in Taiwan and bound to it, no matter when their family came or which language they speak.",
+  "notes": "新臺灣人 (Pinyin: Xīn Táiwānrén). Until then \"Taiwanese\" mostly meant benshengren, the families from before 1945. In 1998 Lee asked Ma Ying-jeou, a later president who was then running for mayor of Taipei and came from a mainlander family, where he was from. Ma answered in Taiwanese that he was a New Taiwanese who had grown up on Taiwan's water and rice, and he won. The idea belongs to Taiwanization (本土化, běntǔhuà), the turn to Taiwan's own history and languages since the 1970s.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/New_Taiwanese\">New Taiwanese</a>, <a href=\"https://en.wikipedia.org/wiki/Taiwanization\">Taiwanization</a>, <a href=\"https://en.wikipedia.org/wiki/Ma_Ying-jeou\">Ma Ying-jeou</a>",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "important": true
+    },
+    {
+      "target": "YmAxYm8xJk9yMw",
+      "important": true
+    },
+    {
+      "target": "d1FKc3AtZj96fQ",
+      "important": true
+    },
+    {
+      "target": "eWJnZG5LWU16Kg",
+      "description": "the candidate whom Lee Teng-hui presented as a New Taiwanese in 1998",
+      "important": true
+    }
+  ]
+}

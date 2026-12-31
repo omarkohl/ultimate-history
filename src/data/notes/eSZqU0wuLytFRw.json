@@ -1,0 +1,38 @@
+{
+  "type": "qa",
+  "question": "Since when have the Kuomintang and the Communist Party of China called for Taiwan to return to China?",
+  "answer": "As a public demand only since the early 1940s, during the war against Japan. Both parties later said that the goal was older.",
+  "notes": "The Republic's provisional constitution of 1912 listed its lands without Taiwan, then a Japanese colony. In 1928 the Communists still counted Taiwanese on the mainland among China's minorities, and in 1936 Mao told the US journalist Edgar Snow that they would support the independence of Korea and Formosa (Taiwan) from Japan. After the attack on Pearl Harbor the Kuomintang demanded the island publicly in 1942, and the Communists followed in 1942 or 1943. The word for the return became 光復 (Pinyin: guāngfù), \"glorious recovery\".",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Political_status_of_Taiwan\">Political status of Taiwan</a>; Xiaoyuan Liu, <i>A Partnership for Disorder</i>, and Alan Wachman, <i>Why Taiwan?</i>, cited by Thome; Hsiao and Sullivan, <i>Pacific Affairs</i> (1979), cited in Wikipedia",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QjdXQF4-RypsMw",
+      "important": true
+    },
+    {
+      "target": "RGEhOE4hS08hPw",
+      "important": true
+    },
+    {
+      "target": "UV0lUkpNRzgmPQ",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "important": true
+    },
+    {
+      "target": "azlIM2ZVJENPOw",
+      "important": true
+    },
+    {
+      "target": "enBCVkF2flctVw",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "type": "event",
+  "name": "Proclamation of the People's Republic of China",
+  "summary": "Announcement of the new Communist state from the Tiananmen Gate in Beijing, shortly before the end of the civil war on the mainland",
+  "date_start": "1 October 1949",
+  "picture": "uh_proclamation-of-the-peoples-republic-of-china.jpg",
+  "picture_alt": "Mao Zedong proclaiming the People's Republic of China on 1 October 1949",
+  "notes": "中華人民共和國開國大典 (Pinyin: Zhōnghuá Rénmín Gònghéguó Kāiguó Dàdiǎn). At 3 p.m. Mao announced from the Tiananmen Gate that the Central People's Government had been founded, and the new five-starred red flag was raised for the first time. The proclamation named Beijing as the capital, and the government declared itself the only legal government of China. The Soviet Union recognized it the next day. The People's Republic has never ruled Taiwan.",
+  "source_license": "Claude<br><br>Sources: Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Proclamation_of_the_People's_Republic_of_China\">Proclamation of the People's Republic of China</a>, <a href=\"https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8F%AF%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9C%8B%E4%B8%AD%E5%A4%AE%E4%BA%BA%E6%B0%91%E6%94%BF%E5%BA%9C%E6%88%90%E7%AB%8B%E5%85%B8%E7%A6%AE\">中華人民共和國中央人民政府成立典禮</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Mao_Proclaiming_New_China.JPG\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RSpdb0FVbi9aXQ",
+      "description": "later case over claims at sea that the new state had taken over from the Republic of China"
+    },
+    {
+      "target": "SiZ-MV9kQjYpKw",
+      "description": "UN vote that gave the People's Republic China's seat 22 years after its founding"
+    },
+    {
+      "target": "SlpvO1VlcGQ3JQ",
+      "description": "period of foreign domination that the new state claimed to have ended",
+      "important": true
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "civil war that the Communists had basically won by then",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "Soviet dictator whose state recognized the new republic first, on the following day",
+      "important": true
+    },
+    {
+      "target": "ZjIyR2Z8SywpLA",
+      "description": "recognition by the US 29 years later; until then the US had recognized the government in Taipei",
+      "important": true
+    },
+    {
+      "target": "a2Ixd1JRWC1TPw",
+      "description": "flight of the defeated government two months later, so that two states claimed to be China",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "Nationalist leader who called the new state a puppet regime of the Soviet Union",
+      "important": true
+    },
+    {
+      "target": "cHY6YCUvMy8vQQ",
+      "description": "Communist leader who was appointed premier and foreign minister that day",
+      "important": true
+    },
+    {
+      "target": "enBCVkF2flctVw",
+      "description": "chairman of the Communist Party, who also became head of the new government",
+      "important": true
+    }
+  ]
+}

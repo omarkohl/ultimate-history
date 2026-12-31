@@ -1,0 +1,42 @@
+{
+  "type": "event",
+  "name": "First direct presidential election in Taiwan",
+  "summary": "Vote that Lee Teng-hui won despite Chinese missiles fired to scare voters",
+  "date_start": "23 March 1996",
+  "picture": "uh_first-direct-presidential-election-in-taiwan.png",
+  "picture_alt": "Map of Taiwan with the winner in each county: Lee Teng-hui (blue) everywhere except in Nantou, which Lin Yang-kang won (yellow)",
+  "notes": "首次總統直選 (Pinyin: Shǒucì Zǒngtǒng Zhíxuǎn), \"first direct election of the president\".<br><br>Until then, the National Assembly had chosen the president. In 1990 Lee Teng-hui had been the only candidate there. Then the constitution was changed so that the people would elect the president, every four years instead of every six.<br><br>China saw Lee as a separatist. Before the vote it fired missiles into the sea near Taiwan to scare people away from him. This failed. Lee, the candidate of the Kuomintang, won with 54 percent. According to a Taipei newspaper, even many supporters of the opposition voted for him.<br><br>The opposition candidate was Peng Ming-min of the Democratic Progressive Party, who had come back from exile only four years before. He got 21 percent. Two independent candidates shared the rest. The turnout was 76 percent.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 130–131; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/1996_Taiwanese_presidential_election\">1996 Taiwanese presidential election</a>, <a href=\"https://zh.wikipedia.org/wiki/1996%E5%B9%B4%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B%E7%B8%BD%E7%B5%B1%E9%81%B8%E8%88%89\">1996年中華民國總統選舉</a>, <a href=\"https://en.wikipedia.org/wiki/Additional_Articles_of_the_Constitution_of_the_Republic_of_China\">Additional Articles of the Constitution of the Republic of China</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:1996ROCPresident.svg\">Wikimedia Commons</a> by Tjs2012 (<a href=\"https://creativecommons.org/licenses/by-sa/3.0\">CC BY-SA 3.0</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "SDYuOV9EQndOZQ",
+      "description": "missile tests that were meant to scare the voters",
+      "important": true
+    },
+    {
+      "target": "YmAxYm8xJk9yMw",
+      "description": "winner, who had been president since 1988",
+      "important": true
+    },
+    {
+      "target": "azU8fnZtUUJUQQ",
+      "description": "start, ten years earlier, of the party that came second",
+      "important": true
+    },
+    {
+      "target": "dyVYK29fe3BsdA",
+      "description": "candidate of the opposition, who came second with 21 percent",
+      "important": true
+    },
+    {
+      "target": "encyZzMpajVGcA",
+      "description": "reforms that ended with this vote",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "type": "event",
+  "name": "White Terror (Taiwan)",
+  "summary": "Decades of Kuomintang persecution of suspected communists and critics in Taiwan",
+  "date_start": "1949",
+  "date_end": "1992",
+  "picture": "uh_white-terror-taiwan.jpg",
+  "picture_alt": "Photograph of the Human Rights Monument on Green Island, 2022",
+  "notes": "白色恐怖 (Pinyin: Báisè Kǒngbù; Taiwanese Hokkien: Pe̍h-sek Khióng-pò͘), \"white terror\". It was harshest in the early 1950s, when the Kuomintang hunted for communist agents; from the 1960s on, supporters of Taiwan independence became the main target. Some of the victims did work for the Communists, but many were arrested on baseless denunciations, tortured, and tried by military courts behind closed doors. Mainlanders, who had come from China after 1945, made up only 10 to 15 percent of the population but 42 percent of the cases that were later compensated.<br><br>Steven Phillips estimates 100,000 to 200,000 arrests. A state commission counted 1,153 death sentences in the files that it examined, while a study led by Lan Bozhou estimates at least 3,000 executions in 1950 to 1954 alone. Some historians begin the period with the February 28 Incident of 1947. Some end it with martial law in 1987, others only in 1992, when the sedition article of the criminal code was limited to violence and threats.",
+  "source_license": "Claude<br><br>Sources: Dominic Meng-Hsuan Yang, <i>The Great Exodus from China</i> (Cambridge University Press, 2021), pp. 109, 111–112; Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 72, 95 (cites Steven Phillips for the arrests); Transitional Justice Commission (促進轉型正義委員會), <a href=\"https://themefile.culture.tw/file/2022-05-26/5e2aff28-25ee-4f0e-a2e7-178750360ed2/%E4%BB%BB%E5%8B%99%E6%8E%A8%E5%8B%95%E5%8F%8A%E8%AA%BF%E6%9F%A5%E7%B5%90%E6%9E%9C%E5%A0%B1%E5%91%8A%E6%9B%B8%EF%BC%BF%E6%91%98%E8%A6%81%E7%89%88(%E4%BF%83%E9%80%B2%E8%BD%89%E5%9E%8B%E6%AD%A3%E7%BE%A9%E5%A7%94%E5%93%A1%E6%9C%83110%E5%B9%B45%E6%9C%8826%E6%97%A5%E7%AC%AC76%E6%AC%A1%E5%A7%94%E5%93%A1%E6%9C%83%E6%B1%BA%E8%AD%B0%E9%80%9A%E9%81%8E).pdf\">任務推動及調查結果報告書 摘要版</a> (2021), pp. 64, 68–70, 73, 84; Hou Kunhong (侯坤宏), <a href=\"https://www.drnh.gov.tw/var/file/3/1003/img/10/35560766.pdf\">戰後臺灣白色恐怖論析</a>, <i>國史館學術集刊</i> 12 (2007), pp. 142–146 (cites the study of Lan Bozhou); National Human Rights Museum, <a href=\"https://www.nhrm.gov.tw/w/nhrmEN/White_Terror_Period\">White Terror Period</a>; Criminal Code of Taiwan, <a href=\"https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=C0000001&flno=100\">Article 100</a>; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/White_Terror_(Taiwan)\">White Terror (Taiwan)</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Taiwan_GreenIsland_Human_Rights_Memorial_Monument_2022.jpg\">Wikimedia Commons</a> (S8321414, CC BY-SA 4.0)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "RVNseSFBYHNgew",
+      "description": "late trial of opposition leaders by a military court"
+    },
+    {
+      "target": "SG9NSmV3dT1nZw",
+      "description": "case that shows how the persecution also silenced the Indigenous peoples",
+      "important": true
+    },
+    {
+      "target": "T1JUZ2lgKU5yMA",
+      "description": "massacre two years before martial law, which some historians count as the beginning",
+      "important": true
+    },
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "description": "emergency rule that let military courts try the victims",
+      "important": true
+    },
+    {
+      "target": "a2Ixd1JRWC1TPw",
+      "description": "flight of a defeated government that now feared communist agents on the island",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "leader who took part in 970 of the 1,153 death sentences of the military courts; in 259 of these cases a milder verdict had been changed to death",
+      "important": true
+    },
+    {
+      "target": "d1FKc3AtZj96fQ",
+      "description": "head of the security services that hunted the suspects, who later ended martial law as president",
+      "important": true
+    },
+    {
+      "target": "dyVYK29fe3BsdA",
+      "description": "professor arrested in 1964 for a manifesto against the regime, when the persecution was turning against supporters of independence",
+      "important": true
+    },
+    {
+      "target": "encyZzMpajVGcA",
+      "description": "change during which the last laws used against dissidents were repealed or changed",
+      "important": true
+    }
+  ]
+}

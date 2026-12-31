@@ -1,0 +1,42 @@
+{
+  "type": "event",
+  "name": "Battle of Guningtou",
+  "summary": "Failed Communist landing on Kinmen, a Nationalist-held island just off the mainland",
+  "date_start": "25 October 1949",
+  "date_end": "27 October 1949",
+  "picture": "uh_battle-of-guningtou.png",
+  "picture_alt": "Map showing the location of Kinmen relative to Taiwan and mainland China",
+  "notes": "古寧頭戰役 (Pinyin: Gǔníngtóu Zhànyì), also spelled Kuningtou; in mainland China it is called the Battle of Kinmen, 金門戰役 (Pinyin: Jīnmén Zhànyì). About 9,000 Communist soldiers crossed in hundreds of wooden fishing boats. The falling tide stranded the boats, and the Nationalists had just reinforced the island, also with tanks. Nearly all who landed were killed or captured; the Nationalists reported 1,267 dead of their own. Kinmen has stayed under the Republic of China ever since.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Battle_of_Guningtou\">Battle of Guningtou</a>, <a href=\"https://zh.wikipedia.org/wiki/%E5%8F%A4%E5%AF%A7%E9%A0%AD%E6%88%B0%E5%BD%B9\">古寧頭戰役</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:ROC_Quemoy.png\">Wikimedia Commons</a> by Ran (<a href=\"https://creativecommons.org/licenses/by-sa/3.0\">CC BY-SA 3.0</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "RGEhOE4hS08hPw",
+      "description": "handover of Taiwan by Japan exactly four years before the battle; since 2025 one holiday in Taiwan has honored both"
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "civil war in which it was one of the last defeats of the Communists",
+      "important": true
+    },
+    {
+      "target": "a2Ixd1JRWC1TPw",
+      "description": "flight of the government to Taiwan six weeks later, with Kinmen as an outpost near the mainland coast",
+      "important": true
+    },
+    {
+      "target": "aylkXzxFcWAyaw",
+      "description": "later crisis in which the Communists shelled Kinmen",
+      "important": true
+    },
+    {
+      "target": "enBCVkF2flctVw",
+      "description": "Communist leader whose plans to invade Taiwan the defeat delayed",
+      "important": true
+    }
+  ]
+}

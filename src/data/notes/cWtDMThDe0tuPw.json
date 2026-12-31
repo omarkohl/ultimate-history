@@ -1,0 +1,30 @@
+{
+  "type": "event",
+  "name": "Qing conquest of Xinjiang",
+  "summary": "War in which the Qing destroyed the Dzungars, a Mongol people, and won the land they named \"new territory\"",
+  "date_start": "1755",
+  "date_end": "1759",
+  "picture": "uh_qing-conquest-of-xinjiang.jpg",
+  "picture_alt": "Painting of Qing cavalry attacking a Dzungar camp at night in the battle of Oroi-Jalatu, made for the Qianlong Emperor in the 1760s",
+  "notes": "新疆 (Pinyin: Xīnjiāng; Wade–Giles: Hsin-chiang), \"new territory\". After a revolt the Qianlong Emperor ordered his generals to show no mercy and to spare only the old and weak. War and smallpox emptied the north, and Han, Hui, Uyghurs and others were settled there. Michael Clarke puts the dead at 70 to 80 percent of about 600,000 Dzungars; Sergey Skobelev puts all losses, including epidemics and Kazakh raids, at 650,000 or more out of at least a million. Jürgen Osterhammel and Mark Levene call it a genocide. The oases of the south fell in 1759.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Dzungar_genocide\">Dzungar genocide</a>, <a href=\"https://en.wikipedia.org/wiki/Ten_Great_Campaigns\">Ten Great Campaigns</a>, <a href=\"https://en.wikipedia.org/wiki/Xinjiang\">Xinjiang</a>, <a href=\"https://zh.wikipedia.org/wiki/%E6%BA%96%E5%99%B6%E7%88%BE%E4%B9%8B%E5%BD%B9\">準噶爾之役</a>; the works of Perdue, Clarke, Skobelev and Levene cited there<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Battle_of_Oroi-Jalatu.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::18th_Century",
+    "UH::Region::Asia::Central",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "UURRfGYuYHpMOQ",
+      "description": "earlier expansion of the same empire, by sea instead of by land",
+      "important": true
+    },
+    {
+      "target": "Z21daUE9OCkzag",
+      "description": "revolution after which the Republic of China claimed all lands of the Qing, including Xinjiang",
+      "important": true
+    }
+  ]
+}

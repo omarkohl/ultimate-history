@@ -1,0 +1,17 @@
+{
+  "guid": "dIXb9-92u5",
+  "name": "Taiwán bajo la dinastía Qing",
+  "summary": "dos siglos bajo la última dinastía de China, en los que los colonos se apoderaron de tierras indígenas",
+  "picture_alt": "Pintura de barcos de guerra Qing que regresan de Taiwán después de sofocarse allí una rebelión, 1788",
+  "notes": "臺灣清治時期 (Pinyin: Táiwān Qīngzhì Shíqí), «época del gobierno Qing en Taiwán». Los Qing tomaron parte de la isla para derrotar a un enemigo, no para colonizarla. Por miedo a nuevos rebeldes limitaron la inmigración, pero muchos colonos llegaron de forma ilegal. La mayoría eran hoklo o hakka, dos grupos chinos con lenguas propias, que se rebelaban a menudo y también luchaban entre sí. Los colonos arrebataron tierras a los pueblos indígenas de las llanuras, que con el tiempo perdieron también sus lenguas; el historiador Dominic Yang llama a esta asimilación forzada «genocidio cultural». Desde 1722, una frontera marcada con piedras debía mantener separados a los colonos y a los pueblos indígenas, pero los colonos siguieron cruzándola.<br><br>La corte se tomó más en serio la isla tras los ataques de Japón en 1874 y de Francia en 1884, y en 1885 decidió convertirla en provincia.",
+  "relations": {
+    "Q2orZ1pSKFhIcA": "época anterior en la que llegaron por primera vez colonos de China en gran número",
+    "UURRfGYuYHpMOQ": "guerra que dio comienzo a esta época, destinada a derrotar a un rival y no a colonizar la isla",
+    "Y1AjOGNDLEFwSg": "ataque japonés que llevó a la corte a poner fin a sus límites a la inmigración y a abrir las montañas",
+    "ZChHVktDZmdpew": "época posterior en la que Japón adoptó la división de la población en grupos étnicos y conquistó las montañas por la fuerza",
+    "Zl5oPSVCcEFlZg": "república con la que unos funcionarios intentaron que la isla no pasara a Japón",
+    "Zlp0Kjs1VnlJOg": "decisión que dio a la isla un gobernador propio, 200 años después de la conquista",
+    "cWNjdU1hfiNAbg": "vino antes: Estado chino en la isla, enemigo de los Qing",
+    "cik7L3k_Tmc2YQ": "tratado que puso fin a la época, cuando China tuvo que entregar la isla a Japón"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "qa",
+  "question": "What did the US concede to Beijing about Taiwan in each of the three communiqués of 1972, 1979 and 1982?",
+  "answer": "1972: The US does not challenge the view that Taiwan is part of China. 1979: The US recognizes Beijing as the only legal government of China. 1982: The US intends to reduce its arms sales to Taiwan step by step.",
+  "notes": "中美三個聯合公報 (Pinyin: Zhōng-Měi Sān Ge Liánhé Gōngbào). The communiqués are joint statements, not treaties. In none of them does the US say in its own name that Taiwan is part of China, but in 1972 Nixon told Zhou Enlai so in secret. President Reagan undercut the third one from the start: the Six Assurances told Taipei that the US had not agreed to a date for the end of arms sales, and a secret memo, released in 2019, made any reduction depend on Beijing seeking a peaceful solution. Beijing says that the Six Assurances violate the communiqués.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 90, 92–94, 99–101, 109–112; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Three_Communiqu%C3%A9s\">Three Communiqués</a>, <a href=\"https://zh.wikipedia.org/wiki/%E4%B8%AD%E7%BE%8E%E4%B8%89%E4%B8%AA%E8%81%94%E5%90%88%E5%85%AC%E6%8A%A5\">中美三个联合公报</a>, <a href=\"https://en.wikipedia.org/wiki/Six_Assurances\">Six Assurances</a>",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Americas::North",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "Tyo-fmVCfkA6UQ",
+      "important": true
+    },
+    {
+      "target": "ZjIyR2Z8SywpLA",
+      "important": true
+    },
+    {
+      "target": "c0Nia3dSczlkVw",
+      "important": true
+    }
+  ]
+}

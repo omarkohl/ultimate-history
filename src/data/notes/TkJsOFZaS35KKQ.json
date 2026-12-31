@@ -1,0 +1,60 @@
+{
+  "type": "event",
+  "name": "Xi'an Incident",
+  "summary": "Crisis in which the generals Zhang Xueliang and Yang Hucheng held Chiang Kai-shek captive to make him end the civil war",
+  "date_start": "12 December 1936",
+  "date_end": "26 December 1936",
+  "notes": "西安事變 (Pinyin: Xī'ān Shìbiàn; Wade–Giles: Hsi-an Shih-pien). Soldiers stormed the hot-spring resort near Xi'an where Chiang stayed; he fled up a snowy hill without his false teeth and was found hours later. Freed on 25 December, a day before the date usually given for the end of the crisis, he had Zhang arrested; Zhang stayed under house arrest, from 1946 in Taiwan, until about 1990. Yang was executed in 1949. The new alliance of the two parties against Japan, the Second United Front, was only agreed in September 1937.",
+  "source_license": "Claude<br><br>Sources: Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Xi'an_Incident\">Xi'an Incident</a>, <a href=\"https://zh.wikipedia.org/wiki/%E8%A5%BF%E5%AE%89%E4%BA%8B%E8%AE%8A\">西安事變</a>, <a href=\"https://zh.wikipedia.org/wiki/%E5%BC%B5%E5%AD%B8%E8%89%AF\">張學良</a>",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QjdXQF4-RypsMw",
+      "description": "war against Japan that Nationalists and Communists fought in the alliance that came out of the crisis",
+      "important": true
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "civil war that it interrupted by forcing Chiang into a united front against Japan",
+      "important": true
+    },
+    {
+      "target": "UUVGald9P2Y0PA",
+      "description": "Soviet leader who wanted Chiang alive to lead China against Japan and pressed for a peaceful end",
+      "important": true
+    },
+    {
+      "target": "ZGZjVC1Tc3ZwOw",
+      "description": "years of Kuomintang rule that ended the year after Chiang's kidnapping"
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "Nationalist leader held captive for nearly two weeks until he agreed to a ceasefire with the Communists",
+      "important": true
+    },
+    {
+      "target": "cEBuZShtZyxgUw",
+      "description": "retreat that had brought the Communists to Shaanxi, where Zhang's army was to fight them",
+      "important": true
+    },
+    {
+      "target": "cHY6YCUvMy8vQQ",
+      "description": "chief Communist negotiator, who met the captive Chiang on 24 December 1936",
+      "important": true
+    },
+    {
+      "target": "cn4hNzRhRCxUeQ",
+      "description": "conquest that had driven Zhang Xueliang and his army from their home region",
+      "important": true
+    },
+    {
+      "target": "enBCVkF2flctVw",
+      "description": "leader of the Communists, whose party first called for Chiang's trial but gave way to Moscow",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "qa",
+  "question": "Which two aims of Greater Chinese nationalism pull against each other, according to Stephan Thome?",
+  "answer": "To form one homogeneous nation shaped by the Han, and to keep the huge territory of the Qing empire, where many other peoples live.",
+  "notes": "Greater Chinese nationalism began mainly as a movement against Manchu rule and turned against foreign powers in the Republic. The Communist Party only took over this narrative from the Kuomintang step by step. Officially the People's Republic recognizes 55 minorities. But where the two aims collide most, in Tibet and Xinjiang, Thome sees indoctrination and force.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 181, 191–193",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Period::21st_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "TlhaNihDQV4hRQ",
+      "important": true
+    },
+    {
+      "target": "Z21daUE9OCkzag",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "important": true
+    },
+    {
+      "target": "cWtDMThDe0tuPw",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "type": "qa",
+  "question": "Why do most people in Taiwan want to keep the status quo, instead of independence or unification?",
+  "answer": "Taiwan already governs itself as a democracy. Many fear that declaring independence would bring war with China, and that unification would cost them their freedom.",
+  "notes": "維持現狀 (Pinyin: wéichí xiànzhuàng), \"keep the status quo\": Taiwan governs itself, but does not declare independence. In the surveys of National Chengchi University in 2026, 60 percent wanted to keep this forever or to decide later, 22 percent wanted to move toward independence later and 6 percent toward unification. Very few wanted either at once. But the result depends on the question: when the Taiwan Public Opinion Foundation asked only about independence or unification in 2025, 52 percent preferred independence. The surveys do not ask for reasons; those given here mainly follow the writer Stephan Thome, who adds that Hong Kong, where the democracy movement was crushed, serves as a warning.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 224, 226; Election Study Center, National Chengchi University, <a href=\"https://esc.nccu.edu.tw/PageDoc/Detail?fid=7801&id=6963\">survey on independence and unification, 1994 to June 2026</a>; <a href=\"https://www.bbc.com/news/world-asia-51104246\">BBC, January 2020</a> (Tsai Ing-wen: independent already); <a href=\"https://www.tpof.org/wp-content/uploads/2025/02/20250214-TPOF-Special-Report-Taiwanese-Preferences-on-Political-Future.pdf\">Taiwan Public Opinion Foundation, special report, February 2025</a>",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Period::21st_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "SDYuOV9EQndOZQ",
+      "description": "earlier case of the military threat that makes a declaration of independence risky",
+      "important": true
+    },
+    {
+      "target": "cSx2KzFJcCpwNQ",
+      "description": "president who said that Taiwan need not declare independence because it is independent already",
+      "important": true
+    },
+    {
+      "target": "encyZzMpajVGcA",
+      "description": "change that gave people the freedom they do not want to risk",
+      "important": true
+    }
+  ]
+}

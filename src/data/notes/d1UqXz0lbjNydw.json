@@ -1,0 +1,31 @@
+{
+  "type": "qa",
+  "question": "What is odd about James Shoal, which China calls the southernmost point of its territory?",
+  "answer": "It is not land. It lies about 22 m under water, 83 km from Borneo and about 1,800 km from the Chinese mainland.",
+  "notes": "曾母暗沙 (Pinyin: Zēngmǔ Ànshā), \"hidden sand of James\". In 1935 a map committee of the Republic of China took the name from British maps and wrote \"shoal\" as a word for a sandbank above water. The name was corrected in 1947, but the claim stayed, and the People's Republic took it over. Taiwan claims the shoal as well. Malaysia administers it as part of its continental shelf.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/James_Shoal\">James Shoal</a>, <a href=\"https://zh.wikipedia.org/wiki/%E6%9B%BE%E6%AF%8D%E6%9A%97%E6%B2%99\">曾母暗沙</a>",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Region::Asia::Southeast",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "RSpdb0FVbi9aXQ",
+      "important": true
+    },
+    {
+      "target": "SlpvO1VlcGQ3JQ",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "important": true
+    },
+    {
+      "target": "cXhrSXRVSFJbWA",
+      "important": true
+    }
+  ]
+}

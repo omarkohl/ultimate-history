@@ -1,0 +1,49 @@
+{
+  "type": "event",
+  "name": "Republic of Formosa",
+  "summary": "Short-lived state proclaimed on Taiwan to prevent a Japanese takeover",
+  "date_start": "23 May 1895",
+  "date_end": "21 October 1895",
+  "picture": "uh_republic-of-formosa.png",
+  "picture_alt": "Flag of the Republic of Formosa: a yellow tiger on a blue ground",
+  "notes": "臺灣民主國 (Pinyin: Táiwān Mínzhǔguó; Taiwanese Hokkien: Tâi-oân Bîn-chú-kok). The Qing had just ceded Taiwan to Japan. Local notables led by the scholar Qiu Fengjia proclaimed the state and persuaded the last Qing governor, Tang Jingsong, to become its president. Tang fled to China within two weeks, but Qing soldiers and Hakka militias fought on, and the general Liu Yongfu took over the leadership in Tainan. The flag showed a yellow tiger. The era name 永清 (Yǒngqīng), \"Forever Qing\", shows that the state wanted to stay with China, not to leave it. No foreign power recognized it.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Republic_of_Formosa\">Republic of Formosa</a>, <a href=\"https://en.wikipedia.org/wiki/1895_Japanese_invasion_of_Taiwan\">1895 Japanese invasion of Taiwan</a>, <a href=\"https://en.wikipedia.org/wiki/Qiu_Fengjia\">Qiu Fengjia</a>, <a href=\"https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E6%B0%91%E4%B8%BB%E5%9C%8B\">臺灣民主國</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_Formosa_(1895).svg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::19th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "R1FQXkhDRUNRdg",
+      "description": "period of Chinese rule that the republic tried to save",
+      "important": true
+    },
+    {
+      "target": "SlpvO1VlcGQ3JQ",
+      "description": "period of lost wars and lost lands to which Chinese nationalists count the handover of Taiwan",
+      "important": true
+    },
+    {
+      "target": "Sml7TFJlMGhZTg",
+      "description": "peace treaty in which Japan gave up Taiwan half a century later",
+      "important": true
+    },
+    {
+      "target": "ZChHVktDZmdpew",
+      "description": "colonial rule that the state was founded to prevent",
+      "important": true
+    },
+    {
+      "target": "Zlp0Kjs1VnlJOg",
+      "description": "decision that had created the office of governor, whose last holder became president of the republic",
+      "important": true
+    },
+    {
+      "target": "cik7L3k_Tmc2YQ",
+      "description": "peace treaty that gave Taiwan to Japan and so led to the proclamation of the republic",
+      "important": true
+    }
+  ]
+}

@@ -6,7 +6,7 @@
   "date_end": "12 March 1925",
   "picture": "uh_sun-yat-sen.jpg",
   "picture_alt": "Black-and-white photograph of Sun with short hair and a mustache, in a high-collared jacket",
-  "notes": "A physician by profession. He lived in exile for many years and was in the United States when the revolution began. His Three Principles of the People are nationalism, democracy and the people's livelihood. Both the People's Republic of China and Taiwan honor him. In Mandarin he is known as Sun Zhongshan.",
+  "notes": "孫中山 (Pinyin: Sūn Zhōngshān; Wade–Giles: Sun Chung-shan; Taiwanese Hokkien: Sun Tiong-san), his usual name in Chinese. \"Sun Yat-sen\" is the Cantonese form of another of his names, 孫逸仙 (Pinyin: Sūn Yìxiān). A physician by profession. He lived in exile for many years and was in the United States when the revolution began. His Three Principles of the People are nationalism, democracy and the people's livelihood. Both the People's Republic of China and Taiwan honor him.",
   "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:%E5%AD%99%E4%B8%AD%E5%B1%B1%E8%82%96%E5%83%8F.jpg\">Wikimedia Commons</a> (Public domain)",
   "tags": [
     "UH::Period::19th_Century",
@@ -31,9 +31,32 @@
       "important": true
     },
     {
+      "target": "ZGZjVC1Tc3ZwOw",
+      "description": "years after his death in which the party used his plan to justify its rule without elections",
+      "important": true
+    },
+    {
+      "target": "aFR3eXZULSxUaQ",
+      "description": "campaign to reunify China that he planned and that Chiang carried out after his death",
+      "important": true
+    },
+    {
       "target": "akM5JE1tfEBoSg",
       "description": "follower who became head of his military academy and took over the leadership of the party after his death",
       "important": true
+    },
+    {
+      "target": "cTJ7dlEkZWNsYA",
+      "description": "general to whom he handed over the presidency in 1912 and against whom he led the failed Second Revolution in 1913",
+      "important": true
+    },
+    {
+      "target": "cik7L3k_Tmc2YQ",
+      "description": "peace treaty after a lost war that exposed the weakness of the Qing, half a year before his first planned uprising"
+    },
+    {
+      "target": "dypKJW92e3o0Xg",
+      "description": "admirer in Taiwan who built up a mass movement against Japanese rule"
     }
   ]
 }

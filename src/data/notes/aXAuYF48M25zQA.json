@@ -1,0 +1,48 @@
+{
+  "type": "event",
+  "name": "May Fourth Movement",
+  "summary": "Student protest in Beijing against giving Germany's rights in Shandong to Japan, which grew into a nationwide movement",
+  "date_start": "4 May 1919",
+  "picture": "uh_may-fourth-movement.jpg",
+  "picture_alt": "Photograph of a large crowd of demonstrators at Tiananmen in Beijing in 1919",
+  "notes": "五四運動 (Pinyin: Wǔsì Yùndòng; Wade–Giles: Wu-ssu Yün-tung). The students burned the house of Cao Rulin, an official whom they accused of working for Japan. Strikes in Shanghai forced the government to dismiss him and two others in June. The protest belonged to the New Culture Movement, which attacked Confucian tradition, called for \"science\" and \"democracy\" and promoted writing in everyday Chinese instead of the classical language. With help from the Communist International in Moscow, two of its leaders, Chen Duxiu and Li Dazhao, founded the Chinese Communist Party in 1921.",
+  "source_license": "Claude<br><br>Sources: Wikipedia: <a href=\"https://en.wikipedia.org/wiki/May_Fourth_Movement\">May Fourth Movement</a>, <a href=\"https://en.wikipedia.org/wiki/New_Culture_Movement\">New Culture Movement</a>, <a href=\"https://en.wikipedia.org/wiki/Cao_Rulin\">Cao Rulin</a>, <a href=\"https://zh.wikipedia.org/wiki/%E4%BA%94%E5%9B%9B%E9%81%8B%E5%8B%95\">五四運動</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Chinese_protestors_march_against_the_Treaty_of_Versailles_(May_4,_1919).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "MHpKTjYmKHoldg",
+      "description": "treaty that China's delegates refused to sign because of its terms on Shandong",
+      "important": true
+    },
+    {
+      "target": "QnFLYUg4fSlwRg",
+      "description": "war in which Japan took the German colony at Qingdao and afterwards kept it, although China had joined the Allies in 1917",
+      "important": true
+    },
+    {
+      "target": "S2l0UGNLJE5RQw",
+      "description": "conference that gave Germany's rights in Shandong to Japan instead of returning them to China",
+      "important": true
+    },
+    {
+      "target": "SlpvO1VlcGQ3JQ",
+      "description": "period of losses to foreign powers, against which the students started a mass movement",
+      "important": true
+    },
+    {
+      "target": "TitYWWRXeytdQg",
+      "description": "president whose ideal of self-determination raised Chinese hopes, but who accepted Japan's claim to Shandong",
+      "important": true
+    },
+    {
+      "target": "enBCVkF2flctVw",
+      "description": "young teacher in Changsha who organized a student strike and started a radical weekly",
+      "important": true
+    }
+  ]
+}

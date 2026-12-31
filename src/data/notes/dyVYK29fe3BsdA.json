@@ -1,0 +1,57 @@
+{
+  "type": "person",
+  "name": "Peng Ming-min",
+  "known_for": "Taiwanese law professor who in exile became the best-known voice of Taiwan independence",
+  "date_start": "15 August 1923",
+  "date_end": "8 April 2022",
+  "picture": "uh_peng-ming-min.jpg",
+  "picture_alt": "Peng Ming-min speaking into a microphone at a book signing in 2017",
+  "notes": "彭明敏 (Pinyin: Péng Míngmǐn; Taiwanese Hokkien: Phêⁿ Bêng-bín). The son of a Taiwanese doctor, he went to school in Taiwan and Japan and studied law and politics at Tokyo Imperial University. Towards the end of the war he left Tokyo and went to his brother near Nagasaki. On the way American planes bombed his ship, and he lost his left arm. While he was recovering at his brother's house, he saw the atomic bombing of the city.<br><br>After the war he became a law professor in Taiwan. Chiang Kai-shek himself made him an adviser to his UN delegation. But in 1964 Peng and two former students printed a manifesto against the regime, and they were arrested before they could hand it out. In 1970 he escaped from house arrest to Sweden with a forged Japanese passport, and then went to the United States. He returned in 1992. In 1996 he lost the first direct presidential election to Lee Teng-hui.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 96–97, 125, 131; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Peng_Ming-min\">Peng Ming-min</a>, <a href=\"https://zh.wikipedia.org/wiki/%E5%BD%AD%E6%98%8E%E6%95%8F\">彭明敏</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:%E5%BD%AD%E6%98%8E%E6%95%8F%E5%87%BA%E5%B8%AD%E8%91%97%E4%BD%9C%E7%B0%BD%E6%9B%B8%E5%88%86%E4%BA%AB%E6%9C%83.jpg\">Wikimedia Commons</a> by Taichung City Government (<a href=\"https://www.taichung.gov.tw/13599/post\">Government Website Open Information Announcement</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Period::21st_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "description": "dictatorship that he attacked in a manifesto and that had him tried by a military court",
+      "important": true
+    },
+    {
+      "target": "Tyo-fmVCfkA6UQ",
+      "description": "talks in Beijing in which Zhou Enlai complained about Peng's escape"
+    },
+    {
+      "target": "YmAxYm8xJk9yMw",
+      "description": "president under whom he could return, and who beat him in the first direct presidential election",
+      "important": true
+    },
+    {
+      "target": "a3BVQjV9VTFeNA",
+      "description": "vote in which he ran for the opposition and lost to Lee Teng-hui",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "ruler who made him an adviser and whose overthrow he then demanded",
+      "important": true
+    },
+    {
+      "target": "azU8fnZtUUJUQQ",
+      "description": "founding of the party whose first presidential candidate he became",
+      "important": true
+    },
+    {
+      "target": "dFtnJEFIeGZmPQ",
+      "description": "persecution that led to his arrest and exile",
+      "important": true
+    },
+    {
+      "target": "encyZzMpajVGcA",
+      "description": "reforms that let him return from exile"
+    }
+  ]
+}

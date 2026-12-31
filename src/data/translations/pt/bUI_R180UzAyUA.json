@@ -1,0 +1,13 @@
+{
+  "guid": "c?nVCbML0+",
+  "name": "Fundação da TSMC",
+  "summary": "início da empresa taiwanesa que se tornou o maior fabricante mundial de chips avançados para computadores",
+  "picture_alt": "Fotografia de uma fábrica da TSMC em Hsinchu, 2010",
+  "notes": "台灣積體電路製造 (Pinyin: Táiwān Jītǐ Diànlù Zhìzào), \"Fabrico de Circuitos Integrados de Taiwan\", abreviado 台積電 (Pinyin: Táijīdiàn). Em 1985, o governo de Taiwan pediu ao engenheiro Morris Chang um plano para uma empresa de chips. Como ele contou mais tarde, a ilha era fraca em investigação, conceção e vendas, e só o fabrico podia tornar-se um ponto forte. Por isso, a TSMC tornou-se uma fabricante por encomenda (foundry): só fabrica chips concebidos por outras empresas e não vende nenhuns próprios, pelo que os clientes não precisam de a temer como rival. O Estado pagou quase metade do capital, e a empresa neerlandesa Philips mais de um quarto. Isto permitiu a muitas empresas novas conceber chips sem pagar uma fábrica.<br><br>Em 2022, 69 por cento da capacidade mundial de fabrico dos processadores mais avançados estava em Taiwan. A presidente Tsai Ing-wen chamou ao setor \"escudo de silício\", e muitos em Taiwan acreditam que ninguém arriscará uma guerra que destrua as fábricas. É controverso se isso impediria um ataque chinês (Stephan Thome).",
+  "relations": {
+    "Q0VRb3BqcmApKg": "fundador e presidente do conselho de administração nos primeiros 31 anos",
+    "Ty13Smp5Mn0qVQ": "crescimento económico que criou os engenheiros e parte do capital de que uma empresa de chips precisava",
+    "ZjIyR2Z8SywpLA": "rutura após a qual Taiwan procurou outros laços com os EUA, como a indústria de chips",
+    "cSx2KzFJcCpwNQ": "presidente que tornou amplamente conhecida a expressão \"escudo de silício\" para a indústria de chips"
+  }
+}

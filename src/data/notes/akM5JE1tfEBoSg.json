@@ -1,12 +1,12 @@
 {
   "type": "person",
   "name": "Chiang Kai-shek",
-  "known_for": "Leader of Nationalist China in the war against Japan, who lost the civil war to the Communists and withdrew to Taiwan",
+  "known_for": "Leader of Nationalist China who lost the civil war to the Communists and withdrew to Taiwan",
   "date_start": "31 October 1887",
   "date_end": "5 April 1975",
   "picture": "uh_chiang-kai-shek.png",
   "picture_alt": "Black-and-white photograph of a smiling, bald Chiang with a mustache, in a high-collared tunic",
-  "notes": "In the Xi'an Incident of December 1936 his own generals kidnapped him to make him form a common front with the Communists against Japan. He ruled Taiwan until his death. In Mandarin his name is Jiang Jieshi.",
+  "notes": "蔣介石 (Pinyin: Jiǎng Jièshí; Wade–Giles: Chiang Chieh-shih; Taiwanese Hokkien: Chiúⁿ Kài-se̍k). \"Chiang Kai-shek\" is the Cantonese form. He also used the name 蔣中正 (Pinyin: Jiǎng Zhōngzhèng), common in Taiwan. On Taiwan he ruled under martial law until his death, claimed to lead the government of all China and planned to retake the mainland.",
   "source_license": "Claude Opus 5.6<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:%E8%94%A3%E4%B8%AD%E6%AD%A3%E7%B8%BD%E7%B5%B1%E7%8E%89%E7%85%A7.png\">Wikimedia Commons</a> by Office of the President, Republic of China (Taiwan) (Attribution)",
   "tags": [
     "UH::Period::20th_Century",
@@ -16,14 +16,45 @@
   ],
   "relations": [
     {
+      "target": "QSl7RDA4fmNTOg",
+      "description": "alliance in which the United States promised to defend Taiwan"
+    },
+    {
       "target": "QjdXQF4-RypsMw",
       "description": "war in which he led China but lost much of the strength that he later needed against the Communists",
       "important": true
     },
     {
       "target": "QklhUS8uay48MA",
-      "description": "war in which China was one of the main Allies under his leadership",
-      "important": true
+      "description": "war in which China was one of the main Allies under his leadership"
+    },
+    {
+      "target": "RGEhOE4hS08hPw",
+      "description": "handover of Taiwan to his government, which had publicly demanded the island since 1942"
+    },
+    {
+      "target": "SG9NSmV3dT1nZw",
+      "description": "case in which he let prison terms be turned into death sentences"
+    },
+    {
+      "target": "SiZ-MV9kQjYpKw",
+      "description": "UN vote that expelled his representatives and gave China's seat to the People's Republic"
+    },
+    {
+      "target": "Sy5XKX5ufnxQPQ",
+      "description": "crisis in which his troops on Kinmen held out against the Communist bombardment"
+    },
+    {
+      "target": "T1JUZ2lgKU5yMA",
+      "description": "uprising in Taiwan that troops sent by him crushed"
+    },
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "description": "emergency rule in Taiwan that lasted beyond his death"
+    },
+    {
+      "target": "TkJsOFZaS35KKQ",
+      "description": "crisis in which two of his generals held him captive in Xi'an"
     },
     {
       "target": "TlhaNihDQV4hRQ",
@@ -31,13 +62,82 @@
       "important": true
     },
     {
-      "target": "Z21daUE9OCkzag",
-      "description": "revolution for which he returned from his military training in Japan",
+      "target": "Tyo-fmVCfkA6UQ",
+      "description": "visit of the US president to Beijing, which he saw as a betrayal by his ally"
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "war against the Communists, which resumed after Japan's surrender and which he lost by 1949",
       "important": true
+    },
+    {
+      "target": "UV0lUkpNRzgmPQ",
+      "description": "statement that came out of his meeting with Roosevelt and Churchill, with the promise of Taiwan's return to China"
+    },
+    {
+      "target": "Z21daUE9OCkzag",
+      "description": "revolution for which he returned from his military training in Japan"
+    },
+    {
+      "target": "ZGZjVC1Tc3ZwOw",
+      "description": "years before the war with Japan in which he ruled China from a new capital",
+      "important": true
+    },
+    {
+      "target": "a2Ixd1JRWC1TPw",
+      "description": "flight of his government to the island, for which he had gold and art shipped ahead"
+    },
+    {
+      "target": "aChhaHR0fV0mTw",
+      "description": "governor of Taiwan whom he later had executed for trying to go over to the Communists"
+    },
+    {
+      "target": "aFR3eXZULSxUaQ",
+      "description": "campaign against the warlords that he led as commander-in-chief",
+      "important": true
+    },
+    {
+      "target": "aylkXzxFcWAyaw",
+      "description": "crisis in which his forces held Kinmen and Matsu but left the Dachen Islands"
+    },
+    {
+      "target": "bFhPSXNhcGVGKA",
+      "description": "attack on the Communists that he ordered to break his alliance with them",
+      "important": true
+    },
+    {
+      "target": "cEBuZShtZyxgUw",
+      "description": "retreat of the Communists, whom his armies failed to destroy"
+    },
+    {
+      "target": "cHY6YCUvMy8vQQ",
+      "description": "Communist who had headed the political department of his Whampoa academy and negotiated with him during his captivity in Xi'an"
+    },
+    {
+      "target": "cXhrSXRVSFJbWA",
+      "description": "proclamation of the Communist state, two months before his government moved to Taiwan"
     },
     {
       "target": "cn4hNzRhRCxUeQ",
       "description": "invasion that he did not resist with force, because he wanted to defeat the Communists first",
+      "important": true
+    },
+    {
+      "target": "d1FKc3AtZj96fQ",
+      "description": "son who ran his security services on Taiwan and became president three years after his death",
+      "important": true
+    },
+    {
+      "target": "dFtnJEFIeGZmPQ",
+      "description": "persecution in Taiwan under his rule, in which he personally reviewed thousands of verdicts"
+    },
+    {
+      "target": "dyVYK29fe3BsdA",
+      "description": "professor whom he made an adviser and who then called for his overthrow"
+    },
+    {
+      "target": "enBCVkF2flctVw",
+      "description": "Communist rival with whom he had to make a truce against Japan after the Xi'an Incident, and who later took the mainland from him",
       "important": true
     }
   ]

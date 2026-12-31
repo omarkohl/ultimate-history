@@ -1,0 +1,49 @@
+{
+  "type": "person",
+  "name": "Koxinga",
+  "known_for": "Commander loyal to the fallen Ming dynasty who drove the Dutch out of Taiwan",
+  "date_start": "27 August 1624",
+  "date_end": "23 June 1662",
+  "picture": "uh_koxinga.jpg",
+  "picture_alt": "Portrait of Koxinga in a green robe, 17th century",
+  "notes": "國姓爺 (Pinyin: Guóxìngyé; Taiwanese Hokkien: Kok-sèng-iâ), \"Lord of the Imperial Surname\", is the title that Europeans turned into \"Koxinga\"; his actual name was 鄭成功 (Pinyin: Zhèng Chénggōng; Taiwanese Hokkien: Tēⁿ Sêng-kong). Born in Japan to a Japanese mother and a Chinese smuggler who later became an admiral, he moved to China at about seven. After the Ming dynasty had lost Beijing in 1644, a Ming prince who fought on against the new Qing dynasty honored him with the imperial surname. His father went over to the Qing, but Koxinga built up an army and a fleet of his own. When his attack on Nanjing failed in 1659, he needed a safer base and turned to Taiwan. He died less than five months after the Dutch surrender, aged 37.<br><br>Many temples in Taiwan honor him, while Beijing praises him for freeing the island from the Dutch. The writer Stephan Thome objects that he mainly wanted a base against the Qing, and that he was loyal to a dynasty, not to a nation.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 25–26; Xing Hang, <a href=\"https://escholarship.org/uc/item/133829bz\"><i>Between Trade and Legitimacy, Maritime and Continent</i></a> (PhD thesis, UC Berkeley, 2010), pp. 42, 57, 59, 62–63, 67, 72, 131–132, 156, 177, 183; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Koxinga\">Koxinga</a>, <a href=\"https://zh.wikipedia.org/wiki/%E9%84%AD%E6%88%90%E5%8A%9F\">鄭成功</a>, <a href=\"https://zh.wikipedia.org/wiki/%E5%BB%B6%E5%B9%B3%E9%83%A1%E7%8E%8B%E7%A5%A0\">延平郡王祠</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:The_Portrait_of_Koxinga.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::17th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "Q2orZ1pSKFhIcA",
+      "description": "colony that he conquered to gain a base against the Qing",
+      "important": true
+    },
+    {
+      "target": "UURRfGYuYHpMOQ",
+      "description": "end of the resistance that he had begun, led by a former officer of his who had changed sides",
+      "important": true
+    },
+    {
+      "target": "ZChHVktDZmdpew",
+      "description": "time when his temple in Tainan became a Shinto shrine and his Japanese mother served to present Japan's rule as a return",
+      "important": true
+    },
+    {
+      "target": "a2Ixd1JRWC1TPw",
+      "description": "later flight of a defeated government to the island, for which he became the model of a return to China",
+      "important": true
+    },
+    {
+      "target": "cWNjdU1hfiNAbg",
+      "description": "state that his son built from his military base after his death",
+      "important": true
+    },
+    {
+      "target": "dFVBXmRnazA2WA",
+      "description": "his last victory, which gave him a base across the sea from the Qing",
+      "important": true
+    }
+  ]
+}

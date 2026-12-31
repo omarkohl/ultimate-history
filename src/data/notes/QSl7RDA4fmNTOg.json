@@ -1,0 +1,52 @@
+{
+  "type": "event",
+  "name": "Sino-American Mutual Defense Treaty",
+  "summary": "Alliance in which the United States promised to defend Taiwan and the Pescadores against attack",
+  "date_start": "2 December 1954",
+  "date_end": "1 January 1980",
+  "picture": "uh_sino-american-mutual-defense-treaty.jpg",
+  "picture_alt": "Photograph of Eisenhower and Chiang Kai-shek in an open car in Taipei during Eisenhower's visit in June 1960",
+  "notes": "中美共同防禦條約 (Pinyin: Zhōng-Měi Gòngtóng Fángyù Tiáoyuē). It was signed in Washington and came into force on 3 March 1955. It did not cover Kinmen and Matsu, and it limited Nationalist attacks on the mainland. After the United States recognized the People's Republic on 1 January 1979, the treaty ended one year later, as its notice clause allowed. Some sources give 31 December 1979 as its last day. Parts of it were carried over into the Taiwan Relations Act.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Mutual_Defense_Treaty_between_the_United_States_and_the_Republic_of_China\">Mutual Defense Treaty between the United States and the Republic of China</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:U.S._President_Eisenhower_visited_TAIWAN_美國總統艾森豪於1960年6月訪問臺灣台北時與蔣中正總統-2.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Americas::North",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "SVE4S3laZy5KeQ",
+      "description": "war that first brought the US Seventh Fleet into the Taiwan Strait"
+    },
+    {
+      "target": "SmN2USVbLDF5Ng",
+      "description": "US president whose government promised to defend Taiwan, but not the islands off the mainland",
+      "important": true
+    },
+    {
+      "target": "Sy5XKX5ufnxQPQ",
+      "description": "crisis over islands that the treaty did not name, in which the US helped the Republic of China all the same"
+    },
+    {
+      "target": "ZjIyR2Z8SywpLA",
+      "description": "step with which the US gave notice to end the treaty",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "leader whose government signed it and whose attacks on the mainland it limited",
+      "important": true
+    },
+    {
+      "target": "aylkXzxFcWAyaw",
+      "description": "Communist shelling of Nationalist-held islands, in answer to which the US and Taipei signed the treaty",
+      "important": true
+    },
+    {
+      "target": "c0Nia3dSczlkVw",
+      "description": "US law that partly replaced the treaty after the US recognized Beijing",
+      "important": true
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "type": "event",
+  "name": "February 28 Incident",
+  "summary": "Uprising of Taiwanese against the corrupt Nationalist administration; troops from the mainland crushed it and killed thousands",
+  "date_start": "27 February 1947",
+  "date_end": "16 May 1947",
+  "picture": "uh_february-28-incident.jpg",
+  "picture_alt": "Photograph of a crowd in front of the Taipei branch of the Monopoly Bureau in 1947",
+  "notes": "二二八事件 (Pinyin: Èr'èrbā Shìjiàn; Taiwanese Hokkien: Jī-jī-pat Sū-kiāⁿ). It began in Taipei on 27 February, when monopoly agents beat a woman who sold contraband cigarettes and fatally shot a bystander. Taiwanese took control of much of the island, and crowds also beat and killed mainlanders. Local leaders demanded self-government, but troops landed on 8 March, shot people at random in the streets and then killed many of the Taiwanese elite. Steven Phillips calls about 10,000 dead a rough consensus; a government report of 1992 estimated 18,000 to 28,000. In 1995 President Lee Teng-hui apologized.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/February_28_incident\">February 28 incident</a>, <a href=\"https://zh.wikipedia.org/wiki/%E4%BA%8C%E4%BA%8C%E5%85%AB%E4%BA%8B%E4%BB%B6\">二二八事件</a>; Steven Phillips, <i>Between Assimilation and Independence</i> (2003), cited by Thome<br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:228_Incident_h.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war after whose end the Republic of China took over Taiwan from Japan",
+      "one_way": true
+    },
+    {
+      "target": "RGEhOE4hS08hPw",
+      "description": "handover of Taiwan sixteen months earlier; many Taiwanese had been relieved that Japanese rule was over",
+      "important": true
+    },
+    {
+      "target": "SG9NSmV3dT1nZw",
+      "description": "late blow against Tsou leaders whose men had joined the fighting",
+      "important": true
+    },
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "description": "emergency rule under which the massacre could not be discussed in public",
+      "important": true
+    },
+    {
+      "target": "UHt1T1BzPldFQw",
+      "description": "war on the mainland to which the administration shipped goods from Taiwan, causing shortages"
+    },
+    {
+      "target": "YmAxYm8xJk9yMw",
+      "description": "later president who lived through the massacre as a student in Taipei",
+      "important": true
+    },
+    {
+      "target": "aChhaHR0fV0mTw",
+      "description": "governor whose administration provoked the uprising; he called in troops and was recalled soon after",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "leader who sent troops from the mainland; a research report of 2006 named him the most responsible",
+      "important": true
+    },
+    {
+      "target": "cUI5SkFZcmY-WQ",
+      "description": "leader of the Taiwanese elite who turned away from the Kuomintang after the killings"
+    },
+    {
+      "target": "dFtnJEFIeGZmPQ",
+      "description": "persecution that followed; for some historians it began with this massacre",
+      "important": true
+    }
+  ]
+}

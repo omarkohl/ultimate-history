@@ -1,0 +1,59 @@
+{
+  "type": "event",
+  "name": "Cairo Declaration",
+  "summary": "Wartime Allied statement that Japan must return Manchuria and Taiwan to China",
+  "date_start": "1 December 1943",
+  "picture": "uh_cairo-declaration.jpg",
+  "picture_alt": "Chiang Kai-shek, Roosevelt and Churchill at the Cairo Conference on 25 November 1943",
+  "notes": "開羅宣言 (Pinyin: Kāiluó Xuānyán). It came out of the meeting of Roosevelt, Churchill and Chiang Kai-shek in Cairo from 22 to 26 November 1943, which Stalin avoided so as not to anger Japan. It was a press communiqué, not a treaty. Both Chinese governments cite it for their claim to Taiwan, while the United States and Britain later called it a mere statement of intent.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/1943_Cairo_Declaration\">1943 Cairo Declaration</a>, <a href=\"https://en.wikipedia.org/wiki/Cairo_Conference\">Cairo Conference</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Franklin_D._Roosevelt,_Chiang_Kai-shek,_and_Winston_Churchill_at_the_Cairo_Conference,_1943.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Africa::North",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QjdXQF4-RypsMw",
+      "description": "war in which it promised China the return of all territories that Japan had taken from it",
+      "important": true
+    },
+    {
+      "target": "QklhUS8uay48MA",
+      "description": "war whose aims in Asia it set out, including the unconditional surrender of Japan",
+      "important": true
+    },
+    {
+      "target": "RGEhOE4hS08hPw",
+      "description": "handover of Taiwan that put the promise into practice; whether it also transferred sovereignty is disputed",
+      "important": true
+    },
+    {
+      "target": "Sml7TFJlMGhZTg",
+      "description": "peace treaty in which Japan renounced Taiwan without naming a new owner",
+      "important": true
+    },
+    {
+      "target": "a25fbE4ubV1-Sg",
+      "description": "prime minister who in 1955 called it merely a statement of common purpose",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "Chinese leader whom Roosevelt invited to Cairo to show that China was one of the Big Four",
+      "important": true
+    },
+    {
+      "target": "cik7L3k_Tmc2YQ",
+      "description": "peace treaty in which China had ceded Taiwan to Japan; the declaration called the island \"stolen\"",
+      "important": true
+    },
+    {
+      "target": "djVdTkxmWUBtJg",
+      "description": "president who wanted China as one of the Four Policemen to guard the world after the war",
+      "important": true
+    }
+  ]
+}

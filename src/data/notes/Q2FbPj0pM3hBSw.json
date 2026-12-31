@@ -1,0 +1,48 @@
+{
+  "type": "person",
+  "name": "Richard Nixon",
+  "known_for": "US president who widened the Vietnam War before he ended American combat there, began the opening to China and resigned over Watergate",
+  "date_start": "9 January 1913",
+  "date_end": "22 April 1994",
+  "picture": "uh_richard-nixon.jpg",
+  "picture_alt": "Official presidential portrait photograph of Richard Nixon",
+  "notes": "理查·尼克森 (Pinyin: Lǐchá Níkèsēn). He made his name as a hard anti-communist and narrowly lost the 1960 election to John F. Kennedy. As president he signed the Anti-Ballistic Missile Treaty with the Soviet Union and ended the direct exchange of dollars for gold. He is the only US president who resigned; his successor Gerald Ford pardoned him.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Richard_Nixon\">Richard Nixon</a>, <a href=\"https://zh.wikipedia.org/wiki/%E7%90%86%E6%9F%A5%C2%B7%E5%B0%BC%E5%85%8B%E6%A3%AE\">理查·尼克森</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:Richard_Nixon_presidential_portrait_(2).jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Americas::North",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "SiZ-MV9kQjYpKw",
+      "description": "UN vote lost by his government while his adviser Kissinger was in Beijing"
+    },
+    {
+      "target": "SmN2USVbLDF5Ng",
+      "description": "president under whom he served eight years as vice president",
+      "important": true
+    },
+    {
+      "target": "Tyo-fmVCfkA6UQ",
+      "description": "visit for which he had laid the groundwork in 1967, writing that China must not be left in \"angry isolation\"",
+      "important": true
+    },
+    {
+      "target": "ZzkhQ19qYmxtVg",
+      "description": "period in which he sought détente with the Soviet Union and won China as a partner against it",
+      "important": true
+    },
+    {
+      "target": "cHY6YCUvMy8vQQ",
+      "description": "Chinese premier with whom he negotiated in Beijing in February 1972",
+      "important": true
+    },
+    {
+      "target": "enBCVkF2flctVw",
+      "description": "Chinese leader whom he met in Beijing in February 1972, at the start of the rapprochement",
+      "important": true
+    }
+  ]
+}

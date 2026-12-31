@@ -1,0 +1,58 @@
+{
+  "type": "event",
+  "name": "Taiwan Miracle",
+  "summary": "Rapid growth that turned a poor farming island into a rich industrial economy",
+  "date_start": "c. 1960",
+  "date_end": "c. 1995",
+  "picture": "uh_taiwan-miracle.jpg",
+  "picture_alt": "Line chart of economic output per person in Taiwan from 1820 to 2016, which rises steeply after 1960",
+  "notes": "臺灣奇蹟 (Pinyin: Táiwān Qíjī), \"Taiwan Miracle\". Around 1950 Taiwan was a poor farming island, damaged by war, to which the Kuomintang government had just fled from China. Yet Japanese rule had left it railways and some industry, and the US sent much aid. In 1958 the government devalued the currency and cut taxes for exporters. Within five years sugar and rice fell from three quarters of exports to less than a quarter. Mostly small firms, many of them family businesses, sold clothes abroad and later electronics. The state built heavy industry and a science park.<br><br>From 1960 to 1990 income per person grew about sevenfold. The boom began with low wages, which later rose fast, but it had a price: factories polluted the island, and until 1987 strikers could face the death penalty under martial law. Economists disagree on the main cause: Douglas Irwin stresses the reform of 1958, Dani Rodrik the investment that the state subsidized and coordinated.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 95, 205; Dominic Meng-Hsuan Yang, <i>The Great Exodus from China</i> (Cambridge University Press, 2021), pp. 80, 92; Douglas A. Irwin, <a href=\"https://www.piie.com/sites/default/files/documents/wp21-13.pdf\">How Economic Ideas Led to Taiwan’s Shift to Export Promotion in the 1950s</a> (Peterson Institute for International Economics, working paper 21-13, 2021), pp. 2–4, 17–18, 22; Dani Rodrik, <a href=\"https://www.nber.org/papers/w4964\">Getting Interventions Right: How South Korea and Taiwan Grew Rich</a> (NBER working paper 4964, 1994), abstract; strikes and firms: Minns and Tierney, <a href=\"https://historycooperative.org/journal/the-labour-movement-in-taiwan/\">The Labour Movement in Taiwan</a>, <i>Labour History</i> 85 (2003); pollution: Edmonds, <i>The China Quarterly</i> 148 (1996), extract; income per person: Maddison Project Database 2020; Gary Fields and Henry Wan Jr., Wage-Setting Institutions and Economic Growth, <i>World Development</i> 17/9 (1989), manuscript pp. 5, 23–24; Anne Booth and Kent Deng, <a href=\"https://www.lse.ac.uk/asset-library/information/wp254.pdf\">LSE working paper 254</a> (2016), conclusion, on the disputed legacy of Japan; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Taiwan_Miracle\">Taiwan Miracle</a>, <a href=\"https://en.wikipedia.org/wiki/Ten_Major_Construction_Projects\">Ten Major Construction Projects</a>, <a href=\"https://en.wikipedia.org/wiki/Hsinchu_Science_Park\">Hsinchu Science Park</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:GDP_per_capita_development_in_Taiwan.svg\">Wikimedia Commons</a> (Max Roser, CC BY 4.0)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Economy"
+  ],
+  "relations": [
+    {
+      "target": "Q0VRb3BqcmApKg",
+      "description": "engineer whose company took Taiwan's young chip industry to the top of the world",
+      "important": true
+    },
+    {
+      "target": "SVE4S3laZy5KeQ",
+      "description": "war that brought back US aid for the island",
+      "important": true
+    },
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "description": "emergency rule that banned strikes and free unions while the factories grew",
+      "important": true
+    },
+    {
+      "target": "ZChHVktDZmdpew",
+      "description": "earlier time that left railways and some industry, though how much they helped is disputed",
+      "important": true
+    },
+    {
+      "target": "a2Ixd1JRWC1TPw",
+      "description": "flight that brought the government of the later boom, and about a million refugees",
+      "important": true
+    },
+    {
+      "target": "bUI_R180UzAyUA",
+      "description": "company that helped the island to move from cheap mass goods to high technology",
+      "important": true
+    },
+    {
+      "target": "d1FKc3AtZj96fQ",
+      "description": "premier who launched a program of ten large projects for transport and heavy industry",
+      "important": true
+    },
+    {
+      "target": "encyZzMpajVGcA",
+      "description": "political freedom, which came only when the island was already prosperous",
+      "important": true
+    }
+  ]
+}

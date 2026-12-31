@@ -1,0 +1,14 @@
+{
+  "guid": "n6qN]w5;;z",
+  "name": "Conquista de Xinjiang por los Qing",
+  "summary": "guerra en la que los Qing destruyeron a los zúngaros, un pueblo mongol, y ganaron la tierra que llamaron «nuevo territorio»",
+  "picture_alt": "Pintura de la caballería Qing atacando de noche un campamento zúngaro en la batalla de Oroi-Jalatu, hecha para el emperador Qianlong en la década de 1760",
+  "notes": "新疆 (Pinyin: Xīnjiāng; Wade–Giles: Hsin-chiang), «nuevo territorio». Tras una revuelta, el emperador Qianlong ordenó a sus generales no mostrar piedad y perdonar solo a los ancianos y los débiles. La guerra y la viruela despoblaron el norte, donde se asentó a han, hui, uigures y otros. Michael Clarke calcula los muertos en un 70 a 80 por ciento de unos 600 000 zúngaros; Serguéi Skóbelev calcula todas las pérdidas, incluidas las epidemias y las incursiones kazajas, en 650 000 o más de al menos un millón. Jürgen Osterhammel y Mark Levene lo llaman genocidio. Los oasis del sur cayeron en 1759.",
+  "relations": {
+    "UURRfGYuYHpMOQ": "expansión anterior del mismo imperio, por mar en lugar de por tierra",
+    "Z21daUE9OCkzag": "revolución tras la cual la República de China reclamó todas las tierras de los Qing, incluido Xinjiang"
+  },
+  "checked": {
+    "name": "f20ffecc"
+  }
+}

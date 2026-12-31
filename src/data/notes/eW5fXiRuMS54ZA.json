@@ -1,0 +1,27 @@
+{
+  "type": "qa",
+  "question": "Why do most linguists look for the origin of the Austronesian languages, spoken from Madagascar to Easter Island, in Taiwan?",
+  "answer": "Because their variety is greatest there: of about ten main branches, nine are found only in Taiwan.",
+  "notes": "南島語系 (Pinyin: Nándǎo Yǔxì). The languages of Taiwan's Indigenous peoples (原住民族, Yuánzhùmínzú) belong to this family. These peoples lived there for thousands of years before Han Chinese settlers came in large numbers in the 17th century. From about 3000 BCE people sailed on from Taiwan, first to the Philippines and later across the Pacific. The count of branches is Robert Blust's; others count fewer, and a minority of scholars look for the origin elsewhere.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Austronesian_languages\">Austronesian languages</a>, <a href=\"https://en.wikipedia.org/wiki/Austronesian_peoples\">Austronesian peoples</a>, <a href=\"https://zh.wikipedia.org/wiki/%E5%8D%97%E5%B3%B6%E8%AA%9E%E7%B3%BB\">南島語系</a>",
+  "tags": [
+    "UH::Period::30th_Century_BCE",
+    "UH::Period::4th_Millennium_BCE",
+    "UH::Region::Asia::East",
+    "UH::Region::Asia::Southeast",
+    "UH::Region::Oceania::Pacific",
+    "UH::Theme::Culture",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "Q2orZ1pSKFhIcA",
+      "description": "time when settlers from China first came in large numbers to the home of these languages",
+      "important": true
+    },
+    {
+      "target": "QihfeWQuamhPbA",
+      "important": true
+    }
+  ]
+}

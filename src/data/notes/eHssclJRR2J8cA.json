@@ -1,0 +1,40 @@
+{
+  "type": "qa",
+  "question": "What did Beijing target in each of the three Taiwan Strait crises?",
+  "answer": "1954–55 and 1958: small islands just off China's coast that Taiwan's government held, above all Kinmen and Matsu. 1995–96: Taiwan itself, with missiles fired into the sea near the island.",
+  "notes": "臺灣海峽危機 (Pinyin: Táiwān Hǎixiá Wéijī), \"Taiwan Strait crisis\". The US responded each time: in the first crisis with a defense treaty and an open threat to use nuclear weapons if war broke out, in the second with warships that escorted supplies to Kinmen, and in the third with two aircraft carrier groups. The third crisis began after President Lee Teng-hui of Taiwan had visited the US; more missiles followed before the first direct presidential election. None of the three settled the dispute, and after the last one Beijing decided that it needed a credible military option. The political scientist Christopher Twomey counts a fourth crisis: the large Chinese maneuvers of August 2022, after the American politician Nancy Pelosi had visited Taipei.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 9, 22, 37, 126–132; US Department of State, <a href=\"https://history.state.gov/milestones/1953-1960/taiwan-strait-crises\">The Taiwan Straits Crises: 1954–55 and 1958</a>; on the nuclear threats: Gregory Kulacki, <a href=\"https://www.recna.nagasaki-u.ac.jp/recna/bd/files/REC-PP-10.pdf\"><i>Nuclear Weapons in the Taiwan Strait</i></a> (RECNA, 2020), pp. 5, 19–20; on 2022: Christopher Twomey, <a href=\"https://warontherocks.com/2022/08/the-fourth-taiwan-strait-crisis-is-just-starting/\">The Fourth Taiwan Strait Crisis Is Just Starting</a> (War on the Rocks, 2022)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QSl7RDA4fmNTOg",
+      "description": "US answer to the first crisis, which left out Kinmen and Matsu",
+      "important": true
+    },
+    {
+      "target": "SDYuOV9EQndOZQ",
+      "description": "the one in which Taiwan itself and its voters became the target",
+      "important": true
+    },
+    {
+      "target": "Sy5XKX5ufnxQPQ",
+      "description": "second fight for the same islands, which faded into shelling by the calendar",
+      "important": true
+    },
+    {
+      "target": "a3BVQjV9VTFeNA",
+      "description": "vote that Beijing tried to influence with missiles in the third crisis",
+      "important": true
+    },
+    {
+      "target": "aylkXzxFcWAyaw",
+      "description": "first of the three, which brought Taiwan a US promise of defense",
+      "important": true
+    }
+  ]
+}

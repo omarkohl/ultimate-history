@@ -1,0 +1,40 @@
+{
+  "type": "qa",
+  "question": "How does Beijing's one-China principle differ from the one-China policy of the US?",
+  "answer": "The principle says that Taiwan is part of China and that the People's Republic is China's only legal government. The US accepts only the second point: it \"acknowledges\" the claim to Taiwan, but does not agree to it.",
+  "notes": "一個中國原則 (Pinyin: Yī Ge Zhōngguó Yuánzé), \"one-China principle\"; 一個中國政策 (Pinyin: Yī Ge Zhōngguó Zhèngcè), \"one-China policy\". Until 1979 the US recognized the government in Taipei as that of China, since then it has recognized the one in Beijing, while stressing its interest in a peaceful solution and selling arms to Taiwan. Beijing says that all its diplomatic partners have accepted its principle. The political scientist Adam Liff disagrees: some accept the claim to Taiwan, while others stay vague or do not mention it. Japan, for example, \"fully understands and respects\" the claim, but has not recognized it.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 92–93, 100–101, 246–248; Congressional Research Service, <a href=\"https://www.everycrsreport.com/reports/IF12503.html\">The U.S. \"One-China\" Policy and Taiwan</a> (2025); Richard C. Bush, <a href=\"https://www.brookings.edu/wp-content/uploads/2017/03/one-china-policy-primer.pdf\"><i>A One-China Policy Primer</i></a> (Brookings, 2017); on Japan and other states: Adam P. Liff, <a href=\"https://www.cambridge.org/core/product/14816CCA1B6E067452E15B2CED381165/core-reader\">Japan, Taiwan and the 'One China' Framework after 50 Years</a> (2022)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Period::21st_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics"
+  ],
+  "relations": [
+    {
+      "target": "QTU5dHdObkhgQQ",
+      "description": "disputed formula behind which Beijing sees its principle",
+      "important": true
+    },
+    {
+      "target": "SiZ-MV9kQjYpKw",
+      "description": "vote that Beijing cites as proof of its principle, although the text does not name Taiwan",
+      "important": true
+    },
+    {
+      "target": "Tyo-fmVCfkA6UQ",
+      "description": "occasion on which the US first chose the word \"acknowledges\"",
+      "important": true
+    },
+    {
+      "target": "ZjIyR2Z8SywpLA",
+      "description": "step that made Beijing the only legal government of China for the US too",
+      "important": true
+    },
+    {
+      "target": "c0Nia3dSczlkVw",
+      "description": "US law that is part of the policy, but not of the principle",
+      "important": true
+    }
+  ]
+}

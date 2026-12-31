@@ -1,0 +1,53 @@
+{
+  "type": "event",
+  "name": "Kaohsiung Incident",
+  "summary": "Clash at a banned human-rights rally in southern Taiwan, after which the government arrested nearly all opposition leaders",
+  "date_start": "10 December 1979",
+  "picture": "uh_kaohsiung-incident.jpg",
+  "picture_alt": "Courtroom building of the Taiwan Garrison Command in which the leaders were tried, today part of a memorial park",
+  "notes": "美麗島事件 (Pinyin: Měilìdǎo Shìjiàn; Taiwanese Hokkien: Bí-lē-tó Sū-kiāⁿ), \"Formosa Incident\", after the opposition magazine Formosa (Meilidao) that called the rally on Human Rights Day. A military court sentenced the eight main leaders to 12 years to life in prison. Many defendants and defense lawyers later led the Democratic Progressive Party, which grew out of this opposition in 1986, among them President Chen Shui-bian (a lawyer) and his vice president Annette Lu (a defendant).",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/Kaohsiung_Incident\">Kaohsiung Incident</a>, <a href=\"https://zh.wikipedia.org/wiki/%E7%BE%8E%E9%BA%97%E5%B3%B6%E4%BA%8B%E4%BB%B6\">美麗島事件</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:%E8%AD%A6%E7%B8%BD%E8%BB%8D%E6%B3%95%E8%99%95%E7%AC%AC%E4%B8%80%E6%B3%95%E5%BA%AD.JPG\">Wikimedia Commons</a> by 賴亮名 (<a href=\"https://creativecommons.org/licenses/by-sa/4.0\">CC BY-SA 4.0</a>)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "TUtiZjs9NHNeZQ",
+      "description": "martial law, under which civilians like the defendants were tried by military courts",
+      "important": true
+    },
+    {
+      "target": "ZjIyR2Z8SywpLA",
+      "description": "break with the US, after which the government had postponed the national elections",
+      "important": true
+    },
+    {
+      "target": "azU8fnZtUUJUQQ",
+      "description": "founding of the party that defendants and their lawyers later led",
+      "important": true
+    },
+    {
+      "target": "bTo1ejhUZlI4Zw",
+      "description": "defense lawyer in the trial who later became president",
+      "important": true
+    },
+    {
+      "target": "d1FKc3AtZj96fQ",
+      "description": "president who used the clash for a broad crackdown on the opposition",
+      "important": true
+    },
+    {
+      "target": "dFtnJEFIeGZmPQ",
+      "description": "persecution of critics, of which this was a late case",
+      "important": true
+    },
+    {
+      "target": "encyZzMpajVGcA",
+      "description": "change to free elections for which the defendants had fought",
+      "important": true
+    }
+  ]
+}

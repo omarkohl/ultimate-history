@@ -1,0 +1,59 @@
+{
+  "type": "event",
+  "name": "First Taiwan Strait Crisis",
+  "summary": "Communist attacks on islands off the mainland, during which the US signed a defense treaty with Taipei",
+  "date_start": "3 September 1954",
+  "date_end": "1 May 1955",
+  "picture": "uh_first-taiwan-strait-crisis.jpg",
+  "picture_alt": "Photograph of Nationalist soldiers loading artillery onto a landing craft during the evacuation of the Dachen Islands, 6 February 1955",
+  "notes": "第一次臺灣海峽危機 (Pinyin: Dì-yī Cì Táiwān Hǎixiá Wéijī). Shortly before the shelling, the Nationalists had moved tens of thousands of troops to Kinmen and Matsu. In January 1955 the People's Liberation Army took the Yijiangshan Islands; in February the Nationalists left the Dachen Islands with the help of the US Navy. Congress passed the Formosa Resolution, which allowed Eisenhower to use US forces to defend Taiwan. In April 1955 Zhou Enlai offered talks with the United States in Bandung; some scholars say that the nuclear threats had made Beijing back down.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024); Wikipedia: <a href=\"https://en.wikipedia.org/wiki/First_Taiwan_Strait_Crisis\">First Taiwan Strait Crisis</a>, <a href=\"https://zh.wikipedia.org/wiki/%E4%B9%9D%E4%B8%89%E7%A0%B2%E6%88%B0\">九三砲戰</a><br><br>Image: <a href=\"https://commons.wikimedia.org/wiki/File:80-G-657548_Tachen_Islands_evacuation,_February_1955.jpg\">Wikimedia Commons</a> (Public domain)",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::War"
+  ],
+  "relations": [
+    {
+      "target": "QSl7RDA4fmNTOg",
+      "description": "alliance that the United States signed with Taipei during the crisis",
+      "important": true
+    },
+    {
+      "target": "SDYuOV9EQndOZQ",
+      "description": "later crisis, set off by a president's visit to the US",
+      "important": true
+    },
+    {
+      "target": "SmN2USVbLDF5Ng",
+      "description": "president who threatened to use nuclear weapons against targets on the mainland",
+      "important": true
+    },
+    {
+      "target": "Sy5XKX5ufnxQPQ",
+      "description": "second crisis over the same islands, four years later",
+      "important": true
+    },
+    {
+      "target": "Y3oqM1o-PW5obA",
+      "description": "failed Communist landing on Kinmen five years earlier",
+      "important": true
+    },
+    {
+      "target": "akM5JE1tfEBoSg",
+      "description": "leader whose forces held Kinmen and Matsu but gave up the Dachen Islands",
+      "important": true
+    },
+    {
+      "target": "cHY6YCUvMy8vQQ",
+      "description": "premier who offered the United States talks at the Bandung Conference as the crisis eased",
+      "important": true
+    },
+    {
+      "target": "enBCVkF2flctVw",
+      "description": "Communist leader who decided during the crisis to build a Chinese atomic bomb",
+      "important": true
+    }
+  ]
+}

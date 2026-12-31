@@ -1,0 +1,33 @@
+{
+  "type": "qa",
+  "question": "How does Beijing's version of history turn the conquests of the Qing into national unification, according to Stephan Thome?",
+  "answer": "It projects today's nation into the past. If Tibet, Xinjiang and Taiwan were always Chinese, they could not be conquered, only united with China.",
+  "notes": "Thome calls the conquests colonialism, as does the historian Peter Perdue. If Beijing agreed, the People's Republic would be the heir of a colonial empire that was never dissolved, and independence would look like liberation instead of separatism. Some historians in China reject the comparison with European empires.",
+  "source_license": "Claude<br><br>Sources: Stephan Thome, <i>Schmales Gewässer, gefährliche Strömung</i> (Suhrkamp, 2024), pp. 174–178, 182–184; Wikipedia: <a href=\"https://en.wikipedia.org/wiki/New_Qing_History\">New Qing History</a>",
+  "tags": [
+    "UH::Period::20th_Century",
+    "UH::Period::21st_Century",
+    "UH::Region::Asia::East",
+    "UH::Theme::Politics",
+    "UH::Theme::Society"
+  ],
+  "relations": [
+    {
+      "target": "SlpvO1VlcGQ3JQ",
+      "important": true
+    },
+    {
+      "target": "UURRfGYuYHpMOQ",
+      "description": "one of the conquests that Beijing presents as unification",
+      "important": true
+    },
+    {
+      "target": "cWtDMThDe0tuPw",
+      "important": true
+    },
+    {
+      "target": "cXhrSXRVSFJbWA",
+      "important": true
+    }
+  ]
+}
