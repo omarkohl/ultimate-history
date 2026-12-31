@@ -3,7 +3,7 @@
 What is different for the people who use or host the [app](https://app.ultimatehistory.org). The deck has
 [its own changelog](https://github.com/omarkohl/ultimate-history/blob/main/CHANGELOG.md).
 
-## Unreleased
+## 0.6.0 - 2026-12-31
 
 ### New
 - On a phone, the button ▴ above the timeline hides all above it, except a thin bar with the years on the
