@@ -1,5 +1,6 @@
 import { useStore } from "zustand";
 import { PHONE, useMedia } from "./hooks";
+import { Chevron, Cross } from "./Icons";
 import { isOfNote, type Gaps } from "./lib/gaps";
 import { noteHash, viewHash } from "./lib/route";
 import type { Card, Link } from "./lib/timeline";
@@ -60,7 +61,7 @@ export function TimelineCard({
       title={m.clear}
       onClick={onClose}
     >
-      ✕
+      <Cross />
     </button>
   );
   const stepButtons =
@@ -77,7 +78,7 @@ export function TimelineCard({
           onStep(steps[way] ?? "");
         }}
       >
-        {way === "next" ? "›" : "‹"}
+        <Chevron to={way === "next" ? "right" : "left"} />
       </button>
     ));
   if (phone && pinned && smallCard) {
@@ -94,8 +95,10 @@ export function TimelineCard({
           }}
         >
           <span className="sr-only">{m.showMore}</span>
-          <span aria-hidden="true">▴</span>
-          <strong>{item.name}</strong> <small>{item.dates}</small>
+          <Chevron to="up" />
+          <span className="card-text">
+            <strong>{item.name}</strong> <small>{item.dates}</small>
+          </span>
         </button>
         {stepButtons}
         {close}
@@ -120,7 +123,7 @@ export function TimelineCard({
                 setSmallCard(true);
               }}
             >
-              ▾
+              <Chevron to="down" />
             </button>
           )}
           {close}
