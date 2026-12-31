@@ -255,12 +255,13 @@ def test_commit_hook_runs_only_validate_for_data_only_commit(tmp_path: Path) -> 
     assert ran == "validate"
 
 
+@pytest.mark.parametrize("command", ["jj commit -m x", "jj squash"])
 def test_commit_hook_runs_only_the_link_test_for_docs_only_commit(
-    tmp_path: Path,
+    tmp_path: Path, command: str
 ) -> None:
     ran = target_run_by_commit_hook(
         tmp_path,
-        "jj commit -m x",
+        command,
         ["docs/development.md", "docs/imgs/a.png", "README.md", ".claude/CLAUDE.md"],
     )
 
@@ -298,9 +299,29 @@ def test_commit_hook_runs_full_check_unless_commit_is_data_or_docs_only(
     assert ran == "check"
 
 
-def test_commit_hook_runs_full_check_for_squash_even_if_data_only(
-    tmp_path: Path,
+@pytest.mark.parametrize("command", ["jj squash", "jj squash --into wr"])
+def test_commit_hook_runs_only_validate_for_data_only_squash(
+    tmp_path: Path, command: str
 ) -> None:
-    ran = target_run_by_commit_hook(tmp_path, "jj squash", ["src/data/notes/cDE.json"])
+    ran = target_run_by_commit_hook(tmp_path, command, ["src/data/notes/cDE.json"])
+
+    assert ran == "validate"
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "jj squash -r wr",
+        "jj squash -rwr",
+        "jj squash --revision=wr",
+        "jj squash --from wr --into yz",
+        "jj squash -f wr",
+        "jj commit -m x && jj squash --from wr",
+    ],
+)
+def test_commit_hook_runs_full_check_for_squash_of_another_revision(
+    tmp_path: Path, command: str
+) -> None:
+    ran = target_run_by_commit_hook(tmp_path, command, ["docs/development.md"])
 
     assert ran == "check"
