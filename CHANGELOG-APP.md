@@ -5,6 +5,10 @@ What is different for the people who use or host the [app](https://app.ultimateh
 
 ## Unreleased
 
+### Changed
+- On a phone, the arrows that open the collapsed bars of the timeline are larger and easier to see
+- On a phone, the collapsed bar of the selected note shows the name first; the dates get the space that is left
+
 ## 0.6.0 - 2026-12-31
 
 ### New

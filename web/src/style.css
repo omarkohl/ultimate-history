@@ -1820,6 +1820,24 @@ main > .timeline {
   margin: 0;
   text-align: right;
 }
+.chevron,
+.cross {
+  display: block;
+  width: 1rem;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cross {
+  width: 0.875rem;
+}
+.timeline-card .step .chevron {
+  width: 0.625rem;
+  stroke-width: 2;
+}
 .timeline-card .step svg {
   display: block;
   margin: auto;
@@ -2544,9 +2562,11 @@ main > .timeline {
   .is-small > .head-toggle {
     position: relative;
     z-index: 4;
+    min-width: 4rem;
     min-height: 0;
     padding-block: 0;
     border-color: transparent;
+    box-shadow: none;
   }
   /* The bar is thinner than a finger. */
   .is-small > .head-toggle::after {
@@ -2633,23 +2653,39 @@ main > .timeline {
   .card-line {
     flex: 1;
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: var(--space-2);
     min-width: 0;
     padding: var(--space-2) var(--space-1);
     text-align: left;
     white-space: nowrap;
   }
-  .card-line > :is(strong, small) {
+  .is-small .chevron {
+    flex: none;
+    width: 1.5rem;
+    stroke-width: 2.5;
+  }
+  .card-text {
+    position: relative;
+    top: 0.1rem;
+    flex: 1;
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  .card-text > :is(strong, small) {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .card-line > small {
-    flex-shrink: 20;
+  /* The dates get only what the name leaves. */
+  .card-text > small {
+    flex: 1 1 0;
+    min-width: 0;
   }
 }
 @media (max-width: 359px) {
-  .card-line > small {
+  .card-text > small {
     display: none;
   }
   header nav > * {
