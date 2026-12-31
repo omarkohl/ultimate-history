@@ -15,6 +15,8 @@ What is different for the people who use or host the [app](https://app.ultimateh
 ### Fixed
 - The way back to a note keeps your place, also when its picture loads slowly
 - Timeline: the blue window on the strip with all time no longer gets narrower when you scroll past the present
+- Living persons: the bar on the timeline goes on until today, before it was only a point in the year of birth. A
+  filter for years finds them in every year since then, and their dates say "born 1956"
 
 ## 0.5.0 - 2026-12-27
 

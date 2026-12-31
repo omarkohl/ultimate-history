@@ -145,9 +145,3 @@ export function readDate(text: string, language: Language): string {
 
 export const showDate = (raw: string) =>
   formatDate(raw, languageStore.getState().ui);
-
-export const dateRange = (n: { date_start: string; date_end: string }) =>
-  [n.date_start, n.date_end]
-    .filter((d) => d !== "")
-    .map(showDate)
-    .join("–");

@@ -586,6 +586,7 @@ export const de: Messages = {
     hiddenByFilters: "Durch die Filter ausgeblendet",
     atRelated: "Bei den verbundenen Notizen gezeigt",
     noDate: "Nicht auf der Zeitleiste: kein Datum",
+    born: (date) => `geboren ${date}`,
     died: (date) => `gestorben ${date}`,
     until: (date) => `bis ${date}`,
     clear: "Auswahl aufheben (Esc)",

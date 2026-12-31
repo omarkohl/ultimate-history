@@ -197,7 +197,7 @@ Give the most exact date that a reliable source supports, and never more. If sou
 ### Person
 - `name`: Full name
 - `known_for`: Brief description of significance (used in isolation for quiz questions - must be distinctive and informative without being verbose)
-- `date_start`/`date_end`: birth/death, see Date Format above
+- `date_start`/`date_end`: birth/death, see Date Format above. The app shows a person born less than 120 years ago without `date_end` as alive
 - `tags`: Required (at least Region + Period)
 - `notes`: Additional context (see Notes Field below) - **avoid duplicating information from `known_for` or relationships**
 - `source_license`: Attribution

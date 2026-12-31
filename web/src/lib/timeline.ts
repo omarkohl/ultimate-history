@@ -11,8 +11,9 @@ import {
 } from "./axis";
 import { isCard } from "./filter";
 import type { NamedPeriod } from "./periods";
-import { dateRange, showDate } from "./dates";
+import { showDate } from "./dates";
 import { messages } from "./messages";
+import { dateRange, endOf } from "./spans";
 
 const ROW_GAP_PX = 6;
 /** Before this year, Period tags say only "Prehistory". */
@@ -138,15 +139,19 @@ function cardsByNote(
   return found;
 }
 
-function datesOf(n: Note): string {
+function datesOf(n: Note, thisYear: number): string {
   if (n.date_start === "") {
     const { died, until } = messages().time;
     return (n.type === "person" ? died : until)(showDate(n.date_end));
   }
-  return dateRange(n);
+  return dateRange(n, thisYear);
 }
 
-export function buildTimeline(notes: Note[], relations: Relation[]): Timeline {
+export function buildTimeline(
+  notes: Note[],
+  relations: Relation[],
+  thisYear: number,
+): Timeline {
   const undated: Note[] = [];
   const dated: { n: Note; start: number; end: number | null }[] = [];
   for (const n of notes) {
@@ -154,7 +159,7 @@ export function buildTimeline(notes: Note[], relations: Relation[]): Timeline {
       continue;
     }
     const start = yearOf(n.date_start);
-    const end = yearOf(n.date_end);
+    const end = endOf(n, thisYear);
     if (start !== null) {
       dated.push({ n, start, end });
     } else if (end !== null) {
@@ -170,7 +175,7 @@ export function buildTimeline(notes: Note[], relations: Relation[]): Timeline {
     id: n.id,
     type: n.type === "event" ? ("event" as const) : ("person" as const),
     name: plainText(n.name),
-    dates: datesOf(n),
+    dates: datesOf(n, thisYear),
     text: plainText(n.type === "event" ? n.summary : n.known_for),
     picture: n.picture,
     cards: cards.get(n.guid) ?? [],

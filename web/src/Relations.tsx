@@ -26,6 +26,7 @@ import {
   type ErrorsByKey,
   type RelationGroup,
 } from "./lib/relations";
+import { THIS_YEAR } from "./lib/spans";
 import type { createEditActions } from "./lib/edit-actions";
 import type { ApplyOutcome } from "./lib/store";
 import { plainText, titleOf } from "./lib/text";
@@ -475,6 +476,7 @@ function AddRelation({
           note.guid,
           relations.filter((r) => r.source_guid === note.guid),
         ),
+        THIS_YEAR,
       ),
     [notes, note.guid, relations],
   );
@@ -496,6 +498,7 @@ function AddRelation({
           notes,
           note.guid,
           relations.filter((r) => r.source_guid === note.guid),
+          THIS_YEAR,
         ),
       );
       inputRef.current?.focus();

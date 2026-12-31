@@ -12,6 +12,8 @@ import {
   withOutcome,
 } from "./relations";
 
+const THIS_YEAR = 2026;
+
 function note(guid: string, over: Partial<Note> = {}): Note {
   return {
     id: `id-${guid}`,
@@ -157,18 +159,23 @@ describe("targetOptions", () => {
     ];
     const options = targetOptions(notes, "a", [rel("a", "e")]);
     expect(options.map((n) => n.guid)).toEqual(["b", "c"]);
-    expect(targetLabel(notes[1] as Note)).toBe("B (1815-1852)");
-    expect(targetLabel(notes[0] as Note)).toBe("A");
+    expect(targetLabel(notes[1] as Note, THIS_YEAR)).toBe("B (1815-1852)");
+    expect(targetLabel(notes[0] as Note, THIS_YEAR)).toBe("A");
+    const living = note("l", { date_start: "1956" });
+    expect(targetLabel(living, THIS_YEAR)).toBe("L (born 1956)");
   });
 });
 
 describe("targetChoices", () => {
   it("adds the type only when two labels are equal", () => {
-    const choices = targetChoices([
-      note("a", { name: "Rome" }),
-      note("b", { name: "Rome", type: "event" }),
-      note("c", { name: "Ada" }),
-    ]);
+    const choices = targetChoices(
+      [
+        note("a", { name: "Rome" }),
+        note("b", { name: "Rome", type: "event" }),
+        note("c", { name: "Ada" }),
+      ],
+      THIS_YEAR,
+    );
     expect(choices.map((c) => c.label)).toEqual([
       "Rome [person]",
       "Rome [event]",
@@ -195,20 +202,22 @@ describe("choiceProblem", () => {
   const out = [rel("a", "c")];
 
   it("asks to choose from the list when nothing matches", () => {
-    expect(choiceProblem("B", notes, "a", out)).toMatch(
+    expect(choiceProblem("B", notes, "a", out, THIS_YEAR)).toMatch(
       /choose .* from the list/i,
     );
-    expect(choiceProblem("", notes, "a", out)).toMatch(
+    expect(choiceProblem("", notes, "a", out, THIS_YEAR)).toMatch(
       /choose .* from the list/i,
     );
   });
 
   it("says when the target is already related", () => {
-    expect(choiceProblem("C", notes, "a", out)).toBe('"C" is already related');
+    expect(choiceProblem("C", notes, "a", out, THIS_YEAR)).toBe(
+      '"C" is already related',
+    );
   });
 
   it("refuses the note itself", () => {
-    expect(choiceProblem("A", notes, "a", out)).toBe(
+    expect(choiceProblem("A", notes, "a", out, THIS_YEAR)).toBe(
       "A note cannot relate to itself",
     );
   });

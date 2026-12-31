@@ -45,7 +45,8 @@ const notes = [
     date_end: "",
   }),
 ];
-const context = filterContext(notes, [makeRelation("c", "b")]);
+const THIS_YEAR = 2026;
+const context = filterContext(notes, [makeRelation("c", "b")], THIS_YEAR);
 
 const ids = (ns: Note[]) => ns.map((n) => n.guid);
 const found = (filter: Partial<NoteFilter>) =>
@@ -96,6 +97,21 @@ describe("filterNotes", () => {
 
   it("takes a period without an end as one that goes on", () => {
     expect(found({ period: { from: 2000, to: 2001 } })).toEqual(["p"]);
+  });
+
+  it("finds a living person and the questions about them after the birth", () => {
+    const some = [
+      makeNote("living", { date_start: "1956" }),
+      makeNote("lucy", { date_start: "c. 3,200,000 BCE" }),
+      makeNote("event", { type: "event", date_start: "1956" }),
+      makeNote("q", { type: "qa", name: "", question: "Q", date_start: "" }),
+    ];
+    const about = filterContext(some, [makeRelation("q", "living")], THIS_YEAR);
+    const inside = (from: number, to: number) =>
+      ids(filterNotes(some, { ...NO_FILTER, period: { from, to } }, about));
+    expect(inside(2000, 2001)).toEqual(["living", "q"]);
+    expect(inside(THIS_YEAR, THIS_YEAR + 1)).toEqual(["living", "q"]);
+    expect(inside(1950, 1956)).toEqual([]);
   });
 
   it("finds notes with one kind of data gap", () => {

@@ -11,6 +11,7 @@ import {
   type NoteFilter,
 } from "./lib/filter";
 import { noteHash, viewHash } from "./lib/route";
+import { THIS_YEAR } from "./lib/spans";
 import { plainText, titleOf } from "./lib/text";
 import type { NamedPeriod } from "./lib/periods";
 import { buildTimeline, type Link } from "./lib/timeline";
@@ -18,7 +19,6 @@ import { setFilter, setScaling, viewStore } from "./lib/view";
 import { messages } from "./lib/messages";
 
 const NO_LINKS: Link[] = [];
-const NEXT_YEAR = new Date().getFullYear() + 1;
 
 interface Props {
   /** The place above the filters for the strip with all time. */
@@ -53,7 +53,7 @@ export function Timeline({
 
   const scaling = useStore(viewStore, (s) => s.scaling);
   const timeline = useMemo(
-    () => buildTimeline(notes, relations),
+    () => buildTimeline(notes, relations, THIS_YEAR),
     [notes, relations],
   );
   const oldest = Math.min(
@@ -166,7 +166,7 @@ export function Timeline({
           ref={axis}
           bar={bar}
           oldest={oldest}
-          now={NEXT_YEAR}
+          now={THIS_YEAR + 1}
           periods={eras}
           scaling={scaling}
           onScaling={setScaling}

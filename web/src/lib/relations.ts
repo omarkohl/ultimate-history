@@ -1,8 +1,8 @@
 import type { ApiErrorItem, Changeset, Note, NoteType, Relation } from "./api";
 import type { GroupType } from "./kinds";
 import { messages } from "./messages";
+import { dateRange } from "./spans";
 import type { ApplyOutcome } from "./store";
-import { showDate } from "./dates";
 
 export const MAX_IMPORTANT = 5;
 const TARGET_TYPES: NoteType[] = ["person", "event", "period"];
@@ -76,11 +76,9 @@ export function relationGroups(
   };
 }
 
-export function targetLabel(note: Note): string {
-  const dates = [note.date_start, note.date_end]
-    .filter((d) => d !== "")
-    .map(showDate);
-  return dates.length > 0 ? `${note.name} (${dates.join("-")})` : note.name;
+export function targetLabel(note: Note, thisYear: number): string {
+  const dates = dateRange(note, thisYear, "-");
+  return dates === "" ? note.name : `${note.name} (${dates})`;
 }
 
 export function targetOptions(
@@ -97,13 +95,15 @@ export function targetOptions(
 
 export function targetChoices(
   options: Note[],
+  thisYear: number,
 ): { label: string; note: Note }[] {
   const counts = new Map<string, number>();
   for (const n of options) {
-    counts.set(targetLabel(n), (counts.get(targetLabel(n)) ?? 0) + 1);
+    const label = targetLabel(n, thisYear);
+    counts.set(label, (counts.get(label) ?? 0) + 1);
   }
   return options.map((note) => {
-    const label = targetLabel(note);
+    const label = targetLabel(note, thisYear);
     return {
       label:
         (counts.get(label) ?? 0) > 1
@@ -191,10 +191,11 @@ export function choiceProblem(
   notes: Note[],
   guid: string,
   outgoing: Relation[],
+  thisYear: number,
 ): string {
   const label = text.trim();
   const match = notes.find(
-    (n) => TARGET_TYPES.includes(n.type) && targetLabel(n) === label,
+    (n) => TARGET_TYPES.includes(n.type) && targetLabel(n, thisYear) === label,
   );
   if (match?.guid === guid) {
     return messages().relation.self;
