@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
-# PreToolUse hook: block `jj commit` / `jj squash` / `git commit` unless all checks pass.
-# A `jj commit` that changes only data needs only `validate`, one that changes only docs the link test,
-# and one that also changes the version of the deck `check-release`.
+# PreToolUse hook: block `jj commit` / `jj squash` / `git commit` unless the checks pass.
+# A `jj commit` or `jj squash` that changes only data needs only `validate`, one that changes only docs
+# the link test, and one that also changes the version of the deck `check-release`.
 command=$(python3 -c 'import json, sys; print(json.load(sys.stdin)["tool_input"].get("command", ""))')
-if grep -Eq '(^|[;&|(])[[:space:]]*(jj[[:space:]]([^;&|]*[[:space:]])?(commit|squash)|git[[:space:]]([^;&|]*[[:space:]])?commit)([[:space:]]|$)' <<<"$command"; then
+runs() { grep -Eq "(^|[;&|(])[[:space:]]*$1([[:space:]]|\$)" <<<"$command"; }
+jj='jj[[:space:]]([^;&|]*[[:space:]])?'
+if runs "(${jj}(commit|squash)|git[[:space:]]([^;&|]*[[:space:]])?commit)"; then
   target=(check)
-  if grep -Eq '(^|[;&|(])[[:space:]]*jj[[:space:]]([^;&|]*[[:space:]])?commit([[:space:]]|$)' <<<"$command"; then
+  # `jj diff` shows the working copy, so it says nothing about a squash of another revision.
+  if runs "${jj}(commit|squash)" && ! grep -Eq 'squash([[:space:]][^;&|]*)?[[:space:]](-r|-f|--revision|--from)' <<<"$command"; then
     if changed=$(cd "$CLAUDE_PROJECT_DIR" && jj diff --name-only 2>/dev/null) && [ -z "$changed" ]; then
       echo "Nothing to commit yet. This hook runs before the command: edit first, then commit in a separate command." >&2
       exit 2

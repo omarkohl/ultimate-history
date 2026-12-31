@@ -276,11 +276,12 @@ Only a failed check shows its output. `test-e2e` measures speed: other heavy pro
 
 CI runs each target as its own job. A Claude Code hook
 (`.claude/hooks/check-before-commit.sh`) runs `check` before `git commit`, `jj commit` and
-`jj squash`. For a `jj commit` that changes only `src/data/` and `src/media/` it runs only
+`jj squash`. For a `jj commit` or `jj squash` that changes only `src/data/` and `src/media/` it runs only
 `validate`; for one that changes only `docs/` and `*.md` files, only the test of the links. If the version of the
 deck (`src/headers/description.html`) changes too, it runs `check-release`: `validate`, the links and `anki-edits`.
+A `jj squash` of another revision (`-r`, `--from`) always runs `check`.
 The hook runs before the command, so edit and commit in separate commands: it stops a `jj commit`
-without changes.
+or `jj squash` without changes.
 
 Run one test (E2E: see above):
 
